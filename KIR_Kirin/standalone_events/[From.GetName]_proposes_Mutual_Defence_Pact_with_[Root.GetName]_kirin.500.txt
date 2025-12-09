@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: kirin.500
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: KIR_decisions.txt
+  [DECISION] KIR_mutual_defence_agreement "Propose [FROM.GetAdjective] Mutual Defence Pact"
+           from: KIR_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: KIR_decisions.txt
+  [DECISION] FROM FROM
+           from: KIR_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.500
+--------------------------------------------------------------------------------
+Title: "[From.GetName] proposes Mutual Defence Pact with [Root.GetName]"
+Description: "[From.GetNameDefCap] has proposed that a Mutual Defence Pact be signed between our two nations.
+
+Under the terms of the pact, we would be obliged to come to each other's defence if one of us is attacked by a third-party belligerent.
+
+There would also be the enactment of close military cooperative ties between us, including military access and naval docking rights, to facilitate our mutual defence.
+
+Finally, a non-aggression pact will be enacted, ensuring that there will be no war between our two nations."
+
+Option A: "They are trustworthy allies. We say yes."
+  - set_country_flag = has_mutual_defence_agreement_with_KIR
+
+Option B: "This is not in our best interests. We say no, for now."

@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: war_justification.9
+
+TRIGGERED BY:
+  [EVENT] war_justification.9
+
+Events in chain: war_justification.9, war_justification.209
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.9
+--------------------------------------------------------------------------------
+Title: "Diplomacy with [From.GetName] Breaks Down"
+Description: "'Despite our attempts to find a diplomatic solution to our conflict with [From.GetName], negotiations have once again broken down, leaving us with limited options. The authoritarian [From.GetLeader] regime has displayed the unreasonable approach to this matter typical of leaders who are not accountable to their people. Barring a complete turnaround in the policies of [From.GetAdjective] leadership, we will be left with no recourse but to fight.'
+
+[Root.GetAdjective] intervention in [From.GetName] has been a hot issue, with some politicians in the opposition claiming that [Root.GetRulingParty] has pursued a hawkish policy from the start. Whatever their original intent, a future war now suddenly seems very real and inevitable."
+
+Option A: "Sometimes, you need to climb the mountain of conflict."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.209
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.209 [triggered by war_justification.9]
+--------------------------------------------------------------------------------
+Title: "Diplomacy with [Root.GetName] Breaks Down"
+Description: "'Despite our attempts to find a diplomatic solution to our conflict with [Root.GetName], negotiations have once again broken down, leaving us with limited options. The authoritarian [Root.GetLeader] regime has displayed the unreasonable approach to this matter typical of leaders who are not accountable to their people. Barring a complete turnaround in the policies of [Root.GetAdjective] leadership, we will be left with no recourse but to fight.'\n\n[From.GetAdjective] intervention in our domestic affairs has been a hot issue, with some politicians in their opposition claiming that [From.GetRulingParty] has pursued a hawkish policy from the start. Whatever their original intent, a future war now suddenly seems very real and inevitable."
+
+Option A: "Their condescending rhetoric will not intimidate us."

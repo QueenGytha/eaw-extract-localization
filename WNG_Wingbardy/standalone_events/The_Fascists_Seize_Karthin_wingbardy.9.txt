@@ -1,0 +1,42 @@
+================================================================================
+EVENT CHAIN: wingbardy.9
+
+TRIGGERED BY:
+  [DECISION] WNG_beakolinis_march "Beakolini's March"
+           from: WNG_decisions.txt
+  [DECISION] WNG_beakolinis_march_mission "The March on Karthin"
+           from: WNG_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy.9, francistria.86
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.9
+--------------------------------------------------------------------------------
+Title: "The Fascists Seize Karthin"
+Description: "The crisis that has been consuming Wingbardy over the past few months has finally boiled over, as Giulio Beakolini marched into Karthin alongside his blackwing paramilitary supporters. Just a few hours before, Beakolini had made a simple announcement regarding the PNF's political program. They would rule Wingbardy by the end of the day, no matter the cost. 
+
+And the cost would be steep indeed, as Karthin's inhabitants would come to find out over the next few hours. The blackwings moved quickly to secure control over the city's police stations, railways, and other institutions. Arrayed against them were the city's police forces and various anti-fascist paramilitary groups that had risen to resist the blackwings.
+
+Gunfire echoed through the streets as the cities defenders hurriedly set up barricades. The offices of liberal newspapers and political parties were looted and burnt to the ground. Critics of the PNF were tracked down and punished. Parliament itself was invaded and occupied by the blackwings after a short battle. The only building that remained untouched was the royal palace, but this was cold comfort to the city's ordinary inhabitants.
+
+As night fell, the burning buildings stood out like torches, providing ample illumination for the citizens to appreciate how far the eternal city had fallen. Shortly after, relief finally came to the city's beleaguered residents, as King Talonuel invited Beakolini to form a government over the radio. The new fascist government seems intent on stabilizing the situation, but much damage has been done."
+
+Option A: "At least it's over..."
+  - add_political_power = -100
+  - add_stability = -0.15
+  - triggers: francistria.86
+
+--------------------------------------------------------------------------------
+EVENT: francistria.86 [triggered by francistria.86]
+--------------------------------------------------------------------------------
+Title: "Beakolini Comes To Power In Wingbardy"
+Description: "When the news spread that Beakolini and his fascist party had come to power in Karthin, the members of LPF rejoiced and celebrated. In their eyes Beakolini was the founding father of fascism, and now he could lead the Karthinian Pact to a new golden age.\n\nEveryone else in the country was more reserved. Some of the nobles distrusted Beakolini and his fervent nationalism, while the commoners feared his warmongering speeches. In Tarrin, Wingbardians were already disliked and the fascists even moreso, especially as they had ties to LPF which had mistreated Tarrinians before.\n\nAs was custom, the leader of Francistria usually officially congratulated the new prime minister of Wingbardy for gaining their position, but this time perhaps it would be best to remain silent instead."
+
+Option A: "Congratulations, Beakolini!"
+  - add_political_power = 25
+
+Option B: "Say nothing."
+  - add_stability = 0.025

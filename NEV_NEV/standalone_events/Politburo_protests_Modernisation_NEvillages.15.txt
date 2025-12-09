@@ -1,0 +1,24 @@
+================================================================================
+EVENT CHAIN: NEvillages.15
+
+TRIGGERED BY:
+  [EVENT] NEvillages.15
+
+Events in chain: NEvillages.15, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.15
+--------------------------------------------------------------------------------
+Title: "Politburo protests Modernisation"
+Description: "While the Revolution has mostly been successful, it has also necessitated the creation of an entrenched beauraucracy, resistant to change. Many of them have come forward to criticise our government's industrialisation policy, and calling for the reform to be handled in a more reserved and cautious manner."
+
+Option A: "Damned Revisionists!"
+  - add_political_power = -50
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "We should halt our modernisation efforts for now."
+  - add_political_power = 30
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"

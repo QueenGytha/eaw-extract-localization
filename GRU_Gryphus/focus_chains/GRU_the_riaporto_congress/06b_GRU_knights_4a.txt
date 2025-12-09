@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: GRU_knights_4a
+================================================================================
+Name: "The Order and the State"
+Description: "We are no longer an amusing anachronism to be banished to the wilds! From today and onwards we ARE Gryphus! We define what this nation is and we determine its course! With the gods as our witnesses, the Order of Opinicus has claimed its rightful position. Now, we look forward to determine what the future will hold for us."
+
+Prerequisites: GRU_knights_3a AND GRU_knights_3b
+Cost: 8 days
+
+Effects:
+  - triggers: gryps.26
+
+--------------------------------------------------------------------------------
+EVENT: gryps.26
+--------------------------------------------------------------------------------
+Title: "The Privy Council Deliberates"
+Description: "With the power base of the knights secured, the question has risen of what lies ahead for the Order of Opinicus. The first and most obvious option is to build where we stand. With the nation purged of the greed and weakness that would have brought us all down, maybe the time has come to formally reshape Gryphus to a kingdom of the faithful and the ultimate bulwark of the south.
+
+Others have argued that the Order of Opinicus was founded as a crusading order and should return to that. In the east, the ponies are still threatening the empire, especially with the reports that they have been working to unite. Therefore, the order should once again pick up the crusading banner and go forth to spread the light of the gods."
+
+Option A: "We should become a proper Kingdom befitting our Faith."
+  - triggers: gryps.27
+
+Option B: "We should stay true to our crusading values and march North."
+  - set_country_flag = gru_crusades_unlocked
+
+--------------------------------------------------------------------------------
+EVENT: gryps.27 [triggered by gryps.26]
+--------------------------------------------------------------------------------
+Title: "The Holy Kingdom of Gryphus"
+Description: "By the grace and the might of the Three, we have reshaped this land of merchants and savages into one nation under the gods. By Eyr's Grace, Arcturius' Strength and Boreas' Judgement, Gryphus is now a kingdom of faith and duty. Gone are the days of humiliation and frailty; now we march forth as soldiers of the true gods!"
+
+Option A: "The Gods will it!"
+  - set_country_flag = GRU_kingdom
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal

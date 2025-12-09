@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: FBK_southern_question
+================================================================================
+Name: "The Southern Question"
+Description: "Now that Gering has achieved some of his goals, the question inevitably rises as to what to do regarding the lands to the South and East. They are bountiful and would be good to conquer, but Gering must carefully measure the balance of power in the region before making a decision - a wrong turn here could mean the end of his regime."
+
+Prerequisites: FBK_coldmouth
+Cost: 8 days
+
+Effects:
+  - triggers: FBK.39
+
+--------------------------------------------------------------------------------
+EVENT: FBK.39
+--------------------------------------------------------------------------------
+Title: "Standing At The Crossroads"
+Description: "Gering settles into his chair, papers strewn out along the table in front of him. It is now that he must make the most important decision of his life. He could stick with the allies that he has already made, and such would probably be a wise choice...but the future is ever uncertain, and no-one knows with whom the advantage may lie tomorrow. And beyond all such thoughts of politics, the siren call still sings to him, of a Farbrook fair and sovereign, ruler of all the East..."
+
+Option A: "We will retain our alliance with the Prince of Lake City."
+  - set_country_flag = FBK_stick_with_LCT
+
+Option B: "We have taken what we need from Lake City. Let us cut loose from their sinking ship."
+  - set_country_flag = FBK_abandon_LCT
+  - triggers: FBK.40
+
+Option C: "Pull away from Griffenheim - they're too far away to harm us."
+  - set_country_flag = FBK_alone
+  - triggers: FBK.41
+
+Option D: "We will remain loyal to the Emperor in Griffenheim."
+  - set_country_flag = FBK_sides_with_GRI
+
+Option E: "We have no ties, and will not be held back. We are independent, as always."
+  - set_country_flag = FBK_alone
+
+--------------------------------------------------------------------------------
+EVENT: FBK.40 [triggered by FBK.39]
+--------------------------------------------------------------------------------
+Title: "Farbrook Breaks Away!"
+Description: "Shocking news arrived from the North today. Chieftain Gering, in a display of vile duplicity, has broken away from the Co-Prosperity Sphere, and has declined to aid us in any further way! The Chieftain proclaims his great respect for the Sphere, but claims that it would no longer be to Farbrook's advantage to remain allied with Lake City."
+
+Option A: "This is treachery! Gering will pay for this!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: FBK.41 [triggered by FBK.40]
+--------------------------------------------------------------------------------
+Title: "Gering Breaks His Oath"
+Description: "No explicit warning was ever given, but we have noticed it nonetheless. Over the past few months, both tribute and information from the land of Farbrook has dried up. We gave their leader, Chief Gering, substantial economic and military aid in exchange for oaths of loyalty and tribute, but now we are losing faith in his fidelity. The last set of messengers we sent to the North has not returned. We can safely assume that Gering has betrayed us, and has no intention of submitting to us."
+
+Option A: "Does he think he can escape our justice? We'll teach him better!"
+  - create_wargoal

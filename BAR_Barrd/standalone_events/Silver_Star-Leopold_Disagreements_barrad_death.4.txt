@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: barrad_death.4
+
+TRIGGERED BY:
+  [DECISION] BAR_assasination_attempts "Pentarchy Dissagreements"
+           from: BAR_decisions.txt
+  [DECISION] BAR_assasination_silver_leopold "Leopold and Silver Star"
+           from: BAR_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+
+Events in chain: barrad_death.4, barrad_death.732, barrad_death.722
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.4
+--------------------------------------------------------------------------------
+Title: "Silver Star-Leopold Disagreements"
+Description: "Relations between Leopold and Silver Star, while never particularly cordial, have disintegrated to the point where the two are now actively plotting assassination attempts against each other. At this point, there is no going back. The only question now is which one will orchestrate an attack on the other first."
+
+Option A: "Silver Star attempts to kill Leopold first."
+  - triggers: barrad_death.732
+  - triggers: barrad_death.722
+
+Option B: "Leopold attempts to kill Silver Star first."
+  - triggers: barrad_death.722
+  - triggers: barrad_death.732
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.732 [triggered by barrad_death.4]
+--------------------------------------------------------------------------------
+Title: "Leopold is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Leopold. This development marks the end of the long simmering feud between Silver Star and Leopold. Although Leopold made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Silver Star has salvaged all that he could from Leopold's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "Are we still calling it the Pentarchy?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.722 [triggered by barrad_death.4]
+--------------------------------------------------------------------------------
+Title: "Silver Star is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Silver Star. This development marks the end of the long simmering feud between Leopold and Silver Star. Although Silver Star made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Leopold has salvaged all that he could from Silver Star's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "How ironic."

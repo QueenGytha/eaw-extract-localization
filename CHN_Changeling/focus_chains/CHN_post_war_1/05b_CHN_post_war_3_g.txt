@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: CHN_post_war_3_g
+================================================================================
+Name: "Nip it in the Bud!"
+Description: "The resistance that covers much of Equestria is like a cancer, or like a strangling vine choking the life out of the glory of the Pax Chrysalia. Yet it is still small for the time being, and therein lies our chance to get ahead of the curve. We must destroy the resistance while it is still small, or suffer the consequences when it grows even larger!"
+
+Prerequisites: CHN_post_war_3_d AND CHN_post_war_3_i
+Cost: 4 days
+
+Effects:
+  - triggers: changelings_paxchrysalia.51
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.51
+--------------------------------------------------------------------------------
+Title: "Anti-Partisan Saturation"
+Description: ""These failures will not stand!" Queen's Guard Captain Lacin Cardo growled, pacing back and forth in front of [CHN_GetJachsRank] Jachs' desk. "We were supposed to bring Trixie Lulamoon and Starlight Glimmer to heel. At the very least, we should have put a bullet in one of them!"
+
+"They're elusive, I'll give them that," Jachs said, shrugging. "We were close, but sometimes luck doesn't fall our way."
+
+"Forget luck!" Captain Cardo exclaimed. "We're changelings! We'll make our own luck!" The captain dug into his vest pocket and placed a paper stamped with the royal seal on Jachs' desk. "I have the Queen's authorization to mobilize the entirety of the Heer to crush this resistance. Every city, every town, every homestead will have soldiers to observe and enforce her laws. There will not be a single place throughout all of Equestria where these partisans can hide. We'll use everything we have, the entire army if we have to, to hunt these traitors down and hang them all!"
+
+Jachs could only stare in disbelief at the changeling in front of him. "Do you understand how impossible that order is, Captain?" he asked. "It could never be done. We'd have to end infiltration operations just to get enough changelings to fulfil this order, and there's no guarantees it will even work."
+
+"Fortune favours the bold, [CHN_GetJachsRank]," Cardo insisted. "And the Heer is nothing if not bold.""
+
+Option A: "Whatever you say, my dude."
+  - set_country_flag = CHN_allowed_flag_post_war_3_j
+  - add_timed_idea
+  - Grants Idea: "Bolstered Garrisons"
+  - triggers: changelings_paxchrysalia.52
+
+Option B: "Alright, let's be bold, then — but on my terms."
+  - Grants Idea: "Decentralised Fear Policing"
+    Description: "Sometimes the white lie presents a more serious danger than overt threats. In a characteristic display of changeling cunning, the VOPS has launched a "campaign" of mass infiltrator recruitment. In reality, the influx of new lings working for the VOPS directly has remained relatively the same compared to previous months, yet the ponies are nonetheless suspicious of anypony, believing them to be a changeling in disguise. Further improvements to this strategy by [CHN_GetJachsRank] Jachs have considerably lessened the need for active policing."
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.52 [triggered by changelings_paxchrysalia.51]
+--------------------------------------------------------------------------------
+Title: "An Incredible Waste of Resources"
+Description: ""We have accomplished nothing, Captain Cardo. Actually, we have accomplished worse than nothing. We have wasted considerable resources and 'lingpower on this farce." [CHN_GetJachsRank] Jachs fought to keep a straight face as he confronted the Queen's Guard captain in his office, where, judging by the lavish decorations hanging on the walls, Lacin Cardo was more focused on making himself look more accomplished than he actually was than fulfiling his duty to the best of his abilities. "Not only have we crippled the Heer, but the overwhelming saturation of soldiers all throughout Equestria has done nothing but scare the resistance into hiding. We haven't eradicated the problem so much as kicked the can further down the road."
+
+"Yet partisan activities are down, are they not?" Lacin Cardo countered, one eyebrow raised. "These past three months have seen the lowest attack rates of partisan forces we've seen since occupying the nation. Three months of effective policing have finally chased this problem away."
+
+"We have chased nothing away, Captain. We've only sent the resistance cells to ground." Jachs threw a folder full of reports from his operatives in the field on Lacin's desk. "As soon as the resistance realized what we were doing, they sent all their agents to ground until we relaxed the pressure. We're now in the midst of withdrawing the Heer's troops, and my infiltrators are reporting that the partisans are beginning to gear up for action again. Not only that, but they've spent the time away from their operations to bolster their ranks. As soon as our troops are withdrawn once more, the problem will return, and in greater force than ever before."
+
+Captain Cardo took a moment to think on that, the smoke trailing from the end of his cigarette like a thin gray rope. "Is that your opinion, [CHN_GetJachsRank], or objective fact? Because I believe this operation has been nothing short of a complete success."
+
+"It... is my opinion, Captain," Jachs said, narrowing his eyes. "An opinion formed on facts and simple reasoning."
+
+"Well then," Cardo said with a smile. "I think I prefer my opinion to yours.""
+
+Option A: "Pretending the truth is different from reality accomplishes nothing, you useless aphid."
+  - add_political_power = -70

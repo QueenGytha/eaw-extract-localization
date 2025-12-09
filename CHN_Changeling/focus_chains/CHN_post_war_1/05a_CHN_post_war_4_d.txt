@@ -1,0 +1,107 @@
+================================================================================
+FOCUS: CHN_post_war_4_d
+================================================================================
+Name: "A Sixth Great Hive?"
+Description: "Without the Five Great Hives, there would be no Changeling Lands. Nothing embodies the Changeling spirit of industriousness more than these hive-metropolises, sprawling urban agglomerations where industry, capital, and labour-power are concentrated. What could be a more potent symbol of the Pax Chrysalia than a new great hive — the sixth — established upon Equestrian soil?"
+
+Prerequisites: CHN_post_war_4_c AND CHN_post_war_4_n
+Cost: 7 days
+
+Effects:
+  - triggers: changelings_paxchrysalia.57
+  - triggers: changelings_paxchrysalia.58
+  - triggers: changelings_paxchrysalia.59
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.57
+--------------------------------------------------------------------------------
+Title: "The Lebensraum Generalplan"
+Description: "[CHN_GetJachsRank] Jachs ducked into the diner off the corner of Mane Street, his ears still ringing from the parade he passed by. Queen Chrysalis had returned to Canterlot and, of course, had ordered another parade to be thrown to herald her return to the city. Thankfully, Jachs had been able to dump planning off on [CHN_GetAlcippeRank] Alcippe, who already had a filing cabinet full of all the preparations the city would need to make every time the Queen returned to bask in (and obsess over) her triumph over Equestria. Jachs had more important things to do than entertain his Queen's ego, anyway, like keep her damn country from falling apart.
+
+Thankfully, the changeling Jachs was looking for was already seated in the diner. Generaloberstabsarzt Marsilio watched the parade through the window with idle interest, and he slowly turned his gaze to Jachs as the [CHN_GetJachsRank] sat down across from him. "[CHN_GetJachsRank]," Marsilio said with a nod. "I trust you are doing well?"
+
+"As well as I usually am," Jachs said with a shrug. "I'll survive. Now, what did we need to go over again?"
+
+"The formation of a sixth great hive," Marsilio said, opening his briefcase and laying a folder full of notes in front of Jachs for him to peruse. "As I'm sure you're acutely aware, there are cities near the old border that were heavily colonized by changelings prior to the Great War. Our Great Queen wants us to take that a step further and select one to focus our efforts on. My team and I have winnowed our choices down to the cities of Acornage and Vanhoover. Both have large changeling populations and, with a little more effort, could be 'colonized' to become ethnically changeling.""
+
+Option A: ""Alright, so what's the catch?""
+  - triggers: changelings_paxchrysalia.857
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.857 [triggered by changelings_paxchrysalia.57]
+--------------------------------------------------------------------------------
+Title: "A Tale of Two Cities"
+Description: ""The catch is that Vanhoover and Acornage are two very different cities," Marsilio said. "Acornage is a smaller city, but a city nonetheless. It has a large changeling population that's already fairly integrated into the city — or rather, it was before the war, but it was displaced by the pony citizens living there as the war dragged on and on, despite the fact that we swiftly occupied it near the beginning of hostilities. It's spread out with ample room to build up, and I've heard the climate is temperate and tolerable. It would be an ideal place to build a new hive."
+
+"Then why is Vanhoover on the table?" Jachs asked, raising an eyebrow.
+
+"Well, Vanhoover is one of Equestria's largest cities," Marsilio explained. "It has a massive naval complex that makes it incredibly valuable to our navy. It is also the more prestigious of the two cities. Imagine if we could convert Vanhoover, an Equestrian stronghold, into the sixth great hive." But Marsilio's enthusiasm quickly wavered. "However, it's not as simple as that. The changeling population there is larger than in Acornage, yes, but it's smaller percentage-wise. It's also less integrated into the community than the changelings in Acornage. Most changelings live in exclaves and communities surrounding the city rather than in the city itself. Integrating it could prove challenging and expensive, considering the sheer number of ponies living in it. Making it an ethnically changeling city could prove too difficult a task for us... however, these are your lands to control as you see fit. Chrysalis has entrusted you with that duty, not me nor my team. So before I can begin anything, I need your approval, and your decision.""
+
+Option A: "Vanhoover would make an incredible sixth hive!"
+  - set_country_flag = CHN_event_57_chose_vanhoover_flag
+
+Option B: "We should probably play it safe."
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.58
+--------------------------------------------------------------------------------
+Title: "The Colonization of Vanhoover"
+Description: ""...and thus it is only fitting that Vanhoover become the newest of the Hegemony's crown jewels."
+
+Chrysalis grinned from ear to ear as Lycitus, the executive in charge of the Wohnungsabteilung, clicked through the last slide of his presentation. "I like it," she said, leaning forward and clopping her hooves together. "Vanhoover shall be the sixth great hive of the hegemony. What an impressive way to twist the knife in those blasted princesses' wounds than forcing them to watch from afar as we turn one of their great pony cities into a sprawling and modern hive. It will be like ushering in a new era. An era of the Queen." Chrysalis laughed to herself a little more, then lazily lounged back on her throne. "So, when can we start?"
+
+"Err... your Majesty," one of the royal advisors interjected before Lycitus could respond. "Vanhoover is a massive pony metropolis. The changeling exclaves that lived around it before the war are on the fringes of the city's borders, thoroughly marginalized by its pony populace. We would have to export so many ponies, level so many districts of the city, and then the costs of moving changelings to Vanhoover and rebuilding the city... I don't know if we could reasonably support such an operation."
+
+"Well, you will figure it out," Chrysalis snapped back at him, a harsh frown gripping her features. "Vanhoover will be the next great hive. It WILL be done. There is no room for argument." Then she turned her attention back to Lycitus. "Make it happen.""
+
+Option A: "A sixth great hive will be well worth the cost."
+  - set_country_flag = CHN_chose_vanhoover_delayed_flag
+  - triggers: changelings_paxchrysalia.60
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.60 [triggered by changelings_paxchrysalia.58]
+--------------------------------------------------------------------------------
+Title: "The Vanhoover Race Riots"
+Description: ""Chaos! Anarchy! Just what are you bugs doing in Vanhoover?!"
+
+Chrysalis slammed her hooves down on the table in front of her, forcing the other changelings present to scoot their chairs back a safe distance. In that moment of anger, Lycitus dared to speak up. "The project is proving more... troublesome than we initially predicted," the Wohnungsabteilung executive began. "Someone with loose lips let the word slip that we were planning on deporting the ponies from the city's cultural district and leveling the buildings there to erect proper changeling dwellings, and the news spread around the city like wildfire. Our troops are struggling to contain the riots, and there have been reports of extrajudicial killings of changelings and ponies alike throughout the metropolis. We've had to deploy some additional protection to the changeling communities located on the city's fringes." Then, swallowing hard, he nervously continued. "Your Majesty... this is getting out of hoof. We might be better off canceling the project entirely."
+
+"Better off? Are you stupid?" Chrysalis' wings flitted with rage. "Giving up means admitting defeat. And I will not be defeated in this matter. Vanhoover will become the sixth great hive, because I demand it will be so!""
+
+Option A: "In the name of the Queen, we persevere."
+  - set_country_flag = CHN_vanhoover_colonisation_decision_updated_flag
+  - triggers: changelings_paxchrysalia.61
+
+Option B: "We have to cut our losses, now!"
+  - add_political_power = -150
+  - set_country_flag = CHN_vanhoover_colonisation_decision_cancelled_flag
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.61 [triggered by changelings_paxchrysalia.60]
+--------------------------------------------------------------------------------
+Title: "A Boring Budgeting Meeting"
+Description: ""Thank you, everyling, for attending this urgent 'budgeting' meeting," Lycitus began, looking over the cramped office filled with the officers, industrialists, bureaucrats, and even a few members of the Queen's Guard. "I'm going to cut to the chase right here: Vanhoover is a loss. It is a wasted effort, and there is very little hope that we can succeed in our efforts to colonize it. There are simply too many ponies in the city, and their resistance to our efforts is too intense to continue. Not only that, but it is actively contributing to the growth of resistance cells in the city and the surrounding countryside. I say we content ourselves with what we've accomplished so far and leave it at that."
+
+"But what about the Queen?" one of the officers of the Queen's Guard asked. "This was to be her sixth great hive."
+
+"I would be surprised if our Queen even remembers we were supposed to be doing this," Lycitus said. "She has the attention span of a mayfly, truth be told. And I trust that isn't going to leave this room." A chorus of light chuckles answered him, and Lycitus nodded and raised his hoof. "So, all in favour of quietly shelving the Vanhoover colonization project, say 'aye'.""
+
+Option A: "Aye!"
+  - add_political_power = -150
+  - set_country_flag = CHN_vanhoover_colonisation_decision_cancelled_flag
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.59
+--------------------------------------------------------------------------------
+Title: "The Colonization of Acornage"
+Description: ""Acornage? Of all the possible places, you chose the little hovel of Acornage?"
+
+Queen Chrysalis scowled at the changelings arranged before her, including [CHN_GetJachsRank] Jachs and Generaloberstabsarzt Marsilio. The two Heer officers, as well as changelings from the housing department, took a nervous step back as Chrysalis glowered at them. "It was... determined to be the most feasible candidate," Jachs ventured, daring to explain himself to his furious queen. "Acornage has a large community of changelings already living in it, making up a significant percentage of the population. It's closer to the border as well, and it would be significantly cheaper to build up and turn into a proper changeling hive. It's the most logical choice."
+
+"It's a useless backwater, is what it is!" Chrysalis exclaimed. "Why not one of Equestria's grand cities? Why not Vanhoover or Bales! Even Ponyville would make a better sixth hive than Acornage!"
+
+"Just trust in us, your Majesty," Marsilio pleaded. "We've figured out the logistics, and we've got plans in place. If you trust in us, we can make Acornage the grandest of all the hives in the Hegemony. We will make it the Hegemony's crown jewel, a hive that will outshine all the others. Even Vesalipolis itself." He bowed his head in supplication. "Give us your trust, your Majesty, and some time. And you will not be disappointed."
+
+After what seemed like an eternity, Chrysalis finally sighed and waved her hoof. "Fine, Marsilio. You have my patience and trust... for now. But if you fail to deliver, there will be consequences, and they will not be pleasant." She leaned a little closer, a threatening leer on her face. "Do you understand?""
+
+Option A: "Quite clearly, your Majesty."

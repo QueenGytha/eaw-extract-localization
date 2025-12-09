@@ -1,0 +1,47 @@
+================================================================================
+EVENT CHAIN: sicameon.6
+
+TRIGGERED BY:
+  [EVENT] sicameon.5
+  [EVENT] sicameon.6
+
+Events in chain: sicameon.6, sicameon.5, sicameon.7, sicameon.8, sicameon.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.6
+--------------------------------------------------------------------------------
+Title: "Very Good Reports"
+Description: "Fantasic reports are coming out of the SESC, predicting only good things for the future and causing a boom in short term investment in the country. We are booming!"
+
+Option A: "Money money money!"
+  - add_ideas = SIC_SESC_verygood
+  - remove_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_bad
+  - Grants Idea: "Very Accurate Computational Prediction"
+    Description: ""
+  - triggers: sicameon.5
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.7 [triggered by sicameon.5]
+--------------------------------------------------------------------------------
+Title: "Good Reports"
+Description: "New reports are coming in from the SESC, they predict a period of growth in our economy which is causing us to be favored by international business and gain some new investors."
+
+Option A: "Happy times ahead!"
+  - add_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_verygood
+  - remove_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_bad
+  - Grants Idea: "Accurate Computational Prediction"
+    Description: ""
+  - triggers: sicameon.5
+
+[EVENT sicameon.8 - not found in index]
+
+[EVENT sicameon.9 - not found in index]

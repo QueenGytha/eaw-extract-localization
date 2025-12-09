@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: ABY_liberate_trots_and_canters
+================================================================================
+Name: "Liberate Trots And Canters"
+Description: "The Trots and Canters islands were colonized by Hippogriffia some centuries ago. It has a small indigenous pony population, which is enough of a justification to militarily occupy, or "liberate", the island chain. All we need is a window of opportunity for a swift and secretive overseas operation. Perhaps when the owners of the islands are busy with conflict?"
+
+Prerequisites: (ABY_anti_wingbardianism OR ABY_make_amends_with_wingbardy)
+Cost: 5 days
+
+Effects:
+  - add_manpower = -2500
+  - triggers: abyssinia.110
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.110
+--------------------------------------------------------------------------------
+Title: "Abyssinia Seizes Trots And Canters"
+Description: "The garrison on the isles of Trots and Canters sent an emergency broadcast warning that infiltrators have landed on the island and have attacked buildings used by the military and the government. These attackers were described as Abyssinian cats, meaning this is likely an amphibious special operation conducted by [ABY.GetNameDef]. With no formal state of war between our countries, the troops on the island were left confused on how to act and requested immediate orders. However, it appears the broadcast was intercepted as it arrived with a significant delay, meaning control of the islands has likely already been lost.
+
+[Root.GetLeader] has already been informed and requested to make a decision about how to react to this gross violation of [Root.GetAdjective] sovereignty."
+
+Option A: "This means war!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We don't have time to deal with this right now."
+  - add_political_power = -25

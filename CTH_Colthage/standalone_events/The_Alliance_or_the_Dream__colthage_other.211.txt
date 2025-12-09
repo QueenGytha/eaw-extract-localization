@@ -1,0 +1,79 @@
+================================================================================
+EVENT CHAIN: colthage_other.211
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: colthage_other.211, bat.81, colthage_other.212
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.211
+--------------------------------------------------------------------------------
+Title: "The Alliance or the Dream?"
+Description: "Looking out across the rolling hills of Aurez at his new Zumidian citizens, some part of Zalathel felt he had reached the end of the road of conflict he'd walked for so many years. But he wasn't at the end: merely another crossroads.
+
+"I know what you're thinking, Zal," said Zago, lounging in the grass beside him, "Wouldn't it be better if we could have all of Zonicia? Why do we have to share? Well, if you look at these zebras below us, I think you'll see the answer. They've seen so much war, and if you let them enjoy peace, they'll love you for it."
+
+Zalathel was about to turn to Zasdrubal, expecting his militaristic brother to offer a counterpoint, when a bitter laugh cut through the silence. Looking behind them, the brothers saw Zaphod had caught up with them.
+
+"These zebras had plenty of peace before we came to 'liberate' them. And now we've won. We've 'liberated' millions of them in Zirta and Warzena to toil under our good friends, the Chiropterrans."
+
+The brothers were momentarily dumbstruck. Zago got to his hooves and glared at her.
+
+"We just won the toughest war since the Storm King. Do you have to ruin it, Zaphod?"
+
+Zasdrubal spoke in a low voice: "I think our sister is suggesting we betray our allies. Is that it, Zaphod?"
+
+Zaphod nodded. "I was against this alliance from the start. We've fought with the Chiropterrans. We know what they're like. We know what they're going to do now that they don't have external threats. Now that they can really get to work."
+
+Zalathel remained silent. To betray his one ally, to subject his citizens to yet another terrible war... unthinkable. But to abandon his fellow Zonicians to the Lunarist yoke... also unthinkable.
+
+Zalathel's eye rested on some of the Zumidian farmers below, finally getting a good enough look to see what they were doing. They were removing an unexploded landmine from their fields."
+
+Option A: "We will not betray our closest allies."
+  - triggers: bat.81
+
+Option B: "The Zonician Dream is worth any sacrifice."
+  - set_country_flag = CTH_war_with_bats
+  - set_country_flag = CTH_war_with_bats
+  - triggers: colthage_other.212
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.81 [triggered by bat.81]
+--------------------------------------------------------------------------------
+Title: "The Chiropterran Commonwealth"
+Description: "The North Zebrica War is over. Blood and sweat have been shed in quantities never seen before, as modern armies clashed against each other in a veritable struggle between titans. In the end however, our enemies simply could not face our iron discipline and unshakable faith to the Nightmare. All those who dared oppose us now lay broken, their once proud people now cowed into submission. \n\nWell, most of them. \n\nAll across the newly established Chiropterran Commonwealth, many armed groups have arisen against us. Our forces, overstretched and exhausted after a long campaign, now must deal with constant attacks and harassment by local militias and former enemy personnel, determined to carry out the struggle to the bitter end. Even worse, their defiance is inspiring even more of those within our newly conquered territories to rise against us in open rebellion. Such defiance cannot be allowed to stand any longer; our forces must move quickly if the Commonwealth is to survive the new struggle."
+
+Option A: "The true war has just begun."
+  - add_political_power = 100
+  - add_ideas = BAT_territorial_resistance_1
+  - add_ideas = BAT_integration_issues
+  - set_country_flag = BAT_commonwealth_established
+  - Grants Idea: "Integration Woes"
+    Description: "Our administrative apparatus is now stretched to the breaking point in an effort to keep control of the recently acquired territories. This visible weakness has however breathed new life into dozens of different resistance groups seeking to undermine our authority."
+  - Grants Idea: "Native Resistance - §ROverwhelming§!"
+    Description: "The situation is critical! Roads and bridges are deathtraps and our patrols refuse to operate outside major avenues, leaving resistance groups to operate with impunity. Something must be done to deal with such embarrassment!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.212 [triggered by colthage_other.211]
+--------------------------------------------------------------------------------
+Title: "The Colthaginian Betrayal"
+Description: "Unfortunate news has reached us from our erstwhile allies. The Colthaginians have lodged diplomatic protests against our treatment of the savages in Warzena and Zirta, and have demanded revisions to the Treaty of Trotgourait which we only just concluded.
+
+They have expelled our military advisors, and those advisors inform us that given [CTH.GetLeader]'s previous patterns of behaviour, he intends to escalate the diplomatic crisis into all-out war in order to fulfil his "Pan-Zonician dream."
+
+We have little patience for such diplomatic games, and so have severed diplomatic ties with these unreliable creatures. Lady Commander Lightning Charm and Lord Commander Eternal Eclipse are presently finalising strategic and logistical plans to crush [CTH.GetNameDef], should we wish to punish this insolence."
+
+Option A: "They will regret this."

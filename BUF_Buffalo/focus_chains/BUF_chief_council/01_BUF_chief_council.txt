@@ -1,0 +1,95 @@
+================================================================================
+FOCUS: BUF_chief_council
+================================================================================
+Name: "Chief Council"
+Description: "Elder Greyhorn, Chief Thunderhooves, and Chieftess Strongheart all have different visions of our future. All three love the buffalo people, but they disagree dramatically on what should be done to better the buffalo's lot. We must reconcile their differences and select a single course of action. A Council of Chiefs will be called, to choose our future and decide what must be done."
+
+Prerequisites: None (root focus)
+Cost: 6 days
+
+Effects:
+  - set_country_flag = chief_elections_in_process
+  - triggers: bufstate.15
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.15
+--------------------------------------------------------------------------------
+Title: "The Chief Council"
+Description: "Three greatly respected leaders among our people, Elder Greyhorn, Chief Thunderhooves, and Chieftess Strongheart, have gathered to resolve their differences and choose the future of our tribes. Many other chiefs are in attendance, and the council will decide who shall lead. 
+
+ The Elder is an old buffalo who wishes to regain the ancestral lands of our people. 
+
+ Chief Thunderhooves is the current ruler, and favors a middle-of-the-road approach. After a pie conflict with the ponies of Appleloosa, Thunderhooves signed an accord with the ponies. 
+
+ Chieftess Strongheart is the youngest leader, and has a vision of cooperation between the buffalo and the ponies. She believes that the best path to progress is through friendship."
+
+Option A: "Let's hear them out."
+  - triggers: bufstate.16
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.16 [triggered by bufstate.15]
+--------------------------------------------------------------------------------
+Title: "Elder Greyhorn Speaks"
+Description: "The wizened former chief gazes across the fire at Strongheart and Thunderhooves. He bows his head solemnly, and begins.
+
+"Listen to me, my friends. I wish only well to the buffalo people. And I want all the problems of the buffalo people to disappear at once. And the main problem that we have is, of course, the ponies. They are invading our land, taking over our pastures, growing their pathetic apple trees on our land! Chiefs, the buffalo have had enough of it, let us drive them away from here!""
+
+Option A: "What do you say?"
+  - triggers: bufstate.17
+
+Option B: "He's right, you know."
+  - triggers: bufstate.17
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.17 [triggered by bufstate.16]
+--------------------------------------------------------------------------------
+Title: "Chief Thunderhooves Speaks"
+Description: "Thunderhooves taps his hoof against the ground, deep in thought.
+
+"Thank you, Elder Greyhorn. The Elder has some good points. However, the most reasonable option for us is to not change anything. The life of ours goes well, we can still race through the pastures as we always did. The ponies give us pies in exchange, and they are very good! We shouldn't endanger our way of life again by trying to change things.""
+
+Option A: "Right."
+  - triggers: bufstate.18
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.18 [triggered by bufstate.17]
+--------------------------------------------------------------------------------
+Title: "Chieftess Strongheart Speaks"
+Description: "The young chieftess shakes her head, a frown upon her face.
+
+"I understand your point, Father, Elder Greyhorn. But I don't agree with you. The way you speak about ponies frightens me; they are our friends, not our enemies! We need to work with them closer, side by side. There are so many things that they can teach us. If we continue to hate them, or ignore them, the buffalo people will be outclassed by any standard by all other developed nations.""
+
+Option A: "She has a point."
+  - triggers: bufstate.19
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.19 [triggered by bufstate.18]
+--------------------------------------------------------------------------------
+Title: "The Elected Chief"
+Description: "Let us elect the new chief then."
+
+Option A: "Support the Elder."
+  - set_country_flag = support_chief_greyhorn
+  - triggers: bufstate.20
+
+Option B: "Support Thunderhooves."
+  - set_country_flag = support_chief_thunderhooves
+  - triggers: bufstate.20
+
+Option C: "Support Strongheart."
+  - set_country_flag = support_chief_strongheart
+  - triggers: bufstate.20
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.20 [triggered by bufstate.19]
+--------------------------------------------------------------------------------
+Title: [bufstate.20.t - not found]
+Description (variant 1): "The young daughter of Chief Thunderhoooves, Strongheart, was elected by the Chief Council today. With her Equestria-philic sentiment, she will surely bring peace and harmony to the [BUF.GetName]. It is time for the younger generation to break the stagnation of the past, and move forward to bring the [BUF.GetName] into the second millennium!"
+Description (variant 2): "The wise chief who ruled the buffaloes for more than a decade, Chief Thunderhooves, was elected by the Chief Council again. He does not like ponies very much, but he doesn't hate them, and since the ponies agreed to share pies with the buffalo, his heart has softened. Hence, most likely, the political course of the [BUF.GetName] will not noticeably change."
+Description (variant 3): "Elder Greyhorn was elected by the Chief Council today. He ruled over the [BUF.GetName] before Thunderhooves and before Appleloosian ponies started expanding their orchards. He has been angered by the ponies' behaviour for many years, and after years of buffalo lands shrinking, he has come to hate them. The relationship between [EQS.GetName] and [BUF.GetName] may worsen now that he has taken the lead. However, the decisions of the Council of Chiefs are final."
+
+Option A: "The future is now!"
+
+Option B: "We are content with what we have."
+
+Option C: "We must retake the lands stolen from us!"

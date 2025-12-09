@@ -1,0 +1,82 @@
+================================================================================
+EVENT CHAIN: sicameon.97
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: sicameon.97, sicameon.92, sicameon.93, sicameon.94, sicameon.95
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.97
+--------------------------------------------------------------------------------
+Title: "The Swordfish Caught"
+Description: "The hours snaked by watching the harbors for Don Espadarte. Two days...three days...and today, we got what we came for. Dolled-up in a dress, trying to board a ship to Wingbardy with three bars of gold to escape his fate. But we got him. He is currently enjoying a prison cell, with only the barest necessities while we prepare to transport him back to Midoria for his trial. He won't escape the net this time."
+
+Option A: "Finally!"
+  - clr_country_flag = don_is_in_stripes
+  - triggers: sicameon.92
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.92 [triggered by sicameon.92]
+--------------------------------------------------------------------------------
+Title: "The Scoundrel's Fate"
+Description: "The courthouse has been packed with spectators as the griffon that sook to destroy the light of democracy in Griffonia is led in chains. Don Espadarte is guilty, and everygriff knows that. The trial is a mere formality, serving to read out the accusations that the Swordfish faces. Murder, theft, bribery and piracy. All with stacks of evidence larger than any one griffon. And yet, there's still verbal fights. Fights as to what penalty he should face when he is sentenced. \n\nSome have advocated for locking him in the deepest, darkest gaol as far away from Midoria as possible and throwing away the key to show ourselves as bigger people, that we will not take lives. Other have advocated for the "Return to Sycaecia", which, while it would require us to change the laws to permit this over hanging, could certainly be done with the tribunes and parrators chomping at the bit to secure reelection.\n\nOf course, there are also some very angry griffons outside the courthouse that have offered to provide their own brand of punishment, the less details said about said punishment, the better. Officially, he would have committed suicide, and the corpse cremated and consigned to an unknown place."
+
+Option A: "Let him rot in prison."
+  - triggers: sicameon.93
+
+Option B: "We shall return him to Sycaecia."
+  - triggers: sicameon.94
+
+Option C: "He deserves nothing but pain and suffering."
+  - triggers: sicameon.95
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.93 [triggered by sicameon.92]
+--------------------------------------------------------------------------------
+Title: "Madness Behind The Bars"
+Description: "It started with the screams when he was thrown into the hole near Rocá Leon. The guards had their orders, of course, and stayed put, no matter what he screamed at them. Then, someone, and we don't know who, threw a blade down the hole. Though, one should note, the screams got more...interesting after that. Some of the guards that aren't in an asylum right now said that he ranted about him being a plaything for higher powers and that a whole new continent lies beyond the ocean.\n\nIn any case, he now suffers mentally. He suffers just as his countless victims did."
+
+Option A: "Justice is bitter for the guilty."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.94 [triggered by sicameon.92]
+--------------------------------------------------------------------------------
+Title: "A Sinking Swordfish"
+Description: "The metal 'coffin' is specially made for the Journey to Sycaecia. Made to measure that is. The convict is usually placed into the coffin prior to the procedure and then shut in with thick bolts. The last rites for a griffon subjected to this are administered at this time before it is thrown into the sea.\n\nToday, Don Espadarte was executed this way, specifically brought back for this one-time use only. The scoundrel that had ruined so many lives, got a fitting end. Unfortunately for him, this swordfish couldn't swim. Then again, shackling a mass of iron to anyone tends to impede most floatation attempts"
+
+Option A: "The sea claims its own."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.95 [triggered by sicameon.92]
+--------------------------------------------------------------------------------
+Title: "Echoes Of Agony"
+Description: ""It is done. He got what he deserved."\n- Anonymous note delivered to [Root.GetLeader]\n\nCoincidentally, the corpse of Don Espadarte was found today in a couple of trash cans, after an anonymous phone call had pointed us to the place. Glass bottlenecks were found at the scene, along with a chain. However, no one was at the scene when we arrived. The injuries on the body show that these were clearly self-inflicted with no one around. As such, we have concluded that the death of Don Espadarte was a death by misadventure."
+
+Option A: "Good riddance."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05

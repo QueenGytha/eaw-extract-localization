@@ -1,0 +1,94 @@
+================================================================================
+EVENT CHAIN: griffonian.10
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: ANG_decisions.txt
+  [DECISION] ANG_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: ANG_decisions.txt
+  [DECISION] FROM FROM
+           from: ANG_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: BRZ_decisions.txt
+  [DECISION] BRZ_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: BRZ_decisions.txt
+  [DECISION] FROM FROM
+           from: BRZ_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: FEA_decisions.txt
+  [DECISION] FEA_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: FEA_decisions.txt
+  [DECISION] FROM FROM
+           from: FEA_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: KAT_decisions.txt
+  [DECISION] KAT_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: KAT_decisions.txt
+  [DECISION] FROM FROM
+           from: KAT_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: PYT_decisions.txt
+  [DECISION] PYT_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: PYT_decisions.txt
+  [DECISION] FROM FROM
+           from: PYT_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: ROU_decisions.txt
+  [DECISION] ROU_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: ROU_decisions.txt
+  [DECISION] FROM FROM
+           from: ROU_decisions.txt
+  [DECISION] STW_ties_with_other_nations_desc_cat "International Diplomacy"
+           from: STW_decisions.txt
+  [DECISION] STW_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: STW_decisions.txt
+  [DECISION] FROM FROM
+           from: STW_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: YAL_decisions.txt
+  [DECISION] YAL_alliance "Propose An Alliance To [From.GetNameDef]"
+           from: YAL_decisions.txt
+  [DECISION] FROM FROM
+           from: YAL_decisions.txt
+
+Events in chain: griffonian.10, griffonian.11, griffonian.12
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.10
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Proposes Alliance"
+Description: "An envoy has arrived from the now-independent nation of the [From.GetName]. They are proposing a defensive alliance against the resurgent Empire and its illegitimate regent, [GRI.GetLeader]. Divided and alone, the Empire can destroy us one by one, but united we may stand a chance against the might of the Reichsarmee. We would guarantee each other's newly gained independence until the threat of the Empire has been dealt with."
+
+Option A: "The envoy is right. We accept."
+  - triggers: griffonian.11
+
+Option B: "We cannot trust them."
+  - triggers: griffonian.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.11 [triggered by griffonian.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Alliance"
+Description: "Our envoy has returned from [From.Capital.GetName] with a smile on her face, for the [From.GetName] has accepted our proposal for a defensive alliance and have formally guaranteed our independence, promising to come to our aid if we are attacked. We shall do the same for them in return, so we may face the might of the Empire together."
+
+Option A: "United we stand!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.12 [triggered by griffonian.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Alliance"
+Description: "Our envoy has returned from [From.Capital.GetName] with a frown on her face, for the [From.GetName] has refused our proposal for a defensive alliance and have not agreed to formally guarantee our independence, leaving us to face the threat of the Empire on our own. We will therefore not come to their aid either. It remains to be seen if this stubborn foolishness will bring doom for both of us."
+
+Option A: "Unfortunate."
+  - add_political_power = -25

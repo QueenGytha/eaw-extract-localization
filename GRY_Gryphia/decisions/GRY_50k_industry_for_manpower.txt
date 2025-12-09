@@ -1,0 +1,60 @@
+================================================================================
+DECISION: GRY_50k_industry_for_manpower
+================================================================================
+Name: "Offer 50,000 Soldiers"
+
+Grants Ideas:
+  - Grants Idea: "Significant Industrial Assistance"
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - gryphianhost.254
+  - gryphianhost.258
+  - gryphianhost.256
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.254
+--------------------------------------------------------------------------------
+Title: "Border March Requires Industrial Development"
+Description: "The administrator of the Reichskommissariat Kosakenland has sent us an appeal today, offering an extravagant amount of capable griffons to serve in our armed forces, in exchange for assistance in building up their meager industrial base. However, is the development of the Reichskommissariat in our current interest?"
+
+Option A: "This is acceptable."
+  - add_manpower = 50000
+  - add_timed_idea
+  - Grants Idea: "Significant Industrial Assistance"
+  - triggers: gryphianhost.258
+
+Option B: "There are more pressing concerns."
+  - triggers: gryphianhost.256
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.258 [triggered by gryphianhost.254]
+--------------------------------------------------------------------------------
+Title: "Industrial Support Received!"
+Description: "Positive news has arrived today, as the Lord Protector has seen fit to invest heavily in the development of our province. As such, the lands of Gryphia will become industrialised at an astounding rate."
+
+Option A: "We are very grateful."
+  - add_manpower = -50000
+  - add_timed_idea
+  - Grants Idea: "Significant Industrial Assistance"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.256 [triggered by gryphianhost.254]
+--------------------------------------------------------------------------------
+Title: "Request Rejected!"
+Description: "To our dismay, the Lord Protector has declined to divert some of the Empire's industry towards our province. He states that for the present time, every factory is required for the war effort and that we should develop on our own."
+
+Option A: "Let them come. They will fail."
+

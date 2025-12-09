@@ -1,0 +1,171 @@
+================================================================================
+EVENT CHAIN: gryps.13
+
+TRIGGERED BY:
+  [EVENT] gryps.9
+  [EVENT] gryps.13
+
+Events in chain: gryps.13, gryps.18, gryps.48, gryps.49, gryps.50, gryps.51, gryps.19, gryps.20, gryps.52, gryps.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.13
+--------------------------------------------------------------------------------
+Title: "The Double-Booking"
+Description: "Disaster! The Order of Opinicus and the Gryps-Süd GmbH are currently fighting both our forces and each other in the streets as they fight for control over the nation. The chaos is complete and all our options are already exhausted. All we can do is watch as Gryphus burns."
+
+Option A: "All our efforts for nothing..."
+  - add_political_power = -150
+  - triggers: gryps.18
+
+--------------------------------------------------------------------------------
+EVENT: gryps.18 [triggered by gryps.13]
+--------------------------------------------------------------------------------
+Title: "Assault on the Gryps-Süd GmbH Headquarters"
+Description: "The Gryps-Süd GmbH headquarters is by far one of the most luxurious buildings in the city. Today, however, this massive, opulent building is under siege. Mercenaries and Company Security are fighting fiercely to stop the knights of the Order of Opinicus, who are converging on the building to "purge" it. Regular authority has already collapsed, now these two fight it out over who will rule Gryphus."
+
+Option A: "The Company holds out."
+  - add_stability = -0.01
+  - triggers: gryps.48
+
+Option B: "The Headquarters are destroyed."
+  - add_stability = -0.01
+  - triggers: gryps.48
+
+--------------------------------------------------------------------------------
+EVENT: gryps.48 [triggered by gryps.18]
+--------------------------------------------------------------------------------
+Title: "Battle for the Riaportu Docks"
+Description: "Riaportu is in flames. The remnants of the Council has thrown in with the Company, and currently Company Security is clashing with the Order of Opinincus over control of the docks. The Company has access to immense resources overseas, and this includes mercenaries. If the docks can hold, fresh reinforcements can be brought in and help turn the tide. The Order's forces are attacking relentlessly though, determined to choke their adversaries' access point."
+
+Option A: "Company Security holds the line!"
+  - add_stability = -0.01
+  - triggers: gryps.49
+
+Option B: "Pier by Pier, the Order purges the docks."
+  - add_stability = -0.01
+  - triggers: gryps.49
+
+--------------------------------------------------------------------------------
+EVENT: gryps.49 [triggered by gryps.48]
+--------------------------------------------------------------------------------
+Title: "Close-quarters Combat reported in City Centre"
+Description: "The civil war is only growing in intensity. The great city plaza of Riaportu runs red with blood as across and around it, the Company and Order are locked in a fierce battle to rule the City Centre along with the Railways and Radio stations. Ammunition is running low and Close-quarters fighting has taken the place of gunfire."
+
+Option A: "Through grit and grim determination, the Company triumphs!"
+  - add_stability = -0.01
+  - triggers: gryps.50
+
+Option B: "None can challenge the Order in the clash of steel!"
+  - add_stability = -0.01
+  - triggers: gryps.50
+
+--------------------------------------------------------------------------------
+EVENT: gryps.50 [triggered by gryps.49]
+--------------------------------------------------------------------------------
+Title: "Skirmishes for the Suburbs"
+Description: "Even the outskirts of the city is not safe from the brutal fighting, as columns of Order reinforcements have been waylaid by Company mercenaries, who fight to block their path into the city. Resistance is stiff, and yet the Order has been pushing on, determined to break through to the city."
+
+Option A: "Bit by bit, the Company grinds their enemies down."
+  - add_stability = -0.01
+  - triggers: gryps.51
+
+Option B: "The Order Prevails and reaches the city."
+  - add_stability = -0.01
+  - triggers: gryps.51
+
+--------------------------------------------------------------------------------
+EVENT: gryps.51 [triggered by gryps.50]
+--------------------------------------------------------------------------------
+Title: "The Aftermath of the Fighting"
+Description: "In the chaos of the fighting throughout Riaportu, no one noticed the third actor entering the fight before they were already all over both sides. A massive uprising of locals and socialist revolutionaries exploded throughout the city as the night slowly fell.
+
+As dawn rose, thousands lay dead, entire streets packed with corpses, and the socialist uprising was quashed. In the ruins of Riaportu, the survivors now look out from hiding, trying to find out who the winners are."
+
+Option A: "The Company has finally secured its assets."
+  - remove_ideas = GRU_knightly_orders
+  - remove_ideas = GRU_knightly_orders_powers_strenghtened
+  - remove_ideas = GRU_knightly_orders_enforce_worship
+  - set_country_flag = GRU_company_intervention
+  - triggers: gryps.19
+
+Option B: "The Order is triumphant!"
+  - remove_ideas = GRU_southcont_company
+  - remove_ideas = GRU_southcont_company_stronger
+  - remove_ideas = GRU_southcont_company_weakened
+  - set_country_flag = GRU_knights_killed_company
+  - set_country_flag = GRU_knights_takeover
+  - triggers: gryps.20
+
+Option C: "There are no victors today, only death."
+  - triggers: gryps.52
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.19 [triggered by gryps.19]
+--------------------------------------------------------------------------------
+Title: "The Corporate State"
+Description: "The Gryps-Süd GmbH has come out with a public statement after the chaotic events of last month, stating that they from now on will handle:\n\n"...Domestic and International Security, Entitlement programs and Public Relations. All complaints can be directed to the Public Affairs office in Riaportu between 12:00 and 14:00. The Board wishes to assure the nation that the Gryps-Süd GmbH will continue to provide top-class services in line with the demands of a modern market, and that it will continue to develop the region to make it world-leading within..."\n\nAlong with this statement, the Company has rapidly moved to secure its powerbase. Already, Gryphus is rapidly mutating to become something completely new; a privately owned state."
+
+Option A: "Capitalism and Progress."
+  - set_country_flag = GRU_company
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.20 [triggered by gryps.20]
+--------------------------------------------------------------------------------
+Title: "The Order State"
+Description: "Gryphus is silent tonight. A Streitzeit has been declared by the Order: a form of martial law in the face of grave danger and general chaos. Throughout the streets of every town, white-clothed and heavily armed knights are moving, enforcing the curfew with whatever means necessary and severely punishing any who dared to cause disorder. In Riaportu, the Grandmaster and Privy Council are currently convening to decide on what the future is to hold for the order.\n\nAfter many hours, near midnight, the path was finally laid out: Gryphus is to be purged of everything that can threaten the Order's sacred mission, be it the Company, the indigenes or the Free Towns. All shall bow before the order, and finally it shall rise to be able to carry out its sacred duty."
+
+Option A: "The Gods will it!"
+  - set_country_flag = GRU_order
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.52 [triggered by gryps.51]
+--------------------------------------------------------------------------------
+Title: "The Camafeu Declaration"
+Description: "Arise, Gryphus! Arise from your hiding and your enslavement! The murderous Order and the gold-mad Company has been allowed to run wild for too long, and nothing will ever be good enough for them! The council tried to appease them yet all they reaped for it was treason! So rise and fight! The last battle for Gryphus has come and if we fail today nothing awaits us but chains and whips!"
+
+Option A: "We are ready to die, but we will never be slaves!"
+  - add_ideas = GRU_knightly_orders
+  - add_ideas = GRU_southcont_company
+  - add_ideas = GRU_towns_increased_autonomy
+  - add_ideas = GRU_multilingualism
+  - start_civil_war
+  - Grants Idea: "The Military Order of Opinicus"
+    Description: "The Militärorden der Brüder vom Herzlandisch Haus der Heiligen Opinicus, simply called the Order of Opinicus by most, is a brotherhood of knights established by Emperor Grover II during his military campaigns in the Riverlands. They were given the sacrosanct task of guarding the southern border of the Empire against pony scum, and have loyally fulfilled their duty ever since. However, the leaders of the order have grown increasingly tired of merely sitting in place and think they should go on the offensive. Unfortunately for them, the Gryphussian government would never allow them to do such a thing.
+
+Unless they get rid of the government and assume direct control over the nation, that is..."
+  - Grants Idea: "Multilingualism Encouraged"
+  - Grants Idea: "The Gryphus Southern Continent Company"
+    Description: "The Gryphusische Südkontinent-Gesellschaft/Gryps-Süd GmbH, otherwise known as "La Compañía Continental del sur de Gryphus" is a trade company founded centuries ago in Queruscos by local merchants. Emperor Grover III granted them an Imperial charter in 874 that gave them full rights to all commerce in the Gryphus sea. While they have retained their Griffish title as an homage to their Herzlander patron, they no longer have any overlord to keep them in check and have exploited southern markets without anyone to stop them. They profited greatly from exporting Prywhenian rice and were blamed by some to have caused the famine that followed. This only served to add to their reputation as greedy and ruthless merchants who placed profit above all else."
+  - Grants Idea: "Increased Regional Autonomy"
+  - triggers: gryps.100
+
+--------------------------------------------------------------------------------
+EVENT: gryps.100 [triggered by gryps.52]
+--------------------------------------------------------------------------------
+Title: "The Uneasy Alliance"
+Description: "As communists try to overthrow our government, we must put our differences aside to crush their revolt. But still in the backrooms the power struggles continue, and one faction will come out ahead once this is all over. Which will it be?"
+
+Option A: "The council."
+  - set_country_flag = GRU_council_survived
+
+Option B: "The company."
+  - set_country_flag = GRU_company_intervention
+
+Option C: "The order."
+  - set_country_flag = GRU_knights_takeover

@@ -1,0 +1,184 @@
+================================================================================
+FOCUS: WNG_the_gacerbo_law
+================================================================================
+Name: "The Gacerbo Law"
+Description: "Beakolini has achieved several of his goals, but the parliament keeps stymying his efforts. To counter this, he has motioned for a parliamentary reform, one that will tip the balance of the scales permanently in the PNF's favour. It is a real shame for the honourable opposition politicians that they will be powerless to stop it once the king gives his approval."
+
+Prerequisites: WNG_legitimise_the_blackwings
+Cost: 8 days
+
+Effects:
+  - remove_ideas = WNG_political_deadlock
+  - triggers: wingbardy.38
+  - triggers: wingbardy.38
+  - triggers: wingbardy.39
+  - triggers: wingbardy.40
+  - triggers: wingbardy.39
+  - triggers: wingbardy.41
+  - triggers: wingbardy.48
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.38
+--------------------------------------------------------------------------------
+Title: "The Gacerbo Law"
+Description: "Initially created by a PNF economist named Giacomo Gacerbo, the Gacerbo Law is a proposal for a parliamentary reform aimed at the proportions of deputies each party will gain in elections.
+
+The law would grant the party got the largest share of the votes, provided that they had at least twenty-five percent of them, two-thirds the seats in the Chamber of Deputies.
+
+The PNF and its allies have stressed that this is the only way to end the political deadlock that has plagued Wingbardy since the Falcor War. By granting the most popular party a majority reforms needed to improve the economic and welfare situation of the common Wingbardian can be forced through without the standard opposition and petty infighting that has caused the dire situation the country had found itself in.
+
+Opponents of the law however see this as nothing short of a power-grab by Beakolini and the PNF and proof that Beakolini is not at all interested in bipartisan politics or compromise. However, there are murmurings in the chamber that Beakolini does have a point and the current political situation is unfixable without a radical solution.
+
+Regardless the PNF will have a lot of work to do to ensure that the majority of Deputies will vote in favour of the law."
+
+Option A: "Let us hope it goes through without a hitch."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.38
+--------------------------------------------------------------------------------
+Title: "The Gacerbo Law"
+Description: "Initially created by a PNF economist named Giacomo Gacerbo, the Gacerbo Law is a proposal for a parliamentary reform aimed at the proportions of deputies each party will gain in elections.\n\nThe law would grant the party got the largest share of the votes, provided that they had at least twenty-five percent of them, two-thirds the seats in the Chamber of Deputies.\n\nThe PNF and its allies have stressed that this is the only way to end the political deadlock that has plagued Wingbardy since the Falcor War. By granting the most popular party a majority reforms needed to improve the economic and welfare situation of the common Wingbardian can be forced through without the standard opposition and petty infighting that has caused the dire situation the country had found itself in.\n\nOpponents of the law however see this as nothing short of a power-grab by Beakolini and the PNF and proof that Beakolini is not at all interested in bipartisan politics or compromise. However, there are murmurings in the chamber that Beakolini does have a point and the current political situation is unfixable without a radical solution.\n\nRegardless the PNF will have a lot of work to do to ensure that the majority of Deputies will vote in favour of the law."
+
+Option A: "Let us hope it goes through without a hitch."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.39
+--------------------------------------------------------------------------------
+Title: "The Early Election"
+Description: "The polls were once again opened to all Wingbardians today, for the recent passing of the Gacerbo Law has mandated a new early election to reshuffle and reorganize the parliament. And just as hoped, the PNF got a vast majority of votes compared to the rest of the parties, securing their two-thirds majority we needed in deputies. The results in some states were seriously questioned due to rumors of voter intimidation, electoral fraud and other such acts by Blackwing members, but nevertheless they have now been generally accepted and the PNF given their rightful seats as mandated by the Gacerbo Law. We now have our safe majority in the Chamber of Deputies, and our great Duce Beakolini finally has the ability to fully carry out his goals for the future of Wingbardy."
+
+Option A: "Just as Planned."
+  - remove_ideas = WNG_political_deadlock
+  - triggers: wingbardy.44
+  - triggers: wingbardy.45
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.44 [triggered by wingbardy.39]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti Speaks Out Against Fascism"
+Description: "Trouble against the PNF has risen in the parliament once again, as Giacomo Gatteotti, leader of the PSU party has made yet another speech denouncing both Beakolini's leadership and fascism as a whole in Wingbardy. Having long been the head of the Partito Socialista Unitario, he has ardently stood against the new Prime Minister since his first day in office, constantly pushing for the griffons of parliament to unite against him and the PNF. It seems that a large part of our opposition agreed with his rousing moment, and the griffon is proving to be a real thorn in our side. Beakolini has already expressed his displeasure at the constant attempts to undermine him."
+
+Option A: "Who will rid me of these communists?"
+  - add_political_power = -15
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.45 [triggered by wingbardy.44]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti Disappears"
+Description: "Shocking news has spread across Wingbardy as of late, for Giacomo Gatteotti, head of the PSU has mysteriously disappeared. While his whereabouts are unknown at the moment, witnesses say that they saw the socialist leader being bundled into a car by masked attackers. The search for him continues, yet many are already fearing that it is too late. It seems that the blame for the attack is being put mostly onto the local Blackwings, which have long had a violent history with such incidents. Both the local police and PSU members have cooperated in locating the missing politician."
+
+Option A: "This isn't what I meant!"
+  - add_stability = -0.02
+  - triggers: wingbardy.46
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.46 [triggered by wingbardy.45]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti's Body Found"
+Description: "The worst fears of many came true a few days ago, as the body of Giacomo Gatteotti was finally found, hidden deep in the Warthog Jungle. A later autopsy by medical experts found that he had been stabbed no less than seven times by his assailants. Many in the PSU and beyond are in mourning, as Giacomo was a generally well-liked figure among the liberals and socialists for his moderate policies. While the party itself has fractured some and brought more into the PNF, the vast majority are already directing their anger at the government for letting this happen, as well as fanning the suspicion of Blackwing involvement."
+
+Option A: "I swear, I had nothing to do with this!"
+  - add_stability = -0.02
+  - triggers: wingbardy.47
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.47 [triggered by wingbardy.46]
+--------------------------------------------------------------------------------
+Title: "Fascists Arrested over Gatteotti's Murder"
+Description: "The griffons behind the murder of Giacomo Gatteotti have finally been caught, as the police have apprehended five individuals who were in relation to the crime. The evidence against them at this point is overwhelming, and many legal experts are already guaranteeing it to be an open-and-shut case. In a turn to the worse for the PNF and Beakolini, though, one of the alleged murderers is known and prominent Blackwing officer. Rumors are already spreading of Beakolini's possible involvement of the murder due to Gatteotti's known opposition to his government.
+
+Two options have been put forward by our officials. The first is to save face and let the trial go ahead. While it would undoubtedly hurt the reputation and popularity of the PNF as a whole, Beakolini's innocence in the case would be proved and the government itself could get off scotch-free. The other option is to use our connections to get them off the hook. Our party wouldn't take the hit that an actual conviction could bring, but it would only increase suspicions of Beakolini's involvement and erode trust in the government."
+
+Option A: "Beakolini is innocent. The trial should go ahead."
+  - add_political_power = -25
+
+Option B: "Pull strings to get them off without charge."
+  - add_political_power = -50
+  - add_stability = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.40
+--------------------------------------------------------------------------------
+Title: "The Gacerbo Law Passes"
+Description: "After many hours of debate and final desperate efforts from opponents to stall the vote, the Chamber of Deputies has finally passed the Gacerbo Law. The bill will be officially signed into law tomorrow and elections will be scheduled to occur after a month.
+
+Beakolini is reported to be pleased by the law and gave a passionate speech about how the law will restore confidence in democracy to all Wingbardians and that the days of an inadequate government failing to resolve the nation's many issues are long behind them.
+
+Opponents however left the chamber in solemn silence and have reported the passing of the bill to be the death of democracy."
+
+Option A: "In just one month Wingbardy will be Beakolini's."
+  - set_country_flag = WNG_gacerbo_law
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.39
+--------------------------------------------------------------------------------
+Title: "The Early Election"
+Description: "The polls were once again opened to all Wingbardians today, for the recent passing of the Gacerbo Law has mandated a new early election to reshuffle and reorganize the parliament. And just as hoped, the PNF got a vast majority of votes compared to the rest of the parties, securing their two-thirds majority we needed in deputies. The results in some states were seriously questioned due to rumors of voter intimidation, electoral fraud and other such acts by Blackwing members, but nevertheless they have now been generally accepted and the PNF given their rightful seats as mandated by the Gacerbo Law. We now have our safe majority in the Chamber of Deputies, and our great Duce Beakolini finally has the ability to fully carry out his goals for the future of Wingbardy."
+
+Option A: "Just as Planned."
+  - remove_ideas = WNG_political_deadlock
+  - triggers: wingbardy.44
+  - triggers: wingbardy.45
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.44 [triggered by wingbardy.39]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti Speaks Out Against Fascism"
+Description: "Trouble against the PNF has risen in the parliament once again, as Giacomo Gatteotti, leader of the PSU party has made yet another speech denouncing both Beakolini's leadership and fascism as a whole in Wingbardy. Having long been the head of the Partito Socialista Unitario, he has ardently stood against the new Prime Minister since his first day in office, constantly pushing for the griffons of parliament to unite against him and the PNF. It seems that a large part of our opposition agreed with his rousing moment, and the griffon is proving to be a real thorn in our side. Beakolini has already expressed his displeasure at the constant attempts to undermine him."
+
+Option A: "Who will rid me of these communists?"
+  - add_political_power = -15
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.45 [triggered by wingbardy.44]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti Disappears"
+Description: "Shocking news has spread across Wingbardy as of late, for Giacomo Gatteotti, head of the PSU has mysteriously disappeared. While his whereabouts are unknown at the moment, witnesses say that they saw the socialist leader being bundled into a car by masked attackers. The search for him continues, yet many are already fearing that it is too late. It seems that the blame for the attack is being put mostly onto the local Blackwings, which have long had a violent history with such incidents. Both the local police and PSU members have cooperated in locating the missing politician."
+
+Option A: "This isn't what I meant!"
+  - add_stability = -0.02
+  - triggers: wingbardy.46
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.46 [triggered by wingbardy.45]
+--------------------------------------------------------------------------------
+Title: "Giacomo Gatteotti's Body Found"
+Description: "The worst fears of many came true a few days ago, as the body of Giacomo Gatteotti was finally found, hidden deep in the Warthog Jungle. A later autopsy by medical experts found that he had been stabbed no less than seven times by his assailants. Many in the PSU and beyond are in mourning, as Giacomo was a generally well-liked figure among the liberals and socialists for his moderate policies. While the party itself has fractured some and brought more into the PNF, the vast majority are already directing their anger at the government for letting this happen, as well as fanning the suspicion of Blackwing involvement."
+
+Option A: "I swear, I had nothing to do with this!"
+  - add_stability = -0.02
+  - triggers: wingbardy.47
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.47 [triggered by wingbardy.46]
+--------------------------------------------------------------------------------
+Title: "Fascists Arrested over Gatteotti's Murder"
+Description: "The griffons behind the murder of Giacomo Gatteotti have finally been caught, as the police have apprehended five individuals who were in relation to the crime. The evidence against them at this point is overwhelming, and many legal experts are already guaranteeing it to be an open-and-shut case. In a turn to the worse for the PNF and Beakolini, though, one of the alleged murderers is known and prominent Blackwing officer. Rumors are already spreading of Beakolini's possible involvement of the murder due to Gatteotti's known opposition to his government.\n\nTwo options have been put forward by our officials. The first is to save face and let the trial go ahead. While it would undoubtedly hurt the reputation and popularity of the PNF as a whole, Beakolini's innocence in the case would be proved and the government itself could get off scotch-free. The other option is to use our connections to get them off the hook. Our party wouldn't take the hit that an actual conviction could bring, but it would only increase suspicions of Beakolini's involvement and erode trust in the government."
+
+Option A: "Beakolini is innocent. The trial should go ahead."
+  - add_political_power = -25
+
+Option B: "Pull strings to get them off without charge."
+  - add_political_power = -50
+  - add_stability = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.41
+--------------------------------------------------------------------------------
+Title: "The Gacerbo Law Fails"
+Description: "A major setback occurred yesterday as the Gacerbo Law failed to pass through the Chamber of Deputies. The vote was tight, but without a majority of support from the Deputies the bill was doomed to fail. Its defeat was a clear signal to Beakolini and the Fascists that their plans to secure an absolute majority legally have failed and their efforts will continue to be hampered by the liberal and socialist opposition.
+
+Having failed in installing their dictatorship peacefully, alternative options would now have to be considered to ensure Beakolini's dream of a fascist Wingbardy..."
+
+Option A: "Curses!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.48
+--------------------------------------------------------------------------------
+Title: "A New Plan"
+Description: "The failure of the Gacerbo Law to pass have been a devastating blow to our efforts in Wingbardy. Without it, the parliament will continue to delay and hinder Beakolini in pushing forward his plans. Now that our motion to achieve full dominance in Wingbardian politics has failed, it is clear that our only option left is to take much more drastic measures.
+
+Plans are already being drawn up for a coup of the current government. Though it is unfortunate, acting against the king and those that oppose Beakolini is not only necessary to advance our interests, it is necessary for the future of Wingbardy itself. The Blackwings, the PNF and the rest of those loyal to fascism are already preparing for what must be done."
+
+Option A: "Let's hope Plan B goes well."
+  - set_country_flag = WNG_fascist_coup_plan

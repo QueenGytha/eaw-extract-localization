@@ -1,0 +1,48 @@
+================================================================================
+EVENT CHAIN: aquileia.100
+
+TRIGGERED BY:
+  [DECISION] JER_revolution_JRR_category "The Revolution in Westkeep"
+           from: JRR_decisions.txt
+  [DECISION] JER_revolution_JRR_category "The Revolution in Westkeep"
+           from: JRR_decisions.txt
+  [DECISION] JER_JRR_mon_dirt_on_colette "Smear Campaigns"
+           from: JRR_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: JRR_decisions.txt
+  [DECISION] JER_JRR_mon_dirt_on_colette_lar "Smear Campaigns"
+           from: JRR_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: JRR_decisions.txt
+
+Events in chain: aquileia.100, aquileia.102, aquileia.103
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.100
+--------------------------------------------------------------------------------
+Title: "The Letter"
+Description: "With the Marquise's efforts to gain support in full swing, she recieves a letter from an unnamed source within the MPA claiming to provide credible evidence to the Colonel's cooperation with known gangs and revolutionaries, with pictures and letter too prove it! Whether or not these are all true, the Marquise begins to write a letter to her relative the King, requesting as much support as he can muster, "just in case"."
+
+Option A: ""We must be united against them, for out nation and family...""
+  - triggers: aquileia.102
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.102 [triggered by aquileia.100]
+--------------------------------------------------------------------------------
+Title: "The Marquise's Letter"
+Description: "The King has received a shocking letter today from the Marquise of Westkeep regarding the leader of the march there, Colonel Colette. She writes that she has evidence that Colette has been conspiring with known thugs and revolutionaries to bring down the royal government in the area.
+
+While the King of course believes in the support of the MPA and that no revolutionary would dare to infiltrate at such a high level, he is convinced to send support to the Marquise regardless."
+
+Option A: "Are we being played..?"
+  - triggers: aquileia.103
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.103 [triggered by aquileia.102]
+--------------------------------------------------------------------------------
+Title: "The King's Favour"
+Description: "Glorious news! The King has seen it fit to beseech us with aid in our cause against the corrupt Colette and her revolutionary thugs. We should make preparations..."
+
+Option A: "Are we being played..?"
+  - add_manpower = 2500

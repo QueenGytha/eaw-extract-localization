@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: GRI_joint_industrial_development
+================================================================================
+Name: "Joint Industrial Exchange Program"
+Description: "The managers of our arms companies have proposed a program where they set up a branch in the Changeling Lands while they do the same in ours. Thus we could learn from each other and exchange industrial production methods and economic expertise. [Root.GetLeader] has approved their proposal and is now preparing to present it to Queen Chrysalis."
+
+Prerequisites: GRI_joint_wargames AND GRI_auxiliary_engineer_corps
+Cost: 7 days
+
+Effects:
+  - triggers: imperial.111
+
+--------------------------------------------------------------------------------
+EVENT: imperial.111
+--------------------------------------------------------------------------------
+Title: "The Joint Industrial-Exchange Program"
+Description: "The leaders of Imperial arms companies have made a proposition to [GRI.GetLeader], who has now sent this proposition to us. It is about an industrial program where our own arms companies exchange their production methods and practices with the griffon ones and adopt them if they prove to be superior.
+
+They claim this would be mutually beneficial and would allow for the expansion of our military production, but would also mean giving away any secrets we might have. We don't want the griffons to get too strong, do we?"
+
+Option A: "Let them be stronger. We'll be even more so."
+  - triggers: imperial.112
+
+Option B: "We're fine for now."
+  - set_country_flag = GRI_joint_industrial_development_accepted
+  - triggers: imperial.113
+
+--------------------------------------------------------------------------------
+EVENT: imperial.112 [triggered by imperial.111]
+--------------------------------------------------------------------------------
+Title: "The Changelings Accept"
+Description: "Good news! The leader of the changelings, [From.GetLeader], has responded to our proposal and has accepted the offer. The leaders of our arms companies are glad and are already preparing to expand their operations into Vraks, Ditrysium and Vesalipolis. Meanwhile we shall eagerly await the arrival of changeling engineers and industrialists."
+
+Option A: "Wunderbar!"
+  - set_country_flag = GRI_joint_industrial_development_accepted
+
+--------------------------------------------------------------------------------
+EVENT: imperial.113 [triggered by imperial.112]
+--------------------------------------------------------------------------------
+Title: "The Changelings Decline"
+Description: "[From.GetLeader] has responded to our proposal, and unfortunately it seems she is not interested. She however says that other ideas for extended cooperation may still be accepted if they prove to be good enough for her."
+
+Option A: "That's rather disappointing."
+  - add_political_power = -10

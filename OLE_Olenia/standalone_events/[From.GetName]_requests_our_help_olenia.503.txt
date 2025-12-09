@@ -1,0 +1,87 @@
+================================================================================
+EVENT CHAIN: olenia.503
+
+TRIGGERED BY:
+  [EVENT] olenia.503
+
+Events in chain: olenia.503, olenia.504, olenia.505, olenia.101, olenia.102
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: olenia.503
+--------------------------------------------------------------------------------
+Title: "[From.GetName] requests our help"
+Description: "[From.GetLeader] of [From.GetName] has sent us an official request for help in the Civil War against the tyrant Johan 'Djävulen'."
+
+Option A: "Send them materiel."
+  - add_political_power = -70
+  - set_country_flag = EQS_helped_ole
+  - triggers: olenia.504
+
+Option B: "Send them materiel and volunteers!"
+  - add_political_power = -140
+  - add_manpower = -5000
+  - set_country_flag = EQS_helped_ole
+  - triggers: olenia.505
+
+Option C: "We have no means to help them."
+  - set_country_flag = EQS_helped_ole
+  - triggers: olenia.101
+
+Option D: "We are not interested in foreign conflicts."
+  - set_country_flag = EQS_helped_ole
+  - triggers: olenia.102
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: olenia.504 [triggered by olenia.503]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "[From.GetName] has sent us weapons to assist in the war!"
+
+Option A: "Perfect!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: olenia.505 [triggered by olenia.503]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "[From.GetName] has sent weapons and ponies to assist us in the war!"
+
+Option A: "Fantastic!"
+  - add_manpower = -5000
+  - add_manpower = 5000
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: olenia.101 [triggered by olenia.101]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Cannot Help Us!"
+Description: "[From.GetName] have refused to answer our request for assistance in our struggle."
+
+Option A: "We must fight alone."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: olenia.102 [triggered by olenia.102]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Abandons Us!"
+Description: "[From.GetName] refuses to help us at our time of need! We're on our own."
+
+Option A: "Curses!"

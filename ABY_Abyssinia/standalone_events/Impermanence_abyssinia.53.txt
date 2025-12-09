@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: abyssinia.53
+
+TRIGGERED BY:
+  [DECISION] ABY_mental_stability_category "A Fragile Mind"
+           from: ABY_decisions.txt
+  [DECISION] ABY_revisit_felibela_2 "Revisit Felibela Again"
+           from: ABY_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: ABY_decisions.txt
+
+Events in chain: abyssinia.53, abyssinia.54
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.53
+--------------------------------------------------------------------------------
+Title: "Impermanence"
+Description: "Having returned to Panthera and met with his wife, Gomez was more comfortable with continuing his mental training, even if a part of him still strongly resisted the idea of trying to fix the situation at all. So he once again decided to make an arduous trip to Felibela. He was starting to feel like personally investing funds into improving the local infrastructure to make his journey with his entourage easier. But that could wait.
+
+Soon after arriving in the town, Gomez immediately headed to the temples and expected Tekle to be already waiting for him. He passed by the familiar statue of Baast, but did not see the old cat anywhere. Then he went to the priest's dwelling, only to find that the door was locked and no one was responding to his knocks. He was starting to get worried, so he approached one of the other priests who lived near the temples.
+"Um, hello there. Have you seen Tekle Maw'a anywhere?"
+The robed cat was somewhat startled by this. "Your majesty? I am honoured by your attention." She kneeled before him in respect.
+Gomez appeared uncomfortable. "Could you... answer my question?"
+The priest immediately stood up. "Yes of course, sir! Unfortunately, the Abuna had a stroke and passed away. If this was his ninth and final life, then I am certain he escaped oblivion through enlightenment."
+Gomez's heart skipped a beat. "He's dead?"
+"Um, yes, sir. Is something wrong? I did notice you spent a lot of time with him when visiting."
+Gomez rubbed his brow with his paws and tried to maintain his composure. "No, no, I am fine. Just didn't expect this to happen yet. I'll need to... go back home and rethink things."
+"But you just came here, sir?"
+Gomez said nothing and walked away."
+
+Option A: ""I'll have to find other ways to survive...""
+  - triggers: abyssinia.54
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.54 [triggered by abyssinia.53]
+--------------------------------------------------------------------------------
+Title: "The Return Of The Sad King"
+Description: "Gomez returned back home the same way as before, and once again [ROOT.ABY_queen_loc_cap] Morticia was there to meet him. However, she immediately noticed how Gomez appeared downcast rather than happy. She almost rushed to him when he exited the car. "My darling, what's wrong?"
+Gomez briefly tried to force a smile but gave up. "Ah, well... there's something I haven't told you about Felibela. Come, let us go inside and I'll explain everything."
+
+Once they were in a private room, Gomez let out a sigh deeper and longer than Morticia had ever seen. "When I first visited Felibela, I met this old priest who offered to help me... he seemed very wise, and even though I was sceptical, he did offer me guidance and support that helped me control my emotions. Unfortunately, I now learned that he... passed away."
+Morticia embraced him. "That is... I'm sorry for your loss. But why didn't you tell me about him before?"
+Gomez gulped. "I... I didn't want it to seem like some stranger was better at helping me than you are."
+Morticia chuckled and kissed his cheek. "Don't be silly or paranoid like that, I am very happy that someone was able to help you. You should always be open and honest with me."
+"Well, now he's gone, so you're all I have left."
+"Then I'll do my best. I have various ideas that I've talked about with Dejen. We'll figure out how to make you feel better again, I'm sure of it. Just don't give up, promise?""
+
+Option A: ""...I promise.""
+  - set_country_flag = ABY_mental_health_decisions_unlocked
+  - clr_country_flag = ABY_gomez_absent

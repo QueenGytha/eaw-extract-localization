@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: crysom.44
+
+TRIGGERED BY:
+  [EVENT] crysom.44
+
+Events in chain: crysom.44, news.38
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.44
+--------------------------------------------------------------------------------
+Title: "Coronation of Flurry Heart"
+Description (variant 1): "After Princess Cadance was executed by King Sombra, Twilight Sparkle was sent as a regent to the Crystal Empire. However, this year, Princess Flurry Heart is celebrating her sixteenth birthday and she is ready to become the new ruler of the Empire."
+Description (variant 2): "Some advisors propose that we coronate Flurry Heart, as she has now grown old enough to rule the Empire."
+
+Option A: "True."
+  - set_country_flag = cry_regency
+  - retire_country_leader
+  - triggers: news.38
+
+Option B: "So it is decided."
+  - retire_country_leader
+  - triggers: news.38
+
+Option C: "No, she's too young."
+  - add_political_power = 150
+
+--------------------------------------------------------------------------------
+EVENT: news.38 [triggered by crysom.44]
+--------------------------------------------------------------------------------
+Title: "Trotsky Survives Assassination Attempt"
+Description (variant 1): "[This.GetNewspaperHeader]After a violent struggle in his Mexico City home earlier today, Leon Trotsky killed a would-be assassin with the ice axe the man tried to attack him with. The killer has been identified as a Spanish national believed to have been in the employ of the NKVD.
+
+Trotsky was once the top lieutenant and heir presumptive of Vladimir Lenin, but after a failed power struggle he was forced into exile from the Soviet Union by Joseph Stalin. 
+
+Speaking to the press, Trotsky denounced the attempt on his life as 'yet another cowardly plot hatched by Stalin to silence his critics.'"
+Description (variant 2): [news.38.d_reg - not found]
+
+Option A: "Interesting."
+  - clr_country_flag = cry_regency

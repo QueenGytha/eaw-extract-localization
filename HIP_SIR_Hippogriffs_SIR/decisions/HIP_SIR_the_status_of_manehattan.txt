@@ -1,0 +1,89 @@
+================================================================================
+DECISION: HIP_SIR_the_status_of_manehattan
+================================================================================
+Name: "The Status of Manehattan"
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - hippogriff_abyss.54
+  - hippogriff_abyss.55
+  - hippogriff_abyss.64
+  - hippogriff_abyss.65
+  - changelings_paxchrysalia.1000
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.54
+--------------------------------------------------------------------------------
+Title: "The Status Of Manehattan"
+Description: "Equestrian Region: Manehattan\n\nPrimary Cities: Manehattan, Fillydelphia, Albion, Prance, Petershoof\n\nSecondary Cities: Mareway, Bridlepolis, Hollow Shades\n\nStrategic Importance: Large amount of heavy Equestrian industry, population and ports to the Celestial Sea.\n\nNotes: The Equestrian east coast is strategically one of the most vital regions of the old pony nation, holding a large amount of its industry and pony population, as well as facilitating trade between it and the continents of Griffonia and Zebrica. It is for those exact reasons that the Changeling Queendom considers it a region of interest, however the probability of them successfully pacifying local pony resistance is low. Because of that, it has been designated as a region of high likelihood for a concession to the sirens should we currently have a foothold in the previously listed major cities.\n\nAddendum: Manehattan will also be critical for extracting further regional concessions northwards and westwards into Equestria."
+
+Option A: "It's already ours, let's just make it official."
+  - set_country_flag = HIP_SIR_siren_manehattan
+  - set_country_flag = HIP_SIR_manehattan_negotiated
+
+Option B: "We might have to do a little convincing here..."
+  - triggers: hippogriff_abyss.55
+
+Option C: "Just let the Changelings have it."
+  - set_country_flag = HIP_SIR_changeling_manehattan
+  - set_country_flag = HIP_SIR_manehattan_negotiated
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.55 [triggered by hippogriff_abyss.54]
+--------------------------------------------------------------------------------
+Title: "Siren Demands: Manehattan"
+Description: "Negotiations between us and the sirens have gotten off to a rocky start, as demands have been sent for the region of Manehattan to be given to and recognized as siren territory. While giving up land is not a notion any respectable changeling would even dream of, we do have to approach this with at least a hint of nuance due to what is at stake here.\n\nManehattan is a valuable region on the east coast, with a large amount of Equestrian industry and population. Losing it would strike a heavy blow to our ability to project power eastwards. However, it is realistically unlikely that we would be able to maintain a firm hold over it anyway for the near future. In addition, should the sirens control territory further inland, they should be of a higher priority for us to negotiate for. If we want to keep our alliance and friendly terms with the new intercontinental power we have given a hoofhold on Equus to, it may still be worth giving them this small victory."
+
+Option A: "These demands are agreeable... for now."
+  - set_country_flag = HIP_CHN_gave_up_manehattan
+  - set_country_flag = HIP_SIR_siren_manehattan
+  - set_country_flag = HIP_SIR_manehattan_negotiated
+  - triggers: hippogriff_abyss.64
+
+Option B: "We will not be taken advantage of by some upstarts!"
+  - triggers: hippogriff_abyss.65
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.64 [triggered by hippogriff_abyss.55]
+--------------------------------------------------------------------------------
+Title: "Demands Successful"
+Description: "Fortunately for both us and them, the changelings have wisely chosen to accede to our demands and have handed over the region of Equestria to us. Our hold over it has been completely secured, and we can trust to remain in possession of it for the future. However, this will also likely make the changelings far less compliant in any future demands made against them, so we should remain careful not to overstep our bounds should we wish to remain on friendly terms with them."
+
+Option A: "Good for us."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.65 [triggered by hippogriff_abyss.55]
+--------------------------------------------------------------------------------
+Title: "Demands Rejected"
+Description: "Unfortunately for both of us, the changelings have refused our demand for one of the regions of Equestria. Furthermore, they have ceased all negotiations with us, and are refusing to participate in any further discussion of the partition of Equestria. It appears that we have overstepped our bounds, and that we will be getting no more from our agreements with them. While this matters little in the grand scheme of things, it is also unfortunate that our opportunities to gain from any further cooperation with them have ended."
+
+Option A: "At least we got what we could."
+  - set_country_flag = HIP_SIR_negotiations_finished
+  - set_country_flag = HIP_CHN_negotiations_ended
+  - clr_country_flag = HIP_SIR_equestria_partition_start
+  - triggers: changelings_paxchrysalia.1000
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.1000 [triggered by changelings_paxchrysalia.1000]
+--------------------------------------------------------------------------------
+Title: "The End of the Great War"
+Description: "It is finally over.\n\nAfter countless months of bloody struggle, Equestria has finally succumbed to our victorious armies. On every battlefield in every theatre, the pony armies have been routed, crushed, and scattered to the winds. The enemy's organized resistance has been put to an end, and its leaders - those who haven't fled into exile, at least - have formally surrendered in Canterlot. The Great War is over.\n\nBut while the changelings back home pour into the streets in celebration from Vraks to Vesalipolis, those 'lings tasked with garrisoning our new gains are far from jovial. For while Equestria's armed forces lie in ruin, the fighting spirit of the ponies now under changeling rule will be much harder to pacify. As former soldiers melt back into their hometowns with fresh scars and painful memories of the bitter fighting on the front, the civilian population is beginning to mobilize in a way it hadn't during the war. There is much work to be done if we want to guarantee our hold over Equestria will stand the test of time.\n\nQueen Chrysalis has proclaimed this new era the "Pax Chrysalia", but those words are as hollow as the bells that toll our victory.\n\nConquering Equestria was the easy part. Holding on to it will be a much harder task."
+
+Option A: "The "Pax Chrysalia" is anything but."
+  - add_ideas = CHN_equestria_chaos3
+  - set_country_flag = CHN_pax_chrysalia_begun
+  - Grants Idea: "Anti-Changeling Insurgency: §RUtter Chaos§!"
+    Description: "\nForce of valour and arms may have crushed the pony armies, but that hasn't convinced the civilian population to stand down and cease their resistance. Only a delusional changeling would have anticipated a complacent conquered nation, yet the current situation is becoming untenable in long run. Not a day passes without reports of disappeared soldiers, sabotaged railroads or civil disobedience. The changeling administration has an immense effort ahead of them, which may prove costlier than the Great War itself."
+

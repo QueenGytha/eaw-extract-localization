@@ -1,0 +1,60 @@
+================================================================================
+DECISION: GRY_10k_tech_for_manpower
+================================================================================
+Name: "Offer 10,000 Soldiers"
+
+Grants Ideas:
+  - Grants Idea: "Minor Research Assistance"
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - gryphianhost.245
+  - gryphianhost.248
+  - gryphianhost.249
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.245
+--------------------------------------------------------------------------------
+Title: "Border March Desires Technological Assistance"
+Description: "The administrator of the Reichskommissariat Kosakenland has sent us an appeal today, offering a decent amount of capable griffons to serve in our armed forces, in exchange for assistance in technological research. They state that in order to better serve as a border march, they wish to keep up with the modern times, but can we trust them enough not to turn our scientifical secrets on us?"
+
+Option A: "Very well, if they require such."
+  - add_manpower = 10000
+  - add_timed_idea
+  - Grants Idea: "Minor Research Assistance"
+  - triggers: gryphianhost.248
+
+Option B: "We prefer them behind us in research."
+  - triggers: gryphianhost.249
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.248 [triggered by gryphianhost.245]
+--------------------------------------------------------------------------------
+Title: "Scientists Arrive!"
+Description: "As per our request, the Lord Protector has sent us a small group of scientists in exchange for griffonpower. Finally, we can start making some progress in this backwater province."
+
+Option A: "Very good."
+  - add_manpower = -10000
+  - add_timed_idea
+  - Grants Idea: "Minor Research Assistance"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.249 [triggered by gryphianhost.245]
+--------------------------------------------------------------------------------
+Title: "Request Declined!"
+Description: "Regrettably, the Lord Protector has seen fit not to accept our request. He states that every scientist is currently required for a top secret project."
+
+Option A: "Shame."
+

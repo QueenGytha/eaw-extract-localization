@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: BAN_crime_in_sicameon
+================================================================================
+Name: "Crime Wave in Sicameon"
+Description: "Sicameon is a curious place, but it's undoubtedly loaded with wealth from their trading-based economy. Why don't we take a stop there and "peruse" the goods? It will be swell."
+
+Prerequisites: BAN_plunder_griffonstone
+Cost: 10 days
+
+Effects:
+  - triggers: bandit.10
+
+--------------------------------------------------------------------------------
+EVENT: bandit.10
+--------------------------------------------------------------------------------
+Title: "The Sicameon Syndicate"
+Description: "Blackrock smirked as she took a piece of paper from one of her lieutenants. Her infiltration of Sicameon was going well. She looked at the numbers. Two dozen new recruits, 3 murders of griffons who had 'moral objections'. And the decentralised mess that was her south-western neighbour was unable to coordinate efforts.
+
+"Two-hundred-ninety-four." She said it slowly, chuckling to herself. 294, the amount of independent police departments in Sicameon. Most of the time the policegriffs were too busy with local issues to help each other fight her network of bandits. Of course, the money flowed in. Blackrock dismissed her lieutenant, putting down the paperwork to play with a coin in her talon. Like she always said; It was good to be bad."
+
+Option A: "Crime pays."
+  - add_ideas = BAN_crime_pays
+  - Grants Idea: "Criminal Profits"
+    Description: "They say crime doesn't pay, but that's a lie. We're rich!"
+  - triggers: bandit.101
+
+--------------------------------------------------------------------------------
+EVENT: bandit.101 [triggered by bandit.10]
+--------------------------------------------------------------------------------
+Title: "Blackrock Targets Us"
+Description: "Blackrock or 'The Bandit Queen of Blackhollow' as she apparently styles herself, has targeted our country. She has recruited and coordinated local criminals into a true syndicate of efficient heisting. Before the local police can make a good case, the griffons fly to the next parish, trusting the rough terrain and our localised administration will make it so we won't follow them. Everytime we get somegriffon to talk about the organisation, they get murdered somehow, indicated that some policegriffs were involved too. It will take a long concentrated effort to track these petty criminals down, but justice will win out in the end."
+
+Option A: "We are stronger than she thinks."
+  - add_ideas = BAN_criminal_organizations
+  - Grants Idea: "Criminal Organisations"
+    Description: "A criminal underground network has entrenched itself in our nation, contesting the rule of law and causing a lot of trouble."

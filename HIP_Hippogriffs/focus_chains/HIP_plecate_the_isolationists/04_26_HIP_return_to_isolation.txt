@@ -1,0 +1,65 @@
+================================================================================
+FOCUS: HIP_return_to_isolation
+================================================================================
+Name: "Return To Isolation"
+Description: "With our pride defended and the threats to our security contained, we can finally fulfil the chief promise of Aris First: Aris will finally withdraw from the affairs of continental Zebrica. From now on, if they want to kill each other we will have no part in it."
+
+Prerequisites: (HIP_there_is_a_law OR HIP_path_to_citizenship)
+Cost: 4 days
+
+Effects:
+  - add_ideas = HIP_splendid_isolation_2
+  - set_country_flag = HIP_moonfeather_crisis
+  - Grants Idea: "Return to Isolation"
+    Description: ""
+  - triggers: arisfirst.80
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.80
+--------------------------------------------------------------------------------
+Title: "The Prodigal Businessgriff"
+Description: ""The idiot..." Raft Wood muttered to himself as he glared at the message on his desk. A message imploring him to send the military to Zarantia in order to protect the oil wells and deal with the locals harassing Moonfeather's operations. The desperation was obvious in the tone of the message. Clearly Moonfeather bit off more than he could chew, thinking his mercenaries could face a determined enemy. If it was up to Wood he would have left the continent to its own devices a long time ago, but with the discovery of oil that notion died thanks to Moonfeather's greed.\n\nNow he was obliged to help his conniving "partner" who had been a thorn in his side since the end of the war, forcing Wood to appease him with pro-business policies and giving Moonfeather precedence in any economic developments he wanted his claws in. Doing so allowed the business community's compliance in reaching Wood's dream of autarky in the nation, but to their advantage. It was proving to be stifling for Wood who wanted to reach his goal with no strings attached.\n\nBut what if Moonfeather was no longer a problem?\n\nThe thought stopped Wood's pacing in his office. Moonfeather's removal would open many doors. He would be free to enact any economic policies, allowing him to craft Hippogriffia's economy as he deemed fit, without the conflicting, ulterior dictations of the various self-serving corporations. The economy would finally serve the nation alone. But at the same time if Moonfeather survived he would definitely make life difficult for Wood. Removing Moonfeather's influence from the business community would also be difficult and they would resist any policies that weren't "pro-business", it might be easier to just keep Moonfeather, seeing as he had the ear of the businesses and knew the intricacies of the economy better than anyone. A handy, if irritating, ally to have when rebuilding a nation.\n\nRaft went back to his desk, formulating his response..."
+
+Option A: "Moonfeather is too valuable to lose."
+  - add_stability = -0.05
+  - add_manpower = -3000
+
+Option B: "Moonfeather is on his own."
+  - triggers: arisfirst.811
+  - triggers: arisfirst.812
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.811 [triggered by arisfirst.80]
+--------------------------------------------------------------------------------
+Title: "Moonfeather Plucked"
+Description (variant 1): "Plumage Moonfeather had liked the desert. The dry wind ruffling through his feathers, the sand beneath his hooves and claws, the horizon which extended out as far as the eye could see. He liked it a lot less when the Imazeeb he'd recruited to work for him got wind of just how little of the oil profits they would ever see, and had sent him flying back to Aris as fast as the desert wind could take him.\n\nThat's when things really got bad. The collapse of his little venture had meant his associates jumping ship, and what do you know, they'd come to Raft Wood with ample evidence of Moonfeather's various misdeeds. The attempt to turn things around had produced even more of it. He'd gotten sloppy, tried to bribe government officials into derailing the investigations, which had only produced more charges when they'd refused.\n\nThen Raft started riling up the masses. He'd called Moonfeather unpatriotic, and said that everygriff who did business with him was doing business with a criminal and an enemy of Aris. Moonfeather couldn't believe it. For a moment, Raft sounded like Crack Lightning.\n\nWithin a couple weeks, the Moonfeather clique had broken up. His wealth evaporated in lawsuits, legal fees, fines, and investors pulling their funds. His victory bonds were annulled with barely a protest from the business community.\n\nMoonfeather's court date was months away, but Raft's masterstroke came immediately. With the businessgriffs scattered and the public infuriated, he reinstated anti-trust laws, and actually made them stronger than they'd ever been under Novo."
+Description (variant 2): "Plumage Moonfeather had hated the jungle. He only went there when his presence was personally required to check on the Colthaginian rubber plantations, it was so unpleasant. He liked it even less when the Colthaginians he'd recruited to work for him got wind of just how little of the profits they would ever see, and had sent him flying back to Aris.\n\nThat's when things really got bad. The collapse of his little venture had meant his associates jumping ship, and what do you know, they'd come to Raft Wood with ample evidence of Moonfeather's various misdeeds. The attempt to turn things around had produced even more of it. He'd gotten sloppy, tried to bribe government officials into derailing the investigations, which had only produced more charges when they'd refused.\n\nThen Raft started riling up the masses. He'd called Moonfeather unpatriotic, and said that everygriff who did business with him was doing business with a criminal and an enemy of Aris. Moonfeather couldn't believe it. For a moment, Raft sounded like Crack Lightning.\n\nWithin a couple weeks, the Moonfeather clique had broken up. His wealth evaporated in lawsuits, legal fees, fines, and investors pulling their funds. His victory bonds were annulled with barely a protest from the business community.\n\nMoonfeather's court date was months away, but Raft's masterstroke came immediately. With the businessgriffs scattered and the public infuriated, he reinstated anti-trust laws, and actually made them stronger than they'd ever been under Novo."
+
+Option A: "The schemes are over."
+  - remove_ideas = HIP_monopolised_economy_1
+  - remove_ideas = HIP_monopolised_economy_2
+  - remove_ideas = HIP_monopolised_economy_3
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.812 [triggered by arisfirst.811]
+--------------------------------------------------------------------------------
+Title: "His Reach Exceeded His Grasp"
+Description: "Raft gave the order to cut Moonfeather loose. He was sure he did. But somewhere along the line, "Cut him loose" turned into "Give him everything he wants." Somegriff between him and the troops on the ground had sent fully equipped army units to put down the revolt. As Raft tried to investigate the situation, he got reports from Violet Facade that her agents had been compromised.\n\nHe seethed and cursed. Was there no loyalty left on Aris? Had this griff bought off absolutely everycreature? Raft wracked his brain. He didn't know who he could trust. He tried to summon Moonfeather, but he wouldn't respond. He tried the NIA, the royal guard, the army... He wasn't the Queen, he couldn't just decree: in order to get his orders out he had to pass through proper channels of secretaries, bureaucrats, officials, and none of them seemed to care what he said.\n\nAfter hours of trying, Raft Wood slumped down. This had been coming a long time. He'd gradually cut out everypony who really admired him, everypony with guts and fire. Replaced them all with toadies who'd do what they were told. Mercenaries, essentially. Creatures loyal to their own careers and their own wallets.\n\nAnd Moonfeather's wallet was deeper than Raft's. That's what it came down to. He'd created this juggernaut, he'd removed his means of opposing it, and now he was about to be crushed by it."
+
+Option A: "Raft was so, so tired."
+  - add_stability = -0.10
+  - triggers: arisfirst.813
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.813 [triggered by arisfirst.812]
+--------------------------------------------------------------------------------
+Title: "Doing things my way"
+Description (variant 1): "So there I was, running for my life because Raft Wood couldn't spare a few soldiers to safeguard a lynchpin of Aris' economy. Namely, me. I had to call in a few favours and pay out some bribes, but I managed to get some battalions out there to sort them out.\n\nAfter that, it was time to get down to business. Raft Wood had reneged on his end of the bargain, so he had to go. It was a damn shame, I thought he was smarter than that. So, he tries to investigate me, but he's surrounded by stooges and they know what's up. A lot of rich griffs got made in the last couple weeks, that's for sure.\n\nAnd then what do you know, while I'm trying to figure out how to get rid of the guy, a blessing falls into my claws. Queen Novo announces that she'll give a speech. Well, we all know what that's gonna be about. Raft is unable to govern and army units are gunning down natives without orders. So she's gonna fire him.\n\nConfession time. Yeah, it was me. The bullets which ripped through Novo, the assassin's "accidental" killing at the hooves of that Royal Guardspony, yeah they were both working for me through a couple of shell companies. Damn fool didn't even know he was gonna die when we planted Aris First paraphernalia on him.\n\nAnyways, the speech was given underwater and Novo's a tough one, so I was reasonably sure she'd survive. After that it was a pretty simple matter. Raft was disgraced, and while Novo was barely conscious she had to appoint a provisional government. I had a fright for a moment when it looked like she'd appoint Skystar as Princess-Regent, but no. With most of the 'respectable' high officials already working for me and Novo in such a state, it was surprisingly easy to convince her to appoint me. Easily the most expensive operation I've ever done, and we haven't even gotten to cleaning up, but now... the sky really is the limit."
+Description (variant 2): "§YBorn§!: 31st of August, 966 in Mount Aris.\n\n§YBiography§!: Plumage Moonfeather was born to an affluent family steeped in the values of a harmonic society. The only child of a judge and a captain of the Royal Guard, his loving parents catered to his every need. He received a world class education at some of the country's premier institutions. After graduating from university he entered the private sector...\n\n...and became one of the world's most ruthless businessgriffs. With one claw he cut down the competition, using corporate espionage and market manipulation to destroy rival companies. With the other claw he brutally oppressed the workers, hiring thugs to break up strikes and blackmailing union organizers. These tactics earned him riches but also made him a social pariah, something he never seemed to mind. While the Storm King's arrival was a traumatic event for most hippogriffs, Plumage took it very differently. In private conversations he would later deny, he admired how much wealth the yeti had acquired through conquest and wondered aloud if a hippogriff could emulate his "success."\n\nDespite his massive economic influence, Plumage has always been politically isolated. Leftists and harmonists alike are disgusted by his cruel business practices, while conservatives bemoan his lack of patriotism. Now that he's attained a position of power the future of Hippogriffia, and all of North Zebrica, looks very bleak.\n\n§YPortrait By§!: Tofkov"
+
+Option A: "Chief Advisor Moonfeather. I like the sound of that."
+  - add_ideas = free_trade
+  - Grants Idea: "Queen Novo"
+    Description: "Surrounded by guards clawpicked by [HIP.GetLeader], only allowed to see her subjects on ceremonial occasions, Queen Novo has become a prisoner in her own palace. Though she may wish to see her captors overthrown, she must mouth words of praise to them, knowing that they can and will dispose of her if she ceases to be useful."
+  - Grants Idea: "Totally Monopolised Economy"
+    Description: "With Plumage Moonfeather as the new Chief Advisor, all pretense of fair competition has evaporated. The state and the Moonfeather Consortium have become synonymous, and squeeze as much profit out of Arisians as possible both at the workplace and at the store."

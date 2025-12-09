@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: MAN_beginning_2b
+================================================================================
+Name: "Silence the Academia"
+Description: "The Manehattan Intelligensia are obnoxious, as they were before our arrival. But now they're starting to turn their gaze on us, holding talks and potentially even aiding the Harmonic Resistance. Which doesn't exist, for the record. Either way, the city's academic establishment need to be taught some discipline."
+
+Prerequisites: MAN_beginning_1_1
+Cost: 2 days
+
+Effects:
+  - add_stability = 0.025
+  - triggers: MAN_ELF.32
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.32
+--------------------------------------------------------------------------------
+Title: "The New Dean of the Manehattan Polytechnic"
+Description: "Lilac's smiling face graces the newspapers today as she accepts the position of Dean of Manehattan Polytechnic, to the delight of all!
+The last dean left his post physically rather quickly, taking an extended sabbatical and being a bit cagey where exactly he was staying. Somewhere in the west. Or the South. Or in Griffonia. Somewhere. His mild criticism of the regime left him rather tired, you see. Tired for a very long time.
+The school's faculty stomp their hooves happily, and certainly aren't all wondering in unison how long they will manage to remain not on sabbatical themselves."
+
+Option A: "Behave yourselves if you want to get tenure!"
+  - triggers: MAN_ELF_new.242
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.242 [triggered by MAN_ELF.32]
+--------------------------------------------------------------------------------
+Title: "Dealing with the Truth"
+Description: "Lilac was growing impatient waiting for a response. When the academics from the Manehattan Polytechnic stared dumbfoundedly at each other, she finally prodded with a 'well?'
+One of the academics turned to her. "Lady Protectress," she began slowly, "what you've presented us is blatantly false. If– if we were to publish this, we'd be passing propaganda as history." She was nervous, and Lilac could taste it.
+It wasn't too surprising since what Vesalipolis provided WAS nothing more than propaganda, much to Lilac's protests. There was no way that ponies would have bought such a flagrant lie. So why bother?
+"Listen," Lilac said with a sigh, "the new guidebook must be updated. This isn't Equestria anymore; Manehattan now belongs to the Hegemony, and the city guide must reflect this."
+One of the scholars piped up, looking frustrated. "Lady Protectress, we are professors of the Manehattan Polytechnic, not the Hegemony's propaganda machine!"
+The near outburst shocked the other ponies, but Lilac stared down the impetuous stallion. It only dawned on him then that he had overstepped and began to apologise, only to be interrupted by a raised hoof.
+"I understand," Lilac replied. "I only ask you not to directly attack the Hegemony's conquest; be as objective as you are comfortable with." When she turned to leave, she left behind a room of stunned scholars."
+
+Option A: "I'm sure Twinkle Sprinkle will get it right."
+  - set_country_flag = MAN_state_lore_desc_revised

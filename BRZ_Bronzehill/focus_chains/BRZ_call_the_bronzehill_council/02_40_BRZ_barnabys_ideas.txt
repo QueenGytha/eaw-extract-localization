@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: BRZ_barnabys_ideas
+================================================================================
+Name: "Barnaby's Ideas"
+Description: "The final list of councillors is almost complete. All the political factions in Bronzehill have found their place in the council. Or have they? Crown Prince Barnaby thinks that Ignatius has forgotten something, but Barnaby already has an idea."
+
+Prerequisites: BRZ_up_in_the_hills AND BRZ_meeting_in_ravensburg
+Cost: 2 days
+
+Effects:
+  - triggers: bronzehill_politicalintroduction.7
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_politicalintroduction.7
+--------------------------------------------------------------------------------
+Title: "Finishing The List"
+Description: "Like a few weeks prior, Ignatius and Barnaby sat in the drawing room of Bronzehill Castle. Before them was a long list, the collection of potential councillors. While the Count reserved himself the right to make the final call, he wanted to see what priorities his son would set, and so they vividly discussed each of the candidates. Most of the nobles on the list were set; they were too indispensable and to pass over them would just be a political faux pas. Yet, with the political figures on the list, the choices weren't so clear. Both Copperhill and Loudbark had provided a number of candidates that they claimed to deserve a seat, but some of these names would need to be cut to not give the politicians to much power in the council.
+
+As they argued, Barnaby also had a different thought in mind. It seemed almost inevitable that both the HKP and the NU would end up with the same number of councillors, just to save political face. And here he would need to argue to his father, as he knew that Ignatius was also weary of Loudbark.
+
+"I want to bring a different idea on the table. I know that we are both concerned that Loudbark could sway the council into making decisions that... would be unpleasant to work with. But what if we brought in another candidate? Like Softfur?" The Count's ears pinned back upon hearing that name, but he didn't say anything. "Including her and maybe one or two of her friends would make controlling Loudbark easier. And it would also serve as a much needed gesture to the working dogs of Bronzehill, that we have not forgotten they exist."
+
+Barnaby tried his best to tempt Ignatius to consider the idea, but his father just fixated on him with his eyes. After a while, Barnaby ran out of ideas of what to tell, and so they remained silent for a minute. He knew that the answer would be the final one."
+
+Option A: ""I might personally dislike her, but you have a point.""
+  - set_country_flag = BRZ_softfur_in_the_council
+
+Option B: ""No, Barnaby, not in a thousand years. The socialists are our enemy, remember that.""
+  - add_stability = 0.05
+  - triggers: bronzehill_politicalintroduction.8
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_politicalintroduction.8 [triggered by bronzehill_politicalintroduction.7]
+--------------------------------------------------------------------------------
+Title: "A Special Meeting Of The SPB Leader Board"
+Description (variant 1): "This was not going to end well.
+
+Steelpaw had called a special meeting of the SPB leader board, to "discuss recent behaviour of certain members". Rosey Softfur could already tell that somehow her meeting with the Crown Prince had become public - the question just remained how bad it would be. She had already regretted having spilled the beans to much in front of Barnaby. The constant party discussion had just gone on her nerves recently.
+
+"It has come to my knowledge that our chairdog, Comrade Softfur, has had a meeting with Crown Prince Barnaby.", Steelpaw opened. "During this meeting, she apparently felt confident to tell the young prince a variety of things. My informant has given me a list of remarks that she made with regards to our much valued comrades." He led out a smirk. "But this is not all. Furthermore, I was informed that Prince Barnaby had offered her a place in the Bronzehill Council, for the price that she would order us to stop distributing 'inflammatory material'. I would like to ask you all, is that the behaviour of a good chairdog? Is that what loyalty to our movement looks like?"
+
+The meeting went on for a bit. Softfur tried to defend her meeting with Barnaby as best as she could, while dismissing the "remarks" that Steelpaw had found out about as baseless slander. However, in the end, she saw no other chance then to call a leadership vote, otherwise the party would never unite behind her anymore. As could be expected, her rival decided to challenge her in that vote.
+
+And with a margin of 7-5 votes, the party leadership board voted in favour of Steelpaw. Softfur announced her resignation and, in a very formal voice, offered her congratulations to him."
+Description (variant 2): "§YBorn§!: 15th April 973, Kaza-Narag, Bronzehill.
+
+§YBiography§!: Barker 'Coalnose' Steelpaw was born in the poor coal-mining village of Kaza-Narag (literally "Black Cave"). His village was Dogish-speaking, something which is looked down upon in wider Bronzehill, and he recieved only token education as a pup. At the age of 14 years, he started to work in the coal mines, where he got his nickname. There, he also formulated his ideology, based on a combination of Bronzehillian folk stories and communist agitation which had spread into the mines. After joining an underground trade union, he learned to read and write in secret, while also becoming a local agitator and organizator.
+
+Steelpaws political believes, especially with respect to the Griffonstone dynasty, are controversial among not only the wider socialist community (which rejects many of his views outright), but even inside of the Socialist Party of Bronzehill. However, through dedication and hard work, he has won his place in the party - and after overthrowing the "liberal" Softfur, he can finally put his theory into practice.
+
+§YPortrait By§!: BunnyShrubby"
+
+Option A: "Steelpaw took the stage with a wide smile."

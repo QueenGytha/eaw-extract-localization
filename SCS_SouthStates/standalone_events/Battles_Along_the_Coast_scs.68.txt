@@ -1,0 +1,67 @@
+================================================================================
+EVENT CHAIN: scs.68
+
+TRIGGERED BY:
+  [DECISION] SCS_our_civil_war SCS_our_civil_war
+           from: SCS_decisions.txt
+  [DECISION] SCS_fight_for_southwest_coast SCS_fight_for_southwest_coast
+           from: SCS_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: SCS_decisions.txt
+
+Events in chain: scs.68, scs.74, scs.75
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.68
+--------------------------------------------------------------------------------
+Title: "Battles Along the Coast"
+Description: "The rebels race along the coast, raising the banner of the sun in every fishing village and small port. Loyalist confederate troops intercept them, and soon a week-long struggle up and down the coast ensues. Dozens of running battles, small skirmishes between disorganized detachments spill over into settlements.
+
+This is the first test of the upstart Royalist rebellion, and perhaps the one they have the best chance of winning. In the hinterlands, Royalist sentiments are strong and propelled by the general alienation of homesteaders from their new government."
+
+Option A: "The Government is victorious."
+  - triggers: scs.74
+
+Option B: "Victory for the rebels!"
+  - triggers: scs.75
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.74 [triggered by scs.68]
+--------------------------------------------------------------------------------
+Title: "A Brotherhood Broken"
+Description: "It was hard fought, but the rebels have failed to take any government strongholds, and their own have been overrun or torched. Initial gains and enthusiasm for the royalist cause evaporated, and their leaders were either slain or fled.
+
+Braeburn himself, that traitor to the South, fled the country and crossed the border to Equestria proper. The Royalist cause is lost, though pockets of resistance will live on for years, mourning their lost cause. The rebels are our countryponies again."
+
+Option A: "We are vindicated."
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.75 [triggered by scs.68]
+--------------------------------------------------------------------------------
+Title: "The Sun Rises"
+Description: "It was hard fought, but our early setbacks were overcome. The weakness of the corrupt and traitorous confederate regime has been exposed in its swift defeat, and the valor of our arms is clear for all to see. A new transitional government is being put together for the interim, but we are determined that our second chance at loyalty will not be wasted.
+
+The South shall be a beacon of light and hope against the darkness of betrayal, secession, nightmares, and even Chrsyalis herself."
+
+Option A: "Towards a Greater Dawn!"
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_loyalist_win

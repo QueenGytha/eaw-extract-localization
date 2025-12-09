@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: HIP_reorganize_bat_territories
+================================================================================
+Name: "The Fate Of Our Enemies"
+Description: "We have no interest in permanently occupying North Zebrica, but we must ensure we are secure. We will begin by redrawing the borders of continental North Zebrica to reward those who are closer to us and punish the warmongers."
+
+Prerequisites: HIP_victory_over_bat
+Cost: 6 days
+
+Effects:
+  - triggers: arisfirst.59
+  - triggers: arisfirst.102
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.59
+--------------------------------------------------------------------------------
+Title: "A Routine Operation"
+Description: "The day was growing old in the camp for the Arisian Third Guard Corps. The Third had been assigned to insurgency suppression around the town of Firstport, and had made camp around a cluster of hills.
+
+Colonel Whistle Thorn was proud of his new post. He had been a corporal during the war and had earned medals for his bravery. Now he had been placed in charge of keeping peace in his corner of Chiropterra. The insurgents were many, but he trusted his troops, and even more so, he trusted the Hippogriff spirit.
+
+A Lieutenant pushed his way through the tent flaps.
+"Sir," said the lieutenant, "The second platoon is back."
+Colonel Thorn stood and smiled, "Of course! How did the mission go? I bet they gave the bats a run for their money! I wish I could have been there with them-"
+
+"Colonel!" the Lieutenant snapped, "The Platoon sustained 67% casualties. Forty-seven are dead, and seventeen wounded. They followed your mission plan to the letter, and walked straight into an ambush! Your plan to take the heights around Firstport put them in firing range of a mortar emplacement. They proceeded down the other side of the heights, leaving the dead on the hill. They approached Firstport and tried to clear the roadblock you had marked as the objective."
+The Lieutenant paused, "There was a machine gun." Colonel Thorn was speechless, but the Lieutenant kept hitting, "They tried to withdraw, but there were snipers on the hills. No bodies were recovered... Colonel, how should I report the operation to High Command?"
+
+Thorn gestured for the officer to leave. Sitting down at the table, he looked upon his plan. So meticulous, relying on the idea that they were the victorious power, that they were here to clean up, not win another war. He watched as all the lines made sense, how he failed them so terribly, how he was vain and foolish to think he could expect everything to just work out. 
+
+He couldn't let himself fail them again, so he drew his gun, and added one more casualty to the list."
+
+Option A: "We're losing too many good griffs."
+  - add_manpower = -47
+  - add_manpower = -1
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.102
+--------------------------------------------------------------------------------
+Title: "A Promise Fulfilled"
+Description (variant 1): "The North Zebrican War had been necessary. Crack Lightning and the recalcitrants in the public and the military had schemed to bring them into the war, and with King Zamni missing and the mandate in tatters Raft could not in good conscience abandon Zumidia. To do so would have been an insult to Queen Novo. And once hippogriff blood had been spilt, dignity and security demanded Aris crush Chiropterra.
+
+But with the war over, the time had come to do what Aris First had always promised. The time had come to leave mainland Zebrica behind and never look back. This meant withdrawing entirely from Warzena, Zarantia, and Tobuck, although Chiropterra would require long-term pacification. For the natives, it meant many different things:
+
+For the Warzenans, it meant a race to Tobuck. Even as their capital lay smoldering and in ruins, the Warzenan army scrambled into the port city, locking it down in street-to-street fighting with the last of the Tobuck mercenaries. The Warzenans could feel pride, even as reconquering the Tobuckians meant thousands more mouths to feed and another city they couldn't afford to rebuild.
+
+For the Tobuckians, it meant a return to Warzenan rule, along with hunger and poverty. The war had devastated the infrastructure, the waters were polluted, and Chiropterran conscription had ruined the meager harvest. It meant more of the same: slum life and foreign rule.
+
+For the Imazeeb, it meant the death of the dream of Zarantia. With Tobuck lost again and the tribes bitterly divided over the grievances accumulated during Chiropterran rule, Umalez Ataghan could no longer rule. She retreated into the desert, joining a mysterious group of nomads led by a stranger named Afsax. The Imazeeb fractured, and most of them reverted to a tribal lifestyle. With their neighbors reduced to poverty by the war, raiding took the place of trading. But Zawgha the Ironbreaker, at least, had her funeral pyre for Zarantia."
+Description (variant 2): [ZAR_regency_desc - not found]
+
+Option A: "In the end, none of this concerns us."
+  - add_stability = -0.5
+  - add_stability = -0.30
+  - add_war_support = -0.5
+  - add_manpower = -12000
+  - add_ideas = tribal_society
+  - set_country_flag = HIP_ZAR_interests
+  - clr_country_flag = HIP_has_last_warband
+  - annex_country
+  - annex_country
+  - annex_country
+  - Grants Idea: "Primitive Society"
+    Description: "Loosely defined, a primitive society is defined by lack of social complexity. The population is divided into countless small units, often based on familial relationships, and there is no strong central authority. The entire population, except for a few exceptions like spiritual leaders, engage in subsistence agriculture, pastoralism or even hunting and gathering. Specialization or division of labour are near non-existent. There is no shared identity, no "nation", no "country" and no "government". Yet there is still culture, art, religion, language and above all, ageless primordial wisdom."

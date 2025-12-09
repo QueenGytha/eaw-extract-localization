@@ -1,0 +1,61 @@
+================================================================================
+FOCUS: JES_republican_victory
+================================================================================
+Name: "The Republican Cause"
+Description: "Just like in 980, Meinard Nocère and the pro-Aquileian RTA party have won the elections. The spirit of the Aquileian Revolution lives on, and Meinard promises to continue the fight that began so long ago. Tarrin and Aquileia shall be united in purpose, bearing the shining torch of democracy in despotic Griffonia!"
+
+Prerequisites: JES_second_elections
+Cost: 6 days
+
+Effects:
+  - triggers: tarrin.11
+  - triggers: tarrin.13
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.11
+--------------------------------------------------------------------------------
+Title: "Tarrin Joins The Republic!"
+Description: "A Tarrinian delegation has arrived in our capital, led by none other than Meinard Nocère, the leader of the local republican movement. They have formally presented us the request to be annexed into [Root.GetNameDef], as long as Tarrin receives political autonomy and cultural protections.
+
+[Root.GetLeader] has graciously accepted the proposal and the process to integrate the region has begun. Tarrin was once a County subject to the Discret monarchy, but the Count was overthrown in 980. Already back then, Meinard Nocère won the elections and wished to join the fellow revolutionaries in Aquila, but before that could be done, the Francistrians invaded.
+
+Now at last, after so many years of separation, Tarrin can rejoin the fatherland!"
+
+Option A: "Hurrah!"
+  - annex_country
+  - triggers: aquileia.255
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.255 [triggered by tarrin.11]
+--------------------------------------------------------------------------------
+Title: "The Guide Deschemins"
+Description: "Today, a peculiar new book hit the shelves. Simply named "Guide Deschemins, a critical guide of Aquileian and world restaurants", the book attributes a rank and a small explanation of the quality of cooking of every major restaurant in Aquileia and a few foreign ones. While the world is no stranger to culinary critique, the exhaustivity of the guide and its method of secret undercover culinary critique has surprised many cooks. Louis Deschemins, born Louis de Galarza, has been the mastermind of the work.
+
+The Tarrin-born de Galarza family is well-known in that region for its winery, traditional cheese making as well as hosting a yearly tasting contest of cheeses. Louis Deschemins, the new head of the family has continued the tradition but was always known to be an eccentric. After Tarrin reunited with Aquileia proper, the visionary Louis set out to transform the family business and tradition. Gathering a small posse of fellow culinary connoisseurs, he embarked on a great trip where, in disguise, they sampled various restaurants and ranked them according to a plethora of criterias. The Guide is the result of their work.
+
+The guide already seems to be reshaping the world of fine dining as many restaurants have seen their customers vanishing or, on the contrary, turning out in droves based on the Guide's critique. In response to the success of his book, Deschemins has already promised to update his guide every year.
+
+Now, all cooks and restaurateurs in the world are haunted by a question: who among their clients could be the Deschemins inspectors? According to some, it could be anyone of them..."
+
+Option A: "It could be you! It could be me!"
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.13
+--------------------------------------------------------------------------------
+Title: "Peace And Reconciliation"
+Description: "In the center of Tarrin stood the Château de Tarrin, former palace of the deposed Count. After the revolution in 980, it had been swiftly repurposed into the Presidential Palace, but after the Francistrian invasion became the headquarters of the Governor-General Vittorio Felice. With the foreign occupiers expelled, the building once more became the personal quarters of the President of Tarrin.
+
+When Meinard Nocère entered it for the first time in about 30 years, he let out a peaceful sigh. It felt like coming back home after all this time. This had been his home and headquarters during his last Presidency, which had been short-lived. Much had changed since then, and he could see how the Francistrians had stripped it of many valuable artworks, bringing them all to their own country. Yet much had remained untouched, and it still had an aura of luxury and prosperity, which had once been exclusive to the Discrets alone.
+
+He opened a door and entered a conference room, where he had arranged a meeting with two of his most trusted comrades, Corina Trasviraire and Leontina Pandionne. He sat down, took out his pipe and lit it with a match. It had been too long since he had last smoked in this room. He could remember it like it was yesterday.
+
+Soon, Leontina entered, on time as usual. She was a good soldier, obedient yet confident, knowing in her heart what had to be done. Meinard simply nodded in greeting, and she nodded back as she sat down. Some time later, Corina came, late as always. Yet Meinard did not mind. It was simply Corina's habit, and nothing could change it.
+"It is unreal that we are now gathered here in this room, but sometimes dreams can become reality," Meinard said. "Yet our work is far from over. The evil work of the occupier must be undone, the nation healed. And most importantly, Aquileia must be saved from the claws of the Discrets."
+"We must strike against the monarchist scum immediately!" Corina almost shouted, slamming her clawed fist on the table.
+"Patience, Corina. We are too weak to do so. Preparations need to be made, or our independence will be as short-lived as last time."
+"You are putting Tarrin at risk if you plan to topple the Kingdom," Leontina muttered. "And if we miraculously win? What happens to Tarrin?"
+"Do not worry, little Leontina," Meinard said. "Tarrin will prevail. It always has, and always will, no matter what.""
+
+Option A: "At least they still get along."
+  - add_political_power = 50

@@ -1,0 +1,117 @@
+================================================================================
+FOCUS: griffon_bomber_competition
+================================================================================
+Name: "Foreign Bomber Competition"
+Description: "We have a choice between many different bomber models from foreign nations. Holding a bomber competition should help us to determine which is the most suited to our needs."
+
+Prerequisites: griffon_purchase_foreign
+Cost: 10 days
+
+Effects:
+  - triggers: griffonian.160
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.160
+--------------------------------------------------------------------------------
+Title: "Bomber Competition"
+Description: "A study by the Air Ministry has revealed that our air forces are ill-equipped to support the army. Long range air strikes and close air support have both been identified as key areas in which we are critically deficient. The government has made money available for a crash program to acquire a modern bomber, but we must make a decision on which plane we should procure."
+
+Option A: "A small bomber for close support."
+  - triggers: griffonian.161
+
+Option B: "A larger plane with more range."
+  - triggers: griffonian.162
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.161 [triggered by griffonian.160]
+--------------------------------------------------------------------------------
+Title: "Light Bomber Competition"
+Description (variant 1): "The Air Ministry is looking to procure a new light bomber for close support of ground forces, but the Foreign Office has suggested that political and diplomatic concerns should also play a role in deciding which country to buy from."
+Description (variant 2): "Citing national security, the [From.GetAdjective] government has refused to release a production license. We may have better chances elsewhere, or we can look at upgrading our existing planes as an emergency stopgap."
+
+Option A: "Approach the Empire."
+  - triggers: griffonian.163
+
+Option B: "Approach [WNG.GetName]."
+  - triggers: griffonian.163
+
+Option C: "Approach [JER.GetName]."
+  - triggers: griffonian.163
+
+Option D: "Approach [LCT.GetName]."
+  - triggers: griffonian.163
+
+Option E: "Approach [EQS.GetName]."
+  - triggers: griffonian.163
+
+Option F: "Use experience gained from the competition to improve our own planes."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.163 [triggered by griffonian.161]
+--------------------------------------------------------------------------------
+Title: "[From.GetAdjective] Bomber Competition"
+Description: "The [From.GetAdjective] Air Force is currently holding trials for a new light bomber. According to our Air Attache, our newest model is poised to win. A formal request from the [From.GetAdjective] government is expected shortly. 
+
+Representatives of the manufacturer are strongly in favour of the sale, but there are national security concerns about selling our most modern equipment to a foreign country. Should we permit the sale to go through?"
+
+Option A: "Absolutely."
+  - triggers: griffonian.165
+
+Option B: "We can't risk any leaks."
+  - set_country_flag = GRI_CAS_refused
+  - set_country_flag = WNG_CAS_refused
+  - set_country_flag = JER_CAS_refused
+  - set_country_flag = RIV_CAS_refused
+  - set_country_flag = EQS_CAS_refused
+  - triggers: griffonian.161
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.165 [triggered by griffonian.163]
+--------------------------------------------------------------------------------
+Title: "Bomber Competition completed"
+Description: "Following negotiations with the manufacturer and state officials, we have successfully secured a production license for a new bomber. An example of the plane has already arrived to train mechanics on its maintenance, and a full set of drawings and blueprints is expected shortly. Production can commence at any time."
+
+Option A: "Neat."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.162 [triggered by griffonian.165]
+--------------------------------------------------------------------------------
+Title: "Medium Bomber Competition"
+Description (variant 1): "The Air Ministry is looking to procure a new medium bomber for long range interdiction and tactical air strikes, but the Foreign Office has suggested that political and diplomatic concerns should also play a role in deciding which country to buy from."
+Description (variant 2): "Citing national security, the [From.GetAdjective] government has refused to release a production license. We may have better chances elsewhere, or we can look at upgrading our existing planes as an emergency stopgap."
+
+Option A: "Approach the Empire."
+  - triggers: griffonian.164
+
+Option B: "Approach [WNG.GetName]."
+  - triggers: griffonian.164
+
+Option C: "Approach [JER.GetName]."
+  - triggers: griffonian.164
+
+Option D: "Approach [LCT.GetName]."
+  - triggers: griffonian.164
+
+Option E: "Approach [EQS.GetName]."
+  - triggers: griffonian.164
+
+Option F: "Use experience gained from the competition to improve our own planes."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.164 [triggered by griffonian.162]
+--------------------------------------------------------------------------------
+Title: "[From.GetAdjective] Bomber Competition"
+Description: "The [From.GetAdjective] Air Force is currently holding trials for a new medium bomber. According to our Air Attache, our newest model is poised to win. A formal request from the [From.GetAdjective] government is expected shortly. 
+
+Representatives of the manufacturer are strongly in favour of the sale, but there are national security concerns about selling our most modern equipment to a foreign country. Should we permit the sale to go through?"
+
+Option A: "Absolutely."
+  - triggers: griffonian.165
+
+Option B: "We can't risk any leaks."
+  - set_country_flag = GRI_tactical_bomber_refused
+  - set_country_flag = WNG_tactical_bomber_refused
+  - set_country_flag = JER_tactical_bomber_refused
+  - set_country_flag = RIV_tactical_bomber_refused
+  - set_country_flag = EQS_tactical_bomber_refused
+  - triggers: griffonian.162

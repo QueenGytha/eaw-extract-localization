@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: volsungrb.77
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: PLB_decisions.txt
+  [DECISION] PLB_eira_request_unification_with_penguins "Brotherly Unification"
+           from: PLB_decisions.txt
+  [DECISION] PNG "Pingland"
+           from: PLB_decisions.txt
+
+Events in chain: volsungrb.77, volsungrb.78, scyflingb.48
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: volsungrb.77
+--------------------------------------------------------------------------------
+Title: "A Penguin-Bear Union?"
+Description: "We have received a proposal from Eira, Princess of [PLB.GetNameDef]. She claims that penguins and polar bears, two species which have shared the arctic for centuries, both possess "polar spirits." Since we are "natural brothers," she argues that we are destined to stand together, flipper in paw, as one united confederal nation.
+
+Despite Eira's obvious enthusiasm, her claims are a little far-fetched. Polar bears are ferocious creatures much bigger than us, and some find it hard to believe they are acting in good faith. However, a confederation with the ursines would bring us undeniable economic and military benefits. Given how weak we both are compared to our larger neighbors, uniting with the bears may be the only way to ensure our survival."
+
+Option A: "We accept."
+  - triggers: volsungrb.78
+
+Option B: "They cannot be trusted."
+  - triggers: scyflingb.48
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: volsungrb.78 [triggered by volsungrb.77]
+--------------------------------------------------------------------------------
+Title: "The Penguins Accept!"
+Description: "The penguins have accepted our invitation to unite! [PNG.GetLeader] arrived today for a face-to-face meeting with Eira during which the new confederation was officialized. Ursines and penguins alike are celebrating this historic achievement and the peace and prosperity it will surely bring. After centuries of separation, the creatures of the north finally stand together as one!"
+
+Option A: "We shall never be divided again!"
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.48 [triggered by scyflingb.48]
+--------------------------------------------------------------------------------
+Title: "The Penguins Refuse"
+Description: "We thought that [PNG.GetLeader] was a reasonable creature, but today he has shown his true colors. The penguins have rejected our invitation to unite, calling it "impossible" and "one of Paw Wellington's schemes." We know that such dishonorable behavior is commonplace outside of the polar bear clans, but we expected better from the penguins, our brothers in the land of ice and snow."
+
+Option A: "Brothers like this make you want to be an only child."
+  - add_political_power = 100
+  - add_war_support = 0.05
+  - create_wargoal

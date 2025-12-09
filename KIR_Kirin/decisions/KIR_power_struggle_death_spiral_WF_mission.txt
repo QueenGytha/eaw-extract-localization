@@ -1,0 +1,58 @@
+================================================================================
+DECISION: KIR_power_struggle_death_spiral_WF_mission
+================================================================================
+Name: "The Death Spiral"
+Description: "While the Matriarch Superior has continued to extol the unity of the kirin and praises the valiance of those who have perished honorably on the front lines, the very foundations of Kiria itself are crumbling. The Rising Fire, emboldened by the righteous fury of the downtrodden, has begun a violent assault against the ancient pillars of the Way of Fire and Kirian tradition. As Rising Sun hurls invective at Winter Frost in [KIR.Capital.GetCapitalVictoryPointName], the discontent seeps into the front lines, where reports speak of battles tragically lost due to the insubordination or outright friendly fire by Rising Fire fanatics. The situation is already nearly untenable, the final thread holding Kiria together snapping taut. Act quickly, or the entire edifice will be rent apart, leaving naught but ash and cinder behind."
+
+One-time decision
+
+Triggered Events:
+  - kirin_news.22
+  - kirin_council.49
+  - kirin_loyalists.260
+  - kirin_loyalists.26
+  - kirin_utility.43
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.22
+--------------------------------------------------------------------------------
+Title: "The Triumvirate Collapses"
+Description: "[This.GetNewspaperHeader]"It was like a firestorm, but worse. Angry, screaming, and growing closer by the minute." That was how one soldier fighting on behalf of the NAKP described the chaos across the front lines early this week. The Triumvirate in Vermilion has collapsed into anarchy, with the three leaders of Winter Frost, Rising Sun, and Premier Autumn Blaze vying for control over the ruined state. A coup attempt in Vermilion erupted into a second civil war, and the once unified allied factions have devolved into something akin to the pre-Vermilion era nirik warlord states, leaving destruction wherever they fight. Only the NAKP remains standing and sane, and Chairkirin Fickle Current has vowed to stand strong and repulse the regressive tide of warlordism. For the sake of the Realm, one can only hope he will be successful."
+
+Option A: "Only we can save Kiria from this madness!"
+  - add_stability = -0.1
+  - triggers: kirin_council.49
+
+Option B: "BURN THEM! KILL THEM ALL!"
+
+Option C: "We must defend our borders from rogue nirik!"
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.49 [triggered by kirin_news.22]
+--------------------------------------------------------------------------------
+Title: "Diary of a Madmare"
+Description: "Fickle Current stood by the window in his office and looked westward. Beyond the horizon, the Realm was burning, though few kirin had been able to make sense of it thus far. All anykirin in Fragrance knew was that the squabbling Triumvirate that ruled from Vermilion had gone down in flames—quite literally. Current had read the assessments and reports from the front that described the NAKP's enemies turning on each other in their trenches, and forward units had described entering the Vermilion loyalists' fortifications only to find charred bodies and blackened, boiled bloodstains along the walls. At night, the battlefield would glow with a blue and pink light, and the howls of monsters wailed into the darkness. By all accounts, the loyalist alliance has collapsed into violent nirik warlord splinter states, and a second inferno like the days before the Way of Fire had descended upon the Realm. Rather than making the war easier to fight, Current knew, it might have just gotten even harder. Feral, mindless nirik were monsters who ignored pain and cared little for self-preservation.\n\n"Sergeant Black Soot here to see you, sir," Current's secretary alerted him, and the NAKP's chairkirin turned around to find a charcoal gray mare standing by his desk. The insignia of the Death's Head Brigade glistened on the mare's shoulder, and in her magic was a soot-streaked book.\n\n"One of our spies was in Vermilion when the Triumvirate collapsed," Sergeant Black Soot said, and she set the book down on Current's desk. "He was by Autumn Blaze's side and was feeding us information since the war began. Thankfully, he managed to flee the capital as it burned to the ground, and the Brigade rescued him from deep behind enemy lines. Lines that were filled with nirik, mind you."\n\nFickle Current knew when a kirin was angling for more taels, and he gave her a nod. "Thank you, sergeant. I'll see to it that you're well rewarded. Now, what is this?" he asked, pointing to the book.\n\n"An excerpt from Autumn Blaze's personal journal," Black Soot said. "For your eyes only." Then she bowed her head. "My team will await further orders, sir." Current dismissed her with a wave of his hoof, then pulled over and opened up the book. Many of the pages were blackened and crumbled into ashes at the slightest touch, but one entry still remained: the last one. Autumn's usually flowing calligraphy was erratic and smudged, but behind the ash and what looked like blood, it was still legible."
+
+Option A: "A look into the breaking mind of a madmare."
+  - clr_country_flag = KIR_diary_SG_protag_1_UNAVAILABLE_flag
+
+--------------------------------------------------------------------------------
+EVENT: kirin_loyalists.260
+--------------------------------------------------------------------------------
+Title: "A Realm in Ruin"
+Description: "Vermilion was burning.\n\nNokirin knew who started the blaze; all anykirin knew was that everykirin had a match, and somekirin dropped theirs. Vermilion, the grandest city in the Realm of Kiria, and the holy city through which The Way of Fire had maintained peace in the Realm for centuries, had been all but reduced to ashes.\n\nRumors drifted across the realm like smoke from the ruined city. Somekirin had attempted to launch a coup; nokirin knew who struck first. Mystics of the Circle of the Serene Tendency had been found dead, lined up against a brick wall; the lifeless bodies of acolytes of the Rising Fire drifted down the Great Mellifluve. Nirik raged in the streets, their mindless howls of rage creating a cacophony of apocalypse over the ruined capital.\n\nThose rumors traveled to the frontlines faster than any telegraph or radio signal. The effects were localized at first, but soon conflagrated, like a single smoldering coal igniting a grand bonfire. The soldiers of The Way of Fire and The Rising Fire turned on each other up and down the front, slaughtering their former allies in a vicious bloodbath. Caught in the crossfire, the harmonists of the RaHP responded to attack with counterattack. Divisions disintegrated and the chain of command lay in ruins. There was only one rule: kill or be killed, no matter who stood at the other end of your rifle.\n\nAs Vermilion burned, the Matriarch disappeared into the smoke. Nokirin knew what happened to Rain Shine, but there was no sign of her as the days passed and the flames died down. Was she dead? Was she hiding? Her body was never found, but then again, not much remained of the palace when the ashes settled. All that remained was hatred, violent and cruel, and the supporters of each of the three parties that once fought to protect the Realm rallied around their leaders like the nirik warlord states of old. In a cruel twist of irony, only the NAKP remains sane and standing, the lone polity in the Realm not twisted by the hatred of the nirik state.\n\nOnly time will tell if they can put out the flames or if the inferno will engulf Fickle Current and his allies as well."
+
+Option A: "The NAKP is the last hope for a stable Realm."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_loyalists.26
+--------------------------------------------------------------------------------
+Title: "A Realm in Ruin"
+Description (variant 1): "Nirik Warlord"
+Description (variant 2): "Nirik Warlord"
+Description (variant 3): "Nirik Warlord"
+Description (variant 4): "Vermilion was burning.\n\nNokirin knew who started the blaze; all anykirin knew was that everykirin had a match, and somekirin dropped theirs. Vermilion, the grandest city in the Realm of Kiria, and the holy city through which The Way of Fire had maintained peace in the Realm for centuries, had been all but reduced to ashes.\n\nRumors drifted across the realm like smoke from the ruined city. Somekirin had attempted to launch a coup; nokirin knew who struck first. Mystics of the Circle of the Serene Tendency had been found dead, lined up against a brick wall; the lifeless bodies of acolytes of the Rising Fire drifted down the Great Mellifluve. Nirik raged in the streets, their mindless howls of rage creating a cacophony of apocalypse over the ruined capital.\n\nThose rumors traveled to the frontlines faster than any telegraph or radio signal. The effects were localized at first, but soon conflagrated, like a single smoldering coal igniting a grand bonfire. The soldiers of The Way of Fire and The Rising Fire turned on each other up and down the front, slaughtering their former allies in a vicious bloodbath. Caught in the crossfire, the harmonists of the RaHP responded to attack with counterattack. Divisions disintegrated and the chain of command lay in ruins. There was only one rule: kill or be killed, no matter who stood at the other end of your rifle.\n\nAs Vermilion burned, the Matriarch disappeared into the smoke. Nokirin knew what happened to Rain Shine, but there was no sign of her as the days passed and the flames died down. Was she dead? Was she hiding? Her body was never found, but then again, not much remained of the palace when the ashes settled. All that remained was hatred, violent and cruel, and the supporters of each of the three parties that once fought to protect the Realm rallied around their leaders like the nirik warlord states of old. In a cruel twist of irony, only the NAKP remains sane and standing, the lone polity in the Realm not twisted by the hatred of the nirik state.\n\nOnly time will tell if they can put out the flames or if the inferno will engulf Fickle Current and his allies as well."
+
+Option A: "The NAKP is the last hope for a stable Realm."
+

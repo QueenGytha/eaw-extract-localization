@@ -1,0 +1,86 @@
+================================================================================
+FOCUS: HIP_pay_the_piper
+================================================================================
+Name: "Pay The Piper"
+Description: "By relying only on domestic capital, we have amassed considerable war debts, much of it in the claws of a small number of businessgriffs in the arms and resource extraction industries. We shall sit down with these griffs and come to an agreement on how best to handle this situation."
+
+Prerequisites: HIP_reorganize_bat_territories
+Cost: 4 days
+
+Effects:
+  - triggers: arisfirst.56
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.56
+--------------------------------------------------------------------------------
+Title: "The Issue of Debt"
+Description: "Raft Wood had been invited to discuss terms with prominent businessgriff Plumage Moonfeather and his associates to handle the debt the government had accrued over the North Zebrican War. He couldn't shake the feeling that he was walking into a skinning, especially as the businessgriff grinned at him when he took his seat.
+
+"Thank you so much for joining us, chief advisor," Moonfeather began, "Your presence alone here greatly increases my confidence that we will get a good return on our investments. Monetary and otherwise."
+Moonfeather's contacts had been invaluable in rooting out the Phalanx, so he had more than a few favours accrued with the government.
+
+"Of course, Plumage," said Raft Wood, trying to remind himself that he was still in charge here, still the head of government, "I don't believe I've ever given you cause to think that I am anything less than fully reliable when it comes to debt-paying."
+"You? Of course. You're exceedingly reliable. But between the debt from rearmament, the millions of victory bonds my associates and I have purchased, and now the need to pay compensation to the wounded, the widowed, that messy Chiropterran occupation, the military retirement packages... not to mention those ambitious construction projects you're planning for Seaquestria to, ah, what was it? Ensure permanent autarky?"
+Raft startled. Those plans hadn't been announced to the business community! Moonfeather continued, ignoring Raft's look of surprise.
+
+"Now personally, I am fully confident in your ability to not default, although your refusal to consider loans from foreign countries and businesscreatures is regrettable. However, despite my confidence... well, I can only buy so many bonds. I know many businessgriffs who say that unless you adopt more pro-business policies, they won't take my word for it, and will demand interest rates for any further loans which you would find most disagreeable.""
+
+Option A: ""Fine. What exactly do you want?""
+  - triggers: arisfirst.57
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.57 [triggered by arisfirst.56]
+--------------------------------------------------------------------------------
+Title: "Pro-Business Policies"
+Description (variant 1): ""To be frank, Chief Advisor," said Plumage, "I'm already quite happy. Well, I'm fairly happy. I would like you to amend a few of those laws Novo passed when she was under the delusion -brought in by "harmonic capitalist" thinkers from Griffonia, mind you- that Harmony meant forcing businesses into a specific model of competition rather than letting the best excel and absorb uncompetitive firms."
+
+"You want me to repeal anti-trust laws?"
+"Amend, not repeal. We'll get into the details later. That's more of a personal thing; the real thing that will inspire confidence, make everygriff who owns a victory bond know that it is as good as cold hard cash, is ironically not even something you'll have to pay for."
+"And what's that?"
+
+"My associates have found some truly gigantic reservoirs of oil underneath Zarantia. With your blessing and a few limited trade deals to get this onto market... Well, we could start a bit of a black gold rush, you and I: it'll attract plenty of investment to develop the oil fields, inspire confidence in the economy in general, and my patriotic associates and I could reinvest some of those profits into more bonds. Why not let those barbaric Zarantians bankroll our reconstruction?"
+
+"Absolutely not!" exclaimed Raft Wood, "The whole point is to leave that chaotic continent behind us and go our own way. Actually enforcing extraction rights would require us to-"
+"My associates will handle that in Zarantia. I assure you, I have a way of working with the locals. So what do you say, Chief Advisor?""
+Description (variant 2): ""To be frank, Chief Advisor," said Plumage, "I'm already quite happy. Well, I'm fairly happy. I would like you to amend a few of those laws Novo passed when she was under the delusion -brought in by "harmonic capitalist" thinkers from Griffonia, mind you- that Harmony meant forcing businesses into a specific model of competition rather than letting the best excel and absorb uncompetitive firms."
+
+"You want me to repeal anti-trust laws?"
+"Amend, not repeal. We'll get into the details later. That's more of a personal thing; the real thing that will inspire confidence, make everygriff who owns a victory bond know that it is as good as cold hard cash, is ironically not even something you'll have to pay for."
+"And what's that?"
+
+"There's ample oil and rubber wealth in Colthage we could put to use. With your blessing and a few trade deals to get these resources to market... well, we could start a bit of a black gold rush, you and I: it'll inspire confidence in the economy, and my patriotic associates and I could reinvest some of those profits into more bonds. Why not let those arrogant Colthaginians bankroll our reconstruction?"
+
+"Absolutely not!" exclaimed Raft Wood, "The whole point is to leave that chaotic continent behind us and go our own way. Actually enforcing extraction rights would require us to-"
+"My associates will handle that. I assure you, there are plenty of pliable Colthaginians looking to be Sufrit, even if it means hoofing a few wells and plantations over to us. So what do you say, Chief Advisor?""
+
+Option A: ""I suppose there's nothing wrong with our enemies paying reparations...""
+  - add_ideas = limited_exports
+  - add_ideas = HIP_monopolised_economy_2
+  - add_ideas = HIP_monopolised_economy_1
+  - add_timed_idea
+  - Grants Idea: "Developing the Zarantian Oilfields"
+    Description: "Major Hippogriff industrialists are investing large sums in developing Zarantian oilfields."
+  - Grants Idea: "Partially Monopolised Economy"
+    Description: "The weakening of anti-trust laws has allowed monopolies to form in key industries. Prices are up and wages are down, although corporate profits have never been higher."
+  - Grants Idea: "Heavily Monopolised Economy"
+    Description: "Through a perfect storm of strongarming the state, war profits, and the gutting of anti-trust laws, a small clique of businessgriffs are rapidly pushing all smaller businesses out of the market. Wages are depressed, price-fixing is ubiquitous, and the public are losing faith in the government."
+
+Option B: ""Fine. But if you lose control, we won't bail you out.""
+  - add_ideas = limited_exports
+  - add_ideas = HIP_monopolised_economy_2
+  - add_ideas = HIP_monopolised_economy_1
+  - add_timed_idea
+  - Grants Idea: "Developing the Zarantian Oilfields"
+    Description: "Major Hippogriff industrialists are investing large sums in developing Zarantian oilfields."
+  - Grants Idea: "Partially Monopolised Economy"
+    Description: "The weakening of anti-trust laws has allowed monopolies to form in key industries. Prices are up and wages are down, although corporate profits have never been higher."
+  - Grants Idea: "Heavily Monopolised Economy"
+    Description: "Through a perfect storm of strongarming the state, war profits, and the gutting of anti-trust laws, a small clique of businessgriffs are rapidly pushing all smaller businesses out of the market. Wages are depressed, price-fixing is ubiquitous, and the public are losing faith in the government."
+
+Option C: ""Very well, as long as you can keep control down there.""
+  - add_ideas = HIP_monopolised_economy_2
+  - add_ideas = HIP_monopolised_economy_1
+  - Grants Idea: "Partially Monopolised Economy"
+    Description: "The weakening of anti-trust laws has allowed monopolies to form in key industries. Prices are up and wages are down, although corporate profits have never been higher."
+  - Grants Idea: "Heavily Monopolised Economy"
+    Description: "Through a perfect storm of strongarming the state, war profits, and the gutting of anti-trust laws, a small clique of businessgriffs are rapidly pushing all smaller businesses out of the market. Wages are depressed, price-fixing is ubiquitous, and the public are losing faith in the government."

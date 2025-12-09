@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: rivercity.35
+
+TRIGGERED BY:
+  [DECISION] RCT_ally_trade "Riverland Technological Exchange Program"
+           from: RCT_decisions.txt
+  [DECISION] RCT_BAK_trade "As Water Flows, So Does Friendship"
+           from: RCT_decisions.txt
+  [DECISION] FROM FROM
+           from: RCT_decisions.txt
+
+Events in chain: rivercity.35, rivercity.39, rivercity.38
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.35
+--------------------------------------------------------------------------------
+Title: "[From.GetName], Rising Like the Wave, Seeks Marine Technology"
+Description: "[From.GetName] has approached us with a proposal of technological cooperation, focussing on marine development that would depend on our naval expertise."
+
+Option A: "We should build on our strengths."
+  - triggers: rivercity.39
+
+Option B: "We're already experts, why share?"
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.35]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.35]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."

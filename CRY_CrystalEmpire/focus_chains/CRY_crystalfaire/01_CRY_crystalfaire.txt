@@ -1,0 +1,76 @@
+================================================================================
+FOCUS: CRY_crystalfaire
+================================================================================
+Name: "Crystal Fair"
+Description: "In honour of our great nation, I hereby announce the return of the Crystal Fair! I hope to see you all in attendance. I promise, it will be an event that nopony will want to miss."
+
+Prerequisites: None (root focus)
+Cost: 7 days
+
+Effects:
+  - triggers: cryscr.5
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.5
+--------------------------------------------------------------------------------
+Title: "Crystal Fair"
+Description: "The Crystal Fair is one of the oldest traditions of the Crystal Empire and it is shame that we have to ask Equestria for permission and funds to hold the event."
+
+Option A: "I'm sure Princess Celestia will agree."
+  - triggers: cryscr.6
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.6 [triggered by cryscr.5]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire wants to hold Crystal Fair"
+Description: "Princess Cadance has requested us to support the Crystal Fair celebration. She fears that they simply cannot afford the entirety of its cost, and the Crystal Ponies could really use something to cheer them up. How do we respond?"
+
+Option A: "May I have an invitation, Cadance?"
+  - add_political_power = -50
+  - triggers: cryscr.7
+
+Option B: "We don't have money for that."
+  - triggers: cryscr.8
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.7 [triggered by cryscr.6]
+--------------------------------------------------------------------------------
+Title: "Equestria Agrees"
+Description: "[EQS.GetLeader] granted us permission to carry out the Crystal Fair."
+
+Option A: "Great!"
+  - add_political_power = 25
+  - triggers: news.4
+  - triggers: crystalemp.1
+
+--------------------------------------------------------------------------------
+EVENT: news.4 [triggered by cryscr.7]
+--------------------------------------------------------------------------------
+Title: [news.4.t - not found]
+Description: [news.4.d - not found]
+
+Option A: [news.4.a]
+
+Option B: [news.4.b]
+
+Option C: [news.4.c]
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.1 [triggered by news.4]
+--------------------------------------------------------------------------------
+Title: "Aftermath of the Crystal Fair"
+Description: "The Crystal Fair held several days ago has boosted the unity of the crystal ponies, as expected."
+
+Option A: "It was a wonderful time, everypony."
+  - add_political_power = 200
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.8 [triggered by crystalemp.1]
+--------------------------------------------------------------------------------
+Title: "Equestria Refuses"
+Description: "[EQS.GetLeader] denied our proposal of holding a Crystal Fair."
+
+Option A: "Aww!"
+  - add_political_power = -50
+  - add_stability = -0.05

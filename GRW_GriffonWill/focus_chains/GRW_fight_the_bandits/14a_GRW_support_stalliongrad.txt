@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: GRW_support_stalliongrad
+================================================================================
+Name: "Support The Stallionist Breakaway"
+Description: "Given their position Stalliongrad offers a perfect opportunity for a land war with Equestria, as we need only ship our troops over rather than attempt to fight one of the largest navies on the planet...right?"
+
+Prerequisites: GRW_against_EQS
+Cost: 10 days
+
+Effects:
+  - triggers: stalliongrad.124
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.124
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] Offers An Alliance"
+Description: "[GRW.GetLeader] sent a message offering us to join their alliance and fight against the Alicorns together."
+
+Option A: "Join them."
+  - set_country_flag = STG_to_join_GRW_faction
+  - triggers: griffonwill.114
+
+Option B: "They should join us instead."
+  - set_country_flag = has_faction
+  - set_country_flag = GRW_to_join_STG
+  - triggers: griffonwill.114
+
+Option C: "They should join us instead."
+  - set_country_flag = STG_refused_alliance
+  - triggers: griffonwill.114
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.114 [triggered by stalliongrad.124]
+--------------------------------------------------------------------------------
+Title: [griffonwill.114.t - not found]
+Description (variant 1): "In an odd turn, [STG.GetName] wants to join our faction! Do we accept?"
+Description (variant 2): "Expectedly, [STG.GetName] wants us to join their faction. Do we accept?"
+Description (variant 3): "[STG.GetName] didn't want to be our ally unfortunately. We will have to plan the world revolution without them."
+
+Option A: "We accept them."
+
+Option B: "We join them then."
+
+Option C: "I see how it is."
+
+Option D: "Actually, I changed my mind."

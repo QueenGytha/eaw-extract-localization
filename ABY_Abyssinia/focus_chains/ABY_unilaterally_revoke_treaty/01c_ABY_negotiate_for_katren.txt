@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: ABY_negotiate_for_katren
+================================================================================
+Name: "Request The Return Of Katren"
+Description: "The current occupiers of Katren seem to be open for negotiations. Perhaps we can convince them to vacate our territory peacefully. If not, we will still have to reclaim Katren by force, but hopefully they will listen to reason and understand that the town was seized illegally."
+
+Prerequisites: (ABY_unilaterally_revoke_treaty OR ABY_try_to_negotiate)
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.84
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.84
+--------------------------------------------------------------------------------
+Title: "Abyssinia Requests The Return of Katren"
+Description: "A diplomatic communique from [ABY.GetNameDef]: they are asking for our garrison troops to vacate the disputed port town of Katren peacefully, as in their eyes it is under illegal foreign occupation. While they may be correct, it is also true that holding Katren gives us a beachhead on Zebrica and the Abyssinian peninsula, allowing us to exert influence over the Abyssinian government. Of course, if we do not leave peacefully, they will expel us by force. But perhaps a war is just what we need to further expand our holdings?"
+
+Option A: "They can have it back."
+  - triggers: abyssinia.85
+
+Option B: "It's ours now. They'll have to accept it."
+  - triggers: abyssinia.86
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.85 [triggered by abyssinia.84]
+--------------------------------------------------------------------------------
+Title: "Katren Is Secured"
+Description (variant 1): "Humbert had a rare smile on his lips as he presented himself before Gomez's throne, bowing deeply and taking off his tophat. "I have returned from my journey to [From.Capital.GetName]. And I come bearing good news."\nThe smile was infectious, and soon Gomez smiled faintly as well. "I presume they ordered their troops to leave Katren?"\n"Correct, my liege. I heard from Thurston that our own troops are already moving to secure the port town."\nGomez let out a long, relieved sigh. "This went better than I expected. Thank you for your diplomatic efforts, Temesgen."\n"Glad to be in your service, your majesty," Humbert replied with satisfaction and bowed respectfully."
+Description (variant 2): "Humbert had a rare smile on his lips as he presented himself before Morticia's throne, which was rather small compared to Gomez's empty one, bowing deeply and taking off his tophat. "I have returned from my journey to [From.Capital.GetName]. And I come bearing good news."\nThe smile was infectious, and soon Morticia smiled warmly as well. "Ah, so they agreed to leave Katren peacefully?"\nHumbert nodded. "I heard from Thurston that our own troops are already moving to secure the port town."\nMorticia clasped her claws. "I am glad no blood had to be shed over this stupid territorial dispute. On behalf of my husband, thank you, Humbert."\n"Glad to be in his service," Humbert replied with a formal yet dull tone and bowed."
+Description (variant 3): "Sharp Spear raised her binoculars and looked down from the hill she stood upon. She could see the port of Katren down below, which was full of [From.GetAdjective] ships getting filled with supplies and griffons. Then, she lowered them and sighed from relief. "I was really worried we'd have to start shooting at them to convince them to leave. That would've probably started another bloody conflict..."\nFahd Al-Kasaar, who stood besides her, smiled and put a reassuring hoof on her shoulder. "I never would've guessed you're such a diplomat. First signing a treaty with the Patriotic Front, and now this. What happened to that fearsome warrior who shot first and asked questions later?"\nSharp snorted in amusement. "I guess she just got tired of the violence. Besides, why risk your life fighting enemies when you can just ask them nicely to stop?""
+
+Option A: "What a relief."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.86 [triggered by abyssinia.85]
+--------------------------------------------------------------------------------
+Title: "Negotiations Fail"
+Description (variant 1): "Humbert had a grim expression on his face as he presented himself before Gomez's throne, bowing deeply and taking off his tophat. "I have returned from my journey to [From.Capital.GetName]. And I come bearing bad news."\nGomez's brow furrowed in concern. "I presume they refused to let go of Katren?"\n"Correct, my liege. I heard from Thurston that they have even decided to reinforce the local garrison."\nGomez let out a long, exasperated groan. "This went about as well as I had expected. Nevertheless, I appreciate your efforts, Temesgen. I'll have to take this from here... by which I mean tell the army to kick them out."\n"Glad to be in your service, your majesty," Humbert replied with a formal yet dull tone and bowed respectfully."
+Description (variant 2): "Humbert had a grim expression on his face as he presented himself before Morticia's throne, which was rather small compared to Gomez's empty one, bowing deeply and taking off his tophat. "I have returned from my journey to [From.Capital.GetName]. And I come bearing bad news."\nMorticia frowned angrily. "Ah, so they decided to be stubborn, huh?"\nHumbert nodded. "I heard from Thurston that they have even decided to reinforce the local garrison."\nMorticia grumbled to herself. "That won't help them much when the Abyssinian army comes marching in." She tried to calm down and regain her composure. "In any case, thank you for trying to solve this diplomatically, Humbert."\n"Glad to be in his service, your majesty," Humbert replied with a formal yet dull tone and bowed."
+Description (variant 3): "Sharp Spear raised her binoculars and looked down from the hill she stood upon. She could see the port of Katren down below, which was full of [From.GetAdjective] ships disgorging supplies and armed griffons. Then, she lowered them and sighed tiredly. "I was really worried we'd have to start shooting at them to convince them to leave. Seems that's indeed the case..."\nFahd Al-Kasaar, who stood besides her, put a comforting hoof on her shoulder. "Seems you can't always avoid conflict like you wished."\nShe slumped slightly. "Yeah... oh well. I can't back down now, or I'll appear pathetically weak."\nFahd nodded. "You're right. Anyways, come on, let's go. It's not safe for us here.""
+
+Option A: "We'll have to take it back by force, then."
+  - declare_war_on
+  - triggers: abyssinia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia_news.3 [triggered by abyssinia.86]
+--------------------------------------------------------------------------------
+Title: "The Abyssinian Crisis"
+Description: "[This.GetNewspaperHeader]After several years of tolerating foreign occupation, the government of Abyssinia has now decided to reclaim the disputed port town of Katren by force. It was originally seized by Wingbardy in 1006 under questionable circumstances and secured with the controversial Treaty of Katren. However, with the treaty no longer respected by Abyssinia, it was only a matter of time before Abyssinia would try to reassert their own claim over the settlement. Rather than giving up, the current occupiers of Katren have decided to fight back, and a larger war seems to be breaking out between the two nations."
+
+Option A: "We shall push them back into the sea!"
+
+Option B: "Katren is ours!"
+
+Option C: "Is that small town worth dying for?"

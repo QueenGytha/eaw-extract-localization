@@ -1,0 +1,159 @@
+================================================================================
+FOCUS: ELF_middle_1
+================================================================================
+Name: "Trust in the Duumvirs"
+Description: "Neither Starlight Glimmer nor Trixie Lulamoon is the kind of pony that the average Equestrian would have expected to lead this uprising, and yet they have risen to the call more than anypony else. They have sworn a solemn oath to restore Equestria, and the ELF has to put its trust in their sincerity."
+
+Prerequisites: (ELF_mobilise_the_masses OR ELF_our_liberatory_crusade OR ELF_middle_0)
+Cost: 7 days
+
+Effects:
+  - triggers: MAN_ELF_new.207
+  - triggers: MAN_ELF_new.207
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.207
+--------------------------------------------------------------------------------
+Title: "Running Low"
+Description: "The ELF could pretend that it was a full army, but the truth was that in way too many cases they were a rebel organization, partisans and militias strapped for equipment and resources, and the more this war raged on the more it mattered. Starlight and Trixie had both found themselves forced to come up with a solution. As it was though, the alternatives looked grim.
+"I don't see how we can keep this going without doing something drastic," Starlight sighed as she poured over the latest reports. The initiative was everything for them right now, but without resources, they couldn't keep it.
+"And I can only pull rabbits out of my hat, not food for an army," Trixie agreed, slumping over the table as her disdain for paperwork finally took over. "Hey... should we make a grand show of "supporting the cause" and so? See how many donations we can get. Or heck, sell off the stuff in the museums to private collectors get money to buy whatever we can. It'll take some of the strain off at least"
+"That's not going to help, not enough," Starlight grimaced. "And there's then the question what we do when ponies' charity dry up. I can't believe I'm saying this, but we'll probably have to requisition what we need by force..."
+"You mean steal?" Trixie drawled. "March into ponies' homes and take food, fuel, vehicles, anything we think we might need? Knew you'd become a tyrant in the end."
+"No! We would have to hoof out IOUs to them and promise compensation after the war, but I don't see any other way we can do this right now. We need supplies equipment, and we need it now"
+"And we certainly can't rely on charity after pulling this stunt," Trixie pointed out."
+
+Option A: "Start organizing collections."
+  - remove_ideas = ELF_weapons_collection_effort
+  - set_country_flag = ELF_weapons_collection_effort_acquired_previously
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Emergency Rearmament"
+  - Grants Idea: "Strategic Rearmament"
+  - triggers: MAN_ELF_new.208
+
+Option B: "Celestia help us, begin seizing what we need."
+  - triggers: MAN_ELF_new.208
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.208 [triggered by MAN_ELF_new.207]
+--------------------------------------------------------------------------------
+Title: "Unruly Militias"
+Description: "With an explosive sigh, Trixie fell forwards, draping herself over Starlight's back as Starlight tried to focus on the letter in front of her. "I'm bored," Trixie complained. "Are you not done yet?"
+"No, I'm not." Starlight was struggling to not get annoyed with her friend. "And you probably should look at this too. Sometimes the Socialists are more trouble than they are worth."
+"I could have told you that," Trixie drawled. "What are they doing now?"
+"They're continuing to insist on staying outside the chain of command and keep their militias intact, voting for their officers and so on. It's getting messy, and the generals are getting really fed up with them. They're trying to centralize the militias but the socialists refuse. Sooner or later, they'll end up in trouble because of it.
+"So leave them intact then," Trixie said. "I know high command wants to have everything exactly the same always, but you can't always get what you want. Besides, it'll be the socialists who pay the price."
+"Maybe we should try to reason with them," Starlight mused. "Find some common ground. Maybe post-war concessions would work. If they don't integrate properly it'll be harder on everypony."
+"Just leave it." Trixie reiterated. "They'll learn their lesson in the end when their rag-tag bands can't get proper support."
+"Ponies will die, Trixie."
+"Ponies are dying no matter what we do, and letting the socialists bully us into getting special treatment isn't going to make anypony happy. They're being spoiled brats, and brats don't get dessert."
+"Brats because they don't trust the Equestrian leadership after the history with Stalliongrad?"
+"Yes?""
+
+Option A: "We must work together, regardless of ideology."
+  - triggers: MAN_ELF_new.209
+
+Option B: "Leave them be, they're still our allies in the fight."
+  - add_political_power = 50
+  - triggers: MAN_ELF_new.209
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.209 [triggered by MAN_ELF_new.208]
+--------------------------------------------------------------------------------
+Title: "Luxuries in Times of War"
+Description: ""Well this is tacky," Starlight said as she read the list. It stood clear that if you had gotten in good with the changeling leadership the world was your oyster, and judging from the lists of luxury goods and special deliveries that they had seized, quite a few had taken the chance. They had seized tonnes of luxury items, mostly food, from all over the world. Trixie looked over the list as well, rolling her eyes at the sight, but then she grinned.
+"Tacky... but perfect! Remember how those nobleponies and industrialists in Manehattan? They weren't too happy with us after losing their fancy life. This is how we sort them out. Give them some of this stuff, treat them to a couple of nice dinners and give them a couple of new drapes or a sofa and they'll calm down and get more on our side!"
+"That's stupid," Starlight retorted. "This should go out among the average pony. Food shortages are already an issue. Are we seriously going to have fancy dinners while ponies go hungry?"
+"Do I need to remind you of our Saddle Arabia trip?" Trixie scoffed. "One haycake can't feed ten ponies. You'd be wasting it all instead of getting some actual use out of it. You know, a favor for a favor?"
+"It's about the message!" Starlight snapped. "What will the regular pony think when they see us sitting there, feasting while they hunger? We'd be giving the most to those who need the least when it should be the other way around!"
+"Oh here we go," Trixie rolled her eyes. "I knew you'd start paraphrasing Caramel Marks at some point. Do you want to make good use of this stuff or is it more important that everypony gets almost nothing instead of someponies something?!"
+"Maybe I'm trying to actually alleviate issues instead of coddling ponies whining about losing their third palace?!" The two mares ended up glaring at each other, seemingly about to come to blows."
+
+Option A: "We are feeding the needy, and that's it!"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: MAN_ELF_new.210
+
+Option B: "Guess we're buttering up the elites..."
+  - add_political_power = 150
+  - triggers: MAN_ELF_new.210
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.210 [triggered by MAN_ELF_new.209]
+--------------------------------------------------------------------------------
+Title: "Mob Justice"
+Description: ""They are doing WHAT?!" Starlight exclaimed, slamming her hooves into the table as she stared down the officer. Slowly sinking back into her seat, she groaned. And now there were lynchings on top of everything else? It wasn't that it didn't make sense - after all, there were those who had collaborated, and there were those who had suffered because of it. Now, as the changeling stranglehold over Equestria was being broken, there were obviously going to be ponies looking to settle the score... "What do we do?" she asked Trixie.
+"Of course they'll want blood," Trixie muttered. "Too familiar - they feel slighted and now they ride on each other's backs... but you gotta give the crowd what they want, or they abandon you... Prison camps", she suddenly exclaimed. "We gather up whoever they accuse of collaboration and stick them in guarded camps. They can sit this one out and we deal with it later, maybe even use them for extra labour if we have to."
+"What?" Starlight couldn't believe her ears. "Are you seriously... we aren't even close to winning the war! Are we going to have these ponies stuck in camps for how long? Months? Years?"
+"Well, what's your alternative? Say "please don't"?!"
+"How about putting an end to the killing?! If we have to enforce martial law and patrol the streets to stop the riots and lynchings, then that's what we'll do."
+"And pull soldiers off the front lines?" Trixie asked incredulously. "Do you seriously think we can afford that?"
+"Do you think we can afford the divisions that having had large parts of Equestria locked up for years will cause when this war is over?"
+"Well, we're not even going to survive to see that with your idea!" Starlight and Trixie stared each other down, both equally enraged, yet in the end, a decision would have to be made."
+
+Option A: "Declare martial law and impose order, we are not tearing each other apart."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+
+Option B: "Intern anypony accused of collaborationism until the war ends."
+  - add_political_power = -150
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.207
+--------------------------------------------------------------------------------
+Title: "Running Low"
+Description: "The ELF could pretend that it was a full army, but the truth was that in way too many cases they were a rebel organization, partisans and militias strapped for equipment and resources, and the more this war raged on the more it mattered. Starlight and Trixie had both found themselves forced to come up with a solution. As it was though, the alternatives looked grim.\n"I don't see how we can keep this going without doing something drastic," Starlight sighed as she poured over the latest reports. The initiative was everything for them right now, but without resources, they couldn't keep it.\n"And I can only pull rabbits out of my hat, not food for an army," Trixie agreed, slumping over the table as her disdain for paperwork finally took over. "Hey... should we make a grand show of "supporting the cause" and so? See how many donations we can get. Or heck, sell off the stuff in the museums to private collectors get money to buy whatever we can. It'll take some of the strain off at least"\n"That's not going to help, not enough," Starlight grimaced. "And there's then the question what we do when ponies' charity dry up. I can't believe I'm saying this, but we'll probably have to requisition what we need by force..."\n"You mean steal?" Trixie drawled. "March into ponies' homes and take food, fuel, vehicles, anything we think we might need? Knew you'd become a tyrant in the end."\n"No! We would have to hoof out IOUs to them and promise compensation after the war, but I don't see any other way we can do this right now. We need supplies equipment, and we need it now"\n"And we certainly can't rely on charity after pulling this stunt," Trixie pointed out."
+
+Option A: "Start organizing collections."
+  - remove_ideas = ELF_weapons_collection_effort
+  - set_country_flag = ELF_weapons_collection_effort_acquired_previously
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Emergency Rearmament"
+  - Grants Idea: "Strategic Rearmament"
+  - triggers: MAN_ELF_new.208
+
+Option B: "Celestia help us, begin seizing what we need."
+  - triggers: MAN_ELF_new.208
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.208 [triggered by MAN_ELF_new.207]
+--------------------------------------------------------------------------------
+Title: "Unruly Militias"
+Description: "With an explosive sigh, Trixie fell forwards, draping herself over Starlight's back as Starlight tried to focus on the letter in front of her. "I'm bored," Trixie complained. "Are you not done yet?"\n"No, I'm not." Starlight was struggling to not get annoyed with her friend. "And you probably should look at this too. Sometimes the Socialists are more trouble than they are worth."\n"I could have told you that," Trixie drawled. "What are they doing now?"\n"They're continuing to insist on staying outside the chain of command and keep their militias intact, voting for their officers and so on. It's getting messy, and the generals are getting really fed up with them. They're trying to centralize the militias but the socialists refuse. Sooner or later, they'll end up in trouble because of it.\n"So leave them intact then," Trixie said. "I know high command wants to have everything exactly the same always, but you can't always get what you want. Besides, it'll be the socialists who pay the price."\n"Maybe we should try to reason with them," Starlight mused. "Find some common ground. Maybe post-war concessions would work. If they don't integrate properly it'll be harder on everypony."\n"Just leave it." Trixie reiterated. "They'll learn their lesson in the end when their rag-tag bands can't get proper support."\n"Ponies will die, Trixie."\n"Ponies are dying no matter what we do, and letting the socialists bully us into getting special treatment isn't going to make anypony happy. They're being spoiled brats, and brats don't get dessert."\n"Brats because they don't trust the Equestrian leadership after the history with Stalliongrad?"\n"Yes?""
+
+Option A: "We must work together, regardless of ideology."
+  - triggers: MAN_ELF_new.209
+
+Option B: "Leave them be, they're still our allies in the fight."
+  - add_political_power = 50
+  - triggers: MAN_ELF_new.209
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.209 [triggered by MAN_ELF_new.208]
+--------------------------------------------------------------------------------
+Title: "Luxuries in Times of War"
+Description: ""Well this is tacky," Starlight said as she read the list. It stood clear that if you had gotten in good with the changeling leadership the world was your oyster, and judging from the lists of luxury goods and special deliveries that they had seized, quite a few had taken the chance. They had seized tonnes of luxury items, mostly food, from all over the world. Trixie looked over the list as well, rolling her eyes at the sight, but then she grinned.\n"Tacky... but perfect! Remember how those nobleponies and industrialists in Manehattan? They weren't too happy with us after losing their fancy life. This is how we sort them out. Give them some of this stuff, treat them to a couple of nice dinners and give them a couple of new drapes or a sofa and they'll calm down and get more on our side!"\n"That's stupid," Starlight retorted. "This should go out among the average pony. Food shortages are already an issue. Are we seriously going to have fancy dinners while ponies go hungry?"\n"Do I need to remind you of our Saddle Arabia trip?" Trixie scoffed. "One haycake can't feed ten ponies. You'd be wasting it all instead of getting some actual use out of it. You know, a favor for a favor?"\n"It's about the message!" Starlight snapped. "What will the regular pony think when they see us sitting there, feasting while they hunger? We'd be giving the most to those who need the least when it should be the other way around!"\n"Oh here we go," Trixie rolled her eyes. "I knew you'd start paraphrasing Caramel Marks at some point. Do you want to make good use of this stuff or is it more important that everypony gets almost nothing instead of someponies something?!"\n"Maybe I'm trying to actually alleviate issues instead of coddling ponies whining about losing their third palace?!" The two mares ended up glaring at each other, seemingly about to come to blows."
+
+Option A: "We are feeding the needy, and that's it!"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: MAN_ELF_new.210
+
+Option B: "Guess we're buttering up the elites..."
+  - add_political_power = 150
+  - triggers: MAN_ELF_new.210
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.210 [triggered by MAN_ELF_new.209]
+--------------------------------------------------------------------------------
+Title: "Mob Justice"
+Description: ""They are doing WHAT?!" Starlight exclaimed, slamming her hooves into the table as she stared down the officer. Slowly sinking back into her seat, she groaned. And now there were lynchings on top of everything else? It wasn't that it didn't make sense - after all, there were those who had collaborated, and there were those who had suffered because of it. Now, as the changeling stranglehold over Equestria was being broken, there were obviously going to be ponies looking to settle the score... "What do we do?" she asked Trixie.\n"Of course they'll want blood," Trixie muttered. "Too familiar - they feel slighted and now they ride on each other's backs... but you gotta give the crowd what they want, or they abandon you... Prison camps", she suddenly exclaimed. "We gather up whoever they accuse of collaboration and stick them in guarded camps. They can sit this one out and we deal with it later, maybe even use them for extra labour if we have to."\n"What?" Starlight couldn't believe her ears. "Are you seriously... we aren't even close to winning the war! Are we going to have these ponies stuck in camps for how long? Months? Years?"\n"Well, what's your alternative? Say "please don't"?!"\n"How about putting an end to the killing?! If we have to enforce martial law and patrol the streets to stop the riots and lynchings, then that's what we'll do."\n"And pull soldiers off the front lines?" Trixie asked incredulously. "Do you seriously think we can afford that?"\n"Do you think we can afford the divisions that having had large parts of Equestria locked up for years will cause when this war is over?"\n"Well, we're not even going to survive to see that with your idea!" Starlight and Trixie stared each other down, both equally enraged, yet in the end, a decision would have to be made."
+
+Option A: "Declare martial law and impose order, we are not tearing each other apart."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+
+Option B: "Intern anypony accused of collaborationism until the war ends."
+  - add_political_power = -150

@@ -1,0 +1,35 @@
+================================================================================
+EVENT CHAIN: scs.6
+
+TRIGGERED BY:
+  [EVENT] scs.6
+
+Events in chain: scs.6, scs.7
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.6
+--------------------------------------------------------------------------------
+Title: [scs.6.t - not found]
+Description: [scs.6.d - not found]
+
+Option A: [scs.6.a]
+  - annex_country
+
+Option B: [scs.6.b]
+  - add_political_power = 150
+  - add_war_support = 0.15
+  - triggers: scs.7
+
+--------------------------------------------------------------------------------
+EVENT: scs.7 [triggered by scs.6]
+--------------------------------------------------------------------------------
+Title: "Buffalo Tribes Refuse Our Proposal!"
+Description: "The savage Buffaloes have refused our proposal of returning our land! This is a disaster for the ruling Chairpony [SCS.GetLeader], with Southern Defence Party quick to capitalise."
+
+Option A: "There is nothing we can do."
+  - add_political_power = -250
+
+Option B: "To Tartarus with negotiations, this is our land!"
+  - add_political_power = -150
+  - create_wargoal

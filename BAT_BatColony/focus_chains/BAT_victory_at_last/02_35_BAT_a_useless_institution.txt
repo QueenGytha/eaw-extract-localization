@@ -1,0 +1,73 @@
+================================================================================
+FOCUS: BAT_a_useless_institution
+================================================================================
+Name: "End the Native Affairs Commission"
+Description: "The time has come to disband the NAC. For centuries, it has gifted us with ample laborers for development projects and, after time, new converts to the faith and proud citizens. But the Empress has decreed it shall come to an end, and so it shall. But we shall be eternally thankful for all its officials, and especially its head, Eternal Eclipse."
+
+Prerequisites: BAT_open_the_markets AND BAT_orders_from_up_top
+Cost: 5 days
+
+Effects:
+  - remove_ideas = BAT_slavery
+  - triggers: bat.113
+
+--------------------------------------------------------------------------------
+EVENT: bat.113
+--------------------------------------------------------------------------------
+Title: "The Servant Rests"
+Description: "Lucent Eclipse looked around him at the boxes. His Grandfather's entire life, all that he had achieved and all that he had done for the Legion and the NAC, all packed neatly up into seventeen brown boxes that now filled his Grandfather's former office. Behind him, Eternal entered carrying a clipboard, he circled around examining everything thoroughly.
+
+"That all Grandpa?" Lucent asked, "I can't see anything else." Eternal looked over the clipboard, squinted, and replied, "I think it is Lucent. We can start getting this all to the truck." Lucent smiled as he watched his Grandfather go over to one of the boxes, this is the thestral he's admired all these years, diligent, pragmatic, a public servant to rival the founders of his Ursa Legion. But now, he was out of one of his jobs. The NAC was being abolished, and they were clearing out the building. Lucent thought he had heard it was being made into a new temple. Not like New Ayacachtli needed any more of those...
+
+"Agh!" The grunt came low and guttural, as Lucent looked over to see his Grandfather clutching his flank, Lucent ran to him and asked, "What's wrong?" Eternal waved his grandson away, "It's... nothing. Just some wear on the old bones. And muscles... and well everything." He let out a hearty chuckle, but Lucent didn't laugh back. "Grandpa..." he said "Have you ever thought about taking a break from work?" Eternal stopped. "Lucent. This has been my life for years and years. I don't know if I'd be able to do anything else." He pulled over a chair and sat down, "I mean, I can't say I haven't considered it. But what would I do?" "Whatever you wanted to!" Lucent exclaimed, "You've done more than almost any citizen in this nation to help our goddess return. I'd say even more than old Breeze even." Eternal waved his hoof dismissively at this, "It's true!" Lucent continued, "I think you really do deserve a break, for however long you need."
+
+Eternal paused and thought, Lucent stood still as his Grandfather pondered his words. Eternal then stood up, walked over to Lucent, placed a hoof on his shoulder and said, "Alright. But I'm not doing this half way then. I'm retiring. You'll lead the Legion." Lucent stood shocked, "Retire? Really? I mean, if it is what you want, sure, but wow. I... I don't know if I am ready!" Eternal chuckled, "You said it yourself, I need a break. And also, I know you'll do great, Lucent. I have full trust in you." The two embraced and smiled at one another before Eternal began again, "Now come on, let's get all this stuff out of here. But maybe you can lift the boxes this time.""
+
+Option A: "I'm sure he'll find something to do."
+  - set_country_flag = BAT_eternal_retired
+  - set_country_flag = BAT_carrot_stick_not_advisor
+  - triggers: bat.122
+
+--------------------------------------------------------------------------------
+EVENT: bat.122 [triggered by bat.113]
+--------------------------------------------------------------------------------
+Title: "A Peaceful End"
+Description: ""Batton was over here yesterday, believe it or not. Old bastard was making eyes at the nurse and it's his niece for Nightmare's sake. I hope you're still keeping an eye on him," Eternal said with an amused chuckle, shaking a hoof at Autumn as the stallion across from him nursed a nip of whiskey.
+
+"He's a capable commander, if somewhat distractible...if he tries anything with your nurse, I still have enough clout to arrange an accident. It's been five years since you retired and you're looking like a skeleton!" Autumn added with a prodding laugh to his friend. "Don't tell me you found your strength in that paperwork?"
+
+"Truthfully? I think I did," Eternal admitted with a rumbling laugh, the old stallion looking at Autumn with a sympathetic expression. "Our purpose for all those years was to ensure the Nightmare's return. Once her victory was secured...it felt like a weight had been taken off my shoulders, yes...but haven't you felt it too? The aimlessness. Like we've been untethered from it all."
+
+"I don't follow?" Autumn lied, all too familiar with the feeling over the last few months since his own retirement.
+
+"We won, Autumn. What comes next? It's our children's crusade...not ours. The Empress shall guide them along a truly righteous path. Old soldiers like us? We need to fade away," Eternal admitted as he caught an understanding nod in agreement from Autumn. "I've felt myself going these last couple of days. I will be dying soon."
+
+"You stubborn sod, only you could schedule dying from old age," Autumn grimly stated, leaning forward. "Why me? Shouldn't Lucent be here? Nightmare Moon herself would answer a request from you!"
+
+"Perhaps, but you might be insightful in espionage...but you've always had blind spots," Eternal teased, offering a small wooden box to Autumn. "Give this to Lucent, when the time comes. I think he'd seek your permission regardless.""
+
+Option A: "One last gift for Lucent."
+  - set_country_flag = BAT_eternal_died
+  - clr_country_flag = BAT_eternal_retired
+  - triggers: bat.123
+
+--------------------------------------------------------------------------------
+EVENT: bat.123 [triggered by bat.122]
+--------------------------------------------------------------------------------
+Title: "The Funeral"
+Description: "The former Lord Commander, Eternal Eclipse, has died. One of the principal architects of Operation Moonshine's success laid at long last in peace. He was found clutching two letters to his chest by a Labourer that worked in his estate.
+
+The first was a sealed copy of his will.
+
+The second was an estimated time of death, the old soldier meticulous to the last as he made sure to keep his death on schedule.
+
+By the time word reached Equus, the Legionary Council had already opened the seal on Eternal's will. The late hero, ever vigilant, had already put together plans for his own funeral. The only change the Council would implement would be at the Empress' request.
+
+There would be no pallbearers.
+
+Nightmare Moon herself would carry the late Lord Commander's casket to his modest grave among the ancestral burial grounds of the Ursa Legion. Eternal had never been one for spectacle, but Lucent ceded that it was perhaps the greatest honor his grandfather deserved.
+
+Unlike the parades that followed in the wake of Moonshine, there was no music. No celebration. The Night Empress carried Eternal's casket through the streets of the capitol with only the beat of the Ursa Legion's hooves behind her."
+
+Option A: "A nation mourns."
+  - add_political_power = 10

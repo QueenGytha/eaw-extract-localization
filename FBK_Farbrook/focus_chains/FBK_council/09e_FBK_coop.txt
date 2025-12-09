@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: FBK_coop
+================================================================================
+Name: "A Military Exchange"
+Description: "Our newfound allies have much to teach us, but we also have much we can show them. In particular, we are experienced in the ways of mountain warfare, while they have better guns than we do. We will offer them a trade - we will train their soldiers in the intricacies of mountain warfare, in exchange for assistance with modernising our firearms."
+
+Prerequisites: FBK_princely_ally
+Cost: 8 days
+
+Effects:
+  - triggers: FBK.36
+
+--------------------------------------------------------------------------------
+EVENT: FBK.36
+--------------------------------------------------------------------------------
+Title: "Farbrook requests a Military Exchange"
+Description: "Farbrook, our new ally, has offered us their expertise in mountain warfare in exchange for better weapons technology."
+
+Option A: "Seems like a good deal."
+  - add_political_power = -30
+  - triggers: FBK.37
+
+Option B: "We'd rather not."
+  - triggers: FBK.38
+
+--------------------------------------------------------------------------------
+EVENT: FBK.37 [triggered by FBK.36]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepts"
+Description: "[From.GetName] has accepted our offer, providing us with better weapons technology in exchange for our mountaineering experience."
+
+Option A: "Excellent!"
+
+--------------------------------------------------------------------------------
+EVENT: FBK.38 [triggered by FBK.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] rejects"
+Description: "[From.GetName] has, bizarrely, rejected our offer, even though we are supposed to be allies!"
+
+Option A: "I can't believe they've done this!"

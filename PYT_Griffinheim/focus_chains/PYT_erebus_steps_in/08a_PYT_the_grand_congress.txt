@@ -1,0 +1,107 @@
+================================================================================
+FOCUS: PYT_the_grand_congress
+================================================================================
+Name: "The First All Herzland Congress"
+Description: "We have finally managed to unify all of Herzland. Now that our task is over we should call congress of representatives from all the lands to decide future direction of our nation. No matter what happens this will change future of Herzland for decades to come."
+
+Prerequisites: PYT_take_feathisia_neutrality AND PYT_take_bronzehill_strawberry_neutrality AND PYT_take_romau_and_yale_neutrality AND PYT_take_katerin_and_angriver_neutrality
+Cost: 4 days
+
+Effects:
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - triggers: marschen.49
+
+--------------------------------------------------------------------------------
+EVENT: marschen.49
+--------------------------------------------------------------------------------
+Title: "The Herzland Congress"
+Description: "After the successful unification of the Heartlands, the government of Greifenmarschen convened an all-Herzlander congress in the capital. This congress may as well be the most important event this decade as it will most likely shape our future for decades to come. Representatives from the entire country gathered here to express their opinion on the future course of the nation.
+
+In the end, after many hours of debate, it has been decided that Herzland would become a Republic. The new election date for the first all-Herzlander government was set and it will be their actions that will finalize the shape of the new Republic.
+
+Among all this, a very important event took place. Erebus Whiteplume, leader of Greifenmarschen's conservatives announced his retirement from politics, as stated by none other than himself. His health and age wouldn't allow him to carry on his duties efficiently. What this may mean for GKVP in the upcoming elections is a mystery, but one thing is clear: Erebus was a solid constant in political life of Greifenmarschen for a few decades, and his retirement will certainly shake up things as everyone was expecting he would be one to give this new Republic its look and character."
+
+Option A: "A most unexpected outcome."
+  - triggers: marschen.50
+
+--------------------------------------------------------------------------------
+EVENT: marschen.50 [triggered by marschen.49]
+--------------------------------------------------------------------------------
+Title: "The Heirs"
+Description: "After the recent resignation of Erebus from his party, the fate of the Greifenmarschen Konservative Volkspartei is uncertain. After several days of silence, party representatives announced a fusion of GKVP and several other parties into proper Herzlander conservative party. In their manifesto for upcoming elections, they vowed to achieve the goals of turning Herzland into a strong and united republic that will protect all its citizens, with firm yet just laws, and building Herzland into a strong economic hegemon in the region while not trampling all over the workers and protecting their rights.
+
+They announced Werner Ebonplume, a long-standing member of the party, as their candidate in the upcoming elections. It is too soon to tell if he'll be able to lead the party towards victory or not. However, if rallies are any indications of their chances, it seems party was able to recover from the loss of Erebus and retain at least the main core of their voters. Werner himself, may not be a passionate speaker but his calm and dignified appearance and delivery certainly comes a long way with griffons in attendance."
+
+Option A: "They seem like a nice lot."
+  - triggers: marschen.51
+
+--------------------------------------------------------------------------------
+EVENT: marschen.51 [triggered by marschen.50]
+--------------------------------------------------------------------------------
+Title: "From The Scheißwald With Love"
+Description: "As the election cycle continues another challenger appears on the political scene. Many social-liberal, market-liberal and social democratic-minded politicians from all corners of Herzland have come together and formed a new party around Fiona Schmitz, a popular politician from Angriver.
+
+They profess they stand for an equal and free Herzland, where rights of all citizens are guaranteed by the constitution. They also advocate for free market without any major state interventions, leaving the market and businesses to regulate themselves.
+
+It is hard to predict their chances for victory but they seem to be quickly gaining momentum. Many of their rallies are packed with griffons who support similar ideas. This is surely in no small part thanks to Fiona herself, who was able to present their goals in comprehensive form and capture the hearts and minds of everyone in attendance."
+
+Option A: "Interesting..."
+  - triggers: marschen.52
+
+--------------------------------------------------------------------------------
+EVENT: marschen.52 [triggered by marschen.51]
+--------------------------------------------------------------------------------
+Title: "A Peculiar Alliance"
+Description: "Perhaps the most surprising contender in this election cycle is Anton Moldernik, from the land of Feathisia. He and his new party announced a candidature just recently. The new party seems to be composed of various nationalist parties and groups from different parts of Herzland.
+
+During their initial rally, they presented their new program. They claim they oppose an idea of a centralized republic and stand for state autonomy. They promised a future where all states of the republic would continue to govern on their own. The central government would only have limited powers and could only intervene in certain issues, remaining mainly in representative function.
+
+The rally showed us that despite his age, Moldernik hasn't lost any of his desire and remains a force to be reckoned with on political scene. It would be no surprise if his fiery and passionate speeches managed to secure his party a victory.
+
+Nonetheless, their rallies are certainly geared towards specific demographics and much smaller in size compared to the opposition. Numbers don't paint a very positive picture for their chances."
+
+Option A: "A coalition of nationalists?"
+  - triggers: marschen.53
+
+--------------------------------------------------------------------------------
+EVENT: marschen.53 [triggered by marschen.52]
+--------------------------------------------------------------------------------
+Title: "The Issue of Unions"
+Description: "A peculiar event happened a few days ago, across all the cities in the country. Workers, trade unionists and socialists went on a several hours lasting, coordinated strike. In the capital, they organized a rally where they read manifesto with their demands. It had twelve points in total. The main issue they seem to be concerned with is the legality of the trade unions in the Republic.
+
+Their strike and manifesto were aimed towards raising the awareness amid this election cycle and pressing the candidates against the wall, demanding from them legalization of trade unions. They claim this will no doubt help with ensuring workers rights and safe working environments across the country. According to them, this can only benefit the state as in the long run it will ensure an increase in productivity of the workers. They ended with a threat that if their demands are not granted they will be forced to use the countrywide strike again."
+
+Option A: "We'll resolve it... eventually."
+  - add_political_power = -30
+  - add_ideas = PYT_union_issue_idea
+  - Grants Idea: "The Union Issue"
+    Description: ""
+  - triggers: marschen.54
+
+--------------------------------------------------------------------------------
+EVENT: marschen.54 [triggered by marschen.53]
+--------------------------------------------------------------------------------
+Title: "The Elections"
+Description (variant 1): "On the day of the elections, polling officials were working since before the sun came out. Polling rooms were set up in town halls and schools in every city, town and village. These first nationwide elections would be most important as they will decide the future of the republic for decades to come. Everyone was fully conscious of this fact.
+
+Polling rooms opened at seven and first citizens were already waiting outside. Some elderly or less educated griffons needed help from polling officials with how to fill in the voting sheet. The entire morning was spent in a frenzy, at noon it calmed down a bit and first ballot boxes were sent to be counted. The second wave of citizens came in the afternoon, fortunately, there were much less of them compared to the morning. Polling rooms were closing at twenty and last ballot boxes were sent for counting.
+
+Everyone was awaiting the results of these elections with held breath. Who would win? Werner? Fiona or Anton? One candidate will feel immense joy after this night and the other two will have to wait for the next election cycle if they wish to try again."
+Description (variant 2): "§YBorn§!: 13th of April, 973 in Griffing\n\n§YBiography§!: Hailing from a family of wealthy landowners, Fiona Schmitz grew up in a mansion, the eldest of six children. Her formal education began at a young age under the direction of highly regarded tutors from across the Empire. A diligent student, Schmitz displayed an avid curiosity in all fields, and outside her studies often read books from her family's sprawling library.\n\nAfter graduating with highest honours, she began working as a law clerk, eventually becoming a lawyer in her own right. Thanks to family connections, her client list soon included members of the Angriver's elite families. In the course of practicing law, Schmitz was exposed to the rampant corruption endemic in Angriver's legal system, and developed a keen interest in curbing it.\n\nThis interest caused her to come into contact with Otto Weschler, a conscientious leader within the civil service who shared her goal of reforming the machinery of government. Schmitz was inspired by the ideals espoused by Weschler, and quickly became his devoted protege. They both believed that the injustices and excesses of Angriver were the result of institutional failures rather than griffon nature, and that individual liberties combined with political equality were the antidote to arbitrary government.\n\nA staunch believer in the virtue of republicanism, Schmitz's vision for a better society emphasises secularism, a free yet regulated market, and protections for civil liberties.\n\n§YPortrait By§!: Cofido"
+Description (variant 3): "Born as the son of a manager in the Aiwle oil business, Anton Moldernik got the best education money could buy, namely a social science degree at Bruma university in Yale. Both his parents were part of the FNV party and Anton would become a member at an early age. Intelligent and ruthless, Moldernik managed to get ahead in the party and to get himself on the candidacy list, securing his election victory in Aiwle. In parliament, he became the party spokesperson on agricultural affairs, a topic the FNV's main competitor, the FHP, was strong in. Nevertheless, Moldernik managed to impress the populace in debates, presenting his monarchist counterparts as spineless conservatives.
+
+After about a decade in politics, Moldernik got elevated to the level of party leader, which he would remain until the Regency crisis broke out. With tensions flaring up, he attempted to win the Feathisian elections. Much to his dismay, his homeland was soon embroiled in war and his comfortable life was forever changed.
+
+It took the nationalist some time to adjust to the new situation, but the fascist grew into his role as leader of the new HPdR party. Now that the guns are silent and with his power reaffirmed, Anton Moldernik faces the task of redefining Herzland and giving meaning to the lives of its people."
+
+Option A: "Werner Ebonplume and the HKVP win by a landslide!"
+
+Option B: "Fiona Schmitz and the HSLP secure victory!"
+
+Option C: "Anton Moldernik and the HPdR win... somehow."

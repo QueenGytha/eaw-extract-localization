@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: MAN_second_wing_1
+================================================================================
+Name: "Building Bridges?"
+Description: "To build bridges between the Protectors and the 'Protected', Lilac has mandated the reconstruction of Manehattan's pride and joy - the Bronclyn Bridge, damaged during the fall of the city. She hopes that this gesture of goodwill shall make the locals a bit more compliant."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.4
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.4
+--------------------------------------------------------------------------------
+Title: "Rebuilding the Bronclyn Bridge"
+Description: "In order for the Protectorate government to have any legitimacy with the people we must try to make amends with them in one way or another. Protectress Lilac may not be thrilled to rot away behind a desk in Manehattan, but she's not an idiot. If she doesn't shape this city and the surrounding towns into shape, this house of cards is falling on her head specifically. So! Rebuilding it is.
+One proposal is the rebuilding of the famous Bronclyn bridge in Manehattan that took a severe battering when the victorious Changeling army occupied the city. On this issue two competing factions vie for supremacy; our more ardent militarists call for the demolition of what remains of the old bridge in favour of a wholly new edifice, built in the Changeling architectural tradition as an ode to our victory. The moderate (and perhaps more sensible) faction wishes to limit the construction work to a conservative restoration of the bridge to its original pre-war appearance.
+Lilac needs to give the ponies and what not of Manehattan fewer reasons to fight back. Inviting the Collaborators into government has helped with this, as have curbing some of the behavior of her officers. But rebuilding the famous Bronclyn bridge is sure to make even the more resentful little equinoids pause when considering rebellion. The bridge will also signal a return to business as usual, with access to the city restored to the outside world. We can only hope that with the rebuilding, that this great metropolis on the frontiers of the Hegemony will be peaceful soon."
+
+Option A: "The rebuilt bridge shall be an ode to the splendor of the Changeling Race."
+  - set_country_flag = MAN_event_4_forsook_resistance_pp
+  - triggers: MAN_ELF.35
+
+Option B: "We need the support of the populace; just repair the damage and leave it as is."
+  - set_country_flag = MAN_event_4_forsook_changeling_pp
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.35 [triggered by MAN_ELF.4]
+--------------------------------------------------------------------------------
+Title: "Lilac's Bridge Comes Tumbling Down"
+Description: "[This.GetNewspaperHeader]Commuters heading into Manehattan from the suburbs this morning were in for a shock, as the Bronclyn bridge had been blown up overnight. Rebuilt as one of the first acts of the Changeling administration, the reconstruction of the iconic bridge was framed as a sign of general good-will and Changeling-Equestrian unity on the behalf of the Protectress Lilac and her garrison.
+Obviously, somepony didn't agree with that view, as evidenced by the smoke still rising from the debris in the harbour, most densely concentrated around the charred stumps of the bridge's supports. A source within the administration reports that at least a thousand kilogram's worth of high explosives was estimated to have been used. The Protectress was unavailable to comment on the issue."
+
+Option A: "An act of masochistic self-mutilation. Sad!"
+  - add_stability = -0.05

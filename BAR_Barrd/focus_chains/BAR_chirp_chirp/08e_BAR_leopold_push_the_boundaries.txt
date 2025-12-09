@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: BAR_leopold_push_the_boundaries
+================================================================================
+Name: "Waking The Titan"
+Description: "Under us has been power beyond mortals imagination, ancient mechanisms that no living creature has fought. As our drills and picks crack this treasure open, Leopold can only feel bad for the rest of the world."
+
+Prerequisites: BAR_leopold_new_clockwerks
+Cost: 7 days
+
+Effects:
+  - triggers: barrad_leopold.3
+
+--------------------------------------------------------------------------------
+EVENT: barrad_leopold.3
+--------------------------------------------------------------------------------
+Title: "Perfection"
+Description: "Leopold had a problem. Although the reactor had empowered him and made possible his enhanced form, the process remained incomplete. While most of his body now consisted of sturdy metal, some weak flesh remained. This served only as a reminder of the imperfection he had been cursed with. Fortunately, he had devised a procedure to remedy that situation.
+
+As he laid down on the operating table, Leopold steeled himself for the first incision from the operating machine—another one of his creations. Once it began, the process was more painful than anything that Leopold had felt before, but he bore it all the same. It was simply the price of conquering nature. After the procedure was complete, Leopold rose from the table and flexed his mechanical claws. At last, he had done it. He was a griffon free from all mortality."
+
+Option A: "Ascension is complete."
+  - remove_ideas = BAR_leopold_partial
+
+Option B: "One piece remains."
+  - triggers: barrad_leopold.4
+
+--------------------------------------------------------------------------------
+EVENT: barrad_leopold.4 [triggered by barrad_leopold.3]
+--------------------------------------------------------------------------------
+Title: "The Titan's Gift"
+Description: "Once, while mining deep into the depths of Barrad, Leopold came upon a bizarre obstacle: an enormous Titan of crystal and ore. The beast was ferocious, but ultimately proved no match for Leopold's might. Once slain, the Titan's body provided a treasure trove of enchanted materials and technology to be salvaged. Leopold is now in a position to fully augment his body with armour composed of these materials, sturdier and more durable than any other alloy in this world. He is now truly unstoppable."
+
+Option A: "Ascension is complete."
+  - add_ideas = BAR_leopold_titan_armor
+  - remove_ideas = BAR_leopold_partial
+  - Grants Idea: "Titanforged"
+    Description: "His body enhanced with materials and technology recovered from an ancient Titan, Leopold has completed his transformation into a perfect machine."

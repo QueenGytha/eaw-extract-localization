@@ -1,0 +1,173 @@
+================================================================================
+DECISION: TBK_war_zumidia
+================================================================================
+Name: "Conquer Zumidia"
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - tobuck_alesia.22
+  - tobuck_wallnut.22
+  - tobuck_wallnut.23
+  - tobuck_wallnut.24
+  - tobuck_wallnut.25
+  - tobuck_wallnut.26
+  - tobuck_wallnut.27
+  - tobuck_wallnut.28
+  - tobuck_wallnut.29
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_alesia.22
+--------------------------------------------------------------------------------
+Title: "Looming Danger"
+Description: "Reports have reached us from border patrols that Novaya Severyana has begun the process of mobilisation. It will not be long before they're ready to invade.\n\nWith the disciplined legions of Chiropterra under their command and a strong army of their own creation, we must be prepared for a brutal war. Tsaritsa Alesia, their autocratic ruler, has expressed her intent to annex all of our lands into her own. The coming conflict will be a war for the survival of our great nation and society."
+
+Option A: "We must make ready."
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.22
+--------------------------------------------------------------------------------
+Title: "Telegram From U.L.N.Z"
+Description: "A telegram arrived from the United Lands of North Zebrica today. In it, their leader Wallnut Drive requested that we end the Hippogriff mandate over Zumidia, and allow them to join their Hazrumenian brothers and sisters.\n\nGeographers informed [HIP.GetLeader] that Hazrumenia is an ancient region encompassing what is now Tobuck, Chiropterra, Warzena and indeed Zumidia. There are some cultural ties, and some Zumidian leaders have expressed interest in joining with the up and coming Hazrumenian Union, although the Zumidians themselves seem quite divided on the matter.\n\nSome within our government have suggested we accept this deal, as Wallnut's interests align with ours in many ways, while others urge us to reject the deal and prepare to fight this Wallnut Drive, who they consider a petty warlord no matter how Harmonist his rhetoric. Still others suggest a compromise, whereby we end the Zumidian mandate on the condition that Zumidia be an independent member-state of the Hazrumenian Union rather than as part of ULNZ, which would ease some Zumidian worries while probably not angering the rising power."
+
+Option A: "The Zumidians will be free to join their continental friends."
+  - triggers: tobuck_wallnut.23
+
+Option B: "We must insist that Zumidians are granted their own state."
+  - triggers: tobuck_wallnut.24
+
+Option C: "We will accept, if they're willing to pay up.'"
+  - add_timed_idea
+  - Grants Idea: "Zumidia Compensation"
+    Description: ""
+  - triggers: tobuck_wallnut.25
+
+Option D: "This deal is simply unacceptable."
+  - triggers: tobuck_wallnut.29
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.23 [triggered by tobuck_wallnut.22]
+--------------------------------------------------------------------------------
+Title: "Ain Trotgourait Conference"
+Description: "The negotiations were, to put it lightly, going well. Rose Rain and Silverstream had been selected to represent Wallnut and [HIP.GetLeader] at the conference, and the two of them couldn't seem to get enough of each other. Silverstream careened from topic to topic, discussing everything from the plumbing system of Ain Trotgourait to the finer points of the relationship between Harmony and democracy. It was all Rose Rain could do to keep her on topic, but as long as she stayed roughly on track, they made excellent progress.\n\nThere was something refreshing about the Hippogriff's negotiations. It was nothing like Tobuckian politics, full of competing interests, backroom deals and overinflated egoes. The rest of North Zebrica knew the hippogriffs as haughty, self-righteous, autocratic, arrogant, but Silverstream belied all those stereotypes, and it was clear that once the hippogriffs committed to something, there were no ulterior motives or delays.\n\nAfter only four days out of the six allocated for the conference, the major points were settled: the timetable of Hippogriff withdrawal, the role of King Zamni and the regency council in local government going forward, the status of Arisian-Zumidians and Zumidian-Arisians, the issue of Aris-owned businesses operating in Zumidia... When the negotiators presented the treaty to [HIP.GetLeader] and Wallnut for ratification, the two leaders couldn't help but smile."
+
+Option A: "To Aris, to Hazrumenia, and to Zumidia!"
+  - set_country_flag = HIP_gave_ZUM_willing
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.24 [triggered by tobuck_wallnut.22]
+--------------------------------------------------------------------------------
+Title: "Ain Trotgourait Declaration"
+Description: "Carrot Stick had seldom met a creature who really got it, in the way his co-negotiator did. Azrael of Zumidia, long-time war correspondent turned politician, had spent the last six days working out the minutae of Zumidian independence with Carrot Stick on behalf of King Zamni of Zumidia.\n\n"I am under no illusions," Azrael remarked, late into the night after the formal negotiations had concluded, "I know this... independence. It won't be easy. You have no idea how much effort it took, even with Hippogriffia's help, to rebuild anything even close to a functional state."\n\n"Storm King hit you pretty hard," Carrot mused, "I'm worried too, myself. All these idealists, they think all the Nightmareist fanaticism of Chiropterra, all the seedy business of Tobuck, that it'll all just be gone forever just because things are good right now."\n\n"Just what I thought," agreed Azrael, "I felt trapped, you know? Zumidia was stuck between a rock and a hard place. "Be part of [HIP.GetName], or be part of [CTH.GetName]?" Independence... never really seemed an option, and [HIP.GetName] seemed the better choice. Still, I was worried. Still am, really. The Hippogriffs are friendly now, but I saw the Aris First movement practically calling for our enslavement. And they got real popular. They could again."\n\nCarrot Stick grimaced. "Well, I can only hope that once he's of age, Zamni's able to keep a lid on that kind of populism."\n\nAzrael poured them each a glass of wine. "You know, despite it all? I do believe that he will. I believe things will get better for us. To Free Zumidia, friend.""
+
+Option A: ""To Free Zumidia!""
+  - set_country_flag = TBK_zumidian_independence_guaranteed
+  - set_country_flag = HIP_gave_ZUM_willing
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.25 [triggered by tobuck_wallnut.22]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Demands Compensation"
+Description: "Carrot Stick was just as insulted as the rest of the government had been when the news was passed along to his office. [HIP.GetNameDef] had requested an incredible sum of money in compensation for the annexation of the Zumidian territories. So extortionate was the price that many prominent politicians had already publicly described the demand as a ransom rather than an appropriate fee.\n\nThere was of course a second issue, one that most other representatives didn't have to contend with: Wallnut Drive didn't have the slightest clue about finances, beyond how much money it took to host a party of course.\n\nThe tricky thestral read over the proposal, enjoying an afternoon coffee. "So... That many zeros is a lot, ain't it?"\n\n"Yes, yes it is. It's several times the national budget and would take many years to..." The aide began, before realising that the Generalissimo probably didn't even understand the concept of national debt. "It would hurt. It's a tartarus of a lot of money and there's a reason most are saying the offer is an insult. We could still take it, we could also counter by sending a revised offer that reduces the amount of money to be paid at the risk of having it turned down or we can just... take it. Or try, at least." Carrot explained nervously.\n\nWallnut set his cup down on the table, brow furrowed and hooves shortly clasped together. Now he understood what all the fuss had been about when the message was received, not least for the fact that there was a risk of war should they refuse the proposal.\n\n"Well ain't that somethin'. An' you all need me to make a decision, huh." He addended, mulling over the options. "Nothin' like the lives of millions at stake to ruin ya coffee break."\n\nIf it weren't for the seriousness of the subject, that might have gotten a chuckle from Carrot. "That is correct. It's your decision.""
+
+Option A: ""It'll hurt, but we can't risk war.""
+  - add_timed_idea
+  - Grants Idea: "Zumidia Payment"
+    Description: "As part of the Ain Trotgourait Settlement, the U.L.N.Z has to compensate Hippogriffia in exchange for control over Zumidia. While it drains the national budget, the deal has spared the federation from a war."
+  - triggers: tobuck_wallnut.26
+
+Option B: ""Try an' re-negotiate the cost, that's just too much.""
+  - triggers: tobuck_wallnut.27
+
+Option C: ""Here I was thinkin' Hippogriffs were smart. War it is.""
+  - set_country_flag = TBK_in_war_for_zum
+  - declare_war_on
+  - create_wargoal
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.26 [triggered by tobuck_wallnut.25]
+--------------------------------------------------------------------------------
+Title: "Ain Trotgourait Settlement"
+Description: "Ain Trotgourait was a depressing place. Through the window of her hotel room, Rose Rain had a good view of the delapidated buildings, some still unrepaired since the Storm King's rampage, and the shantytowns which had sprung up all over it.\n\nEach day for eight days, she went to discuss annoying, irrelevant details which the Hippogriffs seemed to delight in dragging out. They were obsessed with making sure they weren't being cheated, and she could swear that several of their representatives would have fit perfectly in Pea Shooter's old gang. At least one of them was there on behalf of an arms consortium, and had endless questions about just how much profit they'd be able to squeeze out of Zumidia before it was turned over.\n\nRose Rain was thankful for one thing: Carrot Stick was there. He was at home dealing with these arrogant birds, and regularly outsmarted them. Apparently Chiropterran politics had prepared him well.\n\nBy the end, though the hippogriffs would get their payment, there would be no further concessions. The hippogriff businesses still in Zumidia were to leave, but not before paying severance to their workers, or were to stay but operate under fair conditions in accordance with ULNZ law. No grandfather clauses. When the conference finally ended and Rose Rain had the agreement in hoof, a young zebra came over to thank her and Carrot Stick.\n\nHe spoke only briefly, saying he was glad they had been able to do what he hadn't, and saying he trusted them to take care of Zumidia for him. Only after he'd turned around had she realized she'd been talking to the boy king Zamni of Zumidia."
+
+Option A: "Rose Rain stared after him, lost for words."
+  - set_country_flag = HIP_gave_ZUM_willing
+  - add_timed_idea
+  - Grants Idea: "Zumidia Compensation"
+    Description: ""
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.27 [triggered by tobuck_wallnut.25]
+--------------------------------------------------------------------------------
+Title: "ULNZ Sends Counter-Offer"
+Description: "The ULNZ has responded to our offer with a counter-offer of their own. The sum is less than we'd hoped for, but most officials simply want to be done with Zumidia, and the payment is still enough to satisfy our pride. The main problem with the initial offer was that it seemed too much like a threat coming from an upstart warlord with delusions of grandeur.\n\nStill, there are some who see the former-legionnaire Wallnut Drive as a continuation of thestral militarism. They say it would be better to reject this offer and prepare to crush the threat rather than let him grow stronger."
+
+Option A: "Fine, the sum will be smaller."
+  - set_country_flag = HIP_gave_ZUM_willing
+  - add_timed_idea
+  - Grants Idea: "Zumidia Compensation"
+    Description: ""
+  - triggers: tobuck_wallnut.28
+
+Option B: "Reject it entirely and muster our forces."
+  - triggers: tobuck_wallnut.29
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.28 [triggered by tobuck_wallnut.27]
+--------------------------------------------------------------------------------
+Title: "Ain Trotgourait Settlement"
+Description: "Ain Trotgourait was a depressing place. Through the window of her hotel room, Rose Rain had a good view of the delapidated buildings, some still unrepaired since the Storm King's rampage, and the shantytowns which had sprung up all over it.\n\nEach day for eight days, she went to discuss annoying, irrelevant details which the Hippogriffs seemed to delight in dragging out. They were obsessed with making sure they weren't being cheated, and she could swear that several of their representatives would have fit perfectly in Pea Shooter's old gang. At least one of them was there on behalf of an arms consortium, and had endless questions about just how much profit they'd be able to squeeze out of Zumidia before it was turned over.\n\nRose Rain was thankful for one thing: Carrot Stick was there. He was at home dealing with these arrogant birds, and regularly outsmarted them. Apparently Chiropterran politics had prepared him well.\n\nBy the end, though the hippogriffs would get their reduced payment, there would be no further concessions. The hippogriff businesses still in Zumidia were to leave, but not before paying severance to their workers, or were to stay but operate under fair conditions in accordance with ULNZ law. No grandfather clauses. When the conference finally ended and Rose Rain had the agreement in hoof, a young zebra came over to thank her and Carrot Stick.\n\nHe spoke only briefly, saying he was glad they had been able to do what he hadn't, and saying he trusted them to take care of Zumidia for him. Only after he'd turned around had she realized she'd been talking to the boy king Zamni of Zumidia."
+
+Option A: "Rose Rain stared after him, lost for words."
+  - add_timed_idea
+  - Grants Idea: "Zumidia Payment"
+    Description: "As part of the Ain Trotgourait Settlement, the U.L.N.Z has to compensate Hippogriffia in exchange for control over Zumidia. While it drains the national budget, the deal has spared the federation from a war."
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.29 [triggered by tobuck_wallnut.22]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia's Refusal"
+Description (variant 1): ""Dear Generalissimo Wallnut Drive,\n\nI understand that you think you're a liberator. After liberating so many from Chiropterra, you must feel like you can free every creature in the world. However, you misunderstand what's happening in Zumidia if you think they need to be rescued. No "Hazrumenian Union" can compare to the years of friendship which has accumulated between Zumidia and Hippogriffia, and ceding Zumidia would be like giving up our own brothers and sisters.\n\nZumidia is part of [HIP.GetName]. The Zumidians are [HIP.GetAdjective]. We want to be your friends, and we are grateful to you for defeating the Chiropterran Legions, but if you cannot accept that, then we will have to be enemies. Yours,\n\n-Princess Skystar of [HIP.GetName].""
+Description (variant 2): ""To the Generalissimo of Chiropterra,\n\nWe have no interest in giving over our Zumidian holdings to an upjumped mercenary. We have other plans for the region, and your 'Hazrumenian Union' has no standing to make demands of a far more advanced civilization such as ours. We recommend you withdraw all forces from our border, and tend to your own affairs. Sincerely,\n\n-Raft Wood, Chief Advisor to Queen Novo."
+
+Option A: "We did not want war, but they shall have it."
+  - set_country_flag = TBK_in_war_for_zum
+  - declare_war_on
+  - create_wargoal
+

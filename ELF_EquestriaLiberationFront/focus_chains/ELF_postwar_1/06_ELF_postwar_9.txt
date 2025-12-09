@@ -1,0 +1,88 @@
+================================================================================
+FOCUS: ELF_postwar_9
+================================================================================
+Name: "Peace in Our Time"
+Description: "Through countless trials and countless sorrows, we nevertheless prevailed. The road was long and it was bloody, but now we can look to the future again. Once more, the sun rises above a prosperous and peaceful Equestria, and though the scars will never truly go away, she has not lost who she is."
+
+Prerequisites: ELF_postwar_8a AND ELF_postwar_8b
+Cost: 4 days
+
+Effects:
+  - triggers: MAN_ELF_new.236
+  - triggers: MAN_ELF_new.237
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.236
+--------------------------------------------------------------------------------
+Title: "A Nation Under Starlight"
+Description: "After months, the leadership contest within the Coalition for Progress and Harmony has come to an end, and the question of who shall serve as the first Prime Minister of Equestria has been settled, with Starlight Glimmer rising to take the position. Her fellow candidate Trixie Lulamoon has pledged to take over the role of acting party leader while Starlight serves as Prime Minister.
+Espousing a program that blends traditional Equestrian values of harmony and openness with moderate socialist ideas of workers' emancipation and empowerment, Starlight has sought to create a harmonious middle ground between two powerful forces in Equestria's politics. Together, the ponies of Equestria can build a new world that addresses the issues that existed in the past even as it keeps that which made Equestria great. Many things will change from this day onward, but as the ponies of Equestria have proven in the war of liberation, there is nothing they can't do when they come together."
+
+Option A: "Hurrah!"
+  - add_political_power = 150
+  - triggers: MAN_ELF_new.239
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.239 [triggered by MAN_ELF_new.236]
+--------------------------------------------------------------------------------
+Title: "Who Knows What the Future Holds"
+Description: ""What do you say?" Rarity asked as Blueblood looked in the mirror at his new ensemble. He had opted for a more modern suit which seemed almost stark compared to the old formal wear. Still, he liked it. It had a faintly military cut to it, and though it was made out of the finest materials it was still sturdy, which he appreciated as well. He truly had been lucky to get an appointment with Rarity on such short notice.
+"It is perfect," he told her. "Thank you. Was the first quote sufficient for this? It feels as though it would cost even more."
+"Oh please," Rarity scoffed. "A proper businessmare sticks to her prices. But tell me... where are you going now?" she asked him, a curious look on her face. "With all that has been, it feels as though you have barely sat still since you came back to Equestria. What will you do now?"
+"I..." Blueblood sighed, "I don't know," he admitted, looking wistfully off into the distance. "It was naive of me perhaps, but I could not help but envision - or maybe just hope - that my return to Equestria would have been glorious. I let everypony down in the first war, and I'm not arrogant to presume I "deserved" to do more in this conflict, but I still wish I could have. I will remain in the military for now. There is hopefully more I can do for Equestria. There has to be, otherwise I don't know what I'd do." He smiled sadly at her, chuckling. "My apologies, maudlin self-pity was hardly a fitting answer. For now I am taking a temporary leave of absence. I have much to think about, and I hope I will find answers. Thank you," he nodded to Rarity, who smiled back.
+"I hope that you find what you are looking for. Good luck." As Blueblood departed Rarity remained standing by the register, looking after him before her face slowly fell onto the table and she cursed under her breath, realizing what was happening. She didn't want it to, but it was happening. Why? Because she was the absolute worst..."
+
+Option A: "Why in Celestia's name did I develop a thing for tragic heroes...?"
+  - Grants Idea: "Prince Blueblood"
+  - triggers: MAN_ELF_new.241
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.241 [triggered by MAN_ELF_new.239]
+--------------------------------------------------------------------------------
+Title: "No Such Thing as "The End""
+Description: "All was well that ended well, wasn't it? The war was over. Equestria was free and was rebuilding itself. They had lost so much, but they still stood strong, and even in this new world, where the common pony had to take the place of the tightly-knit group of heroic guardians she remembered, they could still defend themselves if need be.
+And yet, Twilight could only worry. She tried to put on a brave face, but it was hard, and she wasn't surprised when Starlight Glimmer asked her what was wrong.
+"Everything," she admitted as she began to pace around the throne room. "I don't know what I've missed, but it just feels like there is something more we have to do. The changelings who moved into Vanhoover during the occupation and are still there. What do we do with them? Applejack and so many others lost their properties and homes and won't ever get them back. So many among the population are still traumatized, and the issues just pile up. I don't know how we'll ever be done with all these issues."
+"That is because we won't," Starlight said plainly, coming up to Twilight's side as Twilight turned to stare at her. "It's something you learn when you've done things, or gone through them, that aren't fixed so easily," Starlight clarified. "You won't ever get to go back to how it was. You want to, but this is your life now, and you have to continue facing it. It won't ever be as good as it was before everything... but it can get better than it is. That's what you live for, because you can't ever get back that thing you lost." Starlight turned to Twilight after this, smiling wryly. "Also, you will end up doing insane things if you do try."
+"We're not flawless, we're a work in progress," Twilight mumbled to herself, sighing in the end. "It's just that the process never ends. Still, that means there's always another chance, too... Thank you Starlight. I needed to hear that.""
+
+Option A: "Tomorrow carries both hope and worry."
+  - set_country_flag = ELF_campaign_end_screen_show_flag
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.237
+--------------------------------------------------------------------------------
+Title: "The New Old Guard"
+Description: "As the leadership contest within the Coalition for Progress and Harmony comes to a close, the party sees the first shift of power within it as Prince Blueblood has succeeded in his bid for leadership and securing the position as party leader and Prime Minister of Equestria.
+A more conservative and controversial candidate compared to Starlight Glimmer, Blueblood has nevertheless swayed many with a combination of personal charisma and eloquence as well as his passionate defense of "old Equestria". Unlike Starlight Glimmer, he has been firm in his view that Equestria does not have to change, it has to be defended. The era did not end because of political failings, but because of a pacifism that drifted into apathy. It stirred itself awake too late, but now it is once again standing strong, and this time they will not forget. The good old Equestria still lives and will endure until the end of time."
+
+Option A: "You know... I trust him."
+  - remove_ideas = ELF_blueblood
+  - retire_country_leader
+  - triggers: MAN_ELF_new.240
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.240 [triggered by MAN_ELF_new.237]
+--------------------------------------------------------------------------------
+Title: "A Well Deserved Vacation"
+Description: ""Okay! Since nopony else is saying it I will: Blueblood ran a better campaign!" Starlight exploded suddenly, making both Trixie and Twilight Sparkle stare at her from across the table. Starlight's face fell forwards onto the table, making the tea set jump slightly. "Uuuugh."
+"I... wasn't going to say anything," Twilight remarked awkwardly. She had invited Starlight and Trixie over for tea, hoping to get a sense for how they were doing. Trixie was doing great, but it was clear that Starlight wasn't.
+"No, but it had to be said," Starlight drawled. "It's been annoying me ever since he got appointed, and everypony is walking around me like I'm made out of glass ever since."
+"Maybe you need to get away for a week or two?" Twilight suggested. "Celestia knows I've struggled to learn when to just relax."
+"Hey, that's a good idea!" Trixie agreed."Why not come with me on the road for a few weeks? What...?" she asked when seeing the look on Twilight's face. "I mean Starlight might be sticking around, but I'm not. All I ever wanted was to be a travelling magician. Now that this stupid war is over, the Great and Powerful Trixie can go back to doing what she actually wants to do."
+"Yeah, I'll come along," Starlight said, looking up from the table. "Will that Seneschal position you talked about still be available in two weeks?" she asked Twilight, who nodded.
+"I wouldn't dream of revoking it before you had a chance to rest." Twilight told her."
+
+Option A: "None has deserved a rest more than those two."
+  - add_ideas = ELF_starlight
+  - Grants Idea: "§YStarlight Glimmer§!"
+  - triggers: MAN_ELF_new.241
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.241 [triggered by MAN_ELF_new.240]
+--------------------------------------------------------------------------------
+Title: "No Such Thing as "The End""
+Description: "All was well that ended well, wasn't it? The war was over. Equestria was free and was rebuilding itself. They had lost so much, but they still stood strong, and even in this new world, where the common pony had to take the place of the tightly-knit group of heroic guardians she remembered, they could still defend themselves if need be.\nAnd yet, Twilight could only worry. She tried to put on a brave face, but it was hard, and she wasn't surprised when Starlight Glimmer asked her what was wrong.\n"Everything," she admitted as she began to pace around the throne room. "I don't know what I've missed, but it just feels like there is something more we have to do. The changelings who moved into Vanhoover during the occupation and are still there. What do we do with them? Applejack and so many others lost their properties and homes and won't ever get them back. So many among the population are still traumatized, and the issues just pile up. I don't know how we'll ever be done with all these issues."\n"That is because we won't," Starlight said plainly, coming up to Twilight's side as Twilight turned to stare at her. "It's something you learn when you've done things, or gone through them, that aren't fixed so easily," Starlight clarified. "You won't ever get to go back to how it was. You want to, but this is your life now, and you have to continue facing it. It won't ever be as good as it was before everything... but it can get better than it is. That's what you live for, because you can't ever get back that thing you lost." Starlight turned to Twilight after this, smiling wryly. "Also, you will end up doing insane things if you do try."\n"We're not flawless, we're a work in progress," Twilight mumbled to herself, sighing in the end. "It's just that the process never ends. Still, that means there's always another chance, too... Thank you Starlight. I needed to hear that.""
+
+Option A: "Tomorrow carries both hope and worry."
+  - set_country_flag = ELF_campaign_end_screen_show_flag

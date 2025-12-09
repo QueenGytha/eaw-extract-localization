@@ -1,0 +1,32 @@
+================================================================================
+DECISION: FRN_annexation_timer
+================================================================================
+Name: "Preparing For Integration"
+Description: "The necessary administrative and economic preparations are being made for Francistria's smooth transistion into a Wingbardian province. Once everything is ready, the country will be annexed into Wingbardy. Thus the dream of Risorgimento will be one step closer to becoming reality."
+
+One-time decision
+
+Triggered Events:
+  - francistria.91
+  - francistria.92
+
+--------------------------------------------------------------------------------
+EVENT: francistria.91
+--------------------------------------------------------------------------------
+Title: "Integration Complete"
+Description: "After a year of preparations, everything is now ready for Francistria's formal annexation by Wingbardy. The transition should go smoothly, as the administration, military, legislation and economy have all been adjusted to be as similar to the Wingbardian equivalents as possible. Even new national flags have been prepared, and the Francistrian national songs will soon be replaced by the Wingbardian anthem. All that remains is a signed document to make the integration official.\n\nGherita Zarfatti travelled to Karthin to meet with Giulio Beakolini, presenting him with the official treaty. At this point, there was nothing Vittorio Felice could do to stop her. He sat in his office, resigned and defeated. He had already given up his position in the army.\n\nAs the names were written on papers and Francistria's existence as an independent nation came to an end, Vittorio drew a revolver from his pocket and aimed it at his head. As the radio broadcasted with a cheery tune that Francistria was now officially part of Wingbardy, Vittorio mumbled the lyrics of a traditional folk song and pulled the trigger."
+
+Option A: "And so, Count Francis I's legacy is erased."
+  - clr_country_flag = FRN_power_struggle_started
+  - triggers: francistria.92
+
+--------------------------------------------------------------------------------
+EVENT: francistria.92 [triggered by francistria.91]
+--------------------------------------------------------------------------------
+Title: "Francistria Joins The Fatherland!"
+Description: "After months of preparations by the Francistrian fascists, everything is now ready for Francistria's formal annexation into Wingbardy. The transition should go smoothly, as the administration, military, legislation and economy have all been adjusted to be as similar to the Wingbardian equivalents as possible. All that remains is a signed document to make the integration official.\n\nGherita Zarfatti travelled to Karthin to meet with Giulio Beakolini, presenting him with the official treaty. The names were signed on the paper and Francistria's independence came to an end. A new province had joined the Kingdom of Wingbardy, and many griffons rejoiced as the radio broadcast the news."
+
+Option A: "We welcome our brothers and sisters!"
+  - set_country_flag = WNG_integrates_FRN
+  - annex_country
+

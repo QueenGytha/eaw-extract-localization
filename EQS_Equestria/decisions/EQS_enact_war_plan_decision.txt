@@ -1,0 +1,45 @@
+================================================================================
+DECISION: EQS_enact_war_plan_decision
+================================================================================
+Name: "Enact War Plan"
+Description: "As we have found ourselves drawn into a war, it would be prudent to enact a set of measures to make sure we can survive the storm. Ponies will not appreciate being subjected to these changes, but they'll understand it is for Equestria's benefit."
+
+Grants Ideas:
+  - Grants Idea: "War Plan"
+    Description: "A series of reforms and acts is in place to help the nation manage the harsh demands of war. Everypony is doing their part to help Equestria."
+  - Grants Idea: "War Plan"
+    Description: "The Princess is filled with sorrow for implementing this, but we must give our all if we wish to win this war."
+  - Grants Idea: "War Plan"
+    Description: "Despite the ongoing brutality of war, the Princess is trying to shield the ponies from the worst of it."
+
+Cost: 100 political power
+
+Triggered Events:
+  - equestria.152
+
+--------------------------------------------------------------------------------
+EVENT: equestria.152
+--------------------------------------------------------------------------------
+Title: "War Plan"
+Description: "A comprehensive plan has been prepared in order to fully mobilise the entire society in defence of [Root.GetName]. That being said, the War Plan, as it began to be called, may lead to considerable hardships for our ponies."
+
+Option A: "The plan doesn't need to be as demanding."
+  - add_political_power = 20
+  - add_ideas = war_plan_equestria_mild
+  - set_country_flag = EQS_war_plan_equestria_mild
+  - Grants Idea: "War Plan"
+    Description: "Despite the ongoing brutality of war, the Princess is trying to shield the ponies from the worst of it."
+
+Option B: "Unfortunate, but necessary. Implement the War Plan."
+  - add_ideas = war_plan_equestria
+  - set_country_flag = EQS_war_plan_equestria
+  - Grants Idea: "War Plan"
+    Description: "A series of reforms and acts is in place to help the nation manage the harsh demands of war. Everypony is doing their part to help Equestria."
+
+Option C: "Young, old, colt, mare - all shall fight - either on the front, or at home."
+  - add_political_power = -50
+  - add_ideas = war_plan_equestria_extreme
+  - set_country_flag = EQS_war_plan_equestria_extreme
+  - Grants Idea: "War Plan"
+    Description: "The Princess is filled with sorrow for implementing this, but we must give our all if we wish to win this war."
+

@@ -1,0 +1,69 @@
+================================================================================
+FOCUS: FEA_disband_parliament
+================================================================================
+Name: "Disband Parliament"
+Description: "It is clear that the idiots that call themselves politicians have no clue how to run a country. They wouldn't be able to pick what's for dinner without causing a fight. No matter, they will soon be taken care of."
+
+Prerequisites: FEA_martial_law
+Cost: 4 days
+
+Effects:
+  - triggers: feat.54
+
+--------------------------------------------------------------------------------
+EVENT: feat.54
+--------------------------------------------------------------------------------
+Title: "The Parliament Dissolved"
+Description: "Grand Duke Gerlach, in a surprising turn of events, announced that parliament would be dissolved with an emergency decree effective immediately. Although the FHP politicians mostly went quietly, the police had to drag the other politicians out of their offices. Some didn't believe that such a decree could be real and the first few minutes the politicians thought it was a bad joke. When the politicians and their staff realised the decree was real, chaos ensued.
+
+The collective LDP party tried to occupy parliament and failed as police threatened to open fire on the harmonists. Meanwhile FNV Deputy Heeren got into a claw fight with a police officer and had to be dragged out by three policegriffs while he was screaming about betrayal. Gerben Kogchel, leader of the PvdA, was spotted carrying a suitcase with papers of his social security plans and some swore that there was a tear rolling down his face. Crowds of Feathisians from De Vleugels watched with unbelief as one by one, their representatives were kicked out of the parliament building. At the end of the day, the monument to Feathisian democracy stood empty, guarded by police officers."
+
+Option A: "They left us no choice."
+  - add_political_power = -75
+  - add_stability = 0.10
+  - remove_ideas = FEA_unfunctional_government_2
+  - remove_ideas = FEA_beloved_monarch
+  - remove_ideas = FEA_beloved_monarch_2
+  - remove_ideas = FEA_beloved_monarch_3
+  - triggers: feat.55
+  - triggers: feat.56
+  - triggers: feat.57
+
+--------------------------------------------------------------------------------
+EVENT: feat.55 [triggered by feat.54]
+--------------------------------------------------------------------------------
+Title: "The Red Front"
+Description: "After writing the Grand Duke a lot of angry letters, Gerben Kogchel gave up and caved to the demands of the party to take direct action. Flanked by Rozenkamp and Stappenbeld, his more radical allies, the Labour leader announced the general strike. Giving a passionate speech about democracy and the right of the common griffon, he was interrupted by Rozenkamp, who laid out the plan for the Red Front. They would occupy the factories and the dockyards. The workers would starve the economy, which would force the Grand Duke into surrender."
+
+Option A: "As was foreseen, to Tartarus with them."
+  - add_political_power = -25
+  - add_stability = -0.15
+  - add_ideas = FEA_commie_ressistance
+  - Grants Idea: "The Red Front"
+    Description: "Comprised of former PvdA members, Rozenkamp's clique and Orthodox Communists, the Red Front has taken to occupying our factories and harassing the workers as a form of resistance against the Duke's government. The claim to seize the means of production and want to deny Feathisia the factories it sorely needs."
+
+--------------------------------------------------------------------------------
+EVENT: feat.56 [triggered by feat.55]
+--------------------------------------------------------------------------------
+Title: "The Feathisian Liberation Front"
+Description: "Arjen Talonsley, long time minister and leader of the Liberaal Democratische Partij, headed a party conference today in De Vleugels. Many FHP members had joined him today and the harmonists decided on what to do. The party wasn't militant or controlled any factories like the reds did. They were not used to being stopped by police officers from exercising their basic rights. After a day of intense debate, votes were had on what to do. The party decided to form the Feathisian Liberation front and to follow the example of famous harmonists before them by protesting peacefully in any way possible. No noble, police officer or government worker would be able to cross the street, without being reminded that they were not working for a democratic state anymore."
+
+Option A: "I used to call these griffons my friends."
+  - add_political_power = -25
+  - add_stability = -0.15
+  - add_ideas = FEA_democratic_ressistance
+  - Grants Idea: "The Feathisian Liberation Front"
+    Description: "Formed primarily of LDP members and liberal leaning members of the FHP, the Feathisian Liberation Front has taken to agitating the populace in an effort to restore parliamentary rule. Many of the Duke's oldest friends and advisors, along with politicians, journalists and academics, comprise the Front's leadership. Although their means are mostly peaceful, they have sworn to fight on until democracy rules Feathisia once more."
+
+--------------------------------------------------------------------------------
+EVENT: feat.57 [triggered by feat.56]
+--------------------------------------------------------------------------------
+Title: "The Fatherland Front"
+Description: "Anton Moldernik received his allies in a closed room. His deputy, Heeren, who had really risen to the occasion of rallying the patriots to their side, sat next to him. The Barons of Vorst tot Vorst, some of the most influential generals in the army, sat across from him. They had finished planning their uprising. Heeren's Bronze Sentinels would engage the police and the Duke's loyalists in the streets, while the generals would try to prepare the soldiers for a coup, but at the least keep the military from crushing the resistance. The Front for the Restoration of the Fatherland, or the Fatherland Front for short, was born."
+
+Option A: "They don't love Feathisia the same way as I do."
+  - add_political_power = -25
+  - add_stability = -0.15
+  - add_ideas = FEA_fascist_ressistance
+  - Grants Idea: "The Fatherland Front"
+    Description: "Comprising of the FNV and traitors within the military, the Fatherland Front has taken to using their paramilitaries to fight the government in the streets. Deserting soldiers, Bronze Sentinels and others all fight the Duke's loyalists. The streets are unsafe and the army is barely under our control while this situation persists."

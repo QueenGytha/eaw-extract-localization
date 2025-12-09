@@ -1,0 +1,296 @@
+================================================================================
+EVENT CHAIN: wingbardy.20
+
+TRIGGERED BY:
+  [DECISION] WNG_tarrin_conference_cat "The Tarrin Conference"
+           from: WNG_decisions.txt
+  [DECISION] WNG_time_until_conference "Preparations for the Conference"
+           from: WNG_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy.20, wingbardy.21, wingbardy.27, wingbardy.24, wingbardy.29, wingbardy.31, news_wingbardy.19, wingbardy.30, wingbardy.32, news_wingbardy.18, wingbardy.33, news_wingbardy.21, wingbardy.25, wingbardy.26, wingbardy.22, wingbardy.28, wingbardy.23
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.20
+--------------------------------------------------------------------------------
+Title: "The Conference Commences"
+Description: "Diplomats from Aquileia, Wingbardy and Francistria have gathered in Eaglers today to conduct negotiations about the contested status of Tarrin. Already the negotiations have been tense, as Aquileians demanded the return of their rightful territory while Francistria asserted its own claims. Wingbardy was in the best role to act as a mediator between the two parties, as it had little interest in the disputed region.
+
+Aquileian representatives said that the claim of late Count Francis VIII was illegitimate as Count Francis I had been a bastard of the Discret dynasty. Francistrians countered this by saying that the land compensated the losses Count Francis VIII had suffered while toppling the lawless Republic of Tarrin. In addition, they highlighted the similarities between Tarrinian and Francistrian cultures, and pointed out that over the decades thousands of colonists had settled the area. Aquileians countered by saying cultural similarities hardly justified military conquest and that the colonists were living on property seized from the locals.
+
+This back and forth continued with no end in sight. Wingbardian delegates needed to intervene and propose a solution that would end the pointless squabbling. However, would they try to please either side, or try to come up with a compromise that might leave both sides unhappy?"
+
+Option A: "All of Tarrin belongs to Aquileia."
+  - triggers: wingbardy.21
+
+Option B: "We can draw new borders based on the current populations."
+  - triggers: wingbardy.22
+
+Option C: "We shall work out a form of compensation instead of land."
+  - triggers: wingbardy.23
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.21 [triggered by wingbardy.20]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers All Of Tarrin"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made an intriguing offer. As Wingbardy did not care much for the disputed territory, they were willing to offer it in behalf of Francistria. This meant the Wingbardian army would not intervene and allow Aquileians to occupy Tarrin fully.
+
+Of course, this was an irresistible offer for the Aquileian diplomats, who happily agreed to it. However, Francistrians may yet protest this proposal, so the outcome of the conference remains uncertain for now."
+
+Option A: "Perhaps the Wingbardians aren't so bad after all..."
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.27
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.27 [triggered by wingbardy.21]
+--------------------------------------------------------------------------------
+Title: "Aquileia Agrees"
+Description: "Wingbardian diplomats presented the offer to the Aquileians, and after some hesitation they accepted. This is good news and means the conference is one step closer to a successful conclusion. However, the Francistrians still need to ratify any agreements proposed for the talks to succeed. If they don't, then the agreement made with Aquileian delegates won't matter at all. If the proposal made was tailored to appease the Aquileians, then it is unlikely to please the Francistrians..."
+
+Option A: "Let us hope they accept this proposal."
+  - triggers: wingbardy.24
+  - triggers: wingbardy.25
+  - triggers: wingbardy.26
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.24 [triggered by wingbardy.24]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers Tarrin To Aquileia!"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made an outrageous offer. They offered to secure the transfer of Tarrin to Aquileia, securing good relations between Aquileia and Wingbardy, but apparently completely neglecting Francistrian interests in the process. Considering Francistria has been Wingbardy's ally for years and fought alongside them in the Falcor War, this act is tantamount to spitting on the graves of Francistrian soldiers who gave up their lives in Wingbardy's war.
+
+Clearly, Francistrian delegates must protest this. But the unfortunate truth is that they have little leverage over the two major powers. Most they can do is threaten to leave the [WNG.GetFactionName], but this would simply allow Aquileia to seize Tarrin by force. Perhaps accepting the loss of Tarrin is the only way to guarantee peace..."
+
+Option A: "We accept, but we will not forget this affront."
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.29
+
+Option B: "These conditions are UNACCEPTABLE!"
+  - triggers: wingbardy.30
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.29 [triggered by wingbardy.24]
+--------------------------------------------------------------------------------
+Title: "Francistria Agrees"
+Description: "The Francistrian delegation was informed of the deal that had been made between Aquileian and Wingbardian representatives, and thankfully they have accepted the proposal and are willing to ratify a formal treaty between all three parties.
+
+This means that the Tarrin Conference has been a resounding success, once again proving that the pen is mightier than the sword. Hopefully, the Tarrin dispute can be considered fully resolved so peace can now be secured between Aquileia and Francistria."
+
+Option A: "All that's left is to sign the papers!"
+  - triggers: wingbardy.31
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.31 [triggered by wingbardy.29]
+--------------------------------------------------------------------------------
+Title: "The Tarrin Talks Pass"
+Description: "The Aquileian delegation in Eaglers received good news, as Wingbardian negotiators managed to make Francistrians agree to the proposal. This means that all three parties were willing to ratify a treaty to finally resolve the Tarrin dispute. Indeed, within hours a final treaty was drafted and signed by all delegates involved. The compromise went into effect on the following day, and all sides were quick to follow its conditions.
+
+Thus, peace was established between Aquileia and Francistria, and it was hoped the peace would last for many years to come."
+
+Option A: "Peace at last!"
+  - triggers: news_wingbardy.19
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.19 [triggered by wingbardy.31]
+--------------------------------------------------------------------------------
+Title: "Tarrin Talks Pass"
+Description: "[This.GetNewspaperHeader]Recently, the Tarrin Conference was held in the town of Eaglers to resolve the dispute between Aquileia and Francistria over the region of Tarrin. Wingbardy acted as a mediator between the two, and thanks to the diligent efforts of their best diplomats, a treaty has been successfully signed by all three parties involved. The compromise solution was aimed to please both sides and should hopefully resolve the Tarrin dispute for the foreseeable future."
+
+Option A: "We're one step closer to an alliance..."
+
+Option B: "Can the Aquileians be trusted?"
+
+Option C: "Will the Francistrians uphold their end of the deal?"
+
+Option D: "Peace between the two eagles?"
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.30 [triggered by wingbardy.24]
+--------------------------------------------------------------------------------
+Title: "Francistria Rejects"
+Description: "When the Francistrian delegation was informed of the deal that had been made between Aquileian and Wingbardian representatives, they responded with a mixture of disappointment and outrage. The fact that Wingbardy had separately negotiated with Aquileian diplomats without Francistrians was insulting to them, and they did not like the proposed treaty either. They thought it was a poor attempt at appeasing Aquileians while completely neglecting Francistrian interests.
+
+Worst of all, the Francistrian delegates threatened that their nation would withdraw from the [WNG.GetFactionName] rather than cede any part of Tarrin to Aquileia. This was a way to make a statement that Wingbardy could not decide the fate of Tarrin without Francistria's involvement.
+
+The Wingbardian diplomats were now faced with a difficult situation. Would they recognize Aquileia's claims to the region, or stand by their long-time ally and withdraw from the negotiations entirely? Either way, the Tarrin Conference had failed. The dispute was now unlikely to be resolved peacefully."
+
+Option A: "It's best to let them go rather than upset Aquileia."
+  - triggers: wingbardy.32
+  - triggers: news_wingbardy.18
+
+Option B: "We shall stand by our Francistrian allies!"
+  - triggers: wingbardy.33
+  - triggers: news_wingbardy.18
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.32 [triggered by wingbardy.30]
+--------------------------------------------------------------------------------
+Title: "Tarrin Talks Fail"
+Description: "The Aquileian delegation in Eaglers received bad news, as Wingbardian negotiators failed to make Francistrians agree to the proposal. Francistrians threatened to leave the [WNG.GetFactionName] if Wingbardy continued to support Aquileia's claims to the region. The Wingbardian delegates were hesitant, and as a result Francistria has formally announced that it has left the alliance. Their diplomats immediately left the conference, bringing it to an abrupt ending.
+
+This dramatic turn of events means that resolving the Tarrin dispute peacefully has failed. However, thanks to Wingbardy's support, Aquileia's claims to the regions are recognized, and an attack on Francistria might be justified. Now that Francistria is left without their powerful ally, they should be unable to resist the Aquileian military. The pen has failed, but the sword might yet succeed and bring an end to this conflict with violent force."
+
+Option A: "We can secure Tarrin by other means."
+
+Option B: "Tarrin shall be ours!"
+  - create_wargoal
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.18 [triggered by wingbardy.28]
+--------------------------------------------------------------------------------
+Title: "Tarrin Talks Collapse"
+Description: "[This.GetNewspaperHeader]Recently, the Tarrin Conference was held in the town of Eaglers to resolve the dispute between Aquileia and Francistria over the region of Tarrin. Wingbardy tried to act as a mediator between the two, but despite the best attempts of their most skilled diplomats, the Conference has ended inconclusively. This has seriously hampered Wingbardy's ambitions to form an alliance with Aquileia, and might result in renewed conflict over Tarrin in the future."
+
+Option A: "This is a disgrace!"
+
+Option B: "The Aquileians cannot be trusted."
+
+Option C: "The Francistrians cannot be negotiated with."
+
+Option D: "Can griffons ever solve things peacefully?"
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.33 [triggered by wingbardy.30]
+--------------------------------------------------------------------------------
+Title: "Tarrin Talks Fail"
+Description: "The Aquileian delegation in Eaglers received bad news, as Wingbardian negotiators failed to make Francistrians agree to the proposal. Francistrians threatened to leave the [WNG.GetFactionName] if Wingbardy continued to support Aquileia's claims to the region. The Wingbardian delegates caved in and withdrew their proposal to Aquileia, refusing to continue the negotiations. The Tarrin Conference quickly came to an end as the diplomats returned home with empty claws.
+
+This dramatic turn of events means that resolving the Tarrin dispute peacefully has failed. However, solving it militarily is still an option. Conducting a swift surprise attack would catch the [WNG.GetFactionName] off guard and give Aquileia an advantage that might be all that is needed to seize Tarrin. The pen has failed, but the sword might yet succeed and bring an end to this conflict with violent force."
+
+Option A: "We can secure Tarrin by other means."
+
+Option B: "Tarrin shall be ours!"
+  - create_wargoal
+  - triggers: news_wingbardy.21
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.21 [triggered by wingbardy.33]
+--------------------------------------------------------------------------------
+Title: "The War For Tarrin"
+Description: "[This.GetNewspaperHeader]Recently, the Tarrin Conference was held in the town of Eaglers to resolve the dispute between Aquileia and Francistria over the region of Tarrin. Wingbardy tried to act as a mediator between the two, but despite the best attempts of their most skilled diplomats, the Conference has ended in disaster. Francistrian delegates have rejected a treaty proposal, causing Wingbardian representatives to withdraw it, and now tensions have flared up. Aquileia is preparing a military offensive to secure Tarrin, threatening to escalate the conflict into a full-scale war between two major powers."
+
+Option A: "Well that escalated quickly."
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.25 [triggered by wingbardy.25]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers Compromise"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made a rather... unusual offer. They offered a compromise solution in an attempt to please both Aquileia and Francistria. A new border would be drawn between the two nations, splitting the region roughly evenly and following ethnic boundaries. The initial map presented seemed rather... unappealing, but a more refined version with less irregular borders proved to be more satisfactory.
+
+When the Francistrian delegates heard of this however, they were hesitant. It was a half-hearted solution, and would mean splitting the region for many years to come. Perhaps tensions would simply reappear later? The diplomats had a difficult choice to make."
+
+Option A: "This is good enough for us."
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.29
+
+Option B: "Tarrin is indivisible!"
+  - triggers: wingbardy.30
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.26 [triggered by wingbardy.26]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers Compensation To Aquileia"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made an intriguing offer. They offered monetary compensation for the loss of Tarrin, covering the costs of the Francistrian occupation over the last thirty years or so.
+
+This was proof to Francistrian delegates that Wingbardy was still ready to support its old allies instead of simply bowing before Aquileian posturing. The reparations were unlikely to please Aquileia, but the fact that Wingbardy was offering to pay it out of their own pockets impressed Francistrians. Clearly, Wingbardy was doing everything it could to show to the world that they had not forgotten everything Francistria had done for them."
+
+Option A: "They get money, we get Tarrin. Everyone's happy!"
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.29
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.22 [triggered by wingbardy.20]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers Compromise"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made an intriguing offer. They offered a compromise solution in an attempt to please both Aquileia and Francistria. A new border would be drawn between the two nations, splitting the region roughly evenly and following ethnic boundaries. The initial map presented seemed rather... unappealing, but a more refined version with less irregular borders proved to be more satisfactory.
+
+The Aquileian dignitaries were hesitant however. It was a half-hearted solution, and would mean splitting the region for many years to come. Perhaps tensions would simply reappear later? The diplomats had a difficult choice to make."
+
+Option A: "This is good enough for us."
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.27
+
+Option B: "Tarrin is indivisible!"
+  - triggers: wingbardy.28
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.28 [triggered by wingbardy.22]
+--------------------------------------------------------------------------------
+Title: "Aquileia Rejects"
+Description: "Wingbardian diplomats presented the offer to the Aquileians, and after some hesitation they politely refused. More negotiations were held in a desperate attempt to salvage the situation, but unfortunately it was all in vain. The Aquileians soon lost interest in the conference and have seemingly decided to withdraw from it entirely, seeing it as a useless way to resolve the Tarrin dispute. This made the Francistrian delegates rather pleased, although somewhat worried that Aquileians would pursue a more... violent solution to the issue.
+
+The Tarrin Conference has failed, and tensions between Aquileia and Francistria will continue to be a thorn on the side of Wingbardy for the foreseeable future."
+
+Option A: "Perhaps the pen isn't mightier than the sword."
+  - triggers: news_wingbardy.18
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.23 [triggered by wingbardy.20]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers Compensation"
+Description: "During the tense diplomatic meetings held in Eaglers during the Tarrin Conference, the Wingbardian dignitaries approached Aquileian ones in private and made a rather... unusual offer. They offered monetary compensation for the loss of Tarrin, covering the costs of the Francistrian occupation over the last thirty years or so.
+
+While it was a hefty sum, it also meant Wingbardy would continue to support Francistria and allow it to continue its unlawful occupation of Aquileian territory. While money is good to have, getting it would not liberate Tarrin. However, Tarrin might be a sacrifice Aquileia must be willing to make to secure an alliance with the mighty Kingdom of Wingbardy."
+
+Option A: "This will suffice. For now."
+  - set_country_flag = accepted_tarrin_compromise
+  - triggers: wingbardy.27
+
+Option B: "We might be griffons, but we're not THAT greedy."
+  - triggers: wingbardy.28

@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: OLE_approach_chrysalis
+================================================================================
+Name: "Approach Chrysalis"
+Description: "While the Changelings are the greatest threat Olenia has known, perhaps they can be bargained with. We should attempt to open diplomatic channels with the Changeling Queen."
+
+Prerequisites: None (root focus)
+Cost: 8 days
+
+Effects:
+  - triggers: olenia.701
+  - triggers: olenia.700
+
+--------------------------------------------------------------------------------
+EVENT: olenia.701
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Requests Our Help"
+Description: "An emissary loyal to [From.GetLeader] arrived at the Hive this morning to present [Root.GetLeader] a curious offer. In return for loyalty, [From.GetLeader] wishes our help in their civil war."
+
+Option A: "We shall send them weapons."
+  - add_political_power = -50
+  - triggers: olenia.704
+
+Option B: "Send them weapons and volunteers!"
+  - add_political_power = -60
+  - add_manpower = -5000
+  - triggers: olenia.705
+
+Option C: "We have no interest in deer killing themselves."
+  - triggers: olenia.708
+
+Option D: "Let them sort it out themselves!"
+  - triggers: olenia.719
+
+--------------------------------------------------------------------------------
+EVENT: olenia.704 [triggered by olenia.701]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "We have luckily been sent help."
+
+Option A: "Anything to stay in power!"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.705 [triggered by olenia.704]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "We have been sent aid by the changelings!"
+
+Option A: "Those bugs are not so bad after all!"
+  - add_manpower = -5000
+  - add_manpower = 5000
+
+--------------------------------------------------------------------------------
+EVENT: olenia.708 [triggered by olenia.705]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] agrees to a non-aggression pact"
+Description: "Our requests for a non-aggression pact have been accepted."
+
+Option A: "This should keep our northern border safe."
+
+--------------------------------------------------------------------------------
+EVENT: olenia.719 [triggered by olenia.708]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses to help us!"
+Description: "Our requests for help have been denied."
+
+Option A: "Who will help us now?"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.700
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Proposes a Non-Aggression Pact"
+Description: "There was surprise today when an emissary from [From.GetName] arrived at the doors of the Hive. Curious, [Root.GetLeader] granted the deer and audience and he proposed a surprising offer, an non-aggression pact with [From.GetName].
+
+How shall we respond?"
+
+Option A: "They're playing right into our hooves."
+  - triggers: olenia.708
+
+Option B: "Friends with deer? Hah!"
+  - triggers: olenia.717
+
+--------------------------------------------------------------------------------
+EVENT: olenia.708 [triggered by olenia.700]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] agrees to a non-aggression pact"
+Description: "Our requests for a non-aggression pact have been accepted."
+
+Option A: "This should keep our northern border safe."
+
+--------------------------------------------------------------------------------
+EVENT: olenia.717 [triggered by olenia.708]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses our proposition!"
+Description: "Is all hope lost?"
+
+Option A: "What does this mean for us?"

@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: BRF_makethem_work
+================================================================================
+Name: "Make Them Work!"
+Description: "We shall be merciful, unlike Kloseu. If we turn our prison camps into labour camps, those who are deemed guilty can work for their freedom instead of suffering severe punishments. This is true justice: Those responsible for ruining the country will now help rebuilding it."
+
+Prerequisites: BRF_blame_communists AND BRF_restore_military
+Cost: 8 days
+
+Effects:
+  - triggers: brodfeld_rework.17
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.17
+--------------------------------------------------------------------------------
+Title: "The Penal Servitude Act"
+Description: "Today a heated debate began in the Senate in Kivessin regarding the numerous prison camps in the country. Multiple senators proposed turning the camps into labour camps and allowing convicts to serve their sentences with work instead of suffering punishments. The proponents argued that this would not only be kinder for the prisoners but would also benefit the devastated economy of the country. The opponents claimed that the communists should simply be given more merciful punishments instead of being turned into pathetic slaves and that numerous deaths could not be avoided on labour camps. Ultimately, it was up to Prime Minister Enrico Chivaldori to decide whether the proposal would be approved."
+
+Option A: "The Act will pass."
+  - add_stability = -0.2
+  - add_manpower = -2500
+  - add_ideas = BRF_yes_enslave
+  - Grants Idea: "Labour Camps"
+    Description: "The countless communist and socialists prisoners who have received harsh sentences are given an opportunity to serve them with labour. The poor working conditions have already resulted in numerous deaths."
+
+Option B: "The Act will not pass."
+  - add_stability = 0.05
+  - add_manpower = -500
+  - add_ideas = BRF_no_enslave
+  - Grants Idea: "Mercy For The Reds"
+    Description: "Instead of forcing the convicts to work as slaves, the government has decided to order the courts to grant milder sentences and has even pardoned thousands of prisoners. While many rejoice, others complain that the guilty were not punished and that justice has not prevailed."

@@ -1,0 +1,71 @@
+================================================================================
+EVENT CHAIN: tarrin.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_declare_war_on_actions.txt
+
+Events in chain: tarrin.1, tarrin.2, francistria_news.2, tarrin.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.1
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Invades!"
+Description: "Our former oppressor, the [FRN.GetAdjective] government, has not recognized our declaration of independence and has mobilized their army. Their units are beginning to cross the border at this very moment. The foreign tyrants and slavers wish to extinguish the flame of our freedom before it truly gets to shine!
+
+We will do everything possible to fight for our hard-earned liberty, but it might not be enough in the face of [FRN.GetAdjective] military might. Our only hope might lie in the west, in our Aquileian cousins. They did not come to our aid in 980s, but perhaps they will do so now, to redeem their lost honour and to prevent Tarrin from falling once again into possession of non-Aquileians."
+
+Option A: "Seek aid from Aquileia!"
+  - add_ideas = JES_war_of_independence
+  - Grants Idea: "The War Of Independence"
+    Description: "Tarrin has not yet perished! The Francistrians want to take away our freedom, but they will have to pry it from our cold, dead claws!"
+  - triggers: tarrin.2
+
+Option B: "We are on our own. Prepare for battle!"
+  - add_war_support = 0.25
+  - add_manpower = 15000
+  - add_ideas = JES_war_of_independence
+  - Grants Idea: "The War Of Independence"
+    Description: "Tarrin has not yet perished! The Francistrians want to take away our freedom, but they will have to pry it from our cold, dead claws!"
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.2 [triggered by tarrin.1]
+--------------------------------------------------------------------------------
+Title: "Tarrin Calls For Aid!"
+Description: "Tarrin, a region that was once a subject of Aquileia, recently declared independence as the freedom fighters of FLNT expelled the [FRN.GetAdjective] garrison. However, now the [FRN.GetAdjective] army has been mobilized to retake the region and crush the resistance. The republican guerrillas are asking for us to come to their aid, so the region does not once again fall under foreign domination. While we may have ideological differences with the FLNT, should we simply stand by as our cousins are slaughtered by the lackeys of Wingbardy? If we do so, it might motivate Wingbardy to intervene as well, and escalate this into a large-scale conflict. We must be cautious."
+
+Option A: "And Aquileia will answer!"
+  - set_country_flag = JES_JER_helped_us
+  - triggers: francistria_news.2
+
+Option B: "We refuse to cooperate with terrorists of FLNT."
+  - triggers: tarrin.3
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria_news.2 [triggered by francistria_news.2]
+--------------------------------------------------------------------------------
+Title: "The War For Tarrin"
+Description: "[This.GetNewspaperHeader]Not long has passed since the nation of Tarrin declared independence from [FRN.GetNameDef], but war has already broken out as the former controllers of the region seek to reclaim it. However, the conflict has rapidly expanded from an irrelevant regional war into a major one, as [JER.GetNameDef] has decided to come to the aid of the Tarrinians. South Griffonia is in flames as the fate of Tarrin is being decided on the battlefield."
+
+Option A: "Well that escalated quickly."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.3 [triggered by tarrin.2]
+--------------------------------------------------------------------------------
+Title: "Aquileia Abandons Us!"
+Description: "Unfortunately, our calls for aid have fallen on deaf ears, and the Aquileians refuse to come to our aid, leaving us to face the invader alone. We are outnumbered and outmatched, but we will not abandon hope! Our resistance hasn't faltered in the face of impossible odds before, and it shall not falter now. We will have to hold on as long as possible, so the enemy morale will falter and they will seek peace. Fight on, sons and daughters of Tarrin! Do not let the fire of freedom be extinguished so easily!"
+
+Option A: "We will fight to the last griffon!"
+  - add_war_support = 0.25
+  - add_manpower = 15000

@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: NIM_fascism_focus_10
+================================================================================
+Name: "They Will Fear Us"
+Description: "There is a clear distinction in Nimbusia. We are strong and the slaves are weak. To keep it that way, we must instill a constant fear into the ranks of these people. With careful population control measures, we will keep our nation stable."
+
+Prerequisites: NIM_fascism_focus_3 AND NIM_fascism_focus_5
+Cost: 8 days
+
+Effects:
+  - add_manpower = -5000
+  - add_manpower = -5000
+  - add_manpower = -5000
+  - Grants Idea: "Citizens, Perioikoi and Helots"
+    Description: "Nimbusian society is divided into three rigid castes - the Citizens, composed almost exclusively of pegasi who have undertaken the Agoge and passed the Trials of the Cyclone, possess all political power and are required to serve in the military; the non-citizen Perioikoi, who, while they are not being represented in the political system are free citizens, mostly serving as merchants, artisans and bureaucrats for the martial pegasi; and the serf Helots - forming the backbone of Nimbusian agriculture. They have no real rights and freedoms and are the property of the state or Citizens. The changes introduced by the Purists worsened their treatment even more, to the point where they are no better than chattel slaves."
+  - triggers: nimbusia.55
+  - triggers: nimbusia_news.2
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.55
+--------------------------------------------------------------------------------
+Title: "Atrocities In Nimbusia"
+Description: "It was well known that Nimbusia had a peculiar way to deal with some of their ponies. The Helot class of Nimbusians were barely treated better than slaves and did most of the hard work in the country. However, the River Coalition allowed it, since the Nimbusian Pegasi Army was essential for the protection of the alliance. However, a new political faction has taken hold of Nimbusia, instating an even more ruthless military dictatorship. Reports are reaching us that Helots are now killed arbitrarily and indiscriminately in a campaign to control the populace through fear. This completely contradicts the founding principles of the Treaty of Coltstream. What do we do?"
+
+Option A: "We must stop this!"
+
+Option B: "We cannot afford to antagonize Nimbusia..."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_news.2
+--------------------------------------------------------------------------------
+Title: "Atrocities In Nimbusia"
+Description: "[This.GetNewspaperHeader]News from purist-controlled Nimbusia has slowly been travelling to the outside world. It was a well-known fact that the Nimbusians had a class of slaves to cater to their every need, but usually, these helots were treated quite well. The purists, however, have grown paranoid about a helot uprising and have gone to extreme measures to quell any dissent. Random killings are being used to spread fear amongst the poor ponies who are now at the mercy of their own government. "
+
+Option A: "They're just helots though!"
+
+Option B: "This cannot be left unanswered!"
+
+Option C: "I thought they hated us, not each other."
+
+Option D: "Terrible."

@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: KAT_do_own_work
+================================================================================
+Name: "Reign of the Mad Princess"
+Description: "Ever since the revolution ended, Diellza von Katerinburg, only surviving child of the previous regent, has reigned over the lands of Katerin. Ascending the throne at the age of 7 after her family's death, she was for many years guided by advisors and powerful nobles. These have not gone away, and they remember the power they had back then."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_political_power = 50
+  - triggers: katerin.23
+
+--------------------------------------------------------------------------------
+EVENT: katerin.23
+--------------------------------------------------------------------------------
+Title: "Formation of the Katerintreue"
+Description: "There has always been those who knew to make themselves useful to the powers that be, and Katerin was no exception. When the by then seven year old Diellza von Katerinburg was crowned, a regency council had been created to make sure that the affairs of state flowed smoothly, even though their legal ruler was a child. They had been advisors only, quickly reiterating their loyalty to the rightful princess, even as she slipped deeper and deeper into madness. They were loyal griffons after all, they were true. 
+
+Yet, true to what? Meeting under the cover of darkness, an assembly of the highest nobles of the land debated this question silently that night. They were still advisors and respected members of the principal council, but that wasn't enough any more. Diellza was only becoming more and more unpredictable and confused, and for the good of them all, it was time for them to take more direct control of the affairs of Katerin. They were loyal griffons, but they were true to Katerin above all other things."
+
+Option A: "For Katerin."
+  - add_stability = 0.05
+  - triggers: katerin.24
+
+--------------------------------------------------------------------------------
+EVENT: katerin.24 [triggered by katerin.23]
+--------------------------------------------------------------------------------
+Title: "Our Mission"
+Description: "Katerin is a sick nation, plagued by ills of every imaginable kind. Royal authority is faltering in the claws of a madgriff. The peasants are becoming unrulier every day, whipped into a frenzy by radical preachers and revolutionaries. Even the knightly orders are beginning to grumble at the lack of true leadership.
+
+We, the Katerintreue, solemnly pledge ourselves to this dear nation. We swear to reaffirm the rightful authority of the land, to uphold the eternal order that is the foundation of our civilization and to purge all those who would sully it by treason, sedition or revolution. We are Katerin's strength, and through our struggle the nation shall be reborn into what it is meant to be."
+
+Option A: "We will preserve Katerin."
+  - add_political_power = 50
+  - add_manpower = 3000
+  - triggers: katerin.25
+
+--------------------------------------------------------------------------------
+EVENT: katerin.25 [triggered by katerin.24]
+--------------------------------------------------------------------------------
+Title: "The Katerintreue's Shortcomings"
+Description: "For all the talk of bringing order and stability, the Katerintreue have found themselves hamstrung from the start. With each member of the council having great personal stake in the nation a deadlock has formed regarding where to focus their efforts. None on the council will accept having their estates plundered by robbers because the soldiers were focused elsewhere and the projects that hopefully could revitalize Katerin are in deadlock as everyone wants to to place said projects in their own domains. All the while this is going on, the rest of Katerin are watching in silent disgust as these supposed proponents of law and order bicker."
+
+Option A: "A fine bunch of saviors they are."
+  - add_ideas = KAT_katerintreue_shortcomings
+  - set_country_flag = katerintreue_reforms
+  - Grants Idea: "Shortcomings of The Katerintreue"

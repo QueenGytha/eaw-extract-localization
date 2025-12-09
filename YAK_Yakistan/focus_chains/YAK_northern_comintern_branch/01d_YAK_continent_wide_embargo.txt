@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: YAK_continent_wide_embargo
+================================================================================
+Name: "Anti-Chrysalis Embargo"
+Description: "Changeling economy require lots of foreign trade to sustain itself. In particular, changelings have little oil. We reach out to members of Pact, get them to embargo Hegemony, and suddenly changeling panzers not scary!"
+
+Prerequisites: YAK_form_anti_chrysalis_pact
+Cost: 7 days
+
+Effects:
+  - triggers: newyaks.44
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.44
+--------------------------------------------------------------------------------
+Title: "Yaks Propose Embargo Against Changelings"
+Description: "The Yaks are interested in furthering our anti-Chrysalis cooperation. They have requested that we embargo the Changelings completely. While coordinated action could nicely starve the Hegemony, the more we cooperate against Chrysalis, the more she is likely to lash out..."
+
+Option A: "Time to starve them of oil and guns!"
+  - triggers: newyaks.45
+
+Option B: "This is getting too risky."
+  - triggers: newyaks.46
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.45 [triggered by newyaks.44]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Agrees to Embargo!"
+Description: "[From.GetNameDefCap] has agreed to starve the changelings of vital resources. This is a critical win for the forces of antifascism!"
+
+Option A: "Chrysalis shall not break us!"
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.46 [triggered by newyaks.45]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Does Not Embargo"
+Description: "To our dismay, [FROM.GetNameDef] has refused to launch a formal embargo against the Changelings. They cited vital trade agreements that breaking may endanger, but really we think they just didn't want to end up at the top of Chrysalis's enemy list."
+
+Option A: "Stupid."

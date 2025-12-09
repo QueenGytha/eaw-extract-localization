@@ -1,0 +1,56 @@
+================================================================================
+DECISION: DEL_AF_load_content
+================================================================================
+Name: "§RDebug :§! Load April Fool 2025 Content"
+Description: "Use this decision to see the full content"
+
+
+Triggered Events:
+  - DEL_AF_event_start.1
+  - DEL_AF_news_event.1
+  - DEL_AF_event_start.2
+
+--------------------------------------------------------------------------------
+EVENT: DEL_AF_event_start.1
+--------------------------------------------------------------------------------
+Title: "Where Am I?"
+Description: "The heat and the burning sands subsided, from an eternity of torment, a moment of clarity, as the Emperor of Castanor walked forwards, his legs taking him to a destination he knew not where. Removing his hand from his eyes, he looked out before him and saw sweeping green fields, and mighty White Walls.\n\nBy the Silver Dragon, how the walls had grown, he had to return and help his mighty engineer complete their work. How long had he been gone? And even more shocking, how fortunate was he to have been returned to Castonath after all this time? After however many years he had been battling in hell? It could only be the will of the gods, a just reward. But he must go now, he must find the ruling Castan, and there must be a celebration! The end of the Second Great Cleansing!\n\nCastan Beastbane walked down from the mountain, his armor gleaming in the sunlight as he descended from the foot of the Trialmount, approaching the villages outside of Castonath. Finding the town in the midst of a market day, Castan revealed himself to his people once more with a wave of his arm, and a beckoning to his subjects, Castan spoke,\n\n"Subject of the Empire of Castan, I, Castan Beastbane have returned from the depths of hell, my quest to the gates of hell to eradicate the beasts most foul has been completed at last! Come, Castanates all, bring my to the Castan that yet lives, for as the White Walls yet stand, all cannot be lost!\n\nCastan watched as the people of this quaint town began to grip one another in joy, exchanging smiles from ear to ear, shrill cries and bells of churches rang as the Emperor returned to his land. As all was well and all was noble once more in Castanor."
+
+Option A: "A Death Undone, A Fate Refused."
+  - add_ideas = undead_race
+  - remove_ideas = zebra_communism_support_idea
+  - remove_ideas = zebra_harmony_support_idea
+  - remove_ideas = zebra_neutrality_support_idea
+  - remove_ideas = zebra_fascism_support_idea
+  - set_country_flag = DEL_AF_content_started
+  - Grants Idea: "Undead Race"
+    Description: "The undead are usually animated magical creatures, made from the remains of creatures infused with forbidden magic, and can therefore take a wide array of forms. However, other forms of unlife exist thanks to the twisted imagination of our world's necromancers, such as vampires, ghouls, liches and so on. They are practically immortal and are sustained entirely by magical energy."
+  - triggers: DEL_AF_news_event.1
+  - triggers: DEL_AF_event_start.2
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: DEL_AF_news_event.1 [triggered by DEL_AF_event_start.1]
+--------------------------------------------------------------------------------
+Title: "A Shadow In The South"
+Description: "[This.GetNewspaperHeader]News has been emerging from the southern seas of Zebrica over the last few days bringing concerning tidings from the Golden City of Tampuk. While reports are few and far between from many of the tribes and confederations that inhabit the region, there have been consistent throughlines of a new dark magic growing in the jungles. Disappearances have been growing at a shocking rate as the Feathisian Envoy to the region has been unable to get in contact with any local leaders. A crisis may be brewing at the southern edge of the world, and it seems that it reeks."
+
+Option A: "Concerning."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: DEL_AF_event_start.2 [triggered by DEL_AF_event_start.1]
+--------------------------------------------------------------------------------
+Title: "A Fate Undone"
+Description: "The head of a dozen families had gathered every able zebra body to the far edge of his village. The rest of the population, Selunam had ordered to flee after hearsay had given way to reputable reports from the chiefs of other confederations before they, too, fled. The weak, the young, and the old would survive in distant lands. Someone had to slow the monsters down.\n\nThen, a verdant rolled from the mountains, descending to face them—vanishing until he could see a white wall of zebras freshly killed as flanked by some wicked taunt. Foreign bones and barely any skin held up these bodies, yet one gaunt spectre of a "man"—as they'd called it—stood amidst them all, tormenting their full fat and flesh with nothing but the glow of his skeleton. "Spawns!" the mass of bones roared. "You behold before yourselves the Emperor of Castan, second of his name, whose rightful title is Beastbane! I see that my best efforts to eradicate evil ones have only just begun, and they come into so many new perverted forms! Still! Let the survivors know this: that from the wellspring of your righteous deaths, Castan yet lives!"\n\nUnder the gleam of the enemy's sword, Selunam and his mighty band stood their ground. In the seconds-long chaos afterwards, suffocating in the undead's green smoke and mist, nearly all fell, and Selunam could feel his lungs and heart defying the very notion of life, standing still, unwilling to budge in the face of his willpower. Then, in his dying moments, after calling for a retreat, he felt his soul slip away, attempting to rest and sleep away from his body—until, under the shrill cries of corpses and the twang of metal meeting metal and spells over there, a foul force, green and smelling of death, entvined over Selunam's soul and pulled it back in:\n\nTired, dazed, sapped of any true and real will. There was only obedience."
+
+Option A: "A Death Refused."
+

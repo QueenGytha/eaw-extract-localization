@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: GRW_fate_of_the_lord
+================================================================================
+Name: "Fate Of The Lord"
+Description: "With the civil war won, we should find the old lord of the land, so that we may try him in a fair court of our laws, for his crimes against the people of the country."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: prywhen.20
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.20
+--------------------------------------------------------------------------------
+Title: "Find The King!"
+Description: "The crimes committed by the rulers of Brodfeld are unforgivable. It is of the utmost importance that the former King Kloseu be captured and put on trial for his crimes. We must not allow the tyrant to escape justice, and hence we shall immediately instruct all echelons of power in Prywhen to find and arrest him."
+
+Option A: "We will find him."
+  - triggers: prywhen.21
+  - triggers: prywhen.22
+  - triggers: prywhen.23
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.21 [triggered by prywhen.20]
+--------------------------------------------------------------------------------
+Title: "The King Has Escaped!"
+Description: "After weeks of fruitless search, we believed that we had finally cornered King Kloseu in the home of a family sympathetic to the royalist cause. It was soon revealed however, that the individual our police was tracking was not, in fact, the King, but a double with striking similarities to Kloseu. Under torture, the double revealed that his sole purpose was to throw us off the King's trail, and that he was, in all likelihood, already far from [GRW.GetAdjective] territory. The King has eluded our grasp, most likely for good."
+
+Option A: "Damned Fools! This is a disaster!"
+  - add_political_power = -30
+  - add_stability = -0.04
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.22 [triggered by prywhen.21]
+--------------------------------------------------------------------------------
+Title: "The Tyrant Was Killed!"
+Description: "After an intricate search of the royal palace, it was revealed that the King was still hiding in his secret chambers in the castle walls. Although he did not resist arrest, our soldiers could not contain their anger and beat the King to the brink of death. Sadly, he died hours later in the Kivessin Central Hospital."
+
+Option A: "Good riddance anyway."
+  - add_political_power = 10
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.23 [triggered by prywhen.22]
+--------------------------------------------------------------------------------
+Title: "The Tyrant Was Captured!"
+Description: "After weeks of hunting, our police forces finally caught a break in their search for King Kloseu. Apparently he was planning to flee the Continent and was all ready to leave via airplane, but because of poor weather his departure was delayed for a day. Police caught wind of his plans, and raided his hideout in Twelt. Though most of his guards were killed, the King himself surrendered without a struggle. He is now safely locked away and awaiting his fate."
+
+Option A: "Death is the only option for him!"
+  - add_political_power = 50
+  - add_stability = 0.08
+
+Option B: "Imprison him for now."
+  - add_political_power = 80
+  - add_stability = -0.05

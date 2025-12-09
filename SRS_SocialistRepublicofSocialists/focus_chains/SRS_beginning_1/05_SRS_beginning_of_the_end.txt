@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: SRS_beginning_of_the_end
+================================================================================
+Name: "The End of the Beginning"
+Description: "Sickleclaw's reforms are nearing their culmination. Already, the mood in Skynavia is hopeful; with the Revolutionary Front united once more, the Skynavian people can now aspire to greater things. The only thing left to do, then, is for Sickleclaw to step down, formally ceding power to the General Congress. The people of Skynavia shall finally be in full control of their destiny."
+
+Prerequisites: SRS_beginning_4a AND SRS_beginning_4b AND (SRS_beginning_5a OR SRS_beginning_5b)
+Cost: 2 days
+
+Effects:
+  - triggers: socrep_grif.88
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.88
+--------------------------------------------------------------------------------
+Title: "All Power to the Congress!"
+Description: ""All Power to the Congress!" "Democracy for the Masses!" "Elections and Suffrage for All!"
+
+These were only a few of the slogans being chanted by the procession heading down the wide boulevard towards Sickleclaw's headquarters, where the interim government of Skynavia had its offices. The mood was amiable and cheerful, and the procession was a festive occasion rather than a restive one; after all, everyone expected Sickleclaw to cede power to the General Congress. To the people in the crowd, Skynavia seemed to be on the verge of greatness, where the newly-reconciled Internationalists and Communalists would work together in the General Congress towards a new era.
+
+From his office, Sickleclaw watches the procession. Surveying the fruits of his labour to revive the socialist dream in Skynavia, his expression is seemingly content. But the slight smile he wears does not reach his eyes, which harbour some unfathomable expression.
+
+What does Sickleclaw do?"
+
+Option A: "Yes, all Power to the Congress!"
+  - add_political_power = 50
+  - set_country_flag = SRS_the_game_has_begun
+  - set_country_flag = SRS_general_congress_in_power
+
+Option B: "I should stay in power a bit longer."
+  - add_political_power = -50
+  - triggers: socrep_grif.89
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.89 [triggered by socrep_grif.88]
+--------------------------------------------------------------------------------
+Title: "The Delegates' Ultimatum"
+Description: "Following the surprise announcement by Sickleclaw that he would be staying in power for some time longer, the delegates of the General Congress have banded together to draft an request to Sickleclaw formally requesting his cecession of power to the Congress. Surely, his peculiar decision the other day was just a fluke, and Sickleclaw would assent?"
+
+Option A: "Alright, I'll step down."
+  - set_country_flag = SRS_the_game_has_begun
+  - set_country_flag = SRS_general_congress_in_power
+
+Option B: "Those upstarts in the Congress know nothing!"
+  - add_political_power = -50
+  - triggers: socrep_grif.90
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.90 [triggered by socrep_grif.89]
+--------------------------------------------------------------------------------
+Title: "The Congress Revolts!"
+Description: "Sickleclaw's declaration that he would remain as ruler of the Socialist Republic of Skynavia came as a shock to all, and perhaps to himself as well. Proclaiming his long years in service of the socialist cause, Sickleclaw assented that under his rule, Skynavia would be brought into a new era of prosperity, free from the petty squabbles of the Internationalists and Socialists.
+
+His decision was at total odds with the direction Skynavia had been taking over the past few months. The masses are out on the streets, and the army's loyalty is already proving untrustworthy.
+
+Sickleclaw has mobilised his most loyal supporters, whilst the rebels rally around the banner of the General Congress. The dream of utopia in Skynavia has diverged, and both sides shall fight for their ideals."
+
+Option A: "Side with the Commune."
+  - add_stability = -0.20
+  - set_country_flag = SRS_republic_of_skynavia
+  - start_civil_war
+
+Option B: "Side with Sickleclaw."
+  - add_stability = -0.60
+  - set_country_flag = SRS_has_triggered_civilwar_in_themselves
+  - set_country_flag = SRS_republic_of_skynavia
+  - start_civil_war

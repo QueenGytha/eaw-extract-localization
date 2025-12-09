@@ -1,0 +1,79 @@
+================================================================================
+FOCUS: CTH_hold_elections_again_and_hope_it_doesnt_go_wrong_this_time
+================================================================================
+Name: "Hold Elections... Again"
+Description: "We have done all we can to subdue enemies of the Republic while laying the groundwork for our future freedom and stability. And so the time has come: Zenut Zaranzid's work is finished and he is finally ready to step down and facilitate the smooth transition of power to a Sufrit chosen by the citizens of Colthage."
+
+Prerequisites: CTH_the_constitutional_convention
+Cost: 4 days
+
+Effects:
+  - triggers: colthage_other.135
+  - triggers: colthage_other.138
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.135
+--------------------------------------------------------------------------------
+Title: "The Candidates"
+Description: "With all lingering constitutional matters settled by the Constitutional Convention of Colturubis, the most pressing question still facing the people of Colthage is who will be chosen as the next Sufrit. In the upcoming elections, there are three major candidates vying for the position.
+
+The first candidate is Jezabzella Zeshmid, leader of the Harmonites. Hailing from a wealthy patrician family, she is an admirer of the harmonic society of Equestria, as well as a fierce advocate for the rights and dignity of the common zebra. Her reputation as a defender of the downtrodden and her promises of land reform has made her far and away the most popular choice of the lower classes.
+
+The second candidate is Zarvad Orzagid, a veteran Constitutionalist general from Amanesya. Coming from humble origins, he rose through the ranks due to hard work and determination, eventually becoming renowned for his military skills. Already well-known as a genius of war with impeccable revolutionary credentials, most zebras see him as the natural successor to Zenut Zaranzid.
+
+This fact makes it all the more strange that the candidate Zenut has actually chosen to endorse is not the veteran general but an obscure diplomat named Hiram Zerranid. Few zebras have even heard of Hiram: he is a diplomat from Hippone with no popular support, and is only a serious candidate because Zenut is supporting him. Despite this, he is viewed with suspicion by most dedicated Constitutionalists, who see the unknown civilian as an unacceptable choice for Sufrit."
+
+Option A: "May the best zebra win!"
+  - triggers: colthage_other.136
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.136 [triggered by colthage_other.135]
+--------------------------------------------------------------------------------
+Title: "Suppression Of Rivals"
+Description: "Shafts of moonlight streamed into the Sufrit's office as Zenut Zaranzid sat at his desk, looking up at the portrait of Zanno Mzelqatid—great martyr of revolution—that dominated the room. He scowled. It was a constant reminder that the mistakes of the past must not be repeated. Those mistakes loomed large as his mind turned to who the people of Colthage might choose to be their next Sufrit.
+
+Would it be General Orzagid, the dashing hero galloping in to save the day? He shook his head. Another military zebra could not be allowed to take the reins of Colthage. Zenut knew full well where that path would lead: dictatorship. The recent example of Bezelshazzar Zerutra's tyranny was impossible to ignore.
+
+Would it be Jezabzella, the idealistic fool? He scoffed. The Harmonites were far too radical. They would let unwashed peasants and uneducated labourers run roughshod, upending society and tearing the country apart! Choosing either one of them would mean the death of the Revolution.
+
+Colthage needed a leader who would listen to reason: Hiram Zerranid. Unfortunately it was obvious the citizens would never choose him on their own. Zenut clenched his teeth. The path had to be cleared, and so his hoof was forced. At that very moment, his agents were cracking down on supporters of Orzagid and Jezabzella, silencing, arresting, and even murdering them.
+
+"This is the only option," he muttered to no one. Was it to reassure himself? No, he was simply stating a fact."
+
+Option A: ""The only option...""
+  - add_stability = -0.1
+  - add_manpower = -1000
+  - triggers: colthage_other.137
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.137 [triggered by colthage_other.136]
+--------------------------------------------------------------------------------
+Title: "General Orzagid Marches On Colthage"
+Description (variant 1): "Zenut Zaranzid's decision to order supporters of rivals to his preferred candidate for Sufrit, Hiram Zerranid, suppressed and killed ultimately provoked fierce backlash. Most zebras already considered Hiram an easily-manipulated puppet, and saw the crackdown as an attempt by Zenut to concentrate power in his own hooves and rule Colthage from the shadows.
+
+Such an aggressive move also served as a breaking point for General Orzagid—whose relationship with Zenut had been deteriorating for months. With support from almost all other Constitutionalist generals he publicly denounced the government, condemning the "evils of the Zaranzid regime," and began marching on the capital with the stated goal of ensuring order and peace during the elections.
+
+Fearing for his life, Zenut fled the city along with thousands of his supporters and with gold from the Colthaginian treasury, aiming to set up his government in Zapsa. If successful, this likely would have signalled the start of a third civil war. However, his forces were ambushed on the road there and Zenut himself was shot dead. As the dust settles, Orzagid will serve as provisional leader of Colthage until elections can be held."
+Description (variant 2): "The Orzagid family is well known in Amanesya, with some of its members being landowners, officials and notables. But Zarvad Orzagid never shared the fortune of his relatives. Being the eighteenth orphaned foal of his late father, all odds in life were stacked against him from the start. Yet Zarvad was always filled with determination and ambition, and his family contacts helped him rise from nothing. In his youth, he worked on the family farm, studied in his brother's school, bought a small farm for himself, married and raised a family of his own. Life struck back, and his wife and two of his foals died in the same year, but Zarvad did not give up. He founded a company, got involved in local politics and used lobbying to get the Zarcid government to build a railway to Amanesya.
+
+Misfortune struck again as the Storm King rampaged through Colthage with his marauding army. Zarvad's properties were pillaged and he was left impoverished again. But he did not give up. He joined the newly reformed army after the storm subsided and quickly proved to be an exceptional and naturally talented military leader, rising through the ranks. Soon he hit a brick wall of corruption, as older generals looked down upon him and saw him as an upstart peasant who disobeyed orders from his superiors. Frustrated with this, it was no surprise that he became a supporter of the Constitutionalists.
+
+Zarvad Orzagid is above all a zebra who favours the middle ground. When there are disputes between conservatives and radicals, he tries to act as the mediator, solving disputes through words rather than violence. He distrusts those rich zebras who did not earn their wealth through hard work, but does not want to overthrow social hierarchy. His mind is sharp and he has quickly adapted to modernity, advocating the use of latest technologies. He knows he has the skills to be a great general, and maybe one day, Sufrit."
+
+Option A: "The Revolution is saved!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - add_manpower = -2500
+  - set_country_flag = CTH_zaranzid_ded
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.138
+--------------------------------------------------------------------------------
+Title: "The New Sufrit"
+Description: "The results of the Colthaginian general election of [GetYear] are finally in; despite recent upheavals, the election took place as scheduled and was conducted without incident. Thanks to his immense popularity, Zarvad Orzagid has won a landslide victory. Over 70% of citizens voted, and Orzagid received a healthy majority of those votes.
+
+His rival Jezabzella has congratulated him and the Senate, Popular Assembly and Constitutionalist Army have all recognised him as the legitimate, rightful constitutional Sufrit of Colthage. Across the country, citizens are hopeful that his election will put an end to years of bloody violence, and usher in an era of peace and justice."
+
+Option A: "Congratulations!"
+  - add_political_power = 100
+  - add_stability = 0.15

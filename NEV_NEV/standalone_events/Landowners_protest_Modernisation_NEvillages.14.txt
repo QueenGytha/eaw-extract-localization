@@ -1,0 +1,24 @@
+================================================================================
+EVENT CHAIN: NEvillages.14
+
+TRIGGERED BY:
+  [EVENT] NEvillages.14
+
+Events in chain: NEvillages.14, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.14
+--------------------------------------------------------------------------------
+Title: "Landowners protest Modernisation"
+Description: "Many of our richest and most influential polticians are powerful landowners, who are highly wary of change, and have often been disadvantaged by the reforms we are attempting to implement. Many of them have come forward to criticise our government's handling of the situation, and calling for an end to this madness and a return to the old order."
+
+Option A: "The rich have ever been the enemies of progress."
+  - add_political_power = -50
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "We should halt our modernisation efforts for now."
+  - add_political_power = 30
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"

@@ -1,0 +1,33 @@
+================================================================================
+DECISION: ELF_ask_for_states_back_decision
+================================================================================
+Name: "The Restoration Negotiations"
+Description: "We had been united against a common enemy, but our allies must be given recompense for their losses sustained in the fight to free Equestria and its ponies from under the Changeling jackboot. The debts we owe them shall be a heavy burden on our nascent freedom, but ultimately, it was an acceptable cost to pay."
+
+Cost: 150 political power
+One-time decision
+
+Triggered Events:
+  - MAN_ELF_new.600
+  - MAN_ELF_new.601
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.600
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Requests Return of Territory"
+Description: "Following the Equestrian victory over the Changelings, the leadership of [From.GetNameDef], represented by [From.GetLeader], has formally requested that we return to their sovereignty the territory under our control that they consider to be integral and unalienable parts of [From.GetNameDef]. Equestria is no longer a pacifistic nation, with their antebellum adversion to foreign diplomacy through military aggression now thoroughly stripped away by the horrors of the Great War. We should now consider carefully whether or not the benefits of holding on to the territory [From.GetNameDef] has claimed truly outweigh the potential consequences of doing so."
+
+Option A: "We'll acquiesce to the Equestrians."
+  - annex_country
+
+Option B: "No."
+  - triggers: MAN_ELF_new.601
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.601 [triggered by MAN_ELF_new.600]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses our Request"
+Description: "The leadership of [From.GetNameDef] has refused our request to cede to us the Equestrian core states under their control. This is an unfortunate turn of events, and we should now consider alternate means of reclaiming our territory."
+
+Option A: "Regrettable."
+

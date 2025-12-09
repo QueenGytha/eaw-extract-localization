@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: a_pact_with_the_sun
+================================================================================
+Name: "Pact with the Sun"
+Description: "It's clear now that with the Equestrian traders pouring into our nation that we were never meant to do this alone... A formal pact with Her Highness must be in order!"
+
+Prerequisites: humanitarian_help
+Cost: 10 days
+
+Effects:
+  - remove_ideas = severe_famine2
+  - triggers: stalliongrad.40
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.40
+--------------------------------------------------------------------------------
+Title: "The home of revolution"
+Description: "On his public speech [STG.GetLeader] exclaimed that he will protect the home of the revolution and continue the deed of Steel Stallion till the end. Big promises were made to the ponies. No hunger, no stagnation, only prosperity and bright future!"
+
+Option A: "Hurray!"
+  - add_political_power = 50
+  - triggers: equestria.27
+
+--------------------------------------------------------------------------------
+EVENT: equestria.27 [triggered by stalliongrad.40]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad bends"
+Description: "When [STG.GetLeader] established his embassy in Equestria, he asked for help, the road of Stalliongrad is open for Equestrian traders. Dark Wing also wants to secretly swear allegiance to [EQS.GetLeader], but asks to keep Stalliongradian Autonomy under his leadership, because, as he believes, the revolution still lives in the hearts of ponies."
+
+Option A: "Oh, okay."
+  - set_country_flag = darwking_puppet
+  - retire_country_leader
+  - triggers: stalliongrad.41
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.41 [triggered by equestria.27]
+--------------------------------------------------------------------------------
+Title: "Congratulations!"
+Description: "Stalliongrad is now an autonomous region of Equestria. The revolution was crushed from within."
+
+Option A: "I did that?"
+  - add_political_power = -100

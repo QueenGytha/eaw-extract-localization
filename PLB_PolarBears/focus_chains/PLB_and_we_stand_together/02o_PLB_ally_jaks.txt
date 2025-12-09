@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: PLB_ally_jaks
+================================================================================
+Name: "Shoulder to Shoulder with the Jaki-Clan"
+Description: "The eastern yaks understand and remain true to the laws of the north, with their steadfast traditions intact. Now they fight a great struggle, and it is our honor-bound duty to aid them. We will send them an offer to help, and should they accept we shall fight side by side as brothers for their noble cause!"
+
+Prerequisites: PLB_yak_intervention
+Cost: 3 days
+
+Effects:
+  - triggers: svartpelsb.8
+
+--------------------------------------------------------------------------------
+EVENT: svartpelsb.8
+--------------------------------------------------------------------------------
+Title: "Alliance with the Bears?"
+Description: "The Thunder Lord of the Polar Bears, [PLB.GetLeader], has invited us into an alliance he calls the "Polar Axis." His proposal was written on a scroll of rawhide, and contained, alongside the terms of the alliance, many ancient stories of Yak-Bear cooperation, as well as a few about glorious battles our peoples fought against each other. Overall, he seems most impressed by our crusade to smash Equestrian weakness and protect the old ways, and says he accomplished a similar feat in his own lands by duelling other warlords until they recognised the supremacy of both his clan and their own heritage. He also made generous promises of shares in loot and territory in our future conquests.
+
+While many of the Jaki-Clan would love the opportunity to smash the griffons and Changelings alongside the mighty Polar Bears, others grumble that joining this "Polar Axis" would mean admitting we need allies, and that isolation is the best policy as it has always been. The choice, of course, belongs to the prince."
+
+Option A: "Sounds good"
+  - triggers: svartpelsb.9
+
+Option B: "We're better off alone"
+  - triggers: svartpelsb.10
+
+--------------------------------------------------------------------------------
+EVENT: svartpelsb.9 [triggered by svartpelsb.8]
+--------------------------------------------------------------------------------
+Title: "Alliance with the Jaki-Clan!"
+Description: "Excellent news. The Jaki-Clan have agreed to form the Polar Axis with us, and have invited our elders for a feast and smashing competition. It seems the Polar spirit remains strong with them, and their efforts to ward off Equestrian weakness have truly saved their kind.
+
+After three days of feasting and drinking, Lord Torben was shocked to find Prince Bradford besting him again and again in smashing competitions, although Lord Torben eked out a win in traditional Yak wrestling. He has promised a similar event to be held in our lands a year from now, and it looks like a new tradition is being established between our two mighty peoples."
+
+Option A: "What worthy allies!"
+  - set_country_flag = PLB_jak_friendship_flag
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: svartpelsb.10 [triggered by svartpelsb.9]
+--------------------------------------------------------------------------------
+Title: "No Alliance Today"
+Description: "Unfortunate news. It seems the Yak commitment to "isolation" means rejecting alliances as well as keeping out foreign values and Equestrian weakness. The Thunder Lord was furious, roaring that the yaks had forgotten the Polar spirit and that isolation in that sense simply meant waiting to be conquered. Eventually he calmed down, and began reciting a tale about an arrogant bear who thought he could stand alone without his clan when the great beasts came, and ended up devoured.
+
+That seemed to be enough to prevent a war between us and the yaks, but our respect for them has been eroded. Perhaps these yaks simply replaced the poison of Equestrian influence with a subtler poison of haughty indifference."
+
+Option A: "Unfortunate..."
+  - set_country_flag = PLB_jaks_rejected_offer

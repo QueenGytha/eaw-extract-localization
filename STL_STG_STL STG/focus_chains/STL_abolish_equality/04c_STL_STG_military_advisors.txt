@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: STL_STG_military_advisors
+================================================================================
+Name: "Our Stalliongrad Advisors"
+Description: "Should the griffons ever advance south, we shall be the first to be hit. We must seek military support from our neighbours in Stalliongrad."
+
+Prerequisites: STL_neighbors_help
+Cost: 10 days
+
+Effects:
+  - triggers: starlight.7
+
+--------------------------------------------------------------------------------
+EVENT: starlight.7
+--------------------------------------------------------------------------------
+Title: "Military Delegation Departs"
+Description: "We have sent a small delegation to request military assistance from Stalliongrad. We wish them our best."
+
+Option A: "Its up to Stalliongrad now."
+  - triggers: stalliongrad.105
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.105 [triggered by starlight.7]
+--------------------------------------------------------------------------------
+Title: "The Starlight Village asks for military aid"
+Description: "[STL.GetLeader] sent an official request to us to provide military aid for development of Our Town's Army."
+
+Option A: "Provide."
+  - add_political_power = -65
+  - triggers: starlight.12
+
+Option B: "Do nothing."
+  - add_political_power = -5
+  - triggers: starlight.13
+
+--------------------------------------------------------------------------------
+EVENT: starlight.12 [triggered by stalliongrad.105]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Response"
+Description: "Stalliongrad has accepted our request for military support, providing a team of advisors to help train, organise and design our divisions."
+
+Option A: "Excellent."
+  - add_ideas = STL_new_army_spirit
+  - Grants Idea: "Equality Army"
+    Description: "Working together to build an army has been a surprising success, as an equalist philosophy is a good fit for the life of the soldier."
+
+--------------------------------------------------------------------------------
+EVENT: starlight.13 [triggered by starlight.12]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Response"
+Description: "Stalliongrad has denied our request for military advice, citing the difficulties we would have in fielding any substantive military force. They have not so subtly reminded us that should we join Stalliongrad, we would be under their full military protection"
+
+Option A: "Et tu, Comrade?"
+  - add_political_power = 10

@@ -1,0 +1,37 @@
+================================================================================
+DECISION: NCH_crisis
+================================================================================
+Name: "Persecutions in the Continent"
+Description: "Due to incidents within the Coltstream Coalition, many of our citizens are being actively persecuted and discriminated by the native populations. Despite our people's innocence, the continentals believe in the old tales of monstrous changelings who hunted and stalked other creatures to consume all of their emotions.
+
+If this issue is not resolved in a timely manner, §Rour people will have to react...§!"
+
+One-time decision
+
+Triggered Events:
+  - greneclyf_crisis.9
+  - greneclyf_crisis.8
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.9
+--------------------------------------------------------------------------------
+Title: "Tensions Fade in the Riverlands"
+Description: "After punishing the Greneclyfians responsible for inciting violence, there has been a tense if calm period within our communities in the continent. Many of the violent locals have either been arrested by the authorities or have been shamed into submission by the majority of Riverlanders. It appears that we have finally defeated the caricature that had been placed upon us, and have earned if not amiable admiration, at least a grudging respect of our level-headed approach to the troubles that our people have had.\n\nMany natives have admitted shame of their past actions and have asked for forgiveness for their folly and blind fear that they once held. As expected, almost every Greneclyfian has wholeheartedly accepted their apologies and have, in true Greneclyfian spirit, extended a hoof of friendship to those who had wronged them before. While most of our communities are still fairly separated from those of local residents, there are some that are integrating very quickly and very well.\n\nBusiness has returned to normal, and there is nary a sign of trouble ahead for our people. Greneclyfians have finally stepped into the wider world, and we have not been shunned for it."
+
+Option A: "Harmony among all beings is possible after all."
+  - set_country_flag = NCH_crisis_resolved
+  - clr_country_flag = NCH_having_crisis_flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.8
+--------------------------------------------------------------------------------
+Title: "Greneclyfians Forced to Abandon the Continent"
+Description: "Despite our best efforts, the continentals couldn't shake free of their preconceived perceptions of us, and have let their fears lash out at our people. They've endured for many weeks, but there has been no end in sight to the prejudice suffered at the hooves of our people. Ships laden with changelings have returned to Greneclyf seeking respite from the terrible treatment abroad. Unfortunately, these same changelings took out their anger at the continentals who willingly came here.\n\nThe recently inaugurated merchant district in Blomsport was mobbed by the returning merchants and adventurers, actively attacking ponies who were only guilty by association. There were no reported deaths from the clashes, but many were injured, some severely, and the entire district was utterly devastated by ransacking and looting.\n\nOnce the news returned on the continent, we were issued an ultimatum by the entire Coalition: leave their lands and never return.\n\nWith no other choice, we had to acquiesce to their demands and end our official relations with a sour note. People in Greneclyf are now seriously questioning the entire endeavour that [Root.GetLeader] had launched into the continent, as well what must be done in order to move forward in the world.\n\nAre we truly without merit in the eyes of the foreigners?"
+
+Option A: "But... but I did the right thing... didn't I?"
+  - add_political_power = -25
+  - add_ideas = NCH_crisis_of_faith_idea
+  - set_country_flag = NCH_crisis_failed
+  - Grants Idea: "Crisis of Faith"
+    Description: "Queen Gytha has lost faith in everything that she and her House has believed in, and the Royal has been found despairing in her own chambers.\n\nHer absence from governance is a troubling concern for everyone in Greneclyf, and no one knows what will happen next."
+

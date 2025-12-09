@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: YAK_intervene_in_nova_civil_war
+================================================================================
+Name: "Intervene in Nova Griffonia Civil War"
+Description: "We offer deal to Nova republicans. We help them out in civil war, and they give us states back after war! Is good plan."
+
+Prerequisites: YAK_eying_our_lost_lands AND (YAK_appease_ghenikhan OR YAK_reconcile_the_traitors)
+Cost: 7 days
+
+Effects:
+  - create_wargoal
+  - triggers: newyaks.100
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.100
+--------------------------------------------------------------------------------
+Title: "Price of Liberty"
+Description: "An unexpected offer has arrived from the west, one which could potentially shift the outcome of the ongoing conflict. The leadership of [YAK.GetName] is willing to fully commit their military to our side, but this substantial advantage will cost us, as they ask for nothing less than the "restoration of historical borders" after the war. Agreeing to their terms naturally means that we will be giving up a sizable share of our rightful territories to the yaks, so we need to evaluate the worth of this intervention very carefully."
+
+Option A: "They drive a hard bargain, but we need them."
+  - triggers: newyaks.101
+
+Option B: "Taking such a deal would erode our legitimacy."
+  - set_country_flag = YAK_refused_lands
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.101 [triggered by newyaks.100]
+--------------------------------------------------------------------------------
+Title: "Righteous Cause"
+Description: "Our deal with the republicanists from Nova Griffonia has found great success! In a swift series of secret communications a joint military command as well as a special commission for the return of our ancestral lands have been established, and now the combined forces of harmony stand ready to deliver a SMASHing blow to their enemies."
+
+Option A: "For our heritage and the North's future!"

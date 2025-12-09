@@ -1,0 +1,88 @@
+================================================================================
+DECISION: ZES_kasan_side_unification
+================================================================================
+Name: "Propose The Kasa-Austurland Confederation"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - austurlandkasa.10
+  - kasa.73
+  - kasa.75
+  - austurlandkasa.11
+  - austurlandkasa.12
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.10
+--------------------------------------------------------------------------------
+Title: "The Unfication Proposal"
+Description: "An audacious proposal has come up recently, one never before imagined. With the recent rapproachment between Austurland and the Kása Free State, our nations have found themselves bound closer together than either side had expected. Friendships have been formed, old wounds have begun to heal, and many have realized that there is a possibility not just for continued coexistence, but for unification.\n\nIt's a mad concept, but there is a legitimate backing for the creation of a two-nation federation, under which diplomatic and military questions would be handled by Kása and Austurland together. Their proximity and their size means that whatever threatens one of them can threaten both of them, and if there is a practical reason as well as popular support for the nation, maybe the time has come to take the step?"
+
+Option A: "Three hurrays for the united republic!"
+  - annex_country
+  - triggers: kasa.73
+
+Option B: "Three hurrays for the united republic!"
+  - annex_country
+
+Option C: "Perhaps later."
+  - triggers: austurlandkasa.11
+  - triggers: austurlandkasa.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.73 [triggered by kasa.73]
+--------------------------------------------------------------------------------
+Title: "The Hornavík Motion"
+Description: "News has arrived from Hornavík. In a strange decision, its newly elected city council voted to rename itself as Cape-Áltu in honor of the First Commander. We've been assured by the garrison commander that the decision was in no way forced on them. According to her, it is actually the opposite. The decision was lobbied for by the wealthy families of the old capital of Austurland. Their motivation appears to curry favor with us and does not seem to be all that popular among the general populace. A few protests were organized in the capital against the motion.\n\nIn any case, the damage is done and while our administration isn't exactly open to being bribed like this, it could be a good opportunity to mark the radical change occurring in Austurland. The supporters of such an idea also proposed to change the name to Cape-Akeeku as to prevent any the implication of an authoritarian drift."
+
+Option A: "Hornavík is just fine."
+
+Option B: "Cape-Akeeku would be a better choice."
+  - triggers: kasa.75
+
+Option C: "Cape-Áltu has a ring to it."
+  - triggers: kasa.75
+
+Option D: "Let us rename the administration region rather than the city."
+
+--------------------------------------------------------------------------------
+EVENT: kasa.75 [triggered by kasa.73]
+--------------------------------------------------------------------------------
+Title: "The Language Protests"
+Description: "We've had reports of protests and acts of vandalism orchestrated by a new group in Austurland. They fashion themselves as the Þjóðmáls aðgerðaráð or Language Action Committee. Their stated goal is the protection of the language of Austurland and the protection of their national culture and traditions. From what we know, they are not an intrinsically violent group, nor do they seek to restore Austurland's independence through the force of arms.\n\nSo far, their biggest actions have been to paint the name Hornavík on as well as filing various complaints about the use of language and proper spelling on administrative documents. While some of their actions have some merits, a lot of them are inane or plain wrong even by their own cultural standards, which seems to indicate that the movement is mostly amateuristic."
+
+Option A: "Let's hope they don't cause too much problems."
+  - add_stability = -0.03
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.11 [triggered by austurlandkasa.10]
+--------------------------------------------------------------------------------
+Title: "Austurland declines for now"
+Description: "Alas, Austurland has rejected our proposal, with [OLV.GetLeader] saying that she cannot in good faith commit to such a notion. A shame indeed, yet we remain fast friends "
+
+Option A: "Perhaps we were too hasty."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.12 [triggered by austurlandkasa.10]
+--------------------------------------------------------------------------------
+Title: "Kasa declines for now"
+Description: "Kása are no strangers to slavery, and perhaps this collective memory is why [ZES.GetLeader] politely declined the offered unification. While Kása and Austurland remains friends, that is where things will remain for now. "
+
+Option A: "Perhaps we were too hasty."
+

@@ -1,0 +1,43 @@
+================================================================================
+DECISION: EQS_rename_stalliongrad_decision
+================================================================================
+Name: "New Name for Stalliongrad"
+Description: "We need to erase all mentions of Stalliongrad as a city for this catastrophe called communism not to repeat itself in the future."
+
+One-time decision
+
+Triggered Events:
+  - equestria.133
+  - news.208
+
+--------------------------------------------------------------------------------
+EVENT: equestria.133
+--------------------------------------------------------------------------------
+Title: "New Name of Stalliongrad"
+Description: "Stalliongrad is a relatively new name for the old capital of Severyana, which was for centuries known as Princessyn. Officially, the city was never renamed anyways, as Equestria did not recognize the name change as legitimate. Therefore it would be relatively simple to just revert the change and call the city Princessyn again. Other alternative names have been proposed, however, so [EQS.GetLeader] should consider these options as well."
+
+Option A: "Rename it to Solargrad."
+  - set_country_flag = stg_renamed_eqs
+
+Option B: "Rename it to Princessyn."
+  - set_country_flag = stg_renamed_eqs
+
+Option C: "Rename it to Trottersburg."
+  - set_country_flag = stg_renamed_eqs
+
+Option D: "We don't need to change it."
+
+Option E: "Burn it to the ground."
+  - add_political_power = 200
+  - add_manpower = -10000
+  - triggers: news.208
+
+--------------------------------------------------------------------------------
+EVENT: news.208 [triggered by news.208]
+--------------------------------------------------------------------------------
+Title: "The Japanese Army Embraces Nanshin-ron"
+Description (variant 1): "[This.GetNewspaperHeader]The armed forces of Japan have longed acknowledge that [JAP.GetName] does not possess the natural resources needed for a prolonged war effort. With rising tensions and outbreaks of armed conflict involving the world's major powers, the threat of loss of import seems greater by the day.\nTo counter this, Japanese strategists have come up with a strategic plan to seize Western colonies in Southeast Asia and the Pacific. These resource-rich regions will fuel the Japanese war machine and allow it to continue more or less unhindered, as long as the colonial powers and the [USA.GetName] can be kept at bay."
+Description (variant 2): [news.208.d_sol - not found]
+
+Option A: "Are they really able to threaten our possessions?"
+

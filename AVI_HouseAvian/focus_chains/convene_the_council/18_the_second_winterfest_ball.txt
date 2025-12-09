@@ -1,0 +1,132 @@
+================================================================================
+FOCUS: the_second_winterfest_ball
+================================================================================
+Name: "The Second Winterfest Ball"
+Description: "After the success of the first Winterfest Ball, we should make an even bigger one in which all houses are already included, with more food, drink, music, as well as more grand speeches to showcase the common ground that every house has with each other. It's time we make our unity a true tradition to stand the test of time."
+
+Prerequisites: tripartite_legion AND leaders_field_marshalls
+Cost: 1 days
+
+Effects:
+  - set_country_flag = the_second_winterfest_ball_flag
+  - triggers: avian.10
+
+--------------------------------------------------------------------------------
+EVENT: avian.10
+--------------------------------------------------------------------------------
+Title: "The Second Winterfest Ball"
+Description: "The unification process has been going smoothly, so smoothly, in fact, that a ball at Hallhaus has been planned. Both lords and ladies from all parts of Avian, Erie, and Eyrie met together peacefully this day, under an unified banner and a promise of peace to last between the Houses' peoples. Wine flowed, words streamed like rivers, and much merrymaking was had; such is the nature of an event. Quite a few interhouse relationships were even formed. Alas, for not all was peaceful; unknown assailants fired shots into the party; many were wounded and the perpetrator escaped. The ball was swiftly put to an end as the guests were evacuated from the scene and survivors rushed to the hospitals"
+
+Option A: "A most unexpected event"
+  - triggers: avian.11
+
+--------------------------------------------------------------------------------
+EVENT: avian.11 [triggered by avian.10]
+--------------------------------------------------------------------------------
+Title: "Battle for the Radio Transmitter"
+Description: "The civil war's fires rage bright as it's latest battleground is decided; Hallhaus's radio station. While no faction has direct control of it as yet, it has been deemed by all sides an incredibly important asset; whoever holds it has the power to spread their message across all three Houses; the Loyalists, Communists, and Militarists all are shedding blood for it. But who won that night?"
+
+Option A:
+  - triggers: avian.12
+
+Option B:
+  - triggers: avian.12
+
+Option C:
+  - triggers: avian.12
+
+--------------------------------------------------------------------------------
+EVENT: avian.12 [triggered by avian.11]
+--------------------------------------------------------------------------------
+Title: "Battle for the Railway Station"
+Description: "The central railway station in the city of Lishill serves as an important strategic location, its expansive railways are vital lines of communication and many railway lines in Griffonia go through it. The railway station was built in the 950s as the industrial age came to Griffonia. The location of the station between the Heartlands, Aquileia, and Wingbardy made the region prosper as thousands of goods would go through the station everyday. However when the Griffonian Empire collapsed and the three Houses split up, trade largely stopped and the railway station fell into despair. The railway station had recently seen a revival due to the cooling of relations between the three Houses. Trade and travel were once more going through the station and large investment were poured into the railway station.
+
+Now it is one of the most intense battlefields of the civil war. The railway station was seized by the communists early in the civil war and has been used as a headquarters for them ever since. Both the loyalists and militarists knew the importance of capturing the city and the railway station. Not only is the railway station a strategically important location, but its capture would be a big set back for the communists. As the communists arm the railway workers and turn trains into temporary barricades. The loyalists and militarists gather their forces for a attack on the railway station and the city.
+
+While the communists are determined to hold the city and are heavily fortified, they are outnumbered by the loyalists and militarists. The communists repulse the initial assaults by their enemies but they are eventually pushed from their outer defences and retreat deeper into the city. Clashes between loyalists and militarists erupt as their units encounter each other in the city. This gives the communists the much needed breathing room to regroup and under the cover of night, they launch a massive counter attack to push their enemy out of the city. The loyalists and militarists, being focused on each other and not expecting the battered communists to make a move, are taken by surprise, and brutal claw to claw fighting takes place in the night.
+
+By morning the bodies pile up on the streets but it is clear who controls the city and its railway station."
+
+Option A: "The Communists pushed back the reactionaries"
+  - triggers: avian.13
+
+Option B: "The Loyalists held their ground"
+  - triggers: avian.13
+
+Option C: "The Militarists held their ground"
+  - triggers: avian.13
+
+--------------------------------------------------------------------------------
+EVENT: avian.13 [triggered by avian.12]
+--------------------------------------------------------------------------------
+Title: "Battle for the Hallhaus Armoury"
+Description: "The armoury, a critical strategic point, being the main store of weaponry in House Avian, has come under assault by both loyalist and communist forces. While it is currently in the iron grip of the military, it remains to be seen whether the weapons to win the war will remain in their claws, or fall into the claws of their foes."
+
+Option A: "The Communists take the armoury"
+  - triggers: avian.14
+
+Option B: "The Loyalists take the armoury"
+  - triggers: avian.14
+
+Option C: "The Militarists hold the armoury"
+  - triggers: avian.14
+
+--------------------------------------------------------------------------------
+EVENT: avian.14 [triggered by avian.13]
+--------------------------------------------------------------------------------
+Title: "Battle for the Des Voeux Hotel"
+Description: "The Loyalist's main stronghold; the Des Vouex hotel, and the temporary residence of the vast majority of the nobles who attended the Winterfest ball has come under siege and now both communists and Trubach's putchschists are seeking to make the hotel's halls run red with noble blood."
+
+Option A: "The Communists take the hotel"
+  - triggers: avian.18
+
+Option B: "The Loyalists hold the hotel"
+  - triggers: avian.18
+
+Option C: "The Militarists take the hotel"
+  - triggers: avian.18
+
+--------------------------------------------------------------------------------
+EVENT: avian.18 [triggered by avian.14]
+--------------------------------------------------------------------------------
+Title: "The Midnight After"
+Description: "Hallhaus has been the site of a bitter civil war, one that will decide the fate of the Three houses. While currently, no side is a clear winner, once the ashes and dust settle, the fate of the three Houses shall be determined..."
+
+Option A: "The Communists are victorious!"
+  - triggers: avian.17
+
+Option B: "The Loyalists are victorious!"
+  - triggers: avian.16
+
+Option C: "The Militarists are victorious!"
+  - triggers: avian.15
+
+--------------------------------------------------------------------------------
+EVENT: avian.17 [triggered by avian.18]
+--------------------------------------------------------------------------------
+Title: "The Red Flag over Hallhaus"
+Description: "A victor has been named; the Communists have taken hold of Hallhaus, and with it, largely uncontested control over the three Houses, as almost all the nobility were present, and they have now been, alongside Trubach and his high command, executed. The red flag flies over Hallhaus, and the country is rebuilding itself from the ground up."
+
+Option A: "We are now free"
+  - remove_ideas = feudalism
+  - annex_country
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: avian.16 [triggered by avian.17]
+--------------------------------------------------------------------------------
+Title: "House Avian stands strong"
+Description: "A victor has been named; the Loyalists stand strong. The nobles are safe, and order has been restored. The communist ringleaders and Trubach, alongside his high command, have been tried and found guilty of high treason and murder. The country is now consolidating itself for the future ahead."
+
+Option A: "Cheers to Avian and its protectors!"
+  - add_stability = -0.45
+
+--------------------------------------------------------------------------------
+EVENT: avian.15 [triggered by avian.16]
+--------------------------------------------------------------------------------
+Title: "The Lieutenant-General's Victory"
+Description: "A victor has been named; the military coup lead by Lieutenant-General Trubach has won the day. All communist ringleaders and Loyalist generals have been tried and found guilty of treason, and the country is going through a major overhaul as martial law is implemented throughout the Houses."
+
+Option A: "Glory to Verenia"
+  - annex_country
+  - annex_country

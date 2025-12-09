@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: STL_industrial_help
+================================================================================
+Name: "Our Industrial Help"
+Description: "Like Stalliongrad, we have missed much of the industrialisation that has swept southern Equestria. Today, Stalliongrad is a case study in rapid industrialisation - our countries would be more equal if they were to share...."
+
+Prerequisites: STL_neighbors_help
+Cost: 10 days
+
+Effects:
+  - triggers: starlight.6
+
+--------------------------------------------------------------------------------
+EVENT: starlight.6
+--------------------------------------------------------------------------------
+Title: "Industrial Delegation Departs"
+Description: "We have sent a small delegation to request industrial assistance from Stalliongrad. We wish them our best."
+
+Option A: "Its up to Stalliongrad now."
+  - triggers: stalliongrad.104
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.104 [triggered by starlight.6]
+--------------------------------------------------------------------------------
+Title: "Starlight Village needs our help"
+Description: "The Starlight Village wishes to cooperate with us closer."
+
+Option A: "Welcome them."
+  - add_political_power = -65
+  - triggers: starlight.16
+
+Option B: "No thanks."
+  - add_political_power = -5
+  - triggers: starlight.11
+
+--------------------------------------------------------------------------------
+EVENT: starlight.16 [triggered by stalliongrad.104]
+--------------------------------------------------------------------------------
+Title: "[STG.GetName] Offers Industrial Aid!"
+Description: "Our brave comrades in [STG.GetName] have offered to aid us in establishing our industry so we can better contribute to the greater prosperity of our nations."
+
+Option A: "Excellent!"
+  - add_timed_idea
+  - Grants Idea: "Stalliongrad Industry Assistance"
+
+--------------------------------------------------------------------------------
+EVENT: starlight.11 [triggered by starlight.16]
+--------------------------------------------------------------------------------
+Title: "The Delegation Returns"
+Description: "The defeated postures of our delegation told us the before anypony could speak. Stalliongrad had rejected our proposal for industrial assistance."
+
+Option A: "Are they really Our Friends?"
+  - add_political_power = 10

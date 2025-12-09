@@ -1,0 +1,29 @@
+================================================================================
+EVENT CHAIN: bronzehill_loyalist.5
+
+TRIGGERED BY:
+  [EVENT] bronzehill_loyalist.5
+
+Events in chain: bronzehill_loyalist.5, bronzehill_loyalist.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.5
+--------------------------------------------------------------------------------
+Title: "The Archon Defeated"
+Description: "The war is over, and we have done it. The treacherous Archon is defeated, while the new Imperial Regent Gabriela Eagleclaw has secured Griffenheim. Celebrations are held in Griffenheim, Readewetter and Bronzekreuz, to jubilate our victory and commemorate the fallen. Count Ignatius has sworn loyalty to Gabriela, who in turn has bestowed him with the highest honours of the Empire."
+
+Option A: "Hail Grover VI!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - set_country_flag = BRZ_bronzehill_submitted_to_STW
+  - triggers: bronzehill_loyalist.6
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.6 [triggered by bronzehill_loyalist.5]
+--------------------------------------------------------------------------------
+Title: "The Loyal Dogs"
+Description: "As we stand in Griffenheim, Gabriela Eagleclaw has been proclaimed the new Imperial Regent for Grover VI. The pact that she made with Bronzehill now comes into play once more. Count Ignatius has honoured his promise to swear loyalty to her once the war is over, and the dogs will celebrated as the Emperor's best friends once more."
+
+Option A: "They are truly good dogs."
+  - add_stability = 0.05

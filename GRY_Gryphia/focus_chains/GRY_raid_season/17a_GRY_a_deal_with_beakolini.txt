@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: GRY_a_deal_with_beakolini
+================================================================================
+Name: "Approach Wingbardian Fascists"
+Description: "The Wingbardian Duce has some similar ideas on how to run a state, its people and the military. We should offer them a formal claw in friendship."
+
+Prerequisites: GRY_every_griffon_a_cossack
+Cost: 6 days
+
+Effects:
+  - triggers: gryphianhost.111
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.111
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Seeks To Cooperate"
+Description: "A strange griffon from the east, [From.GetLeader], visited Karthin today. He is the ruler of [From.GetName] and has expressed admiration for Beakolini's fascist ideology. If Wingbardy would help him, he claimed, he would spread fascism far and wide in the Evi Valley, securing the eastern frontier from communism and ponies. While this proposal is intriguing, the truth remains that Gryphia is a remote country."
+
+Option A: "Why would we turn aside potential allies?"
+  - add_political_power = -50
+  - triggers: gryphianhost.112
+
+Option B: "We don't care about the griffons of the frontier."
+  - triggers: gryphianhost.113
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.112 [triggered by gryphianhost.111]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepts"
+Description: "[From.GetLeader] has formally accepted [Root.GetLeader]'s offer of mutual friendship and cooperation. We have received guns and military trainers from the [From.GetName]."
+
+Option A: "Excellent News!"
+  - set_country_flag = GRY_WNG_accepted
+  - set_country_flag = GRY_JER_accepted
+  - set_country_flag = GRY_FAT_accepted
+  - clr_country_flag = GRY_waiting_for_response
+  - clr_country_flag = GRY_waiting_for_response
+  - clr_country_flag = GRY_waiting_for_response
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.113 [triggered by gryphianhost.112]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses"
+Description: "[From.GetLeader] has regretfully refused our offer of alliance, citing various problems that would result from it. We will have to look elsewhere for protection."
+
+Option A: "Drat."
+  - clr_country_flag = GRY_waiting_for_response

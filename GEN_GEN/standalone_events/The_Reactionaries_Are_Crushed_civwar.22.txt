@@ -1,0 +1,122 @@
+================================================================================
+EVENT CHAIN: civwar.22
+
+TRIGGERED BY:
+  [EVENT] civwar.22
+
+Events in chain: civwar.22, baltimare.20, baltimare.21, baltimare.28, baltimare.27, baltimare.26, baltimare.18
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.22
+--------------------------------------------------------------------------------
+Title: [civwar.22.t - not found]
+Description: [civwar.22.d - not found]
+
+Option A: [civwar.22.a]
+  - triggers: baltimare.20
+
+Option B: [civwar.22.b]
+  - triggers: baltimare.18
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.20 [triggered by baltimare.20]
+--------------------------------------------------------------------------------
+Title: "The Reactionaries Are Crushed"
+Description: "Red flags are now waved in Stableside, Ayacachtli and among the ruins of Tenochtitlan. The armies of our enemies lie scattered and broken as they flee deeper into the jungles where they aim to continue their misguided resistance. Workers cheer across the peninsula as the time of suffering and conflict finally comes to a decisive end. Congratulations arrive from all socialist parties of the world and communist nations race to recognize our country as legitimate. Stalliongrad is already setting up an embassy in Baltimare. The temporary Congress had its last session where it formally dissolved itself and formed a national Ponies' Parliament to succeed it. Elections would soon take place.\n\nBut the peace won't last forever. It is certain we will have to fight for our freedom and independence as counter-revolutionary ideas continue to prevail abroad. We must prepare while we can and regain our lost strength, so we are ready to receive the storm when it inevitably comes."
+
+Option A: "Long live the revolution!"
+  - add_ideas = JUN_lunar_remnants
+  - add_ideas = JUN_economic_backwater
+  - add_ideas = NMS_native_resistance
+  - remove_ideas = BAL_economic_chaos
+  - remove_ideas = BAL_economic_chaos2
+  - remove_ideas = BAL_economic_chaos3
+  - remove_ideas = BAL_military_disarray
+  - remove_ideas = BAL_military_disarray2
+  - remove_ideas = BAL_military_disarray3
+  - Grants Idea: "Economic Devastation"
+    Description: "The Equestrian southeast was already amongst the least developed regions in Equestria, but the civil war has ruined what little industry that already existed. The ruling government must enact quick measures to restore civilisation and modernity."
+  - Grants Idea: "Lunar Remnants"
+    Description: "We have defeated them, the Nightmare Moon supporters. Yet, even in defeat, they lurk about in the dark, unwilling to accept defeat. We'll need to take steps to reconcile ourselves with the bat ponies and repress those who won't give up violence."
+  - Grants Idea: "Native Resistance"
+    Description: "Victory in the civil war did not result in every issue magically disappearing. The native tribes continue to resist our rule, refusing to trust us and our modern ways. Much work remains to be done in order to pacify the region."
+  - triggers: baltimare.21
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.21 [triggered by baltimare.20]
+--------------------------------------------------------------------------------
+Title: "The Griffons Depart"
+Description: "The syndicalists of Sicameon have returned from the frontline to the harbour in Baltimare. A thousand arrived, 612 are now preparing to leave back home, among them Jorge Orellana who saw action in battle. He took part in repulsing a thestral night attack, chased a native with a bayonet and bombed a Celestial loyalist trench with a grenade. Unfortunately, near the end of the war he was wounded by a sniper's bullet. While he was able to continue acting in command, he no longer fought in person, and has now received medical treatment by Mage Meadowbrook herself.\n\nHe has promised to Golden Delicious, who had become his good friend during the war, that he would write a novel based on his experiences while he waited for his wound to fully healed."
+
+Option A: "Farewell, comrades."
+  - add_manpower = -612
+  - triggers: baltimare.28
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.28 [triggered by baltimare.21]
+--------------------------------------------------------------------------------
+Title: "Our Fighters Return Home"
+Description: "The conflict in south-eastern Equestria has finally ended. Our volunteers, or at least those who are still alive and healthy, have returned back home across the ocean from Baltimare. Many of them didn't make it, but those who did are celebrated as heroes by leftists in our nation.\n\nJorge Orellana participated in the fighting and was badly wounded, but survived. He said he now plans on writing a novel based on his experiences during the war."
+
+Option A: "We look forward to what he writes."
+  - add_manpower = 612
+  - clr_country_flag = SIC_george_is_away
+  - triggers: baltimare.27
+  - triggers: baltimare.26
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.27 [triggered by baltimare.27]
+--------------------------------------------------------------------------------
+Title: ""1048" By Jorge Orellana"
+Description: "[This.GetNewspaperHeader]Today a new novel was published in Sicameon, written by Jorge Orellana who participated in the South-East Equestrian Civil War on the side of the Baltimare Republic. The book is fictional and describes a dystopian society that exists in the year 1048, simply known as The State. It controls all of Equus while two other superpowers control Griffonia and Zebrica. All three are in perpetual war, and The State, though nominally socialist, is a totalitarian government that uses magic for extensive surveillance, propaganda and brainwashing. The MARESOC party of New Mareland has sued him for slander, though he claims he was unaware of the party's existence and instead based the novel on his experiences in the Baltimare Republic, where PON and IES implemented increasingly authoritarian policies."
+
+Option A: ""The State" isn't socialist at all, this really is slander!"
+
+Option B: "The State is what all socialist nations become."
+
+Option C: "Interesting, if controversial."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.26 [triggered by baltimare.26]
+--------------------------------------------------------------------------------
+Title: ""Homage to Baltimare" By Jorge Orellana"
+Description: "[This.GetNewspaperHeader]Today a new novel was published in Sicameon, written by Jorge Orellana who participated in the South-East Equestrian Civil War on the side of the Baltimare Republic. The book is a personal account of his experiences during the conflict and contains many details not only about the fighting but also about the revolutionary society created by the libertarian socialists of CAN-TER, which he claims was truly one where the "working class was in the saddle" and a haven of freedom and equality. He however criticized the communists of PON and IES for giving concessions to reactionaries, relying on foreign support and almost betraying the revolution. The book has received mixed reviews and has been banned in several countries."
+
+Option A: "Well written, comrade!"
+
+Option B: "Burn all copies of this nonsense."
+
+Option C: "Interesting, if controversial."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.18 [triggered by baltimare.18]
+--------------------------------------------------------------------------------
+Title: "Anti-Anarchist Crackdown"
+Description: "Today PON and IES managed to push a controversial piece of legislation through the Congress: all private arms were now forbidden, and a powerful "non-political" police force would be formed, separate from trade union militias. This made anarchists and syndicalists so outraged that they marched out of the city hall in protest, but there was nothing they could now do.\n\nThe law was immediately enforced on the next day. Lavender Berry became the head of the newly established Baltimare Police which immediately went to work disarming anarchists and syndicalists away from the frontline. Understandably, many of them feared that this was but the first step, and that the next step would be dismantling all communes and industrial committees as well as nationalizing remaining collectives, so the resistance to the disarmament was fierce. Fighting broke out in Baltimare itself as anarchists refused to give up their weapons. Golden Delicious demanded the immediate removal of Lavender Berry from office, while Cricket Chafer tried to broker a ceasefire between the two sides, fearing it would escalate, spread and tear their young nation in half.\n\nAfter several days of chaos, all parties in the Congress appealed to the fighters to stand down and the fighting dissipated. Thousands of anarcho-syndicalists were arrested, many of them members in Congress. Soon Golden Delicious realized most of his supporters now sat behind bars."
+
+Option A: "Good riddance!"
+  - add_political_power = 100
+  - add_stability = -0.1
+  - add_war_support = 0.1
+  - clr_country_flag = BAL_anarchist_advisors_unlocked

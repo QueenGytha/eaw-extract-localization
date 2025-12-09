@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: gryps.11
+
+TRIGGERED BY:
+  [EVENT] gryps.9
+  [EVENT] gryps.11
+
+Events in chain: gryps.11, gryps.14, gryps.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.11
+--------------------------------------------------------------------------------
+Title: "The Order's Putsch"
+Description: "The Knights are in the streets, armed to the teeth! Their forces have already taken over the railway station and the roads out of the capitol. Our military forces are too far away to help and the Order is poised to overwhelm the local garrison!
+
+A message from the knights is brief and to the point, telling us that either we step down now, or they will kick down the doors to the parliament and kill every living creature inside."
+
+Option A: "I guess we'll step down..."
+  - add_political_power = -100
+  - set_country_flag = GRU_knights_takeover
+  - set_country_flag = GRU_knights_attempted_coup
+
+Option B: "They can't do that! Appeal to the Company for help!"
+  - set_country_flag = GRU_knights_attempted_coup
+  - triggers: gryps.14
+  - triggers: gryps.15
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.14 [triggered by gryps.11]
+--------------------------------------------------------------------------------
+Title: "The Company Agrees"
+Description: "Joyous news! The Company has agreed to aid us in stopping the putsch. Already their private security forces have begun deploying throughout the city to contest the Order and their fastest ships have been sent out to ferry more troops in. Already the knights have been sent reeling and will be beaten back before long!"
+
+Option A: "Guess the free market provided a solution here too."
+  - add_political_power = 50
+  - set_country_flag = GRU_council_survived
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.15 [triggered by gryps.11]
+--------------------------------------------------------------------------------
+Title: "The Company Refuses!"
+Description: "The company has failed to respond to our requests and from the looks of it, they are pulling their assets out of Gryphus and evacuating! We are on our own..."
+
+Option A: "I guess we'll step down..."
+  - add_political_power = -100
+  - set_country_flag = GRU_knights_takeover

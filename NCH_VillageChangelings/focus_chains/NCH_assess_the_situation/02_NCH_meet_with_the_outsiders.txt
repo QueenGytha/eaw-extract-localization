@@ -1,0 +1,479 @@
+================================================================================
+FOCUS: NCH_meet_with_the_outsiders
+================================================================================
+Name: "Meet with the Outsiders"
+Description: "The Royals have spoken, and they are in agreement. We must mount an expedition to the world beyond to gain a better understanding of our world. We shall prepare immediately."
+
+Prerequisites: NCH_assess_the_situation
+Cost: 8 days
+
+Effects:
+  - triggers: greneclyf.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.1
+--------------------------------------------------------------------------------
+Title: "The Great Expedition"
+Description: "The noon sun is shining high in the sky; the ships are all prepared to cast off; the intrepid sailors, cartographers and ambassadors of Greneclyf stand proudly to the ovation of the cheering multitudes; the day has finally arrived.
+
+Delegates from the Royal Houses and Queen Gytha herself are present to see off these brave changelings, and a rousing speech from Gytha moves many in the crowds —and more than a few of the ship crews— to joyful tears. After a lavish ceremony, all eyes were upon the departing vessels as they left port waters.
+
+We can expect some of them to return within a few weeks, whereas the others will take far longer to bring back a response. Regardless, we will be waiting with for their return with gleeful anticipation."
+
+Option A: "A glorious day!"
+  - triggers: greneclyf.2
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.2 [triggered by greneclyf.1]
+--------------------------------------------------------------------------------
+Title: "A Delegation from Greneclyf"
+Description: "A ship from Greneclyf have arrived at Farbrook, filled to the brim with changelings. This in it of itself was strange, as traffic from the isle is usually no more than a few fishing vessels, but the fact that many political and governmental representatives were onboard was telling. Port authorities were immediately approached by these Greneclyfians, requesting an immediate audience with [Root.GetLeader].
+
+The head delegate, speaking in Queen Gytha's name, has informed us of a shift in Greneclyf's policy. Their ship is one of many that are headed to various other nations in the continent, seeking a relation similar to our own. They've come to us proposing a number of amendments to the Great Pacts. The specifics are many, but the they mostly encompass an expansion on existing terms, namely a formalisation on the movement of our citizens between our nations. While some of the long-term objectives are somewhat ambitious, the short-term goal to enrichen our currently stale trade is a very realistic one.
+
+The Greneclyfian diplomat stands before you, waiting for your response."
+
+Option A: "We shall honour our friends' wishes."
+  - triggers: greneclyf.3
+  - triggers: greneclyf.8
+
+Option B: "Now is not the most opportune time."
+  - triggers: greneclyf.5
+  - triggers: greneclyf.4
+  - triggers: greneclyf.8
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.3 [triggered by greneclyf.2]
+--------------------------------------------------------------------------------
+Title: "Farbrook Agrees"
+Description: "One of our ships, the one that was bound for Farbrook, has finally returned to Blomsport. The crew and passengers arrived with the good and expected news of Farbrook's acceptance with our proposal. The wave of renewed travel between Greneclyf and Farbrook is due to begin soon. In the meantime, our delegates have been given a hero's welcome."
+
+Option A: "They've earned it."
+  - set_country_flag = NCH_FBK_accepted_us
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.8 [triggered by greneclyf.3]
+--------------------------------------------------------------------------------
+Title: "Love Leeches Wish to Trade"
+Description: "Changelings, ancient monsters capable of shapeshifting and sucking their victims dry emotionally, arrived upon our shores with the offer to trade. Hailing from the island of Greneclyf, these insectoid ponies have come with urgent request to open up trade routes as part of a national effort to promote Harmonic elements in their society. On the one hoof, they're changelings who shouldn't be trusted, as per the old mares' tales. On the other hoof, they are still tales. Perhaps we should give these bugs a shot and show us how Harmonic they really are."
+
+Option A: "If these changelings are truly Harmonic, we will soon find out."
+  - triggers: greneclyf.9
+  - triggers: greneclyf.11
+
+Option B: "Never! These creatures are nothing but beasts; wolves in sheep's clothing!"
+  - triggers: greneclyf.10
+  - triggers: greneclyf.11
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.9 [triggered by greneclyf.8]
+--------------------------------------------------------------------------------
+Title: "Bakara Agrees"
+Description: "Our envoy to Bakara returned home today with news of acceptance. While reluctant at first, our envoy had to answer a long series of questions in regard to a Harmonic lifestyle before finally getting the official agreement signed. Then they had to do community service for the rest of the day to prove their claims of being Harmonists..."
+
+Option A: "Good, but... is that normal for them?"
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.2 [triggered by greneclyf.9]
+--------------------------------------------------------------------------------
+Title: "Greneclyfian Apprehended and Accused of Grievous Crime"
+Description (variant 1): "A merchant in Bakara was apprehended by local authorities under suspicion of having killed a local pony in the port town of Iceband. Reports are mixed, but what is certain is that a Bakaran is dead, and our citizen was found using their form as a disguise.
+
+While witnesses (of which none were present at the moment of the alleged crime) claim that the changeling had purposefully murdered a pony to assume their form and begin a murder spree, the accused said that they had acted in self defense, and that they had taken over their form in a panic upon realising that the aggressor was dead.
+
+In either case, there is considerable revanchism on the side of Bakara calling for the head of our merchant. Where do we officially stand on this matter?"
+Description (variant 2): "From the nation of pegasi, Nimbusia, comes saddening news. One of our own was jailed and is awaiting trial for murder. The incident has caused a stir amongst the ponies, who were already going against their usual xenophobia by letting Greneclyfan merchants trade in their country. Now even most of the pro-harmony reformists have lost confidence in our species.
+
+Both the changeling and the victim were allegedly travelling towards some sort of sacred city for the Nimbusians by the name of Prancetras. Friends of our subject say that he got curious after hearing stories of an oracle who lives there, however, shortly before the changeling reached the city, he encountered the victim, a pegasus citizen. Whatever transpired there ended with a dead pegasus and our subject assuming the identity of the pony he just killed. Of course he was found out soon afterwards and was arrested by the Nimbusian authorities.
+
+The changeling has sworn that it was in fact the pegasus who attacked him, but testimonies by the victim's family and friends say the victim was an honourable citizen and a veteran too, making the Nimbusians skeptical towards his testimony. This case is turning into a nightmare for Nimbusian-Greneclyfian relations. Do we believe our citizen's story or do we back the Nimbusian authorities to save face?"
+Description (variant 3): "In Pònaidhean, one of the more quiet nations in the Riverlands, one of our subjects seems to have made a grave error. While travelling through the Pònaidhean hinterlands, one of our merchants got caught unawares by heavy rainfall. Luckily for him, he could take shelter in a cave, ignoring the strange stone slab with inscriptions on it that stood before the cave's entrance. Through the storm, two monks also traversed the same path as the changeling. When the monks walked past the cave, they saw the changeling's glowing eyes staring at them. A few seconds later, our citizen was overwhelmed and dragged out of the cave and the monks were shouting at him in an unknown language.
+
+It turns out our subject ventured into a cave where an evil 'demon' was supposedly sealed away. Entering this cave is a grievous offence and extremely suspicious to the pious Pònaidheans. The Taoiseach of Pònaidhean has asked us for our opinion, stating that she is willing to believe this was a misunderstanding, but that letting the changeling go now may mean that the clans in her country vote for restrictions on trade with Greneclyf in the future..."
+Description (variant 4): "Grave news from Dit-Kazaar on the continent: a Greneclyfian citizen is currently incarcerated awaiting trial for murder.
+
+What exactly has happened is unclear, but the local authorities claim that the suspect was found loitering near a murder scene. When prodded for further evidence implicating him, we were given a prompt reply of 'he looks like he did it.'
+
+Needless to say, our citizen insists that he happened to have been wandering nearby when the police had discovered the body of the victim, though so far his pleads of innocence have fallen upon deaf ears. None of the local residents have spoken up in his defense, and most are convinced of his guilt despite the lack of hard evidence. Our people are aghast at the blatant display of injustice, so they look to us for a response."
+
+Option A: "Plead for our citizen! They've done nothing wrong."
+  - triggers: greneclyf_crisis.3
+
+Option B: "Say nothing. We should let them deal with it."
+  - triggers: greneclyf_crisis.3
+
+Option C: "Insist on extraditing them to be tried at home."
+  - triggers: greneclyf_crisis.3
+
+Option D: "Offer our full support to the local investigation."
+  - triggers: greneclyf_crisis.3
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.3 [triggered by greneclyf_crisis.2]
+--------------------------------------------------------------------------------
+Title: "Riverlands Trial of Greneclyfian Fuels Paranoia"
+Description (variant 1): "After many days behind closed doors, an utterly confused Greneclyfian was freely released by the authorities.
+
+It is impossible to say why or how he was cleared of his accusations, as he was never a part of the proceedings between the Bakaran monks who deliberated the matter.
+
+Whilst our citizen was glad to be set free, many Bakarans were not. As he was being judged, orators in major cities repeated the story of the alleged crime, embellishing and adding further heinous acts with each retelling. By the time he was released, none of the Bakarans could believe that the monster that they had continously heard about was set free, and was chased away from the scene.
+
+Needless to say, we have already sent our official protests to the Bakaran government, though our diplomats there expect little sympathy from it."
+Description (variant 2): "The reformist party had collected some money to buy a decent attorney for the changeling on trial in Nimbusia. The trials in the country were quite populist affairs, however, and our subject was already disadvantaged by being both a foreigner and a changeling. Still, the pegasus attorney delivered a flaming speech arguing that there was absolutely no evidence for the murder, pointing out that his client was unarmed and a weapon was found on the body of the dead pegasus. The lawyer of the victim countered by a gross depiction of stereotypes. The attorney played the crowd and fed their fears of the unknown. Despite no evidence that the changeling was actually guilty, the jury of citizens deemed the evidence substantive enough, referring to our subject as the "insectoid monster."
+
+The trial continued to the second phase, where both the accused and the accuser got to propose a punishment. The defense attorney, under pressure and cornered by the mood of the crowd, decided to push for banishment, while the attacker pleaded for the death penalty. Thanks to the excellent oration of our lawyer, our citizen narrowly escaped death, with the attorney convincing just enough ponies to let the changeling leave, without his possessions, of course. Although our subject escaped Nimbusia with his life, opinions towards changelings in Nimbusia are turner ever sourer."
+Description (variant 3): "In Dail Mhòr, the court proceedings took place against the changeling accused for trespassing and summoning a demon. With the law system separated by Pònaidhean tribe, the Taoiseach had no choice but to make the changeling a temporary honourary member of her own clan. With that, the framework of laws was set.
+
+Our subject was helpless against the clan elders and the monks who acted as witnesses. Most of the court proceedings happened in a language our citizen couldn't even understand and nopony offered him legal counsel. The crimes of the changeling were extremely exaggerated by the elders in the end, as they seemed to truly believe that if the monks hadn't stopped him, the accused would have unleashed a terrible spirit. So, they gave the changeling a sentence of being taken in at a monastery for three years or until he came to repent his demonic past, whichever came later. Without any proper way of defending himself, our subject was dragged off to some forgotten mountaintop, forced into the Pònaidheans' weird religious institutions."
+Description (variant 4): "A furious representative from Diamond Mountain stormed into the home of our on-site diplomat, soldiers in tow, demanding the whereabouts of the accused from last month. Apparently, the defendant fled from his confinement and has not been seen since the previous night.
+
+Our diplomat of course refuted any part in the defendant's escape and offered a stern condemnation of their actions, but in private, he has expressed relief over the matter. The few times that the accused had been seen by his fellow Greneclyfians, it was in a dungeoun under horrendous conditions. What little food was given was woefully inadequate, and the last time a close friend saw him, the jailed changeling was severely emanciated. It is little wonder that he has escaped his confinement in light of the circumstances.
+
+Despite our official condemnation of the defendant's escape, many diamond dogs were left convinced that there was no way that he had managed to do so unaided, and are now eyeing other Greneclyfians with suspicion."
+
+Option A: "There is nothing to do but wait and see what happens next..."
+  - triggers: greneclyf_crisis.4
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.4 [triggered by greneclyf_crisis.3]
+--------------------------------------------------------------------------------
+Title: "Rumours Snake Through the Riverlands"
+Description: "Ever since the infamous trial of the Greneclyfian changeling, rumours have been spreading about the changelings already present within the whole of the Riverlands. All member races of the Riverlands, both dog and pony, have begun treating them as if they were Chrysalis's changelings: cruel, uncaring and ravenous. These rumours are scaring the population all across the Federation, and relations with the changelings are as of result, rapidly deteriorating. There are already scattered reports of hate crime related atrocities being committed against the Greneclyfians, although these are, thankfully, relatively few and far between as yet.
+
+There has been no official response from the island nation as of yet, but it will almost certainly be unfavourable."
+
+Option A: "Our citizens' well-being matters more than the feelings of some bugs'."
+  - triggers: greneclyf_crisis.5
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.5 [triggered by greneclyf_crisis.4]
+--------------------------------------------------------------------------------
+Title: "Rumours Spread about our People"
+Description: "The trial of one of our own has been noticed throughout the Riverlands. More and more reports are coming in of incidents of flat-out racism against our kind, and more Riverland companies refused cooperation with Greneclyf for reasons we suspect to be because of our race. Our citizens are looking to us for instructions. Some even openly ask if they should give up on friendship with the Riverlands entirely.
+
+Four options are available to us and careful consideration must be made for the safety of our people and our relations with the continentals. We could tell our people to be on guard, although this may make Greneclyfians seem suspicious. We could ask them to be friendlier and patient with those giving them a hard time, to show them our good side. We could also advise our people to consider returning home if they feel threatened, but this may be seen as giving up. Lastly, we could refuse to change course at all."
+
+Option A: "Our people must carry on with a stiff upper lip."
+  - triggers: greneclyf_crisis.6
+
+Option B: "Do unto them as we would have them do to us."
+  - triggers: greneclyf_crisis.6
+
+Option C: "Be vigilant and safe. Our people must stay wary."
+  - triggers: greneclyf_crisis.6
+
+Option D: "Offer safe passage back to Greneclyf to those who desire it."
+  - triggers: greneclyf_crisis.6
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.6 [triggered by greneclyf_crisis.5]
+--------------------------------------------------------------------------------
+Title: "Greneclyfian Goods Boycotted"
+Description: "Previously, some of our merchants in the continent had claimed that the Riverlanders were deliberately avoiding to do business with them due to suspected racism. It was a side effect back then, but now people are actively refusing to purchase in our stores abroad. Many of our people have also been refused service in local shops, lending further credence that this is a concentrated effort.
+
+As a result, our people are reporting losses that will eventually push them out of the markets on the continent. Many of our merchants have called for retaliatory boycotts back at home, even though by all accounts foreign traders have been keeping perfectly fair and legal activities in Greneclyf. Some have suggested to show good will on our part by subsidising our people's purchases of local goods in the continent, whereas others advise to simply help our traders there to recoup their losses.
+
+What should we tell our people?"
+
+Option A: "Help our people to purchase the goods of the locals."
+  - triggers: greneclyf_crisis.7
+
+Option B: "Cover the losses that our merchants are suffering."
+  - triggers: greneclyf_crisis.7
+
+Option C: "Impose boycotts against foreign businesses in Blomsport."
+  - triggers: greneclyf_crisis.7
+
+Option D: "...maybe our merchants are doing poorly because they're no good?"
+  - triggers: greneclyf_crisis.7
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf_crisis.7 [triggered by greneclyf_crisis.6]
+--------------------------------------------------------------------------------
+Title: "Violent Clashes"
+Description: "While overall disdain held towards our people has dissipated, there are groups of continentals in certain parts of the Riverlands that actively seek out our people to harrass. These roving bands of thugs have prompted some of our citizens to ignore our previous instructions and actively engage them with their own ad-hoc groups. Fortunately these confrontations haven't caused any deaths, but there has been at least one critical injury so far.
+
+Our representatives have been drowning in protests from the respective governments regarding the behaviour of our changelings, promising dire consequences if the matter isn't addressed promptly and in a satisfactory manner. Our diplomats are looking to us for a formal response."
+
+Option A: "Their people started it! They share the brunt of the blame!"
+
+Option B: "Both sides are equally at fault. We'll chastise our own if they chastise theirs."
+
+Option C: "We're better than this! We'll punish the changelings who actively sought violence."
+
+Option D: "What do they expect us to do? We have no authority in the Riverlands."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.11 [triggered by greneclyf_crisis.7]
+--------------------------------------------------------------------------------
+Title: "A Delegation of Bugs"
+Description: "Some sudden news came today in the form of ships hoisting a flag of unknown origin landing in port under the guise of peace. Aboard these weaponless convoys were insectoid creatures called changelings. Previously all was known about them came from old foal's tales of they being emotion leeching parasites, though the real life counterparts appear docile, small, and weak. They came offering iron and steel along with their own brand of textile products in exchange for our own goods. They seem harmless enough..."
+
+Option A: "They're completely harmless, and Nimbusia could always have more friends than enemies."
+  - triggers: greneclyf.12
+  - triggers: greneclyf.91
+
+Option B: "They're pitiful and weak. They can buy their safety with their ship."
+  - triggers: greneclyf.91
+  - triggers: greneclyf.13
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.12 [triggered by greneclyf.11]
+--------------------------------------------------------------------------------
+Title: "Nimbusia Agrees"
+Description: "Our diplomatic envoy to Nimbusia has returned with the good news! Nimbusian merchants should be arriving in Greneclyf anytime within the coming weeks and we're free to trade with the pegasi of Nimbusia!"
+
+Option A: "Send our thanks to our diplomats."
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.91 [triggered by greneclyf.12]
+--------------------------------------------------------------------------------
+Title: "The Changelings Wish to Parley"
+Description: "We took on a strange envoy today in the form of some changelings hailing from Greneclyf. Normally they never leave their island home, but news came from the arrival that a push was being made to open up relations with the outside world beyond just Farbrook. This new approach goes hoof in hoof with the apparent Greneclyfian desire to follow the aspects of Harmony. To start with, they merely want to begin exchanging textiles in the form of trade."
+
+Option A: "If Farbrook trusts them, why can't we?"
+  - triggers: greneclyf.92
+  - triggers: greneclyf.20
+
+Option B: "The political climate isn't ripe for taking on new friends right now."
+  - triggers: greneclyf.93
+  - triggers: greneclyf.20
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.92 [triggered by greneclyf.91]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Agrees"
+Description: "News arrived today from our envoy to Pònaidhean with the expected news of acceptance. Those harmonic ponies can be relied to allow us to mingle with their people!"
+
+Option A: "Was there ever any doubt?"
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.20 [triggered by greneclyf.92]
+--------------------------------------------------------------------------------
+Title: "Bug Things from Greneclyf"
+Description: "We've recently received an envoy from the islander bug ponies off the coast. Despite all of the myths about these creatures as sinister emotion leeches that shapeshift to infiltrate our lives, these supposed creatures approached in their apparently original form. They came with the request for open trade in regard to our gems and other rare mineral stores in exchange for exotic fish, some iron and steel products, along with their own brand of textiles work. Despite how the myths painted these 'bugs', they're rather tiny and unassuming."
+
+Option A: "The little bugs can have their way. It's only trade, after all."
+  - triggers: greneclyf.21
+  - triggers: greneclyf.24
+
+Option B: "Never! They offer nothing valuable enough for our gems!"
+  - triggers: greneclyf.22
+  - triggers: greneclyf.24
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.21 [triggered by greneclyf.20]
+--------------------------------------------------------------------------------
+Title: "Diamond Mountain Accepts"
+Description: "Joyous news from one of our many envoys! The Diamond Dogs of, well, Diamond Mountain have accepted our request to open up trade! While reluctant at first, we managed to convince them we'd have something to offer that's worth their vast amount of gems."
+
+Option A: "They're such good people!"
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.24 [triggered by greneclyf.21]
+--------------------------------------------------------------------------------
+Title: "Bug Ponies Exist, and They Want to Trade"
+Description: "The countryside has been set aflame with gossip regarding strange new visitors which, for lack of a better word, are bug ponies. They have horns and wings and sound funny too, but most importantly they've come wanting to open up a trade route to great Deponya! We don't necessarily have much to offer outside wheat (which might not even be what these bugs eat) however, they come offering iron, steel, and textile products! This is a good exchange, but then again, they are complete outsiders..."
+
+Option A: "Any who show interest in our lovely nation are surely friends!"
+  - triggers: greneclyf.25
+  - triggers: greneclyf.17
+
+Option B: "They're outsiders that aren't even ponies. They cannot be trusted."
+  - triggers: greneclyf.26
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.25 [triggered by greneclyf.24]
+--------------------------------------------------------------------------------
+Title: "Deponya Accepts"
+Description: "Our envoy from the Kingdom of Deponya arrived home today with news of acceptance to open up trade lanes to their country. While we can't expect many merchants from them to arrive, they'll happily accept ours! Though some merchants are concerned that they won't offer much in exchange of what we will offer."
+
+Option A: "Our purpose is to make friends, not money. This is a good thing!"
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.17 [triggered by greneclyf.25]
+--------------------------------------------------------------------------------
+Title: "The bugs of Greneclyf come!"
+Description: "Changelings from the island of Greneclyf arrived earlier this morning with a surprising yet not-so-surprising offer; trade! While nothing out of the ordinary Gerenclyf typically exports iron and textile goods. Reportedly there is a push in their society to open up towards the outside world and abandon their isolationist ways. Perhaps this is a good stepping stone one day Federating with them?"
+
+Option A: "More friends mean more federation targets, yes!"
+  - triggers: greneclyf.18
+  - triggers: greneclyf.14
+
+Option B: "The bugs are too distant and alien to ever be united with, no."
+  - triggers: greneclyf.19
+  - triggers: greneclyf.14
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.18 [triggered by greneclyf.17]
+--------------------------------------------------------------------------------
+Title: "Jezeragrad Agrees"
+Description: "Our Envoy returned today from Lake City with joyous news of our offer to trade being accepted whole-heartedly! Though they did speak of working towards a greater Coalition that would one day possibly include us."
+
+Option A: "Did they now? That's something to consider."
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.14 [triggered by greneclyf.18]
+--------------------------------------------------------------------------------
+Title: "A Delegation from Greneclyf"
+Description: "Coming in through the riverways, a group of strange, bug-like ponies called changelings from beyond the coast have arrived to formalise new trading relations between our two people. This would involve an exchange of merchants and goods.
+
+We have of course heard about their kind before, and while these particular changelings come bearing gifts, might perhaps be all a ruse. Maybe they've managed to fool the other member states that they were friendly, or perhaps these Greneclyfians truly wish to just be friends.
+
+How should we respond?"
+
+Option A: "They've come a long way, it's only right to accept."
+  - triggers: greneclyf.15
+  - triggers: greneclyf.27
+
+Option B: "Send them back. We don't want anything to do with changelings."
+  - triggers: greneclyf.16
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.15 [triggered by greneclyf.14]
+--------------------------------------------------------------------------------
+Title: "Rijekogard Agrees"
+Description: "Rijekogard has accepted our trade deal."
+
+Option A: "We're grateful."
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.27 [triggered by greneclyf.15]
+--------------------------------------------------------------------------------
+Title: "Magic Wielding Bugs Desire to Trade Knowledge"
+Description: "Curiously enough, strange creatures of myth called changelings have arrived in the capital today. Knowledge of them exists primarily in orally passed down campfire tales of love-draining shapeshifters with sinister intent. While these stories are actually true about them...the ones who've come today have done so in peace. In fact they've shown the utmost respect and have come in their origin form as well. No reports of trouble or other misdeeds either after their arrival...perhaps they're genuine enough. 
+
+Regardless the bugs have come with the desire to open up trade routes between Wittenburgh and "Greneclyf", their island home. Aside from generic products such as iron, steel, and textiles...the bugs, these 'changelings' have made the interesting offer to exchange magical knowledge. Apparently the lore of changelings is vastly unknown as...we have no records on it. Perhaps this is a gold mine that has fallen right onto our lap? Then again...we know for sure the true nature of these creatures is naturally malicious. This could easily be nothing more than a show they're putting up to infiltrate our ranks..."
+
+Option A: "Malicious or not, we must know their secrets."
+  - triggers: greneclyf.28
+
+Option B: "No price is enough to open ourselves up to possible parasites like them."
+  - triggers: greneclyf.94
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.28 [triggered by greneclyf.27]
+--------------------------------------------------------------------------------
+Title: "Wittenland Accepts"
+Description: "Our envoy arrived back from the intellectual nation of Wittenland with great news. One of the more desired trade partners in our quest for outside contact has agreed to our offer on academic exchange with of course the more petty products in comparison we export."
+
+Option A: "Is it really such a good idea to teach ponies our magic?"
+  - triggers: greneclyf_crisis.1
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.94 [triggered by greneclyf.28]
+--------------------------------------------------------------------------------
+Title: "Wittenburgh Refuses"
+Description: "The envoy from Wittenburgh has returned with awful news. Despite a lengthly discussion about the positives of exchanging academics ultimately the leadership declined due to 'security risks' and 'knowledge of our natural behaviors'. Are we really so awful that we've been rejected just because of what we are?"
+
+Option A: "It's not like we needed their magic knowledge anyway... did we?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.16 [triggered by greneclyf.94]
+--------------------------------------------------------------------------------
+Title: "Rijekogard Refuses"
+Description: "Rijekogard has refused our trade deal."
+
+Option A: "But... but why?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.19 [triggered by greneclyf.16]
+--------------------------------------------------------------------------------
+Title: "Jezeragrad Refuses"
+Description: "More bad news from the continent, Lake City rejected our offer to trade. Apparently nothing we had to offer would've impacted their economy much and we're far too distant physically for them to hold any interest in."
+
+Option A: "Well what's that supposed to mean?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.26 [triggered by greneclyf.19]
+--------------------------------------------------------------------------------
+Title: "Deponya Refuses"
+Description: "Our envoy to Deponya returned the next day after it was sent out. Apparently, our physical appearance and the fact we're 'outsiders' were reason enough to throw our envoy out. When they tried to reason with them threats were then used that forced our diplomat to retreat."
+
+Option A: "Is the outside world really worth putting up with this?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.22 [triggered by greneclyf.26]
+--------------------------------------------------------------------------------
+Title: "Diamond Mountain Refuses"
+Description: "We've received bad news from one of our envoys, the one sent to Diamond Mountain. Apparently they were thrown out and laughed at for what we had to offer."
+
+Option A: "Was it something that we've said?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.93 [triggered by greneclyf.22]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Refuses"
+Description: "We've received some very shocking news today from our envoy to Pònaidhean. They cannot handle any new trade contacts right now. Any offered explanation was incredibly vague! This doesn't bode well considering their supposed harmonist values."
+
+Option A: "But... but why?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.13 [triggered by greneclyf.93]
+--------------------------------------------------------------------------------
+Title: "Nimbusia Refuses"
+Description: "The envoy from Nimbusia arrived back home today with the news of complete rejection. Our envoy was rather rudely dismissed and sent back on a Nimbusian ship, as our own ship was seized as a 'gift'."
+
+Option A: "They can't do that! Can they?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.10 [triggered by greneclyf.13]
+--------------------------------------------------------------------------------
+Title: "Bakara Refuses"
+Description: "Our envoy to Bakara returned home today to give the unfortunate news of rejection. Despite our earnest attempts to sway them, the leadership there simply would not be convinced that we changelings are capable of a Harmonic lifestyle! Not to mention the envoy was initially greeted with a slew of insults regarding how we eat."
+
+Option A: "I didn't know that they had such colourful language!"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.5 [triggered by greneclyf.10]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Awaits an Answer"
+Description: "We have done what we could to postpone the question, but the Greneclyfian diplomat has made a final demand: we must give him an answer regarding his trade offer now, or else he will take our silence as a refusal.
+
+What shall be our official response?"
+
+Option A: "We shall honour our friends' wishes."
+  - triggers: greneclyf.3
+
+Option B: "We can't accept this."
+  - triggers: greneclyf.6
+
+Option C: "Send them home. They are no longer welcome."
+  - triggers: greneclyf.7
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.6 [triggered by greneclyf.5]
+--------------------------------------------------------------------------------
+Title: "Farbrook Refuses"
+Description: "The ship to Farbrook has finally returned, though with bad news. Despite our efforts, Farbrook has refused our request. In addition, while it wasn't explicitely stated, we can assume that the Great Pacts are no longer in effect, and that our friendship has ended."
+
+Option A: "But... but why?"
+  - set_country_flag = NCH_FBK_refuted_us
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.7 [triggered by greneclyf.6]
+--------------------------------------------------------------------------------
+Title: "Farbrook Breaks off Relations"
+Description: "We have finally gotten word back from Farbrook, but a stunned diplomat has returned to tell us of an utter cessation of all ties, official or otherwise, between our nations. The news has spread quickly, and a general sense of sorrow has gripped the hearts of many of our people, as many have friends over in Farbrook.
+
+The Queen has done her best to calm down the populace, but despite her insistence otherwise, she too has suffered from the loss of her own relationship."
+
+Option A: "Have they lost their minds?!"
+  - remove_ideas = NCH_FBK_pact
+  - remove_ideas = NCH_FBK_pact
+  - set_country_flag = NCH_FBK_hates_us
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.4 [triggered by greneclyf.7]
+--------------------------------------------------------------------------------
+Title: "Farbrook Postpones"
+Description: "The ship to Farbrook has returned, but only with a curious message; Chief Cenhelm has abstained from giving a definite answer, and has asked for some more time to consider over our request. Our representative will keep asking for their response, but we can expect one within two months."
+
+Option A: "What is there to think over?"

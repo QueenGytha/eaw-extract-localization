@@ -1,0 +1,74 @@
+================================================================================
+FOCUS: griffon_colony_worst_case
+================================================================================
+Name: "Worst Case"
+Description: "Our worst fears have been realised. The Junta have arrested our comrades, we must do something!"
+
+Prerequisites: griffon_colony
+Cost: 10 days
+
+Effects:
+  - triggers: stalliongrad.48
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.48
+--------------------------------------------------------------------------------
+Title: "Warning to the [GRF.GetName]"
+Description: "A message was sent from [STG.GetLeader] to [GRF.GetLeader] with a word that political rights of ponies must be met everywhere and that Stalliongrad will not tolerate such disrespect to its representatives. They will choose a peaceful resolution to this incident, or else."
+
+Option A: "Da."
+  - triggers: griffons.7
+  - triggers: news.25
+
+--------------------------------------------------------------------------------
+EVENT: griffons.7 [triggered by stalliongrad.48]
+--------------------------------------------------------------------------------
+Title: "Demands from Stalliongrad"
+Description: "Stalliongrad demand us to become their puppet state. Shall we agree to that unacceptable conditions?"
+
+Option A: "Of cause, why not?"
+  - triggers: stalliongrad.49
+
+Option B: "Have they gone insane?"
+  - add_political_power = 50
+  - triggers: stalliongrad.50
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.49 [triggered by griffons.7]
+--------------------------------------------------------------------------------
+Title: "[GRF.GetName] replies"
+Description: "The message says that the [GRF.GetName] agrees on our terms and is ready to give way under our pressure."
+
+Option A: "Fine."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.50 [triggered by stalliongrad.49]
+--------------------------------------------------------------------------------
+Title: "[GRF.GetName] rejects our demands"
+Description: "They were warned."
+
+Option A: "Zavodis."
+  - create_wargoal
+  - triggers: news.26
+
+--------------------------------------------------------------------------------
+EVENT: news.26 [triggered by stalliongrad.50]
+--------------------------------------------------------------------------------
+Title: [news.26.t - not found]
+Description: "[This.GetNewspaperHeader]In a direct violation of the Treaty of Versailles, German troops have crossed the Rhine and entered the Rhineland territory, close to the French border.
+
+Calling this an 'unforgivable breach' of the peace treaty that ended the Great War, both France and Britain have mobilized their forces in preparation for an armed incursion into Germany. 
+
+War has once again broken out in Europe!"
+
+Option A: "Here we go again!"
+
+--------------------------------------------------------------------------------
+EVENT: news.25 [triggered by news.26]
+--------------------------------------------------------------------------------
+Title: "The Remilitarization of the Rhineland"
+Description: "[This.GetNewspaperHeader]Germany has stationed troops in the Rhineland territory, close to the French border, in clear violation of the Treaty of Versailles. The local population cheered the German soldiers on, while the diplomatic reactions from France and Britain have so far been muted.
+
+'It is no more than the Germans walking into their own backyard,' a political commentator in Britain observed."
+
+Option A: "Worrying."

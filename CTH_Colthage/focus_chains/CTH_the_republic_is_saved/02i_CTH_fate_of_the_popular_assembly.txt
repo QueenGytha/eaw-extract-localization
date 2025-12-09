@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: CTH_fate_of_the_popular_assembly
+================================================================================
+Name: "Role Of The Popular Assembly"
+Description: "The constitution outlines two legislative bodies for the Republic: The Senate and the Popular Assembly. However, some senators have questioned the need for a bicameral system, while others claim the Popular Assembly remains too weak. The Sufrit needs to intervene to resolve this dispute."
+
+Prerequisites: CTH_the_federal_amendment
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.165
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.165
+--------------------------------------------------------------------------------
+Title: "Debate About The Popular Assembly"
+Description: "As the foundations of our new Republic are solidified, zebras all across the nation have taken an interest in the status of legislature. At this crucial juncture, the structure of our institutions is still being defined. In fact, there is an ongoing dispute in the Senate itself about what the role of the Popular Assembly should be.
+
+Over the last few years the Popular Assembly has been largely sidelined, and as a result it currently wields little political power. Believing that it would improve the efficiency of the government, some senators, mostly belonging to the NAF party, have proposed that it be abolished entirely, or relegated to an advisory role at the very least.
+
+However, they are opposed by others, especially senators of PHM, who claim the Popular Assembly should instead be empowered. They argue that the lower house is crucial for representing important sectors of society, whose interests might not be adequately considered by the zebras of the Senate alone.
+
+At the moment the two sides are deadlocked, with neither able to command a clear majority. And so the opinion of the Sufrit will be decisive in tipping the scales one way or another."
+
+Option A: "The Senate is all we need."
+  - add_stability = -0.1
+  - add_ideas = CTH_unicameral_legislature
+  - set_country_flag = CTH_harmonite_senators_alienated
+  - Grants Idea: "Unicameral Legislature"
+    Description: ""
+
+Option B: "The voice of the people must be heard!"
+  - add_political_power = -50
+  - add_ideas = CTC_empowered_popular_assembly
+  - set_country_flag = CTH_fascist_senators_alienated
+  - Grants Idea: "Empowered Popular Assembly"
+    Description: ""

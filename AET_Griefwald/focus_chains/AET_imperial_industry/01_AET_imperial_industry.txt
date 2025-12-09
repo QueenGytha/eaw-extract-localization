@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: AET_imperial_industry
+================================================================================
+Name: "Invite Imperial Industrialists"
+Description: "Our economy is poor and underdeveloped, and most foreign investors have little interest in Greifwald. Owing to our diplomatic ties with the Empire, we may be able to persuade some prominent Imperial industrialists to not only invest in Greifwald, but perhaps even serve as advisors for our government. This will not solve all of our economic problems, but it should allow our economy to recover to some degree."
+
+Prerequisites: (AET_imperial_politics OR AET_appease_both)
+Cost: 8 days
+
+Effects:
+  - triggers: greifwald.1
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.1
+--------------------------------------------------------------------------------
+Title: "Our Friends the Greifwaldians"
+Description: "[AET.GetLeader] of Greifwald who has recently sent a diplomatic mission to [Root.Capital.GetName] has seen it fit to propose that we help further the economic ties by opening up trade between the Empire and his small nation. Citing how much it would curb Aquileia's influence in the region. What shall we do?"
+
+Option A: "Well... it would annoy Aquileia. We accept."
+  - add_political_power = -50
+  - triggers: greifwald.2
+
+Option B: "That would be a waste of money."
+  - triggers: greifwald.3
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.2 [triggered by greifwald.1]
+--------------------------------------------------------------------------------
+Title: "The Empire Accepts"
+Description: "[GRI.GetLeader] has decided to accept our offer, and we are now openly trading with the Empire."
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.3 [triggered by greifwald.2]
+--------------------------------------------------------------------------------
+Title: "The Empire Declines"
+Description: "Despite our best efforts [GRI.GetLeader] has decided to refuse our offer."
+
+Option A: "Such a shame."

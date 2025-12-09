@@ -1,0 +1,68 @@
+================================================================================
+FOCUS: FEZ_griefwald_ally
+================================================================================
+Name: "A Second Front"
+Description: "Now that the birds in Greifwald have agreed to support us, it is time to formalise our alliance on paper. Hopefully, they won't realise what they've signed up for..."
+
+Prerequisites: FEZ_skyfall_sabotage AND FEZ_persuade_griefwald AND FEZ_prepare_war
+Cost: 8 days
+
+Effects:
+  - triggers: fezera.12
+
+--------------------------------------------------------------------------------
+EVENT: fezera.12
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Proposes Official Alliance"
+Description: "Weeks of diplomatic niceties from our Fezzerian guests have finally resulted in a request for an armed alliance. Their envoys have presented evidence of Skyfall troops massing at the border and believe that only together we can repulse their aggression. Our relations with Skyfall have always been cordial, but these reports have given us concern. Our oil deposits are great and numerous, and they could very well invade us to claim it. Any decision will have to made very carefully, for Greifwaldians sit between many great and powerful nations."
+
+Option A: "The threat is obvious. We'll work together."
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: news.289
+  - triggers: fezera.32
+
+Option B: "Skyfall would never attack us."
+  - triggers: fezera.33
+
+--------------------------------------------------------------------------------
+EVENT: news.289 [triggered by fezera.12]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] joins the [alliance_inviter.GetFactionName]"
+Description: "[This.GetNewspaperHeader]\nEarlier today, [alliance_inviter.GetNameDef] and [alliance_applicant.GetNameDef] issued a joint statement that the latter has now been formally granted member status of the [alliance_inviter.GetFactionName]. Whether this partnership will be used for offensive or defensive purposes remains to be seen, but undoubtedly extensive joint military planning is already under way."
+
+Option A: "We are stronger together."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option B: "They seek strength in numbers."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option C: "It will not avail them!"
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option D: "The war escalates..."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option E: "Our alliance grows stronger."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+--------------------------------------------------------------------------------
+EVENT: fezera.32 [triggered by news.289]
+--------------------------------------------------------------------------------
+Title: "[AET.GetName] Stands With Us"
+Description: "Our silver tongued diplomats have returned with excellent news: [AET.GetLeader] will stand with us against Skyfall. They've fully bought into our claims of the Skyfall threat, and have pledged their military support. We only need to exploit them hard and give them nothing in the peace conference."
+
+Option A: "Another piece of the plan in place."
+
+--------------------------------------------------------------------------------
+EVENT: fezera.33 [triggered by fezera.32]
+--------------------------------------------------------------------------------
+Title: "[AET.GetName] Rejects Alliance Offer"
+Description: "Weeks of negotiations have resulted in no fruit, the count of Greifwald remains a craven coward. We'll have to beat Skyfall ourselves entirely."
+
+Option A: "Curses."

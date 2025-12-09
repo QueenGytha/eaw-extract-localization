@@ -1,0 +1,91 @@
+================================================================================
+FOCUS: ROU_fight_for_romau
+================================================================================
+Name: "The Battle for Romau"
+Description: "The riots have grown in size over the last couple of days. Multiple political movements, Republicans and Communists alike, have used this opportunity to rally the populace behind themselves. In addition, Archon Erion XII has grown impatient with the Council, seeing as how he believes us to be too inept to restore order. The fate of Romau must be decided."
+
+Prerequisites: ROU_chaos_and_disorder
+Cost: 5 days
+
+Effects:
+  - set_country_flag = ROU_economics_sorted_out
+  - triggers: romau.3
+
+--------------------------------------------------------------------------------
+EVENT: romau.3
+--------------------------------------------------------------------------------
+Title: "The Battle for Romau"
+Description: "The Riots in the Street have only grown over these last few days. Multiple political movements, including Republicans and Communists, have used this opportunity to rally a large part of the population behind them. At any point, the Protesters outside the City Council could break through and seize the Senate and thus the City. In addition to this, Archon Erion XII has also commented on the situation, saying that the inability of the Council to restore Order within the City boundaries is a sign of great weakness and decadence.
+
+With Republicans and Communists threatening to seize control, and the Archon growing impatient, the Destiny of Romau will be undeniably be decided this fateful Day."
+
+Option A: "The Trade Unions win the power struggle!"
+  - set_country_flag = ROU_commune_won
+  - clr_country_flag = herzland_diplomacy_blocked
+  - Grants Idea: "The Worst is Over"
+    Description: "The initial riots have calmed down and a clear victory has emerged from the various factions in Romau, but we will still need some time to fully recover."
+
+Option B: "The Romau City Council restores order!"
+  - set_country_flag = ROU_council_won
+  - Grants Idea: "The Worst is Over"
+    Description: "The initial riots have calmed down and a clear victory has emerged from the various factions in Romau, but we will still need some time to fully recover."
+  - triggers: romau.5
+
+Option C: "The Republicans take over the city!"
+  - set_country_flag = ROU_republicans_won
+  - clr_country_flag = herzland_diplomacy_blocked
+  - Grants Idea: "The Worst is Over"
+    Description: "The initial riots have calmed down and a clear victory has emerged from the various factions in Romau, but we will still need some time to fully recover."
+
+Option D: "Archon Erion XII takes over the city!"
+  - add_ideas = ROU_free_city
+  - set_country_flag = ROU_archon_won
+  - Grants Idea: "Imperial Free City"
+    Description: "Romau was the first urban region in the Empire to gain the title of an Imperial Free City and is the last one to still have it. As such it enjoys a great deal of autonomy in domestic matters. This has allowed Romau to mostly focus on building itself up economically rather than having to worry about issues such as national defence and diplomacy."
+  - Grants Idea: "The Worst is Over"
+    Description: "The initial riots have calmed down and a clear victory has emerged from the various factions in Romau, but we will still need some time to fully recover."
+  - triggers: romau.4
+
+--------------------------------------------------------------------------------
+EVENT: romau.5 [triggered by romau.3]
+--------------------------------------------------------------------------------
+Title: "The Council's Decision"
+Description: "The Council has finally managed to restore order internally. However, it is undeniable that a City as small as Romau is incredibly vulnerable to outside forces if we remain without foreign protection. Because of this, some Senators have proposed that we reverse our previous decision and re-approach the Empire, offering them our renewed and loyal service."
+
+Option A: "Maybe we should try negotiating..."
+  - triggers: romau.7
+
+--------------------------------------------------------------------------------
+EVENT: romau.7 [triggered by romau.5]
+--------------------------------------------------------------------------------
+Title: "The Council's Offer"
+Description: "Despite their previous declaration of independence, delegates of the City Council of the City of Romau have approached us and offer us their renewed service in exchange for protection. The Regency Council is split on the matter, as these griffons are technically traitors of the highest order. On the other claw, Romau is one of the most developed and populated cities in the Heartlands."
+
+Option A: "Welcome them back into the fold."
+  - add_political_power = 100
+  - triggers: romau.9
+
+--------------------------------------------------------------------------------
+EVENT: romau.9 [triggered by romau.7]
+--------------------------------------------------------------------------------
+Title: "The Archons Accept"
+Description: "Our envoys were able to convince the Archons in the Imperial Council of our request. Our city was welcomed back into the fold and is to be given back its former status of an Imperial Free City."
+
+Option A: "Finally, some good news!"
+  - add_ideas = ROU_free_city
+  - set_country_flag = ROU_imperial_approval
+  - Grants Idea: "Imperial Free City"
+    Description: "Romau was the first urban region in the Empire to gain the title of an Imperial Free City and is the last one to still have it. As such it enjoys a great deal of autonomy in domestic matters. This has allowed Romau to mostly focus on building itself up economically rather than having to worry about issues such as national defence and diplomacy."
+
+--------------------------------------------------------------------------------
+EVENT: romau.4 [triggered by romau.9]
+--------------------------------------------------------------------------------
+Title: "Erion's Takeover of Romau"
+Description: "Following the inability of the Romau City Council to restore order, the Archon himself has stepped in and taken direct control, supported by religious fanatics and loyal Eyrite knights. With his help, the Romuan authorities were able to put down the mass riots and protesters. To ensure that peace and stability remains, Archon Erion has disbanded the Senate and formed a government of his own, which he promises to be temporary, albeit few believe him. The Council has lost the battle, and Archon Erion now rules the City of Romau."
+
+Option A: "Nice going, Erion."
+  - add_political_power = 75
+  - add_stability = 0.05
+
+Option B: "Terrible news!"
+  - add_political_power = -75

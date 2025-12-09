@@ -1,0 +1,387 @@
+================================================================================
+FOCUS: ABY_manedalusia_question
+================================================================================
+Name: "The Manedalusia Question (Answer: Don't Bother)"
+Description: "Ah yes, Manedalusia. The disputed land between Abyssinia and Maregypt. The place where I became a prisoner of war and a slave. Fond memories of it. Really looking forward to getting my hooves dirty and sorting out this whole Manedalusia thing for good. Really."
+
+Prerequisites: ABY_katren_question
+Cost: 5 days
+
+Effects:
+  - set_country_flag = ABY_limited_MDL_war_flag
+  - declare_war_on
+  - create_wargoal
+  - triggers: abyssinia.217
+  - triggers: abyssinia.97
+  - triggers: abyssinia.222
+  - triggers: abyssinia.223
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.217
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Offers An Alliance"
+Description: "The revolutionary government of [From.GetNameDef] that had overthrown our oppressors has now approached us through diplomatic channels. They are proposing an alliance between our two nations, for the sake of mutual security and greater cooperation. While this is a tempting offer, some ponies in our government are saying this is a great opportunity to ask them to provide something in return. A few are even saying [From.GetNameDef] can never be trusted and that we are better off on our own. [Root.GetLeader] could just ignore these opinions, however, and simply accept the proposal."
+
+Option A: "Accept the offer."
+  - triggers: abyssinia.218
+
+Option B: "Ask them to liberate our lands first."
+  - triggers: abyssinia.219
+
+Option C: "Ignore the offer."
+  - triggers: abyssinia.220
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.218 [triggered by abyssinia.217]
+--------------------------------------------------------------------------------
+Title: "Manedalusia Accepts Alliance Offer"
+Description: "Sharp Spear drank from her celebratory glass of honey wine. "Y'know, this makes me feel better about my past."
+Fahd Al-Kasaar finished drinking from his steaming hot cup of coffee, then raised a bushy eyebrow. "How so?"
+"Manedalusia is the land where I became a prisoner of war and a slave, so I always had bad memories of it. But now, Manedalusia is our ally, and hopefully no more wars will be fought on their soil."
+Fahd nodded in understanding, but frowned slightly. "Yeah, but now that they're our ally... won't we be obligated to help them if they're attacked?"
+"Yes, probably... but the fact the alliance exists at all should dissuade any attackers."
+"And what if it doesn't?"
+The shorter pony rolled her eyes. "Fahd, are you trying to ruin my good mood?"
+The taller horse shook his head rapidly. "No no, not at all. I'm just, you know, thinking about what you said."
+She sighed. "Sorry. But you're right, anything can happen. Nevertheless, I still won't be out there sitting in a sandy trench with a rifle in my hooves, and even if conflict erupts no one should be getting enslaved like I was.""
+
+Option A: "Peace in our time."
+  - triggers: generic.2
+  - triggers: generic.5
+
+--------------------------------------------------------------------------------
+EVENT: generic.2 [triggered by abyssinia.218]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] seeks to join the [Root.GetFactionName]"
+Description (variant 1): "In the face of increasing threats to liberty and democratic values, the [alliance_applicant.GetAdjective] look to us as the defenders of freedom. They now wish to be admitted into our alliance, both to enjoy our protection and to stand with us against the forces that would threaten democracy."
+Description (variant 2): "Our plight to overturn the current world order has not escaped the notice of like-minded nations. The [alliance_applicant.GetAdjective] recognize that their best chance to carve out a prosperous future for themselves is to align with us in the coming conflict, and they have therefore offered to formally join us against our enemies."
+Description (variant 3): "[alliance_applicant.GetNameDefCap] has recognized that she must band together with fellow socialist republics to strengthen the place of Communism in the world. Accepting our leading role in the international plight of the worker, the [alliance_applicant.GetAdjective] now request to formally enter into an alliance with us."
+Description (variant 4): "As the current upheavals in international politics continue to reverberate through the world, the [alliance_applicant.GetAdjective] have deemed us to be their greatest chance of surviving these tumultuous times. They therefore request to be admitted into our alliance, so that we may weather the coming storm together."
+
+Option A: "All who stand for liberty and democracy may stand with us."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option B: "The world belongs to all who are strong!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option C: "If we stand together, the revolution cannot but prevail."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option D: "And weather it, we shall!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option E: "We are better off without them."
+  - triggers: generic.4
+
+--------------------------------------------------------------------------------
+EVENT: generic.3 [triggered by generic.2]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] welcomes us to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "The next day, Sköldsvärd returns to the conference room to meet a smiling but bleary-eyed President. "Congratulations," he says, extending a claw. "For better or worse, I am here to offer our decision."\n\nThe baffled monarch looks down at it. "What do you mean, my good griffon?" she asks.\n\n"While you were sleeping, Highness, my cabinet spent the whole night in debate. I will be honest with you and say that Vedina is not a partner that we looked for, but perhaps it is one that we needed. The finer points of our cooperation need to be ironed out, but the Entente and the Republic welcomes you into our fold."\n\nAn elated Sköldsvärd takes his claw and shakes it happily, startling the more formal among her retinue. She may be royal, but she is after everything still a griffon, and a young one at that. All of her hard work, her worries, and the future of her nature hanging over her, and for the first time in ages she feels like she can breathe."
+Description (variant 3): "[FAT.GetLeader] and Sköldsvärd converse long into the night, and even more the next day. He is a pragmatic griffon, and she finds him charming in a gruff sort of way. He's a veteran of both war and political disaster, and while he has sympathy for her harmonist outlook, he refuses to be tied down to it.\n\nEventually, they reach an accord. Vedina and the republicans will stand together against the Empire. It's high time that these warmongering conquerors meet their end!"
+Description (variant 4): "Vedina has always prized itself on honour. We have talked chivalry and courage into the ground, and take great pride in our traditions. But wisdom is also a virtue, and part of being a good knight is making the most of your strengths for a good cause. Few love the Empire, but they can see the wisdom in picking the devil you know. It might not be the bravest, but it is probably the safest course of action to hitch our star to the rising star of the Regent. Especially now that we have assurances that the Imperials will keep their claws off our culture and our society, perhaps we can help push them towards a better and more honorable course. Who knows? At best Vedina can help stabilize the continent. At worse, we'll be safe from our neighbors and a rapidly changing world. Long live the Empire! For better or worse."
+
+Option A: "Together we shall defend democracy."
+
+Option B: "None can stand against us!"
+
+Option C: "The workers' plight could not ask for finer champions!"
+
+Option D: "We shall set our differences aside, for now."
+
+--------------------------------------------------------------------------------
+EVENT: news.289 [triggered by generic.3]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] joins the [alliance_inviter.GetFactionName]"
+Description: "[This.GetNewspaperHeader]\nEarlier today, [alliance_inviter.GetNameDef] and [alliance_applicant.GetNameDef] issued a joint statement that the latter has now been formally granted member status of the [alliance_inviter.GetFactionName]. Whether this partnership will be used for offensive or defensive purposes remains to be seen, but undoubtedly extensive joint military planning is already under way."
+
+Option A: "We are stronger together."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option B: "They seek strength in numbers."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option C: "It will not avail them!"
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option D: "The war escalates..."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option E: "Our alliance grows stronger."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+--------------------------------------------------------------------------------
+EVENT: generic.4 [triggered by news.289]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] denies request to join the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "President [JER.GetLeader] had been distant for her whole visit, but today he just seemed grim. Sköldsvärd sat down as she had several times, and noticed that he did not speak at all right away.\n\n"I have unfortunate news," he said suddenly, startling her. "Your Highness, I confess that I had hoped that the Republic could aid you. I am sworn enemy of royalty, but griffon to griffon, I like you. But the Republic cannot afford to tie itself to a backwards nation, especially one under a royal yoke. The Empire's threat is too great, and the world is too dangerous for such sentimentality. I am sorry. The cabinet and the people's assemblies have spoken, and with a heavy heart, I must ask you to and your retinue to leave." He rose stiffly, and bowed before leaving a stunned royal behind him."
+Description (variant 3): "[FAT.GetLeader] is a hard griffon. He's seen too many dewy-eyed idealists die, and had to order the deaths of at least some of them. His life has become a quest to restore the republic, and he will stop at nothing. He is cordial to Vedina's lady, but as talks go on he seems more and more unimpressed with our military capability. Our lack of modern technology, our reliance on knights, and the state of our economy at last prompt him to quip that we've asked him to tie himself to a country with all of the problems he has, but worse.\n\nEventually, Sköldsvärd must concede defeat. The Republic is too embittered, too fragile, too desperate, and too stubborn to see the error of their ways. [FAT.GetLeader] and his government cannot be reasoned with. We can only hope that they aren't destroyed by the Empire."
+Description (variant 4): "There are moments that leave entire countries temporarily paralyzed, and this is one of them. Nobles in Turhamn sit in stunned silence, struggling to understand how everything could have fallen apart. The merchants have closed their shops. The peasants, even, have begun to worry about what the future holds.\n\nThe Imperial response to our petition is an open letter posted through Vedina which advises our benighted land to "look to your own defenses" and wishes us luck, but also officially cuts all ties between us. Not only will they spare no resources to preserve their protectorate, but in fact if they win out from the host of dangers assailing them then we may one day have an imperial army at our door. Times are bleak, and if even the Empire won't take us back, can we find friends elsewhere?"
+
+Option A: "They call themselves defenders of liberty?"
+
+Option B: "Then we will crush them, too!"
+
+Option C: "Their revolution is corrupt!"
+
+Option D: "Our differences were too great."
+
+--------------------------------------------------------------------------------
+EVENT: generic.5 [triggered by generic.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] invites [Root.GetNameDef] to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "With a suspicious eye on recent developments in world politics, [alliance_inviter.GetNameDef] extends us their hand of friendship, offering us their protection and urging us to stand with them in defence of the principles of liberty and democracy. As a member of the [alliance_inviter.GetFactionName], our people's freedom may well be safeguarded."
+Description (variant 2): "Recognizing that sometimes even the strong need allies, the [alliance_inviter.GetAdjective] have invited us to join the [alliance_inviter.GetFactionName]. If we choose to accept, this may well provide ample opportunity for us to find our place in the sun."
+Description (variant 3): "Our ideological allies in [alliance_inviter.GetNameDef] have made note of our valuable contributions to the workers' cause, and this morning we received an invitation us to join the [alliance_inviter.GetFactionName]. Standing together with other socialist republics, we could spread the revolution with renewed strength."
+Description (variant 4): "It appears the [alliance_inviter.GetAdjective] consider us to be of strategic interest to them, and that they deem it more profitable that we work together than that we should let ourselves be divided by our ideological differences. This morning, the [alliance_inviter.GetAdjective] Ambassador delivered an invitation for us to become a member state of the [alliance_inviter.GetFactionName]."
+
+Option A: "We will make our stand with them."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option B: "We only need a few thousand dead..."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option C: "We will fight alongside our comrades!"
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option D: "It is the profitable choice."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option E: "We are better off without them."
+  - triggers: generic.7
+
+Option F: "We already have the allies we need."
+  - triggers: generic.7
+
+--------------------------------------------------------------------------------
+EVENT: generic.6 [triggered by generic.5]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] accepts invitation to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_applicant.GetNameDefCap] has decided to accept our offer to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "Good news from Equus! Word comes from our mission to Weter that the colonists have heard the cry of their cousins in Griffonia, and have decided to side with us. What exactly that looks like is yet to be determined, but unless talking out the specifics completely breaks down, we have a sure friend in Nova Griffonia. In such troubled times, any friend is a good friend."
+
+Option A: "Together we shall defend democracy."
+
+Option B: "None can stand against us!"
+
+Option C: "The workers' plight could not ask for finer champions!"
+
+Option D: "We shall set our differences aside, for now."
+
+--------------------------------------------------------------------------------
+EVENT: generic.7 [triggered by generic.6]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] rejects offer to join the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_applicant.GetNameDefCap] has decided to reject our offer to join the [alliance_inviter.GetFactionName]. We will have to make do without their help."
+Description (variant 2): "Our dignitaries have come home with hats in claws and ill news. Nova Griffonia simply does not have what we seek. Not only that, but those rubes turned our party away after only a few days! Apparently they have "bigger problems" on Equus, which is frankly ridiculous. Changelings or yaks or whatever else, are they not griffons? Nova Griffonia was a mistake, really, creating griffons with no idea about real griffon problems and concerns! By the gods, they're hardly even griffons anymore!"
+
+Option A: "Our help is not wanted."
+
+Option B: "Then we will crush them, too!"
+
+Option C: "Their revolution is corrupt!"
+
+Option D: "Our differences were too great."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.219 [triggered by generic.7]
+--------------------------------------------------------------------------------
+Title: "Manedalusia Accepts Alliance Offer, On One Condition"
+Description: "Sharp Spear stared at the Manedalusian pony delegate sitting on the chair opposite her. "...You're being serious?"
+The delegate's smile wavered as he nodded. "Yes, yes, I think it is a reasonable request, no? A way for you to prove you'd be a good ally for us."
+The mare rubbed her forehead with her hoof. "Okay... I would prefer if you'd accept the alliance first and then make these kinds of requests, of waging wars and liberating territory."
+He shrugged. "What reason would you have to accept such a request? You'd have what you wanted while we would not."
+"Do I look so rude that I'd refuse?" she replied with exasperation in her voice.
+The stallion examined her face, then nodded again. "Yes, to be honest. No offence."
+"None taken," Sharp muttered. "I suppose I'll have to consider your counteroffer. I'd rather not get involved in another country's territorial disputes, but I guess I'll have to if I want to earn your trust."
+"Is liberation not the cause of your revolutionary government?"
+"Liberation from slavery, not nationalistic liberation from foreign occupation. APF wants the latter to be our cause, and that would mean 'liberating' Manedalusia from themselves."
+The Manedalusian looked anxious, seemingly unsure if it had been a veiled threat."
+
+Option A: "We agree to liberate your lands."
+  - set_country_flag = ABY_agreed_to_liberate_mdl
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+
+Option B: "We refuse."
+  - triggers: abyssinia.221
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.221 [triggered by abyssinia.219]
+--------------------------------------------------------------------------------
+Title: "[ABY.GetNameDefCap] Rejects The Counterproposal"
+Description: "Unfortunately, our gambit failed as the [ABY.GetAdjective] government was not interested in our offer. We asked them to liberate our occupied lands before we could accept an alliance, but it seems they were not interested in such an arrangement. Now we have ended up with nothing, no ally and no freed land. Those who proposed this foolish idea should feel ashamed of themselves."
+
+Option A: "Oh well."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.220 [triggered by abyssinia.221]
+--------------------------------------------------------------------------------
+Title: "Manedalusia Ignores Alliance Offer"
+Description: "Sharp Spear emptied her glass of honey wine, then rambled angrily. "Those stupid Manedalusians... if they wanted to say no, they could've just said no... instead of ignoring all diplomatic communiques..."
+Fahd Al-Kasaar looked at her with concern, sitting next to her in the lounge. "Sharpie, I think you've had enough to drink for tonight..."
+She blinked her eyes lazily. "Who are you to say... how much I can drink? You're not my owner... no one is... I can drink all I want..."
+"You can, I just don't think it's the best for you. You're going to have a nasty headache tomorrow."
+"So what? I got enough of a gods-damned headache from the behaviour of those gods-damned Manedalusians... that country is nothing but misfortune for me. I go to fight a war there, I get captured, I get enslaved... screw that place. I don't- I don't want to think about it no more..." She suddenly started crying.
+Instinctively, Fahd got up from his seat and went to embrace her, allowing her to cry onto his muscular shoulder. "Sharp... if you hadn't gotten enslaved, we probably would've never met, you know. So there's some fortune in that, no?"
+Sharp started wailing and sobbing loudly."
+
+Option A: "How rude of them."
+
+Option B: "Time to wipe Manedalusia off the map."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.97
+--------------------------------------------------------------------------------
+Title: "A Solution To The Manedalusian Conflict?"
+Description: "An interesting offer comes today from [From.Capital.GetName]: [ABY.GetNameDef] believes it would be in our best, mutual interest if the region of Manedalusia was established as an independent state. All claims on it would be relinquished, and its independence would be propped up by mutual word and force. Furthermore, the terms of the agreement include signing a non-aggression pact, just short of declaring a full alliance, but there is no doubt that such relations would put pause to any unrelated foreign machinations. How should we respond to [From.GetLeader]?"
+
+Option A: "So be it."
+  - triggers: abyssinia.98
+
+Option B: "Manedalusia will be ours!"
+  - triggers: abyssinia.99
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.98 [triggered by abyssinia.97]
+--------------------------------------------------------------------------------
+Title: "Peace Proposal Accepted"
+Description (variant 1): ""You went ahead and gave away MY LAND for free?!" Basha Bingus shouted. "Despite my perfectly clear opposition to this act?"\nFit'awrari Humbert shrugged. "I was merely following orders."\n"This was all Dejen's idea, wasn't it?" Bingus muttered. "I thought you distrusted him."\n"I do, but I do not particularly care about Manedalusia."\n"WELL I DO! IT WAS MY FIEF! And now those beasts of burden are running the place."\n"A small price to pay for repaired relations with Maregypt, in my opinion."\n"Are you intentionally ignoring MY perspective? I have been wronged here!"\nFor the first time, Humbert frowned at Bingus' indignation. "I am not. I simply think that for the greater good of Abyssinia, this was worth it. You should stop simply thinking about yourself. Many nobles do, and it's why the commoners hate us. Besides, this is better than simply pawing over the territory for free. At least we got security guarantees out of it."\n"Nothing but ink on paper," Bingus muttered. "We can't trust those four-legged grass-eaters. Don't say I didn't warn you, honoured Foreign Minister." The now-landless Basha stood up, glared at Humbert, then left the room."
+Description (variant 2): "Fit'awrari Humbert stared at a basket of fruits on the desk. "...A fruit basket?" he asked, even though it was obvious to everyone that it was a fruit basket.\n"It is a gift from us Manedalusians to your monarch," an elderly pony stallion explained. "A token of our gratitude, for granting us freedom and ensuring peace between cats and ponies."\nHumbert looked up from the basket at the pony. "Cats do not eat fruits," he stated, even though it was obvious to everyone that cats don't eat fruits.\n"They're not real fruits," a young pony mare hurriedly explained. "If you look closer, they are actually hoof-made crafts, made to look as realistic as possible. This means they won't spoil, but will last forever. A fruit basket is a respected symbolic gift in our culture."\nHumbert nodded sceptically. "Perhaps it is an appropriate gift from ponies to ponies. But frankly, I'm not sure it works as a gift for cats."\nThe old stallion frowned. "It would be highly offensive to reject this gift. Please, take this to your liege. It's all we ask for."\nHumbert did his best to maintain his composure. "Very well. I suppose on behalf of my ruler, I accept your gift. I hope peace between Abyssinians, Manedalusians and Maregyptians will last."\n"We hope so too," the mare said with a smile."
+Description (variant 3): ""The Patriot would like to inform you that he is not happy with this turn of events," the cat in robes, seated on a chair, explained.\nSharp gathered her strength by inhaling that sweet, dusty meeting room air. "I would like to hear from the Patriot what's wrong."\n"He thinks Manedalusia is an integral part of Abyssinia, and that giving it away like this is a display of weakness."\nShe narrowed her eyes. "Last I checked, 90% of the population of Manedalusia were ponies, and 5% were horses. A place with 5% feline population is an integral part of Abyssinia?"\n"Why, yes, of course. This isn't about race. Abyssinia traditionally treated Manedalusian ponies well. As equal citizens."\nShe snapped back quickly. "Then why was slavery introduced in Coltoba after the Manedalusian War with Maregypt?"\n"It was the act of the local noble, Basha Bingus. A mistake, for sure."\nHer strength spent, she inhaled again. "Okay. Okay. Whatever. As for the second part, there is nothing weak about securing our eastern border and guaranteeing peace with our neighbours."\n"I think the Patriot would disagree with that," the cat replied. "We should've bargained, demanded concessions."\n"Instead of treating them with respect and trying to make a fair treaty?" She snorted in contempt. "Sounds like the so-called Patriot just wants another Manedalusian war."\n"He is not afraid of a fight, like some folks are."\nThe mare gritted her teeth. "This meeting is concluded. Tell the Patriot his criticism has been heard.""
+
+Option A: "Lasting peace is more valuable than Manedalusia."
+  - triggers: abyssinia_news.4
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia_news.4 [triggered by abyssinia.98]
+--------------------------------------------------------------------------------
+Title: "The Manedalusian Accord"
+Description: "[This.GetNewspaperHeader]After diplomatic negotiations between [ABY.GetNameDef] and [the_other_manedalusia_owner.GetNameDef] about the status of the disputed territory of Manedalusia, a compromise has been reached. Both nations agree to create an independent Manedalusian state governed by the locals, which would act as a buffer state between them. They will guarantee its independence and sign a mutual agreement on non-aggression. Experts are predicting that this unexpected solution will prevent any larger conflicts from breaking out, but it remains to be seen how long peace will last."
+
+Option A: "Al-Manedalus aistayqaz!"
+
+Option B: "Peace for our time."
+
+Option C: "Good for them."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.99 [triggered by abyssinia_news.4]
+--------------------------------------------------------------------------------
+Title: "Peace Proposal Refused"
+Description (variant 1): ""What? How did this happen?" Gomez said in disbelief. "You said they were guaranteed to accept the proposal?"\nHumbert merely shrugged. "I thought they'd be reasonable and sensible. Suppose I was wrong."\n"Why did they even do this? It was a perfectly reasonable compromise, a realistic pathway to lasting peace between our nations."\n"I cannot explain their thoughts, as I do not have the ability to read minds," Humbert replied.\nGomez sank into his throne and visibly deflated. "Well, there goes that idea. I wonder how Dejen will react to this news."\nHumbert said nothing.\n"...I guess it's back to the drawing board, then. We did have other ideas. How about you help me decide, Temesgen?"\n"Always glad to help," Humbert said in the least glad voice possible."
+Description (variant 2): "Morticia stared at Humbert in disbelief. "That was a joke, right?"\n"I am not known to be a humorous person, ma'am," he replied.\n"So they're just completely and utterly stupid, then?!" Morticia hissed. "Do they not understand compromise? How can they be this stubborn! We could've solved the Manedalusian question once and for all, and this is how they reply!"\n"High blood pressure is bad for your health," Humbert advised.\n"My blood pressure is fine," Morticia snapped. "I'm more concerned about the mental health of [MGY.GetLeader]. Clearly they have something wrong with their head."\nHumbert winced slightly. "I shall forget you said that."\nMorticia exhaled in exasperation. "Apologies. Let's just move on. Remind me, what other ideas did Dejen have about Manedalusia?"\nThe diplocat gathered his strength so he could speak about the Minister of the Pen in a neutral manner."
+Description (variant 3): "Sharp Spear groaned and rubbed her temples with her hooves. "A pessimist is never disappointed... I should've expected them not to accept the offer."\nFahd Al-Kasaar looked at her with concern, sitting next to her in the lounge. "I should... go get us something to drink."\n"Yeah... probably. I'll have the usual." As the stallion got out of his chair, the mare interrupted him. "But before you go... what do you think I should do next?"\n"...About the whole Manedalusia thing?"\nShe nodded.\n"I don't know why you think I'm an expert on foreign politics... and I think we really should drink first, to clear our minds, you know?"\n"I don't think straight while drunk from honey wine," she said. "Just... I have two options. The APF is breathing down my neck already and demanding I go to war over this nonsense. A second Manedalusian War, a re-enactment of my trauma, basically. The second option, the one I have in mind, is just giving up Manedalusia and not bothering with it at all."\nFahd hesitantly raised an eyebrow. "Won't that... upset a lot of people?"\n"Yeah. I either upset our neighbours or our politicians. I don't think the average citizen cares about a land dispute, though."\nHe nodded thoughtfully. "Hm. It's probably best to avoid bloodshed, but really, I think you need to decide this on your own. Do what you think is best for everyone."\nShe sighed in response."
+
+Option A: "If they don't want peace, then they shall have war."
+  - add_war_support = 0.15
+  - set_country_flag = ABY_limited_MDL_war_flag
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+
+Option B: "If they want Manedalusia so badly, let them have it."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - triggers: abyssinia.96
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.96 [triggered by abyssinia.99]
+--------------------------------------------------------------------------------
+Title: "Abyssinia Abandons Manedalusia"
+Description: "Manedalusia has been a fractured region in recent times, splintered between [Root.GetAdjective]s and [ABY.GetAdjective]s. Despite that, tensions have been minimal and it seemed that there would be no issues in the near future. However, today we have received an offer from [ABY.GetNameDef], offering to cede their Manedalusian holdings to us peacefully, even revoking any claims they have on the territory. Their reasoning for this move has been somewhat sparse, most of it citing the difficulty of administrating a troublesome land. Seeing no obvious foul play with this, the [Root.GetAdjective] government will waste little time accepting it."
+
+Option A: "No complaints with this."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.222
+--------------------------------------------------------------------------------
+Title: "The Fate Of Manedalusia"
+Description: "Sharp Spear's meeting with members of the Manedalusian National Association had dragged on for hours, made worse by the fact that she had become a slave during the Manedalusian War all those years ago. Then she had dragged her hooves to a yet another meeting, this time with the parliament. In the end, no agreement or consensus had been reached in either. Utterly exhausted, she headed out to share a drink with her friend.
+
+"You look like you went to Tartarus, wrestled a bugbear, and then came back," Fahd Al-Kasaar joked, laughed heartily and drank from his cup of coffee.
+"I sure feel like it," Sharp mumbled and sipped from her tankard of honey wine.
+"It's a shame working at a coffee plantation ruined coffee for you. Drinking it lifts your spirits!"
+"So does this," she said with a smirk and sipped again.
+"Fair enough. Say, I know you don't like talking about work, but wouldn't it ease your burden to do so?"
+She sighed. "Oh, it's all about this Manedalusia dispute. I was going to just hoof it over to its rightful owners, but apparently neither Manedalusians nor the government agreed on that. The former wants full on independence, the latter just wants to give them autonomy."
+Fahd rubbed his chin with his hoof. "Sounds tricky, yes. But you still have the final say, no?"
+"I mean, as the head of state, yes, but-"
+"So just do whatever you think is best," he said with a shrug, and drank.
+Sharp frowned in thought, and drank as well."
+
+Option A: "Manedalusia deserves independence."
+
+Option B: "The Manedalusians will have to be content with autonomy."
+  - add_stability = -0.1
+
+Option C: "We all know who the rightful owners of Manedalusia are."
+  - add_political_power = -75
+  - set_country_flag = ABY_dont_care_about_manedalusia
+  - triggers: abyssinia.96
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.96 [triggered by abyssinia.222]
+--------------------------------------------------------------------------------
+Title: "Abyssinia Abandons Manedalusia"
+Description: "Manedalusia has been a fractured region in recent times, splintered between [Root.GetAdjective]s and [ABY.GetAdjective]s. Despite that, tensions have been minimal and it seemed that there would be no issues in the near future. However, today we have received an offer from [ABY.GetNameDef], offering to cede their Manedalusian holdings to us peacefully, even revoking any claims they have on the territory. Their reasoning for this move has been somewhat sparse, most of it citing the difficulty of administrating a troublesome land. Seeing no obvious foul play with this, the [Root.GetAdjective] government will waste little time accepting it."
+
+Option A: "No complaints with this."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.223
+--------------------------------------------------------------------------------
+Title: "System Error"
+Description: "Unhandled exception has occured in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately.
+
+An error occured handling the Manedalusia/Klugetown clusterfuck
+
+Please report this issue on the official Equestria at War Discord server: https://discord.gg/equestriaatwar"
+
+Option A: "Continue"
+
+Option B: "Quit"
+  - triggers: abyssinia.60

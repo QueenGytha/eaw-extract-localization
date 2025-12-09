@@ -1,0 +1,55 @@
+================================================================================
+DECISION: FEZ_black_market_haukland
+================================================================================
+Name: "Trade With [HAU.GetName]"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - fezera.16
+  - fezera.53
+  - fezera.6
+
+--------------------------------------------------------------------------------
+EVENT: fezera.16
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Offers Wares"
+Description: "The Hauklands have not been given much of Skyfall's attention before, but their new owners, [FEZ.GetNameDef] are showing an interest towards establish trading routes between our cities. Contrary to what one might expect from owners of Griffonia's richest city, their offers are rather... mediocre. Perhaps they are jealously hoarding their new possessions, but we can still find use in the commodities they are offering us. The Hauklands aren't known to be particularly industrious, after all."
+
+Option A: "We could use some of those goods."
+  - add_timed_idea
+  - Grants Idea: "Goods From Fezera"
+    Description: "We have accepted a trade deal with the merchants of Fezera, and as a result, money that would have been spent producing the bought goods is going elsewhere. An overall benefit for our nation, despite the shifty nature of those salesgriffs."
+  - triggers: fezera.53
+
+Option B: "Bother someone else."
+  - triggers: fezera.6
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.53 [triggered by fezera.53]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Trading Venture"
+Description: "Success! Our merchants have returned from [From.GetNameDef], carrying good news and written contracts. They've accepted our offers, and desire our goods to arrive as soon as possible! We'll load up the ships and send them their way right away."
+
+Option A: "The Idols shall make a nice stack."
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.6 [triggered by fezera.6]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Offer"
+Description: "Our entrepreneurs have returned with empty claws and nothing of value. [From.GetNameDefCap] has refused our trading offer, making our entire venture a waste of time of money. [FEZ.GetLeader] won't be happy with this, but we'll recover our losses eventually."
+
+Option A: "There's always an another customer."
+

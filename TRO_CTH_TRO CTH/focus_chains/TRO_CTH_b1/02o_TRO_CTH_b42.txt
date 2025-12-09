@@ -1,0 +1,111 @@
+================================================================================
+FOCUS: TRO_CTH_b42
+================================================================================
+Name: "The Elephant In The Room"
+Description: "We made some hard choices to win the war and now we will have to reckon with them. The Cartels have come, looking to settle the debts we owe them for their help. The price will be high, and they will expect payment in full. We can only hope it was worth it."
+
+Prerequisites: TRO_CTH_b1
+Cost: 5 days
+
+Effects:
+  - add_ideas = TRO_CTH_drugs_dealings_with_the_cartels
+  - Grants Idea: "Dealings with the Cartels"
+    Description: "§W(§OTiger Syndicate§!):
+Stability: [?TRO_drugs_national_tiger_dynmod_array^0|+=2%]
+Recruitable Population Factor: [?TRO_drugs_national_tiger_dynmod_array^1|+=2%]
+Factory Output: [?TRO_drugs_national_tiger_dynmod_array^2|+=2%]
+Supply Range: [?TRO_drugs_national_tiger_dynmod_array^3|+=2%]
+
+(§CZaga Brotherhood§!):
+Research Speed: [?TRO_drugs_national_zaga_dynmod_array^0|+=2%]
+§YCivilian Factory§! construction speed: [?TRO_drugs_national_zaga_dynmod_array^1|+=2%]
+War Support: [?TRO_drugs_national_zaga_dynmod_array^2|+=2%]
+
+(§gZapsa Syndicate§!):
+Division Defense on core territory: [?TRO_drugs_national_zapsa_dynmod_array^0|+=2%]
+Dockyard Output: [?TRO_drugs_national_zapsa_dynmod_array^1|+=2%]
+Trade deal opinion factor: [?TRO_drugs_national_zapsa_dynmod_array^2|+=2%]
+
+(§RZurumilki Family§!):
+Weekly Stability: [?TRO_drugs_national_zurumilki_dynmod_array^0|+=2%]
+Resource Gain Efficiency: [?TRO_drugs_national_zurumilki_dynmod_array^1|+=2%]
+Consumer Goods Factories: [?TRO_drugs_national_zurumilki_dynmod_array^2|Y=2%]
+
+(§0Abizaal Syndicate§!):
+Daily Political Power Gain: [?TRO_drugs_national_abizaal_dynmod_array^0|+=2]
+Synthetic Oil: [?TRO_drugs_national_abizaal_dynmod_array^1|+=2%]
+Monthly Population: [?TRO_drugs_national_abizaal_dynmod_array^2|+=2%]
+Recruitable Population: [?TRO_drugs_national_abizaal_dynmod_array^3|Y=2%]§!
+
+A §Ypowerful and friendly§! cartel will result in the following §Rnegative debuffs§!, as opposed to a §Yweak opposing cartel§! which will result in the following §Gpositive buffs§!. Calculated from our relations with the §Yfive cartels§!, the following bonuses are applied:§W
+Political Power Gain: [?TRO_drugs_national_pp_factor|+=2%]
+Stability: [?TRO_drugs_national_stab_factor|+=2%]§!"
+  - triggers: trot_drugs.1
+
+--------------------------------------------------------------------------------
+EVENT: trot_drugs.1
+--------------------------------------------------------------------------------
+Title: "The Tiger Syndicate"
+Description: "Throughout the turmoil of the civil war there were a few constants. Every morning the sun would rise, every evening the sun would set and at noon a new shipment of guns from the Tiger syndicate would arrive in the hooves of our zebras. Of all the cartels the Syndicate was the one most well-known amongst our soldiers with each gun stamped with the tiger's head. These weapons were often of superior quality to our productions with reports of soldiers trading their rations for the rifles.
+
+Now that the war is over, we face a difficult decision, the arms that they could continue to provide would give a real boost to the Republic's continued military development but a bunch of gun runners shipping weapons around the country would do little to help our stability and make our citizens feel safe."
+
+Option A: "Work with them."
+  - triggers: trot_drugs.2
+
+Option B: "Work against them."
+  - triggers: trot_drugs.2
+
+--------------------------------------------------------------------------------
+EVENT: trot_drugs.2 [triggered by trot_drugs.1]
+--------------------------------------------------------------------------------
+Title: "The Zaga Brotherhood"
+Description: "The Zaga Brotherhood is perhaps the strangest of the cartels. Using religious imagery and functions they can move throughout the country and gather information, whether it be through heartfelt confessions or drug-induced revelations. The Zaga's network of informants, infiltrators and dealers make them the finest source of information in the Republic.
+
+This supply of ready knowledge is a double-edged sword. Whilst they will have secrets to sell which will undermine our enemies there can be no doubt that they are selling just as many secrets about us."
+
+Option A: "Work with them."
+  - triggers: trot_drugs.3
+
+Option B: "Work against them."
+  - triggers: trot_drugs.3
+
+--------------------------------------------------------------------------------
+EVENT: trot_drugs.3 [triggered by trot_drugs.2]
+--------------------------------------------------------------------------------
+Title: "The Zapsa Syndicate"
+Description: "If you want to get something into or out of the Republic you call on the Zapsa Syndicate. When the front lines were deadlocked it was the Zapsa that got the supplies to the soldiers where they were needed. These zebra know every avenue, every farmer's trail and every cove from here to Saddle Arabia. There are even rumours of a network of tunnels stretching for miles across several borders.
+
+The freedom this network could give us, being able to get around the trade tariffs, smuggle agents into our enemies' homelands, the skies – or rather the tunnels – are the limit. The problem though is we can never be sure what is coming the other way. With such a vast transport network it's impossible to keep tabs on who or what is crossing into our borders."
+
+Option A: "Work with them."
+  - triggers: trot_drugs.4
+
+Option B: "Work against them."
+  - triggers: trot_drugs.4
+
+--------------------------------------------------------------------------------
+EVENT: trot_drugs.4 [triggered by trot_drugs.3]
+--------------------------------------------------------------------------------
+Title: "The Zurumilki Family"
+Description: "Oil drives the engines of war. From greasing guns to the axels of transport trucks it is simply not possible to fight a modern conflict without access to oil and when peace does finally come to a nation that oil drives the engines of industry and fuels our homes. The Zurumilki family controls that flow of oil and through it, they have their hooves in most of the industrial base of the Republic. They are oil zebra, they feel that oil is a family business, and that is where it should stay, in their family.
+
+By striving for friendly terms with them we'd be sure to get favourable rates on the oil and priority shipments but can we rely on the whims of one family when our entire industrial economy could be shut down by a family squabble."
+
+Option A: "Work with them."
+  - triggers: trot_drugs.5
+
+Option B: "Work against them."
+  - triggers: trot_drugs.5
+
+--------------------------------------------------------------------------------
+EVENT: trot_drugs.5 [triggered by trot_drugs.4]
+--------------------------------------------------------------------------------
+Title: "The Abizaal Syndicate"
+Description: "The casualties suffered during the conflicts were deeply troubling but they could have been so much worse had it not been for the steady stream of medical supplies and drugs needed for battlefield surgeries we received from the Abizaal Syndicate. These chemists and their creations saved the lives of many of our zebra during the war; it didn't matter where they were getting these drugs from.
+
+In peace time we have started to hear rumours we perhaps did not wish to. Stories of kidnapped researchers, bombed labs and zebra experimentation have begun to filter through and are causing concern. We indeed stand to gain a lot from a friendship with the Abizaal driving our scientific development, but can we stand by and watch these vile experiments our zebra are being subjected to? Oh, and the drugs are bad too, I guess."
+
+Option A: "Work with them."
+
+Option B: "Work against them."

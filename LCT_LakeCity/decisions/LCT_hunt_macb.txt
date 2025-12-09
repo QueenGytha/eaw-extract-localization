@@ -1,0 +1,43 @@
+================================================================================
+DECISION: LCT_hunt_macb
+================================================================================
+Name: "Launch a Raid"
+Description: "By launching a raid against a communist military instilliation we can ensure that the forces of tyranny are properly reminded of what they are up agianst."
+
+Cost: 10 political power
+
+Triggered Events:
+  - lakecity_macb_event.6
+  - lakecity_macb_event.7
+  - lakecity_macb_event.5
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_macb_event.6
+--------------------------------------------------------------------------------
+Title: "MACB Forced from our Lands."
+Description: "Earlier this week, the headquarters of MACB was discovered during the interrogation of captured 'freedom fighters'. This led to a coordinated raid launch by local forces, who rapidly besieged the stronghold and swiftly captured it. Now, most of MACB's high command lies within our talons and the organization has been effectively crushed.\n\nAny remaining cells will either be destroyed in the coming weeks or they have already begun to flee northwards, into the River Coalition.\n\nIt is now time to rebuild after their reign of terror."
+
+Option A: "The thorn is removed, now let's uproot the weed."
+  - add_political_power = 100
+  - remove_ideas = LCT_macb_infiltration
+  - triggers: lakecity_macb_event.7
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_macb_event.7 [triggered by lakecity_macb_event.6]
+--------------------------------------------------------------------------------
+Title: "Mission Failed"
+Description: "Communications with MACB's headquarters in Brodfeld have effectively ceased, as forces of the Prywhenian Liberation Army assualted their compound. Most of the high command is now either dead or captured, and our association with these freedom fighters is likely known by the PLA.\n\nHowever, the success of this operation can not be understated, as they have been a thorn in the PLA's side for quite awhile. Once enough time has passed, we will likely try to re-establish a MACB cell in Brodfeld and attemped another counter-revolution."
+
+Option A: "Freedom isn't free."
+  - add_political_power = -100
+  - remove_ideas = LCT_macb_infiltration
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_macb_event.5
+--------------------------------------------------------------------------------
+Title: "MACB Eludes Capture"
+Description: "Earlier this week, the headquarters of MACB was discovered during the interrogation of captured 'freedom fighters'. However, when local forces assualted the supposed compound they were confronted by an abandoned fortress.\n\nWhile this may have once been the stronghold of this accursed terrorist cell, they had left it behind, with not a shred of equipment remaining.\n\nThe only sign of recent occupancy was a note nailed to one of the fortress' doors. It read, 'please keep the barracks warm, we'll be back for them shortly.'"
+
+Option A: "MACB!"
+  - add_manpower = -10
+

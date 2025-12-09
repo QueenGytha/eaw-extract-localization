@@ -1,0 +1,85 @@
+================================================================================
+EVENT CHAIN: wingbardy_investigation.3
+
+TRIGGERED BY:
+  [DECISION] WNG_murder_investigation_cat "The Murder Investigation"
+           from: WNG_decisions.txt
+  [DECISION] WNG_question_nobles "Speak with the Nobles"
+           from: WNG_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy_investigation.3, wingbardy_investigation.4, wingbardy_investigation.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.3
+--------------------------------------------------------------------------------
+Title: "The Grandiose Party"
+Description: "The Royal Ball was in full swing by the time King Garibald was able to escape his responsibilities as ruler of Wingbardy. After all, he was the one hosting this party, and as such there were certain things he had to do before he could have free time for himself. Matters like greeting the guests, speaking with the nobility on their personal wealth, and other such trivialities. They were all distractions from his real reason for hosting the Royal Ball tonight, that being speaking with the very nobles who were attending with him at Grover V's twelfth birthday party. In particular was one Duke Geovanni of Bloodtalon, a griffon he remembered the most from that night.
+
+"Duke Geovanni," Garibald began respectfully as he approached the noble, "it is a pleasure to meet you once again."
+
+"As to you, my King," the Duke responded, bowing before him. "So to what do I owe the pleasure?"
+
+Garibald stiffened a little. "I must ask for your assistance in gathering evidence for the murder of my father, King Gumberto. I have recently reopened the investigation into it."
+
+"Ah, yes," he responded, nodding along. "That was indeed a terrible night. My memory has been failing me recently, but I will never forget the time we lost our King."
+
+"What do you remember from that night, Duke Geovanni?"
+
+The old griffon scratched his chin with a claw. "Well that depends. What do you wish to know?""
+
+Option A: ""What do you remember about my father?""
+  - triggers: wingbardy_investigation.4
+
+Option B: ""What do you remember about the griffons at the party?""
+  - triggers: wingbardy_investigation.5
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.4 [triggered by wingbardy_investigation.3]
+--------------------------------------------------------------------------------
+Title: "The Two Griffons"
+Description: ""Ah, your father..." Duke Geovanni trailed off, eyebrows furrowed in deep thought. "I do believe I remember him leaving the party with somegriff, arguing about something. I was not able to see who the griffon was, unfortunately. What I do know is that the time between him leaving the hall and hearing your call for help was so short that it could not have been anyone else. He must have left with his murderer."
+
+Garibald nodded, processing this new information. "And you are sure that you can not remember anything else? Any details about the griffon?"
+
+The Duke shook his head sadly. "I am sorry, my King. Perhaps years ago I could have told you more, when I was still young and my mind still sharp. But now..." He gestured to his greying feathers. "I am not the griffon I used to be."
+
+"It is alright, you have told as much as you could. Thank you for this information, Duke Geovanni."
+
+The noble bowed before making his way back into the thick of the Grand Ball. Garibald stood there for a few moments, mulling over the revelation that had been given to him. Perhaps it was not the best evidence, or the most conclusive. But it was a step in the right direction nonetheless."
+
+Option A: "We will make sure to add this to our files."
+  - set_country_flag = WNG_evidence_leaving_party_flag
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.5 [triggered by wingbardy_investigation.3]
+--------------------------------------------------------------------------------
+Title: "I Know a Friend"
+Description: ""The griffons... Well, not much. There were many of them there, from all over Griffonia. Everything has become a blur to me, and I remember very little of the creatures there."
+
+Garibald resisted the urge to frown. "That is quite unfortunate."
+
+"My apologies." The two were silent for a moment, before the Duke suddently snapped his claws. "But I do know somegriff who could tell you. I have a former friend in the Empire, Baron Helheim. He may hate Wingbardy now, but he still owes me a favor. If you say that I'm calling in that favor, he will tell you everything you wish to know."
+
+"And you are sure we can trust him?"
+
+Geovanni laughed. "Of course not, he's an Imperial noble! But he is also honorable, and I am sure he will uphold his end of the bargain."
+
+The King paused for a second, thinking it over before speaking once more. "I thank you, Duke Geovanni. You have done a great service to Wingbardy today."
+
+"It is always a pleasure to serve, my King.""
+
+Option A: "Hopefully this Imperial will have something we can use."
+  - set_country_flag = WNG_noble_lead_flag

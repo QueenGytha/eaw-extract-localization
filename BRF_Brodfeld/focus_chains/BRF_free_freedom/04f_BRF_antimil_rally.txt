@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: BRF_antimil_rally
+================================================================================
+Name: "Anti-Military Rally"
+Description: "Pacifists and anti-militarists across the nation are coming together to protest in Kivessin and demand the dismantling of the army. During the civil war, soldiers of the Royal Army committed many heinous acts and crimes which we have not apologized for. This problem must be solved at once."
+
+Prerequisites: BRF_restore_civilian AND BRF_promise_peace
+Cost: 11 days
+
+Effects:
+  - triggers: brodfeld_rework.15
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.15
+--------------------------------------------------------------------------------
+Title: "Anti-Military Rally"
+Description: "Thousands of griffons have gathered in Kivessin in the largest protest Prywhen has ever seen. The crowd carried flowers and golden banners of Brodfeld while chanting pacifist slogans. They demanded abolishment of conscription and formal apologies for all the horrible acts of the Royal Army. General Ion Soimescu came to Prime Minister Enrico and requested that the army is sent out to shoot and massacre the protestors. Enrico, shocked by this proposition, called him a madgriff and ordered him to leave at once. Afterwards he held an emergency meeting with his fellow ministers to decide what to do about the matter."
+
+Option A: "Accept their sensible demands."
+  - add_ideas = BRF_yes_demil
+  - add_ideas = disarmed_nation
+  - Grants Idea: "Demilitarization"
+    Description: "The government has given in to the demands of the griffons and has completely demilitarized the nation, so peace can reign once more."
+
+Option B: "Refuse their outrageous demands."
+  - add_ideas = BRF_no_demil
+  - Grants Idea: "Refused Demilitarization"
+    Description: "Despite the demands and protests, the government has refused to demilitarize the nation, causing tension and unrest."

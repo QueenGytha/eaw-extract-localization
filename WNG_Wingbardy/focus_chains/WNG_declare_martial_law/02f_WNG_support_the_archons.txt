@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: WNG_support_the_archons
+================================================================================
+Name: "Support the Archons"
+Description: "As a priest, Guturzo knows the importance of the Archons in any griffon's life. That is why, with the approval of the Wingbardian government, he has reached out to the Archons to hopefully court their support for Wingbardy and its independence. Their blessing would be a benefit not only spiritually but also politically, as their word carries great weight especially in the Imperial heartlands."
+
+Prerequisites: WNG_an_alliance_of_the_centre
+Cost: 8 days
+
+Effects:
+  - add_ideas = WNG_archons_blessing
+  - add_ideas = WNG_southern_shield
+  - Grants Idea: "The Archons' Blessing"
+  - Grants Idea: "Southern Shield"
+  - triggers: wingbardy.93
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.93
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Gives the Archon Their Support"
+Description: "Incredibly surprising news from Southern Griffonia of all places, as the nation we once considered our mortal enemies, the Kingdom of Wingbardy has offered their official support for Archon Eros VII. A fellow Priest of Boreas, he has welcoming Eros' recent rise in the Empire and Wingbardian diplomats have been hard at work to create an official agreement between the Empire and the Southern Kingdom. However, the support has seemingly come with a catch. In return for promising to stay out of any affairs of the Empire and maintain close relations once more, the singular demand of the Wingbardians is for the Empire to respect the independence of both their kingdom, and that of all the Southwest Griffonian nations. Accepting would, of course, secure our flank and leave us open to pursue our other targets to restore the Empire. But can we really work with and acknowledge the independence of the first traitor who caused the Empire's downfall in the first place? The choice, in the end, is up to the regent."
+
+Option A: "Wingbardy is a free nation... for now."
+  - add_ideas = WNG_southern_shield
+  - Grants Idea: "Southern Shield"
+  - triggers: wingbardy.94
+
+Option B: "Wingbardy is rightfully part of the Empire!"
+  - triggers: wingbardy.95
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.94 [triggered by wingbardy.93]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Recognises the South's Independence"
+Description: "Boreas' has given Wingbardy his blessing today, for the Griffonian Empire has agreed to our request to respect Wingbardy as a sovereign nation, as well as the rest of the countries in the Griffonian south. With this promise to leave us alone, we may have indeed just secured peace and prosperity for not just Wingbardians, but all griffons who live here. Of course, there is a small catch in that should the Empire break its promise and attack a nation included in the treaty, Wingbardy is now honor-bound to come to their defense. Let us hope it does not come to that, but if it does, Arcturius will surely guide our blades to victory against any foe!"
+
+Option A: "Peace in our Time!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.95 [triggered by wingbardy.94]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects our Diplomats"
+Description: "Maar must surely have cursed us and our diplomats, for the Empire and the Archons have completely rebuffed our attempts at diplomacy. Stating that Wingbardy is nothing more than a stray breakaway and a rightful part of the Empire, Eros VII himself said that "the Empire has no business in dealing with traitors and subjects". Disappointing for many to be sure, especially Luigi Guturzo himself, but he will not let this frighten him or the Wingbardians. If the Empire and Wingbardy are truly destined to clash, then we shall do so with the might of Boreas on our side!"
+
+Option A: "It seems the Archon is on the War Path."

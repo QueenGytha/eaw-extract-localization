@@ -1,0 +1,63 @@
+================================================================================
+EVENT CHAIN: mareland.10
+
+TRIGGERED BY:
+  [EVENT] mareland.10
+
+Events in chain: mareland.10, mareland.11, mareland.12
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.10
+--------------------------------------------------------------------------------
+Title: "The Second Cockatrice War"
+Description: "There has been a growing call among the rural communities for the government to step in and help resolve the rampant issues with wild cockatrices. Claims have been made that the birds are gathering in large herds and ransacking farms and stations. Several compensation claims have been made for farm animals turning into stone, although, fortunately, there are currently no reports that ponies have been hurt.
+
+They wish for drastic actions to be taken, ideally with military force. This raised some acknowledgement among the greater public due to the humiliating 'defeat' the New Mareland Army Corps suffered in what the media dubbed 'the Cockatrice War'. Several newspapers have already demanded that we get revenge against those birds!
+
+However, animal experts and the heads of the military have argued that there is no danger posed by the birds and that any military action will just be a waste of time and money."
+
+Option A: "We have better ways to waste time and money."
+
+Option B: "We shall show those birds who's boss!"
+  - triggers: mareland.11
+  - triggers: mareland.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.11 [triggered by mareland.10]
+--------------------------------------------------------------------------------
+Title: "Victory Against the Cockatrice"
+Description: "While it wasn't doubted by any in High Command that we would achieve victory, the ensuing battles between the New Mareland Army Corps against ravenous Cockatrice hordes were still far more violent then anypony could have expected. Vanguard units who'd not experienced Cockatrices firsthoof were petrified. It was only after communications with forward groups were terminated that whole groups of New Marelander troops were discovered to be turned to stone. It was only through this that the threat Cockatrices posed were fully realised and heavier Divisions were called in to treat these natural menaces like a proper threat.
+
+While some causalities were suffered, the families of those lost to a stony death have been properly compensated and their fates. Thanks to the media, the masses knowing what happened to these poor souls has helped to build public support for what was initially seen as a fruitless and ridiculous request by the rural population."
+
+Option A: "Their deaths were not in vain."
+  - add_political_power = 10
+  - add_stability = 0.01
+  - add_war_support = 0.01
+  - add_manpower = -5
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.12 [triggered by mareland.10]
+--------------------------------------------------------------------------------
+Title: "Our Army Routs!"
+Description: "Perhaps through our troops' lack of fighting experience or through logistical and communication issues in High Command our 'War' on the wild Cockatrices of New Mareland has been met with a resounding failure. The threat Cockatrices posed were severely underestimated by local forces which were assigned to eradicating these 'harmless pests', communications with these units were steadily lost in the brutal outback. These problems were blamed on lack of infrastructure initially but when search and rescue teams were sent out they too were soon to be lost as well.
+
+By the time proper army Divisions were assigned to the task Cockatrice hordes and nests had already become accustomed to targeting ponies and due to such dispatched troops were placed under heavy and ruthless assault by these monster birds.
+
+The cockatrice has successfully routed our forces and we shall need to regroup and properly address this threat if we are to save face once the free media leaks this to the population..."
+
+Option A: "How could this happen?!"
+  - add_political_power = -10
+  - add_stability = -0.01
+  - add_manpower = -10

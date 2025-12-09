@@ -1,0 +1,65 @@
+================================================================================
+FOCUS: PYT_remove_truthahn
+================================================================================
+Name: "Dispose of Truthahn"
+Description: "Deputy Wilke Truthahn has long seen Dietrich as an upstart rival, and now that NAP is in power the cooperation between the two has completely collapsed, with daily arguments and disagreements. The old loonie is now nothing more but a thorn on our side. Dietrich's patience has ran out and he now plans to ask Wilke to resign. With most of NAP loyal to him, it would be unwise for Wilke to say no."
+
+Prerequisites: (PYT_staff_the_council OR PYT_control_knowledge)
+Cost: 5 days
+
+Effects:
+  - triggers: marschen.24
+
+--------------------------------------------------------------------------------
+EVENT: marschen.24
+--------------------------------------------------------------------------------
+Title: "Removing Truthahn"
+Description: "Even as Dietrich and Wilke continued to clash and argue, with Truthahn constantly saying they were not going far enough with their policies, the former secretly gathered support among NAP members, spreading both truths and lies about Wilke and slowly turning them against the old veteran faction member without his knowledge. When he considered to have enough popular support, he made his move.
+
+Wilke woke up at his home to do his usual daily routines, which included checking the mailbox. What he found was a mysterious, unmarked letter. He opened it out of curiosity, only to discover to his horror that it was a mail bomb. In his mind he already prayed to Boreas, but the bomb did not explode. He sighed, both relieved and confused, and read what the actual letter said.
+
+It was a warning. The bomb was intentionally made unable to explode. The message simply said that it would be wise for Wilke to resign as soon as possible and retire from politics, or he wouldn't be able to enjoy his retirement. Mostly because he'd be missing limbs."
+
+Option A: "Truthahn agrees to resign his position as Deputy."
+  - add_political_power = 100
+  - add_stability = 0.05
+
+Option B: "Truthahn refuses to resign his position and goes into hiding!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - triggers: marschen.25
+
+--------------------------------------------------------------------------------
+EVENT: marschen.25 [triggered by marschen.24]
+--------------------------------------------------------------------------------
+Title: "Truthahn Makes a Move"
+Description: "After receiving the threatening letter, Wilke abandoned his home and seemingly vanished, without officially resigning. Bohngarde militiagriffs have been searching the entire country, breaking into houses and interrogating and torturing dozens as they hunted the traitor. Dietrich, however, remained mostly unconcerned, confident that he had gathered enough support from NAP members.
+
+He was wrong.
+
+As the two leaders had argued and Dietrich had secretly been building up support, Wilke had been doing the same. The Old Believers were especially loyal to him and him alone, deeply hating Dietrich and his misguided decisions. As the Bohngarde searched for Wilke in vain, traitors among their ranks misguided them and ensured he would not be found. Soon enough the Temple of Boreas was barely protected, with most Bohngarde members engaged in extensive searches. That was when Wilke and his supporters struck.
+
+As Dietrich was holding a speech to his fellow party members, sounds of explosions came from outside, followed by gunshots. The few guards were trying to defend the Temple from attackers coming from all sides and retreated inside, some of them wounded. Dietrich quickly realized what was happening and took out his pistol and urged the other NAP members to do the same.
+
+The fight for the control of Greifenmarschen had begun."
+
+Option A: "Wilke and his supporters are beaten back!"
+  - add_political_power = 50
+  - add_stability = 0.05
+
+Option B: "Truthahn and his clique seize power."
+  - add_political_power = -75
+  - add_stability = -0.10
+  - triggers: marschen.26
+
+--------------------------------------------------------------------------------
+EVENT: marschen.26 [triggered by marschen.25]
+--------------------------------------------------------------------------------
+Title: "A Nation Reborn"
+Description: "A week had passed after the Battle of the Temple, as it became known afterwards. The corpses of Dietrich and his fellow traitors that had been hanged in front of the building were rotting and the entire nation was holding its breath, waiting for what would happen now that the dictator was dead.
+
+Wilke finally held a speech in the center of Oldwingburg and a large curious crowd gathered to listen. Truthahn held a fiery speech, condemning Dietrich and calling him an Archonite collaborator who planned to let Imperial armies occupy the country and annex it without a fight. He and his misguided followers had all been dealt with in the past week, and the sight in front of the Temple reminded everyone how Wilke dealt with traitors. He promised that a new age would begin in Greifenmarschen, with the faith of the Old Believers becoming the only official religion in the nation. Preparations would begin for a crusade against the Archon scum so Herzland would be liberated from the oppression of their depraved clique. It was the duty of the brave Greifenmarsian peasants to fight for the freedom and salvation of millions. Those who doubted they could do it, Wilke said, should remember that the Gods were on their side, and that faith alone could overcome all."
+
+Option A: "For Greifenmarschen and the Gods!"
+  - set_country_flag = herzland_diplomacy_blocked
+  - set_country_flag = PYT_truthahn_takeover

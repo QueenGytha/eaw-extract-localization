@@ -1,0 +1,58 @@
+================================================================================
+DECISION: GRF_goldfeather_offer_to_JAK
+================================================================================
+Name: "Offer Agreement to Jaki-Clan"
+
+Cost: 15 political power
+One-time decision
+
+Triggered Events:
+  - griffons.124
+  - griffons.126
+  - griffons.128
+
+--------------------------------------------------------------------------------
+EVENT: griffons.124
+--------------------------------------------------------------------------------
+Title: "An Offer From An Old Enemy"
+Description: "Prince Bradford knelt in front of the shrine, his eyes closed. He prayed for accord amongst his allies, and discord amongst his enemies. He prayed that his ancestors would see the justice of his cause and guide him. He prayed-\n\n"Prince Bradford, big news!" said an approaching messenger.\n\n"What yak want?" the Prince asked, annoyed.\n"Strange catbird arrive in Saihan Tolgod, wants to speak with Prince yak."\n\nBradford choked on his words, too furious to speak. The griffons were the yaks' ancient enemies; butchers who had driven the eastern clans from their ancestral lands. How dare a member of that accursed species make an appearance in his capital!\n\n"Prince Bradford will not meet with catbird! Ask what catbird wants and report back!"\n\nThe messenger departed, then returned a few moments later. "Catbird says wants to trade guns. Will give yaks guns in return for payment and promise not to attack catbird lands."\n\nBradford struggled to formulate a response. Making a deal with the griffons, especially an agreement to respect the current border, went against everything he stood for. But he couldn't afford to dismiss this out of hoof. His brother was already scheming with the ponies of Equestria and Stalliongrad, selling out the nation in exchange for their support. If the Jaki hoped to win the coming war they would need all the help they could get."
+
+Option A: ""Yaks need guns. Tell catbird we accept.""
+  - add_timed_idea
+  - Grants Idea: "Payments to Greedy Catbirds"
+  - triggers: griffons.126
+
+Option B: ""True yaks NEVER trust catbirds!""
+  - add_war_support = 0.025
+  - triggers: griffons.128
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.126 [triggered by griffons.124]
+--------------------------------------------------------------------------------
+Title: "The Jaki-Clan Accepts"
+Description: "We have received word that [JAK.GetNameDef] has agreed to our proposal. In exchange for some of our weapons, they have promised not to make war against us or agitate the yak populations in our border regions.\n\nThe deal has been a major success for Skeiron Goldfeather and his clique. Many thought the fiercely nationalistic Jaki would rather perish than deal with us, especially after our past conflicts. Yet Goldfeather's shrewd negotiating skills seem to have carried the day."
+
+Option A: "That's one less border to worry about."
+  - add_timed_idea
+  - Grants Idea: "Payments from the Jaki-Clan"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.128 [triggered by griffons.124]
+--------------------------------------------------------------------------------
+Title: "The Jaki-Clan Refuses"
+Description: "We have received word that [JAK.GetNameDef] has rejected our proposal. They refused to discuss our offer of weapons in exchange for a treaty of non-aggression, and insulted our envoys until they agreed to leave.\n\nIn hindsight it is not surprising that the fiercely nationalistic Jaki were unwilling to deal with us, especially after past conflicts. Still, this has come as a bit of an embarrassment for Skeiron Goldfeather, who originally proposed the deal."
+
+Option A: "You can lead a yak to water, but you better not let him know you're doing it."
+  - add_timed_idea
+  - Grants Idea: "Payments from the Yaks"
+

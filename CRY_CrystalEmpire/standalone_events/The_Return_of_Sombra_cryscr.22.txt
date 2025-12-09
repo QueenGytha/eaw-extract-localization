@@ -1,0 +1,102 @@
+================================================================================
+EVENT CHAIN: cryscr.22
+
+TRIGGERED BY:
+  [EVENT] cryscr.22
+
+Events in chain: cryscr.22, crysom.3, crysom.4, crysom.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.22
+--------------------------------------------------------------------------------
+Title: "The Return of Sombra"
+Description (variant 1): "You wake up to a terrible, shattering noise. As you roll out of bed and stand up, you see a huge cloud of smoke billowing across the skyline outside your window. The sound of aircraft engines is roaring in your ears. You hastily gather up your things and rush out onto the street. Ponies everywhere are running around in panic, or else standing in a daze. "Sombra has returned!" You hear somepony scream in the crowd. Suddenly, you hear gunshots in the distance. Several hours later you find yourself in a drafting centre. A rifle is shoved into your hooves and you are ordered to head towards one of the many barricades popping up all over the city. "Protect your Princess, Protect Harmony!" exclaims the sergeant. Sombra's supporters are taking up arms, and his return has almost immediately escalated into an all out civil war. A kind of war that the Crystal Empire has never seen before. It looks like the club succeeded after all..."
+Description (variant 2): "Sudden nightmares and intense dread interrupt your thoughts; you look outside and see billowing plumes of smoke from the capital. Engines roar as a squadron of aircraft flies overhead. Confused ponies are running all over the place. One voice can be discerned through all the noise, likely the result of a pony speaking into a megaphone. "Sombra has returned, comrades! Take up arms! Defend your homes, your families, your city, your country! Sombra was banished once! It will happen again, and we will show the world that our might is enough!" Some time later, the conscription begins in earnest, and you are not spared; you are given the bare necessities; a gun, ammunition, and a small knife, before being dispatched to the front lines. It would seem that Sombra's cult, that club, has succeeded..."
+Description (variant 3): "After coming to power in the Empire, [Root.GetLeader] has finally been able to go about her work without secrecy or impediment. With the full resources of the state at her disposal, what once seemed like a daunting task has proven remarkably easy. All the necessary ritual materials have been prepared, and King Sombra can now be returned to the waking world with little more than an order.
+
+After so long, it almost feels anti-climactic for it to happen like this..."
+
+Option A: "No way."
+  - set_country_flag = ghosts_bonus
+  - set_country_flag = power_bonus
+  - set_country_flag = strength_bonus
+  - start_civil_war
+  - retire_country_leader
+  - triggers: crysom.3
+  - triggers: crysom.4
+  - triggers: crysom.5
+
+Option B: "That was quick."
+  - set_country_flag = ghosts_bonus
+  - set_country_flag = power_bonus
+  - set_country_flag = strength_bonus
+  - retire_country_leader
+  - triggers: crysom.3
+  - triggers: crysom.4
+  - triggers: crysom.5
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.3 [triggered by cryscr.22]
+--------------------------------------------------------------------------------
+Title: "Riders of Apocalypse"
+Description: "From the smoke, after Sombra, come his Royal Guards, partially coalesced dark shadows. They look around contemptuously and the ancient, baleful power inside their eyes diminishes everypony they gaze upon. They are ready to fight for the king."
+
+Option A: "Ride forth, and slay them all."
+  - add_manpower = 25000
+  - add_timed_idea
+  - Grants Idea: "Resurrected Royal Guard"
+    Description: "An officer of the Crystal Guard, who served long before the nation was lost to the mists."
+
+Option B: "Ride forth, and slay them all."
+  - add_manpower = 55000
+  - add_timed_idea
+  - Grants Idea: "Resurrected Royal Guard"
+    Description: "An officer of the Crystal Guard, who served long before the nation was lost to the mists."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.4 [triggered by cryscr.22]
+--------------------------------------------------------------------------------
+Title: "Dark Magic"
+Description: "An ancient Dark Orb arrived with King Sombra. It is dying, but it is still powerful enough to enhance physical and psychological abilities of our soldiers."
+
+Option A: "It will suffice for the task ahead."
+  - add_timed_idea
+  - Grants Idea: "Magical Enhancement"
+    Description: ""My personal magic is strength incarnate. Use it well in your task, lest you provoke my ire.""
+
+Option B: "It will suffice for the task ahead."
+  - add_timed_idea
+  - Grants Idea: "Magical Enhancement"
+    Description: ""My personal magic is strength incarnate. Use it well in your task, lest you provoke my ire.""
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.5 [triggered by cryscr.22]
+--------------------------------------------------------------------------------
+Title: "Power"
+Description: "An ancient Dark Orb arrived with King Sombra. It's power is fading away, but the magic is still strong enough to control the minds of Ponies. It is time to send everypony to the mines."
+
+Option A: "Get to work, before I grow displeasured."
+  - add_timed_idea
+  - Grants Idea: "Strong Establishment"
+    Description: ""My power has not yet reached its zenith, but I have lost none of my brilliance. I remember how to rule my kingdom. And with what little resources I have now at my disposal, I shall use them to enslave ponies for the task required.""
+
+Option B: "Get to work, before I grow displeasured."
+  - add_timed_idea
+  - Grants Idea: "Strong Establishment"
+    Description: ""My power has not yet reached its zenith, but I have lost none of my brilliance. I remember how to rule my kingdom. And with what little resources I have now at my disposal, I shall use them to enslave ponies for the task required.""

@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: PYT_into_the_world
+================================================================================
+Name: "Into the World"
+Description: "As glorious as Herzland is, it cannot stand on its own, especially if it allows neighbours to consolidate and gain enough strength to challenge it. Our influence must be spread across the continent!"
+
+Prerequisites: PYT_the_new_universities AND PYT_the_docks
+Cost: 4 days
+
+Effects:
+  - triggers: marschen.44
+
+--------------------------------------------------------------------------------
+EVENT: marschen.44
+--------------------------------------------------------------------------------
+Title: "Into the World"
+Description: "Today Dietrich held a grand speech in [Root.Capital.GetName], announcing the formation of a political, military and economical alliance, the Einheitspakt. Its intention was to create a powerful bloc of griffon nations led by Herzland, whose purpose was to ensure freedom of griffonkind from foreign oppression and intervention. The speech was broadcast across Griffonia by radio and was received with mixed feeling, with some feeling that it was Dietrich announcing his grand imperialist ambitions and that the Einheitspakt would be entirely dominated by Herzland."
+
+Option A: "Herzland über alles!"
+  - add_political_power = 150
+  - set_country_flag = ANG_post_herzland_diplomacy
+  - triggers: marschen_news.2
+
+--------------------------------------------------------------------------------
+EVENT: marschen_news.2 [triggered by marschen.44]
+--------------------------------------------------------------------------------
+Title: "The Birth of the Einheitspakt"
+Description: "[This.GetNewspaperHeader]A grand speech held by the leader of Herzland, Dietrich Mach, was broadcast across all of Griffonia and beyond by radio. In it he announced the formation of an alliance of griffon nations which would ensure freedom from foreign oppression and interventionism. Commentators have said this is an announcement of imperialist ambitions and that Herzland would dominate the Pakt."
+
+Option A: "That's quite... interesting."

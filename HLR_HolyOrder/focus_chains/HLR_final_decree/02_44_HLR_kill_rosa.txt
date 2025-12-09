@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: HLR_kill_rosa
+================================================================================
+Name: "Once a Villain, always a Villain"
+Description: "The council have concluded. For her crimes against all life, Rosa Maledicta is to be sentenced to death. Her body will be destroyed using the holiest of magics so she may never again rise from her grave. May the gods have mercy on her soul."
+
+Prerequisites: HLR_the_war_trials
+Cost: 10 days
+
+Effects:
+  - set_country_flag = HLR_Done_Trial
+  - triggers: arcturian.26
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.26
+--------------------------------------------------------------------------------
+Title: "The Sabotage Remains! "
+Description: "Despite the best efforts of our brave knights, the vile tactics of the Dread League are slowly wearing us down. Their constant harassment of our troops, the destruction of vital supplies and the disruption of our vital production centers are making our eternal battle increasingly difficult. Our troops grow weary of the fight, and the end seems to creep ever closer to our doorstep."
+
+Option A: "We will endure!"
+  - add_political_power = 200
+  - triggers: arcturian.27
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.27 [triggered by arcturian.26]
+--------------------------------------------------------------------------------
+Title: "Troubles on the Dread Peninsula"
+Description: "Despite the great victory of the [HLR.GetName] the Dread Peninsula is still plagued by dark rituals and necromancers, though fewer every day thanks to the efforts of our troops. On top of those rather standard concerns though comes reports of previously unknown dark presences haunting the land. To finally put an end to these problems the local garrison commander has requested reinforcements."
+
+Option A: "He shall have them."
+  - triggers: arcturian.28
+
+Option B: "We don't have the troops to spare."
+  - triggers: arcturian.29
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.28 [triggered by arcturian.27]
+--------------------------------------------------------------------------------
+Title: "Disappearances on the Dread Peninsula"
+Description: "The garrison commander has again contacted us, this time with a folder full of intel. Contained within are gruesome reports of disappearances and frozen corpses. Other reports within the documents speak of large, seemingly incorporeal creatures stalking in the distance. Things seem to be developing out of control in the Peninsula."
+
+Option A: "Those reports sound familiar somehow..."
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.29 [triggered by arcturian.28]
+--------------------------------------------------------------------------------
+Title: "Expeditionary Force Discovers Dark Activity"
+Description: "The expeditionary force sent to the Dread Peninsula to reinforce the garrison has reported back with confirmed sightings of flying creatures accompanied by auras of freezing cold. One of these creatures attacked a company of engineers and was only stopped when a Levy-Sergeant Chester Moltke used a flamethrower on it, whereupon it disintegrated. The creatures are not -- repeat, not -- undead."
+
+Option A: "A holy order's work is never done."
+
+Option B: "Surely this is nothing to worry about."

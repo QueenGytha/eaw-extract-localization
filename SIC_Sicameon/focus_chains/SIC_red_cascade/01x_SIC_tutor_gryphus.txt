@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: SIC_tutor_gryphus
+================================================================================
+Name: "Tutoring Our Young Twin"
+Description: "Ever since the establishment of the Compañía Continental del sur de Gryphus, we have watched the development of the Free Towns with great interest, seeing them almost like a younger twin in the way they have grown. However, we fear in this chaotic new era that they may be led astray, and as a good older sibling we must take them under our wing and teach them what is right, and discipline them if they refuse."
+
+Prerequisites: SIC_cyan_issue
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.117
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.117
+--------------------------------------------------------------------------------
+Title: "An Ultimatum From Sicameon"
+Description: "Disturbingly, a demand has arrived from Midoria today. They demand that we sign a "Treaty of Mutual Cooperation", which would require us to allow Sicameonese military detachments to be stationed in [Root.capital.GetName] and align all of our foreign policy with Midoria. In return, they offer that they will protect us from threats both foreign and domestic, wherever they may be.
+
+Furthermore, they are requiring that we instill a "Liason Office" which would enjoy extraterritoriality in our nation to "assist law enforcement". All of this would effectively make us little more than a Sicameonese puppet. And yet, with the dangers in the world, is it worth it?"
+
+Option A: "We can benefit from their protection, surely?"
+  - add_stability = 0.05
+  - triggers: sicameon.118
+
+Option B: "Our sovereignty will not be relinquished so easily!"
+  - add_political_power = 50
+  - add_stability = -0.05
+  - add_war_support = 0.1
+  - triggers: sicameon.119
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.118 [triggered by sicameon.117]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Becomes A Protectorate"
+Description: "The people of [From.GetNameDef] have seen the light and have wisely chosen to sign the Treaty of Mutual Cooperation with our diplomats. Now, they will follow us, provided we provide for them."
+
+Option A: "We shall do our duty and defend them."
+  - add_political_power = 25
+  - add_stability = 0.025
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.119 [triggered by sicameon.118]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Offer"
+Description: "Strangely, the people of [From.GetNameDef] have refused our most generous offer of a Treaty of Mutual Cooperation. Even in the face of what could be, they have declined with no further comment. On the other claw, there is jubilation amongst our more military minded people"
+
+Option A: "Those fools will regret this!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - create_wargoal

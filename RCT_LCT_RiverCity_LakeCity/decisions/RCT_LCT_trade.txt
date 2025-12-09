@@ -1,0 +1,52 @@
+================================================================================
+DECISION: RCT_LCT_trade
+================================================================================
+Name: "Bomber Joint Research"
+Description: "The Nimbusians may be the paramount warriors in the Riverlands, but Lake City has the strongest army (just don't let the Nimbusians hear you say that). Unlike their eastern counterparts, they are not bogged down by a rigid insistence on sticking to tradition, and as they are constantly under threat from Griffon raids, they have come under pressure to develop new ways of driving back their enemies. Because of this, they are the Riverlands' authority on aircraft. Studying with their experts should yield results useful for both of us."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - rivercity.31
+  - rivercity.39
+  - rivercity.38
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.31
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Joint Research on Bombers"
+Description: "[From.GetName] has approached us with a proposal of technological cooperation, focussing on bomber development that would make use of our pioneering research into aircraft for defense against Griffons."
+
+Option A: "We should build on our strengths."
+  - triggers: rivercity.39
+
+Option B: "We're already experts, why share?"
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.31]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.31]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."
+

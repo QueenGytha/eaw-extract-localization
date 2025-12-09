@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: GRU_liberty_in_lushi
+================================================================================
+Name: "Liberty In Lushi"
+Description: "In their little corner of Griffonia, the feudal lords of Lushi have been allowed to fester for centuries. Too irrelevant for anyone to care about, they've been sitting unquestioned in their castles for too long. It is time for even this piece of Griffonia to feel the fires of the Revolution!"
+
+Prerequisites: GRU_revolution_in_gryphia AND GRU_revolution_in_prywhen
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: gryps.55
+
+--------------------------------------------------------------------------------
+EVENT: gryps.55
+--------------------------------------------------------------------------------
+Title: "Alliance offer"
+Description: "The ambassador from the Union of Gryphus has formally offered our country to ally ourselves with his home country. Our diplomatic corps seems enthusiastic at the proposal. There would be many benefits to increased cooperation and mutual military aid. Such an alliance could help entrench the cause of socialism in the Evi Valley and help us in expanding it further.\n\nHowever, there are some how say that the revolution remain fragile and that such a step could lead us to a war we are not prepared for. We have little to fear from our comrades in Gryphus but they could inadvertently lead us to ruin.\n\nThe debate has fortunately remained calm and our decision shouldn't cause any serious controversy within the administration."
+
+Option A: "United we stand, divided we fall. We will join forces!"
+  - triggers: gryps.56
+
+Option B: "We won't risk foreign entanglement."
+  - triggers: gryps.57
+
+--------------------------------------------------------------------------------
+EVENT: gryps.56 [triggered by gryps.55]
+--------------------------------------------------------------------------------
+Title: "Alliance Accepted"
+Description: "Great news! Our neighbour has agreed to an alliance! With this, the cause of socialism in the Evi Valley grows ever more secure.\n\n[Root.GetLeader] has addressed the nation to announce an official visit to our new ally and to remind all that the cause of the proletariat knows no borders. It is only a matter of time until all of Griffonia is free from the shackles of tyranny."
+
+Option A: "There is no freedom without solidarity!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: gryps.57 [triggered by gryps.56]
+--------------------------------------------------------------------------------
+Title: "Alliance Refused"
+Description: "In a sad development, we have received confirmation that our offer of alliance has been declined. Our diplomats are scrambling to renew the talks but our ambassador says there is little hope for a change of course.\n\nDespite this, [Root.GetLeader] has downplayed the gravity of the situation and reminded the country that as the people of Gryphus had prevailed alone in the past, it shall again in the future. With life and arms, the Union of Gryphus will endure!"
+
+Option A: "With life and arms!"
+  - add_political_power = -50

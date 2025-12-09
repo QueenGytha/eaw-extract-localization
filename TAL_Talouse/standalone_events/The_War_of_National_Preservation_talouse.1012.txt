@@ -1,0 +1,28 @@
+================================================================================
+EVENT CHAIN: talouse.1012
+
+TRIGGERED BY:
+  [DECISION] TAL_combat_flt "Combating the FLT"
+           from: TAL_decisions.txt
+  [DECISION] TAL_lrn_fight_flt_mission "The FLT Thorn"
+           from: TAL_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: TAL_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1012
+--------------------------------------------------------------------------------
+Title: "The War of National Preservation"
+Description: "Unfortunately, our efforts to permanently break the power of the FLT have not gone according to plan. Although we thought we were making progress, our enemies were in fact merely laying low and biding their time, waiting for the right moment to strike. That moment is now upon us, and traitors across the country are rising up in revolt. The situation is indeed dire, these rebels intend to topple the government and destroy Talouse, but we will not allow this to happen! We shall defend the new order, and preserve our glorious future. Gloria alla Talusia!"
+
+Option A: "Some griffons just don't know when to quit..."
+  - remove_ideas = TAL_coal_clause
+  - remove_ideas = TAL_duchess_ginerva
+  - remove_ideas = TAL_declining_economy
+  - set_country_flag = TAL_civilwar_with_flt
+  - set_country_flag = TAL_civilwar
+  - start_civil_war
+  - add_timed_idea
+  - Grants Idea: "FLT Support Increases"

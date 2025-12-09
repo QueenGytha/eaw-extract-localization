@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: FEZ_asking_for_help
+================================================================================
+Name: "Feathisian Assistance"
+Description: "Training new cadets would go a lot smoother if we had enough equipment for all of them. The clandestine elements in this country control much of the production centres, which means our means of resupplying are very limited. Chief Pasvogel has decided to send a plea to Feathisia, he's certain they will understand our cause."
+
+Prerequisites: FEZ_recovering_raid
+Cost: 8 days
+
+Effects:
+  - triggers: fezera.27
+
+--------------------------------------------------------------------------------
+EVENT: fezera.27
+--------------------------------------------------------------------------------
+Title: "Fezeraanse Politie Seeks Assistance"
+Description: "The Rottendedam police chief has forwarded a request from his colleague in Fezera: they seek materiel assistance to prevail in the crime ridden city-state. It is up to our government to decide whether should they act charitably towards these policegriffs, for they cannot offer anything in return, or guarantee a success. Still, it could prove beneficial in the long run to help the rainy city of Fezera."
+
+Option A: "Fighting crime is a noble pursuit."
+  - add_ideas = FEZ_help_from_feathesia
+  - Grants Idea: "Feathisian Help"
+    Description: "Our colleagues from the Feathisian Police Department have arrived to lend us a claw in training the new recruits."
+  - triggers: fezera.41
+
+Option B: "We have nothing to spare."
+
+--------------------------------------------------------------------------------
+EVENT: fezera.41 [triggered by fezera.27]
+--------------------------------------------------------------------------------
+Title: "Feathisian Politie Delivers Aid"
+Description: "News has arrived from De Vleugels. The Feathisians have agreed to help us with the bolstering. The task was not easy as Godard's administration tried to intensely block the request. However, through some ingenuity from our own contacts among Fezerrian diplomats, we have managed to prevent any sabotage from derailing the request. Early contacts with the would-be reinforcements from Feathisia have expressed a great motivation to root out criminals from Fezera."
+
+Option A: "I knew we could count on our colleagues."
+  - triggers: fezera.110
+
+--------------------------------------------------------------------------------
+EVENT: fezera.110 [triggered by fezera.41]
+--------------------------------------------------------------------------------
+Title: "Feathisian Schreeuwers"
+Description: "The Feathisian officers sent to help in our efforts have found their place. There has been indeed some conflicts, mostly administrative as it was clear that the mayor's office was trying to lure them as far from Fezera itself as possible. However, they have found a good deal of use, especially as instructors for our newer recruits. While their help is appreciated by the current instructors who have a much lesser workload as a result, the same cannot be said from the recruits. The Feathisians have proven to be very tough when it comes to discipline and often scolds unruly recruits. This is apparently so frequent, that they have been nicknamed "Schreeuwers", the screamers."
+
+Option A: "I guess in Feathisia, the law is loud."

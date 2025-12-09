@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: ZES_special_relationship
+================================================================================
+Name: "Rilasionamentu Spisial"
+Description: "Asterion as well has a strong tradition of democracy and has recently triumphed once more against autocrats to emerge as a beacon of freedom in the south. We should join them in their quest to keep the south free from the wicked monarchies of the north, and also preserve our own independence."
+
+Prerequisites: ZES_naval_cooperation AND ZES_macawia_garrison_treaty
+Cost: 5 days
+
+Effects:
+  - triggers: pasakasa.16
+
+--------------------------------------------------------------------------------
+EVENT: pasakasa.16
+--------------------------------------------------------------------------------
+Title: "Application to the Alliance"
+Description: "The Kása Free State has always been an odd nation. Situated beyond the Free Towns of Gryphus, it has been home to various escaped slaves and serfs, and to most it has been largely irrelevant, at least historically. In recent times though, it has grown rapidly under the leadership of two figures; Mansu Erba and later on Pasarinha. Under these two leaders, Kása has become a strong enough presence in the far east that they can no longer be ignored.
+
+A dispatch has arrived from Seguro - the Kásan capitol, where they are formally requesting for Kása to be allowed into the Concordat. They are no strangers to war, and have beaten back both crusades and Austurlander raids before."
+
+Option A: "Welcome, brothers and sisters!"
+  - add_political_power = 25
+  - add_stability = 0.05
+  - triggers: pasakasa.17
+
+Option B: "Perhaps later..."
+  - triggers: pasakasa.18
+
+--------------------------------------------------------------------------------
+EVENT: pasakasa.17 [triggered by pasakasa.16]
+--------------------------------------------------------------------------------
+Title: "Asterion Has Accepted"
+Description: "It was a rare occasion for Pasarinha to have a moment to simply relax, enjoy his pipe and have a drink of bourbon. With each passing day the amount of documents, requests and notes that landed upon his desk seemed to grow ever larger. But when the letter from Asterion had arrived, he had decided to put it all aside for a day once he'd read its contents: Kása had been formally approved into the Concordat. This news was wonderful. Not only did it secure Kása's position militarily, it also opened wholly new markets for Kásan companies. The letter also invited him for future meetings with the minotaur officials regarding further treaties and miltiary cooperations.
+
+His officer door slammed open with a crash, followed by hearty laughter as Bicoafi entered. "Truly wonderful, Pasarinha! This will be a boon for us all!"
+
+"And how did you catch these news," Pasarinha questioned with a solemn look. He hadn't made an official announcement yet. But the harpy waved his claws and huffed. "My friend, you don't cancell meetings without a reason. Not a hard guess for a bird like me."
+
+ "For once, Bicoafi's boast isn't just sweet words," said Eala, also entering into the room. But she came carrying a gift; a tray with three glasses of sparkling wine. Soon, they all clang glasses together with smiles."
+
+Option A: "To a valuable partnership!"
+
+--------------------------------------------------------------------------------
+EVENT: pasakasa.18 [triggered by pasakasa.17]
+--------------------------------------------------------------------------------
+Title: "Asterion Has Declined"
+Description: "Pasarinha could only stare the letter upon his desk, head hunched and his teeth gnawing the pipe in his mouth. His mood was foul, and it gnawed him deeply. A rejection. This had not been part of his calculations. Asterion had no reason to deny his overtures. None whatsoever. By all estimations both sides would've benefitted from Kása's entry into the Concordat.
+
+So why did they reject them, then?
+
+The clock on his desk rang; he didn't need to look to know he had a meeting to attend. So, Pasarinha stood up and grabbed the letter. As he walked towards the door, he passed by the fireplace in his office. Some embers in it still shone with warmth. The zebra crumbled the letter and tossed it at the coals before leaving. He didn't look back to see the letter catch fire and burn to ashes."
+
+Option A: "What a pity."
+  - add_political_power = -25
+  - add_stability = -0.05

@@ -1,0 +1,61 @@
+================================================================================
+FOCUS: ZES_old_liberator
+================================================================================
+Name: "The Old Liberator"
+Description: "Áltu isn't a soldier, this much is known. She is a passionate poetess and a simple zebra. But there is someone else. One who embodies the ideal of radical abolitionism and the struggle for freedom. A griffon veteran of wars gone by and robbed of his homeland, and she could use his help."
+
+Prerequisites: (ZES_macawian_support OR ZES_our_cause)
+Cost: 3 days
+
+Effects:
+  - triggers: altukasa.1
+
+--------------------------------------------------------------------------------
+EVENT: altukasa.1
+--------------------------------------------------------------------------------
+Title: "The Visionary Madgriff"
+Description (variant 1): "Áltu Kexa had long pondered about what that meeting would look like. In her fight for freedom, she would need allies beyond the usual calls for Macawian help and Jan Brązowy was among such potential allies. But was he capable? She was gambling a lot on such a meeting.
+
+When the griff known as Jan Brązowy entered the room, Áltu's doubts dissipated. She could not take her eyes off him. The griff was tall but made thin by a harsh life. She appreciated the finer details of his person. The mess of his feathers. The calluses on his claws. The dirtiness of his clothes. And yet, the burning determination shining through his tired eyes. To the average onlooker, Jan could pass for a mangy beggar, a very dangerous mangy beggar. But a poet knows to look further and what she had in front of him was a walking tale of legend.
+
+After he sat, she discovered that Jan was a griff of few words. After a small exchange, he bluntly got to the point.
+
+"There are only one reason someone of authority would ask to see me. They want something and it's usually to arrest or kill me. Your guards didn't take my sword so I guess it's a third option. So. What do you want?"
+
+She usually didn't enjoy the most laconic people but there was something about that griff.
+
+"You and I see the world in the same fashion. As a place in which tyrants rule and in which there is a need for creatures with enough courage to cure them of their gout by the proved medicine of execution. Until now, Kása was a place for the mild abolitionist but now that a new era has begun, I need creatures like you to give us an edge. I will get you weapons, supplies, training for your younger recruits. Enough to make the proudest knight of Opinicus sweat. What do you say?"
+
+The griff didn't answer immediately and scratched himself nonchalantly."
+Description (variant 2): "§YBorn§!: 9th May 948 in Ecole
+
+§YBiography§!: 
+
+§YPortrait By§!: Vasily"
+
+Option A: "One thing. What took you so long?"
+  - add_manpower = 23
+  - triggers: jan_brazowy.3
+
+--------------------------------------------------------------------------------
+EVENT: jan_brazowy.3 [triggered by altukasa.1]
+--------------------------------------------------------------------------------
+Title: "Jan Brązowy Joins the Army of Kàsa"
+Description (variant 1): "Today, Jan Brązowy left Gryphus to serve in the Kàsan army. Apparently, the national hero believes that his role in the international struggle for the abolition of slavery and serfdom will be better served among the ranks of the Kàsan military. The news saddened many in the nation but truth be told, they all knew the madgriff wasn't one to be tied down. A griff like him could never stay at peace if he knew that others still needed him to fight the good fight!"
+Description (variant 2): "We have received news from our agents in Kàsa that the First Commander Áltu Kexa has given official shelter to the terrorist Jan Brązowy. From our reports, the new Kàsan leader is just as fanatic and radical as the fugitive. Birds of a feather flock together after all. While we can expect the Kàsan from having to deal with the walking headache that is Brązowy, the news remains alarming. It could mean that Brązowy now has proper support for his plots but it could also mean that Kàsa now has an aggressive agenda against us."
+
+Option A: "Good luck Jan!"
+  - add_political_power = 10
+
+Option B: "Issue a formal complaint. This is outrageous!"
+  - triggers: jan_brazowy.4
+
+Option C: "Say nothing. They'll pay in due time."
+
+--------------------------------------------------------------------------------
+EVENT: jan_brazowy.4 [triggered by jan_brazowy.3]
+--------------------------------------------------------------------------------
+Title: "Gryphus Formally Complains"
+Description: "A message has arrived from Riaportu. The Gryphussian, or rather their oppressors, are demanding that we drop any support to the cause of Jan Brązowy and that we send him back in chains. If their demands are not met, Riaportu warns of an immediate freeze of diplomatic collaboration and further responses. Though at this point, nothing points to a risk of an immediate military response."
+
+Option A: "I wasn't aware we had any diplomatic collaboration."

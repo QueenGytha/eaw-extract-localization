@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: GRW_LUS_fate
+================================================================================
+Name: "Fate Of Lushi"
+Description: "It is time to decide the fate of Lushi. Will they come about to our way of thinking, or must we bring the revolution to their doorstep by force of arms?"
+
+Prerequisites: GRW_LUS_infiltration
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.7
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.7
+--------------------------------------------------------------------------------
+Title: "Fate Of Lushi"
+Description: "We should send an envoy to Lushi, asking for their formal annexation."
+
+Option A: "Make it so!"
+  - triggers: lushi.100
+
+--------------------------------------------------------------------------------
+EVENT: lushi.100 [triggered by griffonwill.7]
+--------------------------------------------------------------------------------
+Title: [lushi.100.t - not found]
+Description: [lushi.100.d - not found]
+
+Option A: [lushi.100.a]
+  - triggers: griffonwill.101
+
+Option B: [lushi.100.b]
+  - triggers: griffonwill.1012
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.101 [triggered by lushi.100]
+--------------------------------------------------------------------------------
+Title: "Lushi Accepts"
+Description: "The Lushi Government has agreed to our proposal and officially resigned, transferring over control of the State to us."
+
+Option A: "Brilliant!"
+  - add_political_power = 10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.1012 [triggered by griffonwill.101]
+--------------------------------------------------------------------------------
+Title: "Lushi Rejects"
+Description: "The Government of Lushi has sent back our envoy, declining our request for integration. Unwilling to even discuss the matter, our envoy has been told that "The very suggestion of such a thing is a grave insult to the Lushi Nation"."
+
+Option A: "Very well, then."
+  - add_political_power = -10

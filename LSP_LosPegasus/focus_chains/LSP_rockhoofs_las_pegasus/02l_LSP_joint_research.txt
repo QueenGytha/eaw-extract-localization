@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: LSP_joint_research
+================================================================================
+Name: "Joint Research Program"
+Description: "Research is best done in groups. One scientist can do quite a bit of work, but having more eyes on a project is best for everyone. Las Pegasus' baron knows enough about technology to know its best done communally."
+
+Prerequisites: LSP_invest_in_SCS
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.90
+
+--------------------------------------------------------------------------------
+EVENT: lsp.90
+--------------------------------------------------------------------------------
+Title: "Science in the City"
+Description: "We have been approached by a delegation of diplomats and scientists from Las Pegasus, our fellow breakaway state here in the south. Now, the city might be a lot smaller than our Confederacy, but Las Pegasus on its own houses a lot of ponies and a lot of wealth. The urbanites seem to need our help and ask for a mutually beneficial research agreement. It might be useful to pool our resources with Las Pegasus, unless we intend to fight our neighbours."
+
+Option A: "Sounds reasonable."
+  - add_ideas = LSP_research_pact_idea
+  - Grants Idea: "Las Pegasusian - appleloosan Research Cooperation"
+  - triggers: lsp.91
+
+Option B: "No way!"
+  - triggers: lsp.92
+
+--------------------------------------------------------------------------------
+EVENT: lsp.91 [triggered by lsp.90]
+--------------------------------------------------------------------------------
+Title: "Research Agreement Approved"
+Description: "[From.GetName] has approved of our proposed research agreement. Scientists will be comparing notes and helping each other from now on, which should help propel our technology forwards."
+
+Option A: "Wonderful!"
+  - add_ideas = LSP_research_pact_idea
+  - Grants Idea: "Las Pegasusian - appleloosan Research Cooperation"
+
+--------------------------------------------------------------------------------
+EVENT: lsp.92 [triggered by lsp.91]
+--------------------------------------------------------------------------------
+Title: "Research Agreement Denied"
+Description: "[From.GetNameDefCap] has rejected our proposed research agreement. We'll have to rely on our own scientists to give us the technology we need in the future."
+
+Option A: "Drat."

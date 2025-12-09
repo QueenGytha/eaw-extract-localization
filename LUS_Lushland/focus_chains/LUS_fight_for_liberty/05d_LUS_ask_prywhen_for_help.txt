@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: LUS_ask_prywhen_for_help
+================================================================================
+Name: "Prywhen's Assistance"
+Description: "Prywhen has long supported a peasant revolt, surely they'd be able to help guide and direct us, and make us our own nation too?"
+
+Prerequisites: LUS_what_are_we_doing_now
+Cost: 10 days
+
+Effects:
+  - triggers: lushi_peasants.3
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.3
+--------------------------------------------------------------------------------
+Title: "Lushian Peasants Ask for Help"
+Description: "The peasant revolt in Lushi was successful, however the newly formed government cannot control the armed mob that was once the revolutionary army. The peasants need political and economic education. Should we help our comrades?"
+
+Option A: "Of course."
+  - triggers: lushi_peasants.4
+
+Option B: "It is not our concern."
+  - triggers: lushi_peasants.5
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.4 [triggered by lushi_peasants.3]
+--------------------------------------------------------------------------------
+Title: "Prywhen Establishes Our Government"
+Description: "After our attempts to do it ourselves failed, the remnants of our government approached Prywhen, begging them to assist us in setting up a government proper. Good news, it accepts."
+
+Option A: "The start of a solution."
+  - set_country_flag = LUS_lushi_republic
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.5 [triggered by lushi_peasants.4]
+--------------------------------------------------------------------------------
+Title: "Prywhen Refuses to help"
+Description: "After our attempts to do it ourselves failed, the remnants of our government approached Prywhen, begging them to assist us in setting up a government proper. Unfortunately, they've declined, flipped us the proverbial bird, and told us 'Good luck, buttercup.'"
+
+Option A: "Well, what do we do now?"
+  - add_political_power = -20

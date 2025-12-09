@@ -1,0 +1,106 @@
+================================================================================
+EVENT CHAIN: katerin.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_startup_countries_on_actions.txt
+
+Events in chain: katerin.1, katerin.18, katerin.19, katerin.16, katerin.20
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: katerin.1
+--------------------------------------------------------------------------------
+Title: "Princess Diellza's New Year Ball."
+Description: "At the end of the year, in the final days of December, Princess Diellza Von Katerinburg called for a grand ball to be held in Katerinburg. However she was not impressed with the amenities of the Halls that had already existed. In response she had numerous Griffons pulled from across the Principality to tear down the oldest of them and construct a new grand hall. However, with little time to plan and complete the project, the concept had to be based on designs made years ago. While the laborers were worked for every single day with no rest until it was completed, lest the Principality face the wrath of Princess Diellza. By the end of it, numerous workers had vanished, been executed, or simply worked to death, but the Princess had her Ball."
+
+Option A: "Don't lose your head on the dancefloor!"
+  - add_political_power = -50
+  - add_manpower = -1500
+  - add_manpower = -1500
+  - add_manpower = -3000
+  - triggers: katerin.18
+
+--------------------------------------------------------------------------------
+EVENT: katerin.18 [triggered by katerin.1]
+--------------------------------------------------------------------------------
+Title: "Dinner with Glitterhoof"
+Description: "Princess Diellza had been working hard the last few days, managing the principality was no easy task after all, and she had decided to take a day off from her duties to enjoy with her paramour Glitterhoof. The dining hall in the palace had been reserved for this occasion, and she had made sure to select only the very best delicacies for Glitterhoof. And with the preparations for the dinner complete, the time had come for her date with Glitterhoof to begin.
+
+The hall itself was decorated in the most lavish manner possible, with colored banners adorning the walls, and portraits of Diellza's honored ancestors watching over the dining table. The appetizers of tonight's meal already adorned the table, as the palace's cooks had, on Diellza's orders, spared no expense in preparing for tonight's feast. The princess entered the dining hall, clothed in one of her more ostentatious dresses, and took her seat at the end of the table.
+
+As she took her seat, she spotted Glitterhoof on the opposite end of the table. The skull was freshly polished for the occasion, and even had a rather expensive looking hat on. The princess started eating her meal and quickly decided to strike up a conversation with her date. "So how are you enjoying the feast Glitterhoof, I trust that everything is to your satisfaction?"
+
+The Skull wasn't very talkative.
+
+The lack of a reply from Glitterhoof did little to deter the Princess, who cheerfully continued to speak. "Oh my, I can see that you haven't even touched your portion of the meal, Don't worry dear, I'll make sure that the cooks are suitably punished for serving food that is so antithetical to your tastes."
+
+The rest of the date went in much the same way, with the Princess having a seemingly infinite capacity to talk to the skull. The palace guard could do little but watch, and quietly inform the cooks that they best make themselves disappear before the meal is over."
+
+Option A: "Is this really the best use of her time?"
+  - triggers: katerin.19
+
+--------------------------------------------------------------------------------
+EVENT: katerin.19 [triggered by katerin.18]
+--------------------------------------------------------------------------------
+Title: "A Duet with Glitterhoof"
+Description: "The invitations sent out for the ball had been at very short notice, but all the same the vast majority of the nobility had turned up. There were few safe reasons to ignore the princess, after all. Yet, at first it seemed that they were blessed with an evening of relative normality. The food was as lavish as it ever had been, the entertainment fine indeed and even Diellza seeming to be in one of her good moods, even if she had that skull close by at all times.
+
+As the evening's entertainment was mentioned some of them noticed that Diellza had departed, and no one thought too much about it at first. As it turned out though, the entertainment was provided by the princess. Stepping onto the stage, she began to sing, accompanied by the string quartet next to the stage. She had a fine enough voice, few would question that, but the piece she sang was a duet and they saw no one else up on the stage with her. Unless one counted the skull of course, but surely she could not...
+
+Oh Boreas...
+
+As it turned out, she could. As Diellza's part ended she turned to look to her skull, holding it aloft to the crowd as silence settled over the entire hall except for the accompanying music that played through the second verse, with Diellza picking up at the third. If she was aware of the fact that she was performing in front of a mortified crowd of nobles that only wanted to sink through the floor and disappear she didn't show it, only carrying on through all eighteen of the verses."
+
+Option A: "Please just let it end..."
+  - add_stability = -0.05
+  - triggers: katerin.16
+  - triggers: katerin.20
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: katerin.16 [triggered by katerin.16]
+--------------------------------------------------------------------------------
+Title: "The Alchemist returns to the Princess"
+Description: "Princess Diellza held court every single day to hear the pleas of her subjects, on paper that is. In reality the Princess' court, in the rare few days she decides to show up to it, is a strange and unnerving proceeding. Most of the nobles avoid making anything more than a token appearance at them, as any slight interaction with the Princess has the potential for a lethal result. There seems to be no rhyme or reason to her actions, and asking her to judge on anything was to invite disaster. To take a recent example, a griffon who had lost all of his belongings to bandits was sentenced to prison for not having protected his own property.
+
+Only the truly desperate approached the mad princess when she presided over court, which made it all the stranger when a griffon fitting none of those descriptors approached her openly. The potion salesgriff hailed from Yale, and had operated within Katerin for a time many decades ago as the court alchemist for the Princess' father. The aged griffon carried with him a suitcase, and contained within were three vials which he hoped would, at the very least, soothe the princess for a while.
+
+The alchemist proceeded to present the vials to the princess, and he made it clear to her that only one could be chosen, as mixing potions rarely had good results. Firstly, there was the vial that came from the north. It had the most brilliant aquamarine color the court had ever seen, and even still as the liquid was within the vial, strange patterns seemed to appear within the fluid if one looked at it long enough. 
+
+The next vial came from the south, concocted within the alchemist's laboratory within Angriver. The dark green liquid within seemed to move on its own, swirling around within the vial even when no outside force was acting upon it. The vial itself was hot to the touch, and it was clear that the liquid within was far from dormant, although the alchemist assured that it was safe to drink.
+
+Lastly, there was the vial that hailed from the west. Unlike the others, the liquid within this vial seemed completely inert. It was completely clear, colorless and lacked any odor to speak of as well. No matter how long the vial was studied by the nobles, it seemed no different than normal drinking water. Perhaps that is what made it the most frightening of all the liquids to some. After all the liquids had been presented, the time had come for the Princess to choose which one she would drink."
+
+Option A: "The Vial from the North"
+  - add_timed_idea
+  - Grants Idea: "The Northern Medicine"
+    Description: "It tasted bitter, and now the Princess feels ill..."
+
+Option B: "The Vial from the South"
+  - add_timed_idea
+  - Grants Idea: "The Southern Medicine"
+    Description: "It tasted like rosemary, and now the Princess' mind is clearer than usual."
+
+Option C: "The Vial from the West"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: katerin.20 [triggered by katerin.19]
+--------------------------------------------------------------------------------
+Title: "A trip to the Katerinburg Library"
+Description: "The princess had been sitting in the library for most of the day, devouring books as she was wont to do in her more peaceful moments. It had turned into a ritual for the castle, a few hours of guaranteed peace as their capricious ruler was off invested in the books of distant lands or strange mysteries that could absorb her so. Today, this peace was shattered though as Diellza came striding out of the library and summoning the guards, ordering them to bring "everyone" to the library "to enjoy it as well".
+
+The pattern was all too familiar: the princess had gotten an idea and wanted it executed. Unless you wanted to be the one executed, you obeyed, and soon hundreds, indeed thousands, of griffons all around Katerinburg were marched from their homes into the great library. There they were told to "read" the books by armed guards.
+
+Diellza, standing on the second floor, oversaw the entire crazed affair, randomly pointing out griffons who seemed insufficiently overjoyed by her gesture of kindness and ordering them whipped. In the end, the few literate commoners around hurried to grab the nearest book, forming impromptu reading circles, with others clustering around them to listen, hoping that they could satisfy their insane ruler."
+
+Option A: ""Isn't reading fun everyone? Everyone should do this!""

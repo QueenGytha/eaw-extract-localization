@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: FEZ_ally_republic
+================================================================================
+Name: "The Republican Cause"
+Description: "[FAT.GetLeader] is a staunch supporter of democracy and justice, having fought for years against tyranny and malefactors, and is the natural choice for our protector. Surely, when he sees how upright our society is, he'll accept our request for protection? We certainly hope so."
+
+Prerequisites: FEZ_war_with_evil
+Cost: 8 days
+
+Effects:
+  - triggers: fezera.31
+
+--------------------------------------------------------------------------------
+EVENT: fezera.31
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Desires Protection"
+Description: "Few have paid attention to the city-state of Fezera, for it was merely a seedy town past its glory days, desperately trying to eek out an edge against the merciless merchants of Skyfall. The stories of the policegriffs who have rooted out corruption from both the underbelly and the heights of the society has not gone unnoticed by our local newspapers, but nogriff expected them to take their crime fighting spree to Skyfall itself! Even more surprisingly, these upstanding griffons have not exacted any cruelties upon the local population, merely seeking out criminals. Now that they have solidified control over the western trade cities, [FEZ.GetLeader] has humbly requested our protection against the greater malcontents in the world, trusting us to act in the spirit of harmony."
+
+Option A: "Such righteousness is rare these days. We will oblige."
+  - triggers: fezera.38
+
+Option B: "We do not feel comfortable taking a risk."
+  - set_country_flag = FEZ_fat_rejects_cops
+  - triggers: fezera.39
+
+--------------------------------------------------------------------------------
+EVENT: fezera.38 [triggered by fezera.31]
+--------------------------------------------------------------------------------
+Title: "Fezera Gazette - 
+[FAT.GetLeader] Pledges To Protect [FEZ.GetName]!"
+Description: "Our illustrious leaders had a grand announcement for the citizens of Fezera - weeks of negotiations between [FEZ.GetLeader] and the Cloudbury representative have resulted in a successful conclusion. Our reporters were present at the press conference held by [FEZ.GetLeader] and the leader of the Republican diplomatic mission. The Fezera Gazette has transcribed their statements:
+
+[FEZ.GetLeader]: "[FAT.GetLeader] is a just and kind griffon who has recognised our devotion to the letter and spirit of the law. Our citizens shall stand together against any aggressors, and we have already agreed on our first mutual military exercises. Criminals shall never more seep into our fair society, I can assure you."
+
+The Republican representative had this to say to our inquiries about the alliance details: "The Fezzerians have proven themselves time and again to be righteous and dependable griffons. They have brought their society back from the abyss, put an end to the Skyfall monopoly and much more I couldn't fit in the short time we have. Any nation who follows the Republican Three Principles can count on [FAT.GetLeader] as their friend and ally against the tyrants of this world."
+
+We were unable to obtain any information on whether the Republicans would demand some sort of compensation for their protection. Despite the magical weather forecast predicting rainfall for the west coast in the following week, this is truly a sign of hope for the people of Fezera."
+
+Option A: "If anygriff can protect us, it's [FAT.GetLeader]."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: fezera.39 [triggered by fezera.38]
+--------------------------------------------------------------------------------
+Title: "[FAT.GetName] Has No Interest In Us"
+Description: "[FAT.GetLeader] was very sympathetic to our plea, but he could not fulfill our request. Our nation will have to stand alone against the villains of this world, for better or for worse."
+
+Option A: "We expected better."

@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.13
+
+TRIGGERED BY:
+  [EVENT] war_justification.13
+
+Events in chain: war_justification.13, war_justification.213
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.13
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Calls for War Against [From.GetName]"
+Description: "'Although we may be a peaceful people, our nature alone does not determine the course we must take in history. This is a time of war. For too long, the [From.GetAdjective] have possessed the means that we need to make it through the trials we may face, and it's apparent that they will not part with them peacefully. Despite our best efforts to build a modern state, some matters can only be settled through the old trials of battle.'
+
+[Root.GetLeader]'s hostile rhetoric towards [From.GetName] has gone to great lengths to justify an invasion. Some portion of the population support this course, but the decision lies in the lands of our leader."
+
+Option A: "It may be a difficult decision, but we must stand behind it."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.213
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.213 [triggered by war_justification.13]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Calls for War Against [Root.GetName]"
+Description: "'Although we may be a peaceful people, our nature alone does not determine the course we must take in history. This is a time of war. For too long, the [Root.GetAdjective] have possessed the means that we need to make it through the trials we may face, and it's apparent that they will not part with them peacefully. Despite our best efforts to build a modern state, some matters can only be settled through the old trials of battle.'
+
+In a recent speech to the [From.GetAdjective] people the hostile rhetoric towards [Root.GetName] has intensified and [From.GetLeader] has gone to great lengths to justify an invasion. Some portion of the population support this course, but the decision lies in the lands of their leader."
+
+Option A: "They will regret making us their enemy."

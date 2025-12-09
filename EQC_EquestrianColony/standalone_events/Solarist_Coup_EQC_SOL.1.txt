@@ -1,0 +1,47 @@
+================================================================================
+EVENT CHAIN: EQC_SOL.1
+
+TRIGGERED BY:
+  [EVENT] EQC_SOL.1
+  [EVENT] solarempire.6
+
+Events in chain: EQC_SOL.1, equestria.160
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: EQC_SOL.1
+--------------------------------------------------------------------------------
+Title: "Solarist Coup"
+Description: "Following recent developments in Equestria, several groups within our military and society have started to sympathise with the new rule of "Daybreaker". Our intelligence suggests that a large group of officers, lead by General Candy Garden, is planning to overthrow our government in a coup d'état. It appears we're running out of time. The fate of New Mareland could very well depend on our choice of action."
+
+Option A: "Plotters are found hours before the coup!"
+  - add_political_power = 50
+  - add_manpower = -500
+  - add_timed_idea
+  - Grants Idea: "Failed Coup"
+    Description: "The plotters' failed attempt at subverting the order in New Mareland is having a profound effect on the state. Governor General Jet Set is in process of removing anypony found to have been working with them."
+
+Option B: "Military arrests the Congress in a bloodless coup!"
+  - add_political_power = -150
+  - add_stability = -0.15
+  - set_country_flag = EQC_solar_coup
+  - set_country_flag = supported_SOL
+  - clr_country_flag = supported_EQS
+  - kill_country_leader
+  - triggers: equestria.160
+
+Option C: "Side with Solarists."
+  - add_stability = -0.1
+  - set_country_flag = EQC_solar_coup
+  - set_country_flag = supported_SOL
+  - clr_country_flag = supported_EQS
+  - start_civil_war
+  - start_civil_war
+
+Option D: "Side with Loyalists."
+  - add_stability = -0.1
+  - set_country_flag = EQC_solar_coup
+  - set_country_flag = supported_SOL
+  - clr_country_flag = supported_EQS
+  - start_civil_war
+  - start_civil_war

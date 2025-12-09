@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: YAK_get_stalliongradian_advisors
+================================================================================
+Name: "Stalliongradian Civilian Aid"
+Description: "Stalliongrad ponies smart! They have big gray buildings with smoke coming out that make stuff. They can help yaks make stuff too, and outsmart dumb clans! Yaks need Stalliongrad's smartest ponies. Maybe they help us if yaks ask nicely?"
+
+Prerequisites: YAK_request_stalliongradian_aid
+Cost: 8 days
+
+Effects:
+  - triggers: newyaks.11
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.11
+--------------------------------------------------------------------------------
+Title: "Yakyakistan Requests Civilian Aid"
+Description: "Winter Frost shuffled some paperwork aside and turned her attention to the yak in the room. With a civil war in Yakyakistan looming, their visits were becoming a common occurrence.
+
+"Ok, let's see here. Prince Rutherford, not content with asking us for military aid, is now requesting technical experts to build up Yakyakistan's nascent industries. And I suppose you're going to quote me some theory to explain why granting this isn't completely asinine?"
+
+The yak gave a sheepish grin. "Well, yaks mostly need industry help to win civil war, but it good for communist reasons too. As yak industry expands, will need more yak workers. These workers, called industrial proletariat, will lead future socialist revolution! And with Stalliongrad ponies help, yaks can raise class consciousness of workers very fast."
+
+Winter smirked. "Not a bad argument, but this isn't exactly an open and shut case. I'll call the committee to a vote.""
+
+Option A: "We can spare some bureaucrats and engineers."
+  - add_political_power = 50
+  - triggers: newyaks.12
+
+Option B: "Our resources are better used elsewhere."
+  - triggers: newyaks.13
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.12 [triggered by newyaks.11]
+--------------------------------------------------------------------------------
+Title: "The Spectre of Communism"
+Description: "Thyra watched with glee as another plane came in from Stalliongrad. As it landed she busied herself directing the new arrivals to their destinations: bureaucrats to the government hut, engineers to the factories, etc.
+
+With every passing day more ponies from Stalliongrad arrived, and every day they introduced new technologies and forms of administration to Yakyakistan. Thyra had dreamed of dragging her country into modernity for a long time, kicking and screaming if necessary. She was glad her old comrades were willing to help speed up that process.
+
+On the far end of the dirt runway, Prince Rutherford looked on in mounting horror. Every day the communist plague spread further, infecting yaks throughout his government and military. He knew that Thyra and Stalliongrad were planning to overthrow him when the war was over. Once he thought their challenge would be easy to crush, but now he wasn't so sure."
+
+Option A: "Give them an inch, they'll take a mile."
+  - set_country_flag = YAK_stg_advisors
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.13 [triggered by newyaks.12]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Refuses"
+Description: "Stalliongrad's reply to the yak request for aid was brief: "In light of the limited resources at our disposal, and the reactionary nature of Prince Rutherford's government, we are unwilling to send political and technical advisors to Yakyakistan at this time."
+
+"Prince knew communist ponies cannot be trusted!" Rutherford said, grinning, "Yaks not need their help! Yaks modernize all on our own."
+
+On the other side of the room Thyra made a face. Her comrades had really let her down this time. She wanted nothing more than to drag Yakyakistan into modernity, but her plans relied on help from a modern industrial state. Without that everything was going to be much harder."
+
+Option A: "Why did we bother asking?"

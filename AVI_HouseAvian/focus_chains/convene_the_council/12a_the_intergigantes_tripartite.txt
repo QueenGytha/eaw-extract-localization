@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: the_intergigantes_tripartite
+================================================================================
+Name: "The Intergigantes Tripartite"
+Description: "With no further bad blood blocking the way, House Avian can finally set about to uniting the House Realms with an alliance that shall last forever or until the last griffon of the realms breathes their last. May our friendship last for decades!"
+
+Prerequisites: treaty_of_friendship
+Cost: 5 days
+
+Effects:
+  - triggers: avian.2
+
+--------------------------------------------------------------------------------
+EVENT: avian.2
+--------------------------------------------------------------------------------
+Title: "Forming the Intergigantes"
+Description: "Here, today, we proclaim the Intergigantes Tripartite, While we have yet to send a formal invitation to Erie and Eyrie, the creation alone should be enough to turn beaks towards us. They know we are becoming a regional power. "
+
+Option A: "A great day for Avian"
+  - triggers: avian.1
+
+--------------------------------------------------------------------------------
+EVENT: avian.1 [triggered by avian.2]
+--------------------------------------------------------------------------------
+Title: "Joining the Tripartite"
+Description: "House Avian has sent us an interesting message regarding mutual defense; uniting together into a more united power bloc to defend against outside aggression. This 'Tripartite', as they call it, would place us in a threeway bilateral military pact, both for offensive, and defensive measures."
+
+Option A: "We will stand together"
+  - triggers: avian.3
+
+Option B: "We stand alone "
+  - add_political_power = -200
+  - triggers: avian.4
+
+--------------------------------------------------------------------------------
+EVENT: avian.3 [triggered by avian.1]
+--------------------------------------------------------------------------------
+Title: "An Ally joins the Tripartite"
+Description: "[From.GetName] has officially joined the Tripartite! With their acceptance, we all grow stronger together!"
+
+Option A: "Excellent"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: avian.4 [triggered by avian.3]
+--------------------------------------------------------------------------------
+Title: "Our Offer Refused"
+Description: "[From.GetName] has decided to refuse the invitation to the Tripartite, and they have deigned to not share their reason with us"
+
+Option A: "Why would they refused?"
+  - add_political_power = -50

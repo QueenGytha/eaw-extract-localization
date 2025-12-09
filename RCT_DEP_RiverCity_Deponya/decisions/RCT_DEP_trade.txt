@@ -1,0 +1,55 @@
+================================================================================
+DECISION: RCT_DEP_trade
+================================================================================
+Name: "The Olde Country"
+Description: "On first glance, it might seem that poor, backwards Deponya has nothing to offer us. While it is true that they lag behind us technologically, the country is also home to many shrewd businessponies, whose family lines have groomed and perfected the art of the deal. If we approach them nicely, they should be willing to offer us the services of one such pony to advise our government."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - rivercity.37
+  - rivercity.39
+  - rivercity.38
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.37
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Asks For Our Advice"
+Description: "[From.GetName], lagging in the arts of business, have requested the support of one of our specialists in continuing to develop their trade and industry."
+
+Option A: "It's about time someone acknowledged our worth."
+  - add_ideas = RCT_accept
+  - set_country_flag = RCT_dep_aid
+  - Grants Idea: "Aid From Deponya"
+  - triggers: rivercity.39
+
+Option B: "Something for nothing? No."
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."
+

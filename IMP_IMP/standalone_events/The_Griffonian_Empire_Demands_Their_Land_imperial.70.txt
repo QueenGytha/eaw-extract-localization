@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: imperial.70
+
+TRIGGERED BY:
+  [DECISION] GRI_diplomacy "Imperial Diplomacy"
+           from: GRI_decisions.txt
+  [DECISION] GRI_demand_land "Demand our rightful land from [From.GetName]"
+           from: GRI_decisions.txt
+  [DECISION] FROM FROM
+           from: GRI_decisions.txt
+
+Events in chain: imperial.70, imperial.71, imperial.72
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.70
+--------------------------------------------------------------------------------
+Title: "The Griffonian Empire Demands Their Land"
+Description: "The Griffonian Empire is a re-emerging force in the world, and securing an alliance with them was no doubt a good idea. But, as is common with empires, they do have a tendency to claim a lot of territories they have no direct control over. The Empire has formally requested that we transfer control of territories they deem to be theirs over to them. While the loss of this territory is not the most optimal situation, the risk of angering the Empire might outweigh the loss, what will our response be?"
+
+Option A: "Transfer the lands over to the Empire, we can ill afford to anger them."
+  - clr_country_flag = GRI_demand_awaits_response
+  - triggers: imperial.71
+
+Option B: "We cannot bow to such a ridiculous demand."
+  - clr_country_flag = GRI_demand_awaits_response
+  - create_wargoal
+  - triggers: imperial.72
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.71 [triggered by imperial.70]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts Our Demands"
+Description: "Fantastic news! Our wise [From.GetAdjective] allies have seen that our claims to the lands they hold are truly just, and as such have agreed to transfer control of them over to us. This is a great day for all griffons, as the Empire takes one more step towards unification."
+
+Option A: "Great!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.72 [triggered by imperial.70]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses Our Demands"
+Description: "Our "allies" in [From.GetName] have proven themselves unwilling to recognize our rightful dominion over the lands they hold, and have denied our request of a territorial transfer. Is it truly right to call them our allies if they deny us this request?"
+
+Option A: "No, they are not our allies anymore. They are our enemies."
+  - create_wargoal

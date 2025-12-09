@@ -1,0 +1,74 @@
+================================================================================
+EVENT CHAIN: socrep_grif.98
+
+TRIGGERED BY:
+  [DECISION] SRS_political_discussion "@SRS The United Socialist Revolutionary Front @SRS "
+           from: SRS_decisions.txt
+  [DECISION] SRS_union_with_neighbouring_commie_country "Propose Union With:\nThe §Y[From.GetName]§!"
+           from: SRS_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: SRS_decisions.txt
+  [DECISION] FROM FROM
+           from: SRS_decisions.txt
+
+Events in chain: socrep_grif.98, socrep_grif.99, socrep_grif.100, socrep_grif.101
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.98
+--------------------------------------------------------------------------------
+Title: "The [From.GetName] Proposes Union"
+Description: "Our allies in the socialist cause of the [From.GetName] have proposed a union between our two peoples, so that we may both flourish together, pooling our resources, griffonpower, and expertise together in a union that epitomises the concept of socialist solidarity.
+
+Their proposal is not to be taken lightly, though. Should we agree, we will become a lesser partner in such a Union, where the [From.GetName] will have control over our resources and military, and much more besides. By agreeing to the union, we will thus be giving up our soverignty over the [Root.GetName]. The leadership as well as the people are divided over how to respond to such a request."
+
+Option A: "Socialists have to stick together."
+  - triggers: socrep_grif.99
+
+Option B: "We will not be their puppets."
+  - triggers: socrep_grif.100
+
+Option C: "Can we think about this some more?"
+  - triggers: socrep_grif.98
+  - triggers: socrep_grif.101
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.99 [triggered by socrep_grif.98]
+--------------------------------------------------------------------------------
+Title: "Our Proposal Accepted"
+Description: "Our friends in the [From.GetName] have accepted our proposal for a Union between our peoples. Together we shall strive towards the full realisation of socialism in Griffonia."
+
+Option A: "They are our Comrades and Kin."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.100 [triggered by socrep_grif.98]
+--------------------------------------------------------------------------------
+Title: "Our Proposal Refused"
+Description: "The leadership of the [From.GetName] has refused our proposal for a Union. One of the reasons for their decision that stands out most prominently was that such a Union would result is a gross loss of autonomy for the people of the [From.GetName], which they found unacceptable. Most of the General Congress considers this an understandable and wholly logical line of reasoning."
+
+Option A: "Unfortunate, but ultimately understandable."
+  - add_political_power = -50
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.101 [triggered by socrep_grif.98]
+--------------------------------------------------------------------------------
+Title: "Our Proposal Delayed"
+Description: "The diplomats of the [From.GetName] have asked for two weeks' time to consider our proposal. After all, accepting the proposed Union between our two peoples, with all the drastic changes that entail, is no small matter."
+
+Option A: "We eagerly await their response."

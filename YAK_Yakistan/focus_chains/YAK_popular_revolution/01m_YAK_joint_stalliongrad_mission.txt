@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: YAK_joint_stalliongrad_mission
+================================================================================
+Name: "Smash Griffons Together with Stalliongrad"
+Description: "Griffons are doing bad things! We not want to ask them anyway. Instead, we work with Stalliongrad ponies who are also angry about bad griffon things. We take our land, they get rest! Deal is good!"
+
+Prerequisites: YAK_destroy_poverty AND YAK_smash_reactionaries
+Cost: 7 days
+
+Effects:
+  - create_wargoal
+  - triggers: newyaks.25
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.25
+--------------------------------------------------------------------------------
+Title: "Yakyakistan Proposes Simultaneous Invasion of Nova Griffonia"
+Description: "The yaks have sent a proposal that we join together and fight back the griffons, which is a pretty interesting idea. Their only request in this matter would be the lands that used to belong to them, which are pretty poor lands for us to begin with. The question becomes if we can trust the yaks to honour their word, and also not look to taking more than their requested share in the future."
+
+Option A: "Sounds like a deal."
+  - triggers: newyaks.253
+
+Option B: "We're not working with you."
+  - triggers: newyaks.252
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.253 [triggered by newyaks.25]
+--------------------------------------------------------------------------------
+Title: "Ponies Agree! SMASH time!"
+Description: "Talky pony came and said they want to join smashing catbirds, hooray! This surely mean catbirds get smashed into ground, and yaks get yak lands back from stupid pretty catbirds, haha! Smash time now!"
+
+Option A: "Yaks and ponies smash pretty catbirds together!"
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.252 [triggered by newyaks.253]
+--------------------------------------------------------------------------------
+Title: "Ponies Refuse"
+Description: "Stupid ponies not want to join yaks and smash catbirds. Stupid ponies say a lot of things that yaks not really care about, but yaks know that yaks need to smash without ponies. Stupid ponies."
+
+Option A: "Yaks smash pretty catbirds!"
+  - create_wargoal

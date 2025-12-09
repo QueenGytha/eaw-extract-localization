@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: MAN_beginning_2_1
+================================================================================
+Name: "Negotiate the Love Tax"
+Description: "It's simple, really. Changelings need love to survive. Ponies make love just, like, automatically. Ponies also don't want the Protectorate to bother them much. Think of your day-per-month as a kind of donation. But maintaining the strict quotas for Love imposed on us from Vesalipolis takes up a lot of our ponypower and resources, so Lilac will get Queen Chrysalis to revamp the taxation system."
+
+Prerequisites: MAN_beginning_2_0 AND MAN_beginning_2h AND MAN_beginning_2i
+Cost: 2 days
+
+Effects:
+  - set_country_flag = MAN_has_negotiated_the_love_tax_with_chrysalis
+  - triggers: MAN_ELF.28
+  - triggers: MAN_ELF.28
+  - triggers: MAN_ELF_new.7701
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.28
+--------------------------------------------------------------------------------
+Title: "Chrysalis, I've Come to Bargain"
+Description: "The Love Tax is the new Changeling Queendom's most necessary institution, and also its most troublesome. Chrysalis forged her nation into a teeming mass bent on conquest, and the consequences of those years are far reaching. The Love needed to sustain her hordes may prove to not be as sustainable as either the Queen or Lilac would now like.
+Protectress Lilac of Manehattan visits Vesalipolis requesting a change to the Queen's mandated tax. The process of acquiring it not only drains the populace, but with her limited personnel it has become prohibitively inefficient.
+Certain risks come with this approach. Chrysalis is famously challenging of any of those who question her judgement, and she had personally approved of the tax. Lilac would do well to tread carefully.
+Or maybe not. The Protectress has decided to go into this meeting with a new philosophy - that she shall win the day through sheer confidence or die trying.
+Chrysalis, acutely aware of how much her new realm needs a steady supply of Love to prosper, nevertheless hears her governor out. Whether she will agree to some new arrangement for Manehattan is not yet decided."
+
+Option A: "Here goes..."
+  - triggers: MAN_ELF.29
+
+Option B: "We'll hear Lilac out."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.29 [triggered by MAN_ELF.28]
+--------------------------------------------------------------------------------
+Title: "New Love Quotas for Manehattan"
+Description: "[This.GetNewspaperHeader]Breaking news out of Vesalipolis today where the Lady Protectress of the Manehattan made a speech on the steps of the Royal Palace - an honour usually reserved for Queen Chrysalis alone. Befitting the unexpected subversion of conventional decorum was the revelatory announcement that the Protectress had successfully gone toe to toe in negotiations with the Queen, putting a new system put in place for the [MAN.GetName]'s provision of the tributary Love Tax.
+While she was speaking, Royal Guards exited the palace from behind her, and many suspected her time was through. But instead, the military ensign of the Ost-Kommando was raised directly beside the Royal standard, if a bit lower. Lady Lilac remarked on the benefits in efficiency and profitability created by this new arrangement."
+
+Option A: "The New System will benefit us both."
+  - add_ideas = MAN_not_pay_love_tax
+  - remove_ideas = MAN_the_love_tax_MAN_debuffs
+  - remove_ideas = MAN_the_love_tax_MAN_debuffs
+  - remove_ideas = MAN_the_love_tax_CHN_buffs
+  - Grants Idea: "§RUnfulfilled Love Tax Quotas§!"
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.28
+--------------------------------------------------------------------------------
+Title: "Chrysalis, I've Come to Bargain"
+Description: "The Love Tax is the new Changeling Queendom's most necessary institution, and also its most troublesome. Chrysalis forged her nation into a teeming mass bent on conquest, and the consequences of those years are far reaching. The Love needed to sustain her hordes may prove to not be as sustainable as either the Queen or Lilac would now like.\nProtectress Lilac of Manehattan visits Vesalipolis requesting a change to the Queen's mandated tax. The process of acquiring it not only drains the populace, but with her limited personnel it has become prohibitively inefficient.\nCertain risks come with this approach. Chrysalis is famously challenging of any of those who question her judgement, and she had personally approved of the tax. Lilac would do well to tread carefully.\nOr maybe not. The Protectress has decided to go into this meeting with a new philosophy - that she shall win the day through sheer confidence or die trying.\nChrysalis, acutely aware of how much her new realm needs a steady supply of Love to prosper, nevertheless hears her governor out. Whether she will agree to some new arrangement for Manehattan is not yet decided."
+
+Option A: "Here goes..."
+  - triggers: MAN_ELF.29
+
+Option B: "We'll hear Lilac out."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.29 [triggered by MAN_ELF.28]
+--------------------------------------------------------------------------------
+Title: "New Love Quotas for Manehattan"
+Description: "[This.GetNewspaperHeader]Breaking news out of Vesalipolis today where the Lady Protectress of the Manehattan made a speech on the steps of the Royal Palace - an honour usually reserved for Queen Chrysalis alone. Befitting the unexpected subversion of conventional decorum was the revelatory announcement that the Protectress had successfully gone toe to toe in negotiations with the Queen, putting a new system put in place for the [MAN.GetName]'s provision of the tributary Love Tax.\nWhile she was speaking, Royal Guards exited the palace from behind her, and many suspected her time was through. But instead, the military ensign of the Ost-Kommando was raised directly beside the Royal standard, if a bit lower. Lady Lilac remarked on the benefits in efficiency and profitability created by this new arrangement."
+
+Option A: "The New System will benefit us both."
+  - add_ideas = MAN_not_pay_love_tax
+  - remove_ideas = MAN_the_love_tax_MAN_debuffs
+  - remove_ideas = MAN_the_love_tax_MAN_debuffs
+  - remove_ideas = MAN_the_love_tax_CHN_buffs
+  - Grants Idea: "§RUnfulfilled Love Tax Quotas§!"

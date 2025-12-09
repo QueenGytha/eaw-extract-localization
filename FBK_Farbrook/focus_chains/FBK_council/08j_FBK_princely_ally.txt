@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: FBK_princely_ally
+================================================================================
+Name: "Visit To Jezeragrad"
+Description: "While most Riverponies are soft and weak, Prince Heavenly Snow of Lake City is a different kind of pony. He truly understands what it means to be strong! He would make a useful ally in our quest for National Glory. Even if he were not, the fact remains that he has guns, and we need guns."
+
+Prerequisites: FBK_schooling_for_service AND FBK_griffon_tactics
+Cost: 8 days
+
+Effects:
+  - add_political_power = 100
+  - set_country_flag = FBK_waiting
+  - triggers: FBK.4
+
+--------------------------------------------------------------------------------
+EVENT: FBK.4
+--------------------------------------------------------------------------------
+Title: "A Request From The North"
+Description: "A messenger came from the frigid North today. He claimed to speak on behalf of Hermane Gering, Chieftain of the hillponies of Farbrook. Chieftain Gering has expressed his admiration for our governance and military might, and has offered gifts of silver, gold, and rare furs to the Prince. He formally requests military aid, for weapons of good make are hard to come by in his part of the world, and he sees that we have the kind of vision that is so lacking in most River Ponies. He has also made amicable conversation with the Prince in private, discussing the possibility of an alliance between our two nations in future."
+
+Option A: "The hillponies are our natural allies!"
+  - triggers: FBK.8
+
+Option B: "We do not need the aid of savages."
+  - triggers: FBK.9
+
+--------------------------------------------------------------------------------
+EVENT: FBK.8 [triggered by FBK.4]
+--------------------------------------------------------------------------------
+Title: "The Prince Accepts"
+Description: "Excellent news! The Prince of Lake City has agreed to our terms, and as proof of their good faith, has sent us a cache of their best infantry weapons."
+
+Option A: "This could be the beginning of a fruitful friendship."
+  - set_country_flag = FBK_prince_agreed
+  - clr_country_flag = FBK_waiting
+
+--------------------------------------------------------------------------------
+EVENT: FBK.9 [triggered by FBK.8]
+--------------------------------------------------------------------------------
+Title: "The Prince isn't interested"
+Description: "Sad news came from the South today - the Prince of Lake City refused to accept us into his confidence. We won't be getting any aid from him."
+
+Option A: "Damned Riverfolk!"
+  - set_country_flag = LCT_refused_us
+  - clr_country_flag = FBK_waiting

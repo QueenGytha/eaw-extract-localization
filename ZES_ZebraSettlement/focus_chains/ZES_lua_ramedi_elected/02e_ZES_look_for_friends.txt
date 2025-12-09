@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: ZES_look_for_friends
+================================================================================
+Name: "Look For Friends"
+Description: "The fact is that Kása is small and surrounded by large powers. Yet, we still have friends out there, friends who have known the pain of bondage and who would stand with us, if we made sure to play our cards right."
+
+Prerequisites: ZES_declare_republic
+Cost: 5 days
+
+Effects:
+  - triggers: luakasa.14
+
+--------------------------------------------------------------------------------
+EVENT: luakasa.14
+--------------------------------------------------------------------------------
+Title: "Application to the Alliance"
+Description: "The Kása Free State has always been an odd nation. Situated beyond the Free Towns of Gryphus, it has been home to various escaped slaves and serfs, and to most it has been largely irrelevant, at least historically. In recent times though, it has grown rapidly under the leadership of two figures; Mansu Erba and later on Lûa Ramedi. Under these two leaders, Kása has become a strong enough presence in the far east that they can no longer be ignored.
+
+A dispatch has arrived from Seguro - the Kásan capitol, where they are formally requesting for Kása to be allowed into the Concordat. They are no strangers to war, and have beaten back both crusades and Austurlander raids before."
+
+Option A: "Welcome, brothers and sisters!"
+  - add_political_power = 25
+  - add_stability = 0.05
+  - triggers: luakasa.15
+
+Option B: "Perhaps later..."
+  - triggers: luakasa.16
+
+--------------------------------------------------------------------------------
+EVENT: luakasa.15 [triggered by luakasa.14]
+--------------------------------------------------------------------------------
+Title: "Asterion has Accepted"
+Description: "When he opened the letter, Lûa Ramedi felt his heart racing, and yet the contents of it left him giving a deep sigh of relief as he fell back in his chair, staring up at the ceiling. Appealing to Asterion had been the right course of action, and they had given their promise that they'd champion Kása's accession to the Concordat of Free Nations. That meant Kása no longer stood alone, and that in the battle to protect themselves they would be able rely on not just themselves but other nations as well. The River Coalition was too volatile, the Equestrians on the other side of the planet, the empire out of the question for so many ways. Yet, the Concordat had been as good a possible alliance as he could have hoped for, and while it meant Kása would have foreign entanglements from now on, Lûa Ramedi knew that friendship was a two way road, and if they had to go to war, fighting for their friends was as good a reason as he could have asked for."
+
+Option A: "Side by side for forever on!"
+
+--------------------------------------------------------------------------------
+EVENT: luakasa.16 [triggered by luakasa.15]
+--------------------------------------------------------------------------------
+Title: "Asterion has Declined"
+Description: "Lûa Ramedi let the message hit his desk and sighed as he leaned back, staring up at the roof. What a disappointment... he had hoped that the minotaurs would be understanding of Kása's peculiar situation, and that their historical connection would have become a bridge on which to build towards Kása's membership. Sadly, politics weren't always a rational affair, and it seemed Kása would stand on her own in the future as well. She had done it before, and she could do it again. And yet... was friendship so abundant for the minotaurs that they felt this a sensible action?"
+
+Option A: "..."
+  - add_political_power = -50
+  - add_stability = -0.05

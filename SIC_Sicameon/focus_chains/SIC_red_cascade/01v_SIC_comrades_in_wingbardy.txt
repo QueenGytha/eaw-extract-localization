@@ -1,0 +1,273 @@
+================================================================================
+FOCUS: SIC_comrades_in_wingbardy
+================================================================================
+Name: "Comrades in Wingbardy"
+Description: "The leftist elements within Wingbardy have long been inspired by our nation's traditions and practices. Now seems to be ripe to finally offer them our direct support with an open talon. May they finally topple their monarchy if the great task has not yet been done!"
+
+Prerequisites: SIC_bring_down_falcon
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.137
+  - triggers: sicameon.127
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.137
+--------------------------------------------------------------------------------
+Title: "Preparing A Delegation To Wingbardy"
+Description: "The Wingbardian proletariat has overcome great hurdles and established a socialist state, just beyond the Keon See. Yet, despite our shared goals and struggles, we remain divided.
+
+To remedy this, the ministry of foreign affairs has prepared a delegation to travel to Karthin. First contacts with the new regime there are friendly. However, even as our diplomats are preparing to embark, the government has remained somewhat divided as to how profound the cooperation between our two states should be."
+
+Option A: "Peace must prevail between us."
+  - triggers: sicameon.22
+
+Option B: "We must aid each other in times of war!"
+  - triggers: sicameon.42
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.137]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.
+
+Of course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.42 [triggered by sicameon.35]
+--------------------------------------------------------------------------------
+Title: "Sicameon Proposes A Mutual Guarantee"
+Description: "A petition arrived from the Parishes of Sicameon today, with an offer. A mutual guarantee of our independence from outside powers. While it would prevent us, like in an non-aggression pact from using our full range of tools outside of our borders, it could shore up our flanks against an invasion, if one such should happen.
+
+We should note, however that we can probably find a way later to get out of this...just don't take too much care of our reputation abroad."
+
+Option A: "We accept."
+  - triggers: sicameon.43
+
+Option B: "We have other plans for them."
+  - triggers: sicameon.21
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.43 [triggered by sicameon.42]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Mutual Guarantee"
+Description: "We have today signed a historic treaty. A treaty that will provide for our common defence, wherever it may be needed, against whomever may attack us or out new allies. Whenever, wherever, whomever."
+
+Option A: "We shall defend each other!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.127
+--------------------------------------------------------------------------------
+Title: "Infiltrating Wingbardy"
+Description: "Report :
+
+Agent Tabano has been sent to the town of Grezzo, Wingbardy. His orders are to meet there with the local communist underground. Key member Donata Piumarossa - a former teacher of agent Tabano - will serve as his contact. Preliminary reports indicate that the wingbardian communists have gathered in the rural region to escape increased repression in the urban centers. Despite repeated failures, the wingbardian communist movement remains impervious to international cooperation. The primary objective of current leadership appears to be insurgency at all costs. Joint analysis with military advisors indicates that any plans.
+
+Agent Tabano's mission is to infiltrate the movement discredit the current leadership, gain their trust, sabotage any attempts of insurgency and redirect volunteers, equipment and information back to Sicameon for more efficient use."
+
+Option A: "We won't abandon our wingbardian comrades!"
+  - add_manpower = -150
+  - triggers: sicameon.128
+  - triggers: sicameon.129
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.128 [triggered by sicameon.127]
+--------------------------------------------------------------------------------
+Title: "Initial Success"
+Description: "Report :
+
+Agent Tabano has successfully made contact with the Grezzo underground. Piumarossa has allowed him to enter the group and vouched for his loyalty and capabilities. Tabano reports that he was immediately included in a group that sought to sabotage the soon to be inaugurated Grezzo power plant. He describes the plan's objectives as to showcase the current government's inability to electrify the region and demonstrate the need for a revolution. The power plant was to be destroyed by explosives timed with the inauguration, possibly killing representatives from Karthin in the attempt.
+
+Agent Tabano successfully stopped the operation. He rigged the explosives before the operation begun, causing them to detonate during a countryside transport. Two members of the underground died in the explosion of the car. Local authorities dispatched police to the incident and seem to have attracted some attention to the region but far less than expected should the explosion have succeeded. Consequences are significant for the movement as it had only access to a limited amount of explosives. Due to the operation's failure, they now lack any explosives, causing significant internal criticism towards the leadership."
+
+Option A: "Excellent"
+  - triggers: sicameon.130
+  - triggers: sicameon.131
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.130 [triggered by sicameon.128]
+--------------------------------------------------------------------------------
+Title: "Plans Proceed"
+Description: "Report :
+
+The Grezzo communist underground has been deeply affected by the failure of the planned attack, agent Tabano reports. Two factions seems to have emerged. One, lead by Donata Piumarossa, has argued against insurgency and relocation to friendly Sicameon on the basis of the movement's lack of resources and lack of popular support. The second faction, led by the current leadership, argued for the continuation of the insurgency plan, convinced of widespread popular support and dissatisfaction with the current wingbardian regime. Despite agent Tabano's action, the insurgent faction still maintains control over the movement.
+
+The Grezzo authorities have concluded the investigation in the exploded truck and accurately identified it as part of the communist underground, notably based on identification of the drivers' bodies. In response, they have begun a campaign denouncing communist terrorism in the region.
+
+In an effort to push back against the authorities' narrative, the insurgent faction of the movement has decided to organize an attack on the Sale Mattutino newspaper headquarters. The plan was to seize the press at night, print a pro-revolutionary edition and call the population to revolt. Agent Tabano has received orders to sabotage the action at all cost to prevent further escalation of the insurgency."
+
+Option A: "Worrying"
+  - triggers: sicameon.132
+  - triggers: sicameon.133
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.132 [triggered by sicameon.130]
+--------------------------------------------------------------------------------
+Title: "The Final Effort"
+Description: "Report :
+
+After days of radio silence, agent Tabano has re established contact after his report on the Sale Mattutino newspaper attack plan. He reports success in preventing the attack. He has managed to slip away unnoticed during an early scouting mission. Forced to improvise, he has started a fire in the paper reserve of the press. The fire spread quickly, forcing the local fire brigade to intervene. The press was badly damaged, rendering the propaganda plan unfeasible. The authorities inaccurately concluded to another communist terrorist attack, causing increased police repression.
+
+One of the insurgent leader disappeared soon after the fire, causing many in the underground movement to worry about a possible defection or capture. This has allowed Donata Piumarossa to assert her authority. With the insurgency doomed to fail, she has convinced the movement to scatter and regroup in Sicameon. Agent Tabano has begun coordinating with our home services to insure safe passage."
+
+Option A: "Hopefully they will cross safely"
+  - triggers: sicameon.134
+  - triggers: sicameon.135
+  - triggers: sicameon.136
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.134 [triggered by sicameon.132]
+--------------------------------------------------------------------------------
+Title: "Successful Evacuation from Wingbardy"
+Description: "Report :
+
+The Grezzo communist underground has successfully evacuated the region under the leadership of agent Tabano and local leader Donata Piumarossa. All groups have successfully reported back to Sicameon after following their planned routes of escape. Their members have been debriefed by our services and are being processed into our armed forces and secret services. The Grezzo operation is concluded. Agent Tabano has been congratulated for his services."
+
+Option A: "Welcome to our comrades"
+  - add_political_power = 150
+  - add_manpower = 800
+  - add_timed_idea
+  - Grants Idea: "Maximal Sicameonese infiltration in Wingbardy"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.135 [triggered by sicameon.134]
+--------------------------------------------------------------------------------
+Title: "Partial Evacuation from Wingbardy"
+Description: "Report :
+
+The Grezzo communist underground has partially evacuated the region under the leadership of agent Tabano and local leader Donata Piumarossa. A majority of the partisan groups have successfully reported back to Sicameon after following their planned routes of escape. Around a hundred of them have been arrested or deserted along the way.
+
+The surviving members have been debriefed by our services and are being processed into our armed forces and secret services. The Grezzo operation is concluded. Agent Tabano has been congratulated for his services."
+
+Option A: "Welcome to our comrades"
+  - add_manpower = 500
+  - add_timed_idea
+  - Grants Idea: "Average Sicameonese infiltration in Wingbardy"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.136 [triggered by sicameon.135]
+--------------------------------------------------------------------------------
+Title: "Disastrous Evacuation from Wingbardy"
+Description: "Report :
+
+The Grezzo communist underground evacuation is concluded with limited successes. The split between the Piumarossa fraction and the insurgent fraction devolved into open conflict at the time of the departure. Fights occurred and Piumarossa herself has been killed. Agent Tabano and a local member Teodorico Alponte took over the fleeing partisans. During the travel to Wingpoli, they fell into a police ambush. Alponte and Tabano have successfully managed to fight the police back and meet with their contacts in Wingpoli. There, the group has boarded ships and were rescued by one of our fleet in international waters.
+
+The surviving members have been debriefed by our services and are being processed into our armed forces and secret services. Despite our failures, we have learned valuable insight in the counter-terrorism methods used by Wingbardy. The Grezzo operation is concluded. Agent Tabano has recommended Teodorico Alponte to our military services as a promising officer and a potential asset in future operations against Wingbardy."
+
+Option A: "At least, these insurgents will be put to more sane use"
+  - add_manpower = 500
+
+Option B: "Promote comrade Alponte"
+  - add_political_power = 25
+  - add_manpower = 499
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.133 [triggered by sicameon.136]
+--------------------------------------------------------------------------------
+Title: "An Unfortunate End"
+Description: "Report :
+
+After days of radio silence, agent Tabano has re established contact after his report on the Sale Mattutino newspaper attack plan. He reports failure to sabotage the attack. Forced to improvise, he has tried to slip away during an early scouting mission and start a fire. He was noticed by a partisan who stopped him and brought him back to the movement's compound. He was detained and interrogated there. Despite this, the movement still went forward with the Sale Mattutino plan.
+
+The attack was a failure for the movement. The partisans failed to secure effectively the press and a worker managed to flee. Followed by a partisan, the worker was gunned down in the street. Witnesses were there and the partisan fled back to the press. Chaos erupted in the press as the police intervened. Some partisans fled while others decided to fight off the police. Some partisans reported that some of those who remained thought Grezzo would rise up to help them. The siege continued all night long until the police launched an assault, killing all partisans inside. The population has didn't support the attack, presented by the authorities as an act of terrorism, and protested in the street in support of the government and against communism.
+
+The failure has caused Donata Piumarossa to assert her authority over the disgraced insurgent faction. She has taken responsibility upon herself for the attempted sabotage of agent Tabano and freed him from captivity. She has convinced the movement to scatter and regroup in Sicameon. Agent Tabano has begun coordinating with our home services to insure safe passage."
+
+Option A: "Let us salvage what we can from this"
+  - triggers: sicameon.134
+  - triggers: sicameon.135
+  - triggers: sicameon.136
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.131 [triggered by sicameon.133]
+--------------------------------------------------------------------------------
+Title: "A Change Of Plans"
+Description: "Report :
+
+The reaction of the Grezzo authorities after the attack on the power plant has been swift. Reinforcements from Karthin have been called to the province and a vast operation of repression is beginning to take place.
+
+Agent Tabano reports that the Grezzo communist underground has been divided on how to respond to the repression. One, lead by Donata Piumarossa, has argued against insurgency tactics and relocation to friendly Sicameon on the basis of the movement's lack of resources and lack of popular support. The second faction, led by the current leadership, argued for the continuation of the insurgency plan, convinced of widespread popular support and dissatisfaction with the current wingbardian regime. Despite agent Tabano's action, the insurgent faction still maintains control over the movement.
+
+In an effort to push back against the authorities' narrative, the insurgent faction of the movement has decided to organize an attack on the Sale Mattutino newspaper headquarters. The plan was to seize the press at night, print a pro-revolutionary edition and call the population to revolt. Agent Tabano has received orders to sabotage the action at all cost to prevent further escalation of the insurgency."
+
+Option A: "We must save our wingbardian comrades from themselves!"
+  - triggers: sicameon.132
+  - triggers: sicameon.133
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.129 [triggered by sicameon.131]
+--------------------------------------------------------------------------------
+Title: "Initial Failure"
+Description: "Report :
+
+Agent Tabano has successfully made contact with the Grezzo underground. Piumarossa has allowed him to enter the group and vouched for his loyalty and capabilities. Tabano reports that he was immediately included in a group that sought to sabotage the soon to be inaugurated Grezzo power plant. He describes the plan's objectives as to showcase the current government's inability to electrify the region and demonstrate the need for a revolution. The power plant was to be destroyed by explosives timed with the inauguration, possibly killing representatives from Karthin in the attempt.
+
+Due to the sudden nature of the operation, agent Tabano was unable to prevent the operation. He attempted to sabotage the explosives but was intercepted by a leadership member who engaged in a conversation with him. Tabano was unable to extract himself from it and answered to protect his cover. The operation was however ultimately only a limited success. The explosives were placed by inexperienced members and detonated early. The plant was destroyed and the attack killed three workers before any officials involved in the inauguration arrived on the site. The local authorities quickly blamed the communists for an "act of terrorism" and called for reinforcement from Karthin. Civilian support for communism seems to have dwindled as a result. The movement's leadership seems to be in hot water however."
+
+Option A: "Troubling"
+  - triggers: sicameon.130
+  - triggers: sicameon.131

@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: hippogriff.64
+
+TRIGGERED BY:
+  [DECISION] north_zebrican_war "The North Zebrican War"
+           from: northern_zebrican_war_decisions.txt
+  [DECISION] HIP_white_peace_WNG "Finish the Wingbardian War"
+           from: northern_zebrican_war_decisions.txt
+
+Events in chain: hippogriff.64, north_war.30, hippogriff.641
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.64
+--------------------------------------------------------------------------------
+Title: "Peace With [WNG.GetNameDef]?"
+Description: "With the war on the mainland turning decisively in our favor, [WNG.GetLeader] has approached us with a peace offer. He obviously expected to secure a quick and easy victory while we were distracted by our other foes. Now that [WNG.GetNameDef] is facing the prospect of a protracted conflict with us, [WNG.GetLeader] is proposing a return to the status quo antebellum.
+
+There are many reasons to accept this offer. The war has taken a heavy toll on our nation, and refusing to make peace now could prolong it indefinitely. However, some in our government say we should not let [WNG.GetLeader] off with a white peace. This foreign tyrant has already attacked us without provocation, so it is clear that he cannot be trusted. Perhaps we could make dismantling [WNG.GetNameDef]'s colonial empire a new war aim?"
+
+Option A: "We shall accept his offer."
+  - add_political_power = 50
+  - set_country_flag = HIP_won_north_zebrican_war
+  - triggers: north_war.30
+
+Option B: "[WNG.GetLeader] needs to be taught a lesson."
+  - set_country_flag = HIP_dismantling_WNG
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.641 [triggered by hippogriff.641]
+--------------------------------------------------------------------------------
+Title: "Status Quo Ante Bellum"
+Description (variant 1): "With the defeat of our incompetent allies in North Zebrica, continuing the war is pointless. The best possible outcome would be an occupation so costly and difficult that it would leave us vulnerable here on Griffonia. More likely, it would be an endless stalemate which again, would leave our backs turned to our continental rivals.
+
+Therefore, Il Duce has concluded a peace with [HIP.GetNameDef] which will see both nations' ships allowed free passage through each other's waters, but otherwise involves no territorial annexations or reparations. This largely-symbolic concession was necessary to avoid the humiliation of so many Wingbardians having died for nothing.
+
+With this, the North Zebrican War is finally concluded, and we can return our attention to the Griffonian mainland. We must hope that the occupations of Chiropterra and Colthage will keep the Hippogriffs too busy to try and exact revenge on us while we are embroiled in continental conflicts."
+Description (variant 2): "With the defeat of Chiropterra and Colthage, [WNG.GetLeader] sued for peace, and we have accepted. Curiously, the conditions included, alongside a return to pre-war borders, a clause stipulating that neither nation would block the other's shipping through the Middle Sea.
+
+Over the next days, celebrations broke out across Aris at the return of peace. Meanwhile in Wingbardy, Beakolini spun the entire war to have been about protecting Wingbardian trade all along. This has caused an outpouring of derision in our own press, as the simple truth is that Il Duce invaded us unprovoked and retreated with his tail between their legs: we had never once menaced Wingbardian shipping, but [WNG.GetAdjective] state media is now framing the entire war as having been a limited victory rather than a defeat.
+
+Sadly, [WNG.GetAdjective] media is heavily censored, so their citizens may never get to hear our side of the story. They may never know the truth that their beloved leader threw their lives away for nothing and failed despite attacking us at our most vulnerable. Still, while the Wingbardians console themselves with lies, we can celebrate the truth: that [HIP.GetAdjective] sailors and soldiers defended our home despite great odds, defeating not only our local rivals but also humbling a great power. Once again, the light of peace and victory shine upon Aris."
+Description (variant 3): "Crack Lightning laughed when he saw the treaty. "Giulio, Giulio, Giulio!" he exclaimed at the momentarily-stunned Duce, "You old vulture, I knew you'd pull something like this!"
+
+As Beakolini blinked, Crack turned to the rest of his delegation. "Nothing I say leaves this room."
+Then he turned back to Beakolini, a smug grin on his beak. "This treaty includes a provision that neither of us are going to harass the other's shipping. You sly bird, you. When you get back to Karthin, you are going to spin this entire war as being about trade, and tell your people you actually won! Of course, you and I know we've never threatened your shipping and that you're only signing this because I beat you."
+
+"You have achieved nothing," Beakolini began, but Crack cut him off.
+
+"I have achieved everything! My soldiers occupy your allies. This war which you thought would be an easy victory has resulted in Aris becoming the dominant power in North Zebrica. Go, tell your people you won, do your little Griffonian conquests, take Griffenheim for all I care! But know this, Giulio. When I first met you I admired you and your system: fascism is beautiful, and I wished I could be half the leader you were. But this piece of paper we're about to sign? It proves that I've surpassed you. Mount Aris has surpassed Karthin. And you will never forget that your former disciple defeated you.""
+
+Option A: "Could have been worse."
+
+Option B: "Peace at last!"
+  - set_country_flag = HIP_won_north_zebrican_war
+
+Option C: "Lightning got off his pedestal and signed the treaty."
+  - set_country_flag = HIP_won_north_zebrican_war

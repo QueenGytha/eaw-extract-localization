@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: KAT_hectors_knightly_republic
+================================================================================
+Name: "Republican Sway"
+Description: "Thanks to the efforts of the Silberkralle, the flames of republicanism have once again consumed Katerin. No longer will the griffons tolerate petty despots or dangerous ideologues, the time of democracy and freedom has come. Let the flag of griffonian republicanism once again fly proudly from every home in Katerin, and prepare to officially declare the Republic of Katerin. "
+
+Prerequisites: KAT_reignite_their_hearts AND KAT_clense_deadlands
+Cost: 2 days
+
+Effects:
+  - remove_ideas = KAT_katerintreue_shortcomings
+  - remove_ideas = KAT_katerintreue_propaganda
+  - clr_country_flag = KAT_katerintreue_regency_flag
+  - triggers: katerin.82
+
+--------------------------------------------------------------------------------
+EVENT: katerin.82
+--------------------------------------------------------------------------------
+Title: "Republican Sway"
+Description: "The Katerintreue thought they'd control the Silberkrallen and remain in control, but today this notion was disproved, thoroughly Hector Ardennson has issued a proclamation of his intent to assume control of affairs in Katerin and lead it as it is reforged into a new state, one founded on the principles of Harmonic Republicanism.
+
+The news has provoked shock and disbelief throughout Katerin, with many only remembering republicans as those who caused the death of their former ruler's family back in the day, but the Silberkrallen's record is untarnished through decades of service, and the population has already heard the promises given. They crave the freedom that the knights offer, and even if the Katerintreue would want to do anything they are unable to, with even their own soldiers abandoning them to stand with the republic."
+
+Option A: "We will not repeat the failings of the past."
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = KAT_holy_republic_flag
+  - clr_country_flag = herzland_diplomacy_blocked
+  - clr_country_flag = katerintreue_reforms
+  - clr_country_flag = KAT_katerintreue_regency_flag

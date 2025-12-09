@@ -1,0 +1,68 @@
+================================================================================
+FOCUS: HLQ_reconciliation
+================================================================================
+Name: "Springtime In Hellquill"
+Description: "The Inner Circle has chosen the voice of reason and elected August von Ortelsberg to the rank of Grandmaster of our Order. With his promising ideas and humble charm, he may finally bring peace to our land and unite ponies and griffons once and for all."
+
+Prerequisites: HLQ_siegfrieds_retirement
+Cost: 5 days
+
+Effects:
+  - triggers: hellquill.3
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.3
+--------------------------------------------------------------------------------
+Title: "August Takes The Helm"
+Description: "August von Ortelsberg, though previously considered an outsider in the race to becoming the new Grandmaster of the Order, has in the end came on top. The bickering between Urlach ap Cyrod and Wingfried von Katerinburg made either of them unappealing to the knights. So much so that the Inner Circle has found himself much more receiving to the calm ideas of August despite them being initially hostile to the archivist.
+
+August, in his speech, has lambasted the bellicose ways of the Order. For two centuries, the Griffonian Empire had failed to push eastwards, he said. He argued that the Order's raids and warlike stance had reduced them to being no better than common bandits and that by pursuing this policy, they only kept the Riverlands on the warpath. He also criticized the crimes of Count Pallas of Longsword and the ideology of the Reformisten which he called a perversion of everything they ever stood for. He warned that slaughter as the beginning and end of any ideology would only bring about chaos and failure.
+
+And so, he would offer his claw to the ponies to establish a peaceful nation, one that could act as a crossroads of all species. It would be through peace that their ancient mission of guarding the East would be achieved."
+
+Option A: "Let us see what he can do."
+  - add_political_power = 50
+  - triggers: hellquill.117
+  - triggers: hellquill.249
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.117 [triggered by hellquill.3]
+--------------------------------------------------------------------------------
+Title: "The Brewing Storm"
+Description: "Almost immediately after August's nomination as Grandmaster of the Order of Hellquill, a backlash was felt throughout the country among those supporting Wingfried von Katerinburg and his reformisten. While the griff himself hasn't taken any action, there are those among his supporters who have began to use even more inflammatory rhetoric. It appears that they had good hope that Trappenfeld's succession would turn their way and that a path towards harmony prevailing was a disaster scenario to them.
+
+Edler von Wingenberg, the leader of the infamous Sturmgreife, has frequently insulted the new Grandmaster as a weak, Pony-loving and ineffective leader and called for his removal. More worryingly, he has been heard making plans to use his paramilitary fanatics to wreak havoc into the country. Something that Von Katerinburg has failed to condemn or even acknowledge as taking place.
+
+Fortunately, our military staff has mostly reassured us that they stood behind the Grandmaster. Demetrius Kamphaus, a veteran, also argued that the Sturmgreife weren't powerful enough to stage an uprising on their own. We can only hope that he is right."
+
+Option A: "We need to take actions!"
+  - add_political_power = -10
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.249 [triggered by hellquill.117]
+--------------------------------------------------------------------------------
+Title: "A New Großkomtur"
+Description: "With Siegfried Trappenfeld's retirement, the Order of Hellquill now finds itself without a head of military forces. Tradition commands that the Grandmaster takes on such a role. Unfortunately, despite being a knight August von Ortelsberg has little experience of command and his career has been mostly an administrative and scholarly one. This leaves us with no other choice but to appoint Großkomtur to take command. Four names have been selected.
+
+The first, Urlach ap Cyrod is seen by many as the spiritual son of former Grandmaster Trappenfeld and a paragon of knightly values. As such, he would be a good fit for the role but he was also August's rival in the nomination for leading the Order. He might prove to be fickle but most knights in the Inner Circle see him as deserving a consolation prize.
+
+The second, Demetrius Kamphaus is a well-respected veteran with a strong record. Few could openly question his nomination. He is a safe choice though he has shown only tepid support for our reforms.
+
+The third, Carl von Soldau is perhaps an unorthodox choice as he is still quite young and doesn't have the same record as either Demetrius or Urlach. However, he is very popular, especially among communities of settlers who have many concerns about our reforms.
+
+Lastly, Trudy Oettinger. This Bronzehillian-born officer is the only choice who hasn't been knighted and many griffons would chafe at the idea of serving under a Diamond Dog. However, it would go a long to show the minorities of Hellquill that we intend things to change."
+
+Option A: "Urlach ap Cyrod is the rightful choice."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+Option B: "Demetrius Kamphaus is the griff for the job."
+  - add_stability = 0.05
+
+Option C: "Carl von Soldau will make things interesting!"
+  - add_war_support = 0.05
+
+Option D: "Trudy Oettinger is the best soldier!"
+  - add_political_power = -50
+  - add_war_support = -0.05
+  - add_manpower = -5000

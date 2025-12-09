@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.2
+
+TRIGGERED BY:
+  [EVENT] war_justification.2
+
+Events in chain: war_justification.2, war_justification.202
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.2
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Denounces [From.GetAdjective] Ideals"
+Description: "'The [From.GetAdjective] claim to have liberty and democracy, claim to want peace, but all of these things they pride themselves on are hollow. Their democracy divides the people where it should stand united and their liberty only betrays a lack of discipline. We [Root.GetAdjective]s see through these lies... and we can see that this peace, peace on their terms, is a lie as well.'
+
+[Root.GetRulingParty] has long derided the weakness of the [From.GetAdjective] nation, but lately the rhetoric has grown more aggressive. The day of armed conflict grows closer."
+
+Option A: "[Root.GetName] stands united under [Root.GetLeader]."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.202
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.202 [triggered by war_justification.2]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Denounces [Root.GetAdjective] Ideals"
+Description: "'The [Root.GetAdjective] claim to have liberty and democracy, claim to want peace, but all of these things they pride themselves on are hollow. Their democracy divides the people where it should stand united and their liberty only betrays a lack of discipline. We [From.GetAdjective]s see through these lies... and we can see that this peace, peace on their terms, is a lie as well.'
+
+[From.GetRulingParty] has long derided the weakness of the [Root.GetAdjective] nation, but lately the rhetoric has grown more aggressive. The day of armed conflict grows closer."
+
+Option A: "As expected from fascist scum like [From.GetLeader]."

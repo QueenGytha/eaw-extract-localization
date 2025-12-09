@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: barrad_death.2
+
+TRIGGERED BY:
+  [DECISION] BAR_assasination_attempts "Pentarchy Dissagreements"
+           from: BAR_decisions.txt
+  [DECISION] BAR_assasination_asinti_leopold "Asinti and Leopold"
+           from: BAR_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+
+Events in chain: barrad_death.2, barrad_death.712, barrad_death.731
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.2
+--------------------------------------------------------------------------------
+Title: "Leopold-Asinti Disagreements"
+Description: "Relations between Asinti and Leopold, while never particularly cordial, have disintegrated to the point where the two are now actively plotting assassination attempts against each other. At this point, there is no going back. The only question now is which one will orchestrate an attack on the other first."
+
+Option A: "Leopold attempts to kill Asinti first."
+  - triggers: barrad_death.712
+  - triggers: barrad_death.731
+
+Option B: "Asinti attempts to kill Leopold first."
+  - triggers: barrad_death.731
+  - triggers: barrad_death.712
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.712 [triggered by barrad_death.2]
+--------------------------------------------------------------------------------
+Title: "Asinti is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Asinti. This development marks the end of the long simmering feud between Asinti and Leopold. Although Asinti made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Leopold has salvaged all that he could from Asinti's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "Are we still calling it the Pentarchy?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.731 [triggered by barrad_death.2]
+--------------------------------------------------------------------------------
+Title: "Leopold is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Leopold. This development marks the end of the long simmering feud between Asinti and Leopold. Although Leopold made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Asinti has salvaged all that he could from Leopold's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "Are we still calling it the Pentarchy?"

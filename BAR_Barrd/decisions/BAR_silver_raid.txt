@@ -1,0 +1,135 @@
+================================================================================
+DECISION: BAR_silver_raid
+================================================================================
+Name: "Initiate a Raid on [From.GetName]"
+
+One-time decision
+
+Triggered Events:
+  - barrad_raid.100
+  - barrad_raid.1
+  - barrad_raid.4
+  - barrad_raid.7
+  - barrad_raid.8
+  - barrad_raid.9
+  - barrad_raid.10
+  - barrad_raid.11
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.100
+--------------------------------------------------------------------------------
+Title: "Raid from Barrad"
+Description: "It seems the fiends of Barrad are not content to confine their activities to within their corrupted lands, and have chosen to launch an attack against us. Forces loyal to the Pentarchy have crossed into our territory intent on ransacking the countryside and stealing anything not nailed down. What should we do?"
+
+Option A: "Stand and fight!"
+
+Option B: "Pray for mercy!"
+  - triggers: barrad_raid.1
+  - triggers: barrad_raid.4
+  - triggers: barrad_raid.7
+  - triggers: barrad_raid.8
+  - triggers: barrad_raid.9
+  - triggers: barrad_raid.10
+  - triggers: barrad_raid.11
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.1 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "Successful Raid"
+Description: "Our foes did not stand a chance against our might! The raid went off without a hitch, and in the process we have recovered valuable materials that will be very helpful in advancing our quest for knowledge. Long live the Pentarchy!"
+
+Option A: "Excellent."
+  - clr_country_flag = raid_leopold
+  - clr_country_flag = raid_silver
+  - clr_country_flag = raid_asinti
+  - clr_country_flag = raid_in_progress
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.7 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "We are Raided!"
+Description: "Unfortunately, our defences did not hold up against the Barradian attack. In the face of unexpectedly fierce opposition, local forces were defeated and forced to withdraw from the field. The savage raiders descended upon our countryside like a swarm of locusts, killing many and making off with a large quantity of wealth."
+
+Option A: "Thieves!"
+  - add_political_power = -50
+  - add_stability = -0.02
+  - add_manpower = -500
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.8 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "We are Raided!"
+Description: "Unfortunately, our defences did not hold up against the Barradian attack. In the face of unexpectedly fierce opposition, local forces were defeated and forced to withdraw from the field. The savage raiders descended upon our countryside like a swarm of locusts, slaughtering one of our garrisons and leaving no survivors."
+
+Option A: "Despicable cruelty!"
+  - add_political_power = -25
+  - add_stability = -0.02
+  - add_war_support = -0.02
+  - add_manpower = -1250
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.9 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "We are Raided!"
+Description: "Unfortunately, our defences did not hold up against the Barradian attack. In the face of unexpectedly fierce opposition, local forces were defeated and forced to withdraw from the field. The savage raiders descended upon our countryside like a swarm of locusts, killing many and burning down a factory, causing significant damage to the infrastructure of the region."
+
+Option A: "Vandals!"
+  - add_political_power = -25
+  - add_stability = -0.03
+  - add_manpower = -250
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.10 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "We are Raided!"
+Description: "Unfortunately, our defences did not hold up against the Barradian attack. In the face of unexpectedly fierce opposition, local forces were defeated and forced to withdraw from the field. The savage raiders descended upon our countryside like a swarm of locusts, killing many and looting an armoury, causing significant damage to the infrastructure of the region."
+
+Option A: "Vandals!"
+  - add_political_power = -25
+  - add_stability = -0.01
+  - add_war_support = -0.02
+  - add_manpower = -750
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_raid.11 [triggered by barrad_raid.100]
+--------------------------------------------------------------------------------
+Title: "We are Raided!"
+Description: "Unfortunately, our defences did not hold up against the Barradian attack. In the face of unexpectedly fierce opposition, local forces were defeated and forced to withdraw from the field. The savage raiders descended upon our countryside like a swarm of locusts, slaughtering villages and killing many civilians."
+
+Option A: "Despicable cruelty!"
+  - add_political_power = -50
+  - add_stability = -0.03
+  - add_manpower = -5000
+  - add_manpower = -5000
+  - add_manpower = -5000
+

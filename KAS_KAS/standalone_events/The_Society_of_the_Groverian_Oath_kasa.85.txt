@@ -1,0 +1,49 @@
+================================================================================
+EVENT CHAIN: kasa.85
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 85 days)
+           from: eaw_on_daily_on_actions.txt
+
+Events in chain: kasa.85, kasa.86, kasa.87
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.85
+--------------------------------------------------------------------------------
+Title: "The Society of the Groverian Oath"
+Description: "Reports are coming in from the Gryphus territories that a new organization has formed. Calling themselves the Society of the Groverian Oath, they seem to claim heritage of the Order of Opinicus and are determined to restore Griffonian-aligned rule over Gryphus. Little is known at this point about their exact resources.
+
+Several acts of vandalism and intimidation have been so far attributed to this group. But most heinous has been the murder of the Gryphussian poetess Alicja Szamińska who had returned from exile in Fyrport and was found shot in her new home in Riaportu. It wasn't hard as the murder was signed with the old Opinicus insignia being carved on her door. Some of their manifestos and propaganda posters call for a vast uprising against the "godless Kásan occupation"."
+
+Option A: "We cannot allow them to terrorize innocents!"
+  - add_ideas = ZES_remnant_knights
+  - remove_ideas = ZES_alicja
+  - set_country_flag = ZES_alicja_killed
+  - Grants Idea: "The Society of the Groverian Oath"
+    Description: "The Society of the Groverian Oath are a rebel group claiming heritage to the Order of Opinicus and actively resist Kásan rule in Gryphus, wishing to restore griffon rule in the land. They are carrying an active propaganda campaign and have committed many high-profile murders."
+  - triggers: kasa.86
+
+--------------------------------------------------------------------------------
+EVENT: kasa.86 [triggered by kasa.85]
+--------------------------------------------------------------------------------
+Title: "The Remorseful Knight"
+Description: "A few days ago, a griffon surrendered himself to the police in Riaportu. He explained that he was a member of the Society of the Groverian Oath. He had joined it out of loneliness and belief that it would stand for some traditional values he believed in. However, the murder of the poetess Alicja Szamińska was a step too far for him and he explained that he did not stand for terrorism. He then explained all that he knew about the Society.
+
+From his testimony, we now know that the organization is much smaller than suspected and mainly composed of disgruntled former knights and sympathizers. Their leaders turned out to be Albus Piscis, an old general of the Order of Opinicus but not among the inner circle of the order. The knight offered us names and locations of meetings. With this information, a vast police operation should allow us to nip this insurgency in the bud."
+
+Option A: "They will be dealt with!"
+  - triggers: kasa.87
+
+--------------------------------------------------------------------------------
+EVENT: kasa.87 [triggered by kasa.86]
+--------------------------------------------------------------------------------
+Title: "Operation Sinóra"
+Description: "Today, a massive police operation was launched throughout the Gryphussian territories. Hundreds of griffons were arrested for their participations in the Society of the Groverian Oath. A few managed to escape but all accused of having participated in the death of Alicja Szamińska have been captured. All the arrested will be trialed. Those who have proven themselves to be guilty of violent acts of terrorism will be sentenced to death or heavy prison sentences. We can hope that this will deter other nostalgics from joining such organizations in the near future.
+
+Albus Piscis has been captured trying to cross the Evi river in Camafeu after having been tipped off by a friendly police officer. The old knight had already been sentenced to death in absentia for crimes against life and will soon be executed in Riaportu.
+
+Overall, this is the end of the Society of the Groverian Oath as we know it. Many will now sleep better."
+
+Option A: "Let us hope this will be the end of this."
+  - remove_ideas = ZES_remnant_knights

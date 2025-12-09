@@ -1,0 +1,86 @@
+================================================================================
+EVENT CHAIN: crysom.41
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: crysom.41, equestria.45, crystalemp.10, equestria.46, equestria.50, equestria.47
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.41
+--------------------------------------------------------------------------------
+Title: "The Royal Family Imprisoned!"
+Description (variant 1): "At the end of the civil war, our followers successfully stormed the Crystal Palace and captured Princess Cadance and Shining Armour before they could escape. Right now, they are being taken to a secret prison in the Crystal Mountains. We are yet to decide what we shall do with them."
+Description (variant 2): "At the end of the civil war, the revolutionary militia successfully stormed the Crystal Palace and captured Princess Cadance and Shining Armour before they could escape. Right now, they are being taken to a special dungeon, where they will await trial."
+
+Option A: "She's used to this sort of thing, anyway."
+  - add_ideas = royal_family_imprisoned
+  - Grants Idea: "Royal Family Imprisoned"
+    Description: "Princess Cadance and Shining Armour have been captured and imprisoned by the brutal King Sombra. Our ponies are hoping that they will emerge unharmed, and yearn for our leaders to secure their freedom, one way or another."
+  - triggers: equestria.45
+
+--------------------------------------------------------------------------------
+EVENT: equestria.45 [triggered by crysom.41]
+--------------------------------------------------------------------------------
+Title: "Royal Family Imprisoned"
+Description: "After the successful coup in the Crystal Empire, Princess Cadance and her family were imprisoned. Princess Cadance was appointed by us to rule over the Crystal Empire and guide them towards the ideals of Harmony. During her reign, she has shown competence and righteous judgment against all. She has remained a loyal ally to us through all the storms and troubles we had faced. If the Princesses of Equestria could not even protect their own niece against enemies, no matter who they are. We have to appeal to the new authorities through the diplomatic channels and use all we have to ensure their release!"
+
+Option A: "Demand their release!"
+  - triggers: crystalemp.10
+
+Option B: "We have to do this another way. We can't risk the peace."
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.10 [triggered by crystalemp.10]
+--------------------------------------------------------------------------------
+Title: "[EQS.GetName] demands the Princess"
+Description: "[EQS.GetName] demands that Princess Cadance and her family be handed over. Rejecting that demand could lead to them attempting a rescue by force."
+
+Option A: "Give them over."
+  - add_political_power = -50
+  - remove_ideas = royalfamily_imprisioned
+  - triggers: equestria.46
+
+Option B: "They will pay for their crimes!"
+  - triggers: equestria.47
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.46 [triggered by crystalemp.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts Our Demands."
+Description: "[From.GetLeader] has accepted our demands to release the Royal Family. Our delegation will accompany them on their way back home and ensure no harm shall come to them along the way. Even if she has lost her throne, the most important is that Cadance is still alive and with us, rather than rotting in a dungeon in the Crystal City."
+
+Option A: "Huzzah!"
+  - triggers: equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: equestria.50 [triggered by equestria.46]
+--------------------------------------------------------------------------------
+Title: "Royal Family Returned!"
+Description: "Today, Princess Cadance and her family arrived in Canterlot. They were still visibly weakened from their time in the dungeons under the Crystal City but they have been recovering in private apartments in Canterlot. Both of Royal Sisters were there to welcome them in person as the train pulled into the station. A heartwarming reunion took place after weeks of fear and uncertainty about their fate and health. Several therapists and friends have paid them visits, both on their journey home, or has been rumoured to be visiting in the near future. It is yet unclear if they'll return to the north to rule over the Crystal Empire. In light of this joyous moment, a national holiday has been declared declared until the end of the week.""
+
+Option A: "Thank the Stars they are alright."
+  - remove_ideas = royal_family_imprisoned
+  - set_country_flag = royal_family_returned
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.47 [triggered by crystalemp.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects."
+Description: ""[From.GetLeader] has rejected our demands for the release of the Royal family. Claiming that only with the Royal Family under their protection, peace can reign between them and us. While the sentiment of peace is dear to us, using hostages to ensure is no way to go about it. It is all the more hard-hitting because it is our dear students, friends and family in question. We must not relent and use all the influence we possess to ensure their release!"
+
+Option A: "The gloves come off now. Isolate them."

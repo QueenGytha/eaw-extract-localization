@@ -1,0 +1,49 @@
+================================================================================
+EVENT CHAIN: lunas.13
+
+TRIGGERED BY:
+  [EVENT] news.2041
+  [EVENT] lunas.13
+
+Events in chain: lunas.13, lunas.11
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lunas.13
+--------------------------------------------------------------------------------
+Title: "The End of Civil War"
+Description: "Victory to the Nightmare!
+
+After centuries hidden in the darkness, Her Majesty returned in fire and blood. Her chosen people, having bided their time even as we were treated as lesser by the supposedly 'friendly' Solarists, rose to stand by her. They fought, they bled, and through grim determination and hardened ferocity victory was theirs! History is written today, as in the month of [GetMonth], [GetYear], the Solarists' stranglehold on Equestria was finally broken, and the rightful Empress of these lands was restored to the throne denied her a thousand years ago.
+
+From her seat of power in Manehattan, the Empress of the Lunar Empire, Nightmare Moon, has addressed her new subjects. Her words, delivered across all channels of media, were brief, but the meaning is not lost a single pony.
+
+"To all ponies of the lands of Equestria, my subjects. The reign of my feeble, hypocritical sister has ended, and henceforth, the Night shall reign eternal! The age that awaits you will be a greater and more glorious one than these lands have seen in a thousand years and more, and all those who bow shall partake in the greatness that awaits.
+
+To all those who would dare to presume to question my rule, I have but one thing to tell you. You will not succeed, and you will be broken. As my sister's weakness showed, forgiveness only strengthens your enemies. I will not make that mistake, but I will shield my Empire by whatever means necessary. You choose if you bow to and serve your Empress in shielding these lands, or if you wish to become yet another enemy broken beneath me!
+
+To those who huddled in fear as my armies marched across the empire, however, I assure you that you have nothing to fear. Your empress can show mercy, and all I ask is that you give me the submission you gave my sister. Do this, and you will have no reason to fear me. Enemies circle the Empire, and I will not passively wait for them to come to us. Serve me in this and beyond, and you will have proven your worth!""
+
+Option A: "Long live the Empress!"
+  - add_political_power = 75
+  - add_stability = -0.25
+  - add_war_support = -0.25
+  - add_ideas = NLR_fractured_society
+  - remove_ideas = eqs_civil_war
+  - Grants Idea: "Fractured Society"
+    Description: "Like day and night, Equestrian ponies are divided across sharp, entrenched lines. Considerable effort will be required to restore national unity under the one Empress."
+  - triggers: lunas.11
+
+--------------------------------------------------------------------------------
+EVENT: lunas.11 [triggered by lunas.11]
+--------------------------------------------------------------------------------
+Title: "Our Capital"
+Description: "With the end of the revolution, it is time for our Empress to consider the future of Her reign. One issue that has arisen is where to establish the Empress' seat of power. Canterlot stands empty, and would be a natural location to establish Her reign from. Political power has clustered there for a thousand years, so why not make use of the system already in place? However Manehattan served as her power base during the civil war, and it has plenty of potential to serve as a permanent seat as well. She would be in the centre of the economic heart of Equestria, and the reward of her presence to her loyalists would be appreciated. Of course, perhaps the old Castle of the Two sisters, deep in the Everfree, could be restored to its old splendour? It is where our Empress ascended that fateful night a thousand years ago, and to reign from her place of birth would be a strong symbol."
+
+Option A: "The Empress will settle in Canterlot."
+
+Option B: "Manehattan served the Empress well."
+
+Option C: "She will return to her old home."
+  - add_manpower = -250000
+  - add_manpower = 250000

@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: CRY_stgadvisory
+================================================================================
+Name: "Visit to Stalliongrad"
+Description: "At this time, we believe it would be wise to visit our comrades in Stalliongrad. Go forth and make the introductions."
+
+Prerequisites: CRY_comrevolution
+Cost: 10 days
+
+Effects:
+  - triggers: crycom.4
+
+--------------------------------------------------------------------------------
+EVENT: crycom.4
+--------------------------------------------------------------------------------
+Title: "Advisors from Stalliongrad"
+Description: "We are ready to send an envoy to Stalliongrad and ask for their guidance in our revolution. This will improve our relations and benefit our cause. Unless revisionism has prevailed in Stalliongrad already, of course. Shall we do it?"
+
+Option A: "Of course."
+  - triggers: stalliongrad.100
+
+Option B: "We're fine on our own."
+  - add_political_power = 100
+
+Option C: "Dark Wing took power..."
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.100 [triggered by crycom.4]
+--------------------------------------------------------------------------------
+Title: "[CRY.GetName] proposes cooperation"
+Description: "We've received a note from [CRY.GetLeader] about their desire to cooperate in the future. This agreement will benefit both of our nations."
+
+Option A: "Agree."
+  - triggers: crycom.5
+
+Option B: "Decline."
+  - triggers: crycom.6
+
+--------------------------------------------------------------------------------
+EVENT: crycom.5 [triggered by stalliongrad.100]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad agreed to cooperate"
+Description: "We've received a message from [STG.GetLeader]. It says that the soviet has decided to accept our terms of cooperation."
+
+Option A: "That's great!"
+  - add_political_power = 50
+  - set_country_flag = STG_agreed_cooperation
+  - add_timed_idea
+  - Grants Idea: "Stalliongradian Advisors"
+
+--------------------------------------------------------------------------------
+EVENT: crycom.6 [triggered by crycom.5]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad declined our proposal"
+Description: "We've received a message from [STG.GetLeader]. It says that the soviet has decided to reject our terms of cooperation."
+
+Option A: "Well, we're on our own."
+  - add_political_power = -60

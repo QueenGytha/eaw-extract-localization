@@ -1,0 +1,25 @@
+================================================================================
+EVENT CHAIN: talouse.1028
+
+TRIGGERED BY:
+  [DECISION] TAL_pc_race "Winning the Vote"
+           from: TAL_decisions.txt
+  [DECISION] TAL_prevent_lrn_from_getting_too_strong "The PC Problem"
+           from: TAL_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: TAL_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1028
+--------------------------------------------------------------------------------
+Title: "LRN Revolt!"
+Description: "Unfortunately, our efforts to permanently break the power of the LRN have not gone according to plan. Although we thought we were making progress, Fetivola was in fact merely laying low and biding his time, waiting for the right moment to strike. That moment is now upon us, and traitors across the country are rising up in revolt. The situation is indeed dire, these rebels intend to topple the government and destroy Talouse, but we will not allow this to happen! We shall defend the social order, and preserve our glorious future. For the Duchess!"
+
+Option A: "Some griffons just don't know when to quit..."
+  - set_country_flag = TAL_civilwar_with_lrn
+  - set_country_flag = TAL_civilwar
+  - start_civil_war
+  - add_timed_idea
+  - Grants Idea: "FLT Support Increases"

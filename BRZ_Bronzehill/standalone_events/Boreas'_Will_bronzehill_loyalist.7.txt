@@ -1,0 +1,109 @@
+================================================================================
+EVENT CHAIN: bronzehill_loyalist.7
+
+TRIGGERED BY:
+  [EVENT] bronzehill_loyalist.7
+
+Events in chain: bronzehill_loyalist.7, bronzehill_loyalist.8, bronzehill_loyalist.9, bronzehill_loyalist.10, bronzehill_loyalist.11, bronzehill_loyalist.12
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.7
+--------------------------------------------------------------------------------
+Title: "Boreas' Will"
+Description: "Ignatius was wandering around in Griffenheim. The city had been devastated by the war, but the fighting had stopped before the soldiers had reached the Imperial Palace or the Temple of Boreas. And the last one was his goal right now.
+
+He had never been an overly religious dog. The Trinity was watching over griffons and dogs alike, but their supposed servants would rather meddle in politics instead of providing for their parishioners. Archon Eros had laid claim to the regency and tried to turn the whole empire into being subservient to the temples. But he was gone now...
+
+And other questions had arisen instead. It had been Bronzehill's army, his loyal dogs, who had taken the centre of the empire. It was now him who could wander through the city, while his soldiers patrolled the streets. This had truly been an unexpected turn of events – who would have thought that small, poor Bronzehill would have been the one to break through the final defence of the Reichsarmee?
+
+There must have been some reason for that, Ignatius thought. Arcturius had guided the dogs through their battles, and he had favoured them over the griffons. But Boreas, the highest of the trinity, must have told Arcturius to lead the dogs the way. Here, in his temple, now devoid of its priest, he would come to an answer.
+
+This was his question now. Had Boreas told him that the dogs, that he would be the better regent? Or had he just gave the dogs the strength to save the emperor, as the griffons would have failed? He would need to decide, and decide soon."
+
+Option A: "Everycreature in life has their place. Gabriela would make a fine regent, just as planned."
+  - add_political_power = 100
+  - add_stability = 0.1
+  - set_country_flag = BRZ_bronzehill_submitted_to_STW
+  - triggers: bronzehill_loyalist.8
+
+Option B: "Boreas has decided. Ignatius will claim the regency!"
+  - add_stability = -0.05
+  - set_country_flag = can_declare_empire
+  - triggers: bronzehill_loyalist.9
+
+Option C: "Gabriela lost her country. How could she be regent?"
+  - set_country_flag = can_declare_empire
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.8 [triggered by bronzehill_loyalist.7]
+--------------------------------------------------------------------------------
+Title: "The Loyal Dogs"
+Description: "The Archon was defeated, but the dogs have taken Griffenheim. They have fought hard and good, possibly better than us. And for a moment, all the previous agreements seemed to be in question again. Ignatius has taken his sweet time without messaging us, but now it seems he has decided to honour our pact. The dogs have transferred all territory outside Bronzehill to us and formally declared their loyalty."
+
+Option A: "The dogs will get medals galore."
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.9 [triggered by bronzehill_loyalist.7]
+--------------------------------------------------------------------------------
+Title: "Bronzehill's Betrayal"
+Description: "The Archon was defeated. What should have been our triumph became our embarrassment has the dogs have taken Griffenheim before us. According to the agreements between Gabriela and Ignatius, the dogs should now transfer Griffenheim to us, together with the regency. But it seems that Bronzehill has now taken a different turn... quite a different turn indeed. Count Ignatius has decided to claim the regency for himself, and now demands our subjugation! What are we to make of this?"
+
+Option A: "The dogs have gone insane. Attack at once!"
+  - add_war_support = 0.05
+  - declare_war_on
+  - triggers: bronzehill_loyalist.10
+
+Option B: "For the good of the Empire, let him have the regency."
+  - triggers: bronzehill_loyalist.11
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.10 [triggered by bronzehill_loyalist.9]
+--------------------------------------------------------------------------------
+Title: "Strawberry Crosses The Border"
+Description: "In a letter to Count Ignatius, Gabriela Eagleclaw refused his request for submission. Instead, she called him a traitor who has lost his mind, something that she plans to rectify soon enough. Less than an hour after the Count received the letter, Strawberrian troops have started to cross the border."
+
+Option A: "There is no turning back now."
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - set_country_flag = can_declare_empire
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.11 [triggered by bronzehill_loyalist.9]
+--------------------------------------------------------------------------------
+Title: "Strawberry Accepts Submission"
+Description: "In a letter to Count Ignatius, Gabriela Eagleclaw has accepted his request for submission. Stating that she believes in the Empire above all, another war would certainly be against the best interest of everygriff. She furthermore expresses hope that she would at least be allowed to see her nephew, even if she would not be his regent."
+
+Option A: "She will be welcome here."
+  - set_country_flag = gabriela_peacefully_submitted
+  - annex_country
+  - triggers: bronzehill_loyalist.12
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loyalist.12 [triggered by bronzehill_loyalist.11]
+--------------------------------------------------------------------------------
+Title: "Another Meeting"
+Description: "How things could change, thought Gabriela. Who could have seen this coming? That Ignatius of all people would betray her? He was still a good conversationalist, but she could not help but feel uncomfortable in his presence. Who would have known that he could be so assertive?\n\nYesterday, she had taken the train from Readewetter to Griffenheim. She had to admit, Ignatius had welcomed her warmly, but she was unsure if this made things better or worse. But then, then... she could visit Grover. Her sweet, sweet nephew, how dearly she had missed him. He was so smart. And he had grown quite a bit since she had seen him last.\n\n'Hello Auntie', Grover had said, 'how nice that you are also here. Ignatius has said that he will be my regent, but that you will advise him and me. That's good, right? I like him, but he is very formal.'\n\nShe sighed. It was right that she had submitted to Ignatius. She wouldn't lead the empire, true, but in the end, Grover was all that mattered, right?"
+
+Option A: "Ignatius might do a good job after all."

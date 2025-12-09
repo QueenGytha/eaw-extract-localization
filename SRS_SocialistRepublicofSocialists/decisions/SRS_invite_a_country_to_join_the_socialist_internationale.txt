@@ -1,0 +1,75 @@
+================================================================================
+DECISION: SRS_invite_a_country_to_join_the_socialist_internationale
+================================================================================
+Name: "Offer §RSocialist International§! membership to:
+§Y[From.GetName]§!"
+Description: "
+Send an invitation to [From.GetName] asking them to join our faction, the §RSocialist International§!. It will take §Y30 days§!, after which the invitation will be finalised.
+
+Taking this decision will cost the §RInternationalists§! some support in the upcoming elections, but only a little bit because the population is understanding of the need for all socialists to stand in solidarity with each other."
+
+Cost: 70 political power
+
+Triggered Events:
+  - socrep_grif.78
+  - socrep_grif.79
+  - socrep_grif.80
+  - socrep_grif.81
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.78
+--------------------------------------------------------------------------------
+Title: "Invitation to the Socialist International"
+Description: "The Socialist Revolutionaries of Skynavia have sent us an offer to join their faction, the Socialist International. They say it will promote solidarity between socialists all around the world, emphasising the need for us revolutionaries to stand together against the reactionary tide in this grim world. Our leaders are in debate whether or not to accept their offer, and the advantages and disadvantages that invariably entail."
+
+Option A: "Yes, we'll join the Socialist International."
+  - triggers: socrep_grif.79
+
+Option B: "No, we think we'll pass for now."
+  - triggers: socrep_grif.80
+
+Option C: "Let's talk this over some more."
+  - triggers: socrep_grif.78
+  - triggers: socrep_grif.81
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.79 [triggered by socrep_grif.78]
+--------------------------------------------------------------------------------
+Title: "Our offer was accepted"
+Description: "Our friends in [From.GetName] have accepted our offer to join the Socialist International. Together, we shall combine our shared might, and continue on the struggle to liberate the oppressed of the world with our newfound ally!"
+
+Option A: "Hurrah to solidarity!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.80 [triggered by socrep_grif.78]
+--------------------------------------------------------------------------------
+Title: "Our offer was refused"
+Description: "The leaders of [From.GetName] have turned down our offer to join the Socialist International. Whilst we are of course disappointed, we respect their decision. Of course, we can send them the offer again; perhaps in time, they will accept."
+
+Option A: "Regrettable, but this is fine."
+  - add_political_power = -25
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.81 [triggered by socrep_grif.78]
+--------------------------------------------------------------------------------
+Title: "Negotiations Continue"
+Description: "Our friends in [From.GetName] have requested some more time to decide on how to respond to our offer. We will get another response from them in two weeks."
+
+Option A: "That is completely fine."
+

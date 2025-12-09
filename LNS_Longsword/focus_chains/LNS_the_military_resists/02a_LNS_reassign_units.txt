@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: LNS_reassign_units
+================================================================================
+Name: "Misplaced Orders"
+Description: "Silvertalon has intercepted orders for the military from the Count and has "accidently" lost them. They will be replaced with ones more suitable to our growing resistance and more resistant to attempts to win them over from the Reformisten."
+
+Prerequisites: LNS_the_military_resists
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.43
+
+--------------------------------------------------------------------------------
+EVENT: longsword.43
+--------------------------------------------------------------------------------
+Title: "Reconsidering Our Orders"
+Description: "The Hochmeisterin, Konrada Wavewing, looked at the envelope containing the latest orders, marked with the Count's personal seal. She quickly examined them and grimaced. The Count wanted to move a chapter of the Rosewood Order to the Visaginas countryside, to assist in the massacre. From what she heard of her fellow conspirator, Conrad Silvertalon, the regular army was being pressured to lend their support as well.
+
+This simply would not stand. Having thrown the letter to the fireplace, she set forth on writing her own, more beneficial orders. The Rosewood Order would be moving a slight few pieces to... create some alterations in the schedule. A few slight nudges here and there could go a long way towards making sure that the Count's plans would go slightly awry and go into a tailspin."
+
+Option A: "The reformisten are as smart as bricks, they won't notice."
+  - set_country_flag = LNS_assigned_units
+  - triggers: longsword.44
+
+--------------------------------------------------------------------------------
+EVENT: longsword.44 [triggered by longsword.43]
+--------------------------------------------------------------------------------
+Title: "Increased Partisan Activity"
+Description: "Unfortunately, our recent redeployment orders for our troops have caught on with the Partisans, and they've began a series of raids now that the units previously guarding vulnerable areas have been repositioned. Count Dusktalon will undoubtedly be furious, but our more pressing concern is how this affects our future plans..."
+
+Option A: "The partisans simply further our plans."
+  - add_political_power = -25
+  - add_manpower = -500
+  - set_country_flag = LNS_stronger_partisans

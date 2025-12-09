@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: FLO_protection_from_empire
+================================================================================
+Name: "The Imperial Threat"
+Description: "The hegemonic imperialists of the north look upon our home with covetuous eyes, wishing to once again control it and force us to learn crude Griffish. We must seek protection from Aquileia, for surely they do not wish to repeat the mistakes of the past and let us fall into the claws of their enemy?"
+
+Prerequisites: FLO_align_aquileia
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.56
+
+--------------------------------------------------------------------------------
+EVENT: flowena.56
+--------------------------------------------------------------------------------
+Title: "Flowena Seeks Our Protection"
+Description: "[FLO.GetLeader] and other representatives of the government of Flowena have arrived in [Root.Capital.GetName] and wished to meet with [Root.GetLeader] in person. Several hours passed as they discussed diplomatic matters. Flowena is small and weak and they know it, but we could be strong enough to protect them from our rivals, who'd gladly seize the city's wealth for themselves. It is true that we cannot allow our trade partner to fall into the greedy claws of our enemies, but it is also true that defending them might end up not being worthwhile. At the end of the meeting [Root.GetLeader] told them their request would be seriously considered. Now it is time for us to decide how we respond to their plea for aid."
+
+Option A: "The strong must protect the weak."
+  - add_political_power = 25
+  - triggers: flowena.57
+
+Option B: "It's not worthwhile."
+  - triggers: flowena.58
+
+--------------------------------------------------------------------------------
+EVENT: flowena.57 [triggered by flowena.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Guarantees Us"
+Description: "Our diplomats have come back from their trip to [From.Capital.GetName] with gleeful faces. Our friends have agreed to ensure our liberty and protect us from foreign aggression. We can now sleep safely at night, knowing their brave soldiers stand ready to come to our aid."
+
+Option A: "We are safe."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: flowena.58 [triggered by flowena.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Our diplomats have come back from their trip to [From.Capital.GetName] with sorrowful faces. They have refused to ensure our liberty and protect us from foreign aggression, claiming that it would not be worth the effort and cost. We cannot deny that there is some truth in that...
+
+Nevertheless, we must ready our defences for we are on our own."
+
+Option A: "Perhaps we asked for too much..."
+  - add_political_power = -25
+  - add_stability = -0.05

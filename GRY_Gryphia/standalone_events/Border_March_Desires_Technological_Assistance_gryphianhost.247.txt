@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: gryphianhost.247
+
+TRIGGERED BY:
+  [DECISION] GRY_tech_exchange_program "Trade Soldiers For Technology"
+           from: GRY_decisions.txt
+  [DECISION] GRY_50k_tech_for_manpower "Offer 50,000 Soldiers"
+           from: GRY_decisions.txt
+  [DECISION] FROM FROM
+           from: GRY_decisions.txt
+
+Events in chain: gryphianhost.247, gryphianhost.251, gryphianhost.249
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.247
+--------------------------------------------------------------------------------
+Title: "Border March Desires Technological Assistance"
+Description: "The administrator of the Reichskommissariat Kosakenland has sent us an appeal today, offering an extravagant amount of capable griffons to serve in our armed forces, in exchange for assistance in technological research. They state that in order to better serve as a border march, they wish to keep up with the modern times, but can we trust them enough not to turn our scientifical secrets on us?"
+
+Option A: "Very well, if they require such."
+  - add_manpower = 50000
+  - add_timed_idea
+  - Grants Idea: "Significant Research Assistance"
+  - triggers: gryphianhost.251
+
+Option B: "We prefer them behind us in research."
+  - triggers: gryphianhost.249
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.251 [triggered by gryphianhost.247]
+--------------------------------------------------------------------------------
+Title: "Scientists Arrive!"
+Description: "As per our request, the Lord Protector has sent us a large group of scientists in exchange for griffonpower. Finally, we can start making some progress in this backwater province."
+
+Option A: "Most excellent."
+  - add_manpower = -50000
+  - add_timed_idea
+  - Grants Idea: "Significant Research Assistance"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.249 [triggered by gryphianhost.247]
+--------------------------------------------------------------------------------
+Title: "Request Declined!"
+Description: "Regrettably, the Lord Protector has seen fit not to accept our request. He states that every scientist is currently required for a top secret project."
+
+Option A: "Shame."

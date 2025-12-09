@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: HEL_the_prelates_petition
+================================================================================
+Name: "The Prelate's Petition"
+Description: "The self-styled prelate of Adelart is rather self absorbed, but he nevertheless chorales a significant following of griffons that are not to be trifled with. They are steadfast in their beliefs - at least for the moment - and we would do well to hear what vun Lissay has to say, even if his petition contains an enormous amount of pretentious waffle."
+
+Prerequisites: HEL_merlocks_twentieth_year
+Cost: 0 days
+
+Effects:
+  - triggers: adelart.4
+
+--------------------------------------------------------------------------------
+EVENT: adelart.4
+--------------------------------------------------------------------------------
+Title: "The Prelate's Confession"
+Description: ""Seems I was right about your age slowly catching up."
+
+Merlock glanced up from his meal and found a very elderly griffon hunched before him adorned in simple robes with a walking staff. To any foreigner, this beyond ancient Priest of Eyr seemed fragile enough to be knocked over with but a simple poke, but the griffons of Adelart knew very well the tales surrounding him.
+
+Merlock smiled, remembering how true the tales were of those unfortunate enough to be on the receiving end of that staff. "Nonsense, Luca," he gestured for his friend to sit, "I get better with age."
+
+Prelate Luca vun Lissay chuckled as he obliged, "Only by faith can you hope to live as long as I."
+
+Merlock laughed, "Of course, by faith, and by not standing in front of your armored tractors." The two compatriots spoke reminiscently of the old times they had together and the many more adventures that culminated with Adelart's independence. They talked about their shared past like the old friends they were, and only when the sun was well set and other patrons had left did the Prelate finally bring up the topic he wanted to speak of.
+
+"Merlock, many of the faith are concerned with the "Going to the Griffons" movement. I've seen PAT operatives in Adelart trying to stir up anti-clerical sentiments and communistic leanings in the shadows. You might think it good for everygriffon to be heard, but it's a far cry from democracy: it's populism manipulated to strip away the self-determination of our temples and Adelart's institution of governance we fought for. Something has to be done, Merlock, and it has to be done soon.""
+
+Option A: "Order the exiles to suspend operations in rural territories."
+  - add_political_power = 60
+  - set_country_flag = HEL_commit_prelate
+
+Option B: "Permit PAT propaganda, but ban anti-clerical operations."
+  - add_political_power = 30
+  - set_country_flag = HEL_commit_moderate_prelate
+
+Option C: "Decline the Prelate's request - the temple is not without scrutiny!"
+  - set_country_flag = HEL_refuse_prelate

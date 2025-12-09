@@ -1,0 +1,66 @@
+================================================================================
+DECISION: HLQ_poison_river_peace
+================================================================================
+Name: "Release the Purple Plague"
+Description: "§RThis will lead to a war against the entire River Coalition!§!
+
+Our best scientists have managed to revive an ancient, deadly virus: The Purple Plague. Once upon a time, this disease struck fear into the hearts of ponies in the east, and ravaged their homes with its deadly touch. Now, we have the ability to relive that spectacle in front of our own eyes by bringing the virus back to life. By injecting the virus into pony prisoners, and then sending them east, there will surely be a staggering body count for those degenerates."
+
+Cost: 150 political power
+One-time decision
+
+Triggered Events:
+  - katerin_new.9
+  - hellquill_news.1
+  - hellquill.42
+
+--------------------------------------------------------------------------------
+EVENT: katerin_new.9
+--------------------------------------------------------------------------------
+Title: [katerin_new.9.t - not found]
+Description: "Something abominable has come to pass in the east. The lands of Hellquill, once home to disciplined and honorable knights that guarded the empire, has now been infested by an extremist cult, drunk on its ambitions to conquer the entirety of the Riverlands.\n\nThis ambition should have been laughable, but it seems that in order to even the odds these 'Reformisten' dabbled in truly heinous methods, even disease. A terrible disease sweeps the riverlands and ponies are dying in the thousands, even as their surviving kind are rallying to push back against these plague-mongers.\n\nKaterin knows plague, knows it intimately, and these methods sends chills down our people's spines. Beyond shock though, it has caused anger. No one deserves to deal with the kind of nightmarish deaths that plague bring, and to see these once honorable knights dabble in these things have caused an outcry for justice."
+
+Option A: "Rally the army: we shall crush them."
+  - add_war_support = 0.1
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We cannot do it, there is too many risks..."
+  - add_political_power = -25
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: hellquill_news.1
+--------------------------------------------------------------------------------
+Title: "Purple Plague Unleashed!"
+Description: "[This.GetNewspaperHeader][HLQ.GetNameDef] is notorious for its rabid hatred of ponies, but most assumed they would be content after deporting them from their lands. This half truth was quickly proven deeply wrong.\nAcross the Riverlands in eastern Griffonia, ponies were falling ill to the previously extinct disease known as the Purple Plague. At first, it was believed to be an isolated outbreak, were it not for Hellquill recently proclaiming that they had brought doom upon the ponies. This vicious virus spread at an alarming rate, with a staggering death toll thus far, caused entirely by Hellquill infecting healthy ponies and sending them back to their homes.\nThe Riverponies have put aside their differences and united as one to cast down the vile regime. Unfortunately, even if they are successful, nothing will bring back thousands of ponies that are already lost."
+
+Option A: "Hellquill will pay!"
+
+Option B: "[HLQ.GetLeader] has gone too far!"
+
+Option C: "What did the ponies ever do to them?"
+
+Option D: "This is our hour of glory!"
+
+Option E: "What a waste of love sources."
+
+Option F: "Pale death knocks on every door and every home."
+
+Option G: "This atrocity is inexcusable!"
+
+Option H: "Does Diellza's cousin have anything to do with this?"
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.42
+--------------------------------------------------------------------------------
+Title: "The Purple Plague"
+Description: "A great tragedy has struck us all! Thousands of ponies lie dead in the streets of our cities, and smaller villages have turned into ghost towns, inhabited only by the deceased corpses of the ponies who once prospered there.\n\nThe vile regime of Hellquill, lead by the disgusting and racist Wingfried von Katerinburg, has treated ponies like dirt before, even cutting defenceless families down with sabers in an effort to destroy the pony population of Hellquill. Now, these acts have grown too big to ignore, and too vile to tolerate.\n\nPonies in Hellquill were apprehended and experimented upon by griffon scientists. It appears that there, the scientists infected the ponies with a terrifying and deadly virus, the purple plague as it is called. Then, they sent hundreds, if not over a thousand of these infected individuals east, into our lands. Anypony that got close to them was almost doomed to die, and this disease has already killed entire countrysides and half the population of certain cities in the River Federation, with the death toll steadily increasing.\n\nWe must take action against these thugs and racists in Hellquill. We can no longer tolerate their actions, nor do we have the choice to look the other way. The Governments of the River Federation have agreed in absolute unison:\n\nWe are going to war. The Griffons will pay!"
+
+Option A: "We'll kill those conniving bastards!"
+  - declare_war_on
+  - create_wargoal
+  - add_timed_idea
+  - Grants Idea: "The Purple Plague"
+    Description: "So dubbed because of the purple colour its victims' faces take on before death, the Purple Plague is quite possibly the most catastrophic disease the Griffonian Far-East has ever seen. It once ravaged havoc with its deadly effect upon ponies, but was eventually extinct. Or, so it was thought. Griffon scientists have revived the virus in laboratories, unleashing its deadly touch onto the ponies to the east."
+

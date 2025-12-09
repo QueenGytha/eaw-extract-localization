@@ -1,0 +1,64 @@
+================================================================================
+EVENT CHAIN: kirin.332
+
+TRIGGERED BY:
+  [DECISION] KIR_FS_WAR_TITLE "The War in the Far South"
+           from: KIR_decisions.txt
+  [DECISION] KIR_FS_Timer "KIRFORS Mandate Expires"
+           from: KIR_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: KIR_decisions.txt
+  [DECISION] else_if else_if
+           from: KIR_decisions.txt
+
+Events in chain: kirin.332, kirin_utility.44, kirin_utility.55, kirin.3320
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.332
+--------------------------------------------------------------------------------
+Title: "Mandate's End"
+Description (variant 1): "Nirik Warlord"
+Description (variant 2): "§YPortrait by:§! Twotail813"
+Description (variant 3): "Autumn Blaze walked down the hallway towards the Morning Secretariat in silence, thinking about the vote yesterday. The needle that had been barely tipped in favour of the KIRFORS mandate had long since had tipped back in the other direction. This entire conflict had dragged for over a year at this point, and its justifications had been flimsy to start with. And now, after a year of pain and death and destruction across Talarayi with nothing to really show for it, what little faith most of the Morning Secretariat had had in the intervention had completely dissipated.
+
+The Secretariat had voted to revoke the KIRFORS mandate, end the fighting, and withdraw from the Far South, and the entire government was currently going through a furious chain reaction of assigning blame. Fern Flare had assured her that impeachment was not in the cards, which honestly, was a small consolation. Kiria Awoken was blaming the RaHP and CST, who blamed the NAKP who was castigating the Morning Secretariat for lacking the will to see this conflict through.
+
+She took a deep breath as she stepped into the Verdigris Rotunda, determined to make the best of the situation. There always was a way to make things a little better at least. Their retreat would have to happen in good order, and they'd evacuate as many of their zebras allies as possible. Hopefully, maybe, in due time things would settle down and maybe they could... she was interrupted by a wild-eyed messenger coming into the Morning Secretariat at a full sprint, panting as she stopped before Autumn Blaze."
+
+Option A: "Somehow, things got even worse."
+  - triggers: kirin.3320
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin_utility.55 [triggered by kirin.332]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Threatens War!"
+Description: "[FROM.GetNameDefCap] is massing troops on our border. We must prepare to defend ourselves against their invasion!"
+
+Option A: "To arms!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.3320 [triggered by kirin.332]
+--------------------------------------------------------------------------------
+Title: "The Rogue Mandate"
+Description: ""We've tried to deliver the new orders to General Garnet's headquarters." The messenger, a bureaucrat from the Overseas Affairs Bureau, panted. "We're not getting any response. We tried to coordinate with a troop transport to get the message delivered... they were shot upon landing, we barely got a response from them before the ship was seized. We finally got a response back..." she showed Autumn Blaze the brief telegram that had come from KIRFORS.
+
+    'To Tartarus with all of you. I did not bury thousands of kirin here to have weak-kneed politicians and spineless bureaucrats abandon all we fought for. If you don't have the strength to finish this, I will if I so have to exterminate every last brute myself.'
+
+Autumn Blaze had to sit down, covering her face in despair, and the day would only get worse as more reports began to tumble in. KIRFORS had gone rogue, seizing full control of the area and planning to continue the war by any means necessary. Now unburdened by the rules of engagement and reforged into the Far South Purification Army, they were embarking on a campaign of genocide against the Talarayian zebras."
+
+Option A: "The horror, the horror!"
+  - add_war_support = -0.1
+  - set_country_flag = KIR_Autumn_Blaze_Unhappy
+  - set_country_flag = KIR_SSVC_1_available
+  - clr_country_flag = KIR_FS_WAR_Flag

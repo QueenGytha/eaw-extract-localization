@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: Suppress_bureaucracy
+================================================================================
+Name: "Eradicate Bureaucracy"
+Description: "Our bloated bureaucratic system is simply not suited for war. We must streamline it, and make it much easier and quicker for us to implement changes and decisions. It is regrettable, but the war won't be won on triplicate paperwork."
+
+Prerequisites: Forget_magic_of_friendship AND Remove_Harmonic_Stagnation
+Cost: 10 days
+
+Effects:
+  - remove_ideas = harmonic_stagnation3
+  - triggers: equestria.151
+
+--------------------------------------------------------------------------------
+EVENT: equestria.151
+--------------------------------------------------------------------------------
+Title: "Wartime Administration"
+Description: "The civilian administration has shown to be completely unadjusted to the harsh realities of warfare. We may militarise the administration and local governments to help the war effort and calm the home front."
+
+Option A: "Reforms of civilian administration will suffice."
+  - add_political_power = 20
+
+Option B: "Military will join civilians for the time of war."
+  - add_political_power = -20
+  - add_ideas = eqs_war_admin
+  - set_country_flag = EQS_war_admin_set
+  - Grants Idea: "Wartime Bureaucracy"
+    Description: "Frivolity and excess have no room in Equestria for the time being; funding and priority is to be given towards all matters that defend the state against incursion. Furthermore, projects that were intended for a more peaceful time have been suspended, and the ponies managing them have been shuffled into a different branch or conscripted."
+
+Option C: "They have shown to be incompetent and unable to protect Equestria!"
+  - add_political_power = -60
+  - add_ideas = eqs_war_admin_extreme
+  - Grants Idea: "Militarised Bureaucracy"
+    Description: "To further increase the efficiency of decision making and implementation, bureaucracy has been supplemented with military advisors, or in some cases, completely taken over by them. The excesses of pre-war times must not be repeated to ensure Equestrian victory."

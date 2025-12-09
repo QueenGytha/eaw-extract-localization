@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: CTL_deal_with_barasingha
+================================================================================
+Name: "Issue of the Isolationists"
+Description: "Barasingha, despite being a part of Hindia, has long been isolationist even from its deer brethren. A nation of native Hindians, they are also fiercely defensive of their homeland, holding a long warrior legacy. Still, they must unite with us as fellow cervids, one way or the other."
+
+Prerequisites: CTL_hindia_united
+Cost: 5 days
+
+Effects:
+  - triggers: chital.141
+
+--------------------------------------------------------------------------------
+EVENT: chital.141
+--------------------------------------------------------------------------------
+Title: "A Violet Letter"
+Description: "We have received formal notice from the Chitali council, or whatever form it's taking these days given the recent changes. They have demanded we accept our place within "their sphere of influence." They cite our common history and cultural heritage, arguing we should be united as one nation for the good of both our herds. Further, the notice has left little room for negotiations stating that our nations would be joined one way or another.
+
+If we accept, we will be giving up our sovereignty but if we reject it will lead to open war. There may be a middle path but whatever decision we make it will have a dramatic effect on our future."
+
+Option A: "So the Barasinghan nation ends."
+  - triggers: chital.142
+
+Option B: "Autonomy in a greater Hindia - nothing less."
+  - triggers: chital.143
+
+Option C: "We shall find our freedom in death!"
+  - triggers: chital.144
+
+--------------------------------------------------------------------------------
+EVENT: chital.142 [triggered by chital.141]
+--------------------------------------------------------------------------------
+Title: "Barasingha Chooses Integration"
+Description: "We have received the reply from Barasingha regarding our request for formal annexation. They have seen the value of our argument about a shared past and heritage and the opportunities that await us should we join together. Either that or they fear that war will follow a refusal and have chosen the path of least resistance. Whatever the case they have accepted our terms and announced their formal annexation by Chital."
+
+Option A: "Hadn't expected that zealot to be so wise."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: chital.143 [triggered by chital.142]
+--------------------------------------------------------------------------------
+Title: "Barasingha Chooses Vassalization"
+Description: "We have received the reply from Barasingha regarding our request for formal annexation. They've pulled a fast one and declared themselves a vassal state of Chital. They have technically given us what we want but still retain a degree of freedom. Sneaky."
+
+Option A: "They'll see themselves absorbed eventually."
+
+--------------------------------------------------------------------------------
+EVENT: chital.144 [triggered by chital.143]
+--------------------------------------------------------------------------------
+Title: "Barasingha Chooses War"
+Description: "We have received the reply from Barasingha regarding our request for formal annexation. They have refused our reasonable request to join together and embrace our shared values. Instead, they have chosen to arm themselves against us. We are left with no choice now but war."
+
+Option A: "Do they wish to be martyrs?!"
+  - declare_war_on

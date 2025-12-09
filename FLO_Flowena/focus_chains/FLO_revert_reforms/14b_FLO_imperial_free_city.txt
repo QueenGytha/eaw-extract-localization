@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: FLO_imperial_free_city
+================================================================================
+Name: "An Imperial Free City"
+Description: "For almost two centuries we were an Imperial Free City, enjoying peace and autonomy under the protection of the gracious Empire. Now that golden age shall return as we send a diplomat to Griffenheim to swear fealty to the Emperor and request the status of a Free City."
+
+Prerequisites: FLO_prelature_of_boreas
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.70
+
+--------------------------------------------------------------------------------
+EVENT: flowena.70
+--------------------------------------------------------------------------------
+Title: "A Request From Flowena"
+Description: "A diplomat has arrived from the small city-state of Flowena, whose relations with us have become increasingly warm in recent times. He formally requested that the regent [Root.GetLeader], would grant them the status of an Imperial Free City in the name of Emperor Grover VI. Before the Revolution, Flowena did indeed have that status, and they remained loyal to us until chaos consumed Griffonia. Now they wish to return back to the good old days and ask for our protection."
+
+Option A: "So be it."
+  - triggers: griffonian.1
+  - triggers: flowena.71
+
+Option B: "Request denied."
+  - triggers: flowena.72
+
+--------------------------------------------------------------------------------
+EVENT: flowena.71 [triggered by flowena.70]
+--------------------------------------------------------------------------------
+Title: "Back To The Good Old Days"
+Description: "Our diplomat returned from Griffenheim and brought us wonderful news: The Empire has accepted our request and regent [From.GetLeader] has granted us the status of an Imperial Free City in the name of Emperor Grover VI. We are truly grateful and can now enjoy a new age of peace and prosperity!"
+
+Option A: "The Emperor Protects."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_ideas = FLO_free_city
+  - Grants Idea: "Imperial Free City"
+    Description: "Flowena is classified as an Imperial Free City, and as such enjoys a great deal of autonomy in domestic matters. This has allowed Flowena to mostly focus on building itself up economically rather than having to worry about issues such as national defence and diplomacy."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.72 [triggered by flowena.71]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our diplomat returned from [From.Capital.GetName] and brought us bad news: [From.GetNameDef] has refused our request, letting us remain independent. It is possible they are more than happy enough with the current state of affairs, or they simply don't think we're worth the effort. Whatever the case, we will have to survive on our own."
+
+Option A: "Unfortunate."
+  - add_political_power = -50
+  - add_stability = -0.05

@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: CTH_the_iron_hoof
+================================================================================
+Name: "The Iron Hoof"
+Description: "There is a sickness within Colthage, one of greed and power. Under the table deals, schemes, and betrayals dictate the nation's political direction, creating endemic nepotism, corruption, and inefficiencies throughout our government. Sufrit Zerutra will have none of this and will rule with an iron hoof; he will eliminate the petty bickering that has defined our modern history."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - triggers: colthage_other.100
+  - triggers: colthage_other.106
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.100
+--------------------------------------------------------------------------------
+Title: "The New Sufrit"
+Description: ""Alright, the broadcaster is set up, general." Zerutra's adjutant smirked at the sufrit as senators took their seat in the marble hall of the Senate, quickly cleaned for the occasion. Behind them sat Zerutra's troops, rifles and booze in hoof, enjoying the show. The speaker stood up, leaning on his staff, the elderly zebra shaking slightly as he tapped his staff on the floor. "Honoured Senators, Colthaginians and esteemed listeners over the radio. Given the national emergency," The speaker sighed deeply, his voice breaking up slightly. "A motion lays before us to appoint acting Sufrit Bezelshazzar Zerutra, present here, to the office of Sufrit, until the emergency abates and the government can hold elections. All those in favour, say aye!" Zerutra's soldiers jumped on the benches, shouting their approval, making it seem to the listeners that the Senate was way more enthusiastic about this appointment than it was in reality. Zalathel Zarca, on the front row, also gave his approval, after which the remaining zarcid senators followed.
+
+After the shouting died down, the speaker gave the floor to now Sufrit Zerutra, who slightly adjusted his glasses to read his speech. "Honoured members of the Senate, Colthaginians, all my life I have faithfully served Colthage. Under Zamilcar Zarca I guarded the frontier and fought against the Storm King. Under his son, with us today, I sought to rebuild the country. The interim government was unstable, and once again I was called upon to restore order, so like a faithful soldier of Colthage, I did." Zerutra smiled, half a dozen generals came to mind holding speeches like this in ages past, history was being made. "I pledge to you today, to continue serving Colthage in the position granted to me. I will guard our borders, I will restore order to our countryside and return Colthage to her rightful place as the envy of Zebrica!" This time more of the Senators showed their approval. Even though the Senate, and Colthage, were still badly damaged, for a moment it seemed as if Zerutra might make his pledges come true."
+
+Option A: "Now I can show my quality."
+  - add_political_power = 100
+  - add_stability = 0.05
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.106
+--------------------------------------------------------------------------------
+Title: "A Senator Speaks Out"
+Description: ""Colthaginians, hear me out!
+
+Has our nation not suffered enough already? Sufrit Zerutra believes himself to be saviour of Colthage, yet he has brought on the second uprising! He would rather cover the land in corpses than do the honourable thing - recognise his flaws in judgement and relinquish all power. The senators that support his bloody reign are no better than him, bought with bribes and cowed into submission with threats. I know what comes for me after this, but my conscience is clear."
+
+This was but a fragment of a speech notorious Zarcid supporter Abdzanit Gamila has distributed across the city of Colthage. Leaflets were distributed in every major square, and the gift of gab worked its magic as citizens started heavily questioning the official narrative provided by the Sufrit and the Senate. Suddenly, Zarcas' mistakes didn't seem to be quite as awful compared to the current situation, and the city's peacekeepers had their hooves full trying to contain the unrest.
+
+As for senator Gamila himself, he remained in Colthage reaffirming his points. Those who spoke with him admired his dedication to the cause, even though his days were clearly numbered, and his wife and foals were nowhere to be seen."
+
+Option A: "He will regret this!"
+  - add_political_power = -50
+  - triggers: colthage_other.107
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.107 [triggered by colthage_other.106]
+--------------------------------------------------------------------------------
+Title: "Acts Of Treason"
+Description: "Senator Gamila's little stunt provoked the Sufrit's ire, after repeated demands to cease spreading supposed falsehoods. His latest speech in one of Colthage's busy squares attracted some unsavoury types clad in concealing clothing, with Gamila himself quickly chased off after a minor altercation broke out. What happened afterwards remained perplexing, with the only certainly being that the senator was found dead in the city's graveyard, by two bullet wounds.
+
+Regardless of the truth that would likely never be uncovered in time for any sufficient justice to be brought, a sitting senator was murdered, with the Senate announcing that it would open an official inquiry into the situation. This was seen as a radical shift towards the Senate's previously passive acceptance of Zerutra's policies, notable exceptions such as the late Gamila excluded.
+
+Unfortunately as the senators were discussing the investigation details, the session was interrupted by armed soldiers trespassing into the Senate's chambers, arresting over a hundred zebras present on charges of high treason and conspiracy. The iron hooved Sufrit has surprisingly backed down on the traditional sentence for treason - death - and sent most of the senators to the countryside digging roads. Life expectancy in forced labour has never been particularly lengthy, however."
+
+Option A: "The traitors get what they deserve."
+  - add_political_power = -75

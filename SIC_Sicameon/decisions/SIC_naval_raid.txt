@@ -1,0 +1,64 @@
+================================================================================
+DECISION: SIC_naval_raid
+================================================================================
+Name: "Conduct Naval Raid on [From.GetName]"
+Description: ""
+
+Cost: 25 political power
+
+Triggered Events:
+  - sicameon.162
+  - sicameon.164
+  - sicameon.163
+  - sicameon.165
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.162
+--------------------------------------------------------------------------------
+Title: "Raid Successful!"
+Description: "Our raid across the sea took the victims completely by surprise, and their pathetic naval patrol could do little to stop us. Our brave griffons flew ashore and pillaged to their heart's desire, taking everything valuable they found and setting fire to the rest. Now it is time to divide the spoils - Don shall receive his fair share, of course."
+
+Option A: "Take that, landlubbers!"
+  - add_political_power = 50
+  - add_manpower = -500
+  - add_manpower = 25000
+  - add_timed_idea
+  - Grants Idea: "Successful Raid"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.164
+--------------------------------------------------------------------------------
+Title: "Raid Failed"
+Description: "The fleet that set out with ambition has returned in shame. The naval patrol of the target nation proved to be too strong and drove back our brave sailors before they could reach the shore and its wealthy trading towns. Many lost their lives, and those who survived thanked Sycaecia for sparing them."
+
+Option A: "Blast!"
+  - add_political_power = -25
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - add_manpower = -1000
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.163
+--------------------------------------------------------------------------------
+Title: "Sicameonese Corsairs Attack!"
+Description: "A fearsome armada of ships waving the flags of Sicameon struck our coastal towns, easily defeating our small naval patrol and pillaging and looting as much as they wanted before fleeing. The people are furious at our navy for failing to protect them from these savage corsairs, while the navy demands more funds and ships from us."
+
+Option A: "Perhaps we should expand our navy..."
+  - add_political_power = -25
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - add_manpower = -1000
+  - add_manpower = -25000
+  - add_timed_idea
+  - Grants Idea: "Raided By Sicameon"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.165
+--------------------------------------------------------------------------------
+Title: "Sicameonese Raid Repulsed!"
+Description: "Our brave and strong naval patrol recently faced off a fleet of ships waving Sicameonese flags and managed to fend them off, despite being badly outnumbered. They thus saved nearby coastal towns from these brutish raiders and thus deserve to be rewarded for their courage. However, if our navy had been stronger, the corsairs wouldn't have tried attacking us in the first place."
+
+Option A: "Perhaps we should expand our navy..."
+  - add_political_power = 25
+  - add_manpower = -500
+

@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: GRW_FRN_pressure
+================================================================================
+Name: "Pressure Francistria"
+Description: "Francistria while a Wingbardian ally has strong support for socialism within its borders. If we give them a bit of a push they may fall quickly."
+
+Prerequisites: GRW_secure_the_heart
+Cost: 5 days
+
+Effects:
+  - triggers: griffonwill.18
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.18
+--------------------------------------------------------------------------------
+Title: "Pressure [FRN.GetNameDef] and [ARA.GetNameDef]"
+Description: "We can either put diplomatic pressure on [FRN.GetNameDef] and [ARA.GetNameDef], or get straight to the point and declare war."
+
+Option A: "Pressure them."
+  - triggers: griffonwill.19
+
+Option B: "Time to invade!"
+  - create_wargoal
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.19 [triggered by griffonwill.18]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] demands surrender"
+Description: "[GRW.GetNameDefCap] demands our full annexation!"
+
+Option A: "Yes."
+  - triggers: griffonwill.20
+
+Option B: "Yes."
+  - triggers: griffonwill.21
+
+Option C: "No."
+  - triggers: griffonwill.22
+
+Option D: "No."
+  - triggers: griffonwill.23
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.20 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[ARA.GetNameDefCap] gives in"
+Description: "[ARA.GetLeader] today delivered a speech to their compatriots with a speech. In it, they told about the ultimatum and about the fact that they does not want to shed blood, so they will sacrifice sovereignty to save the lives of thousands of griffons."
+
+Option A: "A rational decision."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.21 [triggered by griffonwill.20]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] gives in"
+Description: "[FRN.GetLeader] today delivered a speech to their compatriots with a speech. In it, they told about the ultimatum and about the fact that they does not want to shed blood, so they will sacrifice sovereignty to save the lives of thousands of griffons."
+
+Option A: "A rational decision."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.22 [triggered by griffonwill.21]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] declines our offer"
+Description: "[FRN.GetLeader] surely keeps us for fools, they ignored our demand, and began mass mobilisation!"
+
+Option A: "Damned capitalists!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.23 [triggered by griffonwill.22]
+--------------------------------------------------------------------------------
+Title: "[ARA.GetNameDefCap] declines our offer"
+Description: "[ARA.GetLeader] surely keeps us for fools, they ignored our demand, and began mass mobilisation!"
+
+Option A: "Damned capitalists!"
+  - create_wargoal

@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: YAL_send_invitations
+================================================================================
+Name: "Invite Griffonia's Finest"
+Description: "Borean Wiedergreiff envisioned that his archives would help build peace amongst griffonkind, by becoming a meeting place for the scholarly elite and a beacon against ignorance, which in his view, led to war. With the archives complete, we must invite the best griffon scholars from every nation to study in these archives. May science lead to better understanding between Boreas's chosen."
+
+Prerequisites: YAL_the_great_yale_archives
+Cost: 1 days
+
+Effects:
+  - triggers: yale.9
+
+--------------------------------------------------------------------------------
+EVENT: yale.9
+--------------------------------------------------------------------------------
+Title: "Scholars in Residence"
+Description: "Now that the Great Archives have been completed in [YAL.GetName], the nation of scientists has invited us to study in the archives. Their aim is to further peace and prosperity in Griffonia through scientific advancement and mutual understanding. Sharing in the knowledge of the Archives will be a powerful boon to our research, especially in the long term. Additionally, to protect the scholars we sent to Yale we may choose to guarantee their safety and that of [YAL.GetNameDef]."
+
+Option A: "We will partake in this great project!"
+  - set_country_flag = YAL_accepted_invitation
+  - triggers: yale.133
+
+Option B: "We cannot be restricted in our foreign policy."
+
+Option C: "We will not only partake, but also make sure they can work undisturbed!"
+  - set_country_flag = YAL_accepted_invitation
+  - triggers: yale.133
+
+--------------------------------------------------------------------------------
+EVENT: yale.133 [triggered by yale.9]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepts our invitation!"
+Description: "[From.GetNameDefCap] has accepted our research invitation and has therefore guaranteed us as we share the fruits of our research efforts with them."
+
+Option A: "Excellent!"

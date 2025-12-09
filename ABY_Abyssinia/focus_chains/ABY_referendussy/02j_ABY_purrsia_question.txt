@@ -1,0 +1,86 @@
+================================================================================
+FOCUS: ABY_purrsia_question
+================================================================================
+Name: "The Purrsia Question"
+Description: "The Abyssinian monarchy was desperate enough to modernize that they pawned off an entire island to Wingbardy, but not so desperate that they'd fully abolish slavery... Anyways, while legally we recognize the island as occupied territory, there's no harm in offering to buy back the island to avoid conflict over it."
+
+Prerequisites: ABY_katren_question
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.89
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.89
+--------------------------------------------------------------------------------
+Title: "Abyssinia Offers To Purchase Purrsia"
+Description: "Abyssinian diplomats have presented us with an offer: they want to buy back the island of Purrsia, and are willing to pay a substantial amount for it. They ceded the island to Wingbardy almost a century ago in exchange for development aid and industrial investments. However, after the seizure of Katren relations soured and Abyssinia has since wished to get the island back, seeing the old treaty with Wingbardy as invalid.
+
+While the island provides a useful naval base near the Zebrican coast, it is otherwise rather unremarkable and poor. We could probably get more out of it by selling it rather than by holding onto it. If we refuse, it's possible the Abyssinians will be unhappy and take a more... undiplomatic route to regain the island."
+
+Option A: "It's a deal!"
+  - add_timed_idea
+  - Grants Idea: "Payment For The Purrsia Purchase"
+    Description: "Abyssinia has agreed to pay us a rather substantial amount of funds in exchange for the island of Purrsia."
+  - triggers: abyssinia.90
+
+Option B: "The island is not for sale."
+  - triggers: abyssinia.91
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.90 [triggered by abyssinia.89]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Sells Purrsia"
+Description (variant 1): "Humbert placed a stack of papers on Gomez's office desk. "Here you go, your Majesty. The full treaty, ratified and signed by [From.GetLeader]. It officially cedes control and ownership of Purrsia back to [ABY.GetNameDef]. In return, I provided them a treasury warrant for payment."
+Gomez grabbed the papers and browsed through them, nodding. "Well done once again, Temesgen. You never fail to impress me."
+"It required some haggling, but eventually I managed to convince them." He paused for a moment, then continued. "However, the Ras of the island, for whatever reason, seems to have been offended. He did not take part in the negotiations and now feels like he was bartered like a slave for sale."
+"I'm afraid he'll have to get over it," Gomez replied with some frustration. "I'll send an order to the Crown Guard and the [Root.ABY_royal_loc_cap] Navy to ship a garrison to the island.""
+Description (variant 2): "Humbert placed a stack of papers on Morticia's office desk. "Here you go. The full treaty, ratified and signed by [From.GetLeader]. It officially cedes control and ownership of Purrsia back to the [ABY.GetNameDef]. In return, I provided them a treasury warrant for payment."
+Morticia gently took the papers and carefully examined the text, smiling warmly. "Seems like we got what we wanted. Good job, Humbert."
+"It required some haggling, but eventually I managed to convince them." He paused for a moment, then continued. "However, the Ras of the island, for whatever reason, seems to have been offended. He did not take part in the negotiations and now feels like he was bartered like a slave for sale."
+She frowned. "How... petty of him. I hope he'll regain his senses. He should be thankful that we managed to liberate his island without a single drop of blood.""
+Description (variant 3): "Sharp Spear was once more standing at a podium in front of the gathered parliament representatives. "...And that is why, esteemed representatives, you should vote to approve and ratify this purchase." Having finished her thirty minute speech, she wrapped her hoof around a glass of water and drank from it.
+"Thank you, Ms. Spear," the speaker of the parliament said, then turned to the audience. "Are there any questions or objections?"
+A cat with a top hat stood up. "I have a question, if I may. Ms. Spear, this purchase will not only use up all of the government budget allocated for 'unexpected expenditures', but will also result in a deficit. Will this require us to take a loan to fund the purchase, and to raise additional revenues for the next year's budget?"
+Sharp seemed to regret emptying her entire glass. "The finance minister will take care of it, do not worry. The government will avoid raising taxes next year, if that's what you're worried about."
+Another cat, this time one wearing glasses, also stood up. "Ms. Spear, if the Rasdom of Purrsia is to be abolished following this purchase, what will happen to the Ras? You made no mention of him during your speech. Will he simply be allowed to remain a citizen?"
+The audience hissed in disdain, giving Sharp a few seconds to produce an answer. "He has committed no crime, and slavery was outlawed on the island... I do not think we have legal grounds to prosecute him, unless you wish him to be accused of treason or collaboration."
+The parliament room erupted into arguing and shouting. "Order!" the speaker of the parliament exclaimed. "One at a time, please. Unless you have no more questions or objections, in which case we may proceed with the vote."
+That seemed to calm down the representatives, which made Sharp quietly mumble "Thank the gods" to herself."
+
+Option A: "Time to celebrate!"
+  - add_timed_idea
+  - Grants Idea: "Payment For The Purrsia Purchase"
+    Description: "Abyssinia has agreed to pay a rather substantial amount of funds in exchange for the island of Purrsia."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.91 [triggered by abyssinia.90]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Sell Purrsia"
+Description (variant 1): ""You offered them THAT much and they still refused?!" Gomez exclaimed in a mix of frustration and disbelief.
+Humbert nodded somberly. "Unfortunately, they were still not interested in selling the island."
+Gomez rubbed his temples with his paws. "Right... can't say I'm surprised or disappointed." He released some tension with a sigh. "Time for plan B, I suppose."
+"...We send a message to the Ras of Purrsia and hope he's willing to organize an armed rebellion?" Humbert asked in a tone which implied it was a bad idea.
+"Yes. Not like we have other options to regain the island. Or would you prefer for us to declare war and try to navally invade it?"
+The orange cat shook his head. "You are right as always, your majesty...""
+Description (variant 2): ""WHAT?! JUST HOW STUPID ARE THEY?!" Morticia exclaimed loudly.
+Humbert seemed unphased by her as he nodded. "Unfortunately, they were still not interested in selling the island."
+Morticia slammed her fist on the office table. "Not only were we offering a peaceful, diplomatic solution, but plenty of our hard-earned wealth as well! It's like they have no respect for us at all!"
+"Calm down, please," Humbert requested. "Didn't Dejen- I mean [ROOT.ABY_king_loc_cap] Gomez have a plan B?"
+Morticia inhaled sharply, then exhaled slowly. "Right, yes. We send a message to the Ras of Purrsia and hope he's willing to organize an armed rebellion. Seems like it's the only option we have. Not like we can just declare war on them and launch a suicidal naval invasion on the island."
+"Indeed," Humbert replied with some hesitation."
+Description (variant 3): ""So, what do you think?" Sharp Spear asked.
+Merkurioz Zoba, the grizzled and scarred Alwani zebra, nodded. "I believe your plan may succeed, if God wills it. However, it relies on the occupiers not sending forth reinforcements onto the island."
+"I doubt they will. Purrsia isn't that important or valuable."
+"You may never know for sure. A rat may fight with great ferocity over a mere crumb of bread."
+The mare frowned in thought. "Based on my intelligence, you won't have a lack of catpower. The locals should be easy to recruit. So if they crack down on the resistance cell harder, you'll just need more weapons. The rest, I'm sure, you can handle."
+"The lack of slavery on the island, and its largely homogenous feline population, might mean recruitment won't be as easy as during the glory days of our great rebellion."
+"Yeah, we can't rally them the same way as on the mainland. Try to take a different angle. Spread anti-griffon and anti-imperialist propaganda. Appeal to their patriotism."
+Merkurioz couldn't help but laugh. "You speak like a warrior of the Patriotic Front! What happened to you, little filly?"
+Sharp grinned. "I suppose they're a bad influence on me.""
+
+Option A: "Contact the Ras of Purrsia."
+  - set_country_flag = ABY_purrsian_resistance_unlocked
+
+Option B: "Contact the Purrsian rebels."
+  - set_country_flag = ABY_purrsian_resistance_unlocked

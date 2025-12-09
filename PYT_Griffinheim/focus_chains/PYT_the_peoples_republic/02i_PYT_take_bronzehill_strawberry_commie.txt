@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: PYT_take_bronzehill_strawberry_commie
+================================================================================
+Name: "The Diamond Revolution"
+Description: "The diamond dogs escaped slavery, but ended up getting out of the frying pan into the fire as they became subjects of the Emperor and aristocrat lords. But now, finally, the dogs will receive the true liberty they have always sought. While we're at it, we can save the peasants of Strawberry as well."
+
+Prerequisites: PYT_the_revolution_marches_on
+Cost: 4 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: marschen.41
+  - triggers: marschen.41
+
+--------------------------------------------------------------------------------
+EVENT: marschen.41
+--------------------------------------------------------------------------------
+Title: "Herzland's Offer"
+Description: "After their victory over the Imperials, the [From.GetRulingParty] of Greifenmarschen founded the [From.GetName] on its ruins, its name already implying their desire to unite all neighbouring nations under a single banner.\n\nWhile they understandably do not negotiate with everyone, they seem to be willing to do so with us. Envoys from Griffenheim arrived in [Root.Capital.GetName] today, delivering us an offer: We could voluntarily relinquish our sovereignty and join [From.GetNameDef], and in return maintain some degree of autonomy.\n\nWhile it is tempting, it would indeed mean we'd abandon our independence, and it remains to be seen if all the various ideologies in Herzland can truly co-exist like they promise."
+
+Option A: "We shall join this new nation!"
+  - annex_country
+
+Option B: "We're not so sure about this..."
+  - triggers: marschen.42
+
+--------------------------------------------------------------------------------
+EVENT: marschen.42 [triggered by marschen.41]
+--------------------------------------------------------------------------------
+Title: "[From.Owner.GetName] Refuses"
+Description: "Our envoys have returned with unfortunate news. [From.GetNameDefCap] has no desire to join our nation and wish to instead maintain their sovereignty and independence. No matter how much our diplomats tried to negotiate and shower them with promises of autonomy, they steadfastly refused. The quill has failed, but the sword remains an option."
+
+Option A: "War it is then!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We must respect their decision."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: marschen.41
+--------------------------------------------------------------------------------
+Title: "Herzland's Offer"
+Description: "After their victory over the Imperials, the [From.GetRulingParty] of Greifenmarschen founded the [From.GetName] on its ruins, its name already implying their desire to unite all neighbouring nations under a single banner.\n\nWhile they understandably do not negotiate with everyone, they seem to be willing to do so with us. Envoys from Griffenheim arrived in [Root.Capital.GetName] today, delivering us an offer: We could voluntarily relinquish our sovereignty and join [From.GetNameDef], and in return maintain some degree of autonomy.\n\nWhile it is tempting, it would indeed mean we'd abandon our independence, and it remains to be seen if all the various ideologies in Herzland can truly co-exist like they promise."
+
+Option A: "We shall join this new nation!"
+  - annex_country
+
+Option B: "We're not so sure about this..."
+  - triggers: marschen.42
+
+--------------------------------------------------------------------------------
+EVENT: marschen.42 [triggered by marschen.41]
+--------------------------------------------------------------------------------
+Title: "[From.Owner.GetName] Refuses"
+Description: "Our envoys have returned with unfortunate news. [From.GetNameDefCap] has no desire to join our nation and wish to instead maintain their sovereignty and independence. No matter how much our diplomats tried to negotiate and shower them with promises of autonomy, they steadfastly refused. The quill has failed, but the sword remains an option."
+
+Option A: "War it is then!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We must respect their decision."
+  - add_political_power = -100

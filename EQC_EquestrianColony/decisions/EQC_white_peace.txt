@@ -1,0 +1,33 @@
+================================================================================
+DECISION: EQC_white_peace
+================================================================================
+Name: "Sue For Peace"
+Description: "The unthinkable has happened. Equestria has surrendered. The Princesses are fleeing to Sunset at this very moment. Yet the enemy has to cross a sea to reach us, so we are safe for the moment. Perhaps we can convince them to sign a truce with us, to buy us some time..."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - mareland.2
+  - mareland.3
+
+--------------------------------------------------------------------------------
+EVENT: mareland.2
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Seeks a White Peace"
+Description: "Seeing the circumstances of the war slowly turning against them, the ponies in New Mareland wish to sign a separate peace with us, in order to preserve their sovereignty. This would of course end the war with them much earlier than expected, and allow us to focus our attention to other matters. An invasion across the ocean would be difficult to achieve, especially as our control over Equestria itself is yet to be fully secured."
+
+Option A: "They can have peace, for now."
+  - add_political_power = -50
+
+Option B: "Peace? Ha!"
+  - triggers: mareland.3
+
+--------------------------------------------------------------------------------
+EVENT: mareland.3 [triggered by mareland.2]
+--------------------------------------------------------------------------------
+Title: "Our Offer of Peace Rejected"
+Description: "This morning, we have received a communique from the [From.GetName], in response to our offer of a separate peace.\nIt seems that it was wishful thinking to hope that this request would be granted. [From.GetLeader] has reaffirmed their hostility to all Equestrian dependencies, and as such, they will finish the war, no matter the cost."
+
+Option A: "The sea is our wall."
+

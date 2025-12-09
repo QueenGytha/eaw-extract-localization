@@ -1,0 +1,46 @@
+================================================================================
+EVENT CHAIN: changelings.8
+
+TRIGGERED BY:
+  [EVENT] changelings.8
+  [EVENT] olenia.3
+  [EVENT] olenia.4
+
+Events in chain: changelings.8, news.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.8
+--------------------------------------------------------------------------------
+Title: "Olenia Surrenders"
+Description: ""Cowards, the lot of them," Hivesmarschall Trimmel said, shaking his head. "I barely started my tanks before the Olenians folded. My Panzers still have half-full tanks of gasoline. The Olenians must be issued white flags with their soldiery kits, because I've never seen so many fly so quickly. I almost shot at them out of frustration. Almost."
+
+Queen Chrysalis frowned down at her Hivesmarschall, though her ire was not for him. "Were they trying to call a bluff? Did [OLE.GetLeader] really not think we would dare to invade Olenia if they refused? How laughable." She shook her head and waved her hoof to dismiss Trimmel. "Very well, if they won't put up a fight, then we have nothing to gain by slaughtering them save for another enemy. The equipment and bugpower we saved from the Olenians surrendering would be best used against Equestria. They will be the real tough nut to crack, and so we must throw everything we have against them. That's where the real fight lies.""
+
+Option A: "Olenia... all that chest pounding and for what? A few dozen dead deer?"
+  - add_political_power = 40
+  - add_stability = 0.05
+  - add_war_support = -0.05
+  - set_country_flag = OLE_CHN_puppet
+  - set_country_flag = CHN_annexed_olenia_by_event
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - triggers: news.15
+
+--------------------------------------------------------------------------------
+EVENT: news.15 [triggered by changelings.8]
+--------------------------------------------------------------------------------
+Title: "Second Vienna Award"
+Description: "[This.GetNewspaperHeader]A treaty has been signed at Vienna following German arbitration that will see Northern Transylvania restored to Hungarian rule.
+
+The territory had previously been awarded to [ROM.GetNameDef] upon the conclusion of World War I, leading to a bitter dispute. 
+
+Are these the first of many borders to be adjusted, now that a new order seems to have been established in Europe?"
+
+Option A: "We shall see how long this lasts."
+
+Option B: "The map of Europe shall be redrawn."
+
+Option C: "Hopefully these revisions will favor us some day."

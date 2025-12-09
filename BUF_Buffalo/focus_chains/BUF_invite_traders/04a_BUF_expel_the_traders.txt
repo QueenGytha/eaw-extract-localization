@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: BUF_expel_the_traders
+================================================================================
+Name: "Expel the Traders"
+Description: "Many of the traders have betrayed our trust and exploited our resources and our people. They are no longer welcome here. Only traders who will treat workers fairly will be allowed."
+
+Prerequisites: BUF_seize_the_corporations
+Cost: 10 days
+
+Effects:
+  - triggers: bufstate.22
+  - triggers: bufstate.23
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.22
+--------------------------------------------------------------------------------
+Title: "Expel the Traders"
+Description: "By the public demand, the majority of the Equestrian traders have been sent out of the buffalo state. Will the communists take this opportunity?"
+
+Option A: "Right."
+  - remove_ideas = BUF_equestrian_traders
+  - remove_ideas = BUF_equestrian_traders8
+  - remove_ideas = BUF_equestrian_traders14
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.23
+--------------------------------------------------------------------------------
+Title: "Gorick Agitates the Crowd"
+Description: "The leader of the Buffalo National Party, Gorick, agitated the crowd to take up arms against the current establishment and take over the Buffalo State, transferring control into the hooves of the every free buffalo out there. He questions the authority of the chief council and demands all power to transferred to the Buffalo National Party."
+
+Option A: "Accept the terms."
+
+Option B: "No revolutions here!"
+  - start_civil_war

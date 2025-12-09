@@ -1,0 +1,54 @@
+================================================================================
+DECISION: GRF_triton_offer_to_YAK
+================================================================================
+Name: "Offer Help to Kingdom of Yakyakistan"
+
+Cost: 15 political power
+One-time decision
+
+Triggered Events:
+  - griffons.123
+  - griffons.125
+  - griffons.127
+
+--------------------------------------------------------------------------------
+EVENT: griffons.123
+--------------------------------------------------------------------------------
+Title: "An Unwelcome Guest"
+Description: "Between the traitorous Jaki, the communist Ghenikhan and his hesitant Equestrian allies, Prince Rutherford had enough to worry about. He was already in a bad mood when he was told a griffon had arrived in Yakistown.\n\n"Catbirds not welcome in Yakyakistan!" Rutherford yelled at the intruder, "Leave now or else!"\n\n"Come now, Your Majesty," the griffon replied with a smirk, "Is that any way to treat a foreign dignitary? Especially when I have something to offer."\n\nRutherford's expression softened. "What catbird want?"\n\n"We've heard about your little civil war, and we'd like to help. I'm prepared to offer weapons, but in addition to payment I'll need a promise from you. The land in Nova Griffonia inhabited by yaks-"\n\n"The land catbirds stole from yaks!"\n\n"Yes, well, be that as it may, it's our land now. We'd like a promise that you won't make any trouble for us there in the near future."\n\nRutherford considered the deal. Griffons had been the enemies of yaks for generations, and accepting the current border with Nova Griffonia would be very unpopular. Yet in the here and now he needed guns. Equestria only offered a pittance, and Stalliongrad's help came with strings attached. Maybe this trade was worth the cost?"
+
+Option A: ""Yaks accept. Catbirds bring guns now!""
+  - add_timed_idea
+  - Grants Idea: "Payments to Greedy Catbirds"
+  - triggers: griffons.125
+
+Option B: ""No deal! Leave before yak SMASH catbird!""
+  - add_war_support = 0.025
+  - triggers: griffons.127
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.125 [triggered by griffons.123]
+--------------------------------------------------------------------------------
+Title: "Yakyakistan Accepts"
+Description: "We have received word that [YAK.GetNameDef] has agreed to our proposal. In exchange for some of our weapons, they have promised not to make war against us or agitate the yak populations in our border regions.\n\nThe deal has been a major success for Triton Blackpeak and his associates. Many thought the proud yaks would refuse to deal with us, especially after our past conflicts. Yet Triton's diplomatic talent seems to have won them over."
+
+Option A: "That's one less border to worry about."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.127 [triggered by griffons.123]
+--------------------------------------------------------------------------------
+Title: "Yakyakistan Refuses"
+Description: "We have received word that [YAK.GetNameDef] has rejected our proposal. They refused to discuss our offer of weapons in exchange for a treaty of non-aggression, and insulted our envoys until they agreed to leave.\n\nIn hindsight it is not surprising that the proud yaks were unwilling to deal with us, especially after past conflicts. Still, this has come as a bit of an embarrassment for Triton Blackpeak, who originally proposed the deal."
+
+Option A: "You can lead a yak to water, but you better not let him know you're doing it."
+

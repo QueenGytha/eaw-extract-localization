@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: CTL_deal_with_doelhi
+================================================================================
+Name: "Deal with Doelhi"
+Description: "A loose confederation of native Hindians, Doelhi has long been an enemy of Chital for the length of the two's existence. Peace always seemed an unlikely option between our two nations but now, as tides have changed, perhaps there is still a chance that we can reconcile. But either way, they must join a united Hindia as all deer will."
+
+Prerequisites: CTL_hindia_united
+Cost: 5 days
+
+Effects:
+  - triggers: chital.145
+
+--------------------------------------------------------------------------------
+EVENT: chital.145
+--------------------------------------------------------------------------------
+Title: "The Last Offer Of The Stagataka Summit"
+Description: "The discussions were long and tiresome for all concerned as the future of Hindia was fought out with words to avoid fighting it out with guns and shells. The Hindian Confederation had graciously agreed to come to the talks which itself was a sign of progress, given the recent building tensions we had prepared for a rejection of our offer.
+
+The main subject of discussion was of course the unification of Hindia. There was no point tiptoeing around the subject. They made the case that they should be the ones to unify the continent due to their superior population numbers. We countered that our industry was closer to a modern state than theirs and would be able to provide the economic support that such a union would require.
+
+These two viewpoints are very difficult to argue around without resulting to base comparisons and national bravado. One wrong word here or ill-conceived comparison there and these peaceful negotiations would turn very violent very quickly."
+
+Option A: "We must march on, hoof and hoof."
+  - triggers: chital.146
+
+Option B: "Wait, this wasn't on the agenda!"
+  - triggers: chital.147
+
+--------------------------------------------------------------------------------
+EVENT: chital.146 [triggered by chital.145]
+--------------------------------------------------------------------------------
+Title: "Summit Ends Successfully"
+Description: "Our diplomats are to be commended for their hard work and clever negotiations. They have through our economic figures, military reports and the sheer weight of our argument convinced the Hindian Confederation that they should join their nation with ours and aid in the formation of a peacefully unified Hindia.
+
+With a few signatures overnight a newly united nation is born with more economic, military and political power than has been seen in this corner of the world for many years. The future of a united Hindia has just taken one massive leap forward with the conclusion of the Stagataka summit."
+
+Option A: "All these concessions..."
+  - add_stability = 0.05
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: chital.147 [triggered by chital.146]
+--------------------------------------------------------------------------------
+Title: "Summit Ends In Disaster"
+Description: "The Stagataka conference has ended in disaster. Exactly what we feared would happen has come to pass. During a discussion about the shared cultural history of our nations, the Hindian Confederation's ambassador took a throwaway comment about cooking and blew it out of all proportions, claiming we had insulted their history and culture. Things quickly escalated when they claimed that we weren't fit to annex a dung pile let alone Hindia.
+
+The summit descended into a brawl with tables flipped and stags rutting on all sides. Following such a fiasco it seems that war is now unavoidable."
+
+Option A: "But it was all going so well until then!"
+  - add_political_power = 150
+  - declare_war_on

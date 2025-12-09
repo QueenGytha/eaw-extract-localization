@@ -1,0 +1,175 @@
+================================================================================
+FOCUS: NIM_suspend_ostracism
+================================================================================
+Name: "Suspend The Graphe Paranomon"
+Description: "The purists have increased their control over the military to the point where they are now openly conspiring against democracy! They seek to intimidate the Ecclesia into suspending the Graphe Paranomon, the fundamental law that enables undemocratic laws to be overturned. Is this how democracy dies?"
+
+Prerequisites: NIM_appoint_new_commander
+Cost: 5 days
+
+Effects:
+  - triggers: nimbusia.44
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.44
+--------------------------------------------------------------------------------
+Title: "Democracy Under Siege"
+Description: "The last few months have seen the support for the purist officers spread well beyond the ranks of the military. The young officer Andreia has managed to persuade and intimidate many Nimbusians to her side. As time passed, she and her supporters grew bolder and bolder, openly denouncing democracy.
+
+The tensions have risen to a boiling point, however, with Andreia pushing a law through the Boule which would suspend the Graphe Paranomon, the law that allows unjust laws to be repealed. To everyponies surprise, however, the citizens of Nimbusia did not stand for this anti-democratic move from the purists! The pegasus officer's speech before the Ecclesia was arrogant and already assumed her victory, but the other factions rallied and bonded forces to stop Andreia. Falling just short of a majority, the move that would secure the purists' power was rejected by the citizens! Andreia stormed out of the theatre, boiling with rage, as the ponies that still supported democracy celebrated long into the night!"
+
+Option A: "There was no thunderous applause..."
+  - triggers: nimbusia.45
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.45 [triggered by nimbusia.44]
+--------------------------------------------------------------------------------
+Title: "A Secret Meeting"
+Description (variant 1): "Andreia managed to get herself into a private meeting with Scleroanavates, the Chief of Army. His support was going to be crucial in the upcoming events. Although the general got his position with the help of the reformists, Andreia hoped that his loyalties remained with the military. She and Scleroanavates talked for hours about her plans for a new system which would put the military in charge of the country and which would certainly give the Chief of Army a prominent place. Much to her surprise, the general seemed uninterested by her promise of power. When Andreia left the general's office, she felt less sure of Scleroanavates's support then she was before..."
+Description (variant 2): "Andreia managed to get herself into a private meeting with Keraunoptose, the Chief of Army. His support was going to be crucial in the upcoming events. The general, known for his virtue, was the natural candidate for the traditionalists, but Andreia hoped that she could still sway him to her side. It took only a short conversation before Keraunoptose already expressed his desire for the purist officer to leave. He already understood her plans and claimed that he saw some merit in her suggestions. He would let it up to the Gods whether the coup would succeed or not and if it did, the chief of army would support the new government. Andreia thanked her superior for at least this assurance, but in her thoughts she cursed him for cowardice. She would have to win the coup without his help!"
+Description (variant 3): "Andreia managed to get herself into a private meeting with Gylhippos, the Chief of Army. His support was going to be crucial in the upcoming events. Luckily for Andreia, she already knew that the purist was on her side. The conversation boiled down to planning the coup, with the experienced Field Marshall giving Andreia sound advice. Andreia, who had secretly began doubting if her plan could succeed, found herself relieved by Gylhippos's support. When she left his office, the pegasus was more determined than ever to see her vision for Nimbusia come true!"
+
+Option A: "The coup must succeed!"
+  - triggers: nimbusia.46
+  - triggers: nimbusia.47
+  - triggers: nimbusia.48
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.46 [triggered by nimbusia.45]
+--------------------------------------------------------------------------------
+Title: "Scleroanavates Betrays the Coup!"
+Description (variant 1): "It appears the purists, under the leadership of Andreia, have been planning a military takeover of Nimbusia ever since they got defeated in the Ecclesia. Luckily, the chief of army, Scleroanavates, has betrayed the conspirators to the government. [Root.GetLeader] has alarmed loyal army units and has sacrificed to the gods for a good end to this crisis, but at the moment Andreia and her lackeys still remain at large."
+Description (variant 2): "Scleroanavates has betrayed the purists! Supporters of the reformists and traditionalists are already rallying to arrest Andreia and her co-conspirators before she can finish her preparations! The purists need to act now. No doubt, no fear!"
+
+Option A: "Launch the Coup, we will fight!"
+  - add_political_power = -20
+  - triggers: nimbusia.49
+
+Option B: "Arrest her at once!"
+  - add_political_power = 20
+  - triggers: nimbusia.50
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.49 [triggered by nimbusia.46]
+--------------------------------------------------------------------------------
+Title: "The Battle Of Nimbusi"
+Description: "Andreia and her supporters rushed towards the Akropolis, the most defensible position in the city. Once there, they formed up, half of their formation still armed with the shields and spears that were the traditional weapon of the Nimbusian Hoplite. Soon enough, Scleroanavates, the traitor, arrived with his own forces. Moments later, the two were engaged with a pitched battle on the hill, with pegasi from both sides fighting on the ground and in the air.\n\nPurists and democrats fought each other for hours on the most sacred grounds of Nimbusi, many of the best warriors of the country dying in a battle where neither side was willing to surrender. When a crowd of citizens, some armoured and armed, and some not, marched up the Akropolis, Andreia briefly thought she was done for. However, the crowd was chanting her name! Apparently the people supported her and had rallied in the city!\n\nWith the loyalists stuck between the crowd and the purist coup-members, the battle was over quickly, with Scleroanavates fighting to the last pony, as a Nimbusian was supposed to. After the battle, Andreia quickly installed loyal soldiers to most important government positions, marking the end of democracy in Nimbusia."
+
+Option A: "We have proven our might!"
+  - add_stability = -0.1
+  - add_manpower = -1500
+  - set_country_flag = NIM_fash_coup_harmony
+  - triggers: nimbusia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_news.3 [triggered by nimbusia.49]
+--------------------------------------------------------------------------------
+Title: "Purist Coup In Nimbusia"
+Description (variant 1): "[This.GetNewspaperHeader]Under the leadership of a general, part of the Nimbusian military staged a coup in Nimbusia today. The chief of the army revealed the plot early, so the conspirators rushed to occupy important locations before they could be arrested. A pitched battle took place at the Akropolis of Nimbusi, the highest hill on the capital. But at the end of the day, the pegasi-first purist faction stood victorious. Tension had been brewing for some time in Nimbusia, but not many ponies expected such a dramatic result."
+Description (variant 2): "[This.GetNewspaperHeader]Under the leadership of a general, part of the Nimbusian military staged a coup in Nimbusia today. The chief of the army revealed the plot early, so the conspirators rushed to occupy important locations before they could be arrested. A pitched battle took place at the Akropolis of Nimbusi, the highest hill on the capital. At the end of the day, the purist conspirators were defeated, fighting to the last stallion and mare. Tension had been brewing for some time in Nimbusia, but not many ponies expected the military to go through with a coup. Nevertheless, democracy has triumphed in Nimbusia."
+Description (variant 3): "[This.GetNewspaperHeader]Under the leadership of a general, part of the Nimbusian military staged a coup in Nimbusia today. Reportedly, only few ponies resisted, with the military leaders assuring the citizens their takeover was for the good of the nation. Tension had been brewing for some time in Nimbusia, but not many ponies expected such a dramatic result."
+Description (variant 4): "[This.GetNewspaperHeader]Under the leadership of a general, part of the Nimbusian military staged a coup in Nimbusia today. However, citizens from the capital city quickly massed in the city-centre to protest against this turn of events. Eventually, the soldiers realised that they were horribly outnumbered by the democrats and had to cede control of the country back to the civilians. At the end of the day, democracy was preserved and many speculate that after this, the purists would not play a major role in Nimbusian politics again. "
+Description (variant 5): "[This.GetNewspaperHeader]Under the leadership of two generals, part of the Nimbusian military launched a coup in the capital, Nimbusi. With flawless discipline and cunning, the soldiers managed to stop anypony from resisting the takeover. The leaders of the two more democratic factions of Nimbusia have fled the capital, while the military enjoys their victory. The fate of Nimbusia hangs in the balance..."
+
+Option A: "[NIM.GetNimbusia3A]"
+  - clr_country_flag = NIM_fash_coup_harmony
+  - clr_country_flag = NIM_fash_coup_harmony_lost
+  - clr_country_flag = NIM_fash_coup_neutrality
+  - clr_country_flag = NIM_fash_coup_neutrality_lost
+  - clr_country_flag = NIM_fash_coup_fash
+
+Option B: "[NIM.GetNimbusia3B]"
+
+Option C: "[NIM.GetNimbusia3C]"
+
+Option D: "[NIM.GetNimbusia3E]"
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.50 [triggered by nimbusia_news.3]
+--------------------------------------------------------------------------------
+Title: "Purists Arrested"
+Description: "Scleroanavates's warning came just in time! It appears that the purists were just about ready to launch their coup and at that point it would have been up to the Gods if our democracy. Most soldiers stood down when they found out we had discovered their plans, but Andreia's closest supporters insisted on fighting Scleroanavates and the ponies loyal to him, using a gymnasium as their staging ground. Even though the purists' cause was doomed from the onset of the battle, they fought to the last pegasus, taking many brave Nimbusians with them to the grave. However, when night fell in Nimbusi, the purist coup was thwarted before it could ever really take shape. "
+
+Option A: "Let us honour the fallen heroes of democracy."
+  - add_stability = -0.03
+  - add_manpower = -200
+  - set_country_flag = NIM_fash_coup_neutrality_lost
+  - set_country_flag = NIM_fash_coup_harmony_lost
+  - triggers: nimbusia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.47 [triggered by nimbusia.50]
+--------------------------------------------------------------------------------
+Title: "A Final Warning"
+Description: "It was the night before the coup and Andreia had trouble sleeping. Much was on the line. Her vision for Nimbusia and her own life and that of her comrades. She had prepared the coup to the best of her ability, listing the strategic points and buildings she had to capture in the capital. She only discovered how tense she truly was when her body completely froze after hearing a knock on her front door. Still, Andreia steeled herself and answered the door, half expecting guardsponies who had come to arrest her. However, on her doorstep stood but one pegasus, general Keraunoptose, the chief of army.\n\nThe stallion apologised for coming at such a late hour and Andreia let him in, surprised by his visit. Keraunoptose spoke at length over the dangers of what Andreia was doing, He warned her that a coup did not lead to glory, but to bloodshed between brothers and sisters. He reiterated that he would not stop Andreia and that was when the mare interrupted the general. Calmly, much unlike her usual, she explained that she would not head her warning. Too much was at stake. The honour of the Nimbusian military and the future of the country itself. When she finished, she swore she could spot some resigned sadness in the general's eyes. After the stallion had left, she could not help but feel she had disappointed him.\n\nAndreia could not sleep that night."
+
+Option A: "I must do this."
+  - add_political_power = -15
+  - triggers: nimbusia.51
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.51 [triggered by nimbusia.47]
+--------------------------------------------------------------------------------
+Title: "The Military Takeover"
+Description (variant 1): "At dawn today, without warning, the purists launched a military coup of the government. Occupying key roads and buildings in the capital, the conspirators, under the leadership of Andreia seemed to pull off a flawless victory. The mare and her supporters underestimated just how much the Nimbusian people loved their democracy. When news of the coup spread throughout the city, a crowd of citizens and perioikoi gathered on the agora, protesting the military government. With so many ponies leaving going out, the small force of conspirators was unable to stop them from coming together.\n\nAndreia herself appeared at the agora, trying to calm down the protesters, but instead she was showered with fruit and stones, forced to flee the square. The ponies then began forcing the purists out of many of the buildings they occupied just this morning. Scattered and without clear leadership, the purists soon shattered and fled Nimbusia. The citizens and perioikoi celebrated the retreat of the would-be dictators. Democracy had won the day!"
+Description (variant 2): "Andreia launched her coup at dawn, without warning. She had assigned groups of her most loyal supporters to take over crucial buildings in the capital. Although some ponies resisted, especially reformists, the takeover of the akropolis, the central squares and government buildings went well. Now the most important objective was preventing especially democratic ponies from banding together. So Andreia rushed towards the central broadcasting station of Nimbusia to calm the citizens down.\n\nVia radio broadcast, Andreia addressed Nimbusians and urged them to stay home. She told them that the army had found evidence of the other factions rigging votes and conspiring against Nimbusia. She explained that Metakeros was on the payroll of the griffons and that the reformists wished to sell out the country. And indeed no big revolt came. When night fell on Nimbusia, no pony contested the purist takeover. The army had stayed in its barracks and the civilians stayed at home. A burden fell off Andreia's shoulders. They had saved Nimbusia and secured power for themselves. The future is bright..."
+
+Option A: "That went smoothly."
+  - add_stability = -0.04
+  - add_manpower = -30
+  - set_country_flag = NIM_fash_coup_neutrality
+  - triggers: nimbusia_news.3
+
+Option B: "Good riddance!"
+  - add_stability = -0.04
+  - add_manpower = -60
+  - set_country_flag = NIM_fash_coup_neutrality_lost
+  - triggers: nimbusia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.48 [triggered by nimbusia.51]
+--------------------------------------------------------------------------------
+Title: "An Exchange Of Oaths"
+Description: "It was the evening before the coup and Andreia was about to go to sleep. Much was on the line, but Gylhippos and she had prepared the coup to the best of their ability, listing the strategic points and buildings the purists had to capture in the capital. But before she could sleep, an unexpected knock on the door made Andreia's body tense up. After a moment Andreia steeled herself and answered the door, half expecting guardsponies who had come to arrest her. However, on her doorstep stood but one pegasus, field marshal Gylhippos himself, the chief of army.\n\nThe stallion apologised for coming in at such a late hour, but there was something both of them still had to do. Andreia could not help to glare at Gylhippos's side, where a dagger was sitting in its sheath. The older stallion followed the mare's gaze and smirked. "I am not here to kill you, Andreia. I am here to tie our fates."\n\nAndreia briefly thought about the improper ways that could be interpreted, but she understood what he meant. Gylhippos wanted to take an oath. She took a deep breath and glared sternly at the grey-eyed stallion. "Yes. That would be best."\n\nBoth generals took a while to determine the exact contents of their oath, the dagger on the table between them as they discussed. Andreia felt the last of her doubts melt away in the presence of a great hero like Gylhippos, a stallion both brave and wise.\n\nAs was tradition, the pegasi looked each other in the eye as they recited their oath, calling upon the gods as their witnesses. To seal their promise, the generals both made a small cut in their flesh, a few red drops of blood falling on Andreia's table. It was one of the most intense feelings the mare had ever felt. She was alive, at the zenith of her power and she knew the world would tremble beneath her hooves! One stare at her co-conspirator told Andreia that he felt much the same, although the stallion managed to conceal it much better than herself. Evening had given way to night, but there was still time left to enjoy the calm before dawn... "
+
+Option A: "We are in this together."
+  - add_political_power = 30
+  - triggers: nimbusia.52
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.52 [triggered by nimbusia.48]
+--------------------------------------------------------------------------------
+Title: "A Flawless Takeover"
+Description (variant 1): "Without warning, the purists and a significant part of the military launched a coup today. It appears that Andreia, the purist leader and Gylhippos, the chief of army, had conspired together to bring down Nimbusian Democracy. News of such a conspiracy never reached the civilian government in time to arrest the scheming generals. The meticulous planning of the purists guaranteed their victory that day. Overwhelming force and silver tongue convinced key bureaucrats and supporters of democracy that any resistance was futile. However, Metakeros and Pegalaios managed to flee Nimbusi with some of their most faithful supporters. Although the traitors controlled the streets of the capital, they had not yet conquered the hearts of the Nimbusians."
+Description (variant 2): "Andreia and Gylhippos launched their coup at dawn, without warning. The two had assigned groups of purists to take over crucial buildings in the capital, making sure to attach well-spoken officers to each group. These officers managed to convince even most reformists that wanted to fight that they had to stand down, since there was no hope for their cause. Momentum was everything, if resistance didn't materialise the first day, it would not afterwards. The takeover of the akropolis, the central squares and government buildings went without the spilling of any blood. Now the most important objective was preventing especially democratic ponies from banding together. So Gylhippos rushed towards the central broadcasting station of Nimbusia to calm the citizens down.\n\nVia radio broadcast, the chief of army addressed Nimbusians and urged them to stay home. He told the ponies that the institutions of the country would be restored as soon as any traitors were dealt with. The stallion's calm and commanding voice doused the fires of resistance before they could rage out of control. And indeed no big revolt came. When night fell on Nimbusia, no pony contested the purist takeover. The army paraded the streets to show its compliance with the new government and the civilians stayed at home. A burden fell off Andreia's shoulders. They had saved Nimbusia and secured power for themselves. The future is bright..."
+
+Option A: "Perfect!"
+  - add_political_power = 30
+  - set_country_flag = NIM_fash_coup_fash
+  - triggers: nimbusia_news.3
+
+Option B: "There is still hope..."
+  - set_country_flag = NIM_fash_coup_fash
+  - triggers: nimbusia_news.3
+  - triggers: nimbusia.53
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.53 [triggered by nimbusia.52]
+--------------------------------------------------------------------------------
+Title: "Resurgence"
+Description: "Exiled to the mountains, the reformists and the traditionalists put aside their differences. Both factions knew that only by working together, the blight of tyranny could be cured before it would corrupt every part of Nimbusia. The politicians got to work, keeping their efforts secret. Supporters were recruited, especially from the perioikoi, a group that was hugely supportive of Metakeros. Pegalaios, working as hard as somepony half his age, flew from village to village, rallying the support from the pious rural folk.\n\nWith the support of the country rallied behind them, the reformists and the traditionalists marched to Nimbusia. A swarm of pegasi descended upon the city as unicorns and earth ponies flooded the streets. Many purists tried to fight the mass of citizens, leading to many brawls. The ponies of the capital soon noticed what was going on and joined the revolt against the military, proving crucial in winning the fight. The coup had been thwarted before it could consolidate power, but it had cost the lives of many brave ponies..."
+
+Option A: "Bent, but not broken."
+  - add_stability = -0.03
+  - add_manpower = -500
+  - triggers: nimbusia_news.7
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_news.7 [triggered by nimbusia.53]
+--------------------------------------------------------------------------------
+Title: "Nimbusian Reaction"
+Description: "[This.GetNewspaperHeader]In a truly shocking series of events, the newly risen military government of Nimbusia has been shattered by a counter-coup. The military had previously seized absolute power in nimbusia through a power play, capturing and exiling all their potential political opponents. During their exile, these politicians and philosophers banded together and started to gather their forces from those discontent with the new administration. An army of common ponies soon marched on Nimbusi and, after heavy fighting with the military garrison stationed there, overthrew the military government. This news has come as a massive relief to most nations near Nimbusia, as the military government had already started to make aggressive moves towards its neighbours."
+
+Option A: "Nimbusia prevails!"
+
+Option B: "It seems that the fires of democracy proved stronger than the sword."

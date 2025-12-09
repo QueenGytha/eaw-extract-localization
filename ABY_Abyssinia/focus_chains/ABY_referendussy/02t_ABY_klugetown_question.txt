@@ -1,0 +1,277 @@
+================================================================================
+FOCUS: ABY_klugetown_question
+================================================================================
+Name: "The Klugetown Question"
+Description: "From what I understand, the only reason Klugetown is marked on any map as a "country" is because Maregypt didn't want Abyssinia to reassert its control over the area for geopolitical reasons. Which is stupid, as the city was run for years by a brutal criminal gang. I guess it's time to resolve this dispute, too..."
+
+Prerequisites: ABY_katren_question
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.106
+  - triggers: abyssinia.102
+  - triggers: abyssinia.224
+  - triggers: abyssinia.227
+  - triggers: abyssinia.223
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.106
+--------------------------------------------------------------------------------
+Title: "The [From.GetAdjective] Ultimatum"
+Description: "The government of [ABY.GetName] has demanded a return of control over our foreign policy and economy. With Maregypt no longer protecting us to counterbalance the [From.GetAdjective] threat, we are vulnerable. While we likely cannot hold off a war long-term, we may be able to preserve our independence long enough to make them give up and go away.\n\nWhat are we to do? Although Verko bowed to the Storm King to keep Klugetown autonomous, [ABY.GetLeader] hardly has the same power or authority as he did."
+
+Option A: "Another boot to lick, but Klugetown stays open."
+  - triggers: abyssinia.107
+
+Option B: "Klugetown's not bowing this time!"
+  - triggers: abyssinia.108
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.107 [triggered by abyssinia.106]
+--------------------------------------------------------------------------------
+Title: "The Autonomous City Of Klugetown"
+Description: ""While formally an Abyssinian city since its founding, there is nothing Abyssinian about the city itself," the head of security, a grizzled female cat, explained. "Cats are a minority of the population and Abyssinian isn't even the most spoken language. When you arrive in the city, don't expect a warm welcome. You should also consider language training courses in the various trade speech creoles used in the city."\nOne of the security officers sitting in front of her raised his paw.\n"I did not say it is time for questions yet. Allow me to finish speaking."\nThe paw lowered.\n"The city was run by the crime gang of Verko for many years. Your job will be tough, as the city is not used to having any law enforcement. Order was maintained by mafioso protection rackets and a monopoly on violence. A monopoly which threatens to become an oligopoly. This gang, and any other criminal groups, will need to be brought before justice swiftly. It is especially important that the new provisional autonomous government can rule effectively and have its legislative decisions enforced. Eventually, elections may be held, but that is a long way away. The point of this briefing is to make you understand that we all have a lot of work to do. Any questions?"\nThe paw rose again.\n"Go ahead.""
+
+Option A: ""Um, shouldn't it be called a TOWN? It's name isn't Klugecity, after all.""
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.108 [triggered by abyssinia.107]
+--------------------------------------------------------------------------------
+Title: "Klugetown Stands Defiant"
+Description (variant 1): ""I expect this city to be taken swiftly, and with minimal civilian casualties," [ABY.ABY_king_loc_cap] Gomez told his assembled military leadership. "Avoid the liberal use of artillery and try to keep civilian buildings intact when possible."\n"Your Eternal Resplendent Magnanimousness," Ras Thurston said, "have you seen the buildings of Klugetown? It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\nGomez appeared more stern. "It may be inevitable, but it is your job to keep it minimal. I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain."\nThurston prostrated himself before Gomez. "As you wish, Lord of Lords, Supreme Ruler of All!"\nThe other commanders, and Gomez himself, appeared uncomfortable by this display of extreme devotion."
+Description (variant 2): ""Gomez has written you all a letter with instructions," [ABY.ABY_queen_loc_cap] Morticia told the assembled military leadership, and started reading from a piece of paper. "'I expect this city to be taken swiftly, and with minimal civilian casualties. Avoid the liberal use of artillery and try to keep civilian buildings intact when possible.'"\n"Have you seen the buildings of Klugetown?" Ras Thurston asked. "It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\n"You are questioning the orders of your liege?" Morticia wondered. "Who are you and what have you done with Thurston?"\nThe Ras suddenly appeared embarrassed. "Um, I mean, of course, we will do our best to avoid it! My deepest apologies to our most wise and just King."\nMorticia sighed, and continued reading: "'I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain.'" Morticia nodded thoughtfully. "I think he is very much correct. Don't you agree?"\nThe commanders nodded, some more hesitantly than others."
+Description (variant 3): ""I expect this city to be taken swiftly, and with minimal civilian casualties," Sharp Spear told her assembled military leadership. "Avoid the unnecessary use of artillery and try to keep civilian buildings intact when possible."\nA donkey standing in line cleared his throat. "If I may, commander."\n"Yes, Enkara?"\n"With all due respect, is Klugetown not a hive of scum and villainy, full of criminals? Why are we trying to wear silk gloves on our hooves and paws?"\nSharp maintained a stiff upper lip. "Criminals are only a fraction of the population, and they, too, deserve a fair trial by a court. Our targets must remain enemy soldiers."\nA cat in the line couldn't help but chuckle. "Pardon me."\nThe purple pony raised an eyebrow. "What's so funny, Tamrat Pawit?"\nEveryone else turned to look at him, yet he still smirked. "Ma'am, did you not personally execute your former owner? With your own gun? Without a trial? Not saying that's a bad thing, mind you. It just seems you've gone soft."\nThe muscles on Sharp's neck tensed up. "We are not a desperate and angry band of revolutionaries any more, we are the Liberation Army. And we must act professionally now. We have a reputation to maintain. Do you all understand?"\nThe commanders nodded, some more hesitantly than others."
+
+Option A: "We did try to resolve this peacefully."
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.102
+--------------------------------------------------------------------------------
+Title: "Abyssinia Wishes To Negotiate About Klugetown"
+Description: "The rise and fall of the Storm King has left quite an eclectic disorder over the continent, resulting in many independent states arising from the ashes. One of them is the city-state of Klugetown, previously an Abyssinian trade outpost on an oasis, now a seedy settlement where vice and weaponry is traded in equal amounts. We've opted to guarantee their independence to secure our southern border, as our relations with Abyssinia have been rather poor ever since the Manedalusian War.\n\nHowever, [ABY.GetNameDef] has different ideas. They consider Klugetown to be a part of their nation, and demand that we cease recognizing and supporting the city's government. Refusing might lead to conflict with Abyssinia, but perhaps we can try to negotiate further and ensure they won't immediately use military force against Klugetown?"
+
+Option A: "We will withdraw our support."
+  - triggers: abyssinia.103
+
+Option B: "We will only do it if they promise not to attack them."
+  - triggers: abyssinia.104
+
+Option C: "Nothing will change."
+  - triggers: abyssinia.105
+  - triggers: abyssinia.225
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.103 [triggered by abyssinia.102]
+--------------------------------------------------------------------------------
+Title: "Maregypt Ends Support Of Klugetown"
+Description (variant 1): ""A message from your foreign minister, Humbert Temesgen, your majesty!" the messenger proclaimed in a formal tone.\nGomez and Morticia glanced at each other across the dinner table. The [ABY.ABY_queen_loc_nocap] then forced a polite smile, albeit her sharp fangs were bare. "Can't you see we were in the middle of something here?!"\n"Apologies, your majesties, but this message was signed as urgent."\nMorticia frowned, but Gomez motioned her to calm down. "Tish, it's fine. Just a short interruption, that is all." He then turned to face the messenger. "Well, what's so important then?"\n"The head of Maregyptian government, [MGY.GetLeader], has accepted our request to stop interfering in Abyssinia's internal affairs and have withdrawn their support of Klugetown."\nMorticia raised an eyebrow. "Huh, I didn't expect them to back down so easily. Maybe they want to improve relations with us?"\nGomez shrugged. "Whatever the cause, it does mean that we can finally retake Klugetown. That crime-ridden shantytown has been a thorn on our dynasty's side for long enough.""
+Description (variant 2): ""A message from the foreign minister, Humbert Temesgen, your majesty!" the messenger proclaimed in a formal tone.\nMorticia, who was sitting at a dinner table in the middle of a meal, glared at him. She then forced a polite smile, albeit her sharp fangs were bare. "Can't you see I was in the middle of something here?"\n"Apologies, your majesty, but this message was signed as urgent."\nMorticia frowned. "Urgent does not mean you cannot knock on the door."\nThe messenger's formality was starting to waver. "I uh, my deepest and sincerest apologies, your majesty."\nThe [ABY.ABY_queen_loc_nocap]'s expression softened. "All apologies accepted. What is the message, anyways?"\nThe messenger regained his composure. "The head of Maregyptian government, [MGY.GetLeader], has accepted our request to stop interfering in Abyssinia's internal affairs and have withdrawn their support of Klugetown."\nMorticia raised an eyebrow. "Huh, I didn't expect them to back down so easily. Maybe they want to improve relations with us? Thank you for delivering this message, and I hope you learned a valuable lesson about manners today. You are dismissed."\nThe messenger saluted her and left the dining room."
+Description (variant 3): "As the Maregyptian pony emissary spoke, she seemed to try and ignore the fact that Sharp Spear was staring at her oddly. "...Thus, [MGY.GetLeader] has wisely decided to accept your request to stop interfering in our internal affairs and have withdrawn their support of Klugetown."\nSharp blinked. "Right, right. That's good. Great, even. What I hoped for."\nThe Maregyptian seemed concerned. "Miss, if I may ask, is everything alright? You are acting oddly, if I may be honest."\nShe shuffled in her seat uncomfortably. "Me? Um, no, I'm fine. I just, haven't seen anypony from home in a while..."\nThe emissary nodded. "I see. You're from Maregypt, correct? Yet your accent sounds Abyssinian."\n"I've developed an accent?" Sharp asked in disbelief, then shook her head. "Yes, I am. Though I've lived in Abyssinia for over twenty years. Not my choice, however."\n"Understood. Well, allow me to say, just between the two of us, that your Maregyptian heritage convinced [MGY.GetLeader] to accept your request, as a gesture of good will. Also, I should mention that your name is still in our service records, though according to them you are 'missing in action'."\nSharp's eyes widened. "Still? But I'm right here!"\n"To amend this, you'd have to visit one of the offices of the Maregyptian army and ask them to amend this. Legal requirement, you know."\nShe sighed heavily. "Okay. I'll keep that in mind. But for now, I have business to attend to...""
+
+Option A: "Now we can do whatever we want with them."
+  - add_political_power = 50
+  - triggers: abyssinia.106
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.106 [triggered by abyssinia.103]
+--------------------------------------------------------------------------------
+Title: "The [From.GetAdjective] Ultimatum"
+Description: "The government of [ABY.GetName] has demanded a return of control over our foreign policy and economy. With Maregypt no longer protecting us to counterbalance the [From.GetAdjective] threat, we are vulnerable. While we likely cannot hold off a war long-term, we may be able to preserve our independence long enough to make them give up and go away.\n\nWhat are we to do? Although Verko bowed to the Storm King to keep Klugetown autonomous, [ABY.GetLeader] hardly has the same power or authority as he did."
+
+Option A: "Another boot to lick, but Klugetown stays open."
+  - triggers: abyssinia.107
+
+Option B: "Klugetown's not bowing this time!"
+  - triggers: abyssinia.108
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.107 [triggered by abyssinia.106]
+--------------------------------------------------------------------------------
+Title: "The Autonomous City Of Klugetown"
+Description: ""While formally an Abyssinian city since its founding, there is nothing Abyssinian about the city itself," the head of security, a grizzled female cat, explained. "Cats are a minority of the population and Abyssinian isn't even the most spoken language. When you arrive in the city, don't expect a warm welcome. You should also consider language training courses in the various trade speech creoles used in the city."\nOne of the security officers sitting in front of her raised his paw.\n"I did not say it is time for questions yet. Allow me to finish speaking."\nThe paw lowered.\n"The city was run by the crime gang of Verko for many years. Your job will be tough, as the city is not used to having any law enforcement. Order was maintained by mafioso protection rackets and a monopoly on violence. A monopoly which threatens to become an oligopoly. This gang, and any other criminal groups, will need to be brought before justice swiftly. It is especially important that the new provisional autonomous government can rule effectively and have its legislative decisions enforced. Eventually, elections may be held, but that is a long way away. The point of this briefing is to make you understand that we all have a lot of work to do. Any questions?"\nThe paw rose again.\n"Go ahead.""
+
+Option A: ""Um, shouldn't it be called a TOWN? It's name isn't Klugecity, after all.""
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.108 [triggered by abyssinia.107]
+--------------------------------------------------------------------------------
+Title: "Klugetown Stands Defiant"
+Description (variant 1): ""I expect this city to be taken swiftly, and with minimal civilian casualties," [ABY.ABY_king_loc_cap] Gomez told his assembled military leadership. "Avoid the liberal use of artillery and try to keep civilian buildings intact when possible."\n"Your Eternal Resplendent Magnanimousness," Ras Thurston said, "have you seen the buildings of Klugetown? It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\nGomez appeared more stern. "It may be inevitable, but it is your job to keep it minimal. I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain."\nThurston prostrated himself before Gomez. "As you wish, Lord of Lords, Supreme Ruler of All!"\nThe other commanders, and Gomez himself, appeared uncomfortable by this display of extreme devotion."
+Description (variant 2): ""Gomez has written you all a letter with instructions," [ABY.ABY_queen_loc_cap] Morticia told the assembled military leadership, and started reading from a piece of paper. "'I expect this city to be taken swiftly, and with minimal civilian casualties. Avoid the liberal use of artillery and try to keep civilian buildings intact when possible.'"\n"Have you seen the buildings of Klugetown?" Ras Thurston asked. "It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\n"You are questioning the orders of your liege?" Morticia wondered. "Who are you and what have you done with Thurston?"\nThe Ras suddenly appeared embarrassed. "Um, I mean, of course, we will do our best to avoid it! My deepest apologies to our most wise and just King."\nMorticia sighed, and continued reading: "'I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain.'" Morticia nodded thoughtfully. "I think he is very much correct. Don't you agree?"\nThe commanders nodded, some more hesitantly than others."
+Description (variant 3): ""I expect this city to be taken swiftly, and with minimal civilian casualties," Sharp Spear told her assembled military leadership. "Avoid the unnecessary use of artillery and try to keep civilian buildings intact when possible."\nA donkey standing in line cleared his throat. "If I may, commander."\n"Yes, Enkara?"\n"With all due respect, is Klugetown not a hive of scum and villainy, full of criminals? Why are we trying to wear silk gloves on our hooves and paws?"\nSharp maintained a stiff upper lip. "Criminals are only a fraction of the population, and they, too, deserve a fair trial by a court. Our targets must remain enemy soldiers."\nA cat in the line couldn't help but chuckle. "Pardon me."\nThe purple pony raised an eyebrow. "What's so funny, Tamrat Pawit?"\nEveryone else turned to look at him, yet he still smirked. "Ma'am, did you not personally execute your former owner? With your own gun? Without a trial? Not saying that's a bad thing, mind you. It just seems you've gone soft."\nThe muscles on Sharp's neck tensed up. "We are not a desperate and angry band of revolutionaries any more, we are the Liberation Army. And we must act professionally now. We have a reputation to maintain. Do you all understand?"\nThe commanders nodded, some more hesitantly than others."
+
+Option A: "We did try to resolve this peacefully."
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.104 [triggered by abyssinia.108]
+--------------------------------------------------------------------------------
+Title: "The Maregyptian Response"
+Description (variant 1): ""A message from your foreign minister, Humbert Temesgen, your majesty!" the messenger proclaimed in a formal tone.\nGomez and Morticia glanced at each other across the dinner table. The [ABY.ABY_queen_loc_nocap] then forced a polite smile, albeit her sharp fangs were bare. "Can't you see we were in the middle of something here?"\n"Apologies, your majesties, but this message was signed as urgent."\nMorticia frowned, but Gomez motioned her to calm down. "Tish, it's fine. Just a short interruption, that is all." He then turned to face the messenger. "Well, what's so important then?"\n"The head of Maregyptian government, [MGY.GetLeader], has replied to our request to stop interfering in Abyssinia's internal affairs. They are willing to do so, but only if [ABY.GetNameDef] signs a treaty promising not to use military force against Klugetown."\nMorticia's frown deepened. "About what I expected. They are trying to make us look like aggressors, even though we are just trying to restore law and order in our own city!"\nGomez tapped his chin with his claw in thought. "I suppose Humbert awaits further instructions from me. Accepting is risky, but at least it would end the current stalemate. Refusal, however, could mean war remains the only option..."\n"What are your orders, your majesty?" the messenger inquired."
+Description (variant 2): ""A message from the foreign minister, Humbert Temesgen, your majesty!" the messenger proclaimed in a formal tone.\nMorticia, who was sitting at a dinner table in the middle of a meal, glared at him. She then forced a polite smile, albeit her sharp fangs were bare. "Can't you see I was in the middle of something here?"\n"Apologies, your majesty, but this message was signed as urgent."\nMorticia frowned. "Urgent does not mean you cannot knock on the door."\nThe messenger's formality was starting to waver. "I uh, my deepest and sincerest apologies, your majesty."\nThe [ABY.ABY_queen_loc_nocap]'s expression softened. "All apologies accepted. What is the message, anyways?"\nThe messenger regained his composure. "The head of Maregyptian government, [MGY.GetLeader], has replied to our request to stop interfering in Abyssinia's internal affairs. They are willing to do so, but only if [ABY.GetNameDef] signs a treaty promising not to use military force against Klugetown."\nMorticia's frown deepened. "About what I expected. They are trying to make us look like aggressors, even though we are just trying to restore law and order in our own city!" She inhaled sharply, and breathed out slowly. "So, is Humbert awaiting further instructions?"\nThe messenger nodded.\n"In that case...""
+Description (variant 3): "As the Maregyptian pony emissary spoke, she seemed to try and ignore the fact that Sharp Spear was staring at her oddly. "...Thus, [MGY.GetLeader] has wisely decided to agree to fulfill your request on one condition: that [ABY.GetNameDef] signs a treaty promising not to use military force against Klugetown. "\nSharp blinked. "Right, right. That's fine. Not a problem for us at all."\nThe Maregyptian seemed concerned. "Miss, if I may ask, is everything alright? You are acting oddly, if I may be honest."\nShe shuffled in her seat uncomfortably. "Me? Um, no, I'm fine. I just, haven't seen anypony from home in a while..."\nThe emissary nodded. "I see. You're from Maregypt, correct? It was hard to tell because of your accent."\n"I've developed an accent?" Sharp asked in disbelief, then shook her head. "Yes, I am. Though I've lived in Abyssinia for over twenty years. Not my choice, however."\n"Understood. Well, allow me to say, just between the two of us, that your Maregyptian heritage convinced [MGY.GetLeader] to entertain your request, as a gesture of good will. Also, I should mention that your name is still in our service records, though according to them you are 'missing in action'."\nSharp's eyes widened. "Still? But I'm right here!"\n"To amend this, you'd have to visit one of the offices of the Maregyptian army and ask them to amend this. Legal requirement, you know."\nShe sighed heavily. "Okay. I'll keep that in mind. But for now...""
+
+Option A: ""...Tell [MGY.GetLeader] we accept this offer.""
+
+Option B: ""...Tell [MGY.GetLeader] we cannot accept this offer.""
+  - triggers: abyssinia.105
+  - triggers: abyssinia.225
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.105 [triggered by abyssinia.104]
+--------------------------------------------------------------------------------
+Title: "KLUGETOWN NEGOTIATIONS FAIL"
+Description: "[This.GetNewspaperHeader]\n--------------------\nFROM MEKLIT DUNN IN R'ATAPHET, [?global.date.GetDateStringNoHour]\nAn official communique was released today by the ministry of foreign affairs of [ABY.GetNameDef], reporting that negotiations with [MGY.GetNameDef] about the status of the disputed territory of Klugetown will be suspended for an indefinite period of time. It was not made clear to the public what caused the negotiations to stall; some speculate that the Maregyptians refused to budge, others that [ABY.GetNameDef] demanded too much and refused to recognize the sovereignty of Klugetown. Whatever the reason, [ABY.GetNameDef]'s goal to change the status quo has failed, and Klugetown remains as a disputed territory free to govern itself under Maregyptian protection."
+
+Option A: "Oh well."
+  - add_political_power = -25
+  - add_war_support = 0.1
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.225 [triggered by abyssinia.105]
+--------------------------------------------------------------------------------
+Title: "Aftermath"
+Description (variant 1): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, staring into nothingness and saying nothing.\nThe cat blinked and flicked his ears. "Ma'am, is everything alright?"\nThe pony blinked as well. "Yeah. I'm fine."\nThe minister's eyes shifted anxiously and he cleared his throat. "So, what will we do about Klugetown now?"\nSuddenly Sharp's brow furrowed in anger. "I don't bucking know! What, you want me to go and end up in war with my homeland?"\nThe cat did his best to maintain a professional composure. "...You're from Klugetown?"\nSharp almost leaped out of her seat. "No! Maregypt! Why do they care about Klugetown so much? At least Manedalusia was worth fighting over! Klugetown is just some slum in the desert!"\n"Please, ma'am, calm down, this is highly unprof-"\n"I don't care! Those Maregyptian negotiators aren't very professional either. They know I'm from Maregypt, so they're using it to their advantage! They want me to back down and give up entirely!"\n"...I mean, we could."\nAll the wind left Sharp's sails. She stared at him, then nodded. "...True. Yeah, we could." She slowly retreated back onto her seat. "It's going to anger APF, but I did think about doing that. Klugetown doesn't want us, so why should we want Klugetown?"\n"Is that your final decision, then?"\nThe mare shook her head. "No. I will discuss this with my advisors. You'll get instructions after that. Let's end this meeting.""
+Description (variant 2): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, leaning on her hoof with a disinterested expression. "This had to be a meeting?" she asked with an exasperated tone.\nThe cat blinked and flicked his ears. "What do you mean, ma'am?"\n"I mean that this could've just been a message. We didn't have to arrange a thirty minute meeting for this."\nTaking this as a joke, the minister chuckled. "I assure you, matters of importance such as this are best handled during meetings."\nSharp didn't look amused. "You just summarized the negotiations and told me the results. My input was not needed. If you need further instructions, I could've just sent a message back."\nNow the cat wasn't smiling anymore. "A meeting takes up less time and resources than writing and securely delivering a message, I believe."\n"Maybe for you. But not for me. I have about a dozen meetings every day. I'd prefer if all of them were actually necessary. I'll gladly pay for any extra expenses involved in sending messages personally."\n"Ma'am-" the cat stopped, then cleared his throat. "Apologies. I think it's time we conclude this meeting, then."\nSharp nodded sharply. "Agreed. I'll discuss with my advisors what to do about Klugetown. After that, I will deliver you a MESSAGE informing you of our decision and giving you further instructions."\nThe cat's pupils narrowed into sharp slits. "Understood, ma'am.""
+
+Option A: "We have no choice but to send in the army to liberate Klugetown."
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Klugetown isn't worth the hassle. Revoke our claim to it."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.224
+--------------------------------------------------------------------------------
+Title: "[ABY.GetNameDefCap] Demands Independence For Klugetown"
+Description: "A diplomatic missive has arrived from [From.Capital.GetName] today. The resurgent [From.GetName], having resolved their internal issues, protests our suzerainty over [KLG.GetNameDef]. In what is most certainly a brazen attempt to project influence, the [From.GetAdjective]s are demanding that the city-state is returned its independence with the freedom to determine their own future. Klugetown has been a productive part of our state, yet the cats have left little room for arguments with promises of further deterioration of relations between our nations. What should be done?"
+
+Option A: "We'll let the little city have its freedom."
+  - triggers: abyssinia.226
+
+Option B: "[Root.GetName] will not fall for threats."
+  - triggers: abyssinia.225
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.226 [triggered by abyssinia.224]
+--------------------------------------------------------------------------------
+Title: "Klugetown Becomes Independent"
+Description: "..."So that is why, I believe, they allowed Klugetown to regain its independence," the feline foreign minister explained to Sharp Spear.
+She was smiling, but there was annoyance in her eyes, which twitched slightly. "That's great and all, but... why did we need a meeting?" she asked.
+The cat blinked and flicked his ears. "What do you mean, ma'am?"
+"I mean that this could've just been a message. We didn't have to arrange a thirty minute meeting for this."
+Taking this as a joke, the minister chuckled. "I assure you, matters of importance such as this are best handled during meetings."
+Sharp didn't look amused. "You just summarized the negotiations and told me the results. My input was not needed. You know well what the next stage of the plan is."
+Now the cat wasn't smiling anymore. "A meeting takes up less time and resources than writing and securely delivering a message, I believe."
+"Maybe for you. But not for me. I have about a dozen meetings every day. I'd prefer if all of them were actually necessary. I'll gladly pay for any extra expenses involved in sending messages personally."
+"Ma'am-" the cat stopped, then cleared his throat. "Apologies. I think it's time we conclude this meeting, then."
+Sharp nodded, visibly calming down. "Agreed. But thank you, in any case. We can now proceed with our plan for resolving this Klugetown headache.""
+
+Option A: "Time to deliver a message to Klugetown."
+  - triggers: abyssinia.106
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.106 [triggered by abyssinia.226]
+--------------------------------------------------------------------------------
+Title: "The [From.GetAdjective] Ultimatum"
+Description: "The government of [ABY.GetName] has demanded a return of control over our foreign policy and economy. With Maregypt no longer protecting us to counterbalance the [From.GetAdjective] threat, we are vulnerable. While we likely cannot hold off a war long-term, we may be able to preserve our independence long enough to make them give up and go away.\n\nWhat are we to do? Although Verko bowed to the Storm King to keep Klugetown autonomous, [ABY.GetLeader] hardly has the same power or authority as he did."
+
+Option A: "Another boot to lick, but Klugetown stays open."
+  - triggers: abyssinia.107
+
+Option B: "Klugetown's not bowing this time!"
+  - triggers: abyssinia.108
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.107 [triggered by abyssinia.106]
+--------------------------------------------------------------------------------
+Title: "The Autonomous City Of Klugetown"
+Description: ""While formally an Abyssinian city since its founding, there is nothing Abyssinian about the city itself," the head of security, a grizzled female cat, explained. "Cats are a minority of the population and Abyssinian isn't even the most spoken language. When you arrive in the city, don't expect a warm welcome. You should also consider language training courses in the various trade speech creoles used in the city."\nOne of the security officers sitting in front of her raised his paw.\n"I did not say it is time for questions yet. Allow me to finish speaking."\nThe paw lowered.\n"The city was run by the crime gang of Verko for many years. Your job will be tough, as the city is not used to having any law enforcement. Order was maintained by mafioso protection rackets and a monopoly on violence. A monopoly which threatens to become an oligopoly. This gang, and any other criminal groups, will need to be brought before justice swiftly. It is especially important that the new provisional autonomous government can rule effectively and have its legislative decisions enforced. Eventually, elections may be held, but that is a long way away. The point of this briefing is to make you understand that we all have a lot of work to do. Any questions?"\nThe paw rose again.\n"Go ahead.""
+
+Option A: ""Um, shouldn't it be called a TOWN? It's name isn't Klugecity, after all.""
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.108 [triggered by abyssinia.107]
+--------------------------------------------------------------------------------
+Title: "Klugetown Stands Defiant"
+Description (variant 1): ""I expect this city to be taken swiftly, and with minimal civilian casualties," [ABY.ABY_king_loc_cap] Gomez told his assembled military leadership. "Avoid the liberal use of artillery and try to keep civilian buildings intact when possible."\n"Your Eternal Resplendent Magnanimousness," Ras Thurston said, "have you seen the buildings of Klugetown? It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\nGomez appeared more stern. "It may be inevitable, but it is your job to keep it minimal. I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain."\nThurston prostrated himself before Gomez. "As you wish, Lord of Lords, Supreme Ruler of All!"\nThe other commanders, and Gomez himself, appeared uncomfortable by this display of extreme devotion."
+Description (variant 2): ""Gomez has written you all a letter with instructions," [ABY.ABY_queen_loc_cap] Morticia told the assembled military leadership, and started reading from a piece of paper. "'I expect this city to be taken swiftly, and with minimal civilian casualties. Avoid the liberal use of artillery and try to keep civilian buildings intact when possible.'"\n"Have you seen the buildings of Klugetown?" Ras Thurston asked. "It is a miracle sandstorms don't knock them down on their own. I think collateral damage will be inevitable!"\n"You are questioning the orders of your liege?" Morticia wondered. "Who are you and what have you done with Thurston?"\nThe Ras suddenly appeared embarrassed. "Um, I mean, of course, we will do our best to avoid it! My deepest apologies to our most wise and just King."\nMorticia sighed, and continued reading: "'I have no interest in ruling over a pile of ruins around an oasis. Besides, we do not want to give any foreign countries propaganda to use against us. We have a reputation to maintain.'" Morticia nodded thoughtfully. "I think he is very much correct. Don't you agree?"\nThe commanders nodded, some more hesitantly than others."
+Description (variant 3): ""I expect this city to be taken swiftly, and with minimal civilian casualties," Sharp Spear told her assembled military leadership. "Avoid the unnecessary use of artillery and try to keep civilian buildings intact when possible."\nA donkey standing in line cleared his throat. "If I may, commander."\n"Yes, Enkara?"\n"With all due respect, is Klugetown not a hive of scum and villainy, full of criminals? Why are we trying to wear silk gloves on our hooves and paws?"\nSharp maintained a stiff upper lip. "Criminals are only a fraction of the population, and they, too, deserve a fair trial by a court. Our targets must remain enemy soldiers."\nA cat in the line couldn't help but chuckle. "Pardon me."\nThe purple pony raised an eyebrow. "What's so funny, Tamrat Pawit?"\nEveryone else turned to look at him, yet he still smirked. "Ma'am, did you not personally execute your former owner? With your own gun? Without a trial? Not saying that's a bad thing, mind you. It just seems you've gone soft."\nThe muscles on Sharp's neck tensed up. "We are not a desperate and angry band of revolutionaries any more, we are the Liberation Army. And we must act professionally now. We have a reputation to maintain. Do you all understand?"\nThe commanders nodded, some more hesitantly than others."
+
+Option A: "We did try to resolve this peacefully."
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.225 [triggered by abyssinia.108]
+--------------------------------------------------------------------------------
+Title: "Aftermath"
+Description (variant 1): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, staring into nothingness and saying nothing.\nThe cat blinked and flicked his ears. "Ma'am, is everything alright?"\nThe pony blinked as well. "Yeah. I'm fine."\nThe minister's eyes shifted anxiously and he cleared his throat. "So, what will we do about Klugetown now?"\nSuddenly Sharp's brow furrowed in anger. "I don't bucking know! What, you want me to go and end up in war with my homeland?"\nThe cat did his best to maintain a professional composure. "...You're from Klugetown?"\nSharp almost leaped out of her seat. "No! Maregypt! Why do they care about Klugetown so much? At least Manedalusia was worth fighting over! Klugetown is just some slum in the desert!"\n"Please, ma'am, calm down, this is highly unprof-"\n"I don't care! Those Maregyptian negotiators aren't very professional either. They know I'm from Maregypt, so they're using it to their advantage! They want me to back down and give up entirely!"\n"...I mean, we could."\nAll the wind left Sharp's sails. She stared at him, then nodded. "...True. Yeah, we could." She slowly retreated back onto her seat. "It's going to anger APF, but I did think about doing that. Klugetown doesn't want us, so why should we want Klugetown?"\n"Is that your final decision, then?"\nThe mare shook her head. "No. I will discuss this with my advisors. You'll get instructions after that. Let's end this meeting.""
+Description (variant 2): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, leaning on her hoof with a disinterested expression. "This had to be a meeting?" she asked with an exasperated tone.\nThe cat blinked and flicked his ears. "What do you mean, ma'am?"\n"I mean that this could've just been a message. We didn't have to arrange a thirty minute meeting for this."\nTaking this as a joke, the minister chuckled. "I assure you, matters of importance such as this are best handled during meetings."\nSharp didn't look amused. "You just summarized the negotiations and told me the results. My input was not needed. If you need further instructions, I could've just sent a message back."\nNow the cat wasn't smiling anymore. "A meeting takes up less time and resources than writing and securely delivering a message, I believe."\n"Maybe for you. But not for me. I have about a dozen meetings every day. I'd prefer if all of them were actually necessary. I'll gladly pay for any extra expenses involved in sending messages personally."\n"Ma'am-" the cat stopped, then cleared his throat. "Apologies. I think it's time we conclude this meeting, then."\nSharp nodded sharply. "Agreed. I'll discuss with my advisors what to do about Klugetown. After that, I will deliver you a MESSAGE informing you of our decision and giving you further instructions."\nThe cat's pupils narrowed into sharp slits. "Understood, ma'am.""
+
+Option A: "We have no choice but to send in the army to liberate Klugetown."
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Klugetown isn't worth the hassle. Revoke our claim to it."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.227
+--------------------------------------------------------------------------------
+Title: "[ABY.GetNameDefCap] Demands Return Of Klugetown"
+Description: "A diplomatic missive has arrived from [From.Capital.GetName] today. The resurgent [From.GetName], having resolved their internal issues, protests our ownership of Klugetown. In what is most certainly a brazen attempt in land-grabbing, the [From.GetAdjective]s are demanding that we relinquish the former city-state in their favour. Klugetown has been a productive part of our state, yet the cats have left little room for arguments with promises of further deterioration of relations between our nations. What should be done? "
+
+Option A: "This little city is not worth the trouble."
+  - triggers: abyssinia.228
+
+Option B: "[Root.GetName] will not fall for threats."
+  - triggers: abyssinia.229
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.228 [triggered by abyssinia.227]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Cedes Klugetown"
+Description: "..."So that is why, I believe, they ceded Klugetown to us without any further negotiations needed," the feline foreign minister explained to Sharp Spear.
+She sighed from relief. "Thank you for your excellent work, minister. I'm glad I don't have to worry about this anymore." Then, she breathed in, preparing to say something less pleasant. "But... was it absolutely necessary for this meeting to be held?"
+The cat blinked and flicked his ears. "What do you mean, ma'am?"
+"I mean that this could've just been a message. We didn't need to arrange a thirty minute meeting for this."
+Taking this as a joke, the minister chuckled. "I assure you, matters of importance such as this are best handled during meetings."
+Sharp didn't look amused. "You just summarized the negotiations and told me the results. My input was not needed. You know well what the next stage of the plan is."
+Now the cat wasn't smiling anymore. "A meeting takes up less time and resources than writing and securely delivering a message, I believe."
+"Maybe for you. But not for me. I have about a dozen meetings every day. I'd prefer if all of them were actually necessary. I'll gladly pay for any extra expenses involved in sending messages personally."
+"Ma'am-" the cat stopped, then cleared his throat. "Apologies. I think it's time we conclude this meeting, then."
+Sharp nodded, visibly calming down. "Agreed. But thank you again. I am just... tired, of all these meetings, you know. Sorry. I'm the one who should apologize."
+He raised his paw. "No need, it's all fine. From now on, I will prioritize sending messages to you instead of arranging meetings.""
+
+Option A: ""Thank you.""
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.229 [triggered by abyssinia.228]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Cede Klugetown"
+Description (variant 1): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, staring into nothingness and saying nothing.\nThe cat blinked and flicked his ears. "Ma'am, is everything alright?"\nThe pony blinked as well. "Yeah. I'm fine."\nThe minister's eyes shifted anxiously and he cleared his throat. "So, what will we do about Klugetown now?"\nSuddenly Sharp's brow furrowed in anger. "I don't bucking know! What, you want me to go and end up in war with my homeland?"\nThe cat did his best to maintain a professional composure. "...You're from Klugetown?"\nSharp almost leaped out of her seat. "No! Maregypt! Why do they care about Klugetown so much? At least Manedalusia was worth fighting over! Klugetown is just some slum in the desert!"\n"Please, ma'am, calm down, this is highly unprof-"\n"I don't care! Those Maregyptian negotiators aren't very professional either. They know I'm from Maregypt, so they're using it to their advantage! They want me to back down and give up entirely!"\n"...I mean, we could."\nAll the wind left Sharp's sails. She stared at him, then nodded. "...True. Yeah, we could." She slowly retreated back onto her seat. "It's going to anger APF, but I did think about doing that. Klugetown doesn't want us, so why should we want Klugetown?"\n"Is that your final decision, then?"\nThe mare shook her head. "No. I will discuss this with my advisors. You'll get instructions after that. Let's end this meeting.""
+Description (variant 2): "..."So that is why, I believe, the negotiations eventually broke down," the feline foreign minister explained to Sharp Spear.\nShe was slumped on her seat, leaning on her hoof with a disinterested expression. "This had to be a meeting?" she asked with an exasperated tone.\nThe cat blinked and flicked his ears. "What do you mean, ma'am?"\n"I mean that this could've just been a message. We didn't have to arrange a thirty minute meeting for this."\nTaking this as a joke, the minister chuckled. "I assure you, matters of importance such as this are best handled during meetings."\nSharp didn't look amused. "You just summarized the negotiations and told me the results. My input was not needed. If you need further instructions, I could've just sent a message back."\nNow the cat wasn't smiling anymore. "A meeting takes up less time and resources than writing and securely delivering a message, I believe."\n"Maybe for you. But not for me. I have about a dozen meetings every day. I'd prefer if all of them were actually necessary. I'll gladly pay for any extra expenses involved in sending messages personally."\n"Ma'am-" the cat stopped, then cleared his throat. "Apologies. I think it's time we conclude this meeting, then."\nSharp nodded sharply. "Agreed. I'll discuss with my advisors what to do about Klugetown. After that, I will deliver you a MESSAGE informing you of our decision and giving you further instructions."\nThe cat's pupils narrowed into sharp slits. "Understood, ma'am.""
+
+Option A: "We have no choice but to send in the army to liberate Klugetown."
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Klugetown isn't worth the hassle. Revoke our claim to it."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.223
+--------------------------------------------------------------------------------
+Title: "System Error"
+Description: "Unhandled exception has occured in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately.\n\nAn error occured handling the Manedalusia/Klugetown clusterfuck\n\nPlease report this issue on the official Equestria at War Discord server: https://discord.gg/equestriaatwar"
+
+Option A: "Continue"
+
+Option B: "Quit"
+  - triggers: abyssinia.60

@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: wingbardy.601
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_yearly_on_actions.txt
+
+Events in chain: wingbardy.601, wingbardy.602
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.601
+--------------------------------------------------------------------------------
+Title: "Katren Secured!"
+Description: "Our valiant soldiers have driven the enemies into the sea and taken control of the strategically vital port town of Katren. With their pawhold in Abyssinia lost for good, they cannot hope to assert their claims on the region. The defeated foes will have no choice but to accept peace!"
+
+Option A: "A valiant victory!"
+  - clr_country_flag = ABY_conscripts_raised
+  - triggers: wingbardy.602
+
+Option B: "We won't stop until they capitulate!"
+  - add_war_support = -0.15
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.602 [triggered by wingbardy.601]
+--------------------------------------------------------------------------------
+Title: "Humiliation in Zebrica"
+Description: "In an unexpected turn of events, the Abyssinian army has managed to take control of the strategically vital port town of Katren. Any [Root.GetAdjective] soldiers and civilians have been hastily evacuated from the mainland. With our pawhold in Abyssinia lost for good, we cannot hope to assert our claims on the region. We have no choice but to accept peace."
+
+Option A: "This is a disaster!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - add_war_support = -0.1

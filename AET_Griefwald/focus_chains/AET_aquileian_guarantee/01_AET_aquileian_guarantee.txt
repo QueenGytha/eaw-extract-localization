@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: AET_aquileian_guarantee
+================================================================================
+Name: "A Friendship with the Eagles of the West"
+Description: "The Kingdom of Aquileia and her allies are more then capable of protecting the sovereignty of Greifwald from any foreign power. The Aquileians may be willing to sign a formal decree guaranteeing the independence of Greifwald from any would-be invaders."
+
+Prerequisites: (AET_aquileian_economic_help OR AET_welfare_program)
+Cost: 5 days
+
+Effects:
+  - triggers: greifwald.13
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.13
+--------------------------------------------------------------------------------
+Title: "The Greifwaldian Agreement"
+Description: "An envoy from the government of Greifwald recently arrived. They ask us for a formal guarantee of independence, in exchange for possible future support. While it may not look as if we will get much out of this deal, binding the Greifwaldians closer to us could help us make them part of our sphere of influence in the future."
+
+Option A: "We will ensure Greifwaldian neutrality!"
+  - triggers: greifwald.14
+
+Option B: "You must be joking..."
+  - triggers: greifwald.15
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.14 [triggered by greifwald.13]
+--------------------------------------------------------------------------------
+Title: "The Aquileians Agree"
+Description: "After meeting with our envoy, the Aquileian representative stated that the Kingdom of Aquileia would be delighted to protect Greifwald from any foreign threat!"
+
+Option A: "Wonderful!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.15 [triggered by greifwald.14]
+--------------------------------------------------------------------------------
+Title: "The Aquileians Decline"
+Description: "After meeting with our envoy, the Aquileian representative stated that "a guarantee of independence would not be in the best interest of Aquileia at this time", and that they "hope this will not cause our relations to worsen"."
+
+Option A: "You can't win them all sadly..."
+  - add_political_power = -25

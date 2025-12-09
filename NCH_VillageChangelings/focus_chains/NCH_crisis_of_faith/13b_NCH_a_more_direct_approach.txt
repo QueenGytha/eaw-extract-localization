@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: NCH_a_more_direct_approach
+================================================================================
+Name: "A More Direct Approach"
+Description: "History must not be an obstacle to progress, and Farbrook is no exception. Old friends will die, but it is for the greater good."
+
+Prerequisites: NCH_perpetual_revolution
+Cost: 8 days
+
+Effects:
+  - triggers: greneclyf.47
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.47
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supports Radicals"
+Description: "Greneclyf has supported radicals in our country. This will no doubt end in a bloody coup."
+
+Option A: "This does not bode well..."
+  - triggers: greneclyf.48
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.48 [triggered by greneclyf.47]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supports Dissidents"
+Description: "Greneclyf has been caught supporting dissidents in our country. Worse, they are ready to act. Should we accept the rule of these Greneclyf backed rebels, or should we fight them and restore order?"
+
+Option A: "We surrender!"
+
+Option B: "We fight!"
+  - set_country_flag = NCH_Farbrook_Commie_Civil_War_Flag
+  - start_civil_war

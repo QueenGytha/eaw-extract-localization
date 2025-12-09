@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: LUS_approach_drak
+================================================================================
+Name: "Approach Drak"
+Description: "Lord Marven Drak controls a lot of fiefs from which most of the knights and levies of the realm come from. Lately we have been noticing that recruits don't reach the army anymore. Although the Lord denies it, the Prince knows that he has his eyes on Princess Mira, even though she is way younger than him. We can approach him, or find another way."
+
+Prerequisites: LUS_what_are_you_unhappy_about
+Cost: 3 days
+
+Effects:
+  - triggers: lushi.3
+
+--------------------------------------------------------------------------------
+EVENT: lushi.3
+--------------------------------------------------------------------------------
+Title: "Lord Drak's Proposal"
+Description: "The influential Lord Drak is one of the most powerful nobles of the realm. He is old and despicable in every way. So far, he has refused to help [Root.GetLeader] in reforming the country. Rumours and whispers speak of his price. The Lord wishes to marry Princess Mira, Elias's daughter! The very thought of having to spend the rest of her life with this griffon has made the princess sick and sad. However, according to Griffonian traditions, the head of the household decides about marriages. The Prince is now stuck between his wishes for reform and the heart of Princess Mira.
+
+Drak came to the Castle at Lumium with a large entourage and he negotiated with [Root.GetLeader] for hours, with Mira watching the proceedings silently. Lord Drak, however, remained obstinate. His final proposal was as it is. Mira's claw, for his support..."
+
+Option A: "I have no choice but to agree."
+  - set_country_flag = daughter_married
+
+Option B: "You will never lay your dirty claws on Mira!"
+  - set_country_flag = daughter_marriage_denied
+  - triggers: lushi.5
+
+--------------------------------------------------------------------------------
+EVENT: lushi.5 [triggered by lushi.3]
+--------------------------------------------------------------------------------
+Title: "Lord Drak of Veritas"
+Description: "The Northwestern lands of Lushi, which border our own country, have been under control of the Drak family for some time now. It seems that the prince of Lushi has somehow gravely insulted Lord Marvin Drak, however. So much so, that the noblegriffon seeks to sever his vassalage to Lushi. In a formal letter bearing his seal, Lord Drak swears fealty to [Root.GetLeader] and wants his domain to become a part of [Root.GetName]. We have to consider this proposal carefully, as it might lead to problems with Lushi."
+
+Option A: "He is more than welcome!"
+  - triggers: lushi.6
+
+Option B: "We don't need problems."
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: lushi.6 [triggered by lushi.5]
+--------------------------------------------------------------------------------
+Title: "Lord Draks of Veritas left us"
+Description: "News came that Lord Draks has sworn fealty to [From.GetLeader] and his country became the property of his new overlord. In a letter in which he explains his actions, he states that a Lord, if his honour is in jeopardy, can renounce his vassalage and find another protector. This might have something to do with the Prince's refusal to have Drak marry Princess Mira."
+
+Option A: "That worm."
+  - remove_ideas = LUS_drak_lord
+  - set_country_flag = lord_drak_left

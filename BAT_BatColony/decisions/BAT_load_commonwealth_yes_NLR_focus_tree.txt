@@ -1,0 +1,96 @@
+================================================================================
+DECISION: BAT_load_commonwealth_yes_NLR_focus_tree
+================================================================================
+Name: "Load Commonwealth Focus Tree - Yes Lunar Empire variant"
+
+
+Triggered Events:
+  - bat.136
+  - bat.137
+  - bat.78
+  - bat.138
+
+--------------------------------------------------------------------------------
+EVENT: bat.136
+--------------------------------------------------------------------------------
+Title: "The Government"
+Description (variant 1): "Chiropterra's political debate eventually reached the ears of Nightmare Moon. By the Empress' word a mandate would be delivered to break the stalemate. Among an assembled quorum of the Legionary Council and Governor's Pact, a Moonspeaker read a letter dedicated to them. The Night Empress lauded the leaps and bounds each pony in the room had made in their support of her plans. The reforms that the Council spearheaded her will and the dutiful service the Governors made had not gone unnoticed.\n\nAwards and commendations were given to each soul; titles bequeathed freely and generously. Estates taken from Canterlot nobles awarded in droves as the Empress' disdain for subtly made one thing clear...it was all to soften a blow. Her representatives told her what governance her ponies needed in Zebrica and she listened.\n\nOne thousand years of tradition was broken in a moment. The Legionary Council, the entity that had guided Chiropterra for a millennium against all threats, were no longer the Commonwealth's navigators. The Empress' letter was clear: a civilian government would lead them into the new age. The presence of Carrot Stick and his Pact made it abundantly clear that the orange thestral was the Nightmare's choice first and foremost.\n\nThe Lord and Lady Commanders, to their credit, did not protest the decision. The youngest of the group, Auburn and Lucent, were the first to offer their congratulations. Nimbly moved to offer the Pact their full support and the outlines for several reforms they had been planning before the Moonspeaker had even left the room. The other Commanders were quick to follow, a collective weight taken off their shoulders. For better or for worse, they had won victory for Chiropterra...and maybe it was time for those outside the Legion to win the peace."
+Description (variant 2): "Chiropterra's political debate eventually reached the ears of Nightmare Moon. By the Empress' word a mandate would be delivered to break the stalemate. Among an assembled quorum of the Legionary Council and Governor's Pact, a Moonspeaker read a letter dedicated to them. The Night Empress lauded the leaps and bounds each pony in the room had made in their support of her plans. The reforms that the Council spearheaded her will and the dutiful service the Governors made had not gone unnoticed.\n\nAwards and commendations were given to each soul; titles bequeathed freely and generously. Estates taken from Canterlot nobles awarded in droves as the Empress' disdain for subtly made one thing clear...it was all to soften a blow. Her representatives told her what governance her ponies needed in Zebrica and she listened.\n\nOne thousand years of tradition was upheld without hesitation. The Empress, despite her desire for reform, recognized the dedication of her once exiled legions. The Commonwealth of Chiropterra would be the bastion of the Lunar Empire and the home of her greatest defenders. The policies of the Legionary Council would continue to be changed, but the Council would endure as it always had.\n\nThe Governors' Pact did not protest the decision, Carrot Stick himself almost seemed to expect it. The thestral engaged the Lord and Lady Commanders in serious conversation once the Moonspeaker had departed. The Governors would support them fully and continue to raise their concerns in the legal fashion they always had. The Council welcomed such dedicated Civil-Servants, acknowledging that without the Governors the Commonwealth would not have even been declared. The Council had won them the war and they would win them the peace."
+
+Option A: "The Civilian government wins out!"
+  - add_political_power = 100
+  - add_ideas = BAT_territorial_resistance_1
+  - add_ideas = BAT_integration_issues
+  - set_country_flag = BAT_civilian_government
+  - set_country_flag = BAT_commonwealth_established
+  - Grants Idea: "Integration Woes"
+    Description: "Our administrative apparatus is now stretched to the breaking point in an effort to keep control of the recently acquired territories. This visible weakness has however breathed new life into dozens of different resistance groups seeking to undermine our authority."
+  - Grants Idea: "Native Resistance - §ROverwhelming§!"
+    Description: "The situation is critical! Roads and bridges are deathtraps and our patrols refuse to operate outside major avenues, leaving resistance groups to operate with impunity. Something must be done to deal with such embarrassment!"
+  - triggers: bat.137
+
+Option B: "The Legionary Council maintains its grip."
+  - add_political_power = 100
+  - add_ideas = BAT_territorial_resistance_1
+  - add_ideas = BAT_integration_issues
+  - set_country_flag = BAT_military_government
+  - set_country_flag = BAT_commonwealth_established
+  - Grants Idea: "Integration Woes"
+    Description: "Our administrative apparatus is now stretched to the breaking point in an effort to keep control of the recently acquired territories. This visible weakness has however breathed new life into dozens of different resistance groups seeking to undermine our authority."
+  - Grants Idea: "Native Resistance - §ROverwhelming§!"
+    Description: "The situation is critical! Roads and bridges are deathtraps and our patrols refuse to operate outside major avenues, leaving resistance groups to operate with impunity. Something must be done to deal with such embarrassment!"
+  - triggers: bat.138
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.137 [triggered by bat.136]
+--------------------------------------------------------------------------------
+Title: "The Governor General"
+Description: "Flashing Bulb sat in the lounge chair, shifting uncomfortably underneath a massive painting in the Governor-General's office. It was a portrait of the Legionnaires' first landing on Chiropterra's shores flanked by the flags of the Empire and Commonwealth. The looks painted on their faces divinely expressive, the look of unbridled hope and resigned anguish to a lost homeland captured by a long since deceased artist. Carrot Stick ordered it to be placed in his office, a permanent reminder to all who sat beneath it what came before the Commonwealth's victory.\n\nCarrot Stick himself was strangely silent, the thestral looking concerned from behind his new desk.\n\nFor once Flashing found herself asking the questions, "Governor-General Stick, your administration has been tasked with bringing the Commonwealth into a new era by the Nightmare herself...and..."\n\nFlashing Bulb stumbled back into their shared silence, blinking once as she shifted into an informal tone, "What now, Carrot? I've never known you not to have a plan nor to be this quiet."\n\n"...I'm not sure," Carrot said slowly. "Have you ever walked into a room and struggle to remember why you're there? Or accomplish a dream and not feel a thing? In retrospect, the fight to get here was easier than sitting in this office. I was pushing up to the peak of a mountain in a fog. Now that I'm at the summit? I can only see the fog. I know what I want to do...but the way to do it isn't clear anymore."\n\n"Good analogy, but you said it yourself that you know what you want to do," Flashing said, giving a sympathetic smile. "It's not easy to find that path, but I think you'll find your next mountain to climb soon enough."\n\nCarrot chuckled at that, running a hoof through his hair as he tilted his head in agreement, "No...it is certainly not easy. Nothing ever worth doing is easy.""
+
+Option A: "Time to get to work."
+  - add_stability = -0.30
+  - add_war_support = -0.30
+  - add_ideas = BAT_carrot_advisor_1
+  - add_ideas = BAT_carrot_advisor_2
+  - set_country_flag = BAT_resistance_enabled
+  - set_country_flag = BAT_partisan_arrows_show
+  - set_country_flag = BAT_tobuck_alive
+  - set_country_flag = BAT_zarantia_alive
+  - set_country_flag = BAT_slave_alive
+  - set_country_flag = BAT_warmasters_not_leaders
+  - triggers: bat.78
+
+--------------------------------------------------------------------------------
+EVENT: bat.78 [triggered by bat.78]
+--------------------------------------------------------------------------------
+Title: "A Guide To Repressing The Resistance"
+Description: ""Alright, you rookies! Shut your mouths, open your ears, and maybe you'll see home again!" The grizzled bat pony sergeant snarled, striding up and down the line of freshly arrived recruits. "I welcome you all to the cesspool known as Warzena! You've all been granted the honour of spreading the truth of the Nightmare across these savage lands!"\n\nHe stopped his pacing, taking his time to glance at each recruit in turn, making sure his displeasure was crystal clear. "The Legionary Council is free to claim whatever it wants, but you'll soon discover that things are not nearly as rosy as they say. Luckily for you, I'm the one with experience here, so listen up!"\n\n"First of all, the locals hate you. And that's honestly fine. They may give you the stink-eye, or jeer at you once in a while, but I don't care. I'll personally whip the idiots who retaliate for that. The screaming ponies are not the problem."\n\nHe paused, sucking in a breath, the scar on his forehead twitching. "The problem are the silent ones; the ones blending into the crowds, watching and waiting for the occasion to drive a knife through your ribs while your back is turned. So you better not give them a chance."\n\n"Always keep an eye out, don't get distracted, and for Nightmare's sake, always move in pairs. I don't care you've got to use the bathroom or something. Unless you want to return home in wooden box, you follow these rules."\n\nHe sighed, tired. "Your assigned officers will inform you of anything else you need to know. Good luck out there, and I guess I'll be seeing you around. Those that make it, anyway.""
+
+Option A: "And now I know!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.138 [triggered by bat.136]
+--------------------------------------------------------------------------------
+Title: "The Council's Mandate"
+Description: ""That was close," Lightning Charm hummed out, shaking an empty glass towards Stone Palisade as the old war horse trotted over to refill the Lady Commander's bourbon. The pair sat together at a coastal fortress overlooking the bay of New Ayacachtli.\n\n"Close only counts in horseshoes and hoofgrenades. We held firm, like we always do. I'm not surprised it was Admiral Crescent and that new blood, Governor Stick. Crescent is a stubborn horse, but he's always known who to throw his weight behind," Stone rumbled out in admiration, raising his glass as he watched the sun set over the harbor. "Did I ever tell you how he once beached a cruiser to save my platoon?"\n\n"Only every day since that Governors' Pact headache began," Lightning let out with a circling laugh, shaking her head. "The Council isn't going to be able to take another hit like that though. The Pact had a point, even though we have the Empress' blessing we're not planning Moonshine anymore. The Commonwealth has been secure, we're waging a war for peace now."\n\n"I have not known you to be one to dance around a point, Lightning," Palisade laughed, taking a sip from his drink.\n\n"And I know you can hardly pick up on subtleties...the Council needs to be reformed. The Pact was right about that, but they were wrong about who should do it," Lightning explained with a firm nod, setting her drink down as she stood up. "I do not think either of us have that fight in us anymore, Stone."\n\n"But you know who does. You always have a plan of some kind," Stone said with a pleased expression, rising to his hooves as well. "For now though? Business as usual, we should discuss what comes next with the rest of the Council. When that discussion comes too? You have my full support.""
+
+Option A: "Business as usual."
+  - add_stability = -0.30
+  - add_war_support = -0.30
+  - set_country_flag = BAT_resistance_enabled
+  - set_country_flag = BAT_partisan_arrows_show
+  - set_country_flag = BAT_tobuck_alive
+  - set_country_flag = BAT_zarantia_alive
+  - set_country_flag = BAT_slave_alive
+  - triggers: bat.78
+

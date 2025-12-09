@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: KIR_militarist_focus_8c
+================================================================================
+Name: "Seize Our Destiny"
+Description: "The time has finally come, and we've made all the preparations we can make. With our new army and powerful industrial base backing us up, we shall unite the Realm of Kiria once more, bringing Vermilion and the Rising Sun to heel. The NAKP will reign supreme over the Realm, and under our leadership, we shall move the kirin race into a brave new world!"
+
+Prerequisites: (KIR_militarist_focus_8 OR KIR_militarist_focus_8b)
+Cost: 10 days
+
+Effects:
+  - declare_war_on
+  - declare_war_on
+  - triggers: kirin_news.18
+  - triggers: kirin_utility.21
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.18
+--------------------------------------------------------------------------------
+Title: "The National Front for Patriotic Salvation"
+Description: "[This.GetNewspaperHeader]Chairkirin Fickle Current of the NAKP and leader of North Kiria today declared the formation of a Kirian National Front for Patriotic Salvation. Decrying the weakness of the Vermilion government which resulted in the total and dismal failure of the Grand Gallop Onward and the unconstrained growth of the heretical Rising Fire in the west, he claimed that the NAKP, as the vanguard of Kirian civilisation and progress, has taken on the mantle of saving the nation from the vestigial forces of superstition, pusillanimity, and ineptitude long entrenched by the Silence. He then declared that Greater Providence shall liberate the rest of the Realm, and called on all true patriots of Kiria to join with the NAKP and topple the ineffective mystics who have brought the nation to the brink of ruin. At press time, reports of NAKP-sponsored troops have crossed the borders of Greater Providence and are spilling into the Great Mellifluve watershed."
+
+Option A: "Stand firm! For the Matriarch!"
+  - triggers: kirin.108
+
+Option B: "We are the future of Kiria!"
+  - add_war_support = 0.03
+  - triggers: kirin.108
+
+Option C: "Those foreigners will never control our land!"
+
+Option D: "I guess they also learned about warmongering from the griffons..."
+
+--------------------------------------------------------------------------------
+EVENT: kirin.108 [triggered by kirin_news.18]
+--------------------------------------------------------------------------------
+Title: "Front Lines Stabilize"
+Description: "The NAKP's launch of its Southern Expedition against Autumn Blaze's government – and the Rising Fire – has dealt a grave blow to the loyalist regime. Greater Providence – proud, aloof, and defiant – will no longer suffer the (so-called) injustices wrought by the central government, and has resolved to stake not only their own path, but a claim to rulership over all of Kiria.
+
+Over the past weeks, the Party's fresh and well-equipped forces have marched southwards, fighting against, and in many places, besting, the meager and disorganized loyalist forces.
+
+As the momentum of the NAKP's offensive falters, and as the Triumvirs rally their followers to take up arms in defence of Realm, Dynasty, and harmony, the amorphous front lines begin to solidify and stabilize. Both sides are consolidating their forces, and dig in at their current positions.
+
+The Triumvirate in Vermilion, left reeling by the northern onslaught, must take the time to recover, while the NAKP's eager but overextended soldiers regroup to continue their long march to the westernmost reaches of Kiria."
+
+Option A: "A short rest before the final push!"
+
+Option B: "A brief respite to gather our strength, and find our resolve."

@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: CCN_King_Of_Olenia
+================================================================================
+Name: "Keisari Of Olenia"
+Description: "Despite this being a purely diplomatic unification, many deer are still wary of changeling rule. By crowning Thorax as the rightful Keisari of Olenia, we can both assert our official claim to the throne and assure the deer that we mean nothing but good."
+
+Prerequisites: CCN_Propose_Personal_Union
+Cost: 10 days
+
+Effects:
+  - triggers: thoraxian.21
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.21
+--------------------------------------------------------------------------------
+Title: "Keisari Thorax"
+Description (variant 1): "In spite of the years of differences of the two nations, Queen Velvet has decided to unite the changelings and the deer as one nation under the diarchal rule of the married duo. As of this moment forward, King Thorax is now Keisari Thorax, and both Olenia and the Changeling Lands are the Olenian-Changeling Commonwealth!"
+Description (variant 2): "An outcast among the Hives, Thorax is one of the first supporters of Harmony among the changelings. His belief that love can be obtained with friendship and peaceful trading with their neighbours has been slowly catching on among the despondent drones, who feel their lives are being thrown away in pursuit of militaristic expansion. Nonetheless, Thorax's ideas are a minority in the Hives and he is mostly despised by the Hive Queens, who see his vision as detrimental to the changelings as whole. That has changed after his successful return from exile and revolution, as Thorax has assumed leadership of the Hives and does his best to lead his species to a bright future.
+
+Thorax's efforts have been greatly rewarded, with the personal union of both the changelings and deers, and their rulers. The marriage of Thorax and Velvet is showing to be a success on political and personal level."
+
+Option A: "Keisari Thorax Jelzek!"
+  - add_ideas = CCN_velvet
+  - set_country_flag = OLC
+  - triggers: thoraxian.25
+
+Option B: "Keisarinna Velvet Jelzek!"
+  - add_ideas = CCN_thorax
+  - set_country_flag = OLC
+  - triggers: thoraxian.25
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.25 [triggered by thoraxian.21]
+--------------------------------------------------------------------------------
+Title: "Coronation of [CCN.GetLeader]"
+Description: "[This.GetNewspaperHeader]This morning [GetDateText] [CCN.GetLeader] was crowned ruler of the Olenian-Changeling Commonwealth. At the opening of today's thousand-year-old rite the Allsherjargoði presented [CCN.GetLeader] to the citizens of both countries as their "undoubted Ruler", that is by holy right. Three hours later they went forth from the coronation event, amid the greatest rejoicing, a crowned and consecrated Monarch. No such delight has hailed a Sovereign's Coronation before."
+
+Option A: "Interesting..."

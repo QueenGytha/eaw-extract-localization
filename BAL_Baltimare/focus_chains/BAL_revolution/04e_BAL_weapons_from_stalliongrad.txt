@@ -1,0 +1,63 @@
+================================================================================
+FOCUS: BAL_weapons_from_stalliongrad
+================================================================================
+Name: "Weapons From Stalliongrad"
+Description: "Our comrades in the cold north have a thriving industry and vast stockpiles of armaments. Surely they will happily supply us with anything we ask for? This way we will leave the Equestrian armouries alone and avoid angering them or their supporters. Of course, we must first decide what exactly we want from Stalliongrad."
+
+Prerequisites: BAL_nationalization
+Cost: 2 days
+
+Effects:
+  - triggers: baltimare.10
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.10
+--------------------------------------------------------------------------------
+Title: "Preparing A Request"
+Description: "The Congress has gathered once again in Baltimare's city hall to decide what kind of military equipment we should request from our comrades. Golden Delicious says many ponies in the trade unions are eager to fight, but unable to do so because of a lack of rifles, helmets and other infantry equipment. Cricket Chafer on the other hoof said that they had enough rifles and such for now, and should request more expensive artillery guns, which we have a dire lack of. With them, we can level the jungles and blast the bats from afar. Lavender Berry then made a more unusual proposal, saying we should ask for fighter planes. With control of the sky, we could dominate the battlefield and mow down our helpless, fleeing foes from above with impunity."
+
+Option A: "We need equipment for our militia!"
+  - triggers: baltimare.11
+
+Option B: "With big guns, we'll destroy the reactionaries!"
+  - triggers: baltimare.11
+
+Option C: "If we rule the sky with planes, we will gain an advantage."
+  - triggers: baltimare.11
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.11 [triggered by baltimare.10]
+--------------------------------------------------------------------------------
+Title: "Baltimare Asks For Equipment"
+Description (variant 1): "An urgent telegram has arrived from the Workers' Republic of Baltimare, who are embroiled in a dire conflict with reactionaries. They are humbly asking for us to send them rifles, helmet, granades and other infantry equipment, so they can raise more troops for battle. While it is clear we should generously aid our comrades, we should consider if we can afford to do so. Our own military remains the highest priority for us."
+Description (variant 2): "An urgent telegram has arrived from the Workers' Republic of Baltimare, who are embroiled in a dire conflict with reactionaries. They are humbly asking for us to send them heavy guns, which they have a complete lack of. With them, they could easily destroy their ill-equipped foes from afar. While it is clear we should generously aid our comrades, we should consider if we can afford to do so. Our own military remains the highest priority for us."
+Description (variant 3): "An urgent telegram has arrived from the Workers' Republic of Baltimare, who are embroiled in a dire conflict with reactionaries. They are humbly asking for us to send them fighter planes, so they can secure air superiority and gain a considerable advantage against their enemies. While it is clear we should generously aid our comrades, we should consider if we can afford to do so. Our own military remains the highest priority for us."
+
+Option A: "Of course, prepare a shipment immediately!"
+  - add_political_power = 50
+  - triggers: baltimare.12
+
+Option B: "We cannot afford to send anything right now."
+  - triggers: baltimare.13
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.12 [triggered by baltimare.11]
+--------------------------------------------------------------------------------
+Title: "A Shipment From Petershoof"
+Description (variant 1): "An escorted shipment of infantry equipment has arrived in the harbour of Baltimare and our workers are already unloading the cargo. Stalliongrad has sent us plenty of rifles, helmets, bullets and more, proving that we can truly trust in them and their generous support."
+Description (variant 2): "An escorted shipment of artillery equipment has arrived in the harbour of Baltimare and our workers are already unloading the cargo. Stalliongrad has sent us plenty of heavy guns, mortars, artillery shells and more, proving that we can truly trust in them and their generous support."
+Description (variant 3): "An escorted shipment of fighter planes has arrived in the harbour of Baltimare and our workers are already unloading the cargo. Stalliongrad has sent us plenty of high-grade aircraft recently made in their factories, proving that we can truly trust in them and their generous support."
+
+Option A: "Thank you, comrades!"
+  - add_political_power = 50
+  - add_war_support = 0.1
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.13 [triggered by baltimare.12]
+--------------------------------------------------------------------------------
+Title: "No Aid From Stalliongrad"
+Description: "We have received a response to the telegram we sent to Stalliongrad, and its message is not pleasant. Apparently Stalliongrad, despite having numerous military factories and a vast military compared to ours, cannot "afford" to send any equipment we requested. Those who proposed this idea are now being mocked in the Congress."
+
+Option A: "How can communists be as greedy as capitalists?!"
+  - add_political_power = -50
+  - add_war_support = -0.05

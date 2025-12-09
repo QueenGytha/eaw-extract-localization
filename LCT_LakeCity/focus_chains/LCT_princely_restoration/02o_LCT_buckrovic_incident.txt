@@ -1,0 +1,158 @@
+================================================================================
+FOCUS: LCT_buckrovic_incident
+================================================================================
+Name: "The Buckrovic Incident"
+Description: "There is a significant population of Ponies living across the border in the County of Longsword. However, this minority has often bore the brunt of Griffon bigotry and barbarism. As tensions between this community and the Griffon majority rise, there are fears that these communities may be targeted for systematic attack."
+
+Prerequisites: LCT_anti_griffon_propaganda
+Cost: 10 days
+
+Effects:
+  - triggers: lakecity.13
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.13
+--------------------------------------------------------------------------------
+Title: "The Buckrovic Incident"
+Description (variant 1): "In the early Hours of yesterday morning, Lake City Troops crossed the border and surrounded the pony town of Buckrovic. The Lake City general sent a list of demands to the town's garrison commander essentially demanding that all griffons withdraw from the town and the surrounding area.
+
+The stalemate continued until the Lake City troops, supported by the town's residents, opened fire one the guards and stormed the walls. A group of knights managed to raise the nearby levies and rally them against the invaders. As of this morning, an official communiqué from the Lake City government has been received demanding the total withdraw of [Root.GetName] from all lands east of the River Panacea. There is no doubt that refusing this offer will result in war between us."
+Description (variant 2): "In the early hours of yesterday morning, Lake City Troops crossed the border and surrounded the pony town of Buckrovic. The Lake City general sent a list of demands to the town's garrison commander essentially demanding that all griffons withdraw from the town and the surrounding area.
+
+The stalemate continued until the Lake City troops, supported by the town's residents, opened fire one the guards and stormed the walls. A group of workers managed to raise the nearby revolutionary militia and rally them against the invaders. As of this morning, an official communiqué from the Lake City government has been received demanding the total withdraw of [Root.GetName] from all lands east of the River Panacea. There is no doubt that refusing this offer will result in war between us."
+Description (variant 3): "In the early hours of yesterday morning, Lake City Troops crossed the border and surrounded the pony town of Buckrovic. The Lake City general sent a list of demands to the town's garrison commander essentially demanding that all griffons withdraw from the town and the surrounding area.
+
+The stalemate continued until the Lake City troops opened fire one the guards and stormed the walls. A valiant effort by local griffons and ponies managed to lead many of the town's citizens to safety. Reports say that the Lake City troops where executing any griffon and 'collaborators' they could find. As of this morning, an official communiqué from the Lake City government has been received demanding the total withdraw of [Root.GetName] from all lands east of the River Panacea. There is no doubt that refusing this offer will result in war between us."
+
+Option A: "We will not let a pony prince tell us what to do!"
+  - add_war_support = 0.05
+  - create_wargoal
+  - create_wargoal
+  - triggers: lakecity.14
+
+Option B: "We must fall back to save ourselves."
+  - triggers: lakecity.15
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.14 [triggered by lakecity.13]
+--------------------------------------------------------------------------------
+Title: [lakecity.14.t - not found]
+Description (variant 1): "In the early hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffon knights who were massacring the ponies in the town.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the Knights to ceases all hostile actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the Knights have sent their troops, including pony slaves, to fight against us."
+Description (variant 2): "In the early Hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffon communists who were massacring the ponies in the town.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the communists to ceases all hostile actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the communists have sent their troops, including pony slaves, to fight against us."
+Description (variant 3): "In the early hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffons who were brainwashing the local ponies into believing they were griffons.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the griffons of [From.GetName] to ceases all anti-pony actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the griffons have sent their troops, including brainwashed pony slaves, to fight against us."
+
+Option A: "Just as planned."
+  - declare_war_on
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - triggers: lakecity_news.4
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_news.4 [triggered by lakecity.14]
+--------------------------------------------------------------------------------
+Title: "The Buckrovic Incident"
+Description: "[This.GetNewspaperHeader]Fighting has broken out between Lake City and Longsword forces, with both side blaming the other for starting the confrontation. What is known is that the fighting started around the town of Buckrovic, a native pony town on the Longsword side of the border and both sides refused to deescalate tensions.
+
+The two nations have often been at odds, with the Griffons slowly encroaching on Lake City lands. It appears that this confrontation has been the final straw."
+
+Option A: "Let's hope the fighting doesn't spread."
+
+Option B: "This is what we've been waiting for!"
+
+Option C: "To arms!"
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.15 [triggered by lakecity_news.4]
+--------------------------------------------------------------------------------
+Title: [lakecity.15.t - not found]
+Description (variant 1): "In the early hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffon knights who were massacring the ponies in the town.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the Knights to ceases all hostile actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the Knights have sent their troops, including pony slaves, to fight against us."
+Description (variant 2): "In the early Hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffon communists who were massacring the ponies in the town.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the communists to ceases all hostile actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the communists have sent their troops, including pony slaves, to fight against us."
+Description (variant 3): "In the early hours of yesterday morning, a refugee from the occupied town of Buckrovic crossed the border and begged Lake City troops to help save them from the griffons who were brainwashing the local ponies into believing they were griffons.
+
+Horrified by this act of barbarism, the General ordered his troops across the border to save as many ponies possible. The Prince, in his mightily wisdom, has seen fit to support this action and has sent a demand to the griffons of [From.GetName] to ceases all anti-pony actions and withdraw from pony lands.
+
+Unfortunetly, this demand was rejected and the griffons have sent their troops, including brainwashed pony slaves, to fight against us."
+
+Option A: "Acceptable."
+  - triggers: lakecity_news.5
+  - triggers: lakecity.16
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_news.5 [triggered by lakecity.15]
+--------------------------------------------------------------------------------
+Title: [lakecity_news.5.t - not found]
+Description: "[This.GetNewspaperHeader]Fighting has broken out between Lake City and Longsword forces, with both side blaming the other for starting the confrontation. What is known is that the fighting started around the town of Buckrovic, a native pony town on the Longsword side of the border, however under the threat of escalation, Longsword has withdrawn its troops and government to the River Panacea, leaving most of their nation to Lake City.
+
+The town nations have often been at odds, with the Griffons slowly encroaching on Lake City lands. Now with the Longsword withdraw, experts are hopefully that this will bring a lasting peace to the region."
+
+Option A: "Peace? We'll see..."
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.16 [triggered by lakecity_news.5]
+--------------------------------------------------------------------------------
+Title: "The Longsword Problem"
+Description: "The County of Longsword was formerly a member of the Griffon Empire before breaking away during the early reign of Grover V. They are one of the eastern most Griffon domains and share a border with the powerful River Coalition. Recently, these lands fought in a border feud between themselves and the equine nation of Lake City which saw the Ponies win and encroach closer towards our capital.
+
+In an effort to shore up our eastern defences, we must secure what remains of this county and bring them back into the fold of the empire. Only then can we begin to reverse the aggression of equine neighbours."
+
+Option A: "We should integrate them."
+  - triggers: lakecity.17
+
+Option B: "We must for our survival."
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.17 [triggered by lakecity.16]
+--------------------------------------------------------------------------------
+Title: "An Offer from the Empire"
+Description: "Today, diplomats from Griffenheim entered our capital, bringing word from [GRI.GetLeader]. In light of our recent misfortune, at the hooves of the River Coalition, they have requested that our lands be brought back into the fold the Griffon Empire.
+
+They promise to allow [Root.GetLeader] to retain their titles, and would ensure that our lands remain safe in the face of equine invasion.
+
+However, to accept such terms would cost us our complete autonomy."
+
+Option A: "We must for our survival."
+  - annex_country
+  - triggers: lakecity.18
+
+Option B: "We're fine on our own."
+  - triggers: lakecity.19
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.18 [triggered by lakecity.17]
+--------------------------------------------------------------------------------
+Title: "Longsword Accepts"
+Description: "Longsword has accepted our offer to be integrated into the Empire."
+
+Option A: "Good."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.19 [triggered by lakecity.18]
+--------------------------------------------------------------------------------
+Title: "Longsword Declines"
+Description: "Longsword has declined to become part of the Empire."
+
+Option A: "Unfortunate."

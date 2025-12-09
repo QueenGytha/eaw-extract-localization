@@ -1,0 +1,36 @@
+================================================================================
+EVENT CHAIN: griffonwill.119
+
+TRIGGERED BY:
+  [DECISION] GRW_internal_affairs "Internal Affairs"
+           from: GRW_decisions.txt
+  [DECISION] GRW_publish_conquest_of_rice "Publish the Conquest of Rice"
+           from: GRW_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: GRW_decisions.txt
+
+Events in chain: griffonwill.119, prywhen_news.4
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.119
+--------------------------------------------------------------------------------
+Title: "Conquest of Rice"
+Description: "A book written by Comrade Redglad tells us a story about the struggle of the griffons of Prywhen as well as the new economic formation he is planning to institute in Prywhen. Comrade Redglad critiques feudal societies most of the griffon nations possess. He proclaims the right of every creature for well-being, less working hours and that the main aim of a socialist state is technological innovation, which shall lead to automation, freeing the population from hard labour. The book was appreciated by several left-wing leaders of Griffonia and will likely be published in other states, unless it is banned."
+
+Option A: "Great job!"
+  - triggers: prywhen_news.4
+
+--------------------------------------------------------------------------------
+EVENT: prywhen_news.4 [triggered by prywhen_news.4]
+--------------------------------------------------------------------------------
+Title: "Conquest Of Rice by Filip Redglad"
+Description: "A book written by Filip Redglad tells us a story about the struggle of the griffons of Prywhen as well as the new economic formation he is planning to institute in Prywhen. Filip Redglad critiques feudal societies most of the griffon nations possess. He proclaims the right of every creature for well-being, less working hours and that the main aim of a socialist state is technological innovation, which shall lead to automation, freeing the population from hard labour. The communist party in our country obtained a copy of the book and it is now being published it for everyone to read."
+
+Option A: "Way to go."
+  - add_political_power = 50
+
+Option B: "Censor the book."
+  - add_political_power = -30
+
+Option C: "It doesn't matter."

@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: MAN_third_eye_3d
+================================================================================
+Name: "No More Horseplay"
+Description: "The resistance in Manehattan has been all but eliminated, but in focusing on the core of the Protectorate we had to allow resistance in the areas of Fillydelphia and Albion to flourish. Lady Lilac has ordered the immediate rooting out of these dissident cells. It's about time we took off the gloves."
+
+Prerequisites: MAN_third_eye_3a AND MAN_third_eye_3c
+Cost: 2 days
+
+Effects:
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Operation Häuten"
+  - triggers: MAN_ELF.94
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.94
+--------------------------------------------------------------------------------
+Title: "The Noose Tightens"
+Description: "In the industrial suburbs of Albion and the inner-city neighbourhoods of Fillydelphia, the Harmonic Resistance, bereft of the attention given to their comrades in Manehattan, have been able to expand their presence even while the decimation of the Manehattanite Resistance took place. Now that Lilac has managed to cement the Changeling presence in the city of Manehattan and its satellites, however, the elimination of the Fillydelphia and Albion resistance organisations has become the next objective of paramount importance for the Garrison.
+For the past few weeks, Changeling agents undercover in pony guises have infiltrated the respective organisations of the two restive cities, keeping tabs on the actions and whereabouts of the most prominent Resistance leaders. Having been allowed to flourish, these organisations proved more resistant to infiltration, with several infiltrators being uncovered and subsequently lost, but shielded by the intensification of policing and reprisal actions by local garrisons, the operatives largely succeeded in revealing the identities of the surviving leadership of the Resistance."
+
+Option A: "Begin Operation Häuten."
+  - triggers: MAN_ELF_new.218
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.218 [triggered by MAN_ELF.94]
+--------------------------------------------------------------------------------
+Title: "Nights of Fog"
+Description: "Lilac's coup de grâce to the Albion and Fillydelphia dissendents came in the form of Operation Häuten. The nights that preceded the operation were exceedingly foggy, through the manipulations of collaborationist pegasi and Changeling magitech. The garrisons, who had exhibited such brutality in their policing of the past weeks, were strangely quiescent and docile, even as curfew-breaking Resistance members, emboldened by the obfuscating fog, engaged in petty skirmishes with Changeling checkpoints and patrols. For a while, it seemed that the suffocating mist that had descended on Fillydelphia and Albion both had revitalised the Resistance, the opaque veil of whiteness offering a cosy anonymity to dissidents and criminals alike.
+In the weeks to follow, though, the ponies of the Resistance would be wishing that the dense, ephemeral fog they had grown to like would instead be replaced by the billowing clouds of Changeling tear gas deployed in Manehattan. Changeling jaegers, shrouded in riot gear and gas masks, preyed on anypony who dared stay out on the streets past the curfew. Often, the unlucky target would not see their pursuers' approach until they emerged wraith-like from the milky fog, swinging their trucheons. Plucky members of the Resistance checking in on safe houses and hideouts reported them missing their inhabitants, food half-eaten on the tables and the nebulous fog creeping in from opened windows. Ponies venturing outdoors at night courted the risk of being taken by the many Changeling snatch-squads lurking within the fog. Their families dreaded something else entirely - that something wearing the face of their loved ones would return home in their stead.
+No members of the Central Resistance Committee in Albion have been seen for the past week, dead nor alive. In Fillydelphia, rumours abound of an absentee leadership clandestinely smuggled across the sea to Griffonia, leaving behind the shattered and demoralised remnants of a resistance. Paranoid and frightened, the squabbling residues of the Resistance begin to tear themselves apart in internecine witch hunts."
+
+Option A: "Pathetic death throes."
+  - add_stability = 0.05
+  - add_manpower = -500
+  - add_manpower = -300

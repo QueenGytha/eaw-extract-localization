@@ -1,0 +1,107 @@
+================================================================================
+EVENT CHAIN: lushi.38
+
+TRIGGERED BY:
+  [DECISION] LUS_politics "Lushian Politics"
+           from: LUS_decisions.txt
+  [DECISION] LUS_try_to_kill_drak "Assassinate Lord Marvin Drak"
+           from: LUS_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: LUS_decisions.txt
+
+Events in chain: lushi.38, lushi.39, lushi.40, lushi.41, lushi.5, lushi.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.38
+--------------------------------------------------------------------------------
+Title: "Under the Cover of Darkness"
+Description: "Our assassin has managed to sneak into the castle via the sewers. Of course everything in Drak's Castle stinks, so the difference was barely noticeable. Now, our assassin needs to make his way to the Lord's bedchamber and decide on his strategy. Unless, of course, he gets cold claws."
+
+Option A: "Poison him."
+  - clr_country_flag = flag_lord_drak_assasination_in_progress
+  - triggers: lushi.39
+  - triggers: lushi.40
+  - triggers: lushi.41
+
+Option B: "Shoot him."
+  - clr_country_flag = flag_lord_drak_assasination_in_progress
+  - triggers: lushi.39
+  - triggers: lushi.40
+  - triggers: lushi.41
+
+Option C: "Strangle him in his sleep."
+  - clr_country_flag = flag_lord_drak_assasination_in_progress
+  - triggers: lushi.39
+  - triggers: lushi.40
+  - triggers: lushi.41
+
+Option D: "Recall the Assassin now!"
+  - clr_country_flag = flag_lord_drak_assasination_in_progress
+  - triggers: lushi.41
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.39 [triggered by lushi.38]
+--------------------------------------------------------------------------------
+Title: "Assassination Successful!"
+Description: "Lord Drak has perished and the assassin has made a safe getaway. Our part in the plot will remain hidden and Mira won't have to spend any time being that old crook's partner."
+
+Option A: "To Tartarus with you."
+  - remove_ideas = LUS_drak_lord
+  - set_country_flag = lord_drak_killed
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.40 [triggered by lushi.38]
+--------------------------------------------------------------------------------
+Title: "Assassination Failed!"
+Description: "Through some twist of fate, Marvin Drak has survived! Luckily our griffon got away safely, ensuring the secrecy of our plot."
+
+Option A: "Too bad."
+  - add_political_power = -10
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.41 [triggered by lushi.38]
+--------------------------------------------------------------------------------
+Title: "Our Assassin was Captured!"
+Description: "Our plan went horribly! Not only did Lord Drak survive, he managed to alarm his guards and capture the assassin. Let's hope we can somehow deny involvement in trying to murder one of our own vassals."
+
+Option A: "We made a mistake."
+  - set_country_flag = drak_found_out_about_assassination
+  - triggers: lushi.5
+
+--------------------------------------------------------------------------------
+EVENT: lushi.5 [triggered by lushi.5]
+--------------------------------------------------------------------------------
+Title: "Lord Drak of Veritas"
+Description: "The Northwestern lands of Lushi, which border our own country, have been under control of the Drak family for some time now. It seems that the prince of Lushi has somehow gravely insulted Lord Marvin Drak, however. So much so, that the noblegriffon seeks to sever his vassalage to Lushi. In a formal letter bearing his seal, Lord Drak swears fealty to [Root.GetLeader] and wants his domain to become a part of [Root.GetName]. We have to consider this proposal carefully, as it might lead to problems with Lushi."
+
+Option A: "He is more than welcome!"
+  - triggers: lushi.6
+
+Option B: "We don't need problems."
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: lushi.6 [triggered by lushi.5]
+--------------------------------------------------------------------------------
+Title: "Lord Draks of Veritas left us"
+Description: "News came that Lord Draks has sworn fealty to [From.GetLeader] and his country became the property of his new overlord. In a letter in which he explains his actions, he states that a Lord, if his honour is in jeopardy, can renounce his vassalage and find another protector. This might have something to do with the Prince's refusal to have Drak marry Princess Mira."
+
+Option A: "That worm."
+  - remove_ideas = LUS_drak_lord
+  - set_country_flag = lord_drak_left

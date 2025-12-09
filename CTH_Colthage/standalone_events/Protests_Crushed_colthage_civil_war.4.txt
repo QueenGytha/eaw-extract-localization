@@ -1,0 +1,46 @@
+================================================================================
+EVENT CHAIN: colthage_civil_war.4
+
+TRIGGERED BY:
+  [DECISION] CTH_the_constitutionalist_rebellion_cat "Zanno Mzelqatid's Rebellion"
+           from: CTH_decisions.txt
+  [DECISION] CTH_crackdown_on_students "Crackdown on the Students"
+           from: CTH_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: CTH_decisions.txt
+
+Events in chain: colthage_civil_war.4, colthage_civil_war.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_civil_war.4
+--------------------------------------------------------------------------------
+Title: "Protests Crushed"
+Description: ""An impressive job as always, miss Zannid." Zalathel smirked at the figure in the corner of his office, who kept to the shadows. His father had used the illusive zebra's talents before to surgically remove dissenters, and Ziempsal had not disappointed this time either.
+"Thank you for your patronage, mister Zarca. Although there is more you must know." The shadowy figure waited for the Sufrit to give her his full attention, relishing the moment of superiority where she knew and the most powerful zebra in Colthage did not. "The student protests were coordinated centrally. We expect that the ringleaders planned to protest the moment they would have an excuse to do so, all across Colthage. It is possible one of your enemies may have sought to weaken your rule. In time for a triumphant return, perhaps?"
+The suggestion lingered in the air for a moment before Zalathel responded. "Zanno. Of course. No doubt funded by those arrogant half breeds in Aris!"
+
+"Perhaps, perhaps not. Although further investigation would be needed. The sort which the police would not be allowed to handle." Zalathel grimaced at the thought. It was better that he did not know what Zannid did. For a moment he wondered if his father ever asked.
+"Alright, do it." The Sufrit's determined answer did not stir the cloaked figure.
+"I must mention, that we will have to make considerable expenses. There are a hundred and twenty-seven pairs of eyes to avoid, after all." Zannid referenced the ancient judicial institution of the Republic, ever-watchful for foul play. This made Zalathel hesitate. If he had to borrow from the treasury, his other priorities might have to be postponed, and there was no telling if Zannid would uncover anything useful from her 'investigation.'"
+
+Option A: ""We cannot afford that at the moment.""
+  - add_stability = 0.05
+
+Option B: ""You shall have what you require.""
+  - add_political_power = -50
+  - add_stability = 0.05
+  - triggers: colthage_civil_war.5
+
+--------------------------------------------------------------------------------
+EVENT: colthage_civil_war.5 [triggered by colthage_civil_war.4]
+--------------------------------------------------------------------------------
+Title: "The Plan Of Zapsa"
+Description: "Zalathel Zarca flipped through the information miss Zannid had brought to him. Secret correspondence, which must have been well hidden and only given to the most trusted leaders of the opposition. Their operation was called the plan of Zapsa, orchestrated by Zanno Mzelqatid himself. Lists of contacts, codes, detailed maps, hidden weapon caches. The plan even came with a date; The first of August 1007. The Sufrit could not help but be impressed by the intricacies of the plan and the many countermeasures to discovery. Zanno's plan was like a ship, which could seal off bulkheads if it was breached. Zalathel looked up at the shadowy figure, who he imagined must be grinning under her hood.
+
+"How did you get all this, Zannid? This is incredible."
+If the illusive zebra was gloating, she managed to hide it well. "Zargon, the Dark One, demands I do not share my secrets."
+Was Zannid just being esoteric for the sake of it, or did she really worship the dreaded Lord of the Deep? Either way, her answer was enough to stop Zalathel from prying. "With this we should be able to root out the constitutionalist conspiracy." The eldest Zarca smirked, imagining the despair of his old opponent as his elaborate scheme unravelled before his eyes. The cloaked Zebra only nodded her head just enough for it to be visible, before leaving the Sufrit's office."
+
+Option A: "We will put this information to good use."
+  - add_political_power = 25

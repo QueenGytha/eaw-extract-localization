@@ -1,0 +1,60 @@
+================================================================================
+EVENT CHAIN: lakecityflavor.4
+
+TRIGGERED BY:
+  [EVENT] lakecityflavor.4
+
+Events in chain: lakecityflavor.4, lakecityflavor.5, lakecityflavor.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.4
+--------------------------------------------------------------------------------
+Title: "Lost on the Lake"
+Description: "The Neighin Maru is one of a hundred fishing vessels which prowl the freshwaters off of Jezeragrad in order to find Walleye, Salmon, and Pike for the city's denizens. The ship left port about a week ago and was supposed to return yesterday morning burdened with fish. However, that wasn't the case.
+
+Instead, the vessel has been reported missing with the last known transmission happening three days ago on the southernmost edge of the lake.
+
+While it's not uncommon for vessels to go missing, the Neighin Maru was carrying renown Lake City biologist, Case Study. Already, the press within Jezeragrad has picked up this story and have begun to publish it, creating a public outcry to find the ship and its crew.
+
+Captain Greenpeace of the Lake City Coastguard has asked for our permission to use the organization's fleet to begin prowling the waters in an effort to find the ship. This endeavour would be extremely costly but to do otherwise would likely sentence these fishingponies to their doom."
+
+Option A: "Find Case Study and the Neighin Maru."
+  - add_political_power = -5
+  - triggers: lakecityflavor.5
+
+Option B: "Prepare a state funeral for Case Study."
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.5 [triggered by lakecityflavor.4]
+--------------------------------------------------------------------------------
+Title: "The Search Continues"
+Description: "The search of the Neighin Maru, and famed biologist Case Study, continues as vessels of the Lake City Coastguard prowl the lake's waters. An effort had been made to begin the search at the sight of the last known transmission and then move outwards in larger and larger circles.
+
+So far, this search has failed to find any trace of the ship and the morale for this mission has steadily diminished. The only good news is that while there is no sign of the ship, there is also no sign of wreckage or debris which hopefully means the ship remains in one piece.
+
+The mission is also running into troubles in terms of funding as the constant running, maintenance, and crewing of coastguard vessels has become a costly endeavour. Hopefully this search ends soon, for better or worse."
+
+Option A: "Continue the search, we must find this ship."
+  - add_political_power = -5
+  - triggers: lakecityflavor.6
+
+Option B: "This is getting far to costly, we need to end this now."
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.6 [triggered by lakecityflavor.5]
+--------------------------------------------------------------------------------
+Title: "The Neighin Maru is Found"
+Description: "At dawn, a patrol craft of the Lake City Coastguard stumbled upon a small beach atoll located fourteen kilometers north-east of the site of the Neighin Maru's last transmission. Upon circling to the northern shore of the island, the craft discovered the beached remains of the Neighin Maru left in impeccable condition.
+
+Several minutes later, a flare was launched from the atoll and the patrol craft landed. The crew of the Neighin Maru, including famed biologist Case Study, were all accounted for upon this island in good health.
+
+Apparently, the Neighin Maru had hit a gathering of rocks while returning to port, which punctured the ship's hull and allowed water into the electrical systems. In an effort to save his crew, the captain had headed for the nearest landmass and beached his ship. Since then, the crew had been surviving upon the local vegetation of the island, lake water, and the hold full of salted Pike.
+
+It is expected that the Neighin Maru's crew will be returned to Jezeragrad in the coming hours."
+
+Option A: "Some desperately needed good news."
+  - add_political_power = 20
+  - add_stability = 0.05

@@ -1,0 +1,411 @@
+================================================================================
+FOCUS: GRI_industry_modern
+================================================================================
+Name: "Die Kleine Säuberung"
+Description: "The Empire is more unstable now than ever before. The Emperor's death has raised even greater concerns for us, specifically in the army. Many officers have become disloyal and treacherous, something that we cannot accept and tolerate if the Empire is to survive. We must purge all disloyal personnel at once, no matter the price."
+
+Prerequisites: (GRI_commoner_voting OR GRI_noble_voting)
+Cost: 7 days
+
+Effects:
+  - add_timed_idea
+  - Grants Idea: "Die Kleine Säuberung"
+    Description: "The Empire is undergoing a series of purges, aimed to remove the disloyal elements from the armed forces. Caution must be given, lest it turns against us..."
+  - triggers: imperial.73
+
+--------------------------------------------------------------------------------
+EVENT: imperial.73
+--------------------------------------------------------------------------------
+Title: "The Barrack Revolt"
+Description: "Ferdinand Dawnclaw sat in his office, located in one of the innumerable military bases that dotted the capital of the Griffonian Empire. Ferdinand considered himself a patriot, and in a sense that was true. He did love the Empire in his own, strange, way. And it was precisely because of that love that he had to rebel. In his mind, the Empire simply couldn't survive without a radical change in the status quo. Could an already weakened Empire survive with a mere child in charge, with the nobles circling around him like vultures?
+
+No, something had to be done. Ferdinand knew that his chances of success were slim, and that he would most likely just go down in history as another nameless traitor to the Empire, a fool whose futile rebellion was quickly crushed. Reports started to trickle in, his forces were converging on the Imperial palace, and soon they would face the palace guard in direct combat. Ferdinand could do nothing but wait, and hope that his soldiers could match the ferocity of the hardened defenders that they now faced. The next few minutes would decide the fate of the entire Empire and by extension the course of history itself."
+
+Option A: "The revolt is crushed!"
+  - add_manpower = -1000
+  - triggers: imperial.99
+
+Option B: "The soldiers storm the Palace!"
+  - add_political_power = -50
+  - add_stability = -0.15
+  - add_war_support = -0.05
+  - add_manpower = -500
+  - triggers: imperial.74
+
+--------------------------------------------------------------------------------
+EVENT: imperial.99 [triggered by imperial.73]
+--------------------------------------------------------------------------------
+Title: "A Traitor's Death"
+Description: "Ferdinand Dawnclaw, one of the Empire's more recent traitors, was publicly executed in the capital today, with the event drawing little attention from the rest of the Empire. Ever since attempting a failed coup several days ago, the griffon had simply awaited his fate. Once the time finally came to lay judgment down on him, no leniency was taken and he was found guilty of high treason as well as conspiracy to commit regicide. There was only one punishment worthy of such evils, and he was sentenced to be hung from the gallows at dawn.
+
+The griffon offered no defense for himself, staying silent through the entire court case, seemingly having accepted his fate. The execution itself was a subdued event, with a scant few military officials and curious onlookers showing up. Of the few griffons present at the event, Elias Bronzetail was the most senior in rank, showing up out of the little respect that he had for the foolish general. There were no grand speeches or denunciations at the execution, Ferdinand was simply lead up to the gallows, and minutes later he hung dead in the air.
+
+In the end, Ferdinand Dawnclaw died a mundane death, one which was observed by few. He would be a footnote in history, another mad general driven by a lust for power, an insignificant traitor whose pitiful rebellion was put down before it could even start in earnest.
+
+It was a fitting end."
+
+Option A: "Good riddance."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: imperial.74 [triggered by imperial.99]
+--------------------------------------------------------------------------------
+Title: "The Storming Of The Palace"
+Description (variant 1): "Against all odds, the few units that Ferdinand commanded triumphed over the palace guard, at the cost of heavy casualties. Ferdinand himself soon followed his soldiers into the palace, accompanied by his personal guard. What followed was brutal room to room combat, the defenders of the palace determined to protect the Emperor to the last. But Ferdinand's units eventually overwhelmed them, as the palace defenders fell one by one to a storm of steel and fire. And when the final guards fell, after hours of fighting, Ferdinand achieved complete control of the Imperial palace.
+
+His soldiers soon set to fortifying the perimeter around the palace, preparing to defend it against any counter attacks. With Ferdinand now controlling the heart of the Empire, it was time for the next phase of his plan to unfold. In a radio address to the entire Reichspakt, he declared himself Lord Protector of the Empire and announced that a new government would take control of the state, until the rot that had infested it could be cleared out. Ferdinand now had to execute the part of his plan that he had been dreading the most, but that didn't make it any less necessary."
+Description (variant 2): "§YBorn§!: 10th of March, 965 in Griffenheim
+
+§YRank§!: Oberstleutnant
+
+§YBiography§!: Ferdinand Dawnclaw was born in the slums of Griffenheim. A sickly and weak albino, whoever his parents were had simply opted to leave the young griffon in the care of the Arcturian Archonate.
+
+This decision would not only save Ferdinand's life, but ultimately, propel him to greatness, as it was precisely due to his upbringing within the Arcturian priesthood that he was able to flourish into the formidable griffon he is today.
+
+In spite of his sickly disposition and poor eyesight, Ferdinand's priestly caretakers quickly noticed the young griffon's sharp mind and attention to detail; talents which they quickly chose to cultivate. By 978, Ferdinand was well on his way to becoming an Arcturian priest, and he might well have become one had a simple event not occurred - The Republican Revolution.
+
+It was the Revolution that gave Dawnclaw his first taste of war, and while he was too young to join the Reichsarmee or even assist in the fighting, he found himself so enamoured by the violence that when he finally finished his studies in 983, he chose to attend the Reich Militärakademie in Vinnin rather than be ordained as an Arcturian Priest.
+
+After graduating from Vinnin in 987, Ferdinand steadily rose through the ranks of the Reichsarmee, managing to attain the rank of Oberstleutnant in 1004 via a battlefield promotion in a skirmish at the Feathisian-Cloudburian border - the murky circumstances of which many within the Imperial General Staff have found rather confusing.
+
+§YPortrait By§!: Echo"
+
+Option A: "Long live the Lord Protector!"
+  - add_political_power = -100
+  - add_stability = -0.15
+  - add_war_support = -0.10
+  - remove_ideas = GRI_bureaucracy
+  - triggers: imperial.75
+
+--------------------------------------------------------------------------------
+EVENT: imperial.75 [triggered by imperial.74]
+--------------------------------------------------------------------------------
+Title: "Securing Our Power"
+Description: "Ferdinand Dawnclaw stood before the entrance of the Child-Emperor's room, the bullet-ridden corpses of the fanatically loyal Diamond Dog guards still sat where they fell. He knew what he had to do, the terrible act that he would commit to secure his power. The Emperor had no real authority, he was merely a figurehead, a pawn to be used by the various political factions that infested the rotting corpse of the once-great Empire. The child had to be removed from the picture if the Empire was to survive. And yet, he found himself unable to open the door, something deep in the back of his mind prevented him from doing so. Would this unforgivable act really be worth it?
+
+Committing such an act would surely anger the entire Empire. Even the gods themselves would despise him for his actions. Was saving the Empire truly worth it? Would it be worth the weight of such an evil act? He struggled with himself for minutes, and with each second that passed by, he felt as if a noose was tightening around his neck. Finally, after what seemed like hours to the self-declared ruler of the Empire, he made up his mind. As he opened the door, a small part of him silently prayed for forgiveness. A larger part salivated at the thought of the power he would soon possess.
+
+The act was relatively quick, and Ferdinand soon emerged from the Emperor's room. The part of the \"Lord Protector\" that had sought forgiveness was gone and only the all-consuming desire for more power remained."
+
+Option A: "This world is too cruel to children..."
+  - add_political_power = 100
+  - add_stability = 0.05
+  - remove_ideas = GRI_grover_vi
+  - triggers: imperial.76
+  - triggers: imperial_news.6
+
+--------------------------------------------------------------------------------
+EVENT: imperial.76 [triggered by imperial.75]
+--------------------------------------------------------------------------------
+Title: "Unforeseen Consequences"
+Description: "When the coup was initiated, its leaders had known that the wider Empire would most likely not react favourably. Such a massive shakeup in the status quo would most likely anger the various nobles that governed much of the Empire's Heartlands, and they would no doubt make demands for increased autonomy and other privileges. But Ferdinand Dawnclaw himself had predicted that the vassals of the Empire would fall in line one after another, as surely their loyalty to the Spirit of the Empire was greater than their loyalty to some puppet Emperor. Ferdinand would simply meet with the various nobles and archons that held true power within Griffonia, and work out a deal that would benefit both parties. That had been the plan, but it seems that the leaders of the coup had been somewhat... optimistic about the state of the Griffonian Empire. Quickly after the coup was finished, and the Emperor dead, something unexpected happened to the Empire.
+
+Namely the fact that it stopped existing. As it turns out, the second that the news of the Emperor's death reached the various vassal states, they all decided that they could not recognize the Lord Protector's authority over themselves, and thus had no choice but to declare their independence. All in all, the only territory of the Empire that the Lord Protector "controlled" was the Imperial City and the surrounding countryside. And judging by the mobs forming in the streets, that control might not last long.
+
+May the gods save us."
+
+Option A: "Quite suboptimal."
+  - add_political_power = -150
+  - add_stability = -0.15
+  - add_war_support = -0.10
+  - add_ideas = GRI_the_anarchy_idea
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = GRI_junta_established
+  - Grants Idea: "Die Anarchie"
+    Description: "The unthinkable has happened: the line of Grover has extinguished. The new military government is having an extremely difficult time trying to control what small holdings they control, with mass desertions and riots being the norm."
+  - triggers: strawberry.21
+  - triggers: bronzehill_revenge.1
+  - triggers: feat.78
+  - triggers: marschen.40
+  - triggers: romau.1
+  - triggers: yale.63
+  - triggers: angriver.21
+  - triggers: katerin_new.26
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.21 [triggered by imperial.76]
+--------------------------------------------------------------------------------
+Title: "The Terrible Realization"
+Description: "Everything had been chaos in the last few hours. The news out of Griffenheim had left everyone reeling, barely able to process what they had heard. A coup, the palace had fallen, the military had taken control. It all was so far from what they had expected that it had left many griffs paralyzed with indecision.
+
+Had it not been for the Duchess, who had arrived back in Readewetter by plane a few hours ago and set about all but whipping everygriff into action, there was no telling what would have happened. As it was right now though, everygriff was running back and forth, gathering information, contacting old allies or simply getting the affairs of the Duchy in order as Gabriela sat in her room, staring at the wall as she slowly processed everything.
+
+She had been almost on autopilot when arriving at home, acting on instinct and anger more than active thought. She had barely even processed all that had happened. She couldn't really process it, it was too horrible to imagine. She had feared the Archon, not this crazed junta that now sat in Griffenheim, that had shattered everything, that had...
+
+Little Grover, a four year old child. A boy as sweet as Equestrian candy, shy and yet trusting of everyone. A boy with eyes that shone up so brightly at so many things and who could make her facade crack so easily with his pure spirit...
+
+Slowly, like poison spreading through her body, Gabriela felt the realization sink in, even as her heart wanted to scream and deny it. She swallowed heavily, feeling how her eyes suddenly welled over. The grief came without warning and without relenting, washing over her and leaving her burying her face in her claws, sobbing."
+
+Option A: "I will kill you for this Ferdinand... by the gods I swear that you will pay!"
+  - add_stability = -0.40
+  - set_country_flag = stw_emperor_ded
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_revenge.1 [triggered by strawberry.21]
+--------------------------------------------------------------------------------
+Title: "The End Of A Lineage"
+Description: "Count Ignatius had struggled to keep it together for weeks now, ever since the news of the Emperor's death had torn his world apart. He sat listlessly behind his desk, shuffling papers back and forth, when a messenger came storming in through the door, a telegram in his paw, gasping for breath as if he had ran all the way from Griffenheim.
+
+"Sir... sir..." he panted, holding out the telegram. "News from Griffenheim... someone... someone...", was all he could say. Ignatius slowly took the letter, staring at the short message. He blinked, unable to understand the words at first. He read it over and over, as if it was written in a different language, but soon the paper fell from his paw. A... a coup? And the crown prince had been...
+
+He rose onto unsteady paws, stumbling away from his desk. It couldn't be, that letter had to be wrong... it couldn't be! Not that too! Not that too! His vision grew blurry as pain exploded from the inside of his skull, and he screamed, howling in despair. His mind could barely process the fact that two guards came into the room. Words came out of their mouths, but he could not understand them, nor could they understand his slurred speech and vain attempts to gesture to the telegram.
+
+Count Ignatius' barely-conscious body was dragged out of his office and brought to the hospital. News of the Count's stroke its cause spread from the palace to the city, and from the city to the country. It was not enough that the Emperor was dead. Someone had murdered his son as well. The lineage of Grover, their saviour, was gone. It had been snuffed out, and in its place a usurper had taken control of Griffenheim."
+
+Option A: "What do we do now? Who could have imagined such a thing?"
+  - remove_ideas = BRZ_the_mourning
+  - remove_ideas = BRZ_powerstruggle_in_the_council
+  - remove_ideas = BRZ_pacifism1
+  - remove_ideas = BRZ_pacifism2
+  - remove_ideas = BRZ_pacifism3
+  - remove_ideas = BRZ_pacifism4
+  - set_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_revenge.2 [triggered by bronzehill_revenge.1]
+--------------------------------------------------------------------------------
+Title: "How Much Can A Dog Endure?"
+Description: "Ignatius had been hospitalised for days after the stress of Grover's fate took its toll on his heart, but his condition had not improved. The end of the Grover lineage had taken his will to live, and on the fifth day after the news from Griffenheim arrived, his heart beat no longer.
+
+Barnaby stood before the deathbed of his father, failing to find words for his feelings. The madgriff in Griffenheim had taken everything from him: not only his emperor and his father, but his ideals as well. What use were empty slogans about Harmony in this cruel world? How could any griff be trusted with political power if they had murdered their emperor, their own spiritual embodiment? Questions like these flew through his head as he looked upon his father.
+
+But there was something new that grew in Barnaby's stomach, something that had not been there before: some kind of stoic resolve. His father had taken the easy way out, to be united with his emperor in Boreas wings, but somebody would need to stay and take care of the worldly matters. This injustice could not stand, and he was called by fate itself to rectify it.
+
+While Barnaby stood on his fathers deathbed, word had spread to the Dogs of Bronzehill. Panic had broken out among them, with many seeing the recent events as evidence that the world was to end soon, or worse, that Maar himself had won over the Trinity."
+
+Option A: "We... I need to be strong now."
+  - add_ideas = BRZ_societal_collapse
+  - set_country_flag = BRZ_ignatius_dead
+  - Grants Idea: "Societal Collapse"
+    Description: "Everything is collapsing! The Grover lineage is dead, in Griffenheim an evil traitor claims power and now even our dear Count Ignatius has died, arguably because his heart could not take it anymore. What do we do now?"
+
+--------------------------------------------------------------------------------
+EVENT: feat.78 [triggered by bronzehill_revenge.2]
+--------------------------------------------------------------------------------
+Title: "Regicide in Griffenheim"
+Description: "It hadn't been long since Emperor Grover V died. The citizens of Feathisia had barely begun to move on in a world where some regent may well control the Empire in the name of young Grover VI. All that changed when the news of the brute murder of the Child Emperor by parts of the Imperial military rippled through the Grand Duchy. There was no Grover left and Gabriela Eagleclaw was now technically the next in line to the throne. Ferdinand Dawnclaw, a dictator, had usurped the Empire.
+
+In the evening candlelight wakes were held in every city and town in honour of Grover VI. Many cried, many others vowed that this could not go unpunished. Some still prayed for peace.
+
+The next day, political scheming continued in earnest, there was no time for mourning with a power-hungry general at the gates. The so called Regency Debate had started since the death of the Sick Emperor, but had now exploded, with no griffon showing any true leadership. While the Grand Duke has locked himself in his Estate, privately grieving the death of his friend's son, the coalition of liberals and monarchists has broken in parliament. Dark times were ahead, and as long Feathisia remained disunited, the country could not stand against Dawnclaw."
+
+Option A: "No..."
+  - add_political_power = -25
+  - triggers: feat.23
+
+--------------------------------------------------------------------------------
+EVENT: feat.23 [triggered by feat.78]
+--------------------------------------------------------------------------------
+Title: "The Coalition Breaks!"
+Description: "The economic crisis and the events in Griffenheim have eroded all sense of unity among the normally so stable coalition that governs Feathisia. The Liberaal Democratische Partij announced today that their differences with the FHP are irreconcilable. The LDP ministers have offered their resignation to Duke Gerlach, while the FHP remains in a minority government for the time being."
+
+Option A: "The Opposition must see reason!"
+  - add_political_power = -75
+  - add_stability = -0.10
+  - Grants Idea: "Governmental Crisis"
+    Description: "The so called Regency Debate has managed to tear any semblance of order in the Feathisian Parliament to pieces. As long standing grudges, dissatisfaction with the ruling coalition's policies and general dissatisfaction with the government have all finally reached a boiling point. The PvdA has lashed out against the poverty of the working class and while Gerben Kogchel, the leader, is somewhat reasonable, inflammatory comments by Stappenbeld, his communist ally and the Rozenkamp brothers, who are more millitant socialists have enflamed the left. The rightwing has seen the rise of ultranationalist Heeren along with the nationalist leader, Moldernik."
+  - triggers: feat.24
+
+--------------------------------------------------------------------------------
+EVENT: feat.24 [triggered by feat.23]
+--------------------------------------------------------------------------------
+Title: "The Vote of No Confidence"
+Description: "After a heated debate in the Feathisian Parliament, where the opposition viciously debated the FHP government, the pragmatism and gentleness of Feathisian politics seems all but gone. The PvdA and FNV fraction leaders shouted accusations at the prime minister, while the LDP also attacked them. At the end of the debate, which lasted until well after midnight, the opposition announced a vote of no confidence.
+
+When Feathisia woke up next day, the country learned that the government had been voted out, signalling the continuation of a turbulent time for the Grand Duchy. "
+
+Option A: "Back to the drawing board then..."
+  - add_political_power = -75
+  - add_stability = -0.20
+  - set_country_flag = FEA_new_government_formation
+  - triggers: feat.25
+
+--------------------------------------------------------------------------------
+EVENT: feat.25 [triggered by feat.24]
+--------------------------------------------------------------------------------
+Title: "Prime Minister Talonsley's Criticism"
+Description: "Talonsley, head of the LDP and prime minister in the LDP-FHP coalition has criticised the Grand Duke himself for the recent interventionism, accusing his friend of not thinking this through, while the liberal said he had warned against intervening too much in the economy. That the prime minister was so outspoken has shocked Feathisia and many wonder if this wound can be healed."
+
+Option A: "Et tu?"
+  - add_political_power = -25
+  - Grants Idea: "Duke Gerlach the Silent"
+    Description: "Grand Duke Gerlach IV Weijermars is known far and wide as one of the most reasonable leaders in Griffonia. The Duke, who earned his nickname 'The Silent' for his patience and calm, transformed his fief into the very first proper Constitutional Monarchy in Griffonia. The people of Feathisia love their Grand Duke and as long as he keeps listening to the concerns of his Griffons, this is unlikely to change"
+
+--------------------------------------------------------------------------------
+EVENT: marschen.40 [triggered by feat.25]
+--------------------------------------------------------------------------------
+Title: "Grim News From the Capital"
+Description: "It seemed like all of Oldwingburg fell silent when the news arrived.
+
+The Child-Emperor, heir to Grover I whose successors have guarded our liberty and independence for two centuries, was dead. The line was extinguished. The treaty with the Emperors was no longer valid. The military had taken over, preparing for total war.
+
+Greifenmarschen was doomed.
+
+A hectic emergency meeting of the council was held soon after the news arrived. The arguments lasted for hours, with council members getting exhausted in the end. Ultimately, it was for naught as no agreement was made on what should be done about the situation, leaving all factions frustrated. After several more days the Council finally decided that it might be wise to deny the legitimacy of the military dictatorship. Nothing else.
+
+Erebus, Dietrich, Archibald and Wingbert all left the Temple of Boreas without saying a single word, newfound determination in their eyes. They all seemed to have realized that the democracy of Greifenmarschen is completely unable to cope with the crisis. How they plan to resolve this issue is anygriff's guess."
+
+Option A: "Perhaps it's time for some change..."
+  - set_country_flag = PYT_dictatorship
+
+--------------------------------------------------------------------------------
+EVENT: romau.1 [triggered by marschen.40]
+--------------------------------------------------------------------------------
+Title: "The Proclamation of the Regent"
+Description: "Bad news. The northern and western states of the Empire, under the lead of Gabriela Eagleclaw, have announced their formal secession from the Empire and declared their independence. The Imperial Regent, unsure how to react to this development, was powerless.
+
+More importantly, the Empire's military and economical might shrinks further. With it being cut in half, once again, many griffons inside Romau are questioning whether a continued allegiance and servitude to the Empire is beneficial or not. A continued relationship might very well result in an economic crash, they argue. Radicals have already picked up on this issue, and already there are propaganda leaflets in the streets antagonising the Council."
+
+Option A: "This does not bode well for us..."
+  - add_political_power = -250
+  - add_stability = -0.35
+  - set_country_flag = ROU_chaos_in_the_streets
+  - Grants Idea: "Political Violence"
+    Description: "With the proclamation of the new Imperial Regent the entire city is rioting!"
+
+--------------------------------------------------------------------------------
+EVENT: yale.63 [triggered by romau.1]
+--------------------------------------------------------------------------------
+Title: "Grover VI Murdered"
+Description: "Terrible news spread throughout Yale. A most horrendous deed happened in Griffenheim. Emperor Grover VI was murdered by the military. In the marketplaces, conversation is hushed, no griffon meaning to be disrespectful by speaking up about it. In the halls of the universities the students made impromptu shrines of flowers and candles, and even amidst communist pamphlets in the halls of Cyrusval's social science faculty, sorrow clouded the air.
+As night fell, a rushed council meeting was held in Yale. Every rector denounced the cruel murder of the Child-Emperor, but what should have united the academics, instead divided them. Erich Mühschabel, Cyrusval's rector, demanded that the Yale military leadership be relieved of command before they could come to a similar idea as the general in Griffenheim. The rector of Gamia warned Mikusian of how this death would absolutely divide the country and that measures had to be taken soon, while Middenheim's delegation recommended drastic increases in military spending if Yale was serious about any sort of retaliation for this horrid act.
+Deep in the night, when all delegation were heard, the Rector Magnificus closed the council, promising them that they would reconvene soon. Something had to be done, but if Mikusian was not careful, the balance of Yale's council would be disrupted and radicals would be allowed to take charge."
+
+Option A: "It is time to act."
+
+--------------------------------------------------------------------------------
+EVENT: angriver.21 [triggered by yale.63]
+--------------------------------------------------------------------------------
+Title: "Daggers in the Dark"
+Description: "Dark figures move in the night, their targets resting after a long and hard day of work. Their aim is to wrest control of Angriver away from the Baron and deliver it to the Republicans on the silver platter. The first attacks soon commence, with makeshift bombs going off in the barracks of the army, and militias moving to secure key government institutions. The fighting starts soon after. The garrison is bloodied, but they are better equipped and trained than the republican militia. The streets are consumed with a steel storm of gunfire, punctuated by large explosions rolling in the distance. As the Republicans move to attack the headquarters of the militia, the garrison moves to defend it. The fate of Angriver now rests on a knife-edge, and any faction could walk away victorious this night."
+
+Option A: "The Traitors are beaten back."
+  - add_political_power = 50
+  - add_stability = 0.03
+  - set_country_flag = ANG_the_barons_country
+
+Option B: "The Traitors wrest control of the Barony!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: angriver.22
+
+--------------------------------------------------------------------------------
+EVENT: angriver.22 [triggered by angriver.21]
+--------------------------------------------------------------------------------
+Title: "The Großmarschall's Last Stand"
+Description: "The traitors now control the Barony, their victory seemingly secure. But the location of the Großmarschall remains unknown to them, and they would surely panic if they knew where he was. Großmarschall Othmar Stoiber sits in the command seat of a tank, one of the few present in Angriver, and rides through the streets of Griffing with his personal guard and whatever other loyalist remnants he could gather in tow. Their destination is the headquarters of the Republicans, containing their officers and leaders. The complex itself is built like a fort and is well defended. 
+
+The Großmarschall intends to wipe out the leadership of the traitors with a single decapitation strike, aiming to inspire the crestfallen loyalists in the same act. As his forces reach the entrance to the Republican headquarters, the militia readies to attack his forces. The Großmarschall draws a sword and steps out of his tank. He intends to charge the headquarters of the traitors head-on with his griffons, their chances of success are slim. Whatever fate is ahead of him, the Großmarschall will meet it head-on."
+
+Option A: "He is defeated as expected."
+  - triggers: angriver.23
+
+Option B: "The Marshal defeats the Revolutionaries!"
+  - triggers: angriver.24
+
+--------------------------------------------------------------------------------
+EVENT: angriver.23 [triggered by angriver.22]
+--------------------------------------------------------------------------------
+Title: "A Bright Future"
+Description (variant 1): "With the final remnants of the old regime finally vanquished, Angriver has been delivered firmly into the claws of the rebels. But the ultimate fate of Angriver has yet to be decided, as the rebels who overthrew the old government are far from united. The revolution was broadly carried out by two factions. These two factions now wage an invisible war of influence, both sides seeking to take absolute control of the revolutionary forces, while sideling the desires of the other faction.
+
+Firstly, there is the National Republican Party lead by Gerhard Bluhm. The NRP is the local branch of the leading party of the Griffonian Republic and is comprised of a broad coalition of various democratic ideologies. The National Republican party advocates for a free and democratic society, with the various parties that make up the faction intending to run for office once elections are in place.
+
+Then, there are the Anarchists lead by Willie Scherler. The Anarchists have been waging a guerrilla war against the government for decades, and their forces comprise a large amount of the revolutionary militias. They intend to turn Angriver into an Anarchist paradise, one that is ready to defend itself at any cost.
+
+As the shadow war rages on, no griffon could say with absolute clarity which faction would triumph. Once again the fate of Angriver rests on the whims of fate."
+Description (variant 2): "§YBorn§!: 29th of April, 957 in Romau
+
+§YBiography§!: Willie Scherler was once a professor of sociology at Cyrusval university in Yale. Passionate about his field and a staunch anarcho-syndicalist, he was popular with his students and became well-known for giving lively and rousing lectures. Ironically for an academic, he preferred actions over ideas and grew restless at his post. He came to resent his peers at the university for being armchair revolutionaries, and burned with a desire to take the future into his own claws.
+
+One day he resigned from his position and left for Angriver to put his theories into practice. Filling a vacuum in leadership, he quickly became a rallying point for the disorganised socialist groups in Angriver, and in time came to lead all of them. It was under his direction that the Free State Army became reorganised into a trained and formidable guerrilla force.
+
+Scherler has a forceful yet compassionate personality and is a natural leader, inspiring intense loyalty in his followers. He is a devout believer in the Gods, although he disdains the rigid structure and dogma of established temples, which he views as distorting and misrepresenting the true messages of the Gods for their own gain.
+
+§YPortrait By§!: Scroup"
+Description (variant 3): "§YBorn§!: 7th of July, 972 in Griffing
+
+§YBiography§!: Next to nothing is known about the formative years of Hera Eichberg. Although an ever-present figure in Angriver's social circles, she gained a reputation for being a cipher and rarely let slip any details about her personal life. Her apparent introversion and bizarre mannerisms left many observers baffled at her initial rise to political prominence, but at this point none still doubt her efficacy.
+
+§YPortrait By§!: Printik"
+Description (variant 4): "§YBorn§!: 31st of October, 946 outside Gerashofen
+
+§YBiography§!: Gerhard Bluhm was born in a small town in rural Angriver, the son of poor farmers. His humble upbringing did nothing to stunt his ambition, which led him to join the Imperial Army in the hope of gaining glory, but his hopes were dashed and he found himself disgruntled with the Empire's rigid and outdated military doctrine. When Kemerskai launched his Republican Revolution in 978 Bluhm was an enthusiastic supporter, believing the Empire was in need of drastic reform to thrive in a changing world.
+
+After the Revolution failed, Bluhm declined to follow his fellow Republicans in the Long March North. He instead returned to Angriver to form a resistance, beginning what would become a decades-long fight to free his homeland. With limited resources and a rag-tag force, Bluhm was a constant thorn in the side of the Barony. Unwavering resolve and courage are traits that Bluhm's soldiers always attributed to him during this period.
+
+§YPortrait By§!: cadillacdynamite"
+
+Option A: "Willie Scherler and his Anarchists shall free Griffonia!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_anarcho_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "Gerhard Bluhm and the National Republican Party create a provisional government!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_democratic_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: angriver.24 [triggered by angriver.23]
+--------------------------------------------------------------------------------
+Title: "The Marshal-Regent"
+Description: "Republican blood paints the streets, the disruption to Angriver has been dealt with and the Marshall stands at the top of it all. No longer will Angriver be stuck in the past, stuck in the ways of old while other nations modernise underneath our beaks. The Marshall promises peace, prosperity, happiness. 
+
+Things never before given to the peasant people of Angriver, a shining new hope that comes with a new dawn. There are those that doubt the Marshall, but most, most are happy that there will finally be change within this rotting nation. 
+
+All hail the great Marshall! May his wisdom be infinite and his reign be blessed!"
+
+Option A: "Glory to Angriver!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = ANG_marshal_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: katerin_new.26 [triggered by angriver.24]
+--------------------------------------------------------------------------------
+Title: "A Coup in Griffenheim!"
+Description: "There seems to be no end to the troubles that the empire has been doomed to face. It is not enough that the emperor passed away, but now the military has carried out coup d'etat!
+
+From what we understand, General Ferdinand Dawnclaw's griffons stormed the palace and assassinated the crown prince. They now control most of the capitol even as everygriff else are moving to try to deal with the situation.
+
+Whatever is going to happen now one thing is clear: blood will flow, endless amounts of it."
+
+Option A: "Has Katerin's madness seeped across the border?"
+
+--------------------------------------------------------------------------------
+EVENT: imperial_news.6 [triggered by katerin_new.26]
+--------------------------------------------------------------------------------
+Title: "Military Coup In The Empire!"
+Description: "[This.GetNewspaperHeader]All of Griffonia is in shock as news spread: The Emperor is once again dead, this time callously killed by the Imperial Army that has seized control of the government. Their leader, Ferdinand Dawnclaw, has declared himself Lord Protector of the Empire and vows to restore it to its former glory and eliminate all who stand against him. The Reichspakt has completely shattered as the heart of the Empire is consumed by flames of chaos."
+
+Option A: "Long live the Lord Protector!"
+
+Option B: "So ends the dynasty of our nemesis..."
+
+Option C: "Oh no..."
+
+Option D: "How barbaric."
+
+Option E: "Perhaps we can cooperate with him..."
+
+Option F: "The final deathblow for the Empire."
+
+Option G: "Poor innocent child."
+
+Option H: "Those bastards, killing a child..."
+
+Option I: "A grim dictatorship begins."
+
+Option J: "Ferdinand's claws will never reach [Root.GetName]!"
+
+Option K: "More death? Good."

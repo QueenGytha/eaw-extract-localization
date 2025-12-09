@@ -1,0 +1,24 @@
+================================================================================
+EVENT CHAIN: NEvillages.16
+
+TRIGGERED BY:
+  [EVENT] NEvillages.16
+
+Events in chain: NEvillages.16, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.16
+--------------------------------------------------------------------------------
+Title: "Farmers strongly protest modernisation"
+Description: ""They're destroying our way of life, and they don't even care!" comes the cry from the rabble-rouser. Around him crowds a throng of peasant farmers, cheering him on. It seems the rampant changes that we have wrought in our country to bring it up to speed with the modern world have not been appreciated among the farmers. This movement could spiral dangerously out of control if we are not careful..."
+
+Option A: "They'll forget about it eventually."
+  - add_stability = -0.07
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "Maybe we should ease up a little."
+  - add_stability = 0.05
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"

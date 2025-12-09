@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: GRW_fight_post_war_stress
+================================================================================
+Name: "Fight Post-War Stress"
+Description: "The world these griffons were born into has been ravaged by war and torn to shreds for little more than words and ideas. We need to take action and ensure this stress doesn't tear us asunder."
+
+Prerequisites: GRW_observe_post_war_situation
+Cost: 7 days
+
+Effects:
+  - triggers: griffonwill.70
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.70
+--------------------------------------------------------------------------------
+Title: "Fight Post-War Stress"
+Description: "The population is suffering from labouring for the war machine and fighting in the trenches for years. Very few want to serve in the army now that the war is over. We need to provide opportunities for the population, so that they forgot the horrors of war."
+
+Option A: "Build shelters."
+  - add_political_power = -56
+  - Grants Idea: "Post-War Stress"
+
+Option B: "Build slums."
+  - add_political_power = -150
+  - Grants Idea: "Post-War Stress"
+
+Option C: "Begin housing campaigns."
+  - add_political_power = -240
+  - set_country_flag = GRW_started_housing_campaign
+  - Grants Idea: "Post-War Stress"

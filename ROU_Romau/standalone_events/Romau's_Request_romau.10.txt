@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: romau.10
+
+TRIGGERED BY:
+  [EVENT] romau.10
+
+Events in chain: romau.10, romau.11, romau.12
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.10
+--------------------------------------------------------------------------------
+Title: "Romau's Request"
+Description: "The syndicalists of the small city-state of Romau, who have recently taken control of the city, have approached us with a request for equipment and mutual assistance. They hope to profit off of our native research successes and tank programs, in order to deter and threaten the giant that is the Griffonian Empire. Should we aid our Communist brethren across the ocean or not?"
+
+Option A: "Send them help."
+  - add_political_power = -25
+  - add_manpower = -5000
+  - triggers: romau.11
+
+Option B: "They seem like revisionists..."
+  - triggers: romau.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.11 [triggered by romau.10]
+--------------------------------------------------------------------------------
+Title: "Stalliongradian Assistance"
+Description: "A Stalliongradian message has reached us, informing us that they happily agree to our request for support. A small brigade of tanks will be shipped to Romau, together with a small delegation of scientists and engineers. Hoorah!"
+
+Option A: "A toast to our Stalliongradian comrades!"
+  - add_political_power = 25
+  - add_manpower = 5000
+  - set_country_flag = ROU_STG_helping_ROU
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.12 [triggered by romau.10]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Declines"
+Description: "Despite our best intentions, Stalliongrad has refused to answer our plead for Support. Can they not see and understand our Struggle?"
+
+Option A: "But what about worker solidarity?"
+  - add_political_power = -25

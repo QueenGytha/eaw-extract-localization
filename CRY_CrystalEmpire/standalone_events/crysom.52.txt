@@ -1,0 +1,74 @@
+================================================================================
+EVENT CHAIN: crysom.52
+
+TRIGGERED BY:
+  [DECISION] CRY_sombra_marriage "King Sombra's Relationships"
+           from: CRY_decisions.txt
+  [DECISION] CRY_sombra_marriage "King Sombra's Relationships"
+           from: CRY_decisions.txt
+  [DECISION] CRY_sombra_marriage_sinister "[Root.MarrySombraSinister]"
+           from: CRY_decisions.txt
+  [DECISION] CRY_sombra_marriage_sinister "[Root.MarrySombraSinister]"
+           from: CRY_decisions.txt
+  [DECISION] STG "Severyana"
+           from: CRY_decisions.txt
+  [DECISION] CRY "Crystalia"
+           from: CRY_decisions.txt
+
+Events in chain: crysom.52, crysom.53, crysom.54
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.52
+--------------------------------------------------------------------------------
+Title: [crysom.52.t - not found]
+Description (variant 1): "A message came from General Secretary Serov with the official seal of Politburo. The message is rather of a delicate matter. The gensec of Stalliongrad proposes to establish stronger friendship between our great nations by connecting two leaders in wedlock. Loves knows no bounds!"
+Description (variant 2): "A message came from King Sombra, addressed directly to the General Secretary Serov. The message is rather of a delicate matter. The king of Crystal Empire proposes to establish stronger relationship between our great nations by connecting two leaders in a marriage. Love truly knows no bounds!"
+
+Option A: "That's unacceptable."
+  - triggers: crysom.53
+
+Option B: "Arrange the wedding!"
+  - triggers: crysom.53
+
+Option C: "That's gay."
+  - triggers: crysom.54
+
+Option D: "My gray lover, come!"
+  - triggers: crysom.54
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.53 [triggered by crysom.52]
+--------------------------------------------------------------------------------
+Title: [crysom.53.t - not found]
+Description (variant 1): "Sinister Serov agreed to marry King Sombra!"
+Description (variant 2): "Sinister Serov does not want to relate to King Sombra!"
+
+Option A: "Hurray!"
+  - add_political_power = 50
+  - set_country_flag = sombra_is_married
+
+Option B: "How dares he!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.54 [triggered by crysom.52]
+--------------------------------------------------------------------------------
+Title: [crysom.54.t - not found]
+Description (variant 1): "The wedding is to be arranged!"
+Description (variant 2): "King Sombra chose to ignore the great opportunity"
+
+Option A: "Hurray!"
+  - add_political_power = 50
+  - set_country_flag = sombra_is_married
+
+Option B: "How stupid of him!"

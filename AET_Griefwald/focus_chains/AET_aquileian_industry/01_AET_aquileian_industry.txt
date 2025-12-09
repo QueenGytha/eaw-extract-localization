@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: AET_aquileian_industry
+================================================================================
+Name: "Invite Aquileian Industrialists"
+Description: "While it might be difficult to convince Aquileians to invest into Greifwald, it would not only improve our economy, but also bind us closely to Aquileia. This would help our diplomatic and political standing on the world stage."
+
+Prerequisites: (AET_aquileian_politics OR AET_appease_both)
+Cost: 8 days
+
+Effects:
+  - triggers: greifwald.4
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.4
+--------------------------------------------------------------------------------
+Title: "Our Friends the Greifwaldians"
+Description: "[AET.GetLeader] of Greifwald who has recently sent a diplomatic mission to [Root.Capital.GetName] has seen it fit to propose that we help further the economic ties by opening up trade between Aquileia and his small nation. Citing how much it would curb The Empire's influence in the region. What shall we do?"
+
+Option A: "Well... it would annoy the Empire. We accept."
+  - add_political_power = -50
+  - triggers: greifwald.5
+
+Option B: "That would be a waste of money."
+  - triggers: greifwald.6
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.5 [triggered by greifwald.4]
+--------------------------------------------------------------------------------
+Title: "Aquileia Accepts"
+Description: "[JER.GetLeader] has decided to accept our offer, and we are now openly trading with Aquileia."
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.6 [triggered by greifwald.5]
+--------------------------------------------------------------------------------
+Title: "Aquileia Declines"
+Description: "Despite our best efforts [JER.GetLeader] has decided to refuse our offer."
+
+Option A: "Curses!"

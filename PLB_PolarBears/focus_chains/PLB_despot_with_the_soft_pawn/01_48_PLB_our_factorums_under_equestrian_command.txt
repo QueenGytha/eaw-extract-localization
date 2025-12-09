@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: PLB_our_factorums_under_equestrian_command
+================================================================================
+Name: "Offer Equestria the Control of our Manufactories"
+Description: "It will take time for us to prepare for such an endeavour, yet we must ensure that Equestrians can endure until we are ready. For this purpose, we will offer access to our resources and production facilities, at least until this war is done..."
+
+Prerequisites: PLB_equestria_at_war
+Cost: 5 days
+
+Effects:
+  - triggers: scyflingb.30
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.30
+--------------------------------------------------------------------------------
+Title: "Proposal From The North"
+Description: "The Polar Bears, in their great empathy for those affected by the ongoing war against the Changelings, have offered their assistance to us. They believe that they can provide valuable support to Equestria by giving us control of several Polar Bear factories. They express that they also have a troubled history with the Changelings and are well aware of their formidable nature. They urge us to stand together to defeat our common enemy and bring peace and stability to the land once again.
+
+Paw Wellington, on behalf of his people, has written to us with this offer. Yet, many ponies argue that the bears should participate in the war in their own front.
+
+We are presented with a decision: should we accept the offer of help, or should we request a new front in the north instead?"
+
+Option A: "Accept the Polar Bears' generous offer of assistance."
+  - triggers: scyflingb.31
+
+Option B: "Request the establishment of a new front in the north."
+  - triggers: scyflingb.32
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.31 [triggered by scyflingb.30]
+--------------------------------------------------------------------------------
+Title: "Equestria Accepts"
+Description: "We have received a response to our proposal from Equestria to grant some of our factories to their possession, in which they express their gratitude for our generous offer of assistance in the ongoing war against the Changelings. As of now, many of our own bears travel to Equestria to help fulfill the quotas demanded by the war. With their acceptance of our aid, we are able to work together and achieve our common goal of vanquishing the Changeling threat to restore peace to the lands we share."
+
+Option A: "We stand together."
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.32 [triggered by scyflingb.31]
+--------------------------------------------------------------------------------
+Title: "Equestria Asks For Escalation"
+Description: "We have finally received a response to our proposal. It seems that the Equestrians do not wish for an aid in industry, but instead our direct participation in the war by battling our own front against the Changelings. Their expression in their response seems heavy as we realize they would not make a request like this if they did not need to."
+
+Option A: "We stand as one. Ready the clans."
+  - set_country_flag = PLB_equestria_refuses

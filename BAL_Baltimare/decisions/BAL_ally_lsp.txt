@@ -1,0 +1,54 @@
+================================================================================
+DECISION: BAL_ally_lsp
+================================================================================
+Name: "Offer an Alliance to Las Pegasus"
+Description: "The syndicalists of Las Pegasus have taken control of the secessionist city-state of Las Pegasus, but are too weak to stand on their own. We must seek closer cooperation in the name of solidarity!"
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - baltimare.34
+  - baltimare.35
+  - baltimare.36
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.34
+--------------------------------------------------------------------------------
+Title: "A Message From SESR"
+Description: "The South-Eastern Socialist Republic has sent an envoy on a ship, carrying a message. It says [From.GetLeader] wishes to sign a formal treaty of alliance between our two nations and wishes to establish an embassy in [Root.Capital.GetName]. He says the workers of Equus must stand together in the name of solidarity to survive in these restless times.\n\n[From.GetLeader] is currently in control of the country after elections, and has been passing reforms that are similar to our policies. We do indeed have much in common, but perhaps an alliance would ultimately prove to be a burden -- or a danger."
+
+Option A: "We must stand together!"
+  - triggers: baltimare.35
+
+Option B: "We can make it on our own."
+  - triggers: baltimare.36
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.35 [triggered by baltimare.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "[From.GetLeader] received our envoy warmly. After lengthy talks, they agreed to sign a formal treaty of alliance, establishing close friendship between our two nations. [Root.GetLeader] is joyful, having heard the news. May our alliance endure for a thousand years!"
+
+Option A: "Workers of Equus, unite!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.36 [triggered by baltimare.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses"
+Description: "[From.GetLeader] received our envoy warmly. But after lengthy talks, they refused to sign a formal treaty of alliance, which would have established close friendship between our nations. They said their military was wholly unprepared to aid us and that we would potentially be more of a burden, and that they had little to gain from an alliance. It was a long list of excuses, making it clear they didn't want to refuse, but ultimately decided to do so anyways."
+
+Option A: "B-but I thought we were comrades?"
+  - add_political_power = -5
+

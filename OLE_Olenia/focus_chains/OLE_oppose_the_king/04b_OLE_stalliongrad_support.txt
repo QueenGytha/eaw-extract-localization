@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: OLE_stalliongrad_support
+================================================================================
+Name: "Stalliongrad Support"
+Description: "We cannot win this war alone. We need support from our Communist friends in Stalliongrad."
+
+Prerequisites: OLE_storm_the_government_offices
+Cost: 8 days
+
+Effects:
+  - triggers: olenia.603
+
+--------------------------------------------------------------------------------
+EVENT: olenia.603
+--------------------------------------------------------------------------------
+Title: "[From.GetName] requests our help"
+Description: "[From.GetName] has requested our help in their Civil War against the tyrannical monarch. What shall our reply be?"
+
+Option A: "Send them materiel."
+  - add_political_power = -70
+  - triggers: olenia.604
+
+Option B: "Send them materiel and volunteers!"
+  - add_political_power = -140
+  - add_manpower = -5000
+  - triggers: olenia.605
+
+Option C: "We have no means to help them."
+  - triggers: olenia.101
+
+Option D: "We are not interested in foreign conflicts."
+  - triggers: olenia.102
+
+--------------------------------------------------------------------------------
+EVENT: olenia.604 [triggered by olenia.603]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "[From.GetName] has sent weapons to assist in the war!"
+
+Option A: "Perfect!"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.605 [triggered by olenia.604]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends help"
+Description: "[From.GetName] has sent weapons and ponies to assist us in the war!"
+
+Option A: "Thank you comrade!"
+  - add_manpower = -5000
+  - add_manpower = 5000
+
+--------------------------------------------------------------------------------
+EVENT: olenia.101 [triggered by olenia.605]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Cannot Help Us!"
+Description: "[From.GetName] have refused to answer our request for assistance in our struggle."
+
+Option A: "We must fight alone."
+
+--------------------------------------------------------------------------------
+EVENT: olenia.102 [triggered by olenia.101]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Abandons Us!"
+Description: "[From.GetName] refuses to help us at our time of need! We're on our own."
+
+Option A: "Curses!"

@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: HLQ_dealing_with_the_black_cloaks
+================================================================================
+Name: "Arrest Wingfried"
+Description: "Wingfried von Katerinburg and his Reformisten movement is a plague that we must cure as soon as possible. The best way to stop him and his hateful minions in their tracks is to capture and imprison him. The rest will bicker among themselves or scatter into the dark."
+
+Prerequisites: HLQ_reconciliation
+Cost: 6 days
+
+Effects:
+  - triggers: hellquill.8
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.8
+--------------------------------------------------------------------------------
+Title: "Wingfried's Arrest"
+Description: "Wingfried von Katerinburg was apprehended today in his mansion near Beakstadt. A group of officers rushed into his home and secured him before he could escape through a backdoor.
+
+Despite the growing pressure, the leader of the Reformisten movement seemed to have thought that he was untouchable. During his interrogation, he tried to claim special privilege and demanded to be extradited to his native Katerin. He was quickly reminded that as part of his oath of knighthood, he had given up on such rights and was fully under the jurisdiction of Hellquill.
+
+With Wingfried in our captivity, the Black Cloaks have lost their head. But while there are others still out there, they and everyone in Hellquill can now rest assured that August von Ortelsberg isn't to be trifled with. The Black Cloaks better get to improve on their hiding skills."
+
+Option A: "Well done."
+  - add_political_power = -125
+  - remove_ideas = HLQ_reformists
+  - triggers: hellquill.118
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.118 [triggered by hellquill.8]
+--------------------------------------------------------------------------------
+Title: "The Yelling Bird"
+Description: "The arrest of Wingfried von Katerinburg has caused a stir among reformisten circles. While some reformisten-leaning figures have criticized the arrest of the Katerinian, Edler von Wingenberg, the head of the Sturmgreife, has not been among them. Instead, he has called for their movement to "shed the weak blood among them" and to unite behind him. While in hiding, he has spread the word, calling for insurrection.
+
+Far from uniting the movement, it seems to have caused a split of sort. Most of the Sturmgreife are standing behind their leader while others have decided to continue supporting the cause of Wingfried. Reports abound about the two groups coming to blows and killing each other. Others have decided to jump ship altogether and reneged on their support for Wingfried. Among them is Wilhelm Stackelberg, a knight of the Inner Circle who had been known for his sympathies for the reformisten's ideals. The knight has joined claws with his friend Urlach ap Cyrod in helping to root out the knights who would betray their oaths of service."
+
+Option A: "They aren't the most loyal bunch, are they?"
+  - add_stability = -0.01
+  - add_manpower = -27

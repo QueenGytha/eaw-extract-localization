@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: JER_to_kill_an_idea
+================================================================================
+Name: "To Kill An Idea"
+Description: "It is over.
+
+Blood soaks the streets and the fields of the kingdom, but it is a kingdom that stands battered but unbowed. The republicans did not triumph this time either, and this time we will make sure there will not be a next time for these traitorous scum."
+
+Prerequisites: JER_friends_within_the_ponies AND JER_deal_with_republican_MPA AND JER_visit_vinovia AND JER_send_monarchist_MPA
+Cost: 4 days
+
+Effects:
+  - Grants Idea: "Memories Of The Republic"
+    Description: "Shortly after the collapse of the Griffonian Empire, the Kingdom of Aquileia experienced a revolution of its own.
+
+The Revolution itself abolished the Discret Monarchy, and resulted in the proclamation of the First Aquileian Republic with Théodore Vérany at its head. Unfortunately, only five years after the Republic was created Marshal Berthelot led a counter-revolution which resulted in the Discret Restoration.
+
+Even now after the Second Revolution was crushed, there are still many within the country who dream of an Aquileian Republic."
+  - triggers: aquileia.49
+  - triggers: aquileia.132
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.49
+--------------------------------------------------------------------------------
+Title: "An Unfortunate Incident"
+Description: "Terrible news from the royal palace!
+
+During one of His Majesty's baths, a servant snuck into the quarters and stabbed him! While the servant was swiftly apprehended by the Royal Guards, it was too late to save His Majesty. At 16:23, His Most Honorable Majesty King Moriset Discret passed away even as the doctors did all they could.
+
+All of Aquileia is in shock from the terrible event, having thought that the revolution was over and yet those damn rebels managed to spite the nation with their last breath. The one small comfort available for us in this dark time is princess Viviane, whom all thought would be paralyzed by grief. Instead, she appeared before the gathered court that very evening, being crowned Queen Vivienne Discret of Aquileia."
+
+Option A: "Vive la Reine!"
+  - add_political_power = -75
+  - add_stability = -0.10
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.132
+--------------------------------------------------------------------------------
+Title: "The Prodigal Writer Returns"
+Description: "Jules Fauxvelles, an old supporter of the Griffonian Revolution, returned to Aquileia from Skynavia this month and with him a new book. While some expected the book to be censored and Fauxvelles arrested, the book was surprisingly widely released and much to the Republicans dismay, it became soon clear why.
+
+The book - A Spring Flower - depicts the grueling journey of a young idealist republican who left his home in a peaceful Vinovian village to go fight for Kemerskai and the Griffonian Revolution. The tone of the book becomes then increasingly somber as the young hero sees the crushing of the revolution at the claws of the monarchist armies, the long march to the cold duchy of Cloudbury, the cruel way the monarchists were persecuted there and the decay of the republic into a warlord state. The hero then turns to communism, blaming capitalism for Kemerskai's failures and flees to Skynavia where he hopes to see a truer form of democracy flourish. Sadly for him, he only discovers famine and the bickering between ideological groups. Finally, he concludes that republicanism in all its forms is a "spring flower", beautiful in many ways but incapable of lasting. The book ends with the hero sailing back to his native Vinovia, contemplating all the pain he caused by his naivety.
+
+While some republicans called Fauxvelles a traitor, other tried to claim that the book was apocryphal and that he was forced. But Fauxvelles was knighted for his writing and held numerous speech to apologize for his errors and to denounce republicanism or even moderate constraints to royal power. Despite the controversy, many republicans conceded sadly that Fauxvelles remained a wonderful writer and that the book would stand the test of time as a major piece of Aquileian literature."
+
+Option A: "Copies available everywhere, to read or burn!"
+  - add_stability = 0.03
+  - set_country_flag = JER_jules_returned

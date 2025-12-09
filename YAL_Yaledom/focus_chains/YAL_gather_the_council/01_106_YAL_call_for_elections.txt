@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: YAL_call_for_elections
+================================================================================
+Name: "Call for Elections"
+Description: "For some griffons in the Herzland going to the polls must feel like a return to business as usual, while for some it will be an exciting experiment. It is time for the hustling of debates, campaigns and rallies. The New Sparkle movement itself looks set to win a plurality of the seats, with local, social democratic and conservative parties vying for the rest of the electorate."
+
+Prerequisites: YAL_ratify_the_grungesetz
+Cost: 7 days
+
+Effects:
+  - triggers: yale.75
+
+--------------------------------------------------------------------------------
+EVENT: yale.75
+--------------------------------------------------------------------------------
+Title: "Elections!"
+Description: "The first elections in the Heartlands will be forever remembered in the minds of all who participated. From the cities of Feathisia to the rural villages of Katerin, griffons dogs and other citizens of the Herzland flocked to the many election booths to choose the first representatives to the Bundestag. Turnout was high, with even some of the most elderly citizens turning up to vote. On the frontpage of every newspaper the following day was one griffon of such high age, he had to be carried into the polling station to deliver his vote. After casting the ballot, the griffon closed his eyes, and his heart stopped beating then and there.
+Voting results from the far edges of the Heartlands are still coming in, but Georgina Fredrika Schüler, the lead candidate for the broad harmonic New Spark Party, seemingly managed to gain a plurality of the votes, as citizens rewarded her party for actually managing to force the organisation of elections in the first place. It seemed the National Republican Party, which held more Pan-Griffonian ambitions, got side-lined by the localist New Spark Party.
+However, it was clear that Schüler would need to enter into a coalition with either the social democrats or the conservatives, although it is still unclear if both parties would manage to gain enough seats to help the harmonists to a majority on their own. The former has campaigned on a more left-wing social security program than the harmonists, while the conservatives have rallied in a bid to restore some semblance of monarchy. Whatever the case, the citizens of the Heartlands took the chance to decide their own fate and it would soon be up to the politicians to deliver on the wishes of the electorate."
+
+Option A: "So our democratic experiment begins."
+  - add_ideas = YAL_ongoing_elections
+  - Grants Idea: "Coalition Negotiations"
+    Description: "The elections are over, but the differing parties have yet to form a coalition."
+  - triggers: yale.76
+
+--------------------------------------------------------------------------------
+EVENT: yale.76 [triggered by yale.75]
+--------------------------------------------------------------------------------
+Title: "A Choice of Coalition"
+Description: "[YAL.GroverIsAlive]"
+
+Option A: "The Social-Democrats will be our partners."
+  - remove_ideas = YAL_ongoing_elections
+  - set_country_flag = YAL_left_coalition_chosen
+
+Option B: "The Kaiserpartei will help us stabilise the nation."
+  - remove_ideas = YAL_ongoing_elections
+  - set_country_flag = YAL_right_coalition_chosen

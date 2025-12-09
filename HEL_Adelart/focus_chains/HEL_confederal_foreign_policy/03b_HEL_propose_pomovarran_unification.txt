@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: HEL_propose_pomovarran_unification
+================================================================================
+Name: "Propose Pomovarran Unification"
+Description: "Adelart and Pomovarra have long held cultural ties to one another, ties that have only grown stronger as time passes. Now that we have inherited the role of the region's largest political entity, it is only sensical that we offer Pomovarra cantonhood within our confederation; retaining autonomy and joining their brothers in arms."
+
+Prerequisites: HEL_alliance_with_pomovarra
+Cost: 5 days
+
+Effects:
+  - triggers: adelart.68
+
+--------------------------------------------------------------------------------
+EVENT: adelart.68
+--------------------------------------------------------------------------------
+Title: "Parliament Votes on Unification"
+Description: "Our government has received an offer from our Adelartian neighbors - they have proposed that Pomovarra and Adelart unify together into one entity.
+
+Though this would dissolve our system of governance, the terms and conditions they have offered us are reasonable by all standards, and all of Pomovarra will be allowed fair representation and equal powers as members of its Federal Council.
+
+Should we?"
+
+Option A: "Aye!"
+  - triggers: adelart.69
+
+Option B: "Nay."
+  - triggers: adelart.70
+
+--------------------------------------------------------------------------------
+EVENT: adelart.69 [triggered by adelart.68]
+--------------------------------------------------------------------------------
+Title: "Pomovarra Accepts Unification"
+Description: "Pomovarra has accepted our offer of unification! The terms and conditions for their admittance into our Federation are more than reasonable and their representation in our Federal Council is secured."
+
+Option A: "The Federation expands!"
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: adelart.70 [triggered by adelart.69]
+--------------------------------------------------------------------------------
+Title: "Pomovarra Rejects Unification"
+Description: "Pomovarra has politely declined our offer of unification. Despite the generous terms and clauses we had offered, Pomovarra's griffons have placed more value on preserving their autonomy."
+
+Option A: "At least we still have that alliance..."
+  - add_political_power = -10

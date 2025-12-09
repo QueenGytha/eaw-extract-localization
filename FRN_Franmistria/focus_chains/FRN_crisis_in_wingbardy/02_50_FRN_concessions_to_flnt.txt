@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: FRN_concessions_to_flnt
+================================================================================
+Name: "Enter Peace Talks With FLNT"
+Description: "It is clear to us that the violence in Tarrin will not end unless we express our willingness to resolve the matter peacefully. We will enter negotiations with the terrorists and try to seek a solution that makes both sides happy. Of course, opening talks with FLNT means recognizing their legitimacy, but that will likely please the local populace more than anything."
+
+Prerequisites: FRN_bersaglieri AND FRN_expand_knight_ranks
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.65
+
+--------------------------------------------------------------------------------
+EVENT: francistria.65
+--------------------------------------------------------------------------------
+Title: "The Eaglers Agreement"
+Description: "Griffons who had once been considered dangerous criminals now entered Eaglers, led by Meinard Nocère, Corina Trasviraire and Leontina Pandionne, three of the leading figures of FLNT. The organization itself had no single leader, being decentralized and consisting of numerous factions, but these three were invited to represent the griffons of Tarrin in the peace talks that were to be held in Eaglers. On the other claw, the [FRN.GetAdjective] government was represented by the Governor-General of Tarrin, Vittorio Felice, as well as Grandmaster Gina de Gioia, Count Francis' personal representative. As a sign of trust, both sides entered the negotiation place, the town hall of Eaglers, unarmed. Wingbardian advisors would observe the event and ensure it would go smoothly.
+
+The negotiations took several days and covered a wide range of matters. The primary issue was the status of Tarrin within [FRN.GetNameDef], while secondary concerns were land rights, abuse of authority by [FRN.GetAdjective] officials, economic exploitation, cultural conflict and political rights. Ultimately, both sides agreed that Tarrin would eventually receive additional autonomy and their own democratic assembly, Tarrinians would have the same rights and legal protections as [FRN.GetAdjective] citizens, and lastly, both sides would pay monetary compensations for damage done to their opponents.
+
+While the agreement did not fully resolve all issues and left both sides somewhat dissatisfied, it was an important step taken towards ensuring lasting peace in Tarrin. [FRN.GetNameDef] had bought itself more time, but if the government would not fulfill the promises it made to FLNT, then the Tarrinians would have no reason to uphold theirs."
+
+Option A: "Peace in our time."
+  - add_political_power = 100
+  - add_stability = 0.05
+  - Grants Idea: "§WTarrin Liberation Front:§! §GPacified§!"
+    Description: "Front de Libération Nationale de Tarrin, abbreviated as FLNT, is regarded by many to be a terrorist organization. For most Tarrinians, however, they are a guerrilla army of freedom fighters, struggling against a foreign oppressor. The ranks of this radical separatist movement are comprised almost entirely of republicans, either local ones or those who fled from Aquileia after the counter-revolution. Their goal is to drive out the [FRN.GetAdjective]s and establish an independent Republic of Tarrin. They are not afraid of using extreme violence to achieve this.
+
+For the moment, acts of violence aimed at our soldiers have become rarer, as FLNT are pleased with the concessions we have given to them. Unfortunately, they will continue to fight on until Tarrin becomes independent again. This is likely but a brief respite.
+
+§ONote: If the Second Aquileian Revolution has taken place, Francistria is not at war and Resistance rises above 50% in Tarrin states, an uprising will trigger regardless of FLNT's stance on the central government.§!"

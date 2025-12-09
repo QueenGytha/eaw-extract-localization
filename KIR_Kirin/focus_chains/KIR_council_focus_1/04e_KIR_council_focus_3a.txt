@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: KIR_council_focus_3a
+================================================================================
+Name: "The Northern Compact"
+Description: "If Fragrance will ever command enough might to guarantee our independence from Vermilion, we must tempt the other major population centers of the north away from Vermilion's rule. Championing the unique cultural differences that separate us from the kirin of the heartlands and fostering the notion of a Greater Providence will be key to making this dream a reality."
+
+Prerequisites: KIR_council_focus_treasury AND KIR_council_focus_army
+Cost: 4 days
+
+Effects:
+  - set_country_flag = KIS_northern_compact_plebiscite_ongoing_flag
+  - triggers: kirin_council.8
+  - triggers: kirin_news.2
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.8
+--------------------------------------------------------------------------------
+Title: "Winning Over Friends"
+Description: "Fickle Current looked around at the team of pollsters, party loyalists, and local governors and mayors that he had assembled in Fragrance to help chart the path forward. They had all traveled to the city to assemble an important effort that could make or break Fragrance's fortunes: the Northern Compact for Self-Determination, and the canvassing and polling operation that would attempt to turn it into a reality. If it failed, Fragrance's dreams of total independence from Vermilion might never be realized.
+
+"Our preliminary survey and polling suggests that Rhapsody and Radiance might be receptive to the idea of unifying with Fragrance, but at the moment, they're held in place by inertia and devotion to Vermilion," the team's top pollster, Simple Survey, explained. "They're afraid to separate themselves from Vermilion and the Matriarch, even despite the instability throughout the Realm. But, with enough effort and enough funding, we may be able to change minds and garner popular support for a plebiscite on whether or not to join the Northern Compact. As it stands, we're too weak to survive against aggression from Vermilion, but if we can win over some more friends and all the land and factories that come with them, we might just have a chance."
+
+"Then it needs to be done," Fickle Current agreed. "If we can get more of the north to fall in line behind us without firing a shot, then that's one more bullet we can save for Vermilion when the time comes. It helps us that the north is used to its autonomy compared to the rest of the Realm, even from the days dating back before The Silence. The Great Mellifluve ties the center of the Realm together and homogenizes its culture, but Fragrance, Rhapsody, and Radiance are not part of its watershed. The culture and identity of the north is uniquely our own. We can push that message to help encourage the formation of the Compact, and finally secure that clean break from Vermilion that the north has been looking for for so long."
+
+Within minutes, everykirin present voted unanimously to proceed forward with the daunting canvassing operation. The Northern Compact would be made a reality."
+
+Option A: "The kirin of the north deserve their independence from Vermilion!"
+  - set_country_flag = KIS_northern_compact_plebiscite_begun
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.2
+--------------------------------------------------------------------------------
+Title: "Plebiscite of the Northern Compact"
+Description: "[This.GetNewspaperHeader]Fickle Current, chairkirin of the NAKP, addressed the Realm of Kiria by radio today to propose the idea of a Northern Compact to listeners across the realm. Identifying that the cities of Fragrance, Rhapsody, Radiance, and all the towns in between are in a different watershed from the Great Mellifluve, which serves as the unifying cultural force of southern Kiria, Chairkirin Current proposed that the kirin of the north band together to protect their traditions and autonomy from their brethren in Vermilion and the south. He then announced that in the interest of creating a promoting a strong and wealthy Northern Compact, the NAKP aims to hold a regional Plebiscite in the near future where all kirin of the north can vote on whether or not to join with Fragrance's Compact. Though this action has raised cries of protest and anger in Vermilion, it is unclear if Matriarch Superior Rain Shine has enough political influence to stop the vote."
+
+Option A: "They have broken with Vermilion and now they want to lure away our loyal subjects?"
+  - triggers: kirin_council.15
+
+Option B: "Only united together can we withstand the cultural dominance of Vermilion."
+
+Option C: "Good, let the heretics and the foreigners squabble."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.15 [triggered by kirin_news.2]
+--------------------------------------------------------------------------------
+Title: "One Nation Under Concord?"
+Description: "Fern Flare rarely got the opportunity to decide policy directly with Matriarch Superior Rain Shine, but unfortunately, the current situation demanded it. She found herself in Rain Shine's palace in Autumn's stead, and between Rain Shine's frazzled and decidedly less-than-divine appearance, and Winter Frost's frustrated, borderline furious expression, she felt like a fish out of water. But Autumn needed some time to rest and recover; the stress from trying and failing to hold Kiria together throughout the Grand Gallop Onward had taken a considerable toll on her, and crippling migraines left her barely able to stand up straight for more than an hour at a time. She only hoped her friend would get better in time; Premier material, Fern Flare knew she was not.
+
+But the world stopped turning for nokirin, and there were still countless crises that needed to be resolved, with or without Autumn. The current one involved the plebiscite in Greater Providence orchestrated by that traitor, Fickle Current, and his cronies. It was an issue that had filled Winter Frost with a tempestuous rage, and today's meeting was no different. "That godless creature is trying to lure the faithful away from us," Winter spat. "This plebiscite of his is just an attempt to illegally and unlawfully steal our land and people from us. They try to weaken us further when we are already so fractured and weak. It can't be allowed to proceed."
+
+"But it's democratic, isn't it?" Fern Flare countered. "The kirin of the north are still going to vote, and even if the kirin of Greater Providence don't share all our traditions and beliefs, I doubt we'll see them vote en masse to separate from Vermilion. Still, the NAKP wants to do this without bloodshed, and that gives us negotiating power to make it hard for the Plebiscite to succeed."
+
+"How so?" Rain Shine asked. "I don't want any of Concord's subjects to die over this matter. If it can be done peacefully, then we should do it."
+
+"We've had some contact with the NAKP over this issue," Fern Flare explained. "If we offer to accept a treaty with them making the Plebiscite legally binding, then we can pressure them to set the bar for secession at 75% of the vote in every state in Greater Providence. Once that's done, we can begin our own campaign to make sure they don't get the votes to reach that threshold."
+
+"We do not negotiate with traitors," Winter said, frowning at Fern. Then she turned to Rain Shine. "Declare it illegal, and put an end to their subterfuge right here and now. Proclaim that we will never accept its results. It's the only way to keep the realm together.""
+
+Option A: "The Plebiscite will be allowed to proceed, but on our terms."
+  - set_country_flag = KIR_KIS_chose_option_respect_outcome
+  - triggers: kirin_council.16
+
+Option B: "The Plebiscite is an illegal act; we shall never acknowledge its results."
+  - set_country_flag = KIR_KIS_chose_option_reject_outcome
+  - triggers: kirin_council.17
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.16 [triggered by kirin_council.15]
+--------------------------------------------------------------------------------
+Title: "Legally Binding"
+Description: "The news had been about as good as Fickle Current could have expected. After tentatively reaching out to Vermilion, the diplomatic arm of the NAKP had managed to secure the Matriarch's guarantee that Vermilion would recognize the legality of the Plebiscite and, if the NAKP could garner the votes, would allow the north to secede into the cultural union of Greater Providence. Current was less pleased about the threshold they had to meet: Vermilion would not recognize the Plebiscite as successful unless each and every state in Greater Providence voted to secede with 75% of the votes. It would be a tall task to reach that benchmark, but it was a goal they would strive for regardless.
+
+Cypress Snow shared many of the same thoughts when Current informed him of Vermilion's decision. "They may think they've stolen a base on us, but the game's not over yet," he said as the two lounged in Current's office. "But it's nothing money can't fix, and money is something we know how to scrape together like nokirin's business. I think it's doable; we just have to put our backs into it, is all."
+
+"My thoughts exactly," Current said, and his magic pulled out a bottle of vintage rice wine he'd ordered to celebrate. Pouring two glasses, he passed one to Cypress, who took it in his own magic. "But we might as well celebrate our successes before we get back to work, no matter how small, right?""
+
+Option A: "To the freedom and prosperity of Greater Providence!"
+  - add_stability = 0.03
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.17 [triggered by kirin_council.16]
+--------------------------------------------------------------------------------
+Title: "Legal Challenges"
+Description: "Fickle Current had been hoping for better news from the NAKP's diplomatic arm, but the report he received on the negotiations in Vermilion was disappointing. Though the NAKP had tried to dispatch kirin to Vermilion to pressure the Matriarch into recognizing the Plebiscite as a legally-binding vote, Rain Shine had issued a response condemning the Plebiscite and refusing to acknowledge the results of any vote to secede from the Realm. That put the NAKP in a bind; how could they claim to be offering the kirin of Greater Providence a chance to join Fragrance in their own nation without shedding blood if Vermilion refused to recognize the vote?
+
+When he shared his concerns with Cypress Snow, the elder kirin and his former mentor merely shook his head. "Vermilion may not recognize the vote on paper, but they will have to recognize the will of their people should we make it clear to them," he said. "If there is an overwhelmingly large margin of votes to join Fragrance, Vermilion will have no choice but to respect the vote or else risk having a revolt on their hooves."
+
+Current raised an eyebrow. "Overwhelmingly? What vote do you imagine by that?"
+
+"Nothing short of 80% I feel," Cypress answered. "That much popular support would trigger the secession of those states, regardless of what Vermilion or their local leaders feel. But the level of support has to be the same, or higher, everywhere; no state is likely to be bold enough to make the first move if they're uncertain the rest of the north will follow them to Fragrance."
+
+"And if we don't hit that mark?" Fickle Current asked. "If we're short of it by about 10 or 15%, say 65%, then the referendum is disputed. Both sides will feel vindicated by the outcome. It might come to blows anyway."
+
+"Which Vermilion doesn't realize," Cypress said, disgustedly shaking his head. "They've created a powder keg in the north, and nokirin can back down. We tried to give them the easy way out, but they refused. Well, you know what they say; you reap what you sow.""
+
+Option A: "But did we sow death or unity?"
+  - add_political_power = -50

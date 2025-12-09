@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: KIR_council_focus_x4b
+================================================================================
+Name: "Acquire the Collegium"
+Description: "The All-Kiria Collegium was the brainchild of Cypress Snow and Chairkirin Fickle Current, and since our separation from Vermilion, it has languished in a state of decay under the hoof of those unwilling to invest in its success. Let us divert some funds to lure its scholars and staff away from Vermilion and give them a safe haven to continue their valuable work here in Fragrance."
+
+Prerequisites: (KIR_council_focus_x2c OR KIR_council_focus_x3)
+Cost: 5 days
+
+Effects:
+  - set_country_flag = KIR_collegium_available
+  - triggers: kirin_news.9
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.9
+--------------------------------------------------------------------------------
+Title: "Vermilion's Brain Drain"
+Description: "[This.GetNewspaperHeader]The last vestiges of the All-Kiria Collegium shuttered its doors today and abandoned its campus in Vermilion. Once a proud institution championed by the NAKP during the Grand Gallop Onward, authorities in the Realm's capital hounded its faculty and students over charges of subversive thought following the secession of Fragrance and the north at the NAKP's behest. Rather than let the foreign intellectuals scatter to the winds, however, the NAKP has promised the former faculty of the Collegium a brand new campus and funding to educate kirin in Fragrance, and many have readily accepted on the promise that the state will not interfere with their work and research. Vermilion, already beset by many different crises, now finds itself facing one of brain drain as well."
+
+Option A: "We couldn't afford to keep those subversive radicals around anyway."
+  - remove_ideas = KIR_collegium
+  - clr_country_flag = KIR_collegium_available
+
+Option B: "Vermilion's loss is Fragrance's gain."

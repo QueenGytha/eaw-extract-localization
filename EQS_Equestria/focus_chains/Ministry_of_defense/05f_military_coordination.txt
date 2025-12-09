@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: military_coordination
+================================================================================
+Name: "Military Coordination"
+Description: "The assistance we've received thus far has been more than welcome, but Stalliongradian commanders do not readily seek to coordinate with their Equestrian counterparts. It would be logical to assume they fear some kind of foul play coming from our hooves, thus [EQS.GetLeader] must secure a more closely working relationship with the General Secretary to ward off any such suspicions."
+
+Prerequisites: Appeal_to_STG
+Cost: 5 days
+
+Effects:
+  - triggers: stalliongrad.4
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.4
+--------------------------------------------------------------------------------
+Title: "Cooperation with Equestria"
+Description: "The Equestrian government wishes to establish military cooperation between our countries."
+
+Option A: "Accept."
+
+Option B: "Decline."
+  - triggers: equestria.15
+
+--------------------------------------------------------------------------------
+EVENT: equestria.15 [triggered by stalliongrad.4]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Declines Research Agreement"
+Description: "Stalliongradian authorities have rejected our offer of joint research. Talk about international friendship."
+
+Option A: "Oh well..."

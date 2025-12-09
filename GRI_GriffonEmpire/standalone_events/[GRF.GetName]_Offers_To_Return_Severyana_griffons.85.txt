@@ -1,0 +1,64 @@
+================================================================================
+EVENT CHAIN: griffons.85
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: GRF_decisions.txt
+  [DECISION] GRF_return_STG_to_EQS "Return Severyana To Equestria"
+           from: GRF_decisions.txt
+  [DECISION] FROM FROM
+           from: GRF_decisions.txt
+
+Events in chain: griffons.85, griffons.86, griffons.87
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.85
+--------------------------------------------------------------------------------
+Title: "[GRF.GetName] Offers To Return Severyana"
+Description (variant 1): "A representative of the [GRF.GetAdjective] government arrived in [Root.Capital.GetName] today, presenting a simple offer: [GRF.GetName] would allow [Root.GetName] to reoccupy the lands of Severyana, which is currently under [GRF.GetAdjective] occupation. Their military would vacate the territory, but in return, we would have to offer a substantial compensation for "the expenses of liberating Severyana from the separatist government". This compensation would include not only money but also military goods and industrial machinery.
+
+It's a high price to pay, but it is the easiest way to regain the lands of Severyana which we lost so many moons ago. This way, any conflict with [GRF.GetName] will also be avoided for the foreseeable future. Perhaps it would be wise to simply accept the offer?"
+Description (variant 2): "A representative of the [GRF.GetAdjective] government arrived in [Root.Capital.GetName] today, presenting a simple offer: [GRF.GetName] would allow [Root.GetName] to reoccupy the lands of Severyana, which is currently under [GRF.GetAdjective] occupation. Their military would vacate the territory, but in return, we would have to offer a substantial compensation for "the expenses of liberating Severyana from the separatist government". This compensation would include not only money but also the contested territory of the Village Up North, as well as military goods and industrial machinery.
+
+It's a high price to pay, but it is the easiest way to regain the lands of Severyana which we lost so many moons ago. This way, any conflict with [GRF.GetName] will also be avoided for the foreseeable future. Perhaps it would be wise to simply accept the offer?"
+
+Option A: "We accept."
+  - add_timed_idea
+  - Grants Idea: "Compensation For Severyana"
+  - triggers: griffons.86
+
+Option B: "The greedy griffons are trying to barter with OUR lands?!"
+  - add_political_power = -25
+  - triggers: griffons.87
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.86 [triggered by griffons.85]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts The Offer"
+Description (variant 1): "Our representative has returned from [From.Capital.GetName], bringing with her good news: [From.GetName] has accepted the deal. We will now get compensation which includes not only money, but also military goods and industrial machinery. In return, our military will leave Severyana, allowing [From.GetAdjective] to reclaim the lost territory. The local ponies as well as our finance minister will likely be very pleased with this turn of events."
+Description (variant 2): "Our representative has returned from [From.Capital.GetName], bringing with her good news: [From.GetName] has accepted the deal. We will now get compensation which includes not only money, but also the contested lands surrounding Village Up North, as well as military goods and industrial machinery. In return, our military will leave Severyana, allowing [From.GetAdjective] to reclaim the lost territory. Meanwhile, their garrison has left the area of Village Up North, and our soldiers are already marching in to secure control of it. The Severyanian ponies as well as our finance minister will likely be very pleased with this turn of events."
+
+Option A: "This is the perfect deal."
+  - annex_country
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Compensation For Severyana"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.87 [triggered by griffons.85]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects The Offer"
+Description: "Our representative has returned from [From.Capital.GetName], bringing with her bad news: For whatever reason, [From.GetName] has rejected the deal. Perhaps the compensation we demanded in return was too much? Or maybe they see the lands of Severyana as a burden to govern. Either way, that burden is now ours to carry. Governing Severyana will be difficult, as its pony populace aren't friendly with us, but over time they should learn to accept us as their caretakers. Hopefully."
+
+Option A: "Guess it's time to learn how to speak Severyanian..."

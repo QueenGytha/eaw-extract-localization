@@ -1,0 +1,68 @@
+================================================================================
+FOCUS: KIR_republic_postwar_focus_17b
+================================================================================
+Name: "The Incendiaries, Institutionalised"
+Description: "As a revolution advances, so too does its tools. As the sword is replaced by the rifle, the axe replaced by the chainsaw, so too must the tools of the revolution be replaced. Though serving in the Righteous War as nothing short of indispensible, the stabilisation of society requires the 'instutionalisation' of The Incendiaries. Their compliance will be rewarded, or their resistance will be punished."
+
+Prerequisites: KIR_republic_postwar_focus_16a
+Cost: 3 days
+
+Effects:
+  - add_political_power = -75
+  - set_country_flag = KIC_POST_WAR_BANNER_JURISDICTION_ACTION_1_2_UNLOCKED
+  - triggers: kirin_utility.29
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.30
+--------------------------------------------------------------------------------
+Title: "Riots in Fragrance!"
+Description: "[This.GetNewspaperHeader]Ferocious riots have erupted in Fragrance, forcing the withdrawal of the local Rising Fire garrison. The unrest began with First Priestess Rising Sun's decree ordering the disarmament and disbandment of all extant irregular forces not under the Rising Fire's control. Incarnadine Soldiery dispatched to Fragrance to confiscate two dozen cannon at the Poplar Heights Battery—paid for by public subscription while the city was under NAKP rule—were fired upon by Fragrancese militiakirin under unclear circumstances. The most popular account states that the Incarnadine Soldiery refused to procure a copy of the First Priestess's decree when challenged on the lawfulness of their raid, and instead attempted to overpower and disarm the militiakirin. Soon, all of Fragrance was up in arms against the Rising Fire."
+
+Option A: "They insult Kiria!"
+  - triggers: kirin_republic.80
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.80 [triggered by kirin_news.30]
+--------------------------------------------------------------------------------
+Title: "In Theory, Theory And Practice Are The Same..."
+Description: "For all the rioting, the shouts of revolution outside, the interior of the Marksist-Stallionist Workers Party of Kiria headquarters were strangely peaceful. The communists spoke in hushed tones, struggling to decide what they ought to do. Just outside the front door, kirin were dying with paving-stones in their hooves as their only weapons against the Rising Fire's outnumbered but reasonably well-equipped soldiers. In the tea room, the debate was heating up tremendously. The young party member Cramoisy burst into the middle of a discussion between party activist Summer Spice and her aging mentor, Silver Thatch. They seemed about to come to blows.\n\n"Rising Sun is a socialist," Thatch said, almost growling, and narrowed his eyes. "Rebellion against a successful socialist revolution - even an admittedly highly agrarian and religiously-inspired one - is still reactionary. You are proposing that we stride onto the street and give our precious stocks of supplies and weapons over to reactionaries."\n\nSummer Spice seemed furious. "You said it yourself, Thatch, these are hardly socialists, they're thugs worshipping a charismatic priest. The kirin of this city are achieving revolutionary consciousness on our doorstep and you are trying to talk us into backing their oppressors? If Rising Sun's thugs are building 'socialism' - then I am a reactionary! What do you think, Cramoisy?"\n\nWithout much warning, both kirin turned to the poor mare, who stammered and looked back and forth between them. The activist who had first brought her to the MSWPK, the mentor who had taught her everything she knew of theory and praxis... but she had no time to stare. Outside the party headquarters, somekirin let out a horrible wail of agony. A Rising Fire soldier? A revolutionary? A bystander? Cramoisy gulped and tried and failed to put the sound out of her mind."
+
+Option A: "Rising Sun built socialism in Kiria. The mobs are resisting the workers' revolution!"
+  - add_political_power = 852
+  - add_stability = -0.05
+  - add_manpower = 8520
+  - set_country_flag = KIC_FRV_crisis_happened_flag
+
+Option B: "Fragrance's kirin achieved revolutionary consciousness. It's our duty to help them!"
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.33 [triggered by kirin_republic.80]
+--------------------------------------------------------------------------------
+Title: "Fragrance Revolts!"
+Description: "[This.GetNewspaperHeader]The Fragrancese have overthrown the Rising Fire, convened a Revolutionary Council and denounced Rising Sun's government in Vermilion. Forces loyal to the [KIC.GetName] have withdrawn from Fragrance and have regrouped outside the city to prepare a counterattack. Fragrance's city gates have been shut, and fighters on both sides oil their rifles and sharpen their bayonets for the upcoming battle. Barricades have been erected all around Fragrance, patching up breaches in the city walls accumulated during the city's first siege—and capitulation to the Rising Fire—and forming secondary and tertiary defence lines. The Fragrancese kirin have formed neighborhood and district councils, which begin to carry out the social revolution while the first shells from Vermilian siege artillery fall on the city. Whether the Fragrancese revolution survives will depend on the tenacity of its defenders."
+
+Option A: "Crush the revisionist vermin."
+  - add_political_power = -25
+  - add_war_support = -0.01
+  - add_ideas = KIC_FRV_revolt_hidden
+  - set_country_flag = KIC_FRV_crisis_happened_flag
+  - declare_war_on
+  - add_timed_idea
+
+Option B: "Kirin of Fragrance, to arms!"
+  - add_ideas = KIC_FRV_revolt
+  - Grants Idea: "The Fragrancese Threat"
+    Description: "Revolutionary Fragrance, a uprising not of the right or by exiled elites of the old regime but from the left and the grassroots, poses a more significant and existential threat to Rising Fire rule over Kiria than any NAKP or Autumnal resurgence."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.34 [triggered by kirin_news.33]
+--------------------------------------------------------------------------------
+Title: "Resistance in North Kiria!"
+Description: "[This.GetNewspaperHeader]As the Fragrance riots blossom into revolution, North Kiria and Greater Providence convulse in sympathy riots, strikes and protests. Old and new enemies of the Rising Fire, including remnants of the NAKP, ex-Sycee mercenaries-turned-bandits, surviving local landlords, disgruntled urban artisans and guildsmares, enraged peasantry, Way of Fire ultratraditionalist guerrillas, harmonist-liberal militias and MSWPK cells, have seized the opportunity to resolve their own grievances against the Rising Fire and each other. Rapid prophylactic crackdowns by local Rising Fire garrisons have prevented the myriad insurrectionaries from seizing power and proclaiming revolutionary governments in the other cities and settlements of the north, but the continuing unrest and insurgency will be another thorn in Vermilion's side as they hasten to suppress the Fragrancese revolt."
+
+Option A: "They will be put down, and their Fragrancese brethren shall soon follow."
+
+Option B: "Kirin of the North, rise up!"
+  - add_political_power = 100
+  - add_war_support = 0.1

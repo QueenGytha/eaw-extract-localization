@@ -1,0 +1,73 @@
+================================================================================
+FOCUS: HLQ_black_cloaks_in_government
+================================================================================
+Name: "The Reformisten In The Council"
+Description: "With his newly gained power, Wingfried has arranged many high-ranking members of his movement to be put into the Council. They are unlikely to oppose his policies now, leaving him free to do whatever he has in mind for our nation."
+
+Prerequisites: HLQ_black_cloaks
+Cost: 6 days
+
+Effects:
+  - Grants Idea: "The Reformisten in the Government"
+    Description: "The Reformisten, led by Wingfried von Katerinburg, have gained seats in the government, further expanding their influence in Hellquillian politics. Already they are working hard to reshape the state to their own ideal."
+  - triggers: hellquill.214
+  - triggers: hellquill.220
+  - triggers: hellquill.26
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.214
+--------------------------------------------------------------------------------
+Title: "The Bleeding Heart Judge"
+Description: "Despite the frontier status of Hellquill, the Order had for a long time a tradition of a relatively fair and serious justice system, far more than in their poorer neighbour of Longsword. The traditionally literate knights had been committed to crafting well-designed law codes and procedures even if jurists from Yale were dismayed at some of the archaisms remaining in it like the legal duel system.
+
+The Reformisten had numerous issues with that system. They saw it as being infested with civilians who had little regard or understanding for the necessities of the military order and considered some of the rules and procedures as nothing more than tying the knights' claws behind their back. After his arrival in power, Wingfried von Katerinburg oversaw a vast rework of the judicial system, nominating reformisten-aligned candidates in the judiciary and removing several procedural protections for ponies, diamond dogs and "ideological agitators".
+
+A judge named Lothar Witteknecht openly defied the reforms and the hierarchy by ordering the liberation of a journalist who had published articles critical of the election of von Katerinburg. However, the journalist had already been executed and there was much confusion about whether he had been executed despite the court's order or due to a mistake. As a reaction, the judge formally resigned and left a letter in his home, stating his opinion that the Order was no longer legitimate and his decision to join the KpH.
+
+The head archivist of the Order, August von Ortelsberg, while disagreeing with the decision to join criminal organizations like the communists criticized the reforms of the justice system as being rushed and called for some restraints. The Grandmaster declared any criticism of the necessary judicial reforms as being counter-productive and dangerously biased."
+
+Option A: "Good riddance!"
+  - add_political_power = -10
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.220
+--------------------------------------------------------------------------------
+Title: "The Almanach Controversy"
+Description: "A strange controversy has erupted within the Order's leadership this week. The release of a new book being printed out has been halted. The book, called "The Almanach of the heroes of the Order of Hellquill", lists most of our military and political leadership with pictures, birthday dates and a brief biography of their lives. The goal of the book was to popularize the transformed Order and make our leadership more popular among the general population. The author even argued that patriotic griffons could use the Almanach to send birthday presents to their heroes, strengthening the bond between the Order and the country.
+
+One detail caused the ire of Edler von Wingenberg though. His biography mentioned an anecdote about his past friendship with foals and fillies when he was a chick. Edler exploded at the idea and called the book's allegation some of the most vile slander he had ever heard. Refusing to calm down, he called for the removal of the book and implied that the author may be a political agitator. At that point, Demetrius Kamphaus openly defied Edler due to the author being an old friend whose loyalty to the state was beyond question. The fight went on with speculations and rumours spreading about both griffons in the mess hall of the castle.
+
+In the end, the matter was brought in front of Wingfried von Katerinburg. He ordered them to cease their bickering and allowed the release of the book with censorship of the anecdote."
+
+Option A: "All this over a damn book..."
+  - add_political_power = -10
+  - triggers: hellquill.221
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.221 [triggered by hellquill.220]
+--------------------------------------------------------------------------------
+Title: "Unforeseen Consequences"
+Description: "For several weeks now, the attacks carried on by the communist underground had been increasing with several members of our leadership being specifically targeted, despite many of them not being public figures. Some had speculated that the KpH had obtained moles within our ranks but the capture of a pony partisan safehouse today shed some light on what had happened.
+
+A copy of the "The Almanach of the heroes of the Order of Hellquill" had been found with scribbled notes. The partisans had taken the book that was supposed to honour our soldiers and civil servants and used it as a hit list. The matter was not helped by the biographies containing special details that may have been of use in assassination attempts.
+
+The book was quickly removed from the bookstores but the damage was already done."
+
+Option A: "Burn all remaining copies!"
+  - add_political_power = -10
+  - add_stability = -0.01
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.26
+--------------------------------------------------------------------------------
+Title: "The Old Guard Complains"
+Description: "While the Reformisten party has gained more than its fair share of supporters within the Order, not all knights have been convinced by our ideology. As our supporters began to take their rightful place within the administration, many traditionalist and moderate members of the Order started to voice their complaints about Wingfried's leadership. Among their grievances are the intrusion of civilian political operatives within the knightly government, the lack of respect for tradition, the alleged moral lapses of many members and the chaos caused by the Reformisten agenda in Longsword.
+
+Wingfried von Katerinburg openly condemned those who would sabotage his immense task of bringing the Order into a new age and mused about the complainers being guilty of treason towards their Order, causing only further complaints and controversy.
+
+If nothing is done, the Old Guard may prove to be a problem for our rule."
+
+Option A: "We don't appreciate dissenters."
+  - add_political_power = -25
+  - add_stability = -0.02

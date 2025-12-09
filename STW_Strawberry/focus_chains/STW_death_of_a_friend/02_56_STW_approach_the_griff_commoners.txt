@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: STW_approach_the_griff_commoners
+================================================================================
+Name: "Align the Commoners"
+Description: "In his rush to power, the [STW.GetGRIFascistLeaderName] mobilized the support of the common populace to terrifying effect. This has proven the importance of bringing the common classes in line with our political agenda. If we were able to bring them into our camp, we'd be robbing the [STW.GetGRIFascistLeaderName] of one of his most vital sources of power."
+
+Prerequisites: (STW_hidden_resistance OR STW_open_resistance)
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.24
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.24
+--------------------------------------------------------------------------------
+Title: "Aligning the Commoners"
+Description: "The common griff was the foundation of the nation, Gabriela knew this well. He was the one who works the fields and in the factories to form the base upon which the great tower of society stood. Gabriela knew that - in one way - the revolution had come about because the nobility had forgotten just how important this foundation was. The commoners needed hope and pride, not just taxes and duty. and with the charismatic Eros against her, there would be a lot of commoners who would rally to the other side.
+
+They weren't interested in family standing though, nor were they typically looking for political favors. No, for the average worker or peasant, money mattered. A chance to run their business mattered. Relief from taxes and starvation mattered.
+
+Merely speaking of duty and loyalty would only get her so far, she needed to truly give them a reason to come to her."
+
+Option A: "I must trust that they see what is right for the empire."
+  - set_country_flag = STW_commoner_support_small
+
+Option B: "The taxes ARE quite slanted against them..."
+  - set_country_flag = STW_commoner_support_medium
+  - add_timed_idea
+  - Grants Idea: "Commoner Taxes Lowered"
+
+Option C: "Redistributing land from certain nobles to the commoners will do it."
+  - add_political_power = -100
+  - add_ideas = STW_commoner_support_bonus_small
+  - set_country_flag = STW_commoner_support_big
+  - Grants Idea: "Support from the Common Griffon"

@@ -1,0 +1,82 @@
+================================================================================
+FOCUS: LUS_buy_trains_in_griffonia
+================================================================================
+Name: "Trains of Griffonia"
+Description: "Sadly we can't make enough trains ourselves to fulfil the demand for trains by both the military and the civilians. We will have to purchase some older trains from abroad. Hopefully our neighbours will give us a fair price."
+
+Prerequisites: LUS_build_the_railines
+Cost: 4 days
+
+Effects:
+  - triggers: lushi.16
+
+--------------------------------------------------------------------------------
+EVENT: lushi.16
+--------------------------------------------------------------------------------
+Title: "Purchase Trains Abroad"
+Description: "A modern country relies on railroads to transport passengers and goods. Although we have some connections between our major towns, we still lack enough trains to make the routes stable and useful. Let us procure trains from abroad and finally drag our country out of the Feudal age!"
+
+Option A: "Spread the word!"
+  - triggers: lushi.17
+
+--------------------------------------------------------------------------------
+EVENT: lushi.17 [triggered by lushi.16]
+--------------------------------------------------------------------------------
+Title: "Lushi offers train deal."
+Description: "The government of [LUS.GetNameDef] offers us a trade deal, they would like to buy several trains from our country to improve the life of their citizens and further modernize their own country. They are willing to pay a good price for the trains!"
+
+Option A: "Deal."
+  - set_country_flag = had_train_deal_with_lushi
+  - triggers: lushi.18
+
+Option B: "No deal."
+  - set_country_flag = had_train_deal_with_lushi
+  - triggers: lushi.21
+
+--------------------------------------------------------------------------------
+EVENT: lushi.18 [triggered by lushi.17]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepted the deal."
+Description: "[From.GetName] has decided to let us buy several of their old trains! This will certainly solve all the infrastructure problems we are facing right now. The only thing left is to confirm the deal."
+
+Option A: "We agree!"
+  - add_stability = 0.05
+  - set_country_flag = train_deal_signed
+  - set_country_flag = train_deal_with_lushi
+  - clr_country_flag = had_train_deal_with_lushi
+  - add_timed_idea
+  - Grants Idea: "Paying for Trains"
+  - triggers: lushi.19
+
+Option B: "I'd rather buy them from another country."
+  - set_country_flag = delayed_the_deal
+  - set_country_flag = LUS_delayed_the_deal
+
+--------------------------------------------------------------------------------
+EVENT: lushi.19 [triggered by lushi.18]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] signs the deal."
+Description: "The government of Lushi signed the deal and the trains we have prepared for them are now on the way to Lushian lands. We should expect their payment shortly. Let us hope this only strengthens the friendship between us!"
+
+Option A: "A good deal."
+  - clr_country_flag = had_train_deal_with_lushi
+  - clr_country_flag = LUS_delayed_the_deal
+  - add_timed_idea
+  - add_timed_idea
+  - triggers: lushi.20
+
+--------------------------------------------------------------------------------
+EVENT: lushi.20 [triggered by lushi.19]
+--------------------------------------------------------------------------------
+Title: "Lushi signs deal with [From.GetName]"
+Description: "The government of [LUS.GetNameDef] has purchased trains in [From.GetNameDef]. They have sent us a polite letter explaining that [From.GetNameDef] had a better deal at this time. It seems we can't win them all."
+
+Option A: "That's a shame."
+
+--------------------------------------------------------------------------------
+EVENT: lushi.21 [triggered by lushi.20]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuse train deal"
+Description: "The greedy government of [From.GetName] has decided to refuse our most generous deal. It seems that they need their old trains for themselves. No matter, we'll find another seller."
+
+Option A: "Fine."

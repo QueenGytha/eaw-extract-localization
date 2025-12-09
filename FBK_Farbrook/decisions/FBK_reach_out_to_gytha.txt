@@ -1,0 +1,75 @@
+================================================================================
+DECISION: FBK_reach_out_to_gytha
+================================================================================
+Name: "Reach Out To Gytha"
+Description: "Queen Gytha, ruler of the changelings of Greneclyf and our friend of many years, has become despondent. She has withdrawn all contact and cut herself off from the outside world, renouncing friendship. We have to try to get through to her! §YThis will be heavily influenced by how you responded to Gytha's initial trade offer.§!
+"
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - FBK.45
+  - FBK.46
+  - FBK.48
+  - FBK.47
+  - FBK.49
+
+--------------------------------------------------------------------------------
+EVENT: FBK.45
+--------------------------------------------------------------------------------
+Title: "A Plea From Our Friends"
+Description: "Yesterday a very special boat arrived on our shores. Our people very nearly turned it away, but when we saw that Cenhelm, leader of our longtime friends, the ponies of Farbrook, they relented. Cenhelm has been taken straight to Queen Gytha, and now, in a private audience, he pleads with her. "Why, Gytha? You and your people used to be so joyous, so eager to make friends! Why have you become so hard-hearted?" The words of her longtime friend and ally prick Gytha's conscience. Cenhelm extends a hoof in friendship, but will Gytha believe that he is sincere?"
+
+Option A: "I will listen to him, at least."
+  - triggers: FBK.46
+  - triggers: FBK.47
+
+Option B: "Liar! He is only interested in using us!"
+  - triggers: FBK.49
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.46 [triggered by FBK.45]
+--------------------------------------------------------------------------------
+Title: "The Power Of Friendship"
+Description: "As Cenhelm spoke and Gytha considered what he said, her heart started to melt, just a little. Many, indeed, perhaps most creatures could not be trusted - but had not the ponies of Farbrook proven their friendship and concern for our people over many years, and by many gifts? Eventually, she relented. She would not reject the world entirely - the ponies of Farbrook would be an exception."
+
+Option A: "A friend in need is a friend indeed."
+  - set_country_flag = NCH_reconciled_with_FBK
+  - triggers: FBK.48
+
+--------------------------------------------------------------------------------
+EVENT: FBK.48 [triggered by FBK.46]
+--------------------------------------------------------------------------------
+Title: "A Heart Unfrozen - In Part"
+Description: "Cenhelm's great voyage is complete. While he was not able to convince Gytha to trust strangers again, he was at least able to assure her of Farbrook's good faith in these matters, and she has reopened normal communications and links with our people."
+
+Option A: "That is a consolation to hear."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.47 [triggered by FBK.45]
+--------------------------------------------------------------------------------
+Title: "Empty Words"
+Description: "Cenhelm spoke for many hours, but his words made no impression on Gytha's bitter heart. She could not believe that he was speaking as a friend, but only as a politician. Greneclyf has no friends, and it has no need of foreign politicians."
+
+Option A: "Return him home, before his prattling bores me to death."
+  - triggers: FBK.49
+
+--------------------------------------------------------------------------------
+EVENT: FBK.49 [triggered by FBK.45]
+--------------------------------------------------------------------------------
+Title: "A Heart Of Stone"
+Description: "Cenhelm's expedition was not successful. Gytha did not believe his words, and refuses to reopen communication, even between such old friends as us!"
+
+Option A: "A terrible tragedy, to see a friendship end."
+

@@ -1,0 +1,105 @@
+================================================================================
+EVENT CHAIN: legation.28
+
+TRIGGERED BY:
+  [DECISION] WIN_influence_category "The Legation Council"
+           from: WIN_decisions.txt
+  [DECISION] WIN_imminent_chiropterran_takeover "Imminent §2Chiropterran§! Takeover"
+           from: WIN_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: WIN_decisions.txt
+
+Events in chain: legation.28, legation.30, legation.32, legation.33, legation.35
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.28
+--------------------------------------------------------------------------------
+Title: "The Winggardian Nightmare"
+Description: "It had taken what even Ocean Spray would have considered a concerning amount of Venomous Agent X, but they had managed it. Slowly and with a sure hoof, every single opposed member of the legation council had been terminated and buried in an unmarked grave. With enough time, patience and a plan that was as carefully laid out as it was utterly sociopathic, Winggarden had fallen under the control of the legionnaires and Chiropterra proper.
+
+Almost immediately the sycophant scientist began to reestablish communications with the outside world; first to homeland and second to the Hippogriffians to make sure that they didn't swoop in or flap gormlessly out of the sea in a vain attempt at restoring their long-lost honour. The Wingbardians and the Colthaginians then heard from Chiropterra that their concession was now under the control of the a thestral and his cronies. Of course both objected, but there was little they could do beyond speculate and gesticulate. After all, neither [CTH.GetNameDef] nor [WNG.GetNameDef] truly wanted a war with the mighty legions, try as they might to regain any semblance of control in the city that was supposed to repay three nations' worth of war debts.
+
+For the first time in months, Ocean Spray simply sat in his office and watched as the remaining dissidents were rounded up and shot; knowing that the griffons and zebras would only know so much as what he said. It wasn't as though the homeland was going to stop him expanding their influence, was it?"
+
+Option A: "All in the name of the Empress!"
+  - add_political_power = 75
+  - add_ideas = WIN_legation_volunteer_law_4
+  - remove_ideas = WIN_advisor_1
+  - remove_ideas = WIN_advisor_2
+  - remove_ideas = WIN_advisor_3
+  - set_country_flag = WIN_BAT_takeover
+  - clr_country_flag = unlocked_tear_gas_bombardment_tactic
+  - Grants Idea: "The Legation In Flames"
+    Description: "The end of Winggarden as we know it has come. The Legation system has buckled under the weight of its own makers. There is no peace amongst the city, chaos and violence have become the order of the day, and we must try to restore order with the resources we have."
+  - Grants Idea: "Legation Volunteers"
+    Description: ""
+  - triggers: legation.30
+  - triggers: legation.32
+  - triggers: legation.33
+  - triggers: legation.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.30 [triggered by legation.28]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "It seems there is still some shred of justice in this world after all. The Legation City of Winggarden, created to humiliate us and extract our wealth for the benefit of Colthage, Chiropterra, and Wingbardy, is in the process of falling apart. Consumed by greed, agents of these three nations engaged in brutal political infighting and backstabbing, leading to an utter collapse of the Legation government.\n\nCalling Winggarden unstable would be an understatement. It's not clear exactly what is going on at the moment, but reports from citizens tell of a city in chaos, and of a fierce power struggle for control. The fate of the city is still firmly up in the air. In light of this, our own forces are moving in closer to monitor the situation.\n\nThis could be our big chance: if things continue to deteriorate, it will be a golden opportunity for us to retake the city. For the moment though, the eyes of Colthage, Chiropterra, and Wingbardy are all upon us, and we can't act too rashly without provoking retaliation. We'll just have to wait and see how the situation develops, as well as who, if anyone, comes out on top."
+
+Option A: "That was fast."
+  - remove_ideas = WIN_economic_concessions_2
+  - remove_ideas = WIN_economic_concessions
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.32 [triggered by legation.28]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "Even though the Legation City of Winggarden was never particularly stable, we were at least hoping that it could provide us adequate reparations for the damages incurred by the North Zebrican War. Unfortunately, recent developments have upended the balance of power within the concession, meaning that the flow of profits to Colthage has been cut off completely.\n\nReports from zebras who have been expelled from the bureaucracy tell of chaos and of an utter collapse of the Legation government, mostly as a result of political infighting. The Legate we chose to protect our interests, Azizelqart Zahummid, proved to be more inept than we had anticipated and managed to get himself sidelined. Now he returns to [Root.Capital.GetName] in disgrace.\n\nWinggarden has tumbled out of our hooves: the fate of the city remains uncertain as the Hippogriffs are currently too afraid to enter the territory over concerns of international retaliation. All we can do now is wait and see who comes out on top, while also keeping an eye on Hippogriffia to make sure they don't try anything stupid."
+
+Option A: "Let's see how they manage without us!"
+  - remove_ideas = WIN_legation_profits
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.33 [triggered by legation.28]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "Even though the Legation City of Winggarden was never particularly stable, we were at least hoping that it could provide us adequate reparations for the damages incurred by the North Zebrican War. Unfortunately, recent developments have upended the balance of power within the concession, meaning that the flow of profits to Wingbardy has been cut off completely.
+
+Reports from griffons who have been forced to flee the city tell of chaos and of an utter collapse of the Legation government, mostly as a result of political infighting. The Legate we chose to protect our interests, Gilippo Gappi, proved to be more inept than we had anticipated and managed to get himself sidelined. Now he returns to [Root.Capital.GetName] in disgrace.
+
+Winggarden has tumbled out of our claws: the fate of the city remains uncertain as the Hippogriffs are currently too afraid to enter the territory over concerns of international retaliation. All we can do now is wait and see who comes out on top, while also keeping an eye on Hippogriffia to make sure they don't try anything stupid."
+
+Option A: "Let's see how they keep the money flowing!"
+  - remove_ideas = WIN_legation_profits
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.35 [triggered by legation.28]
+--------------------------------------------------------------------------------
+Title: "Ocean's Gambit"
+Description: "It was easy to push problems somewhere else, but it was very unusual for those problems to turn into incredible opportunities. Ocean Spray an utter psychopath and the LMRD's personal blame-magnet during the time he spent in the organisation, and yet here he was. Here he was, running an entire statelet all by himself; having managed to perfectly execute a brutal takeover through various nefarious means.
+
+When the top brass read the reports of his success, most of them were as disgusted as they were impressed by his brutal efficiency. Taking over Winggarden had required a considerable amount of many things that he had slowly imported, by the sheer quantity of dangerous chemicals that Ocean Spray had used in his takeover was indication enough that he had well and truly dealt with any potential opposition.
+
+Unfortunately that means [Root.GetNameDef] will have to cover for his heinous crimes, but many are praising his takeover without the knowledge of the details. After all, he has expanded the realm of the Nightmare through his endeavours. Besides, it's not as though the administration can't make use of this sudden turn of events."
+
+Option A: "Tell him to start building up..."
+  - remove_ideas = WIN_legation_profits

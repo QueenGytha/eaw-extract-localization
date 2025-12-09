@@ -1,0 +1,38 @@
+================================================================================
+EVENT CHAIN: supporters.9
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_daily_on_actions.txt
+
+Events in chain: supporters.9, supporters.10
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: supporters.9
+--------------------------------------------------------------------------------
+Title: "The End Of The Civil War"
+Description: "Finally! We have achieved victory over the traitors in the south-east and can finally restore order to the region. We should now move northwards with our Empress to restore order to the remaining parts of Equestria, and then we may decide our internal affairs.
+
+For the Lunar Empire!"
+
+Option A: "March forward!"
+  - add_ideas = JUN_discontent_in_cities
+  - add_ideas = JUN_economic_backwater
+  - add_ideas = NMS_native_resistance
+  - set_country_flag = NMS_civil_war_ended
+  - Grants Idea: "Discontent In The Cities"
+    Description: "The civil war may have ended, but the animosity between common ponies has not waned in the slightest. Addressing this issue should be one of our first concerns, lest we suffer a second revolt."
+  - Grants Idea: "Economic Devastation"
+    Description: "The Equestrian southeast was already amongst the least developed regions in Equestria, but the civil war has ruined what little industry that already existed. The ruling government must enact quick measures to restore civilisation and modernity."
+  - Grants Idea: "Native Resistance"
+    Description: "Victory in the civil war did not result in every issue magically disappearing. The native tribes continue to resist our rule, refusing to trust us and our modern ways. Much work remains to be done in order to pacify the region."
+  - triggers: supporters.10
+
+--------------------------------------------------------------------------------
+EVENT: supporters.10 [triggered by supporters.9]
+--------------------------------------------------------------------------------
+Title: "Victory In The South-East"
+Description: "Amazing news today from the south-east of Equestria! The upstart Marshal Stars Whirl has reported that the region is once again under Lunar control, and that her military forces will be moving north to assist central high command. She has requested to remain autonomous at least until conflict ends in order to keep the staff organization that has served her so far. This we shall, and really must, oblige. As her forces will most likely be indispensable in restoring order over the rest of Equus."
+
+Option A: "Hurray! Our forces have been doubled!"

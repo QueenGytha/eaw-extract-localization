@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: CRY_chgalliance
+================================================================================
+Name: "Alliance with Changelings"
+Description: ""Changelings will lie to your face while picking your pocket. They'll sneak into your home, steal your children, and replace them with their own spawn. Truly, creatures after my own, black heart.""
+
+Prerequisites: CRY_conquest
+Cost: 3 days
+
+Effects:
+  - triggers: crysom.25
+
+--------------------------------------------------------------------------------
+EVENT: crysom.25
+--------------------------------------------------------------------------------
+Title: "Alliance with Changelings"
+Description: "Our wise King sent a proposal to [CHN.GetNameDef] for our nations to become allies. Some ponies in the Empire doubt that [CHN.GetLeader] will be reasonable enough to accept this proposal, while others are afraid of any interaction with changelings. However if [CHN.GetLeader] decides to sign the offer, then this alliance may become the most important event in modern history. If our strength is combined with that of the Changelings, we will be unstoppable."
+
+Option A: "Yes."
+  - add_political_power = -20
+  - triggers: changelings.19
+
+--------------------------------------------------------------------------------
+EVENT: changelings.19 [triggered by crysom.25]
+--------------------------------------------------------------------------------
+Title: "Sombra Offers An Alliance!"
+Description: "Queen Chrysalis watched with raised eyebrows as the ambassador from the Crystal Empire approached her throne. She had heard the news of King Sombra's return, and as far as she was concerned, that was a good sign. Anything that weakened Equestria and its allies was good for her. "You stand in the presence of Her Royal Majesty, Great Queen Chrysalis, first of her name," Chrysalis' herald called out. "Bow your head before the queen of all the changelings and state your business."
+
+The ambassador respectfully dipped his head. It wasn't a full bow, but it was good enough for relations between two monarchies. "His Imperial Majesty, King Sombra, King of Kings and Emperor of Emperors, wishes to extend his hoof in an offer of friendship to the Great Queen Chrysalis of the Changeling Hives," the ambassador said. "It is in the benefits of both of our nations to forge an alliance and work in unison to see the destruction of Equestria. Our armies, working together as one, can enslave this continent beneath us. The king eagerly awaits your reply."
+
+Chrysalis rubbed her hoof against her chin. An alliance with Sombra? She immediately wanted to reject on the basis that Sombra was little more than a pony, but he was more than that, wasn't he? He had powers that made him more than the average equine, and his military prowess was certainly formidable. Perhaps an alliance would be in the best interest of the Changeling Hives..."
+
+Option A: "Sombra is a pony, and all ponies deserve nothing more than to be subjects of the Changeling Hives!"
+  - create_wargoal
+  - triggers: crysom.26
+
+Option B: "An alliance will work splendidly! Let us work together to toss Celestia off of her shiny mountain and kick her into the sea!"
+  - triggers: crysom.27
+
+--------------------------------------------------------------------------------
+EVENT: crysom.26 [triggered by changelings.19]
+--------------------------------------------------------------------------------
+Title: "[CHN.GetLeader] Declines"
+Description: "An encrypted message arrived at the Crystal Palace today, signed by [CHN.GetLeader] herself. It was immediately redirected to King Sombra's office. After an hour of decrypting high-class Changeling encryption, it was revealed to the public that [CHN.GetLeader] has declined the offer of alliance. The ponies that feared that [CHN.GetLeader] would not see reason have been proven right."
+
+Option A: "Oh well."
+  - add_political_power = -200
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: crysom.27 [triggered by crysom.26]
+--------------------------------------------------------------------------------
+Title: "Changelings agree"
+Description: "An encrypted message arrived at the Crystal Palace today, signed by [CHN.GetLeader] herself. It was immediately redirected to King Sombra's office. After an hour of decrypting high-class Changeling encryption, it was revealed to the public that [CHN.GetLeader] has accepted the offer of alliance. A response was sent immediately by King Sombra, saying that he is pleased, and looking forward to meeting her privately in the Crystal City so the pair can celebrate such a momentous occasion. This alliance will benefit both of our Empires."
+
+Option A: "Great."
+  - Grants Idea: "Canterlot Defeat"
+    Description: "Despite ending in failure, Chrysalis came tantalisingly close to capturing Canterlot. This alone has galvanised the Changelings to never accept any future deals with Equestria, and a shrewd leader can use this to their advantage..."

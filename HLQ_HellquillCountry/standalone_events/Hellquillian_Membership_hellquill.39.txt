@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: hellquill.39
+
+TRIGGERED BY:
+  [DECISION] HLQ_diplomacy_category "Diplomacy"
+           from: HLQ_decisions.txt
+  [DECISION] HLQ_honourary_member "Honourary Coalition Membership"
+           from: HLQ_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: HLQ_decisions.txt
+  [DECISION] FROM FROM
+           from: HLQ_decisions.txt
+
+Events in chain: hellquill.39, hellquill.40, hellquill.41
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.39
+--------------------------------------------------------------------------------
+Title: "Hellquillian Membership"
+Description: "The Griffons of Hellquill aim to work together with us to ensure our mutual safety it seems, as they have sent a formal request to join the River Coalition. While this might seem very nice in spirit, it could also upset many other members, seeing as how the Coalition itself was founded by defending against the Griffons."
+
+Option A: "We welcome them to the Coalition."
+  - triggers: hellquill.40
+
+Option B: "We don't need their kind here."
+  - triggers: hellquill.41
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.40 [triggered by hellquill.39]
+--------------------------------------------------------------------------------
+Title: "Honourary Membership Granted"
+Description: "Rejoice! The ponies have granted us an honourary membership as part of the Coalition. Henceforth, we shall be close allies of the ponies!"
+
+Option A: "Wonderful news!"
+  - add_political_power = 25
+  - add_ideas = HLQ_honourary_member
+  - Grants Idea: "Honourary Coalition Membership"
+    Description: "We were enemies once, now we shall become allies. It might seem far fetched, but an entry into the River Coalition would provide excellent support and safety for our nation."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.41 [triggered by hellquill.39]
+--------------------------------------------------------------------------------
+Title: "Honourary Membership Declined"
+Description: "Black news. It appears that our best efforts have failed, and the Riverponies have refused our request to join their Coalition."
+
+Option A: "I'm sure they'll accept us eventually!"
+  - add_political_power = -25

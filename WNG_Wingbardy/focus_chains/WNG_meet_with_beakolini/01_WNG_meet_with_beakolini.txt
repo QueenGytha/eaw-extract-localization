@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: WNG_meet_with_beakolini
+================================================================================
+Name: "Meet with Beakolini"
+Description: "Beakolini's columns of Blackwings are nearly at the gates of Karthin, and it seems impossible to stop him without violent escalation. The Prime Minister has panicked and argued for martial law to restore order, but the King is hesitating. Instead of causing a clash in the capital, he could invite the fascist leader to the palace and work out a deal to ensure stability."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - add_ideas = WNG_garibald_talonuel_iii
+  - set_country_flag = WNG_march_stopped
+  - set_country_flag = WNG_beakolini_parliament
+  - Grants Idea: "Garibald Talonuel III"
+    Description: "§YBorn§!: 11th November 940, Karthin, Wingbardy.\n\n§YBiography§!: Known as the 'Soldier King' due to his leadership during the Falcor War, Garibald Talonuel di Almieri is well respected and beloved by the Wingbardian griffons. In 972 ALB his father, King Gumberto, was murdered in the Imperial Palace in Griffenheim while attending a party for the young Grover V. The newly crowned Garibald demanded justice but was given none. In protest he severed all ties with the Empire, declaring Wingbardy to be independent for the first time in over a century. The rest of the empire soon took Wingbardy's lead, quickly leading to the Empire's collapse.\n\nThe first few years of independence was prosperous for Wingbardy, however a border dispute with Falcor in 985 lead to four long and bloody years of conflict that scarred Wingbardy to this day. During the war, King Garibald Talonuel III was known to often visit the frontline and had significant support among his troops.\n\nHowever, the years since the war have only seen Wingbardy's situation grown worse. Failed government after failed government, along with a crippled economy, has lead to many Wingbardians demanding that he step in and find a way to resolve their situation. With the rise of Fascism and Communism, it became clear that only he could decide Wingbardy's future.\n\nHe sees his son, Gumberto, as a disappointment and secretly fears for the future of the monarchy unless his son can better himself. In the King's free time he is an avid stamp collector. His collection of postal stamps is the largest in the world.\n\n§YPortrait By§!: Sinister"
+  - triggers: wingbardy.10
+  - triggers: news_wingbardy.2
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.10
+--------------------------------------------------------------------------------
+Title: "The Meeting"
+Description: "When Giulio Beakolini declared that his blackwings would march on Karthin unless he were installed as prime minister, he was in effect making a calculated gamble. Assuming that the relationship between the King and Prime Minister Ventriglio's government was deteriorating and by adding a little pressure to the mix, he could sever it completely.
+
+This proved to be an astute observation. The King's unwillingness to declare martial law has led to the resignation of Prime Minister Ventriglio and the collapse of the PLW's government. The King was unwilling to work with the communists. The PLW was out of power for the foreseeable future. This state of affairs left Beakolini and his PNF as the last griffons standing.
+
+A triumphant Beakolini entered the Royal Palace this morning, invited by the King to form a new government. However, the participants in his march looked somewhat embarrassed to have their thunder stolen from them. While nothing is set in stone yet, it seems unlikely that anything will derail Beakolini's ascent to power at the last moment. "
+
+Option A: "Let's hope this goes smoothly."
+  - triggers: wingbardy.36
+
+--------------------------------------------------------------------------------
+EVENT: francistria.86 [triggered by wingbardy.10]
+--------------------------------------------------------------------------------
+Title: "Beakolini Comes To Power In Wingbardy"
+Description: "When the news spread that Beakolini and his fascist party had come to power in Karthin, the members of LPF rejoiced and celebrated. In their eyes Beakolini was the founding father of fascism, and now he could lead the Karthinian Pact to a new golden age.
+
+Everyone else in the country was more reserved. Some of the nobles distrusted Beakolini and his fervent nationalism, while the commoners feared his warmongering speeches. In Tarrin, Wingbardians were already disliked and the fascists even moreso, especially as they had ties to LPF which had mistreated Tarrinians before.
+
+As was custom, the leader of Francistria usually officially congratulated the new prime minister of Wingbardy for gaining their position, but this time perhaps it would be best to remain silent instead."
+
+Option A: "Congratulations, Beakolini!"
+  - add_political_power = 25
+
+Option B: "Say nothing."
+  - add_stability = 0.025
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.36 [triggered by francistria.86]
+--------------------------------------------------------------------------------
+Title: "Crisis in the PLW"
+Description: "With Gallo Ventriglio's faliure to prevent Beakolini's March on Karthin and his dismissal as Prime Minister, the Partito Liberale Wingbardo have voted to replace him with their old leader Giovanni Giolitti. Giolitti has long been a predominant and respected voice in Wingbardian politics and has been Prime Minister five times in the past, both under King Garibald Talonuel III and his father King Gumberto.
+
+Giolitti has approached Beakolini for talks of forming a coalition government, offering the full support of the PLW. This might just be a move to keep some semblance of power for the PLW, but regardless having their support will help us greatly in pushing through our reforms in a timely manner."
+
+Option A: "We accept this support."
+  - triggers: wingbardy.37
+
+Option B: "We don't need no help from those so-called liberals."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.37 [triggered by wingbardy.36]
+--------------------------------------------------------------------------------
+Title: "The PDSW has Offered Their Support"
+Description: "Giovanni Giolitti, leader of the PLW, has been in talks with Giovanni Antonio Golonna and the leadership of the radical Partito Democratico Sociale Wingbardo over their inclusion into our governing coalition. It seems that through his political respect he has won over the PDSW's leadership and they are now fully ready to support Beakolini and the PNF. This will give us the edge in the Chamber of Deputies and help ensure that we can push through the laws we need to secure fascism in Wingbardy."
+
+Option A: "Those radicals will get more change then they bargained for."
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.2
+--------------------------------------------------------------------------------
+Title: "Beakolini Becomes Prime Minister"
+Description: "[This.GetNewspaperHeader]An intense week of backroom meetings between the King and Beakolini has finally produced a result. The King spoke to a large crowd in Karthin, announcing Giulio Beakolini, leader of the far-right PNF, as Wingbardy's new Prime Minister.
+
+Replacing the previous Ventriglio government, Beakolini has formed a new cabinet, surprising most with the inclusion of socialist ministers, and has promised a swift end to the political deadlock.
+
+Experts are skeptical of his chances, but there is a certain sense of hope among the common Wingbardians. Perhaps the self-fashioned 'Duce' may bring about order."
+
+Option A: "Interesting."
+
+Option B: "Fascism is the way forwards!"

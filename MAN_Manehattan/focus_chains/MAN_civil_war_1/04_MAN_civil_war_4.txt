@@ -1,0 +1,174 @@
+================================================================================
+FOCUS: MAN_civil_war_4
+================================================================================
+Name: "Rebellion on Our Terms"
+Description: "We've done everything we can to ensure an advantage in the coming struggle. All that is left now is to cast the dice and hope for the best. The coming days will decide the future of Manehattan, and perhaps of the entire Hegemony. It's now or never."
+
+Prerequisites: MAN_civil_war_3a AND MAN_civil_war_3b AND MAN_civil_war_3c
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.128
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.128
+--------------------------------------------------------------------------------
+Title: "The Hayston Massacre"
+Description: "BREAKING NEWS: Hayston has descended into flames as the local Changeling garrison has opened fire on a group of protesters! The incident began when a group of ponies gathered in the suburb's square to demonstrate against the love requisitions and austerity of the Changeling regime. Tensions came to a head when Changeling divisions showed up to attempt to disperse the protests, and the garrison reportedly feared an all-out uprising and fired a volley of bullets into the crowd, killing at least 13 ponies. A live news crew captured the incident, and images of the massacre are being broadcast across the Protectorate. We are already receiving reports of mass rioting in cities across the east coast, with partisans target infrastructure with bombings and shooting on Changeling convoys in reprisal attacks. Could this be the beginning of anarchy in the Protectorate?"
+
+Option A: "All Tartarus breaks loose."
+  - add_political_power = -150
+  - add_stability = -0.05
+  - triggers: MAN_ELF.129
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.129 [triggered by MAN_ELF.128]
+--------------------------------------------------------------------------------
+Title: "Manehattan in Flames"
+Description: "It's been three days since the Hayston massacre and the situation hasn't gotten any better. In fact, it has gotten a whole lot worse. The Ost-Kommando's control outside the city of Manehattan has evaporated as the Changeling garrison has withdrawn into Manehattan, where Lady Lilac is rumoured to be waiting for the storm to break out. The ELF seems to have fully come out of hiding and is in the process of mobilising its fighters and taking over key areas such as abandoned armouries and military bases, factories, airports and government buildings. Meanwhile, the lack of law enforcement has enabled the lunarist and solarist cults to merge and engage in street fights with each other as ponies settle old scores. All kinds of groups are arming themselves and preparing to seize the opportunities presented in the turmoil."
+
+Option A: "Chaos flourishes in the lack of order."
+  - add_political_power = -150
+  - add_stability = -0.05
+  - set_country_flag = MAN_everything_is_on_fire_flag
+  - Grants Idea: "Anarchy and Chaos"
+  - triggers: MAN_ELF.130
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.130 [triggered by MAN_ELF.129]
+--------------------------------------------------------------------------------
+Title: "An Urgent Dispatch"
+Description: "The situation is very quickly spiralling out of control. We are losing contact of state after state as the ELF continues to take control of territories across the Protectorate. The resistance forces now threaten Fillydelphia and Albion, but attempting to hold both would surely end in us holding neither - we simply don't have the forces we need to tackle the ELF on two fronts. We can attempt to repel the attack on Fillydelphia, which is the more developed city of the two and of more economic importance. We could also defend Albion, which is smaller and less urbanised, but less restive and easier to control because of that fact. What should we do?"
+
+Option A: "Send the forces to Albion."
+  - set_country_flag = MAN_albion_in_our_hands_flag
+  - triggers: MAN_ELF.131
+
+Option B: "Defend Fillydelphia from the insurgents."
+  - set_country_flag = MAN_fillydelphia_in_our_hands_flag
+  - triggers: MAN_ELF.131
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.131 [triggered by MAN_ELF.130]
+--------------------------------------------------------------------------------
+Title: "The Eastern Rising"
+Description: "Everything has come to a head. With the Garrison of the Manehattan Protectorate unable to contain the turmoil, the ponies of eastern Equestria have risen up, not in spontaneous riots, but now, in full-blown revolution. Large parts of the East Coast are now under the control of the Equestrian Liberation Front, and the remnants of Lilac's forces are reeling as they try to restore order."
+
+Option A: "This is a disaster!"
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+
+Option B: "Rise Equestria! Rise for freedom!"
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.133 [triggered by MAN_ELF.131]
+--------------------------------------------------------------------------------
+Title: "The Equestrian War of Liberation!"
+Description: "[This.GetNewspaperHeader]Violent fighting has erupted across the Changeling Protectorate of Manehattan. Rallying under the banner of the Equestrian Liberation Front, tens of thousands of ponies have armed and organized themselves into revolutionary armies, which now viciously contest the Changeling Garrison in the streets and countryside. The unicorns Starlight Glimmer and Trixie Lulamoon are the figureheads at the forefront of the uprising, embodying a tenuous continuity with the old Equestrian regime - long ago, Starlight Glimmer was the personal student of the Princess of Friendship herself, Twilight Sparkle.
+Despite the carnage and trauma of the Great War, Equestria is not yet down for the count, and if the Changelings hope to maintain control over the East Coast, they will have to do so by force."
+
+Option A: "Rise up, Equestria!"
+
+Option B: "This is a disaster!"
+  - add_timed_idea
+  - Grants Idea: "The Great Equestrian Uprising"
+    Description: "Disaster! An uprising from the conquered ponies of Equestria was always a distinct possibility, but we hadn't expected a revolution on such a massive scale as that of the Equestrian Liberation Front's. All throughout the occupied territories of Equestria, we find our supply lines sabotaged, communications cut, and the activities of the Harmonic Resistance, as well as those of regional partisan groups, intensified tenfold. Our armies, still reeling from the shock of the eastern uprising, will take some time to fully recover and reorganise.
+§WThe duration of this §Rdebuff§!, in number of days, corresponds to the amount of [CHN.GetAdjective] military ground forces in number of divisions immediately prior to the §RGreat Uprising§! multiplied by a factor of §Y150%§!, for a duration of §Y[?ELF_CHN_debuff_duration]§! days.§!
+"
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.132 [triggered by MAN_ELF.133]
+--------------------------------------------------------------------------------
+Title: "End of the Line"
+Description: "The mare sits by herself in the quiet cafe, nursing a cup of lukewarm coffee. A Changeling mortar round had fallen through the roof a few days ago, creating a huge mess in the foyer, but business had soon resumed after the bodies were cleared away. Most of the regular patrons are missing; become refugees displaced by the fighting, or laying low in their homes, or gone to fight with the Resistance. The basement storeroom has been turned into an impromptu bomb shelter, and inside the kitchen-turned-nursery, a harried stallion regales a group of foals with stories from a happier time.
+Amidst the turmoil of war, perhaps the bravest thing a pony can do is to simply carry on with normal life.
+For Lilac, the Lady Protectress of Manehattan, currently a petite pegasi mare sitting alone in a bombed-out cafe, any semblance of normality had long since crumbled into dust. Her plans of a stable and prosperous Manehattan within the Changeling Hegemony had fallen through. The Equestrian east is awash in flames, as the ponies lift themselves up from under the Changeling jackboot. Even in the capitol, the fighters of the Harmonic Resistance continue their relentless war of attrition against the Garrison and the collaborationist Constabulary.
+Things fall apart; the centre cannot hold. Lilac's forces crumble under the pony onslaught, and from her distant masters, the spectre of direct rule from Vesalipolis looms large over what remains of her demesne."
+
+Option A: "I have to get out..."
+  - triggers: MAN_ELF_new.1320
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.1320 [triggered by MAN_ELF.132]
+--------------------------------------------------------------------------------
+Title: "Moment of Truth"
+Description: "Lifting her head up from the table, Lilac scrutinises the ELF recruitment poster pasted up by the door:
+"Long Live Equestria!/Join the Liberation!/Everypony must Do Their Part!"
+"Calling on All Soldiers & Patriots/Membership Not Required!/No Questions Asked, Amnesty for All Collaborators!"
+Lilac knows of former collaborationists, her fair-weather friends, who had thrown in their lot with the ELF and had been handsomely rewarded for their services, their past treachery momentarily forgotten. She glances down at her own body; for an infiltrator as experienced as she is, prolonged affection of the pony guise is of little difficulty. And, once safely ensconced within the ELF ranks, she can feed off the comradely feelings that will undoubtedly be in abundance.
+From her informants, Lilac hears about plenty of rumours, such as the planned rocket barrage later in the day that might or might not obliterate the top stories of the Crystaller Building; her offices and apartment.
+It would be no effort at all, for a Changeling of Lilac's calibre, to play at being a devoted member of the ELF, worming her way into the decentralised pony leadership. Once inside, she can no doubt find herself a cushy desk job with no responsibilities whatsoever.
+Her mind a little less foggy, Lilac muses over her options."
+
+Option A: "Lilac decides to jump ship."
+  - set_country_flag = ELF_lysia_jumped_ship
+  - triggers: MAN_ELF.135
+
+Option B: "Lilac decides to stick it out."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.135 [triggered by MAN_ELF_new.1320]
+--------------------------------------------------------------------------------
+Title: "The Crystaller Building is Bombarded"
+Description: "Approximately three hours ago, the Crystaller Building - the Protectress Lilac's headquarters, from which Changeling control over the Equestrian East Coast is exerted - was struck by a brief rocket bombardment which resulted in the destruction of much of its top levels.
+With the Equestrian Liberation Front at war with the Changeling Hegemony, insurgencies have erupted across the Manehattanite satellites of Hayston and Bronclyn, where the urban guerrillas of the Harmonic Resistance attempt to overthrow the vestiges of Changeling rule.
+It was a local cell of the Harmonic Resistance, the Manehattanite Ponies' Revolutionary Corps, that claimed responsibility for the rocket attack, which was launched using short-range rocket launchers as well as captured Changeling Nebelwerfers from various rooftops around the Crystaller Building.
+The Protectress Lilac was said to have been last seen within her penthouse suite at the highest levels of the Crystaller, most of which was obliterated when the rocket barrage struck. Official Changeling reports have so far refrained from making any concrete statements concerning the fate of Manehattan's Lady Protectress, but it is believed by most that Lilac had been killed in the attack.
+The Ost-Kommando general Schaelli has temporarily assumed leadership over the remnants of the [MAN.GetName] as the Changeling leadership attempts to locate the missing Protectress."
+
+Option A: "Our grip on the East is slipping fast."
+  - add_political_power = -50
+  - add_political_power = -150
+  - add_stability = -0.05
+  - triggers: MAN_ELF.136
+
+Option B: "The Lady Tyrant is Dead!"
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - triggers: MAN_ELF.135
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.136 [triggered by MAN_ELF.135]
+--------------------------------------------------------------------------------
+Title: "The Manehattan Failure"
+Description: "When Protectorate Manehattan was created, its Protectress was invested with a great level of responsibility. Manehattan was, after all, one of the most valuable prizes of the great war, and it was meant to become one of our most valuable assets.
+Alas, it seems that Lilac has only produced disappointment, and Manehattan is in nigh anarchy. The local security forces have been unable to handle the situation, and in order to avoid the situation from deteriorating further, decisive action is needed. Chrysalis has signed an executive order to seize direct control of the region. Lilac has been relieved of her duties and her services will no longer be needed."
+
+Option A: "She is a disappointment."
+  - triggers: MAN_ELF.137
+
+Option B: [MAN_ELF.136.b]
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.137 [triggered by MAN_ELF.136]
+--------------------------------------------------------------------------------
+Title: "Direct Rule From Vesalipolis"
+Description: "Lilac sat quietly in her seat as the officer entered her office, flanked by two soldiers. They weren't even going to give her the honour of a discreet dismissal it seemed."
+"Protectress Lilac," the officer said, "By order of Her Majesty Queen Chrysalis, you are hereby relieved of your duties. Corporal Tarsus here will escort you to your residence."
+"Chrysalis moves fast, doesn't she?" Lilac asked. "Very well, let me just clean out my office and I will..."
+"That will not be necessary," the officer said. "Your private possessions will be sent to you. Her Majesty expects you on the train to Vesalipolis within twenty-four hours. She advised that you spend the train trip preparing your defense."
+The last word sent a chill down Lilac's spine, and she realized what was happening. Chrysalis didn't just want an excuse, she wanted a scapegoat. She had bet on Lilac, and Lilac had let her down, now the price would have to be paid.
+Wordlessly, she stood up and let the soldier escort her out of her office. Ten minutes ago she had been the Protectress of Manehattan, yet now? She looked out of the window, studying the city that had been her home for the last years, the city she'd never see again. Now, she was nothing, and Chrysalis asserted her absolute power over all things, as she always had done."
+
+Option A: "Lilac gambled, and she lost."
+  - annex_country
+
+Option B: "I want to stay, and see how this plays out from the other side."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.143 [triggered by MAN_ELF.137]
+--------------------------------------------------------------------------------
+Title: "The Sun, Moon, and Swords"
+Description: "All over Equestria, from Appleloosa to Vanhoover, a revolutionary calling beckons to those ponies who still stand defiant against the Changeling oppressor. Under the banner of the Equestrian Liberation Front, dissidents and ideologues of all stripes stand together, paying no heed to the doctrinal quibbles and internecine infighting that once plagued the subversive left and right alike, united in their common dream of a free Equestria.
+From Stalliongrad to New Mareland to the Riverlands, be they of the Three Tribes, or bat ponies, griffons, or hippogriffs, the brave fighters of the ELF have converged, from all over the world, to gather on the plains of the Equestrian East Coast. Alongside the Harmonic Resistance - now risen from the shadows - they take up arms to participate in this Liberatory Endeavour. The thirst for freedom had always burned within the hearts of the ponies living under the Changeling jackboot, and from those embers, a veritable firestorm has now erupted to scour the Queendom's black taint from Equestria's fair lands.
+At the forefront stands the Duumvirate, Starlight Glimmer and Trixie Lulamoon - the matriarchs of revolution, heirs to the fallen Diarchy. But the uprising was borne not out of their visionary imaginings alone, but from the sacrifices of ponies bled and killed in the collective struggle against the invader; it is the blood, tears, and sweat of these unsung heroes that serve as the glue binding together the constituent parts of this nascent revolution.
+At the dawn of what may well be Equestria's penultimate struggle, the ponies rally under a flag of the Sun and Moon combined - two symbols of Equestria united, flanked by swords drawn in their defense - in what may be the rebirth - or the last hurrah - of the Cradle of Ponykind."
+
+Option A: "Equestria stands at the precipice."
+  - add_war_support = 0.10

@@ -1,0 +1,168 @@
+================================================================================
+EVENT CHAIN: griffons.1
+
+TRIGGERED BY:
+  [EVENT] griffons.1
+
+Events in chain: griffons.1, griffons.2, newsg.2, griffons.23, griffons.25, griffons.21, griffons.24, griffons.178, griffons.22, stalliongrad.96
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.1
+--------------------------------------------------------------------------------
+Title: "Events, Dear Griff, Events"
+Description: "Teafeather gave a long, exhausted sigh. Today would be long and arduous, and he had just finished three hours of preliminary planning and brainstorming at the Emperor's Head. His critics probably thought his visits to such a humble beerhouse were attempts to boost his reputation, but the reality was that he liked their coffee, and the eighth-century construction gave the establishment a welcoming and homely feel.
+
+The conclusion he had reached after his seventh beverage was that Nova Griffonia was in dire straits, but far from a lost cause. Institutional rationalisation was on the top of the agenda, then measures to curb the recession, then a fundamental restructuring of the armed forces. That would take about three years, and Teafeather was confidant that, ignoring unusual circumstances, he and the administration could achieve it. But that was the problem – unusual circumstances. The entire world seemed to have taken a turn for the unusual, and this epidemic of chaos was bound to reach Nova Griffonia eventually. For all his strategising, the disruptive power of an unforeseen event remained unbeatable.
+
+Perhaps that was the next step: preparing for the unexpected. Teafeather began drafting a mental list. A corruption scandal or similar blow to the NAK could give the Falcons and socialists an edge. An assassination could spark political violence, regardless of the target. Most troublesome would be an external threat, be it from the wild west, the old continent, or most likely, Stalliongrad. All possibilities, all very concerning. Teafeather added them to the agenda, then got up from his seat.
+
+Then, the world came to a sudden halt.
+
+The glass next to him shattered as a bullet burrowed its way through his left shoulder and pierced its way through the griffon's torso, the fragments stopping a centimetre from his heart. Screaming echoed around him as Teafeather attempted to process what was happening. He had been shot. That... wasn't ideal. He gave a weak leap away from the window before collapsing below the table, his coffee dripping onto his feathers, dodging a second bullet whizzing into the sofa. A panicked looking waitress hurried over, before Teafeather, seething in pain, shooed her away.
+
+"Get back, get to cover!" The governor barked through pained breaths. "I'm...""
+
+Option A: ""I'm perfectly fine...""
+  - add_political_power = -150
+  - add_ideas = GRF_political_chaos
+  - set_country_flag = GRF_prepare_civil_war
+  - set_country_flag = GRF_teafeather_dead
+  - Grants Idea: "Political Chaos"
+    Description: "Brother against brother, father against son, cats and dogs living together and the lakes are on fire. Truly we are the model of political stability."
+  - triggers: griffons.2
+  - triggers: newsg.2
+  - triggers: griffons.23
+  - triggers: stalliongrad.96
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.2 [triggered by griffons.1]
+--------------------------------------------------------------------------------
+Title: "A Long Day in Weter"
+Description: "As the news of Teafeather's death has spread, the old colony has fallen into utter chaos. A confused anarchy has suffused Weter and is currently infecting the rest of the country. The griffon himself passed away a minute before the ambulance arrived, but the autopsy showed that saving him would have proven extremely difficult, with extensive damage collapsing the left lung. No other creature was hurt.
+
+Almost as devastating as an assassinated head of state is the fact that the killer has completely alluded us. Beyond the ammunition used, we have no other information on the assassin. For all we know, it could've been a polar bear monarchist, a Vedinan irredentist or simply a griffon who despised the beerhouse and just so happened to hit the head of state. In the absence of evidence, Nova Griffonia's radicals have begun tearing each other apart, with republicans, Falcons and socialist paramilitaries battling in the streets. Law and order has collapsed entirely, with the epidemic of confusion evidently having reached the commanders of the police and militias. What stability the Nashanal Administratyon Kamiti offered has vanished into thin air with its leader gone. It seems the old colony has been plunged into a second crisis in half a century, and whether or not it weathers the storm is anyone's guess."
+
+Option A: "Can someone tell me what in Tartarus is going on!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newsg.2 [triggered by newsg.2]
+--------------------------------------------------------------------------------
+Title: "Governor of Nova Griffonia Shot Dead!"
+Description: "[This.GetNewspaperHeader]Anarchy has consumed Nova Griffonia as Governor Teafeather has been declared dead this morning after an unidentified assassin shot him at the beerhouse Emperor's Head. An emergency government is being set up to lead in his place amid the armed political movements reported to have been consolidating control over the colony's different regions. While the death count is relatively low so far, reaching under double digits, it remains to be seen who the new government will select for leadership. However, any new governor will face the challenge of uniting a nation sharply divided between radical republicans and radical authoritarians."
+
+Option A: "Send our condolences."
+
+Option B: "Dark times for our nation."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.23 [triggered by griffons.1]
+--------------------------------------------------------------------------------
+Title: "Clashes in the Streets"
+Description: "An agreement for a peaceful ceasefire between the FflfG and PGG exists, yet today there are new reports of death and destruction! The more zealous members of each side took it upon themselves to violently clash in the middle of Weter, resulting in a heap of collateral.
+
+Deaths number in the several dozen, hundreds remain injured, and the worst of this is the damage in Weter totaling over hundreds of thousands in bits!
+
+How can the official representatives of these two sides even hope to have say in the Provisional Government when this debacle shows what little say they hold over their rampant constituents?"
+
+Option A: "It's like herding cats..."
+  - add_manpower = -200
+  - triggers: griffons.25
+
+--------------------------------------------------------------------------------
+EVENT: griffons.25 [triggered by griffons.23]
+--------------------------------------------------------------------------------
+Title: "Workers Strike"
+Description: "What irony that the communist trade unions made to represent the workers now burn down their workers' very places of employment and income. Does Redtail really believe griffons will flock to his cause when the trade unions are a source causing much of our country's chaos?
+
+Those who cry that a revolution is just around the corner are the ones setting in motion the destructive conditions for their professed future!
+
+Surely the growing members in the communist party can see their own organization's talons in this... and hopefully before their crazed followers end up destroying the homelands they so wish to reform."
+
+Option A: "Nothing will be left if they continue!"
+  - add_political_power = -20
+  - triggers: griffons.21
+
+--------------------------------------------------------------------------------
+EVENT: griffons.21 [triggered by griffons.21]
+--------------------------------------------------------------------------------
+Title: "Highhill's Criticism"
+Description: "Even with the previous Governor gone, his close friend and former military governor, Highhill, still causes headaches for our Provisional Government. The old Field Marshal actively takes to criticizing our attempts to restore order throughout the country instead of actually helping. Topping it all, Highhill openly displays the nerve to preen his words with flagrant insults to everygriffon in the administration!
+
+How this decrepit griffon who dare calls this Provisional Government an "idiotic flock of headless chickens" retains the respect of most in the military is ludicrous, almost as ludicrous as the new rumors of him plotting a coup. That information would be concerning... if it was not contradicted by Highhill dedicating all his energy and time toward conjuring up new phrases to insult us with.
+
+The Provisional Government only needs to put up with the Field Marshal's verbal abuse until the griffon eventually tires himself out, but the ordeal will be a headache regardless."
+
+Option A: "As if he could do any better..."
+  - add_political_power = -20
+  - triggers: griffons.24
+
+--------------------------------------------------------------------------------
+EVENT: griffons.24 [triggered by griffons.21]
+--------------------------------------------------------------------------------
+Title: "NGDF Scandal"
+Description: "An interesting scandal has come up in the Provisional Government today, as it was discovered the NGDF representative has had no less than 27 affairs with creatures ranging from Bat Ponies to Dragons... needless to say the NGDF representatives were left speechless. Perhaps that is because of the sheer insanity of it all, or their fellow representative's interesting choice of lovers."
+
+Option A: "He certainly doesn't like vanilla..."
+  - add_political_power = -15
+  - triggers: griffons.178
+
+--------------------------------------------------------------------------------
+EVENT: griffons.178 [triggered by griffons.24]
+--------------------------------------------------------------------------------
+Title: "High Time"
+Description: "Do not get us wrong, we are all up for free relationships in our beloved country. Even the politicians are entitled to have their private lives set up the way they want - of course, as long as they do keep them private and not let their fancies influence the fate of the common griff.
+
+So what about our darling Marshall Highill, very good friend of the late governor Teafeather? There is surely no need to recount all his merits. After all, he is quite generous (with the size of donations taken), ever so brave (against the greatest enemy of the nation, lawful protesters) and definitively diligent (alas, not in the official duties). Do we truly deserve such a grand defender in the face of adversities the world around intends to bring at our doorstep? Of course, we would never doubt his prowess on the battlegrounds of pillows and blankets, and even the numerous unconfirmed rumors regarding his slight incompatibility with trifles such as logistics or military tactics only strengthen our adoration.
+
+On a pointedly unrelated note, if the readers consider visiting our history section, they will find the most curious article about ancient customs of our ancestors. We advise special attention to the practice of burying the partner of a departed ruler with them, regardless of their own closeness to mortality. Back then it was dignified, now it is most certainly barbaric, but maybe for the sake of the good old times we should revive this tradition, just once?"
+
+Option A: "Ah, the joys of free press."
+  - triggers: griffons.22
+
+Option B: "Communist drivel."
+  - triggers: griffons.22
+
+--------------------------------------------------------------------------------
+EVENT: griffons.22 [triggered by griffons.22]
+--------------------------------------------------------------------------------
+Title: "FfIfG Soup Kitchens"
+Description: "There has been some surprising news from the poorer districts of Weter today. Several members of the FfIfG and even the infamous Falcons of Griffonstone have taken it upon themselves to open several soup kitchens in an effort to feed the poor. Why they've done this can only be speculated upon, but to most it is welcome to see that even in these dark times some basic kindness can still be found in the most unexpected places."
+
+Option A: "What's next, magic mules?"
+  - add_political_power = 10
+
+Option B: "Spread the rumor that the Falcons in these kitchens use the corpses of non-griffins!"
+  - add_political_power = -10
+  - add_stability = -0.05
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.96 [triggered by griffons.1]
+--------------------------------------------------------------------------------
+Title: "Teafeather is dead!"
+Description: "The Governor Teafeather of the Griffon Colony was assassinated. It creates a dangerous situation for the country. Should we intervene and support the left-wing forces?"
+
+Option A: "Definitely."
+  - set_country_flag = griffon_intervention
+
+Option B: "No."

@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: MAN_beginning_2d
+================================================================================
+Name: "The Economic Frontier"
+Description: "Changeling economics is based on Changeling culture and lifestyle, but these things have gone straight out the window in the territories. All the territories are experimenting, and Manehattan is no exception."
+
+Prerequisites: MAN_beginning_1_1
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.33
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.33
+--------------------------------------------------------------------------------
+Title: "Dealing With the Stakeholders"
+Description (variant 1): "As part of maintaining control of our territories we need two things, guns, and friends. We can take two griffons with one stone by allying with some of the largest equipment manufacturers in all of Equus.
+In our efforts to industrialize our new lands further we have made a push to capitalize on previously undeveloped areas, including the small city of Albion. The government has recently unveiled a new factory there that shall produce goods for our military. In this, we have been approached by two companies who have stated their willingness to take ownership of the factory and ally themselves with the government, tying our fates together.
+First is the Nidhogg Company, a smaller Changeling backed corporation that would serve us dutifully and well in having this contract.
+Though, on the other hoof, we have also been approached by the remnants of the once massive Fillydelphia Motors, who in their newfound desperation have offered their own contract which would grant us much prestige.
+Or we could force them to share, if only to humiliate this remnant of Equestrian rule."
+Description (variant 2): "As the needs of the Protectorate evolve, so do her problems. Lilac has two very different proposals on her desk, and they both carry far too much baggage.
+Her army needs armor and mobility. To get the vehicles she needs, she'll have to rely on an industrial powerhouse. There are two available, which should be a blessing, but one of them is the fallen giant of Equestrian engineering - Fillydelphia Motors - and the other is the infamous Niddhogg company.
+There's a lot of weight in the choice. Both are viable options, but Niddhogg is a purely Changeling enterprise and the local industry could use the lift. Supporting Changeling superiority might pay off, but it may alienate the collaborationists whom the Protectorate has come to rely on for its day-to-day operations.
+Of course, Lilac rules by decree and the Lady's word is law. She can try to have her cake and eat it as well, by ordering the two competitors to work together for the betterment of the Protectorate."
+
+Option A: "Award the contract to Nidhogg."
+  - add_ideas = MAN_nidhogg_industries
+  - set_country_flag = MAN_unlocked_nidhogg_industries
+  - Grants Idea: "Nidhogg Industries"
+
+Option B: "Fillydelphia Motors takes priority."
+  - add_ideas = MAN_fillydelphia_motors
+  - set_country_flag = MAN_unlocked_fillydelphia_motors
+  - Grants Idea: "Fillydelphia Motors"
+
+Option C: "Can't we all work together?"
+  - add_political_power = -50
+  - set_country_flag = MAN_unlocked_nidhogg_industries
+  - set_country_flag = MAN_unlocked_fillydelphia_motors
+  - triggers: MAN_ELF.34
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.34 [triggered by MAN_ELF.33]
+--------------------------------------------------------------------------------
+Title: "Changeling Investors Pull Out!"
+Description: "[This.GetNewspaperHeader]The Manehattan Stock Exchange plummeted by two hundred points today as the United Wing Association, Carapace Aeronautics, and Mayfly Electronics put forth a joint announcement declaring their withdrawal from Eastern Equestrian markets, following allegations that the Protectress Lilac's administration had caved to Manehattan's business establishment and enacted protectionist economic policies. With the economic powerhouses of Manehattan and Fillydelphia designated special economic zones following the establishment of the Changeling Protectorate, investment from Vesalipolis has flourished in the wake of market liberalisation and free-trade agreements with the Changeling Hegemony, but recent events risk endangering the Protectorate's special status. Lilac was unavailable for a statement."
+
+Option A: "Scoundrels! Thieves! Greedy Buggers!"
+  - add_political_power = -50

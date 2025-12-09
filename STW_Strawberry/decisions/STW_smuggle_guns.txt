@@ -1,0 +1,60 @@
+================================================================================
+DECISION: STW_smuggle_guns
+================================================================================
+Name: "Smuggle Guns"
+Description: "The Empire has many guns—many more than it needs—scattered across dozens of armories, several of which are within our own borders. As long as we're careful to avoid the eyes of imperial authorities, we should be able to repurpose these weapons to a grander cause."
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - strawberry.43
+  - strawberry.44
+  - strawberry.42
+  - strawberry.41
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.43
+--------------------------------------------------------------------------------
+Title: "Opportunity Strikes"
+Description: "Boreas is with us today! One of our smugglers has made contact with a sympathetic imperial official in Osnabeak. The collaborator has created an opening in the guard patrols that should give us unfettered access to the local armory, and our smuggler assures us that the official has been thoroughly vetted by his team. We'll send a team immediately to exploit the opportunity. \n\nThe question is, how much do we take? Even if we escape unnoticed now, somegriff is bound to notice a completely empty armory!"
+
+Option A: "We must be cautious. Take only what won't be noticed."
+  - triggers: strawberry.44
+
+Option B: "We cannot let this opportunity go to waste!"
+  - triggers: strawberry.44
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.44 [triggered by strawberry.43]
+--------------------------------------------------------------------------------
+Title: "Smuggling Ring Revealed"
+Description: "It seems our luck has finally ran out. Imperial officials stormed a number of our smuggling dens across the country, making dozens of arrests and bringing in several high-ranking members for interrogation. We have done all that we could to distance ourselves, but even if concrete proof of our involvement cannot be found, it is clear that we are considered the prime suspect. This will hurt our relations with the Empire significantly."
+
+Option A: "We knew it wouldn't last forever."
+  - set_country_flag = STW_smuggling_unsuccesful
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.42
+--------------------------------------------------------------------------------
+Title: "Smuggler's Office Discovered"
+Description: ""The Imperials are coming! We've been discovered!" \n\nChaos ensued in the dark, cramped confines of the smuggling den as griffons everywhere burst into action, some scrambling to escape through windows and boltholes while others rush about with papers fluttering out behind them. Barely audible over the din, the sound of imperial jackboots grows steadily louder. \n\nSomegriff needs to take charge, or all will be lost. Do we focus on burning all the evidence, or prioritize evacuating the site?"
+
+Option A: "Quick, run!"
+  - set_country_flag = STW_smuggling_unsuccesful
+
+Option B: "Quick, burn the papers!"
+  - add_political_power = -25
+  - set_country_flag = STW_smuggling_unsuccesful
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.41
+--------------------------------------------------------------------------------
+Title: "Potato Customs"
+Description: "It was late in the evening when Edgar Greyfeather and his team of smugglers caught sight of the imperial patrol approaching from down the road. The team are disguised as simple farmers, their cargo of stolen arms hidden beneath a wagonload of dusty brown potatoes, and it's not the first time they've passed patrols on the road. They kept their heads down, playing the part of the cowed commoner that often appears so invisible to imperial troops, but today their luck had run out.\n\n"Halt, farmer." \n\nEdgar looked up, keeping his eyes carefully focused on the soldier's beak. "Can we help you, sir? We were just on our way to Flussschloss to sell our harvest." \n\nThe soldier grinned. "Then it's your lucky day, farmer. My troops are hungry. Give us half of your harvest here, and the Empire will compensate you fairly." \n\nEdgar's eyes widened as the soldier started towards the back of the wagon, one talon poised to throw back the tarp laid over it and inspect the cargo more closely. He rushes to stammar out an excuse, following at the soldier's side. "Uh, sir, please, we already have buyers for these potatoes. We cannot—" \n\nThe soldier waved him away as he began to pull at the tarp. "Unfortunate, but imperial troops take precedent. I'm sure your buyers will understand." Edgar watched with a grimace as the tarp was pulled away, exposing the cargo to the setting sun. There was only a thin layer of potatoes covering the crates of weapons, and the soldier frowned as he pointed to the imperial seal emblazoned on one of the crates. "What is this?" \n\nEdgar looked to one of his partners, his eyes wide, and she dipped her head, deferring to his judgment. It was impossible to hide the guns now, but the operation could still be saved. Perhaps a bribe or, if it came to blows, his team had the numbers advantage over the soldiers..."
+
+Option A: "Oh, look, there's some gold here!"
+  - add_political_power = -25
+
+Option B: "Nobody will miss a few griffons."
+

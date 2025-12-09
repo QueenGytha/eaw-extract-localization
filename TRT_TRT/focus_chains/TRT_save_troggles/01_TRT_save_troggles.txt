@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: TRT_save_troggles
+================================================================================
+Name: "Save The Troggles"
+Description: "The troggles have served us faithfully so far. Yet they do not understand the context of this civil war, and many of them have remained loyal to the Eternal Doctrine, assuming themselves to be safe. They are very wrong. We must send goats to infiltrate our enemy and contact as many troggles as possible. Hopefully, they can be convinced to flee."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - add_political_power = 100
+  - set_country_flag = ZAI_high_command_unlocked
+  - triggers: eaw_decisions.3
+
+--------------------------------------------------------------------------------
+EVENT: eaw_decisions.3
+--------------------------------------------------------------------------------
+Title: "Betrayal"
+Description: ""What do you mean all troggles have left and joined our enemy?!" Oskar demanded to know.
+The fearful goat visibly shrank. "I... well, which part of it do you not understand?"
+Gore tried to defuse the situation with a smile. "I think he does not understand why they did so."
+"Isn't it obvious?" Giles replied with a snort. "The goats who follow the Path of Now and Forever wanted to keep their precious slave-soldiers, so they sent agents to contact and rescue the troggles." He shrugged. "It doesn't change much. We will simply cleanse them later.""
+
+Option A: "So much for their loyalty..."
+  - add_political_power = -100
+  - add_manpower = -10000
+  - add_manpower = 10000
+  - set_country_flag = TRT_troggles_saved

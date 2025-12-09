@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: CYA_raise_the_austernfischer
+================================================================================
+Name: "Raise the Austernfischer"
+Description: "The flagship of the erstwhile Imperial Southern Fleet, the Austernfischer was sunk just off the shore of Thymíaushafen by a Asterionese bomb which blew a hole in its hull. This was years ago, when Asterion seceded. Today, with modern salvaging techniques at our disposal, we can attempt to refloat the sunken battlecruiser, which will make a fine addition to our fledging navy."
+
+Prerequisites: (CYA_screening_effort OR CYA_cruiser_effort)
+Cost: 2 days
+
+Effects:
+  - triggers: cyan.1
+
+--------------------------------------------------------------------------------
+EVENT: cyan.1
+--------------------------------------------------------------------------------
+Title: "The Motion To Raise The Austernfischer"
+Description: "Decades ago, during the Asterionese secession, the flagship of the southern Imperial Fleet was sunk when a minotaur bomb breached its hull, sinking the prized vessel. Since then, the wreckage has remained just off the coast of Thymíaushafen, its location well known to various salvagers. Our technological prowess has greatly improved since then, and we just might be able to refloat the warship. However, the cost of restoring the Austernfischer might be worth more than its tactical value, and there is no guarantee that the procedure will result in a success. It is up to [CYA.GetLeader] to determine whether raising the Austernfischer is a worthwhile endeavour."
+
+Option A: "We must refloat this warship!"
+  - add_political_power = -50
+  - triggers: cyan.2
+
+Option B: "The funds would be better spent elsewhere."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: cyan.2 [triggered by cyan.1]
+--------------------------------------------------------------------------------
+Title: "Raising The Austernfischer"
+Description: "The proposal to refloat the former warship has been approved by our leaders, and now the monumental task lies ahead of us. Salvage vessels have surrounded the location of the Austernfischer, lifting some of the ship's guns, so that the vessel will be lighter before attempting the refloat the actual hull itself. The plan is to increase the warship's buoyancy by emptying its ballast tanks, followed by patching the hole in the hull and pumping the water out. Afterward, every salvage vessel will assist in raising the ship, and attempt to tow it back to the nearest port. This is a delicate and complicated procedure, but we have our best griffons on the task."
+
+Option A: "We await the results..."
+  - triggers: cyan.3
+  - triggers: cyan.4
+
+--------------------------------------------------------------------------------
+EVENT: cyan.3 [triggered by cyan.2]
+--------------------------------------------------------------------------------
+Title: "The Recommissioned Austernfischer"
+Description: "The old hull has been successfully towed to port, and our shipwrights have begun their work. The ship has suffered lighter damage than expected, seeing how it landed on seafloor bereft of rocks and other hard surfaces. Water has been drained from every section, rusted metal plates have been replaced, and every hole has been patched. Our knowledge of contemporary ship designs has allowed us to modernise the battlecruiser considerably, replacing the old coal-fired engine with oil-fired turbines, which allowed us to extensively upgrade the ship's armaments without slowing her down. Finally, the rebuilt Austernfischer was put through several test runs, and aside from minor mishaps, she is completely seaworthy again. The pride of the seas is ours once again! [CYA.GetLeader] is certain the Austernfischer will shift the balance on the high seas in our favour again, and once our shipbuilding industry is sufficiently developed, we can create entirely new ships from scratch based on its design."
+
+Option A: "May she sail for years more!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: cyan.4 [triggered by cyan.3]
+--------------------------------------------------------------------------------
+Title: "The Austernfischer In Ruin!"
+Description: "The old hull has been successfully towed to port, and our shipwrights have begun their work. The ship has suffered lighter damage than expected, seeing how it landed on seafloor bereft of rocks and other hard surfaces. Water has been drained from every section, rusted metal plates have been replaced, and every hole has been patched. When the renovation came to the actual improvements, the process has hit a snag and got delayed considerably. The inexperience of our designers, who had little clue on how to retrofit an old hull with modern armaments, led to squabbling. Thus, the improvements were added without order or concern for viability, and in the end, during the ship's first voyage after refloating, has resulted in a critical engine failure which has sunk the Austernfischer again. [CYA.GetLeader] has expressed great discontent with the invested funds being thrown in the sea, literally, and have announced that the griffons responsible for the disaster will be sacked."
+
+Option A: "Disappointment..."
+  - add_political_power = -50

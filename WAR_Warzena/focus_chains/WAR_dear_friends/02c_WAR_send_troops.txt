@@ -1,0 +1,23 @@
+================================================================================
+FOCUS: WAR_send_troops
+================================================================================
+Name: "Ask For Recruits"
+Description: "We are fighting outnumbered. Without reinforcements, our units cannot maintain their required personnel. We should ask our allies for recruits to bolster our ranks."
+
+Prerequisites: WAR_fears_are_realized
+Cost: 5 days
+
+Effects:
+  - triggers: warzena.17
+
+--------------------------------------------------------------------------------
+EVENT: warzena.17
+--------------------------------------------------------------------------------
+Title: "Warzena Requests Volunteers"
+Description: "We have received an urgent transmission from Warzena, imploring our government to send them reinforcements so that they can bolster their units and carry on the fight. Judging by the tone of the request, it may be wise to loan some of our forces. However, we also have to think about our own reserves, and whether or not we can realistically afford to spare some for Warzena's efforts."
+
+Option A: "Anything for our allies."
+  - add_manpower = -10000
+  - add_manpower = 10000
+
+Option B: "We have to consider our reserves first."

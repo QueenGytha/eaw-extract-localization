@@ -1,0 +1,63 @@
+================================================================================
+FOCUS: GRY_raid_radicals
+================================================================================
+Name: "Raid The PLA"
+Description: "Ordinarily, we're not supposed to raid anyone west of the river, but surely that doesn't apply to vicious, anti-monarchist radicals? Besides, this "Communism" thing is appealing to an unsettling number of our youth, and it would be good to damage them however we can."
+
+Prerequisites: GRY_raid_season
+Cost: 1 days
+
+Effects:
+  - set_country_flag = GRY_raiding_radicals
+  - triggers: gryphianhost.102
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.102
+--------------------------------------------------------------------------------
+Title: "[Root.PRYRaidTitle]"
+Description: "[Root.PRYRaidDesc]"
+
+Option A: "The Raid is a success!"
+  - set_country_flag = GRY_raid_succeeded
+  - set_country_flag = GRY_raid_succeeded
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Loot and Plunder"
+  - Grants Idea: "Rifle Surplus"
+    Description: "With an excess supply of rifles, we've learned a few tricks about how best to make more."
+  - triggers: gryphianhost.134
+  - triggers: gryphianhost.139
+
+Option B: "The Raid fails!"
+  - add_political_power = -20
+  - add_stability = -0.02
+  - set_country_flag = GRY_raid_failed
+  - triggers: gryphianhost.139
+  - triggers: gryphianhost.135
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.134 [triggered by gryphianhost.102]
+--------------------------------------------------------------------------------
+Title: "The Darts Of Fate"
+Description: "Alas! While being carried by his soldiers during a celebration after their recent raid, Hetman Bulba was shot by a Communist sharpshooter! A dozen Cossacks immediately apprehended the villain and tore him to shreds on the spot, unable to contain their sheer fury, but the damage has been done. The Hetman died instantly, the musket-ball passing cleanly through his brain. His death has killed the normally-joyful mood of victorious warriors, and the raiding party has borne his body home in the old custom, carried on the shoulders of his most devoted warriors. Hetman Bulba led us for over forty years, and he was highly-regarded by all. Worse, he died without leaving a clear heir, meaning that the election of the next Hetman is bound to be fraught with turmoil."
+
+Option A: "Today we mourn, tomorrow we shall begin anew."
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.139 [triggered by gryphianhost.134]
+--------------------------------------------------------------------------------
+Title: "The Cossacks Attack"
+Description: "[Root.raideventoutcome]"
+
+Option A: "Damn the Cossacks!"
+  - add_timed_idea
+  - Grants Idea: "Raided By The Gryphian Host"
+    Description: "Vicious Cossack raiders are plundering us!"
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.135 [triggered by gryphianhost.139]
+--------------------------------------------------------------------------------
+Title: "The Darts Of Fate"
+Description: "Alas! While comforting some of the wounded warriors of his band, despondent after their failed raid, Hetman Bulba was shot by a Communist sharpshooter! A dozen Cossacks immediately apprehended the villain and tore him to shreds on the spot, unable to contain their sheer fury, but the damage has been done. The Hetman died instantly, the musket-ball passing cleanly through his brain. His death has been the last and greatest tragedy on this failed excursion, and the raiding party has borne his body home in the old custom, carried on the shoulders of his most devoted warriors. Hetman Bulba led us for over forty years, and he was highly-regarded by all. However, without the funding that was intended to come from this raid, it is doubtful whether the country will be able to prevent itself from devolving into anarchy and turmoil. Hetman Bulba was the last thread holding together this fractured society, and now that thread has snapped. Anarchy is loose, and the most organised and violent party will win the day."
+
+Option A: "Today we mourn, tomorrow we shall begin anew."

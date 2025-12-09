@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: purge
+================================================================================
+Name: "Party Cleansing!"
+Description: "We will not allow division into the party! If the current state of affairs continues, the country will become a slave of imperialist powers around."
+
+Prerequisites: (vasya_2 OR polya_2)
+Cost: 5 days
+
+Effects:
+  - triggers: stalliongrad.21
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.21
+--------------------------------------------------------------------------------
+Title: "Vasiliy's Frame of Mind"
+Description: "A summit took place in the Supreme Soviet today and, after hours of debates, the party members chose to support Vasiliy's candidacy on the post of General Secretary. The decision was made based on the votes of the soviet representatives. However, Altidiya and her supporters, such as General Ponyarchuk, refused to give way and step back from the high seat. According to the codex of the party, if, by the end of a debate, where the problem was resolved by a vote, if a member that shows disrespect for the opinion of majority and continues to pursue their own interest, they shall be expelled from the party. It is time for us to act!"
+
+Option A: "Da!"
+  - add_political_power = 100
+  - remove_ideas = propaganda
+  - set_country_flag = vasya_government
+  - triggers: stalliongrad.26
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.26 [triggered by stalliongrad.21]
+--------------------------------------------------------------------------------
+Title: "Wheatin's Crew"
+Description: "Altidiya's supporters have been expelled from the party and their occupations cleared. The elements Altidiya was about to bring into power were very suspicious. We can with confidence say that we've prevented counter-revolution and collapse of the Stalliongradian state. General Ponyarchuk, Kors Relux, Ivan, and Dark Wing are no longer a threat to us. All the old leaders remain in their posts, however, and are ready to continue their work on the path of reaching communism in Stalliongrad."
+
+Option A: "Well deserved."
+  - retire_country_leader

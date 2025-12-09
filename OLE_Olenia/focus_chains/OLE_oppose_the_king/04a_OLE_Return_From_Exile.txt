@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: OLE_Return_From_Exile
+================================================================================
+Name: "Velvet's Return"
+Description: ""Johan has had plenty of time playing King. Everydeer, I have returned! Follow me, if you wish to live in a free Olenia!""
+
+Prerequisites: OLE_Strike_At_The_Kings_Deer AND OLE_Align_The_Seers
+Cost: 6 days
+
+Effects:
+  - add_political_power = -100
+  - triggers: olenia.500
+
+--------------------------------------------------------------------------------
+EVENT: olenia.500
+--------------------------------------------------------------------------------
+Title: "Princess Velvet returns to Olenia"
+Description: "Princess Velvet crossed the River Sakara this morning along with a procession of cheering supporters. Police were reluctant to intervene and arrest the Princess.
+Meanwhile, a coalition of Velvet's supporters, including the military and police, presented a ultimatum to King Johan. He has 24 hours to abdicate or he will be arrested."
+
+Option A: "Now we wait for [Root.GetLeader]'s response."
+  - triggers: olenia.501
+  - triggers: olenia.502
+
+--------------------------------------------------------------------------------
+EVENT: olenia.501 [triggered by olenia.500]
+--------------------------------------------------------------------------------
+Title: "King Johan abdicates!"
+Description: "Under the mounting pressure, King Johan officially abdicated this morning. Velvet, now Queen of Olenia, met with him briefly in the Hjortland Palace before he was placed under house arrest at his former residence."
+
+Option A: "The rightful ruler returns!"
+  - add_political_power = 100
+  - remove_ideas = OLE_the_true_queen_idea
+  - set_country_flag = OLE_civil_war_avoided
+  - clr_country_flag = OLE_waiting_on_johan
+
+--------------------------------------------------------------------------------
+EVENT: olenia.502 [triggered by olenia.501]
+--------------------------------------------------------------------------------
+Title: "King Johan refuses to abdicate!"
+Description: "In the night, King Johan snuck past the police surrounding Hjortland Palace and escaped by air. He later appeared on national radio denouncing Princess Velvet and calling all supporters to take up arms against the rightful queen."
+
+Option A: "It's war, then."
+  - add_ideas = OLE_civil_war_idea
+  - clr_country_flag = OLE_waiting_on_johan
+  - start_civil_war
+  - Grants Idea: "Civil War"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.103 [triggered by olenia.502]
+--------------------------------------------------------------------------------
+Title: "Civil War in Olenia"
+Description (variant 1): "[This.GetNewspaperHeader]Yesterday morning, an ultimatum was presented to King Johan of Olenia. He is to abdicate the throne to Princess Velvet within 24 hours, or face arrest. Late last night, with the assistance of officers still loyal to him, King Johan fled the capital by airplane and has appeared on radio denouncing Princess Velvet and calling all loyal to his rule to take up arms against Velvet.\n\nThis morning, the Olenian high court declared King Johan's reign illegal and officially transferred the crown to Queen Velvet. The Queen has now taken residence in the Hjortland Palace and has met with senior government and military officials to discuss their next move.\n\nWith neither side willing to stand down, a state of civil war now exists in Olenia."
+Description (variant 2): "[This.GetNewspaperHeader]Yesterday morning, royalist supporters stormed the Olenian parliament with the goal of pushing through a bill that would restore the monarchy under Queen Velvet. Fierce firefights broke out all over the city, falling under royalist control by nightfall.\n\nAcross the nation, royalists, liberals and harmonists took up arms to free themselves from communist oppression. [old_olenia.GetLeader] took to national radio and called for the nation to fight back against the 'capitalist' coup.\n\nWith neither side willing to stand down, a state of war now exists in Olenia."
+Description (variant 3): "[This.GetNewspaperHeader]Yesterday morning, a sudden protest by young Olenian stags and does turned violent as the government unleashed a deadly crackdown. The protesters were demanding a restoration of their freedoms and the return of the exiled Princess Velvet to the throne. The fighting quickly spread across the country, as those opposed to [old_olenia.GetLeader]'s cruelty took up arms in the name of freedom, while [old_olenia.GetRulingParty]'s supporters prepared themselves to fight the 'heretics'.\n\nWith no sign of a peaceful resolution, a civil war threatens to tear Olenia apart.."
+Description (variant 4): "[This.GetNewspaperHeader]Yesterday morning, supporters of Queen Velvet stormed the Olenian capital with an aim to restore the monarchy under Queen Velvet. A fierce firefight broke out throughout the city and by nightfall it was under royalist control.\n\nAcross the nation, royalists, liberals and harmonists took up arms to free themselves from [old_olenia.GetLeader]'s oppression. [old_olenia.GetLeader] took to national radio and called for the nation to fight back against the coup.\n\nWith neither side willing to stand down, a state of war now exists in Olenia."
+
+Option A: "Interesting."
+
+Option B: "We shall win!"
+
+Option C: "Let us hope that Velvet succeeds."

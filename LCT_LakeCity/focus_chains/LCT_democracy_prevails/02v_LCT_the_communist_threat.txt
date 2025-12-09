@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: LCT_the_communist_threat
+================================================================================
+Name: "The Red Talons"
+Description: "To our south, the Red Talons of revolution rise, preparing to strike against the River Coalition and bring about an end to our harmonic way of life. We must find like-minded regimes and unify into a single cohesive alliance to protect ourselves from these aggressors."
+
+Prerequisites: LCT_commit_to_freedom
+Cost: 5 days
+
+Effects:
+  - add_ideas = LCT_anti_commie_pact
+  - Grants Idea: "Anti-Communist Pact"
+    Description: "Our nation stands united with other anti-communist regimes of Eastern Griffonia, prepared to defend of our lands from the so called Prywhenian Liberation Army. If one of our members are attacked it will trigger a defensive war which will bring in the combined might of our alliance. At which point we can stamp out the embers of revolution with ease."
+  - triggers: lakecity.80
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.80
+--------------------------------------------------------------------------------
+Title: "The Anti-Communist Pact"
+Description: "Today, emissaries from the equine republic of Lake City came to us with a proposition to create an Anti-Communist pact. The objective of this treaty would be to counter the aggression of the Prywhenian Liberation Army and act as a defensive accord protecting us from invasion, interference, and revolution."
+
+Option A: "We accept!"
+  - add_ideas = LCT_anti_commie_pact
+  - set_country_flag = LCT_anti_comintern_member
+  - Grants Idea: "Anti-Communist Pact"
+    Description: "Our nation stands united with other anti-communist regimes of Eastern Griffonia, prepared to defend of our lands from the so called Prywhenian Liberation Army. If one of our members are attacked it will trigger a defensive war which will bring in the combined might of our alliance. At which point we can stamp out the embers of revolution with ease."
+
+Option B: "We'll rather work with communist then ponies!"

@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: CHN_post_war_3_b
+================================================================================
+Name: "Victor's Justice"
+Description: "As we have won, it is our luxury to decide what to do with the Equestrian military high command, those monsters responsible for so many war crimes. So what if they haven't done exactly what we accuse them of? Their resistance cost the lives of millions of soldiers, and they will pay. A War Conduct Tribunal will be held, ensuring swift and severe justice."
+
+Prerequisites: CHN_post_war_3
+Cost: 3 days
+
+Effects:
+  - add_war_support = 0.05
+  - triggers: changelings_paxchrysalia.40
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.40
+--------------------------------------------------------------------------------
+Title: "The First Convention of the War Conduct Tribunal"
+Description: "[This.GetNewspaperHeader]Today marks the end of the changeling War Conduct Tribunal pursued against the Equestrian High Command and the leading figures of the pony nation for their actions in the Great War. Over the course of several months, various high-ranking generals and political officials were brought before the tribunal and accused of a seemingly endless list of war crimes and unthinkable inequine acts committed under their orders on the front lines. None of the accused ponies were given lawyers to defend themselves with, as no respectable changeling or pony could bear the thought of defending these reprehensible individuals, and many vehemently denied their crimes and called the tribunal nothing more than an obvious farce. Their arguments were ignored, however, and most of the Equestrian High Command was sentenced to death or decades of forced labour to pay for their crimes."
+
+Option A: "The Queen's justice will be done."
+  - add_political_power = 70
+  - triggers: changelings_paxchrysalia.41
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.41 [triggered by changelings_paxchrysalia.40]
+--------------------------------------------------------------------------------
+Title: "The Cart Before the Ponies"
+Description: ""[CHN_GetJachsRank]?"
+
+[CHN_GetJachsRank] Jachs looked up from his desk as [CHN_GetAlcippeRank] Alcippe poked her head into his office. "Come in, Alcippe," he said, gesturing for her to sit in the chair across from his desk, and the [CHN_GetAlcippeRank] complied without hesitation. "What is it? Hopefully nothing from Vesalipolis."
+
+"For once, no," she said, putting a binder on the desk. Jachs pulled it closer as she explained. "As things start returning to normal, it's time to start organizing a local governing body here in Canterlot and the territory we're administering. After all, we're both military changelings, not political beasts, and I don't think you'd be interested in running the day to day affairs of the regional government."
+
+"I do plenty of that already," Jachs said, pulling the binder closer and flipping through it. There were numerous changelings in the first dossiers, all notable or rising politicians back in the Hives, many with former or ongoing military careers. Then he noticed the pictures on the dossiers behind them. "Ponies?" he asked, turning a wary eye toward his [CHN_GetAlcippeRank]. "Are you sure about that? I'm not sure we're ready to turn over the reins just yet."
+
+"The sooner we can pull off an effective transition of power, the better," Alcippe countered. "The ponies will be more compliant if they see other ponies governing them, not us. It would also help us out if they're able to serve as an intermediary between the Heer and the civilians to make sure everybody's needs are taken care of in the end. The more we cooperate, the better.""
+
+Option A: "Sure, this sounds like an excellent idea."
+  - add_political_power = -70
+  - set_country_flag = CHN_event_41_chose_compliance_flag
+
+Option B: "We can't trust the ponies, [CHN_GetAlcippeRank]. Not yet."

@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: CTH_the_batfag_alliance
+================================================================================
+Name: "Reach Out To Chiropterra"
+Description: "In light of the present situation, we will need all the allies we can get for our coming war against the Hippogriffs. The bats have strategic reasons to be hostile towards Hippogriffia, so it is only logical that we should try to make friends. After all, our odds of victory are much better together than apart."
+
+Prerequisites: CTH_denounce_the_mandate
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.20
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.20
+--------------------------------------------------------------------------------
+Title: "Colthage Proposes An Alliance"
+Description: "Colthaginian relations with the Hippogriffs have greatly soured in recent years, and it is no secret that armed conflict between the two of them is lurking on the horizon. In light of this, [From.GetLeader] asks for our cooperation in the creation of an Anti-Hippogriff alliance: a formal pact to act together if either of us enters into a state of war with Hippogriffia.
+
+This is our chance to ensure that we have a strong nation on our side in the case of our own war, although some ponies question exactly how reliable of an ally Colthage would be."
+
+Option A: "We must stand together!"
+  - triggers: colthage_other.21
+
+Option B: "I don't think they're trustworthy..."
+  - triggers: colthage_other.22
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.21 [triggered by colthage_other.20]
+--------------------------------------------------------------------------------
+Title: "Formation Of The Anti-Aris Axis"
+Description: "Our envoys return bearing good news: Chiropterra has wisely decided to accept our offer of an alliance, and so the Anti-Aris Axis is born. Their cooperation will no doubt prove invaluable in our coming conflict against the Hippogriffs, meaning victory is now easily within our reach. As part of this agreement, the Zarantian state of Zinder will be entrusted to us for strategic reasons, so we can have an extended border with Hippogriffia."
+
+Option A: "A toast to our new Chiropterran friends!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.22 [triggered by colthage_other.21]
+--------------------------------------------------------------------------------
+Title: "Chiropterra Rejects The Proposal"
+Description: "Our envoys return bearing grim news: Chiropterra has foolishly rejected our offer of an alliance, dealing a deathblow to the dream of an Anti-Aris Axis. Having failed to secure the cooperation of the bats, we are now forced to face down the Hippogriffian menace all by ourselves: a truly daunting prospect, but our only option remaining. It will require the total dedication of every citizen if we are to have any chance of victory in the conflict ahead, but we are left with no alternative."
+
+Option A: "Dark days are ahead."
+  - add_political_power = -50
+  - set_country_flag = CTH_BAT_rejected

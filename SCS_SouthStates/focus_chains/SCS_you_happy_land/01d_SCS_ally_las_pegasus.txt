@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: SCS_ally_las_pegasus
+================================================================================
+Name: "Approach Las Pegasus"
+Description: "Las Pegasus went rogue in more ways than one. It's a nearly lawless place where money talks louder than anything or anyone else. What it lacks in other areas it makes up for in raw wealth and mercantile know-how."
+
+Prerequisites: SCS_extend_the_confederacy
+Cost: 5 days
+
+Effects:
+  - triggers: scs.26
+
+--------------------------------------------------------------------------------
+EVENT: scs.26
+--------------------------------------------------------------------------------
+Title: "Join The Confederacy?"
+Description: "The Confederacy, as it becomes less of a wild idea and more of a concrete reality, is forging its own path. No more will ponies have only the options of Princesses or Communism! Today a delegation from [From.GetNameDef] arrived at the capital and is offering an escape from both into a system of mutual cooperation. At least, that's the party line, whoever is in charge these days. The reality is that the confederates are pragmatic enough to realize that eventually their little party is going to have to find allies to be viable. Don't mind the name, they say with charm and a lovely, sugared drawl. The confederacy ain't just about being a southern pony, after all!\n\nTheir resources are valuable, and their money is good. But will that be enough?"
+
+Option A: "Join!"
+  - triggers: scs.27
+
+Option B: "It's not to be."
+  - triggers: scs.28
+
+--------------------------------------------------------------------------------
+EVENT: scs.27 [triggered by scs.26]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Signs The Articles Of Confederation"
+Description: "While any ideas about others joining the confederacy were vague at best, there are ways in the constitution for it to happen. These new states join as full partners, complete with their own elected governors and state legislature. With the signing of the Articles today, the Confederacy has increased its territory and number of requisite states. There may be some fluctuation in the size of the new state or states, but all that is in the hooves of the Senate. Today, we celebrate the growing of our fraternal bond."
+
+Option A: "The Confederation Grows!"
+
+--------------------------------------------------------------------------------
+EVENT: scs.28 [triggered by scs.27]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects Us"
+Description: "The Confederation differs from others in that it seeks to grow when it can by peaceful measures--it does not conquer as much as it invites. At least, that is the line that Confederates dance out when the time comes.\n\nWe have been rebuffed, and the new states we wished to acquire are now beyond our grasp. While some senators grumble angrily about the possibility of conflict, all know that their future relationship with the state in question is murky at best."
+
+Option A: "A sad day."
+
+Option B: "A sad day."
+  - create_wargoal

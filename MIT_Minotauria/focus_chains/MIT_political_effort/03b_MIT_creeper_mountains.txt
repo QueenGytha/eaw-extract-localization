@@ -1,0 +1,176 @@
+================================================================================
+FOCUS: MIT_creeper_mountains
+================================================================================
+Name: "Negotiate For Our Lands"
+Description: "Now that the Imperialist oppressors have been disposed of it's time to secure the rest of our states which were lost during our subjugation. We shall open negotiations with whoever controls them now, and show the world how peace loving we are by taking back our lands without firing a shot. If they do not accept then we shall still show the world our resolve."
+
+Prerequisites: MIT_historic_claims
+Cost: 8 days
+
+Effects:
+  - triggers: asterion.37
+  - triggers: asterion.37
+
+--------------------------------------------------------------------------------
+EVENT: asterion.37
+--------------------------------------------------------------------------------
+Title: "An Envoy From Asterion"
+Description: "A diplomatic envoy from Asterion has arrived requesting the relinquishing of territories that they claim belong to them, as they consider them vital to reuniting their nation and restoring its former glory. We could easily hand it over and avoid their ire, but the lands contain wealth that could be better for us to hold onto."
+
+Option A: "Sure, they can have that worthless land."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: asterion.38
+
+Option B: "Those lands belong to us alone!"
+  - add_political_power = 50
+  - triggers: asterion.39
+
+Option C: "We can give them... for a price."
+  - triggers: asterion.40
+
+--------------------------------------------------------------------------------
+EVENT: asterion.38 [triggered by asterion.37]
+--------------------------------------------------------------------------------
+Title: "Our Lands Returned To Us"
+Description: "Great news! We have had our claimed land returned to us in full! Maybe diplomacy can work after all."
+
+Option A: "All of our lands have been reclaimed!"
+  - add_political_power = 100
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: asterion.39 [triggered by asterion.38]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Cede Our Lands"
+Description: "Lamentable news! [From.GetNameDef] has refused the return of our lands to us. Though this is no matter, as we are prepared to fight them for what is rightfully ours."
+
+Option A: "When the quill fails, draw the sword."
+  - add_war_support = 0.05
+  - set_country_flag = MIT_negotiations_failed
+
+--------------------------------------------------------------------------------
+EVENT: asterion.40 [triggered by asterion.39]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Payment"
+Description: "An interesting reply has been received from [From.GetNameDef] in response to our request for our land. They said they would sell it to us. While this is not completely unheard of, it is a bit unorthodox, and many within our government are hesitant to trust the infamously greedy Griffons."
+
+Option A: "Typical griffon greed. Fine, we will pay."
+  - add_political_power = -50
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.41
+
+Option B: "We have no silver to give, only cold steel."
+  - set_country_flag = MIT_negotiations_failed
+  - triggers: asterion.42
+
+--------------------------------------------------------------------------------
+EVENT: asterion.41 [triggered by asterion.40]
+--------------------------------------------------------------------------------
+Title: "Asterion Agrees To Pay"
+Description: "We have received the payment we requested from the Minotaurs in exchange for their land. We could honor our deal and turn over the mountains... but of course, we could also not do that."
+
+Option A: "Excellent, they can have their lands."
+  - add_political_power = 50
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.38
+
+Option B: "Those minotaurs are so naïve and trusting..."
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.39
+
+--------------------------------------------------------------------------------
+EVENT: asterion.42 [triggered by asterion.41]
+--------------------------------------------------------------------------------
+Title: "Asterion Refuses To Pay"
+Description: "In response to our offer to sell the land to Asterion, we have received only angry words and a few broken tables. Asterion marches to war against us."
+
+Option A: "Welp, it was worth a try."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: asterion.37
+--------------------------------------------------------------------------------
+Title: "An Envoy From Asterion"
+Description: "A diplomatic envoy from Asterion has arrived requesting the relinquishing of territories that they claim belong to them, as they consider them vital to reuniting their nation and restoring its former glory. We could easily hand it over and avoid their ire, but the lands contain wealth that could be better for us to hold onto."
+
+Option A: "Sure, they can have that worthless land."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: asterion.38
+
+Option B: "Those lands belong to us alone!"
+  - add_political_power = 50
+  - triggers: asterion.39
+
+Option C: "We can give them... for a price."
+  - triggers: asterion.40
+
+--------------------------------------------------------------------------------
+EVENT: asterion.38 [triggered by asterion.37]
+--------------------------------------------------------------------------------
+Title: "Our Lands Returned To Us"
+Description: "Great news! We have had our claimed land returned to us in full! Maybe diplomacy can work after all."
+
+Option A: "All of our lands have been reclaimed!"
+  - add_political_power = 100
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: asterion.39 [triggered by asterion.38]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Cede Our Lands"
+Description: "Lamentable news! [From.GetNameDef] has refused the return of our lands to us. Though this is no matter, as we are prepared to fight them for what is rightfully ours."
+
+Option A: "When the quill fails, draw the sword."
+  - add_war_support = 0.05
+  - set_country_flag = MIT_negotiations_failed
+
+--------------------------------------------------------------------------------
+EVENT: asterion.40 [triggered by asterion.39]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Payment"
+Description: "An interesting reply has been received from [From.GetNameDef] in response to our request for our land. They said they would sell it to us. While this is not completely unheard of, it is a bit unorthodox, and many within our government are hesitant to trust the infamously greedy Griffons."
+
+Option A: "Typical griffon greed. Fine, we will pay."
+  - add_political_power = -50
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.41
+
+Option B: "We have no silver to give, only cold steel."
+  - set_country_flag = MIT_negotiations_failed
+  - triggers: asterion.42
+
+--------------------------------------------------------------------------------
+EVENT: asterion.41 [triggered by asterion.40]
+--------------------------------------------------------------------------------
+Title: "Asterion Agrees To Pay"
+Description: "We have received the payment we requested from the Minotaurs in exchange for their land. We could honor our deal and turn over the mountains... but of course, we could also not do that."
+
+Option A: "Excellent, they can have their lands."
+  - add_political_power = 50
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.38
+
+Option B: "Those minotaurs are so naïve and trusting..."
+  - add_timed_idea
+  - Grants Idea: "Payment For Creeper Mountains"
+  - triggers: asterion.39
+
+--------------------------------------------------------------------------------
+EVENT: asterion.42 [triggered by asterion.41]
+--------------------------------------------------------------------------------
+Title: "Asterion Refuses To Pay"
+Description: "In response to our offer to sell the land to Asterion, we have received only angry words and a few broken tables. Asterion marches to war against us."
+
+Option A: "Welp, it was worth a try."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_war_support = 0.05

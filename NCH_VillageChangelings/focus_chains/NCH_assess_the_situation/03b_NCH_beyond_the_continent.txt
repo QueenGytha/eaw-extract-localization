@@ -1,0 +1,63 @@
+================================================================================
+FOCUS: NCH_beyond_the_continent
+================================================================================
+Name: "Beyond the Continent?"
+Description: "Much as we have come to know the griffons and ponies of the continent, there are rumours of another continent where the true world powers reside. We could mount an expedition to this continent instead."
+
+Prerequisites: NCH_meet_with_the_outsiders
+Cost: 5 days
+
+Effects:
+  - triggers: greneclyf.23
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.23
+--------------------------------------------------------------------------------
+Title: "The Second Expedition"
+Description: "With the success of our first expedition, we shall launch a second trade mission in the hopes of gathering new contacts, new friends, and better trade."
+
+Option A: "Onwards to Equestria!"
+  - triggers: greneclyf.106
+
+Option B: "Let us rekindle with our kind!"
+  - triggers: greneclyf.107
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.106 [triggered by greneclyf.23]
+--------------------------------------------------------------------------------
+Title: "Trade with Greneclyf"
+Description: "Changelings from Greneclyf have come to our shores. They ask us for mutually beneficial trade. How should we respond?"
+
+Option A: "Sure."
+  - set_country_flag = NCH_EQS_trade_accepted_flag
+
+Option B: "We don't deal with changelings."
+  - set_country_flag = NCH_EQS_denied_us_flag
+  - triggers: greneclyf.108
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.108 [triggered by greneclyf.106]
+--------------------------------------------------------------------------------
+Title: "Continental Trade"
+Description: "Our trade with the continent was rejected. Perhaps trying another nation will bare fruit?"
+
+Option A: "The Equestrians will accept!"
+  - triggers: greneclyf.106
+
+Option B: "Our kind will understand us."
+  - triggers: greneclyf.107
+
+Option C: "There is nobody left to ask..."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.107 [triggered by greneclyf.108]
+--------------------------------------------------------------------------------
+Title: "Trade with Greneclyf"
+Description: "Changelings from Greneclyf have come to our shores. They ask us for mutually beneficial trade. How should we respond?"
+
+Option A: "Sure."
+  - set_country_flag = NCH_CHN_trade_accepted_flag
+
+Option B: "Begone!"
+  - set_country_flag = NCH_CHN_denied_us_flag
+  - triggers: greneclyf.108

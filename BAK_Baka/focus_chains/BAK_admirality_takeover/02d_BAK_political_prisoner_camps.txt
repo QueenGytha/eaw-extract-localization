@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: BAK_political_prisoner_camps
+================================================================================
+Name: "The Vocational Education and Training Program"
+Description: "The violent dissidents living under our regime are still Bakarans at heart, and while their leadership will surely meet their judgment day, the common pony has really done nothing wrong except be brainwashed by subversive ideologies. In this way, we shall create centres for reeducation of arrested enemies where they can do their service to the state and relearn what a good government is."
+
+Prerequisites: BAK_naval_intelligence
+Cost: 7 days
+
+Effects:
+  - add_manpower = -10000
+  - add_ideas = BAK_political_prisoner_camps_idea
+  - Grants Idea: "Vocational Education and Training Programme"
+    Description: "The Vocational Education and Training Programme comprises a series of prison labour camps located in secluded locations throughout Bakara, completely isolated from the outside world. There, political prisoners are re-educated and forced to perform dangerous mining work."
+  - triggers: bakara.51
+
+--------------------------------------------------------------------------------
+EVENT: bakara.51
+--------------------------------------------------------------------------------
+Title: "The Leak"
+Description: "In the pages of this morning's Bakaranske novice newspaper, there is a bombshell report detailing conditions inside the Vocational Education and Training Programme camp located in Coltovac Gornji. The report asserts that the camp is a forced labour centre containing thousands of political prisoners forced to work in dangerous mines and endure brutal punishments during the re-education process. Their source alleges to be a whistleblowing government official whose conscience called on them to speak out.
+
+The report reveals that mares and stallions in the camp face inadequate food, beatings, inadequate medical care, and unhygienic living conditions. Many fall ill while in prison, and a large number die in custody or soon after release. Authorities are working hard to suppress knowledge of the leak, although many ponies are not surprised upon hearing of it, having harboured such suspicions about the programme since its inception."
+
+Option A: "Meh, not as if anypony will care."
+  - add_political_power = -30
+  - add_stability = -0.03

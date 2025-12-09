@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: prepare_for_war
+================================================================================
+Name: "Final War Preparations"
+Description: "The time to take our place at the top of the world is almost upon us. Therefore we need to finish last minute preparations for the invasion; roads, airbases and fortifications must be constructed quickly. We will also stockpile a tremendous amount of supplies for the coming operation and begin large-scale military exercises on the border."
+
+Prerequisites: prepare_for_war3 AND prepare_for_war2
+Cost: 10 days
+
+Effects:
+  - add_war_support = 0.2
+  - add_manpower = 150000
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Plan "Alicorn Sunset""
+  - Grants Idea: "Plan "Alicorn Sunset""
+  - triggers: news.17
+
+--------------------------------------------------------------------------------
+EVENT: news.17
+--------------------------------------------------------------------------------
+Title: "Romania Rejects German Arbitration"
+Description: "[This.GetNewspaperHeader]Negotiations between [HUN.GetNameDef] and [ROM.GetNameDef] regarding a territorial dispute have broken down at Vienna. 
+
+[GER.GetNameDef] acted as arbiter, but when they decided to return Northern Transylvania to [HUN.GetNameDef], [ROM.GetNameDef] rejected the decision. The Romanian government promptly ordered their delegation to return to Bucharest. 
+
+It would appear that [GER.GetNameDef] does not yet wield the diplomatic influence they imagined they did."
+
+Option A: "Interesting..."
+  - add_war_support = 0.15
+
+Option B: "The Romanians have embarrassed us..."

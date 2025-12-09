@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: nuke_dropped.101
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: nuke_dropped.101
+--------------------------------------------------------------------------------
+Title: "Atomic Bombing of Griffonstone"
+Description: "[This.GetNewspaperHeader]Today, the world is in shock over the atomic bombing of Griffonstone. Despite the brutalities of modern warfare, many had expected the city of Griffonstone to be spared from any destruction due to the cultural and religious significance of the city. But for whatever reason [From.Owner.GetNameDef] disregarded these concerns and has launched a nuclear attack on Griffonstone.
+
+What remains of the sacred tree is rapidly burning away and soon the only thing that remains will be the mountain. The nuclear attack has been subject to extensive international outrage and there are even those within the [From.Owner.GetAdjective] government that have criticised the attack. Many have called the nuclear strike a "vile" act and have urged their governments to take action against [From.Owner.GetNameDef]. The nuclear bombing of Griffonstone is a black mark on [From.Owner.GetNameDef] that has stained its reputation."
+
+Option A: "A tragic loss."
+
+Option B: "Monsters..."
+  - add_ideas = BOI_rage_on_griffonstone_nuker
+  - Grants Idea: "Avenge Griffonstone"
+    Description: "Our enemies have incinerated Griffonstone in a nuclear bombardment! Perhaps the enemy thought this would break the will of the our people but the opposite has happened. Our people are angry and wish to strike back with fury at the enemy. In addition the international community is in support of us, ready to send us equipment and volunteers and cutting their ties with our enemy. The enemy will face vengeance."
+
+Option C: "We swear it was strategically justified."
+  - add_political_power = -150
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - add_ideas = BOI_rage_on_griffonstone_nuker
+  - set_country_flag = nuked_griffonstone
+  - Grants Idea: "Avenge Griffonstone"
+    Description: "Our enemies have incinerated Griffonstone in a nuclear bombardment! Perhaps the enemy thought this would break the will of the our people but the opposite has happened. Our people are angry and wish to strike back with fury at the enemy. In addition the international community is in support of us, ready to send us equipment and volunteers and cutting their ties with our enemy. The enemy will face vengeance."
+
+Option D: "We promise, what happened in Griffonstone will not be the last."
+  - add_political_power = 150
+  - add_stability = 0.10
+  - add_war_support = 0.10
+  - add_ideas = BOI_rage_on_griffonstone_nuker
+  - set_country_flag = nuked_griffonstone
+  - Grants Idea: "Avenge Griffonstone"
+    Description: "Our enemies have incinerated Griffonstone in a nuclear bombardment! Perhaps the enemy thought this would break the will of the our people but the opposite has happened. Our people are angry and wish to strike back with fury at the enemy. In addition the international community is in support of us, ready to send us equipment and volunteers and cutting their ties with our enemy. The enemy will face vengeance."

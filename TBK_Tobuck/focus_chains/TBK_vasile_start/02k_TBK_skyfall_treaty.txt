@@ -1,0 +1,70 @@
+================================================================================
+FOCUS: TBK_skyfall_treaty
+================================================================================
+Name: "Deal Between Griffs"
+Description: "Vasile is a griffon and, though skyfall is relatively tolerant of other races, his word can go for extra when it matters most; not least for the many important connections that he's made there. With a little luck, the President can make good use of his repute to strike some profitable deals in all the right places."
+
+Prerequisites: TBK_criminal_ministry
+Cost: 7 days
+
+Effects:
+  - add_ideas = TBK_skyfall_tobuck_trade
+  - add_ideas = TBK_skyfall_tobuck_trade
+  - Grants Idea: "Tobuck-Skyfall Trade"
+    Description: "Skyfall is, without question, the single best place to go if you wish to make a whole lot of money through potentially unsavoury means. Vasile cel Tradat understands this better than anyone else and has ensured that his great vision for the future of Tobuck rests easy in its finances and trade partners. Just don't ask where the money comes from, or you might be receiving some unexpected guests soon enough."
+  - triggers: tobuck_vasile.43
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.43
+--------------------------------------------------------------------------------
+Title: "Letter And Bottle From Tobuck"
+Description: "If there's one thing that the world seemed to recognise about [TRD.GetNameDef], it was the nation's expertise in all things profitable. That recognition must have been the main reason behind the recent arrival of a letter originally sent from a rump state on the North Zebrican coast.
+
+As soon as [TRD.GetLeader] read the opening lines of the letter, it was clear that the creature who had written it was very intelligent; or at least well versed in the art of careful diplomacy. The note - and the wine it had been sent with - was an invitation to a business partnership between [TRD.GetNameDef] and [TBK.GetNameDef].
+
+This 'Vasile cel Tradat' character was a talented wordsmith, having strung together this offer in a way that sounded particularly enticing and making sure to reiterate a policy of exclusivity of this agreement between our nation and theirs. His republic was a relatively new political entity, but one that was developing rapidly and apparently sought to become a 'Zebrican [TRD.GetName]' of sorts which was an enticing prospect.
+
+On the one claw, such a proposal could potentially damage our economic influence in Zebrica; but on the other a deal for mutually beneficial business was enticing in its own right. What should the response from [TRD.GetLeader] be?"
+
+Option A: "Uncork the bottle and agree!"
+  - add_ideas = TBK_skyfall_tobuck_trade
+  - add_ideas = TBK_skyfall_tobuck_trade
+  - Grants Idea: "Tobuck-Skyfall Trade"
+    Description: "Skyfall is, without question, the single best place to go if you wish to make a whole lot of money through potentially unsavoury means. Vasile cel Tradat understands this better than anyone else and has ensured that his great vision for the future of Tobuck rests easy in its finances and trade partners. Just don't ask where the money comes from, or you might be receiving some unexpected guests soon enough."
+  - triggers: tobuck_vasile.44
+
+Option B: "Burn the letter and think nothing more of it."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: tobuck_vasile.45
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.44 [triggered by tobuck_vasile.43]
+--------------------------------------------------------------------------------
+Title: "Skyfall Accepts"
+Description: "Marvellous news has reached the President today! It seems that despite our incredibly frosty relations, [TRD.GetNameDef] has accepted our proposal and has already prepared the necessary paperwork to put everything in order.
+
+The response came as a surprise to many, given that [TBK.GetNameDef] hasn't the best of international prestiges; but what matters is that we've done it. Needless to say, Vasile has made an address to the nation in an effort to encourage international economic cooperation. Whatever the public may think of this newfound friendship, the average creature is at the very least interested in the potential economic benefits that this deal will provide for them.
+
+Upon returning to the capitol building, Vasile additionally decided that he would host a small dinner party for the administration which is understood to have been a pleasant affair. With any luck, he'll be hosting another with [TRD.GetLeader] some time soon."
+
+Option A: "This deserves a smoke!"
+  - add_ideas = TBK_skyfall_tobuck_trade
+  - Grants Idea: "Tobuck-Skyfall Trade"
+    Description: "Skyfall is, without question, the single best place to go if you wish to make a whole lot of money through potentially unsavoury means. Vasile cel Tradat understands this better than anyone else and has ensured that his great vision for the future of Tobuck rests easy in its finances and trade partners. Just don't ask where the money comes from, or you might be receiving some unexpected guests soon enough."
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.45 [triggered by tobuck_vasile.44]
+--------------------------------------------------------------------------------
+Title: "Skyfall Rejects"
+Description: "How could they possibly have declined the proposal? Vasile showed the utmost respect to the integrity of [TRD.GetNameDef], its politicians and their great nation!
+
+"Those imbeciles, they've doomed themselves! Left us both poorer over their simple arrogance and blatant continental favouritism!" He clamoured, utterly terrifying his secretary who had hardly seen him quite this distressed in the past.
+
+Vasile was not typically an angry griffon, but for once there was more at stake than simple capital. His people and his pride were now at risk because the bumbling buffoons across the ocean couldn't see past their own uppity beaks in order to make a half decent deal!
+
+What he really needed now was something to calm the nerves, that and a moment to collect his thoughts for his cowering secretary. "Ugh... I do apologise for my outburst; it seems I am more passionate about the wellbeing of our republic than even I realised. Fetch me my most expensive box of cigars."
+
+"B-but, sir... Those cost more than I make in a month!" The frightened stallion stammered out."
+
+Option A: ""Good. The price will take my mind off of those morons.""

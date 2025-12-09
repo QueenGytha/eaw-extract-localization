@@ -1,0 +1,74 @@
+================================================================================
+DECISION: EQS_bring_back_VAN
+================================================================================
+Name: "Approach Vanhoover"
+Description: "An independent Vanhoover is in a hopeless strategic position, and their leaders, if they are sane, must know this. Our reintegration of them will surely require little more than sending a demand."
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - equestria.118
+  - civwar.13
+  - equestria.124
+  - equestria.125
+
+--------------------------------------------------------------------------------
+EVENT: equestria.118
+--------------------------------------------------------------------------------
+Title: "Vanhoover Commune"
+Description: "The Vanhoover Commune broke apart from us just several moons ago. The city mayor was unlawfully exiled. The region belongs to Equestria."
+
+Option A: "The hard way works."
+  - create_wargoal
+
+Option B: "We are civilised."
+  - triggers: civwar.13
+
+--------------------------------------------------------------------------------
+EVENT: civwar.13 [triggered by civwar.13]
+--------------------------------------------------------------------------------
+Title: [civwar.13.t - not found]
+Description: [civwar.13.d - not found]
+
+Option A: [civwar.13.b]
+  - triggers: equestria.124
+
+Option B: [civwar.13.a]
+  - triggers: equestria.125
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.124 [triggered by civwar.13]
+--------------------------------------------------------------------------------
+Title: "Vanhoover Commune gives way"
+Description: "After a short conference held on a beautiful shore of Acadia Bay, leaders of Vanhoover Commune decided to put the torch of war away. It is for us decide whether to take full control of Vanhoover or let them be our protectorate state."
+
+Option A: "Let them be for now."
+  - add_political_power = 50
+
+Option B: "You're at home again!"
+  - add_political_power = 50
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.125 [triggered by civwar.13]
+--------------------------------------------------------------------------------
+Title: "Vanhoover Commune does not bend"
+Description: "A conference was held on a beautiful shore of Acadia Bay, despite having public support for reunion, Vanhoover Commune officials refused to reunited with Equestria."
+
+Option A: "Take them down."
+  - create_wargoal
+
+Option B: "Leave them alone."
+  - add_political_power = 400
+

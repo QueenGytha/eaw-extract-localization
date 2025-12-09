@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: CVA_CTH_d4
+================================================================================
+Name: "Demand The Return Of Kar-Alpaka"
+Description: "Kar-Alpaka is a region of Llambet with a majority Zebra population, inhabited by those who call themselves Coltvans. This is enough for a casus belli, but let us give the llamas a chance to give in."
+
+Prerequisites: CVA_CTH_d2
+Cost: 4 days
+
+Effects:
+  - triggers: colthaginian_federation.44
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.44
+--------------------------------------------------------------------------------
+Title: "The Zonician Demand"
+Description: "DISPATCH FROM COLTHAGE CITY:
+--STOP--
+BY THE AUTHORITY OF PREMIER ZARISHAT, WE FORMALLY REQUEST THE HANDOVER OF THE KAR-ALPAKA TERRITORY TO THE ZSSF
+--STOP--
+IF OUR REQUEST IS NOT MET, WE ARE PREPARED TO RETALIATE WITH FORCE
+--STOP--
+IF IT IS MET, WE ASSURE GOOD TREATMENT FOR ALL IN THE REGION, AND WE WILL ENSURE THAT ANY WHO WISH TO LEAVE WILL BE ALLOWED TO
+--STOP--
+THE CHOICE IS YOURS SAPA LLAMA."
+
+Option A: "I guess we have no choice but to accept..."
+  - triggers: colthaginian_federation.45
+
+Option B: "Bring. It. On."
+  - triggers: colthaginian_federation.46
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.45 [triggered by colthaginian_federation.44]
+--------------------------------------------------------------------------------
+Title: "The Return Of Kar-Alpaka"
+Description: "Zarishat and Monzano clinked glasses by the fireplace. Monzano decided to celebrate with a hard scotch, while Zarishat sampled a spiced cider. They were both very relieved they wouldn't need to put up with an invasion into Llambet, as the territory of Kar-Alpaka had been returned to Zonicia without any violence.
+
+All's well that ends well."
+
+Option A: "Wonderful!"
+  - add_political_power = 30
+  - add_stability = 0.03
+  - add_war_support = 0.03
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.46 [triggered by colthaginian_federation.45]
+--------------------------------------------------------------------------------
+Title: "No Deal"
+Description: "Zarishat read over the diplomatic cable again. The Llamas thought they could defy her? Or was this just some act of senseless bravado and pitiful resistance against her growing power?
+
+Either way it didn't really matter. She just had to call up Monzano and Llambet would be off the table in a few weeks. A month tops."
+
+Option A: "Oh well, one more place to conquer."
+  - declare_war_on

@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: MIT_nobility_exile
+================================================================================
+Name: "Exile the Nobility"
+Description: "Our people have been shocked by the horrors of the mainland, and by the contemptible behavior of the so called nobility. However, we can not bring their crimes to a true account, and therefore the best and most politically expedient answer is to exile them. They shall go in peace, and never return."
+
+Prerequisites: MIT_begin_CYA_reintergration
+Cost: 5 days
+
+Effects:
+  - triggers: asterion.12
+
+--------------------------------------------------------------------------------
+EVENT: asterion.12
+--------------------------------------------------------------------------------
+Title: "The Epanapatrismós Edict"
+Description: "Our rightful land is ours once again. But now that the cannons are silent and cries of joy are over, we must deal with what is left. Among the priority issues is the fate of the Cyanolisian nobility. Many have called for radical answers to the fate of the nobility, but in the end, cooler heads prevailed. We knew they couldn't remain but we also understood that the soul of our reunited Asterion would forever be tarnished if we indulged in bloodshed.
+
+After long debates, the Epanapatrismós Edict was enacted. All griffon holders of any nobility titles, their households, and inseparable associates would be repatriated to any griffon-majority land of their choosing. They would be allowed to leave without harm and with their basic necessities. However, all objects of value, assets, and properties would be nationalized. A period of a four days would be given after which they would be forcibly removed from our territory. The edict also includes exceptions for all nobles closely associated to the state apparatus for prosecution and individuals deemed essential for the reconstruction."
+
+Option A: "It is only justice."
+  - add_political_power = 50
+  - add_manpower = -1000
+  - triggers: asterion.44
+
+--------------------------------------------------------------------------------
+EVENT: asterion.44 [triggered by asterion.12]
+--------------------------------------------------------------------------------
+Title: "Exiles From Cyanolisia"
+Description: "Carriages have arrived at our capital today, contained within are former nobles of Cyanolisia, now exiles after the Asterionese invasion. They have made it clear they will be staying here in our nation and so we do not see any reason to not grant them asylum."
+
+Option A: "Great, new rich griffons to deal with..."
+  - add_manpower = 1000

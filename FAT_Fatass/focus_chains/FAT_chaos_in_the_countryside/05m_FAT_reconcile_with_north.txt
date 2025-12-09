@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: FAT_reconcile_with_north
+================================================================================
+Name: "Reconcile with the North"
+Description: "The Socialists to our north, while not a true democracy, were once a part of the Republican movement. It's high time to put our differences behind us so we can focus on the true enemy."
+
+Prerequisites: FAT_reach_out_to_equestria AND FAT_pan_griffonian_cause
+Cost: 5 days
+
+Effects:
+  - triggers: griffonRepublic.3
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.3
+--------------------------------------------------------------------------------
+Title: "Republican Struggle"
+Description: "Many years have passed since we have split from the Republican movement headed by [From.GetLeader]. During this time, our policies of socialism and equality have stalled, while the Griffonian Republic, is currently on its way to a prosperous new age, stronger than ever. Perhaps it is time to rethink our stance towards them?"
+
+Option A: "We will aid the Republic as a partner."
+  - triggers: griffonRepublic.8
+
+Option B: "We must re-approach the Republican authorities and aid them where we can."
+  - triggers: griffonRepublic.88
+
+Option C: "No, [FAT.GetLeader] is the same kind of tyrant that we have vowed to fight against in 978!"
+  - triggers: griffonRepublic.9
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.8 [triggered by griffonRepublic.3]
+--------------------------------------------------------------------------------
+Title: "[SRS.GetName] agrees!"
+Description: "Our common-folk from [SRS.GetName] have agreed to join us in a faction in order to help our common cause of equality and fairness. This marks the first time our two states have entered any sort of diplomatic agreement since the great split of the National Republican Party."
+
+Option A: "Our old time grudges have been forgotten!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.88 [triggered by griffonRepublic.8]
+--------------------------------------------------------------------------------
+Title: "[SRS.GetName] submits!"
+Description: "In a truly unexpected turn of events, [SRS.GetName] has sent us a diplomatic note saying that they wish to help us however they can in establishing a better country for every-creature in Griffonia, and that they wish to submit their state apparatus to us, so that we can reach this goal together."
+
+Option A: "Our old time grudges have been forgotten!"
+  - triggers: griffonRepublic.100
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.9 [triggered by griffonRepublic.88]
+--------------------------------------------------------------------------------
+Title: "[SRS.GetName] refuses!"
+Description: "We received nothing more than a small note on which is scribbled that we are no better than all the other warlords and dictators on this Continent."
+
+Option A: "Socialists have never been very reasonable, have they..."
+  - create_wargoal

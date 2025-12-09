@@ -1,0 +1,57 @@
+================================================================================
+DECISION: PLB_break_ties_with_CHN
+================================================================================
+Name: "Time to Act!"
+Description: "The changelings are losing! What is their protection worth if they cannot even protect themselves? We have an opportunity to betray them and secure ourselves a place on the winning side! Do we take it?"
+
+Cost: 40 political power
+One-time decision
+
+Triggered Events:
+  - changelings.58
+  - changelings.910
+  - plb_news.4
+
+--------------------------------------------------------------------------------
+EVENT: changelings.58
+--------------------------------------------------------------------------------
+Title: "The Chance of a Lifetime!"
+Description: "The time has come. Stage 4 of Bjornling's plan is ready to begin. The Changelings are vulnerable and stretched too thin. We have the opportunity to place a knife between their chitin-plates and secure not only our own independence, but even a place at the negotiating table. How does retaking Exuvia's home of Soryth sound to us?"
+
+Option A: "Initiate Stage 4."
+  - clr_country_flag = is_changeling_puppet
+  - declare_war_on
+  - triggers: changelings.910
+  - triggers: plb_news.4
+
+Option B: "A bear's word is his promise!"
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.910 [triggered by changelings.58]
+--------------------------------------------------------------------------------
+Title: "Saved!"
+Description: "Never again will we bear changeling rule over our lands!"
+
+Option A: "We are back!"
+  - clr_country_flag = is_changeling_puppet
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: plb_news.4 [triggered by changelings.58]
+--------------------------------------------------------------------------------
+Title: "Bears Switch Sides!"
+Description: "[This.GetNewspaperHeader]Bjornling, de facto dictator of the Northern Protectorate and widely regarded as a mere puppet of Chrysalis, has now shocked the world with his abrupt betrayal of his former master. He has declared the dissolution of the Northern Protectorate and the creation of "Hyperbearia", as well as a state of war between the Changelings and his new nation. Bjornling has claimed to be a deep cover agent in service of harmony, sabotaging the Changeling war machine from the inside. What the truth is, no one can say for sure, but the fate of [CHN.GetNameDef] is looking bleaker by the day."
+
+Option A: "Traitors deserve only death!"
+
+Option B: "Was he really planning this all along?"
+

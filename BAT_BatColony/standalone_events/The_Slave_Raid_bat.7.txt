@@ -1,0 +1,59 @@
+================================================================================
+EVENT CHAIN: bat.7
+
+TRIGGERED BY:
+  [DECISION] BAT_raiding "The Native Affairs Commission"
+           from: BAT_decisions.txt
+  [DECISION] BAT_initiate_raid "Initiate Labour Acquisition Operation"
+           from: BAT_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAT_decisions.txt
+  [DECISION] FROM FROM
+           from: BAT_decisions.txt
+
+Events in chain: bat.7, bat.1, bat.4
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.7
+--------------------------------------------------------------------------------
+Title: "The Slave Raid"
+Description: "We have received word from the units on the Chiropterran border that their legionnaires have begun a lightning raid, descending with ruthless precision upon our border patrols and making a beeline for a sparsely-defended civilian settlement. Within an hour, they could reach the settlement and kidnap our citizens. We can scramble our forces to attempt to hold them off, or we can withdraw if we think we cannot defeat them."
+
+Option A: "We shall fight them with all we have!"
+
+Option B: "Order the army to evacuate the area."
+  - triggers: bat.1
+  - triggers: bat.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.1 [triggered by bat.1]
+--------------------------------------------------------------------------------
+Title: "Successful Operation"
+Description: "Great news Warmaster. Our soldiers have returned from the frontier with more laborers to assist Her Majesty's mission. I am sure the Native Affairs Commission will be pleased."
+
+Option A: "Affirmative."
+  - clr_country_flag = raid_in_progress
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.4 [triggered by bat.4]
+--------------------------------------------------------------------------------
+Title: "An Unfortunate Occurrence"
+Description: "A force of Chiropterran raiders have breached our garrisons and carried off thousands of our citizens. What awaits them in Chiropterra is unknown, but from the stories that come out of that accursed place, it is likely a grim fate indeed. Several border settlements report villagers packing up and leaving, having lost confidence in their government to protect them and preferring to take their chances in the big city than be the next victims of our neighbour's slave raids."
+
+Option A: "Bloody fanatics."
+  - add_political_power = -25
+  - add_stability = -0.025
+  - add_manpower = -5000
+  - add_manpower = -5000
+  - add_manpower = -5000

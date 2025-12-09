@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: STW_expand_illiteracy_programs
+================================================================================
+Name: "Griffenheim Educational Grants"
+Description: "Books are good and all, but are useless if the Griffon doesn't know how to read. In order to address this, we have requested imperial grants from Griffenheim in order to hire and pay the salaries of a new generation of teachers who will become the backbone of a non-secular ministry of education. Their work will do wonders in finally smashing illiteracy."
+
+Prerequisites: STW_spread_books
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.7
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.7
+--------------------------------------------------------------------------------
+Title: "Finalizing the Reforms"
+Description: "Our efforts to improve the literacy amongst the populace has born the most fertile of fruit. Literacy is increasing rapidly, and by our estimates, soon the inability to read will be a thing of the past barring some minimal exceptions. We can truly congratulate ourselves on a job well done."
+
+Option A: "A job well done indeed!"
+  - triggers: strawberry.5
+
+Option B: "Let's make sure we use our people's newfound skill!"
+  - add_political_power = -25
+  - add_ideas = STW_positions_for_literate
+  - Grants Idea: "Positions for the Literate"
+  - triggers: strawberry.5
+
+Option C: "We need to get this done right now!"
+  - add_political_power = -80
+  - add_ideas = STW_positions_for_literate
+  - Grants Idea: "Positions for the Literate"
+  - triggers: strawberry.5
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.5 [triggered by strawberry.7]
+--------------------------------------------------------------------------------
+Title: "The Spread of Literacy"
+Description (variant 1): "Employing a firm claw with the populace was the right way to go. The level of literacy is increasing steadily, and our people are becoming well-taught in matters of faith. While some complain about "being needed at the farm" or similar excuses, this is the way forward for the duchy."
+Description (variant 2): "While our strict rationing program has made sure that griffons go to school diligently, hungry griffs, as it turns out, makes for poor students. By our estimates, the tradeoff is worth it, but it is hampering progress somewhat."
+Description (variant 3): "It has taken some investments, but the shortage of labour in the field has been more than compensated for with the sponsoring of agricultural machines for the peasantry. While there may be some time before we see a noticeable increase in production, the increase in literacy is progressing steadily."
+Description (variant 4): "The Duchess has taken to the road to visit schools around the duchy. While her excursions are by nature brief, she has shown an enthusiasm for meeting the local children whether they are commoners or not. She listens patiently as they read, helps those who stumble and gives praise readily, with the children being left starry eyed and awed by the visits."
+Description (variant 5): "We have seen that the people want to read but that the realities of their situation sometimes can get in the way. Yet, thanks to our efforts to provide learning opportunities at home and to make the most of our people's talents have helped a lot. In due time, this will only strengthen our people."
+
+Option A: "Good news indeed!"
+  - add_political_power = 25

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: CYA_reconvene_neundrachen_chamber
+================================================================================
+Name: "Reconvene the Neundrachen Chamber"
+Description: "When Thymíau was still an independent trading city, the Neundrachen Chamber served as the parliament of the city-state, staffed by delegates elected by popular vote both from the city's districts and beyond. By reestablishing the Chamber, our government will hopefully garner more legitimacy for our nascent city-state. Of course, we will see to it that the Chamber wields no real power."
+
+Prerequisites: CYA_dissolve_coastal_governates AND CYA_focus_inwards
+Cost: 6 days
+
+Effects:
+  - triggers: cyan.35
+
+--------------------------------------------------------------------------------
+EVENT: cyan.35
+--------------------------------------------------------------------------------
+Title: "Protests Arise Over The Parliament Restoration"
+Description: "In the days before the fall, the Neundrachen Chamber served as an intermediary between the Cyanolisian citizens and their rulers. Although it seemed like a democratic institution, it merely had an advisory role, as the most notable and influential citizens were elected to relay the people's will. However, it was abrogated once martial law was instituted.
+
+Thus, the citizenry stirred when [CYA.GetLeader] announced she would reconvene the Chamber, only to be met with disappointment when no actual elections occurred. Instead, the seats were filled with Taillow's claw picked griffons, New Thymíau's wealthiest bankers and industrialists. As such, a large crowd has gathered outside of the parliament building, protesting against the exclusion of common griffons and the increasingly autocratic attitude from [CYA.GetLeader]. Despite the various ideologies that permeated the protesters, their voice was united: "Neundrachen for all!". The protests continued for days without relenting.
+
+Lady Taillow was prepared to accept some of the more moderately minded griffons to the Chamber, but her closest advisors suggested a more forceful approach to the matter. How would this crisis be resolved?"
+
+Option A: "Accept the moderates to the Chamber."
+  - add_political_power = -50
+  - add_ideas = CYA_neundrachen_chamber
+  - Grants Idea: "The Neundrachen Chamber"
+    Description: "What is seemingly a democratic parliament of the city-state is merely an advisory council claw picked by [CYA.GetLeader]. Nonetheless, they are still some of the most influential citizens of the nation and their advice is certainly appreciated."
+
+Option B: "Ignore the louts, they can't shout forever."
+  - add_political_power = -150
+  - add_ideas = CYA_neundrachen_chamber
+  - Grants Idea: "The Neundrachen Chamber"
+    Description: "What is seemingly a democratic parliament of the city-state is merely an advisory council claw picked by [CYA.GetLeader]. Nonetheless, they are still some of the most influential citizens of the nation and their advice is certainly appreciated."
+
+Option C: "Disperse them with force. Gently, if you can."
+  - add_stability = -0.05
+  - add_ideas = CYA_neundrachen_chamber
+  - Grants Idea: "The Neundrachen Chamber"
+    Description: "What is seemingly a democratic parliament of the city-state is merely an advisory council claw picked by [CYA.GetLeader]. Nonetheless, they are still some of the most influential citizens of the nation and their advice is certainly appreciated."

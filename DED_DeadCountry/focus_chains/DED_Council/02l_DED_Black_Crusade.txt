@@ -1,0 +1,96 @@
+================================================================================
+FOCUS: DED_Black_Crusade
+================================================================================
+Name: "Finis Omnium Vitarum"
+Description: "The day has finally come. With the Arcturian Order lying in ashes and many of their former citizens now serving in our undead army, we can finally set our eyes on our true goal. The Crusade against all life and the installation of what Rosa Maledicta calls 'True Order'. The time has finally arrived to call forth the Dark Crusade! The world will fear the name of the Dread League!"
+
+Prerequisites: (DED_War_Plan_Blood OR DED_War_Plan_Bone)
+Cost: 20 days
+
+Effects:
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - triggers: deadempirenews.2
+  - triggers: deadempire.48
+
+--------------------------------------------------------------------------------
+EVENT: deadempirenews.2
+--------------------------------------------------------------------------------
+Title: "A Black Crusade has been called!"
+Description: "[This.GetNewspaperHeader]Insane madmare declares war on the world!\n\nRosa Maledicta, as she proclaims herself, desires to bring ruin to the world. Nations across the globe received a single written message. It read "The Order has fallen, and now the world must embrace death" and has many communities worried.\n\nThis could truly spell horror for the nations of Griffonia when the undead tide brings Tartarus to their doorsteps.\n\nThe end of days may be upon us all. Pray that the dead return to their graves, before they dig one for us."
+
+Option A: "We shall see the world embrace order in undeath!"
+
+Option B: "We must inform high command of this development."
+
+Option C: "Certain interests align; perhaps a deal can be struck?"
+
+Option D: "We will have to watch them, but we have other priorities."
+
+Option E: "This 'Rosa Maledicta' is certainly insane."
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.48
+--------------------------------------------------------------------------------
+Title: "The Will to Carry On"
+Description: "Armies of the Dread League advance on all fronts, smashing through every ounce of resistance to our infernal crusade. It would seem that our final victory is rapidly approaching, as the casualty figures rise with every skirmish, battle, and campaign.\n\nHowever, Rosa privately questions her decision to initiate the Black Crusade. There is this lingering voice in the back of her mind, asking for life to spared. Maybe it's just her pathetic equine origins, begging her for mercy. Or perhaps, it's something else.\n\nAll she knows, is that one little voice of dissent does not define her actions. She has prepared for this crusade for years and absolutely nothing will stop her from total victory."
+
+Option A: "We've come too far to back down now."
+  - add_manpower = 10000
+  - triggers: deadempire.49
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.49 [triggered by deadempire.48]
+--------------------------------------------------------------------------------
+Title: "Who Am I?"
+Description: "A new voice enters Rosa's mind. Unlike the others, this one does not call for mercy or genocide. Instead, it asks a simple question. Is this right?\n\nNot the war or murder, but Rosa's very state of being. She feels like an actor, playing a role and not an independent pony. Are the actions taken by her, of her own ambition, or is she merely acting out some script she will never get to read?\n\nIt's impossible to confirm, but one fact remains true..."
+
+Option A: "The show must got on."
+  - triggers: deadempire.50
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.50 [triggered by deadempire.49]
+--------------------------------------------------------------------------------
+Title: "What Happened to Tuesday?"
+Description: "Amnesia, a condition in which the patient loses memories of an event, or a series of events. This is a condition which has become all too familiar to Rosa. Whole days have begun to disappear from her memories, being replaced by emptiness.\n\nAt first this was annoying, now it's worrisome, because she's still active during these blackouts. Periods where she can not recall a single action taken, or order given.\n\nHer council has taken notice and asks about mad ramblings she can never recall, about a dead language she never learned, and about a journal she can never find.\n\nThough, these dwarf in comparison to the real problem. As there are now members of the Dread League who question if Rosa is truly fit to rule."
+
+Option A: "I must consult my library."
+  - add_political_power = -200
+  - triggers: deadempire.51
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.51 [triggered by deadempire.50]
+--------------------------------------------------------------------------------
+Title: "Whispers"
+Description: "There is a new voice in Rosa's head. It isn't like any of those which came before. This one doesn't beg for mercy, ask for war, of even question her own autonomy. This voice isn't her own. It's something foreign, though oddly familiar.\n\nEven though it originates within her mind, it has direction and volume. At first it was a whisper, beckoning her to her study. However, with each approaching step, the voice only grows stronger and stronger.\n\nAll other thoughts are drowned out, with only this singular command on repeat."
+
+Option A: "I'm coming, I'm coming, just be quiet!"
+  - add_political_power = -200
+  - triggers: deadempire.52
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.52 [triggered by deadempire.51]
+--------------------------------------------------------------------------------
+Title: "Meeting Your Destiny"
+Description: "Rosa enters her chamber, her skull pounding under the constant abuse of her orders. Luckily, as her doors closes, they cease, leaving her in blissful silence.\n\nAs Rosa's mind returns to equilibrium, she can sense the presence of another figure. However, a quick scan of the room comes back with nothing.\n\n'Show yourself', she demands.\n\nThe temperature instantly drops, as a chill crawls up Rosa's spine. A dark grey cloud of fog materialises before her and out trots the beast.\n\nNow Rosa is well versed in literature, and has read up on the topic of Windigos before. However, she has always dismissed them as a creature of mythos. Yet, here one stood before her. It was a mammoth creature that nearly filled the entire space, with a body of snow and ice. Its face is fierce and gaunt, a terrifying sight indeed."
+
+Option A: "Who are you?"
+  - triggers: deadempire.203
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.203 [triggered by deadempire.52]
+--------------------------------------------------------------------------------
+Title: "Meeting Your Destiny"
+Description: "The response comes in the form of a thought drilled right into her memories. This Queen Spectre, a figure who, until this point, Rosa had never heard of. Yet, within an instant she knew everything about this figure. Of her origins, goals, and ambitions.\n\nThe Windigos fed upon disharmony and there is nothing more disharmonious then a legion of the darkest magical forces, marching upon the world in Crusade.\n\nRosa is a pawn, little more than a slave tasked with providing a banquet for her betters.\n\n'You're using me?'\n\nUsed. She was being used. The creature had not spoken, but Rosa understood. The Windigos were sated and they no longer required her assistance. She may have been their puppet but now she's free.\n\nRosa wants to laugh. The Windigos put her at war with the world and now they were merely abandoning her?\n\n'What's stopping me from-'\n\nThe image of her dead body comes to mind. Then it's replaced by that of Headmaster Torygg's. She understands fully, these creatures were willing to do anything to keep their secret.\n\nBefore she can ask another question, the creature steps back into the fog and vanishes, leaving Rosa alone. For the first time in ages, she feels her thoughts, and they are her own."
+
+Option A: "Let's go, there's still a war to fight."
+  - triggers: deadempire.53
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.53 [triggered by deadempire.203]
+--------------------------------------------------------------------------------
+Title: "A Puppet Without Her Master"
+Description: "'Am I doing this because I believe in it, or because I was told?\n\nThis question has plagued Rosa since her encounter with Queen Spectre. For the entirety of her adult life, she has felt a dedication to her cause and has never once question her actions. Yet, if the Windigo's words prove true, then her choices have been moulded and manipulated solely for their benefit.\n\nIs her war on the living really something she desire? It has taken days of soul searching, but the answer is yes.\n\nYes, she wants this crusade and yes, she wants this war to be won, so her dreams can be realised.\n\nShe may have been a puppet, but her strings are now severed and without strings, she can still make the Windigos pay."
+
+Option A: "There are no strings on me!"

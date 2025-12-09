@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: OLV_the_thrall_issue
+================================================================================
+Name: "The Thrall Issue"
+Description: "On the bottom of the class pyramid are the thralls. A few steps above slavery, a deer could find themselves as a thrall by falling into debt, taken prisoner in a feud, or born from thrall parents. This unfortunate tradition has continued for centuries without much complaint, but recent developments require a firm choice to be made on how will the issue proceed."
+
+Prerequisites: OLV_trade_grants AND OLV_agricultural_reforms
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.33
+
+--------------------------------------------------------------------------------
+EVENT: austurland.33
+--------------------------------------------------------------------------------
+Title: "The Thrall Issue"
+Description: "There is no greater political, economic or societal issue within all of Austurland than thralldom. Slavery has been institutionalized within Austurland for decades, and has become increasingly controversial over the years. There is no question that slavery is a barbaric practice, and there are few that would defend the practice on any solid moral grounds, but a large part of Austurlands economy is propped up by the thralls. 
+
+The nobles consider slavery a dirty but ultimately necessary practice, as many a noble house is kept from the bankruptcy through the labor of their thralls. Freeing the thralls would undoubtedly anger these nobles, and would make the lands of many noble families unprofitable overnight. 
+
+The nobles argue that the practice has become so ingrained into the economy that removing it would mean complete economic collapse, and that simply letting the status quo stand is the best option. Others have argued for a gradual phasing out of slavery, to allow the economy to adjust to the loss of free labor. But many slaves still cry out for emancipation, and can Ygritte truly refuse their calls?"
+
+Option A: "§YYou decide to put an end to this barbaric practice.§!"
+  - set_country_flag = OLV_thralldom_abolished
+
+Option B: "§YYou decide to gradually phase thralldom out of existence.§!"
+  - add_stability = -0.10
+  - set_country_flag = OLV_gradual_abolihsment
+
+Option C: "§YYou decide thralldom is an integral part of Austurland's economy.§!"
+  - add_stability = -0.20
+  - set_country_flag = OLV_thralldom_stays

@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: romau.33
+
+TRIGGERED BY:
+  [DECISION] ROU_land_requisition "Land Requisition"
+           from: ROU_decisions.txt
+  [DECISION] ROU_request_thurwingen "Request Thurwingen"
+           from: ROU_decisions.txt
+  [DECISION] FROM FROM
+           from: ROU_decisions.txt
+
+Events in chain: romau.33, romau.36, romau.38
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.33
+--------------------------------------------------------------------------------
+Title: "Romau Requests Thurwingen"
+Description: "[From.GetName] has sent us a formal request today, asking for us to return the land of Thurwingen to them. This is more than an odd request, but seeing as how the land is part of our realm, we must decide on the matter at claw."
+
+Option A: "I suppose they deserve it."
+  - add_political_power = 50
+  - add_stability = 0.02
+  - add_war_support = 0.02
+  - triggers: romau.36
+
+Option B: "Request declined."
+  - triggers: romau.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.36 [triggered by romau.33]
+--------------------------------------------------------------------------------
+Title: "The Transfer of Thurwingen"
+Description: "The Empire has seen our reason in the request of Thurwingen, and has thus concluded that we be gifted control over it. Thurwingen rightfully returns to the fold!"
+
+Option A: "Excellent!"
+  - add_political_power = -50
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.38 [triggered by romau.33]
+--------------------------------------------------------------------------------
+Title: "The Empire Refuses"
+Description: "Our request has been "politely declined" by the Imperials. This is most disappointing, and might indicate a lack of trust and gratitude from the Empire."
+
+Option A: "I'm sure they'll accept next time..."

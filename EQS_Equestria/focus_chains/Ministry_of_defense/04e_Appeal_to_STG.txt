@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: Appeal_to_STG
+================================================================================
+Name: "Request Stalliongrad's Help"
+Description: "Stalliongrad has never had a reason to hold any love for Equestria or the Princess, but they must see reason in the current situation. If [CHN.GetLeader] and their monstrous army is allowed free reign over Equestria, they will quickly finish off Stalliongrad as well. Everypony knows Stalliongrad has been massing troops and materiel for a while, their help could be a turning point in this conflict."
+
+Prerequisites: All_ponies_front_f
+Cost: 2 days
+
+Effects:
+  - triggers: equestria.9
+
+--------------------------------------------------------------------------------
+EVENT: equestria.9
+--------------------------------------------------------------------------------
+Title: "An Appeal to Stalliongrad"
+Description: "With the war becoming ever more costly by the day, we must appeal for help from outside of Equestria and our nearest friends. With Queen Chrysalis on a hate-fuelled crusade to dominate and carve up all of Equus, all of ponykind is on the line. We must either hang together, or we will deservedly hang separately. Even if it will cost us, and will pain us to do so, we must go to Stalliongrad and ask them for help in this fight for life or death that we are embroiled in.
+
+However, there is a vocal wing in the War Council that advocate not selling out thousands of ponies to live under Stalliongrad when it is very well possible that we can defeat the changelings ourselves. The choice of action has thusly ultimately fallen to the Crown. We can choose to ask, knowing that there will be a price, or we can bet on us being able to defeat the changelings by ourselves."
+
+Option A: "Please send help."
+  - triggers: stalliongrad.1
+
+Option B: "We can manage on our own.."
+  - add_political_power = 150
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.1 [triggered by equestria.9]
+--------------------------------------------------------------------------------
+Title: "A Message from Canterlot"
+Description: "Despite the tensions that have existed between us and the Princess in her castle in Canterlot, we have today received an interesting communique through intermediaries. With the war raging, they have actually considered recognizing our existence and offered to cede our rightful territory to us if we agree to help them in the war militarily. While actually putting the Red Army under Equestrian command is of course near-anathema, we could certainly think about a limited cooperation for a start, including joining the war against the changelings. Of course, the principle of Democratic Centralism does mean that the Supreme Soviet needs to vote on this. A way must be taken."
+
+Option A: "We cannot let Equestrians become a meal for the Changeling Queen."
+  - set_country_flag = war_help
+  - set_country_flag = claimed_EQS_territory_already
+
+Option B: "We cannot spare resources for this war."
+  - triggers: equestria.178
+
+--------------------------------------------------------------------------------
+EVENT: equestria.178 [triggered by stalliongrad.1]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Leaves Us Alone"
+Description: "[STG.GetLeader] expressed their condolences for the nation in trouble, but said that Stalliongrad will not be able to join the ongoing war between Equestria and Changeling Lands."
+
+Option A: "What a dissapointment!"

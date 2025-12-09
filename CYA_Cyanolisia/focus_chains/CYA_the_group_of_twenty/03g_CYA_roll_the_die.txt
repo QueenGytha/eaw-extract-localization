@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: CYA_roll_the_die
+================================================================================
+Name: "Roll The Die"
+Description: "Words will not be enough to overthrow the current regime, this is certain. Only a violent revolution can ensure a proper beginning of a pure, socialist nation. Down with the Countess! Down with the tyranny!"
+
+Prerequisites: CYA_radicalising_the_troops AND CYA_liasing_with_the_indigenes AND CYA_coordinating_with_the_cadres AND CYA_the_anarchists_and_equalists AND CYA_form_sailors_committees
+Cost: 3 days
+
+Effects:
+  - triggers: cyan.9
+
+--------------------------------------------------------------------------------
+EVENT: cyan.9
+--------------------------------------------------------------------------------
+Title: "Civil War Erupts!"
+Description: "Enough preparation! Now is the time for action. The Countess' illegitimate and despotic rule shall come to an end, and we will not hesitate to use violence to subdue her bootlicking supporters. We hope that this last eruption of conflict will at last bring peace to our bleeding homeland, and that griffons and minotaurs may yet reconcile and learn to live together. But for that to be possible, we must first crush the oppressors and win the conflict."
+
+Option A: "Onwards, comrades!"
+  - add_manpower = 25000
+  - add_ideas = CYA_direct_rule_from_evosmoshafen
+  - add_ideas = CYA_minotaurian_outback
+  - add_ideas = CYA_minotaurian_indigenes
+  - add_ideas = CYA_direct_rule_from_evosmoshafen
+  - add_ideas = CYA_minotaurian_outback
+  - add_ideas = CYA_minotaurian_indigenes
+  - set_country_flag = CYA_civilwar
+  - set_country_flag = have_regular_puppets
+  - start_civil_war
+  - start_civil_war
+  - Grants Idea: "Direct Rule from Thymíaustadt"
+    Description: "The County is ruled from the capital by a hierarchy of military governors reporting directly to the Countess' Court. The governorates only have a nominal degree of local autonomy, and decrees from the Court are to be followed without question."
+  - Grants Idea: "Minotaur Indigenes"
+    Description: "When the lands now comprising the County of Cyanolisia were stripped from the Kingdom of Asterion and reorganised into an Imperial colony, the indigenous minotaur population was forcibly displaced from the lucrative coastal trading towns into the undeveloped outback. The result was that outside of the coastal towns the population was minotaur-majority. Barred from entering any of the towns but given free rein over the wild interior, these indigenes scattered, forming various tribes and factions. The outback is a hostile place to any griffon, as the authority of the Imperial court ends at the borders of the coastal towns. Governance is hard because of the suppressed yet unruly minotaur population, which outnumbers the total griffon population ten to one. Many Minotaurs in Cyanolisia long for reunion with the mother country across the channel."
+  - Grants Idea: "The Hostile Outback"
+    Description: "The inland regions of the County are lawless, ruled over by a myriad of minotaur warlords, insurrectionists, and bandits. Only in the well-defended coastal towns are the County's griffon minority safe. Attempts to build infrastructure and make use of the natural resources in the so-called Outback are regularly stymied by fierce raids by indigene partisans. The County's minotaur majority resent the rule of the Imperial Court, and make no secret of it."
+  - triggers: cyan.18
+
+--------------------------------------------------------------------------------
+EVENT: cyan.18 [triggered by cyan.9]
+--------------------------------------------------------------------------------
+Title: "The Navy Defects!"
+Description: "After the civil war began, the navy had retreated to the isle of Espelho Mar and declared themselves neutral. At first, we assumed they reneged on their promise and planned to flee to a foreign nation or even join a pirate flotilla, but in just a few days, they have declared themselves in support of our revolution. The crew has been slightly diminished, as everygriff presumably did not wish to follow our cause, but the warships are still seaworthy and will make a difference in this civil war."
+
+Option A: "Onward to victory!"

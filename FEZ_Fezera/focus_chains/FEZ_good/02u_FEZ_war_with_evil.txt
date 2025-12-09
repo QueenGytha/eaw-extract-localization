@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: FEZ_war_with_evil
+================================================================================
+Name: "Investigate the Source"
+Description: "It is known that many issues that have plagued Fezera have been "imported" from Skyfall. As upstanding members of the force, it is our duty to conduct a thorough investigation in whether should the nation itself be held accountable for their crimes, or should we join them as partners. This will determine the future of our city-state for the near time."
+
+Prerequisites: FEZ_war_prep AND FEZ_special_academy
+Cost: 8 days
+
+Effects:
+  - create_wargoal
+  - triggers: fezera.43
+
+--------------------------------------------------------------------------------
+EVENT: fezera.43
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetName] Wishes To Join Our Nation"
+Description: "A request has arrived from the neighbouring city-state of Fezera. The ruling Politie have done the impossible and purged the corrupt elements from their town, such as the infamous Penose and the corrupt fraud Godard. Having secured a bright future for their citizens, they now wish to join our nation, which they see as a lawful, orderly state that protects its citizens from crime. Should we oblige them and achieve the union of Skyfall and Fezera, and mend the ages old rivalry?"
+
+Option A: "Honourable griffons are welcome in reformed Skyfall."
+  - add_political_power = 25
+  - annex_country
+
+Option B: "It is not in our interest to accept."

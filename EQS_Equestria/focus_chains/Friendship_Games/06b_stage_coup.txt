@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: stage_coup
+================================================================================
+Name: "Stage Coup"
+Description: "We must lend Velvet our full support. If we wish to see an end to Olenian tyranny and corruption, we must do whatever it takes. Agitators and partisans have been sent to infiltrate major Olenian cities, and Velvet is preparing to return home."
+
+Prerequisites: support_harmony_in_OLE
+Cost: 10 days
+
+Effects:
+  - triggers: olenia.510
+
+--------------------------------------------------------------------------------
+EVENT: olenia.510
+--------------------------------------------------------------------------------
+Title: "Queen Velvet Returns to Olenia with Equestrian Backing"
+Description: "After months spent in exile, Princess Velvet has returned to Olenia, determined to retake her rightful throne with the help of Equestria."
+
+Option A: "We will make her run back to her masters!"
+  - add_ideas = OLE_civil_war_idea
+  - start_civil_war
+  - Grants Idea: "Civil War"
+
+Option B: "Finally! I have been waiting for this."
+  - add_ideas = OLE_civil_war_idea
+  - start_civil_war
+  - Grants Idea: "Civil War"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.103 [triggered by olenia.510]
+--------------------------------------------------------------------------------
+Title: "Civil War in Olenia"
+Description (variant 1): "[This.GetNewspaperHeader]Yesterday morning, an ultimatum was presented to King Johan of Olenia. He is to abdicate the throne to Princess Velvet within 24 hours, or face arrest. Late last night, with the assistance of officers still loyal to him, King Johan fled the capital by airplane and has appeared on radio denouncing Princess Velvet and calling all loyal to his rule to take up arms against Velvet.
+
+This morning, the Olenian high court declared King Johan's reign illegal and officially transferred the crown to Queen Velvet. The Queen has now taken residence in the Hjortland Palace and has met with senior government and military officials to discuss their next move.
+
+With neither side willing to stand down, a state of civil war now exists in Olenia."
+Description (variant 2): "[This.GetNewspaperHeader]Yesterday morning, royalist supporters stormed the Olenian parliament with the goal of pushing through a bill that would restore the monarchy under Queen Velvet. Fierce firefights broke out all over the city, falling under royalist control by nightfall.
+
+Across the nation, royalists, liberals and harmonists took up arms to free themselves from communist oppression. [old_olenia.GetLeader] took to national radio and called for the nation to fight back against the 'capitalist' coup.
+
+With neither side willing to stand down, a state of war now exists in Olenia."
+Description (variant 3): "[This.GetNewspaperHeader]Yesterday morning, a sudden protest by young Olenian stags and does turned violent as the government unleashed a deadly crackdown. The protesters were demanding a restoration of their freedoms and the return of the exiled Princess Velvet to the throne. The fighting quickly spread across the country, as those opposed to [old_olenia.GetLeader]'s cruelty took up arms in the name of freedom, while [old_olenia.GetRulingParty]'s supporters prepared themselves to fight the 'heretics'.
+
+With no sign of a peaceful resolution, a civil war threatens to tear Olenia apart.."
+Description (variant 4): "[This.GetNewspaperHeader]Yesterday morning, supporters of Queen Velvet stormed the Olenian capital with an aim to restore the monarchy under Queen Velvet. A fierce firefight broke out throughout the city and by nightfall it was under royalist control.
+
+Across the nation, royalists, liberals and harmonists took up arms to free themselves from [old_olenia.GetLeader]'s oppression. [old_olenia.GetLeader] took to national radio and called for the nation to fight back against the coup.
+
+With neither side willing to stand down, a state of war now exists in Olenia."
+
+Option A: "Interesting."
+
+Option B: "We shall win!"
+
+Option C: "Let us hope that Velvet succeeds."

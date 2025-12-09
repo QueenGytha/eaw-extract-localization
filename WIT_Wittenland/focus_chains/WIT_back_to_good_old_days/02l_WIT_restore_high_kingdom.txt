@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: WIT_restore_high_kingdom
+================================================================================
+Name: "Restore The High Kingdom!"
+Description: ""Many have said it could not be done, that this old stallion was delusional, but where are they now? Beaten into obedience as it is rightful and proper! Éawalda, the River-Rule has been restored, and it is fitting to celebrate such an event with a resplendent celebration, one to commemorate this success for a lasting memory.""
+
+Prerequisites: WIT_reintegrate_barrad AND WIT_reclaim_south_coast AND WIT_demand_deet
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.117
+  - triggers: wittenland.118
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.117
+--------------------------------------------------------------------------------
+Title: "The Old Glory Restored"
+Description: "Some have critisized King Wulfric's aggressive foreign policy, but none can deny that it has ultimately proven to be successful. Territories which the ancient High Kingdom held over a thousand years ago have been regained and Wittenland has expanded greatly in size and influence. Access to the sea has been gained, the southern border has been secured and age-old grudges and humiliations settled. Éawalda, River-Rule, has been regained. Many lives were lost for this cause, but the heroic sacrifice of Wittenlandic soldiers will never be forgotten.
+
+Satisfied with his conquests, King Wulfric prepared a grand ceremony which would officially restore the old High Kingdom. It had ceased to exist after Lake City's invasion in 78 BLB and had since been forgotten, but now it would be resurrected after all these years. Every mage-noble was invited and thousands of commoners flocked to witness the event. There were magical fireworks, a grand banquet, recital of traditional poetry and finally, a coronation. The Kings and Queens of Wittenland did not wear crowns, but the High Kings and High Queens had done so. Therefore Wulfric had commissioned a crown to be made from silver and amethyst, modelled after age-old depictions of the long-lost crown. Now it was finally presented for all to see, and it shimmered brightly under the gleaming moon. Trumpets rang as a monk placed it on Wulfric's grey head, and all ponies stomped their hooves in joy. Then the new High King of Wittenland rose, and all went silent and prostrated themselves before his glory.
+
+"My loyal subjects! Long have our trials been, yet they are not over yet. Our neighbours look upon our great kingdom with greedy eyes, thirsting for our wealth. We must stand ever vigilant and be ready to defend our High Kingdom from aggression. The greatest threat comes from the north, from our rivals in Lake City and River Republic. The former we shall repel, and the latter we will eventually subjugate, so they can never threaten us again. But for now, we may rejoice and celebrate our victories, while we still can. Wittenland on ecnesse!"
+
+The crowd erupted into cheers and chanted "Long live the High King!" repeatedly. Finally, Wulfric had gained the admiration of his subjects, who had once mocked him."
+
+Option A: "Wittenland on ecnesse!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - add_war_support = 0.1
+  - set_country_flag = WIT_high_kingdom_tag
+  - clr_country_flag = have_regular_puppets
+  - triggers: wittenland.146
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.146 [triggered by wittenland.117]
+--------------------------------------------------------------------------------
+Title: "Wittenland Seeks To Integrate Us"
+Description: "[WIT.GetLeader] has proclaimed that the old High Kingdom of Wittenland is restored, and has been crowned as its new ruler. Now our overlords are using this as a justification for integrating our lands which once belonged to the High Kingdom about a millennium ago. There is little we can do, but perhaps weak resistance is better than no resistance at all?"
+
+Option A: "We have no choice but to give up."
+  - annex_country
+
+Option B: "Keep resisting integration as long as possible!"
+  - add_ideas = WIT_integration_idea
+  - Grants Idea: "Vassal Integration"
+    Description: "Wittenland, our overlord, has begun to expand their administration into our nation, and clearly intend to abolish our automony sooner rather than later."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.118
+--------------------------------------------------------------------------------
+Title: "The High King Is Dead"
+Description: "Shocking news spread like wildfire across the mountains of Wittenland. Wulfric Grey, the High King of Wittenland and the restorer of its glory, has passed away. Some already expected this to happen, especially his relatives and advisors, as he was an old stallion and his health had been steadily deteriorating in recent times. However, the public was kept completely uninformed and thus was unprepared for the news. Three days of mourning would be held and the High Kingdom came to a standstill as businesses and factories closed temporarily. On the third day, a funeral was held in Calcrond, Wulfric's home town. His vast family gathered there, as well as the mage-nobles, monks and many commoners. They participated in a procession that quietly carried his coffin to his burial mound outside the settlement. Monks chanted and his beloved granddaughter placed edelweiss flowers on top of his coffin while sobbing. Soldiers in black uniforms carried treasure from the lands he had subjugated inside his tomb to accompany him in the afterlife. Finally, once his coffin had been placed inside, a large stone was pushed to seal the mound shut.
+
+Shortly after the funeral, a tournament was held to determine the successor, as was tradition. All capable unicorns were allowed to participate in this grand test of skill. After several weeks of magical duels and several unfortunate deaths, a victor emerged, having defeated all her opponents. Spirit Fire, a pyromancer from Wintershorn, had proven herself worthy of the title of High Queen, and gladly accepted it. Some mage-nobles were concerned by her questionable sanity, but because Wulfric had empowered the nobility they would be able to keep her in check. Hopefully."
+
+Option A: "Long live the High Queen!"
+  - add_stability = -0.1

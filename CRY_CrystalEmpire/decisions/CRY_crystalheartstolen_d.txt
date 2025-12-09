@@ -1,0 +1,171 @@
+================================================================================
+DECISION: CRY_crystalheartstolen_d
+================================================================================
+Name: "Final Act"
+Description: "The time has come. All the preparations are made. All that's left is for us to give the signal."
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - crysom.0
+  - crysom.2
+  - crysom.3
+  - crysom.4
+  - crysom.5
+  - news.35
+  - cryscr.1111
+  - crysom.1
+
+--------------------------------------------------------------------------------
+EVENT: crysom.0
+--------------------------------------------------------------------------------
+Title: "Action starts"
+Description: "As the leader of the underground party of Sombra supporters, you receive the message firsthoof: The student Cell is ready to act. It is decided. Tomorrow, the Crystal Heart will be replaced with the Dark Heart, the magical veil separating the world of the living and limbo will be temporarily destroyed, and Sombra will restore his material body. We need to organise an appropriate greeting for our lawful King."
+
+Option A: "That's right."
+  - set_country_flag = larger_civil_war
+  - set_country_flag = medium_civil_war
+  - set_country_flag = small_civil_war
+  - set_country_flag = giant_civil_war
+  - set_country_flag = ghosts_bonus
+  - set_country_flag = power_bonus
+  - set_country_flag = strength_bonus
+  - triggers: crysom.2
+
+--------------------------------------------------------------------------------
+EVENT: crysom.2 [triggered by crysom.0]
+--------------------------------------------------------------------------------
+Title: "The Return"
+Description: "After several minutes of incantation, thunder and lightning breaks the sky. A great cloud starts to grow from the ground at the edge of the city. A bright, green, and violent writhing speck appears kilometers away. You all cease your chanting and stare in awe. The cloud is relentlessly driving towards the city centre. Lightnings strikes, brighter than ever now, pepper the ground and illuminate the streets as if it were day time. Suddenly, everything turns black. Ghostly shadows are passing by. Explosions, thunder, the earth shakes... But after a minute the darkness fades away. And there he stands in a crater under the palace, in his steel armour, his eyes glowing with dark magic. His mere presence frightens everypony around on an instinctual level."
+
+Option A: "So it begins."
+  - start_civil_war
+  - start_civil_war
+  - retire_country_leader
+  - triggers: crysom.3
+  - triggers: crysom.4
+  - triggers: crysom.5
+  - triggers: news.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.3 [triggered by crysom.2]
+--------------------------------------------------------------------------------
+Title: "Riders of Apocalypse"
+Description: "From the smoke, after Sombra, come his Royal Guards, partially coalesced dark shadows. They look around contemptuously and the ancient, baleful power inside their eyes diminishes everypony they gaze upon. They are ready to fight for the king."
+
+Option A: "Ride forth, and slay them all."
+  - add_manpower = 25000
+  - add_timed_idea
+  - Grants Idea: "Resurrected Royal Guard"
+    Description: "An officer of the Crystal Guard, who served long before the nation was lost to the mists."
+
+Option B: "Ride forth, and slay them all."
+  - add_manpower = 55000
+  - add_timed_idea
+  - Grants Idea: "Resurrected Royal Guard"
+    Description: "An officer of the Crystal Guard, who served long before the nation was lost to the mists."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.4 [triggered by crysom.2]
+--------------------------------------------------------------------------------
+Title: "Dark Magic"
+Description: "An ancient Dark Orb arrived with King Sombra. It is dying, but it is still powerful enough to enhance physical and psychological abilities of our soldiers."
+
+Option A: "It will suffice for the task ahead."
+  - add_timed_idea
+  - Grants Idea: "Magical Enhancement"
+    Description: ""My personal magic is strength incarnate. Use it well in your task, lest you provoke my ire.""
+
+Option B: "It will suffice for the task ahead."
+  - add_timed_idea
+  - Grants Idea: "Magical Enhancement"
+    Description: ""My personal magic is strength incarnate. Use it well in your task, lest you provoke my ire.""
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.5 [triggered by crysom.2]
+--------------------------------------------------------------------------------
+Title: "Power"
+Description: "An ancient Dark Orb arrived with King Sombra. It's power is fading away, but the magic is still strong enough to control the minds of Ponies. It is time to send everypony to the mines."
+
+Option A: "Get to work, before I grow displeasured."
+  - add_timed_idea
+  - Grants Idea: "Strong Establishment"
+    Description: ""My power has not yet reached its zenith, but I have lost none of my brilliance. I remember how to rule my kingdom. And with what little resources I have now at my disposal, I shall use them to enslave ponies for the task required.""
+
+Option B: "Get to work, before I grow displeasured."
+  - add_timed_idea
+  - Grants Idea: "Strong Establishment"
+    Description: ""My power has not yet reached its zenith, but I have lost none of my brilliance. I remember how to rule my kingdom. And with what little resources I have now at my disposal, I shall use them to enslave ponies for the task required.""
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: news.35 [triggered by crysom.2]
+--------------------------------------------------------------------------------
+Title: "The Birth of the Franco-British Union"
+Description (variant 1): "[This.GetNewspaperHeader]Facing defeat in France, the French and British governments have decided to join their two nations as one until victory over Germany has been assured. \n\nA new joint government is being formed in London, with Edward VIII remaining as the head of state. In an issued 'Declaration of Union,' the new Joint War Cabinet stated:\n\n'France and Great Britain shall no longer be two nations, but one Franco-British Union. The constitution of the Union will provide for joint organs of defense, foreign, financial and economic policies. Every citizen of France or Britain will enjoy immediate citizenship of the other state.'"
+Description (variant 2): [news.35.d_com - not found]
+
+Option A: "The French must have been desperate"
+
+Option B: "Do they think they'll be safe under a different flag?"
+
+Option C: "United against the common enemy!"
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.1111
+--------------------------------------------------------------------------------
+Title: "Intermission"
+Description: "The Dark Heart has grown to its full strength. Sternly believing in your just cause, you prepare yourself for the deed you are bound to accomplish in next several days, the dream awaited by many, the return of King Sombra. Mixed thoughts, mixed feelings in the group, whispers, negotiations with Sombra supporters. Everything is hasty, turbulent, hectic. "This is really it." Sakira murmurs to you one evening. "Everything is going to change tomorrow...""
+
+Option A: "Yes... yes!"
+  - set_country_flag = larger_civil_war
+  - set_country_flag = medium_civil_war
+  - set_country_flag = small_civil_war
+  - set_country_flag = giant_civil_war
+  - triggers: crysom.1
+
+Option B: "Yes... yes!"
+  - set_country_flag = larger_civil_war
+  - set_country_flag = medium_civil_war
+  - set_country_flag = small_civil_war
+  - set_country_flag = giant_civil_war
+  - triggers: crysom.1
+
+--------------------------------------------------------------------------------
+EVENT: crysom.1 [triggered by cryscr.1111]
+--------------------------------------------------------------------------------
+Title: "The Final Act"
+Description: "During the night, a crowd of Sombrians surrounds the city palace. Violence starts to spread across the city as the police try to restore order. However, well-organised Cells of Sombrians keep police reinforcements tied up away from the palace with ambushes and blockades. You know that such overt actions make the deployment of the Royal Army only a matter of time, so you need to act fast. You remove the Crystal Heart and throw the Dark Heart in its place. Immediately, giant storm clouds appear in the sky, blocking out the moon. You and your friends stand in a circle around the heart and start chanting the spell. The crowd supports you. "Usque ad septentrionem glacies extremo qui suscitatur qui inscribitur contra fortunam sol et luna post horizontum posuit in sempiternum! Et ille timor hostium suorum ferit!""
+
+Option A: "Spiritis!"
+  - set_country_flag = ghosts_bonus
+  - triggers: crysom.2
+
+Option B: "Vis!"
+  - set_country_flag = strength_bonus
+  - triggers: crysom.2
+
+Option C: "Imperium!"
+  - set_country_flag = power_bonus
+  - triggers: crysom.2
+

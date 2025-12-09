@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: STL_elections
+================================================================================
+Name: "Our Elections"
+Description: "How can ponies be equal if everyone cannot have the opportunity to lead it? Allowing a leader absolute power was our mistake, and we shall not allow it again. We shall consult, and then WE shall choose."
+
+Prerequisites: STL_society_reform AND STL_abolish_equality
+Cost: 10 days
+
+Effects:
+  - triggers: starlight.14
+
+--------------------------------------------------------------------------------
+EVENT: starlight.14
+--------------------------------------------------------------------------------
+Title: "Preparing for an Election"
+Description: "The remaining ponies of Our Town have agreed - election shall be the way forward. Candidates have been invited to submit their names and two choices have emerged.
+
+The first is Double Diamond, current defacto leader and the second in command after Starlight Glimmer. He speaks of the need to rebuild a New Equality, with cutie marks, based around fairness, friendship and equality. He notes the success of the neighbour Stalliongrad in their similar ideology. If Stalliongrad can succeed, why not in the birthplace of Equality?
+
+The other is Feather Bangs. The renowned heartthrob has recently returned from Ponyville in Equestria, he speaks of what he has learnt there - of how Ponyville has seen success in a different way - a way where difference is allowed and balanced with friendship and compromise.
+
+Normally such ideas would be rejected in Our Town, but tired ponies look to him for a way out of their misery, and the shining smile of the town baker Sugar Belle on her trading trips to Ponyville speaks the truth of Feather's words. Others recall the visit of Ponyville Princess Twilight Sparkle, who first exposed Starlight Glimmer's deception."
+
+Option A: "A big choice for a small town..."
+  - add_political_power = 10
+  - triggers: starlight.15
+
+--------------------------------------------------------------------------------
+EVENT: starlight.15 [triggered by starlight.14]
+--------------------------------------------------------------------------------
+Title: "Election Day"
+Description: "A strange attitude pervades Our Town, of hope and foreboding alike. The candidates shake hooves in a final show of good will, before announcing the polls open.
+
+One by one, the ballots are cast. The margin is small, but decisive..."
+
+Option A: "Double Diamond Wins."
+  - add_political_power = 10
+  - set_country_flag = double_diamond_elected
+
+Option B: "Feather Bangs Wins."
+  - add_political_power = 10
+  - set_country_flag = feather_bangs_elected

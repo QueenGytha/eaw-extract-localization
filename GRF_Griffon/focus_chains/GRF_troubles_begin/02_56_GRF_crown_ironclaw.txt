@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: GRF_crown_ironclaw
+================================================================================
+Name: "The Firer"
+Description: "Through fierce, merciless power, Ironclaw has made it clear to us that it is he who knows best, and that he will stop for nobody to secure glory for Nova Griffonia. Let us march onwards, to claim and carve out a new Empire for ourselves! Long live Firer Ironclaw!"
+
+Prerequisites: GRF_slavery AND GRF_nationalization AND GRF_haukland_plan
+Cost: 5 days
+
+Effects:
+  - triggers: griffons.15
+
+--------------------------------------------------------------------------------
+EVENT: griffons.15
+--------------------------------------------------------------------------------
+Title: "The New Firer"
+Description: "Following Highhill's recent coup d'etat, fascist party leader Ironclaw was made leader of the griffons. Unsurprisingly, he and his followers would not be satisfied with the election result itself, and it was today announced that the griffons had given absolute power to their leader, including rule by decree. Many hundreds of griffons arrived to see the spectacle. A marching band of over 2000 soldiers commenced the ceremony, followed up by a speech from Ironclaw himself after which he then declared himself Firer. "Today is our day," Ironclaw said in his speech. "Today is the day we rid ourselves from the corrupt, degenerate and weak democracy that has been plaguing our beautiful country. Today we look forward eagerly. A new, bright future awaits us! Our destiny awaits us!" The griffons' neighbours have visibly been growing nervous over these recent developments, and the world as a whole will have to look out for a stronger, united griffon folk. We shall watch how this situation develops."
+
+Option A: "Long live the Firer!"
+  - add_ideas = GRF_phoenix
+  - set_country_flag = GRF_ironclaw_emperor_set
+  - Grants Idea: "The Griffonian Phoenix"
+  - triggers: newsg.6
+
+--------------------------------------------------------------------------------
+EVENT: newsg.6 [triggered by griffons.15]
+--------------------------------------------------------------------------------
+Title: "The New Firer"
+Description: "[This.GetNewspaperHeader]After a recent military coup d'etat, Reyhard Ironclaw and his supporters seized power in Nova Griffonia. The following months, Ironclaw made an attempt at realising his ambitions, by enacting policies that supported Griffon superiority, even going as far as to revive slavery of foreign races.
+
+Now, after having conquered foreign lands for himself, he has been given by his puppet-parliament absolute power, including rule by decree, under much celebration. The neighbours of the new Western Griffonian National State are now worried that Ironclaw's ambitions might not yet end there, and they are preparing for a possible invasion from this new, rising National State."
+
+Option A: "What a loon."

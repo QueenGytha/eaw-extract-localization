@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: hippogriff_abyss.1006
+
+TRIGGERED BY:
+  [DECISION] HIP_SIR_siren_expansionism "Siren Expansionism"
+           from: HIP_decisions.txt
+  [DECISION] HIP_SIR_negotiate_for_purrsia "Negotiate for Purrsia"
+           from: HIP_decisions.txt
+  [DECISION] WNG WNG
+           from: HIP_decisions.txt
+
+Events in chain: hippogriff_abyss.1006, hippogriff_abyss.1007, hippogriff_abyss.1008
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.1006
+--------------------------------------------------------------------------------
+Title: "The Forceful Request"
+Description: "When Abyssinia fell to the new menace of Northern Zebrica, the sirens, many within Wingbardy feared for the colonies that remained there under our control. And now, they have come under threat, but in a different way. Though flanked by many clearly enthralled creatures, a single hippogriff who calls himself Plumage Moonfeather has come to negotiate for ownership of said colonies, in particular Purrsia, for the sirens. Offering large sums of money for the territories, his request is incredibly generous for our side, though he has also made it clear that should we reject it, consequences may be on the horizon for not just the colonies, but all of Wingbardy.
+
+The offer is tempting, especially with what is being offered to us. Allowing us to benefit while simultaneously ensuring we are not in the way of the rising power would certainly help keep the peace, at least for us. But we also must consider that this would permanently end our ambitions on Zebrica, should we have them. If we ever wanted to end this menace for good, those lands may be critical if a future war does break out, and we maintain the advantage on land and sea."
+
+Option A: "They can have it, we have no interest in Zebrica anymore."
+  - add_political_power = 100
+  - triggers: hippogriff_abyss.1007
+
+Option B: "We will never give up our colonies!"
+  - triggers: hippogriff_abyss.1008
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.1007 [triggered by hippogriff_abyss.1006]
+--------------------------------------------------------------------------------
+Title: "The Colonies Ours"
+Description: "Returning from his trip to Wingbardy, Plumage has returned with good news. The Wingbardians, either fearing our powers or driven by their greed, have agreed to withdraw from Abyssinia immediately and turn over control of their former colonies to us. The local population has already been subdued via song, and the Wingbardians compensated with monetary gains we could not care less for. Regardless of such costs, we can consider this deal an unmitigated success."
+
+Option A: "He proves his worth to us yet again."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.1008 [triggered by hippogriff_abyss.1006]
+--------------------------------------------------------------------------------
+Title: "The Offer Rejected"
+Description: "While we expected greed to triumph over all else for the griffons, it seems that not even smooth words and dangling bribes could persuade the Wingbardians to hoof over their colonies. Plumage has been forced to return empty-clawed, likely a result of his own negligence as much as their stubbornness. While this is no reason to engage in full scale war, at least for now, we will remember this slight when the time comes one day for them to pay their dues to us."
+
+Option A: "Yet another failure on his part..."
+  - add_political_power = 50

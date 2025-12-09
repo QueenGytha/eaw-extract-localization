@@ -1,0 +1,24 @@
+================================================================================
+EVENT CHAIN: NEvillages.18
+
+TRIGGERED BY:
+  [EVENT] NEvillages.18
+
+Events in chain: NEvillages.18, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.18
+--------------------------------------------------------------------------------
+Title: "Landowners strongly protest modernisation"
+Description: "Recently, a major landowner, in protest of the widespread reforms sweeping the nation, rallied his serfs and tenant workers to march in the streets of many of our major towns and cities. The effects of the March have been striking, with ponies coming out of their houses in droves to support the marchers, swelling their numbers enormously. It seems our reforms are even less popular than we had thought."
+
+Option A: "Damn them! The reforms go ahead!"
+  - add_political_power = -75
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "We should stop the reforms temporarily until the situation calms down."
+  - add_political_power = 30
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"

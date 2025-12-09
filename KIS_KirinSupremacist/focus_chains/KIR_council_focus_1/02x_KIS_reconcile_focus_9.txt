@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: KIS_reconcile_focus_9
+================================================================================
+Name: "The War of Containment"
+Description: "The Rising Fire is a threat that we must contain before it spreads out of control like a raging wildfire. We shall fight alongside Vermilion to put it down, but we should also keep in mind that a strong Vermilion may not be to our benefit. Perhaps it may be better to contain the Rising Fire instead of extinguishing them to keep Vermilion weak..."
+
+Prerequisites: (KIS_reconcile_focus_7b OR KIS_reconcile_focus_8)
+Cost: 7 days
+
+Effects:
+  - set_country_flag = KIS_reconcile_focus_9_flag
+  - declare_war_on
+  - triggers: kirin_news.14
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.14
+--------------------------------------------------------------------------------
+Title: "North Kiria Declares War on the Republic!"
+Description: "[This.GetNewspaperHeader]Airwaves across the fractured Realm of Kiria sprang to life this morning with news that Chairkirin Fickle Current of the NAKP has mobilized the resources controlled by Fragrance toward the destruction of the threat posed by Rising Sun's Fraternal Republic of Kiria. Citing the danger of revolution and heresy to the long-term stability of the Vermilion Realm of Kiria, Fickle Current expressed his unyielding support for Matriarch Superior Rain Shine in Vermilion and pledged to do everything in his power to fight until the threat posed by the Rising Fire heretics is no more. With the rest of the Realm aligned against them, this may spell the end for the revolt in the western lands of Kiria."
+
+Option A: "Together we shall restore peace!"
+  - add_war_support = 0.05
+
+Option B: "Better the devil you know than the one you don't."
+  - add_political_power = 50
+
+Option C: "The Rising Fire shall never be snuffed out!"
+  - add_war_support = 0.05
+
+Option D: "The whole Realm's gone up in flames..."

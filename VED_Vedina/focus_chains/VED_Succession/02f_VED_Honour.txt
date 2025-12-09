@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: VED_Honour
+================================================================================
+Name: "The Quest of Honour"
+Description: "The princess feels a need to prove her honour and valour, so when news of a group of bandits in a nearby village gets to her ears she is quick to ready herself to dispatch them."
+
+Prerequisites: VED_Prepare
+Cost: 5 days
+
+Effects:
+  - set_country_flag = VED_quest_block_focuses
+  - triggers: vedina_quest.18
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.18
+--------------------------------------------------------------------------------
+Title: "Bandits!"
+Description: "Another great Vedinan value is the value of honour. Thus, the Princess has come to the County of Flodbotten. Reports of bandits and brigands have come from the county recently, and the local Vedinan nobility seems to have done nothing about it. In order to deliver justice to the county, the Princess must intervene! But how exactly?"
+
+Option A: "Confront the vagabonds bravely!"
+  - triggers: vedina_quest.19
+
+Option B: "Lure them into an ambush."
+  - triggers: vedina_quest.56
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.19 [triggered by vedina_quest.18]
+--------------------------------------------------------------------------------
+Title: "Confronting the Lord"
+Description: "The Count of Flodbotten greeted the Princess with open claws. He freely admits that he was using the bandits for his own gain. In fact, he offers the Princess a portion of the profits should she let him continue. It's a generous offer indeed, but can the Princess really afford to damage her integrity?"
+
+Option A: "For the right price she can."
+  - set_country_flag = VED_Trickery
+
+Option B: "Never!"
+  - triggers: vedina_quest.20
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.20 [triggered by vedina_quest.19]
+--------------------------------------------------------------------------------
+Title: "Change In Management"
+Description: "The Count has to go, that is for sure. But should the Princess deal with this? She could simply promote a new knight to the position and revoke the count's title, but that would no doubt anger the rest of the nobility. She could put him on trial as well, surely that would be the right thing to do?"
+
+Option A: "I am the law!"
+
+Option B: "A fair trial!"
+  - triggers: vedina_quest.21
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.21 [triggered by vedina_quest.20]
+--------------------------------------------------------------------------------
+Title: "The Trial"
+Description: "After a fair trial by public jury, the Count is sentenced to death. He is executed and a new regional governor, known for her dedication to law and order, is installed in his place. Justice has prevailed and the Princess has proven herself to be an honourable ruler for Vedina."
+
+Option A: "Honour is all."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.56 [triggered by vedina_quest.21]
+--------------------------------------------------------------------------------
+Title: "A Plot Twist"
+Description: "This isn't about just bandits anymore. Unfortunately, the quest will not be so straightforward. After confronting the bandits and defeating them in combat, the Princess learned that the local count is actually sponsoring them! He is using the bandits to raid trade convoys, then offers his own soldiers to the merchants for a high price, making quite a profit from protecting the caravans and barges. Sköldsvärd could just leave it, she had defeated the bandits for now, but would it not be better to solve this once and for all?"
+
+Option A: "Let's solve this properly."
+  - triggers: vedina_quest.19
+
+Option B: "Nah, job done."
+  - set_country_flag = VED_Trickery

@@ -1,0 +1,73 @@
+================================================================================
+FOCUS: WIT_fate_of_barrad
+================================================================================
+Name: "The Fate Of Barrad"
+Description: ""It is a shame what became of once opulent and imperial Ambrosius, spurned from his advances, and left to languish in boredom. If I ruled back in the day, such a disaster would have not occured, and he would have been among my advisors. There is no solace from pondering on what could have been done, merely one from putting an end to the magocrats' madness.""
+
+Prerequisites: WIT_save_barrad
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.61
+  - triggers: wittenland.67
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.61
+--------------------------------------------------------------------------------
+Title: "The Barrad Question"
+Description (variant 1): "At long last, we have firmly secured Barrad and reclaimed the region for our nation, ending any autonomy it had under the tyrannical rule of the Magocracy. But now we must decide what to do with the land. Decades of freakish magical experiments and a massive refugee wave have left the area desolated, with countless empty villages dotting the land that is wracked by sandstorms in winter and blizzards in summer. Escaped test subjects roam the land, preying on unwary travellers. Those few who remain are miserable yet hardy ponies who no longer fear Tartarus, for they have experienced something worse.\n\nThere are multiple options to consider, with the most reasonable ones being the full annexation of the region and restoration of Wittenlandic rule. Our mages would then get to work, undoing the damage and draining dark magic from the land. This would of course take a long time, but would allow us to utilize local industry and govern the local populace. The other option is to simply evacuate the entire region, and moving all the magical machines to Wittenland proper. This would be a huge effort, but nopony should endure life in the devastated land of Barrad. The final, most unorthodox option that seems too terrible to even consider is to contact the remaining members of the Magocracy and cooperating with them. It's extremely unlikely [Root.GetLeader] would choose it, but it is an option nevertheless."
+Description (variant 2): "At long last, we have firmly secured Barrad and reclaimed the region for our nation, ending any autonomy it had under the tyrannical rule of the Magocracy. But now we must decide what to do with the land. Decades of freakish magical experiments and a massive refugee wave have left the area desolated, with countless empty villages dotting the land that is wracked by sandstorms in winter and blizzards in summer. Escaped test subjects roam the land, preying on unwary travellers. In fact, we have found no signs of sapient life except for those daring travellers. It seems no one lives here any longer. It is hard to say what exactly happened, but clearly the ponies either fled the region entirely, or something truly terrible happened to them.\n\nThe empty wasteland is of no value to us any longer, and any ponies refuse to migrate there, saying that the land is cursed. It is entirely possible they are correct. [Root.GetLeader] has therefore decided to quarantine the entire area, only allowing the most capable of mages to enter it in order to begin the slow process of cleansing dark magic that has infested the region. Perhaps, in several decades, we can lift the quarantine and repopulate the land once more."
+
+Option A: "We will fully re-integrate the region."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - set_country_flag = WIT_unlock_barrad_cleansing
+
+Option B: "We must evacuate the region at once!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_manpower = -75000
+  - add_manpower = -150000
+  - add_manpower = -250000
+
+Option C: "We have no choice but to quarantine Barrad."
+
+Option D: "Perhaps we could cooperate with the magocrats..."
+  - add_political_power = -50
+  - add_ideas = NIM_BAR_cooperation
+  - Grants Idea: "Cooperation with Barrad"
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.67
+--------------------------------------------------------------------------------
+Title: "Two Stars"
+Description: "The door to White Star's throne room opened, and a pair of Excubitors entered, hauling a miserable unicorn in shackles with them. They threw him on the floor in front of her majesty, who sat on her throne and looked down upon her brother with a judging gaze.
+
+Slowly, Silver Star pushed himself up, his hooves trembling. He glanced at White Star's ferocious eyes and immediately looked away.
+"You've always been such a coward," White Star muttered. "I would not be surprised if you fear your own shadow. But you never learned there was nothing wrong with that, or that you could seek help from others so you could manage your fears. Instead, you began to dabble in the dark arts. Above all, you feared death, and you were willing to sacrifice everything to avoid it. Am I right?"
+Silver Star whimpered something incoherent.
+"Answer me! I may be your Queen, but I am also your elder sibling!"
+"Y-yes," Silver finally managed to say. White Star sighed deeply. "I am sorry. But the things you did after you escaped our family manor... I cannot believe my own flesh and blood is responsible for such abhorrent acts. Don't you realize that by trying to escape from death, you have ran headlong into it? The Witenagemot is demanding me to execute you immediately."
+Silver Star seemed to shrink in size as he sat down on the floor.
+"I do not want to do that, of course. And I don't believe in harsh punishments. I believe anypony can learn to be better. Including you." She stood up and walked down the steps from her throne. When she was in front of Silver Star, she offered him a hoof. "Silver, I still regret shouting at you on that fateful night when I discovered your practice of dark magic. I knew you were easily scared yet I allowed hate to dictate my actions. I promise to be more understanding now. I want to redeem you from doom."
+Silver Star glanced at her eyes and said nothing.
+"It's either this or execution tomorrow dawn," White Star stated dryly.
+Silver squealed and grasped White Star's hoof. She pulled him up and embraced him, making Silver gasp.
+"Sister, I... I am sorry for everything," he finally spoke and cried into her shoulder."
+
+Option A: "Perhaps he can be redeemed after all."
+  - triggers: wittenland.152
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.152 [triggered by wittenland.67]
+--------------------------------------------------------------------------------
+Title: "Redemption"
+Description: "It is difficult for a person to change. During the first weeks of life in the Royal Palace, Silver Star still acted the same as before. He remained in his personal quarters and only spoke with his sister, barely eating anything as he believed the food could've been poisoned by ponies who wanted him dead. Worst of all, an undead rat was discovered by a maid, so Silver continued to experiment with forbidden necromantic spells.
+
+At first White Star felt resigned and desperate. It would've been simpler to lock up her little brother in a safe and isolated prison cell and leave him there. But in the end she refused to give up, feeling determined about saving her brother.
+
+She entrusted her mareservant Dayne with some of her royal duties to spend more time with Silver. She invited him to banquets and encouraged him to chat with nobles and the staff of the palace, to get him to come out of his shell. She taught him various spells that had nothing to do with dark magic. Most importantly, she invited a Gryphian cossack to come for a visit. At first, Silver Star was terrified and hid behind a curtain, but the cossack proved to be a friendly and warm individual who loved to make jokes and laugh. Some of his jokes were so good that even Silver showed signs of amusement (mostly because White Star was the butt of the jokes).
+
+After several moons, Silver Star was a changed stallion. While still an introvert, he now openly talked to other ponies in the castle and regularly met with his new cossack friend. He even started to write a book on healing magic. White Star was so proud of her brother that she offered him a high-ranking position in the Royal Army."
+
+Option A: "True nobility is being superior to your former self."

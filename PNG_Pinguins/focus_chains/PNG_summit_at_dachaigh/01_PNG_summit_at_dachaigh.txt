@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: PNG_summit_at_dachaigh
+================================================================================
+Name: "Summit at Dachaigh"
+Description: "Time of our King is running short. Before he sets off to join our ancestors in the great beyond, he must first make a decision. Who shall rule after his death? King Lolo has produced no heirs, so he and his council must decide on who shall inherit the throne after he is gone."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: penguin.1
+
+--------------------------------------------------------------------------------
+EVENT: penguin.1
+--------------------------------------------------------------------------------
+Title: "The Summit at Dachaigh"
+Description: "After almost 4 years in power, King Lolo is nearing the end of his lifespan. The particular breed of penguin he belongs to is a short lived and weak one, but despite this Lolo has proved himself as an amazing and capable leader. Sadly, his time is fast approaching, and before he sets off to join our ancestors in the great beyond, he must first make a decision. Who shall rule after his death? King Lolo has produced no heirs, so he and his council must decide on who shall inherit the throne after he is gone."
+
+Option A: "Show me the list of Candidates."
+  - triggers: penguin.2
+
+--------------------------------------------------------------------------------
+EVENT: penguin.2 [triggered by penguin.1]
+--------------------------------------------------------------------------------
+Title: "The Candidates"
+Description: "The great list of candidates has been pulled out and shown to the council, and together they have decided on the best two candidates they could find. The first candidate is Hindrik Aberg, a relatively young penguin hailing from the Nithean province. The second candidate is Orvar Njordin, a radical from the inner city of Dachaigh. "
+
+Option A: "Show me more about Hindrik Aberg."
+  - triggers: penguin.3
+
+Option B: "Show me more about Orvar Njordin."
+  - triggers: penguin.4
+
+--------------------------------------------------------------------------------
+EVENT: penguin.3 [triggered by penguin.2]
+--------------------------------------------------------------------------------
+Title: "Hindrik Aberg"
+Description: "Hindrek Aberg was born in the Nithean province to a small noble family, he received the best education he could possibly get, even being sent to a school in the Crystal Empire to get his education. Your council members inform you that he is a rather hopeful and naive penguin, believing in the Equestrians ideal of peace and harmony. "
+
+Option A: "He shall be the new King."
+  - set_country_flag = PNG_aberg
+
+Option B: "Bring me the list again."
+  - triggers: penguin.2
+
+--------------------------------------------------------------------------------
+EVENT: penguin.4 [triggered by penguin.3]
+--------------------------------------------------------------------------------
+Title: "Orvar Njordin"
+Description: "Orvar Njordin is a rather peculiar choice from the council. He is an excellent statesmen and has brought prosperity to the city of Dachaigh many times by introducing new reforms and such, on the downside he is perhaps one of the most radical penguins in the kingdom. He has been seen attending supremacist groups, a recent thing in Dachaigh, and has even been heard saying rather racist remarks regarding the polar bears and even the griffons."
+
+Option A: "He shall be the new King."
+  - set_country_flag = PNG_njordin
+
+Option B: "Bring me the list again."
+  - triggers: penguin.2

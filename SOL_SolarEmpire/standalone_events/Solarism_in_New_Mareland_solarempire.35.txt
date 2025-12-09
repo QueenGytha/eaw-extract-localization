@@ -1,0 +1,98 @@
+================================================================================
+EVENT CHAIN: solarempire.35
+
+TRIGGERED BY:
+  [EVENT] solarempire.35
+
+Events in chain: solarempire.35, solarempire.36, solarempire.37, solarempire.31, solarempire.32, solarempire.33
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.35
+--------------------------------------------------------------------------------
+Title: "Solarism in New Mareland"
+Description: "New Mareland has once again vowed to serve us, under the Empress. While this is good news to us all, some elements of our military and government suspect that New Mareland's government could still secretly hold strong ties to our old enemies, such as Luna. As such, they have suggested that we "remove" [solar_EQC.GetLeader] from power and install a more faithful and loyal pony in their stead.
+
+Should we keep the current government in charge and let them continue their relatively successful reign, or is it time for a change of regime?"
+
+Option A: "[EQC.GetLeader] has done an alright job."
+  - triggers: solarempire.36
+
+Option B: "Send one of our loyal ponies to ensure compliance."
+  - add_political_power = -100
+  - triggers: solarempire.37
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.36 [triggered by solarempire.35]
+--------------------------------------------------------------------------------
+Title: "Imperial Support"
+Description: "Following the recent developments within our nation, there have been many rumours surrounding the "legitimacy" and "loyalty" of our government to the Empire. The Empress herself heard of these concerns and suspicions, though there doesn't seem to be anything to fear. She has made it clear to both us and her advisors that we are faithful enough for our job, and that our reign of "relative success" may continue on. While only a little bit insulting, this is good news, overall."
+
+Option A: "We get to keep our heads, thankfully."
+
+Option B: "We have no need for her dictates."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.37 [triggered by solarempire.35]
+--------------------------------------------------------------------------------
+Title: "Imperial Intervention"
+Description: "Following our struggle for power and submission to the new Empire, there have been many talks and rumours both in New Mareland and in the Empire surrounding our government's legitimacy and "loyalty" to the Empress. Unfortunately, the Empress herself has caught wind of this intrigue, and she fears that we might not be as loyal as we claim, saying that we still have much sentiment for the enemies of the Empire. Her plan is to remove our current government from power and to install a loyalist pony from the Empire as our new ruler. This would not be received well by anyone but the Imperials across the sea, but do we even have a say against the behemoth that is the Empire?"
+
+Option A: "If that's her wish..."
+
+Option B: "This is too much, we refuse!"
+  - triggers: solarempire.31
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.31 [triggered by solarempire.31]
+--------------------------------------------------------------------------------
+Title: "Resistance in [From.GetName]!"
+Description: "It appears that after our resounding victory over the forces hostile to Harmony, the Government of our Griffonian Colony has declared their independence from us, wishing to sever all diplomatic ties to the Empire and, specifically, the Empress. The griffon lands are far away, and may not be worth chasing after - though this may be seen as a sign of weakness by the world and our enemies."
+
+Option A: "Let them go, the Empress has no interest in the Griffon Continent."
+  - add_political_power = -200
+  - clr_country_flag = EQC_considering_breakaway
+  - triggers: solarempire.32
+
+Option B: "Their punishment will be swift and merciless!"
+  - set_country_flag = EQC_destined_to_be_an_RK
+  - clr_country_flag = EQC_considering_breakaway
+  - create_wargoal
+  - triggers: solarempire.33
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.32 [triggered by solarempire.31]
+--------------------------------------------------------------------------------
+Title: "[From.Capital.GetName] Remains Silent"
+Description: "Our bold move to secure independence has paid off, as the new [From.GetAdjective] government has not shown any sign of resistance or protest to our actions. They remain a threat, but at least we are free from their rule."
+
+Option A: "Hooray!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.33 [triggered by solarempire.31]
+--------------------------------------------------------------------------------
+Title: "[From.Capital.GetName] Mobilises"
+Description: "A Telegram from [From.Capital.GetName] has just reached [Root.Capital.GetName], stating that our Declaration of Independence is equal to a Declaration of War. We must ready ourselves for yet another war - this time against our old friends at home."
+
+Option A: "We must prepare for the worst."

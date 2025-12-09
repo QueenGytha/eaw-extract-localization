@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.14
+
+TRIGGERED BY:
+  [EVENT] war_justification.14
+
+Events in chain: war_justification.14, war_justification.214
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.14
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Challenges [From.GetAdjective] Pretensions"
+Description: "'[From.GetName] may think themselves more modern and advanced than us, but the truth is that their nation has not been tested as ours has, nor are they prepared for the threats now plain to see on the horizon. By their disdain towards us, and preventing us to seize that which is rightfully ours, they have made us one of those threats to themselves. Their weak and divided nation will hardly resist our claims.'
+
+The derisive opinion of [From.GetName] long held by the [Root.GetRulingParty] has developed from criticism to hostility. Although popular opinion is that the [From.GetAdjective] people want to avoid war, [Root.GetLeader] claims that their elected leaders have provoked it through their arrogance."
+
+Option A: "They do not know how strong our hardships have made us."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.214
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.214 [triggered by war_justification.14]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Challenges [Root.GetAdjective] Pretensions"
+Description: "'[Root.GetName] may think themselves more modern and advanced than us, but the truth is that their nation has not been tested as ours has, nor are they prepared for the threats now plain to see on the horizon. By their disdain towards us, and preventing us to seize that which is rightfully ours, they have made us one of those threats to themselves. Their weak and divided nation will hardly resist our claims.'
+
+The derisive opinion of [Root.GetName] long held by the [From.GetRulingParty] has developed from criticism to hostility. Although popular opinion is that the [Root.GetAdjective] people want to avoid war, [From.GetLeader] claims that our elected leaders have provoked it through their arrogance."
+
+Option A: "The voices for peace among the [From.GetAdjective] people are, of course, silenced."

@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: HIP_fate_high_command
+================================================================================
+Name: "The Fate Of The High Command"
+Description: "Three of the six ponies who ran this monstrous system have been captured, with only one fate awaiting: death. The only question remaining is how the execution is to be carried out. The guillotine and the firing squad are classics, but there are other options available, should we wish for something more unorthodox..."
+
+Prerequisites: HIP_attack_bat
+Cost: 6 days
+
+Effects:
+  - triggers: hippocommie.6
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.6
+--------------------------------------------------------------------------------
+Title: "A New Method of Execution"
+Description: "Posada took in the new experimental reactor, savoring the feeling. What she was about to do would finally bring justice to the victims of Chiropterra. Even the other three Lord and Lady Commanders who had escaped her grasp would know true fear.
+
+"You'll appreciate this, Lightning Charm. You're going to see just what discipline can offer! And Lunar Hail, I've heard you're a very faithful pony. Surely you will be grateful for this ultimate test of faith. You held the line well, Stone Palisade. Today you'll get to see if your own resolve is as strong."
+
+"The situation is simple, fillies and gentlecolts. Any of you who renounces your beliefs, and goes on record saying that Nightmareism is evil and all partisans are to stand down immediately - you will receive the kindness of a bullet. Anyone who doesn't will be exposed to the full power of this reactor and die in unimaginable agony. So, who wants to betray everything they ever stood for?"
+
+No one answered. They all glared at her with pure hatred. Finally, Lunar Hail spoke. "Bleed to death, faithless abomination."
+
+"Oh, that reminds me. We don't know the precise effects, but they should be very interesting. I'm sure you'll have plenty of time to contemplate them yourselves while-"
+
+The doors slammed open, and a breathless Skystar rushed in. "You can't do this, Posada! They might be evil... they might be monsters... but nocreature should suffer this kind of torture!"
+
+"The Supreme Workers' Council left their fate up to me, Skystar," Posada replied coolly. "And they're going to get what they deserve."
+
+Skystar dropped to the floor. "Look at them, Posada! They're helpless prisoners. What you're about to do to them is the kind of thing THEY do, not us! Remember about how you spared my family? How you didn't have the capitalists shot? Please, don't become a torturer."
+
+"You feel that strongly about this?" Posada inquired. Skystar nodded, silently pleading.
+
+Posada frowned. She could choose to only have them shot, showing mercy to monsters who didn't deserve it. Or she could go ahead with the plan, and risk losing Skystar as a friend. What would she do?"
+
+Option A: ""It seems my conscience has saved you monsters. A bullet it is.""
+  - add_stability = 0.05
+
+Option B: ""I'm sorry, Skystar. Their victims must have justice.""
+  - add_political_power = 100
+  - triggers: hippocommie.37
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.37 [triggered by hippocommie.6]
+--------------------------------------------------------------------------------
+Title: "Medical Report MOONFALL"
+Description: "Author: Doctor XXXXXXXXXX
+
+Date: [GetDate]
+
+Summary: The Lord Commanders were afflicted with roughly eleven thousand roentgens. After initial burns (treated by washing the affected areas with water) and cellular trauma, a recovery seemed imminent, as symptoms softened. 24 hours after dosage, the Lord Commanders conversed, with Lunar Hail mocking [HIP.GetName]'s pathetic torture department.
+Over the next 48 hours, cellular damage progressed as cells died but could not be replaced. Samples taken indicated the DNA had been nearly completely destroyed.
+Across the next week, further symptoms manifested, and those already present continued to worsen (see pages 68-88 for full details). 107 hours after dosage, a nurse attempted to murder the Lord Commanders, but was stopped by orderlies. He was quoted as saying, "This is monstrous. It's disgusting. Why are we keeping these poor people alive? Do you pretend not to hear them begging for us to kill them?"
+In the final week, cellular and internal damage became catastrophic to a level never seen before in any patient in the literature. The full list of symptoms recorded is relegated to the appendix.
+Conclusion: Acute radiation syndrome is a horrific death. I hope we never have to treat victims afflicted with it again. Should we need to, gods forbid, we have hopefully learned at least a little here."
+
+Option A: "Personal note: You make me sick, General Secretary."
+  - set_country_flag = HIP_colour_resigned

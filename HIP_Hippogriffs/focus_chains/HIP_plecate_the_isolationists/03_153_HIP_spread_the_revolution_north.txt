@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: HIP_spread_the_revolution_north
+================================================================================
+Name: "War Plan Thorium"
+Description: "Revolutionary North Zebrica is more than just a name, it is a symbol of our aspirations. The time has come to liberate our unfortunate comrades still toiling under capitalism in neighboring Warzena. We shall free the Warzenan proletariat, by force if necessary. The vanguard of the revolution shall not abandon its kin!"
+
+Prerequisites: (HIP_liberation_of_the_high_seas OR HIP_destory_the_methods_of_war)
+Cost: 6 days
+
+Effects:
+  - triggers: hippocommie.41
+  - triggers: hippocommie.67
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.41
+--------------------------------------------------------------------------------
+Title: "[HIP.GetName] Demands Unconditional Surrender"
+Description: "General Secretary Posada has sent a letter to our government, stating in no uncertain terms that the Hippogriffs intend to annex us into their nation. Denouncing our government as "reactionary and capitalistic," she has threatened an immediate military invasion unless we surrender. "We have no desire to spill blood against our neighbors," the letter reads, "but we refuse to let the proletariat of Warzena suffer any longer, and will liberate them by force if necessary."
+
+What is the decision of our ruler?"
+
+Option A: "We cannot hope to resist them..."
+  - annex_country
+
+Option B: "We will not be cowed by communist imperialists!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.67
+--------------------------------------------------------------------------------
+Title: "Diplomatic Offer from [HIP.GetName]"
+Description: "[HIP.GetName] has invited us to join them in an alliance. General Secretary [HIP.GetLeader] sent a letter offering critical support to our government and arguing that all the socialists of North Zebrica will be stronger if we stand together against the forces of reaction.\n\nShould we accept, we will gain a powerful ally that could significantly aid our diplomatic and military efforts. However [HIP.GetName] is likely to take the lead in this alliance, and there are concerns that they might prioritize their own interests while neglecting ours."
+
+Option A: "Of course we will join our comrades!"
+
+Option B: "We must have our independence!"
+  - triggers: hippocommie.101
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.101 [triggered by hippocommie.67]
+--------------------------------------------------------------------------------
+Title: "Zeirutid's Letter"
+Description: ""Dear General Secretary Posada,\n\nI have no wish for war between our people. I see many similarities between us, even though our methods differ substantially, and I still believe we can come to an agreement if you and your followers are willing to listen. Your achievements in Hippogriffia are admirable, as is the way you have addressed the Zumidian zebras as your comrades, rather than your subjects. However, I cannot allow you to continue in your current path, and I hope by the time you have read this letter you will see why.\n\nYou have always spoken against imperialism, but while your presses spill rivers of ink rightly condemning it, your armies prepare to spill rivers of blood to bend the nations of North Zebrica to your will. Do you not see the contradiction? I have praised your state and its achievements, but the culture, the history, and thus the destiny of Hippogriffia is not that of Zarantia, Warzena, Chiropterra, or indeed of Zumidia or Zonicia. And so as one idealist to another, I would like to offer you an alternative vision.\n\nLet us work together, as a commonwealth of independent nations, supporting each other in developing their own unique forms of harmonious life. I ask that we combine our resources to rebuild the nations of this region devastated by this era of war, and then to walk with them in friendship rather than ruling over them in a vast super-state.\n\nI understand that our visions are very different, and that they may seem totally incompatible even, but I trust you will see the wisdom in these words and abandon your current ambitions in favour of something which trusts the creatures of other nations to determine their own destinies.\n\nSincerely,\n-Zeshmunazash Zeirutid."\n\nPosada set down the letter, her claws shaking slightly after the third re-read. The Lichtenberg scar on her back was itching again. She took out a pen, intending to write a response, but after ten minutes of staring at the paper she still hadn't written anything."
+
+Option A: "For the first time in years, Posada was struck silent."

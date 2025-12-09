@@ -1,0 +1,25 @@
+================================================================================
+FOCUS: BUF_NLR_war
+================================================================================
+Name: "Hostage of the Situation"
+Description: "The mighty nation of Equestria has been split in half, giving us a unique opportunity. We could join with Equestria, gaining legitimacy as a nation of our own. We could stay neutral, waiting until we are attacked, and then retaliate. Or we could turn outwards and either join with [NLR.GetLeader] or carve a path alone. Whatever we choose, the fate of [BUF.GetName] hangs in the balance!"
+
+Prerequisites: None (root focus)
+Cost: 3 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: bufstate.39
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.39
+--------------------------------------------------------------------------------
+Title: "Caught off-guard"
+Description: "In light of the cataclysm splitting Equestria apart, we have called an emergency Chief Council. What political path shall we take?"
+
+Option A: "Support harmony."
+  - set_country_flag = be_harmonic_civil_war
+  - set_country_flag = support_chief_strongheart
+
+Option B: "Time to fight for our land."
+  - set_country_flag = be_passive_agressive_civil_war

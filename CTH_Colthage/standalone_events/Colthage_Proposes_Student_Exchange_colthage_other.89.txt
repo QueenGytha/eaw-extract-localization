@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: colthage_other.89
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: CTH_decisions.txt
+  [DECISION] CTH_propose_student_exchange "Propose Student Exchange To [FROM.GetNameDef]"
+           from: CTH_decisions.txt
+  [DECISION] FROM FROM
+           from: CTH_decisions.txt
+
+Events in chain: colthage_other.89, colthage_other.90, colthage_other.91
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.89
+--------------------------------------------------------------------------------
+Title: "Colthage Proposes Student Exchange"
+Description: "The Colthaginian government, now mostly made up of zebras belonging to the technocratic Scientific Clique, has dispatched envoys to us proposing that we start a mutual student exchange programme. Their suggested programme would allow students from one country to study abroad in the other for up to one full year. They claim that giving students this opportunity to become immersed in foreign history and culture will spur innovation via the transfer of ideas.
+
+The theory goes that as new experiences shape the education of pupils, it will lay the groundwork for more technological breakthroughs while furthering the knowledge of all creatures. Additionally, they assert that it will result in increased understanding and better relations between us, eventually ensuring the future prosperity of both our nations."
+
+Option A: "Sounds like a wonderful idea!"
+  - triggers: colthage_other.90
+
+Option B: "No, we have little to gain from this."
+  - triggers: colthage_other.91
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.90 [triggered by colthage_other.89]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Proposal"
+Description: "The [FROM.GetAdjective] government, after hearing our proposal for a student exchange programme, was receptive to the idea and wasted little time in deciding to accept. Together with [Root.GetAdjective] representatives, they signed an agreement permitting students from either country to study abroad in the other for up to one full year. It is good that more pupils will now have the opportunity to become immersed in foreign history and culture: this will surely prove beneficial for both our nations. The knowledge and experiences gained by future generations of students will go a long way towards ensuring our shared prosperity."
+
+Option A: "Wonderful!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.91 [triggered by colthage_other.89]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Proposal"
+Description: "The [FROM.GetAdjective] government, after hearing our proposal for a student exchange programme, proved highly resistant to the idea and wasted little time in deciding to reject it. Although we thought that it would be mutually beneficial, it seems they did not agree, and in the end our representatives walked away empty-hooved. This is an unfortunate development, as it represents a blow to our efforts to advance the knowledge of all creatures. Regardless, we will have to look elsewhere for partners in our noble endeavours."
+
+Option A: "Regrettable."

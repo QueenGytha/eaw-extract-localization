@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: CTH_invite_wingbardian_investors
+================================================================================
+Name: "The Eler Sea Agreement"
+Description: "Though it is north of us, the "Jewel of the South" is well-known for its industrial might. Some in our government have proposed the idea of offering a dedicated investment zone in our capital for the Wingbardians. This will bolster our economic throughput, provided that they accept the proposition."
+
+Prerequisites: None (root focus)
+Cost: 8 days
+
+Effects:
+  - add_ideas = CTH_eler_sea_agreement_1
+  - add_ideas = CTH_eler_sea_agreement_2
+  - add_ideas = CTH_eler_sea_agreement_3
+  - add_ideas = CTH_eler_sea_agreement_4
+  - triggers: colthage_other.1
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.1
+--------------------------------------------------------------------------------
+Title: "The Eler Sea Agreement"
+Description: "We have been approached by diplomats from the state of Colthage in Northern Zebrica. Citing a history of diplomatic and trade contact between them and southern Griffonia, they offer us to sign an investment agreement. They promise to establish a special economic zone around their capital with exclusive rights for Wingbardian companies to invest and develop, and even dedicate sufficient cheap workforce for the zone. Some of the revenue will flow directly to us - we will be required to uphold our part of the deal and invest in Colthage, however. Should we take the deal?"
+
+Option A: "Sounds like a good deal."
+  - add_political_power = 75
+  - add_ideas = CTH_investing_in_colthage
+  - add_ideas = CTH_eler_sea_agreement_1
+  - add_ideas = CTH_eler_sea_agreement_2
+  - add_ideas = CTH_eler_sea_agreement_3
+  - add_ideas = CTH_eler_sea_agreement_4
+  - Grants Idea: "Investing in Colthage"
+    Description: ""
+  - triggers: colthage_other.2
+
+Option B: "They are ripping us off."
+  - triggers: colthage_other.3
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.2 [triggered by colthage_other.1]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Approves"
+Description: "Our representatives return from Griffonia bearing wonderful news: the Wingbardians have agreed to sign the Eler Sea Agreement. The implementation of this agreement will promote economic development and industrialisation in Colthage, as well as represent the next step in the storied history of diplomatic and trade contact between our nations. There has been much enthusiasm in the business community about the planned special economic zone in our capital, and funding from griffon entrepreneurs has already begun to trickle into cities—surely just the tip of the iceberg. With this investment deal in place, Colthaginians can finally look forward to economic revitalisation."
+
+Option A: "This was well worth it!"
+  - add_ideas = CTH_eler_sea_agreement_1
+  - add_ideas = CTH_eler_sea_agreement_2
+  - add_ideas = CTH_eler_sea_agreement_3
+  - add_ideas = CTH_eler_sea_agreement_4
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.3 [triggered by colthage_other.2]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Declines"
+Description: "Unfortunately, the Wingbardians have refused to sign the Eler Sea Agreement. Even with a promise of exclusive rights for Wingbardian companies to invest and develop, in the end they determined our proposal just wasn't in their interest. With our efforts at reasonable negotiation coming to such a disastrous end, any desire within Colthage to begin crafting another investment deal has dried up completely. The special economic zone is dead—and along with it any chance for uplifting our economy with foreign support."
+
+Option A: "Then we shall establish autarky."

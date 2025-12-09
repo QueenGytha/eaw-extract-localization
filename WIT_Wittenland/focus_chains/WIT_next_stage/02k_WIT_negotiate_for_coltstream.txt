@@ -1,0 +1,147 @@
+================================================================================
+FOCUS: WIT_negotiate_for_coltstream
+================================================================================
+Name: "Negotiate For Coltstream"
+Description: ""The region of Wildwisa, which the Rijekans call Wild-Vodina, was seized during the war between Wittenland and the Principality of Rijekograd in 807, along with the prosperous city of Coltstream. I would be happy to drop the claims on Coltstream, but the populace demands an active solution for the issue. A solution must be found while remaining on good terms with the Rijekan ponies.""
+
+Prerequisites: WIT_form_diplomatic_corps
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.47
+  - triggers: wittenland.53
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.47
+--------------------------------------------------------------------------------
+Title: "Wittenland Requests Coltstream"
+Description: "An envoy has arrived from [From.Capital.GetName], presenting us a formal request written by their leader [From.GetLeader] that asks us to cede Coltstream and the entire region of Wild-Vodina to them. The area had been taken from Wittenland by Princess Wild Water, the second last ruler of the Principality of Rijekograd, during a brutal war where most of the heirs to the throne perished in the Siege of High Mane. In the end, Coltstream was little more than a consolation prize, though it did allow Rijekans to control the river trade and create a buffer zone for Rijekograd itself.
+
+Now [From.GetLeader] is saying that we should put aside our past differences and, to guarantee everlasting peace between our nations, resolve any remaining border disputes. Coltstream also has symbolic significance as being the place where the Treaty of Coltstream was signed. For Wittenlanders, this was an insult for the Treaty was signed long before Wittenland itself joined the Coalition, when they considered it a threat. This contributed to them refusing to join it until Ivanhorn was sacked by cossack raiders. Now, they claim, the old insult can be amended, and Coltstream can become a symbol of peace and friendship between us and Wittenland.
+
+However, [Root.GetLeader] could argue in return that reviving old border disputes in a time when the borders between the members of the Coalition are beginning to disappear would be pointless. Ponies of Wild-Vodina can already travel relatively freely to Wittenland and live in freedom and prosperity. In fact, the inhabitants are largely bilingual and the region is a shining example of a peaceful cultural melting pot. After 200 years, it is doubtful if anypony even wants to rejoin Wittenland.
+
+We can either grant them the area as a token of friendship, or we can send a diplomatic response explaining why the status quo should be maintained."
+
+Option A: "Let us bury the hatchet once and for all."
+  - add_political_power = -25
+  - triggers: wittenland.48
+
+Option B: "Wild-Vodina is proud to be part of [Root.GetNameDef]."
+  - triggers: wittenland.49
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.48 [triggered by wittenland.47]
+--------------------------------------------------------------------------------
+Title: "Coltstream Returned To Us!"
+Description (variant 1): "[From.GetNameDefCap] has responded to our demand to receive the area of Wildwisa, or Wild-Vodina, along with its largest town of Coltstream. They are willing to return the land back to us to maintain peace, and so we can resolve any remaining border disputes between our two nations. This act is especially significant as the Treaty of Coltstream was signed in the disputed area long before Wittenland joined the Coalition, meaning this old insult has been amended and Coltstream is now a true symbol of peace and unity in the Riverlands.
+
+Ponies in both Wildwisa and Wittenland itself are rejoicing, celebrating the end of two-centuries-old humiliation. The locals of Wildwisa are happy to escape [From.GetName]'s rule. [Root.GetLeader] seems less enthusiastic, but are nevertheless content that the old dispute was solved so easily and that irredensists will no longer cause a ruckus."
+Description (variant 2): "[From.GetNameDefCap] has responded to our request to receive the area of Wildwisa, or Wild-Vodina, along with its largest town of Coltstream. They are happy to return the land back to us as a token of our everlasting friendship, so that we can resolve any remaining border disputes between our two nations. This act is especially significant as the Treaty of Coltstream was signed in the disputed area long before Wittenland joined the Coalition, meaning this old insult has been amended and Coltstream is now a true symbol of peace and unity in the Riverlands.
+
+Ponies in both Wildwisa and Wittenland itself are rejoicing, celebrating the end of two-centuries-old humiliation. The border with [From.GetName] will remain open, meaning no new border controls will be imposed on the bridges leading across the river. [Root.GetLeader] seems less enthusiastic, but are nevertheless content that the old dispute was solved so easily and that irredensists will no longer cause a ruckus."
+
+Option A: "Hurray!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.49 [triggered by wittenland.48]
+--------------------------------------------------------------------------------
+Title: "A Response From [From.GetLeader]"
+Description: "[From.GetNameDefCap] has responded to our request to receive the area of Wildwisa, or Wild-Vodina, along with its largest town of Coltstream. They have not yet agreed to return the land to us, but haven't fully refused either. Instead, [From.GetLeader] wrote a lengthy letter to [Root.GetLeader], arguing that reviving old border disputes would not contribute to peace in the Riverlands, and would be pointless anyways as borders between Coalition members are swiftly disappearing anyways. Ponies of Wild-Vodina can already travel relatively freely to Wittenland and live in freedom and prosperity. In fact, the inhabitants are largely bilingual and the region is a shining example of a peaceful cultural melting pot. After 200 years, it is doubtful if anypony even wants to rejoin Wittenland.
+
+It is a convincing argument, but [Root.GetLeader] is doubtful of the final claim. Is it true that most ponies in Wildwisa do not wish to rejoin their former homeland? Before any final decisions would be made, perhaps it would be worthwhile to find out by holding a referendum in the area, in the name of democracy."
+
+Option A: "They are right, we don't need it back."
+  - add_political_power = -25
+
+Option B: "Propose that a referendum is held."
+  - triggers: wittenland.50
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.50 [triggered by wittenland.49]
+--------------------------------------------------------------------------------
+Title: "Wittenland Proposes Referendum"
+Description: "It seems [From.GetLeader] has remained unconvinced by [Root.GetLeader]'s arguments for Wild-Vodina remaining in the [Root.GetName]. They question the statement that most ponies in the area do not wish to rejoin their former homeland, and has proposed that a referendum is held to discover the truth in the name of democracy. The vote would then decide if Wild-Vodina stays in our nation or is returned. [Root.GetLeader] has accepted the proposal and officials have already gotten to work preparing a region-wide vote where all inhabitants of Wild-Vodina may participate."
+
+Option A: "We await the results."
+  - triggers: wittenland.51
+  - triggers: wittenland.52
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.51 [triggered by wittenland.50]
+--------------------------------------------------------------------------------
+Title: [wittenland.51.t - not found]
+Description (variant 1): "The results of the Wild-Vodina referendum have arrived, and they are good; the ponies have voted to stay in our nation instead of rejoining Wittenland. [WIT.GetLeader] has accepted the results and has formally abandoned any claims Wittenland had on the region.
+
+[Root.GetLeader] is pleased with the results, even though they were not surprising in the slightest. After 200 years the ponies of Wild-Vodina are now more Rijekan than Wittenlandic, and are happy to live in our nation, especially after the generous government investments in the region."
+Description (variant 2): "[From.GetLeader] had accepted the proposal for a referendum and swiftly held one in the region, and now the results have arrived. The ponies of Wildwisa and Coltstream have voted to stay in the [From.GetName], instead of rejoining our nation. It seems they are content with their lives and, after 200 years, have become more Rijekan than Wittenlandic. Not only that, but they are grateful for [From.GetAdjective] investments in the region that has stimulated the local economy.
+
+[Root.GetLeader] has decided to respect the wishes of the ponies of Wildwisa, which does little to please the most fanatic irredentists in the nation, but at least reasonable ponies have accepted the referendum."
+
+Option A: "This is a victory for democracy and peace!"
+  - add_political_power = 50
+  - add_stability = 0.05
+
+Option B: "Unfortunate, but so be it."
+  - add_political_power = -25
+  - add_stability = -0.025
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.52 [triggered by wittenland.51]
+--------------------------------------------------------------------------------
+Title: [wittenland.52.t - not found]
+Description (variant 1): "The results of the Wild-Vodina referendum have arrived, and they are not good; the ponies have voted to rejoin Wittenland instead of staying in our nation. It seems they have not forgotten their roots after all. Not only that, but they feel like the government has been neglecting them. Perhaps if we had invested more in the region, we would've convinced them to stay.
+
+[Root.GetLeader] has decided to accept the results of the referendum and cede Wild-Vodina to Wittenland. Our garrison is already vacating the area, allowing Wittenlanders to reclaim it for themselves."
+Description (variant 2): "[From.GetLeader] had accepted the proposal for a referendum and swiftly held one in the region, and now the results have arrived. The ponies of Wildwisa and Coltstream have voted to leave [From.GetName] and rejoin our nation. It seems that even after 200 years, they have not forgotten their roots and proudly consider themselves to be Wittenlandic. Not only that, but they are disappointed by the lack of [From.GetAdjective] investments in the region, feeling that they have been neglected.
+
+[Root.GetLeader] has happily accepted the results of the referendum, as have irredentists who pushed for the reclamation in the first place."
+
+Option A: "Unfortunate, but so be it."
+  - add_political_power = -25
+  - add_stability = -0.025
+
+Option B: "This is a victory for democracy and peace!"
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.53
+--------------------------------------------------------------------------------
+Title: "Wittenland Demands Coltstream!"
+Description: "An envoy has arrived from [From.Capital.GetName], presenting us a formal demand written by [From.GetLeader] that asks us to cede Coltstream and the entire region of Wild-Vodina to them. The area had been taken from Wittenland by Princess Wild Water, the second last ruler of the Principality of Rijekograd, during a brutal war where most of the heirs to the throne perished in the Siege of High Mane. In the end, Coltstream was little more than a consolation prize, though it did allow Rijekans to control the river trade and create a buffer zone for Rijekograd itself.
+
+Now [From.GetLeader] is saying that the old border dispute must be resolved, for the ponies of Wild-Vodina would rather live in Wittenland than in our nation. Refusing this reasonable demand would make Wittenland consider "other means" of reclaiming the area and securing their northern border.
+
+[Root.GetLeader] says that such belligerent speech should not be tolerated, but also says conflict with Wittenland would not be ideal. The final decision has been left for advisors to make."
+
+Option A: "Very well, you can have it back."
+  - add_political_power = -50
+  - triggers: wittenland.48
+
+Option B: "Coltstream will remain [Root.GetAdjective]!"
+  - triggers: wittenland.54
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.48 [triggered by wittenland.53]
+--------------------------------------------------------------------------------
+Title: "Coltstream Returned To Us!"
+Description (variant 1): "[From.GetNameDefCap] has responded to our demand to receive the area of Wildwisa, or Wild-Vodina, along with its largest town of Coltstream. They are willing to return the land back to us to maintain peace, and so we can resolve any remaining border disputes between our two nations. This act is especially significant as the Treaty of Coltstream was signed in the disputed area long before Wittenland joined the Coalition, meaning this old insult has been amended and Coltstream is now a true symbol of peace and unity in the Riverlands.\n\nPonies in both Wildwisa and Wittenland itself are rejoicing, celebrating the end of two-centuries-old humiliation. The locals of Wildwisa are happy to escape [From.GetName]'s rule. [Root.GetLeader] seems less enthusiastic, but are nevertheless content that the old dispute was solved so easily and that irredensists will no longer cause a ruckus."
+Description (variant 2): "[From.GetNameDefCap] has responded to our request to receive the area of Wildwisa, or Wild-Vodina, along with its largest town of Coltstream. They are happy to return the land back to us as a token of our everlasting friendship, so that we can resolve any remaining border disputes between our two nations. This act is especially significant as the Treaty of Coltstream was signed in the disputed area long before Wittenland joined the Coalition, meaning this old insult has been amended and Coltstream is now a true symbol of peace and unity in the Riverlands.\n\nPonies in both Wildwisa and Wittenland itself are rejoicing, celebrating the end of two-centuries-old humiliation. The border with [From.GetName] will remain open, meaning no new border controls will be imposed on the bridges leading across the river. [Root.GetLeader] seems less enthusiastic, but are nevertheless content that the old dispute was solved so easily and that irredensists will no longer cause a ruckus."
+
+Option A: "Hurray!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.54 [triggered by wittenland.48]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses Our Demand"
+Description: "Despite our best efforts, [From.GetLeader] has stubbornly decided to not cede Wild-Vodina and Coltstream back to us, saying that "Coltstream will remain [From.GetAdjective]". Any further talks will be denied and Wildwisa will remain under foreign occupation.
+
+It seems that if we wish to free the ponies of the region from oppression, we have no choice but to resort to force. [Root.GetLeader] has firmly refused to declare all-out war, and instead thinks that smaller scale military offensives will be sufficient to drive back the [From.GetAdjective] garrison."
+
+Option A: "If they want a fight, we can give them one."
+  - add_political_power = -25
+  - add_war_support = 0.05
+  - set_country_flag = WIT_coltstream_borderwar_unlocked

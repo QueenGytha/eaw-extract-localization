@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: FRE_buy_fighters
+================================================================================
+Name: "Procure Fighters"
+Description: "Nimbusia has plenty of fighter aircraft. To start our airforce, it might be best if we ask them if we can buy some. Our trustworthy friends would surely want to help us out, so let us send the proposal as soon as possible!"
+
+Prerequisites: FRE_build_airstrips
+Cost: 8 days
+
+Effects:
+  - triggers: freeponies.2
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.2
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wants to Buy Some Fighters"
+Description: "Our friends in Pònaidhean have decided to start an air force. Although these ponies have only just now built their first airport, they are seeking to kick-start their air fleet with some foreign planes. There logical first move is to get themselves some fighter planes. The Pònaidheans have offered a sizable sum of money, mostly in the form of valuable clothing, as compensation for us providing them with some of our old aircraft. Shall we sign the deal?"
+
+Option A: "Helping an ally is helping ourselves."
+  - triggers: freeponies.3
+
+Option B: "We should keep these planes for ourselves."
+  - triggers: freeponies.4
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.3 [triggered by freeponies.2]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Sold Us Some Fighters"
+Description: "Our friends in [From.GetName] have accepted our terms! The planes are coming our way and soon we will be able to start training our airponies! This is a big win for diplomacy within the River Coalition and shows that we can indeed rely on our friends."
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.4 [triggered by freeponies.3]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Doesn't Want to Sell us any Fighters"
+Description: "Sadly, our friends from [From.GetName] don't want to sell us any fighters. They said that they'd rather keep the planes to themselves, for safety reasons. It seems that we will have to make our own planes if we want to actually use our new airfield..."
+
+Option A: "Aww..."

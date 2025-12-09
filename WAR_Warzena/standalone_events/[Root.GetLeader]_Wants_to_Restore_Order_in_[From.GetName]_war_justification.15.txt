@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.15
+
+TRIGGERED BY:
+  [EVENT] war_justification.15
+
+Events in chain: war_justification.15, war_justification.215
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.15
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Wants to Restore Order in [From.GetName]"
+Description: "'The [Root.GetAdjective] national spirit is strong, but not all nations are so fortunate. [From.GetName] has had its traditions destroyed and rightful rulers long since murdered and buried, all in the name of the idea of the great Marxist revolution. It is our duty to restore order to this world led astray by bloodthirsty usurpers and to assert the strength of [Root.GetName] against this threat.'
+
+While the [Root.GetRulingParty] has always opposed communism, [From.GetName] has been a target of particular attacks in recent speeches. Whether or not the attack on the [Root.GetAdjective] nation from communists is a real threat, the pre-emptive attack on [From.GetAdjective] communism is already in the works."
+
+Option A: "Those murdered in the revolution will be avenged!"
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.215
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.215 [triggered by war_justification.15]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Wants to Restore Order in [Root.GetName]"
+Description: "'The [From.GetAdjective] national spirit is strong, but not all nations are so fortunate. [Root.GetName] has had its traditions destroyed and rightful rulers long since murdered and buried, all in the name of the idea of the great Marxist revolution. It is our duty to restore order to this world led astray by bloodthirsty usurpers and to assert the strength of [From.GetName] against this threat.'
+
+While the [From.GetRulingParty] has always opposed communism, [Root.GetName] has been a target of particular attacks in recent speeches. Fearing their nation's inevitable progress to the next stage of history, a pre-emptive attack on [Root.GetAdjective] communism is already in the works."
+
+Option A: "It's too late to reverse the progress we've made."

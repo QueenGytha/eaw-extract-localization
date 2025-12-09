@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: WNG_the_royal_intervention
+================================================================================
+Name: "The Royal Intervention"
+Description: "In light of the Chamber of Deputies' complete ineptitude at safeguarding the country against violent extremism and to restore the rule of law in Wingbardy, it has behooved King Garibald Talonuel to dismiss the current parliament until further notice and to assume in full the legislative and executive authority vested in his royal prerogative."
+
+Prerequisites: WNG_declare_martial_law
+Cost: 5 days
+
+Effects:
+  - remove_ideas = WNG_political_deadlock
+  - triggers: wingbardy_king_struggle.0
+  - triggers: wingbardy_king_struggle.1
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_king_struggle.0
+--------------------------------------------------------------------------------
+Title: "This is AI only"
+Description: "Only AI should see this"
+
+Option A: "If you're not AI, then please bug report"
+  - add_political_power = -200
+  - set_country_flag = WNG_skip_revolt
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_king_struggle.2
+--------------------------------------------------------------------------------
+Title: "Trade Unions Garner Support"
+Description: "A decisive victory on the labourers' side in a major negotiation has garnered public attention and adoration. A new factory owner has caved in to his workers' demands for better wages, consequently strengthening the messaging from the socialist parties that espouse the working class's freedoms and rights.
+
+There is not much we can do to stifle this development, as it is a private affair beyond the government's reach. We just have to hope that there are no other landmark victories to win over more support to the socialist cause..."
+
+Option A: "Bunch of bellyachers."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_king_struggle.3 [triggered by wingbardy_king_struggle.2]
+--------------------------------------------------------------------------------
+Title: "Fascist Soup Kitchens"
+Description: "Scores of disaffected, unemployed, and impoverished Wingbardians were tended to by the PNF via several soup kitchens set up in the larger cities. Free food is offered on the condition for people to 'simply consider' supporting the PNF in their political struggle, often under the close watch of truncheon-armed thugs.
+
+It is difficult to say how effective this strategy is, but the appeal is undeniable. Should these continue, the PNF will surely gain a boost in support."
+
+Option A: "Now they're just bribing our people!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_king_struggle.4 [triggered by wingbardy_king_struggle.3]
+--------------------------------------------------------------------------------
+Title: "Republican Rally Wins Over Crowds"
+Description: "A massive public speaking event was held by members of the more moderate democratic parties. The speeches entailed many issues. Though they were nothing new, the eloquence and rhetoric helped hammer home the republican message: reforms are necessary, and that a true republic is the answer.
+
+Many seemed to only join in the fervourous applause and cheers just by being part of the crowd, but it appears that more than a few spectators were convinced by the speakers. We're sure to encounter more republican support in the foreseeable future."
+
+Option A: "Perhaps we ought to rethink the right to assembly? "
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_king_struggle.5 [triggered by wingbardy_king_struggle.4]
+--------------------------------------------------------------------------------
+Title: "Loyalist Support Grows"
+Description: "A spot of good news! One of the Prelates in the country has voiced his support to the monarchy in a radio sermon. As a rather influential figure, his words found a large audience and has stuck. Word of mouth has also carried his message further than anticipated.
+
+Though it's unlikely to have convinced the King's more ardent critics, it surely will sway some of the fence-sitters into becoming loyal to the Crown. "
+
+Option A: "That Prelate sounds like a reasonable griffon!"
+  - add_political_power = 50

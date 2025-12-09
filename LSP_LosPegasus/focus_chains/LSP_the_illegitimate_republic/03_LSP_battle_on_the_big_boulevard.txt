@@ -1,0 +1,96 @@
+================================================================================
+FOCUS: LSP_battle_on_the_big_boulevard
+================================================================================
+Name: "The Battle on the Big Boulevard"
+Description: "With loyalist agents well-rooted in the political activities of our enemies and with the communists and PCA having grown bloated with the support we've secretly offered, tensions in Las Pegasus are reaching a boiling point. Though confrontation seems inevitable, Mayor Rokenhar has ordered the police to stand down. Loyalist blood will not be shed in the battle - our enemies shall kill each other."
+
+Prerequisites: (LSP_release_starry_plough_from_prison OR LSP_paramilitary_brigades)
+Cost: 1 days
+
+Effects:
+  - triggers: lsp.2
+
+--------------------------------------------------------------------------------
+EVENT: lsp.2
+--------------------------------------------------------------------------------
+Title: "The Battle of Central Boulevard"
+Description: ""This is really about to happen, isn't it?" 
+
+Sugarquill's words echo with unease, watching the situation unfold from the shuttered windows of the city hall. Rokenhar watches as well, over her shoulder. Whitehorn is content with sitting at the desk, unenthused by the concept of letting chaos go unchecked in the city streets. 
+
+"You sure about this, old pony?" he gives Rokenhar a short glance. "This is pretty much the last chance to send anyone in there and stop those commies and nationalists from turning the city to rubble." 
+
+Rokenhar, far a good minute, doesn't answer, staring at the two sides as they gather their soldiers. PCA troops are in the buildings, watching the reds from the rooftops. Pine Chest's mighty Blackhooves leave their transport-vehicles, wielding the rifles and equipment the Mayor himself allowed them to get. "It's our only shot, Whitehorn. At bringing peace to the city. We can't stop everyone at once - the communists, the nationalists, the royalists... the most we can do is let them stop eachother--" 
+
+He doesn't have time to finish before the entire building shakes underhoof. The ground reverberates as a huge explosion kicks up a cloud of dust and smoke over the entirety of Big Boulevard. It's hard to see anything through the thick, battering dust. Just the black coats of the PCA soldiers and, like wisps or ghosts, the red flashes of the socialists' uniforms, dashing between them from every angle - from the alleys, from the sewers, as if conjured from the dust itself. Like a sea of red rats trying to engulf a dark, enormous tiger. 
+
+The 'ura!!' screamed by Starry Plough's ponies is loud enough to make the windows of mayor's office rattle, soon followed by the oppressive symphony of gunshots. 
+
+Through the dust, the smoke, the fumes, the blood and gunfire, one can't see what's going on. Neither Sugarquill, nor Whitehorn, nor Rokenhar knows who will make it out victorious at the end of it - all they can do is watch as all Tartarus breaks loose on the streets of their city."
+
+Option A: "Whoever wins, the people are worse off."
+  - triggers: lsp.500
+  - triggers: lsp.501
+
+--------------------------------------------------------------------------------
+EVENT: lsp.5 [triggered by lsp.2]
+--------------------------------------------------------------------------------
+Title: "The Great General Strike"
+Description: "The Mayor's police are nowhere to be seen on the streets. The PCA have retreated into their guarded compounds and strongholds, too afraid to poke their fascist heads out. The monarchist supporters are barricaded inside their luxurious homes. 
+
+ The burning body of a factory owner lies in the middle of the street, surrounded by red-clad syndicalists. Once-workers walk in and out of his house, bringing out his possessions and valuables for redistribution to those more deserving. Starry Plough paces in circles around his flaming corpse, grinning like a vulture circling its prey. 
+
+ "Brothers of the revolution," after a few good moments of silence, he looks over his shoulder to his proletariat soldiers. Out of the shadowy alleys, out of the sewer manholes, out the windows of abandoned houses, more and more red sympathisers poke their heads out to hear his words. "Our time has come - the government has grown bloated and stagnant while we, hardworking warriors, have been preparing for our chance to strike. Finally, that chance has come - with this last bourgeois pig gone and burning, we finally have taken control of the city." 
+
+ He pauses, walking towards the pile of loot his workers have gathered in front of the overseer's house, grinning still. 
+
+ "The fake government in the barricaded town hall, the cowardly fascists and the ghastly monarchists can claim power all they want. The means of production, however, are firmly in the hooves of the workers. Our mission is complete, comrades - WE are victorious!""
+
+Option A: "Glory to the Proletariat!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - set_country_flag = LSP_communist_uprising_happened
+
+--------------------------------------------------------------------------------
+EVENT: lsp.3 [triggered by lsp.5]
+--------------------------------------------------------------------------------
+Title: "Equestria Annexes Us"
+Description: ""Then it is settled," Liberty Skye's -- the most adamant of the reunionists -- words echo throughout the cobbled-together parliament hall. "Glad this whole dreadful business is over. The fence will be torn down first thing tomorrow and, with any luck, this entire mess will be forgotten once Equestria gets involved." 
+
+ Starry Plough grinds his jaw, seething with rage in his seat. Across the room, Pine Chest of the PCA smashes his hoof against the desk and demands the votes be recounted. The pro-monarchists sigh collectively, though ever-politely. And, above all, Mayor Rokenhar looks over the proceedings, as the unionists once again count the votes after Pine Chest's demands, probably for the third time tonight. 
+
+ "It's settled, as we said. The majority of parliament has agreed to unite with the Kingdom of Equestria, and that's that. No, we will not count again, Pine Chest." Liberty declares finally. 
+
+ With plenty of sighs and harrumphs, parliament hall slowly empties. Of course, those who failed to seize control now will not give up - the Mayor can see red-dressed communists running into the nearby alleys to plot and scheme, and can hear Pine Chest's ramblings to his ponies about a "righteous coup" even from inside his guarded car. But, on his way to the town hall, he can see something else as well. 
+
+ Equestrian police officers, already having been permitted on the streets of his city, arresting, policing, reorganizing and undoing all of his efforts for a free Las Pegasus. Rokenhar couldn't think of a way out of this one. Finally, his situation caught up to him - and it was over for good, now."
+
+Option A: "Load/Restart/Exit"
+  - annex_country
+  - triggers: lsp.4
+
+--------------------------------------------------------------------------------
+EVENT: lsp.4 [triggered by lsp.3]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Returns to the Fold"
+Description: "At around midday, a telegram arrived from the "government of Las Pegasus", eloquently detailing that there would be no more "government of Las Pegasus". As shocking as the news were to Equestrian officials, the document, written by Liberty Skye --the leader of a pro-Equestrian faction in their chaotic bureaucracy-- explained that in the wake of free and fair elections, the independent city voted to reunite with us. The border fences will be torn down first thing tomorrow morning and, with any luck, things will return to normal."
+
+Option A: "That was all rather anticlimactic... well, so long as the troops don't get distracted by the casinos."
+
+--------------------------------------------------------------------------------
+EVENT: lsp.6 [triggered by lsp.4]
+--------------------------------------------------------------------------------
+Title: "O, Black Banner of Night"
+Description: "With rifles and bayonets, PCA soldier march from building to building, searching for remaining communists. Occasionally, far in the distance, there's the sound of an explosion or a gunshot. The battle rages on, still - the fascists have not seized full control just yet, though the sight of a soldier not wearing the PCA black uniform is a rare one, and the chances of the monarchists or the reds managing to pull a victory out of this are slim. 
+
+ And even though they don't have full control, they still have enough power to knock on the Mayor's door with a degree of force, and with an entire army's worth of strength behind their words. It was a hard choice, but eventually Rokenhar yielded - he slid the symbolic key to the city over to Pine Chest, flanked on both sides by Blackhoof paramilitarists. 
+
+ "You've made the right choice, Mayor Rokenhar," he gave him a hungry grin. "You will be spared. The communists, however, will not. If you think Las Pegasus is bloody now, you've seen none of it. The streets will run red with the blood of reds, tonight." 
+
+ As Mayor Rokenhar left his office, unsure of where to go now, he heard an explosion far louder than any he's heard before. Looking at the skyline, he could see the great cloud of black smoke rising from one of the city's warehouses. One of the communists' strongholds. The fascists will be busy."
+
+Option A: "Hail Pine Chest!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - set_country_flag = LSP_fascist_coup_happened
+  - set_country_flag = LSP_has_junta

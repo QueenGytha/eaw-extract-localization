@@ -1,0 +1,154 @@
+================================================================================
+DECISION: SOL_resistance_crisis
+================================================================================
+Name: "Looming Uprising"
+Description: "The Supporters of the old 'harmonic' ways are gaining strength with every passing day, and are starting to grow more and more organised. We must stop them in their tracks, or it might be too late!"
+
+
+Triggered Events:
+  - equestriadem.1
+  - newseqsdem.7
+  - newseqsdem.6
+  - newseqsdem.8
+  - equestriadem.10
+  - newseqsdem.10
+  - newseqsdem.11
+  - newseqsdem.12
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.1
+--------------------------------------------------------------------------------
+Title: "The Presidential Elections"
+Description: "The Vote of No Confidence was only days ago, but now the race is on for the new president of the Republic!"
+
+Option A: "Traditional power! Elect Fancy Pants!"
+  - add_political_power = -35
+  - triggers: newseqsdem.7
+
+Option B: "Make Equestria Great Again! Elect Filthy Rich!"
+  - add_political_power = -35
+  - triggers: newseqsdem.6
+
+Option C: "We need a true democracy! Elect Mayor Mare!"
+  - add_political_power = -35
+  - triggers: newseqsdem.8
+
+Option D: "We need more options. (Page 2 of Candidates)"
+  - triggers: equestriadem.10
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.7 [triggered by equestriadem.1]
+--------------------------------------------------------------------------------
+Title: "Fancy Pants Elected to Office!"
+Description: "[This.GetNewspaperHeader]The well known Canterlot aristocrat Fancy Pants has been elected to office on an overall conservative platform. His great diplomatic skills and deep connections will serve the nation well."
+
+Option A: "A conventional, charming new leader."
+
+Option B: "If nothing else, he's a safe bet."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.6 [triggered by equestriadem.1]
+--------------------------------------------------------------------------------
+Title: "Filthy Rich Elected to Office!"
+Description: "[This.GetNewspaperHeader]The wealthy business stallion Filthy Rich has been elected to office on the platform of "Making Equestria Great Again". Regardless of his vague promises, vast economic reforms have been predicted to occur."
+
+Option A: "A new, nontraditional leader to contend with."
+
+Option B: "Is raw capitalism the solution?"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.8 [triggered by equestriadem.1]
+--------------------------------------------------------------------------------
+Title: "Mayor Mare Elected to Office!"
+Description: "[This.GetNewspaperHeader]The long time Ponyville mayor Ms. Mare has successfully ran for office. Known by many as a democratic political trailblazer, Ponyville being an early adopter of democracy, her proven campaigning skills won the day. But will her regional talents and charms translate well to a national position?"
+
+Option A: "Small time leader moving to the major league."
+
+Option B: "Good old democratic spearhead, wish her good luck."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.10 [triggered by equestriadem.1]
+--------------------------------------------------------------------------------
+Title: "The Presidential Elections"
+Description: "The Vote of No Confidence was but days ago, but now the race is on for the new president of the Republic!"
+
+Option A: "All we need is honesty and fairness! Elect Applejack!"
+  - add_political_power = -35
+  - triggers: newseqsdem.10
+
+Option B: "Harmony through forgiveness! Elect Sunset!"
+  - add_political_power = -35
+  - triggers: newseqsdem.11
+
+Option C: "The Harmonist Left is back! Elect Starlight!"
+  - add_political_power = -35
+  - triggers: newseqsdem.12
+
+Option D: "Let us see the other options again."
+  - triggers: equestriadem.1
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.10 [triggered by equestriadem.10]
+--------------------------------------------------------------------------------
+Title: "Applejack Elected to Office!"
+Description: "[This.GetNewspaperHeader]After the full dissolution of the Equestrian monarchy, many were not surprised to see the war heroes of Equestria rising as popular candidates for the first President. What few could expect, however, was the real victor winning by a landslide, the earth pony Applejack. As a General of Equestria, Element Bearer and member of the well-known Apple Family, her heroism made many ponies put their faith in her as their first new leader in now uncertain times. Promising to remain dependable and keep Equestrian traditions as they always have been, she is looking to be an honest and stalwart leader in the modern age."
+
+Option A: "Let's see what the hero of Equestria can do."
+
+Option B: "We're Apples forever, Apples together!"
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.11 [triggered by equestriadem.10]
+--------------------------------------------------------------------------------
+Title: "Sunset Shimmer Elected to Office!"
+Description: "[This.GetNewspaperHeader]The recent Equestrian elections have resulted in a surprising candidate being elected to office, the outsider and war hero Sunset Shimmer. A former student of Princess Celestia, she rode on a wave of popular support with her personality and past experience in leadership despite the strange mannerisms she possesses. In her opening speech, she promised to maintain Equestrian harmony and forgiveness while protecting the ponies she now leads into the future."
+
+Option A: "An unknown factor - a catalyst is what she is."
+
+Option B: "My past is not today!"
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newseqsdem.12 [triggered by equestriadem.10]
+--------------------------------------------------------------------------------
+Title: "Starlight Glimmer Elected to Office!"
+Description: "[This.GetNewspaperHeader]Against all odds, Starlight Glimmer has triumphed in the first Equestrian elections. The founder of the Equalism movement, Glimmer has repudiated the communistic ideals she once espoused and become a fierce opponent of Stalliongrad during the war. Rallying an eclectic coalition of trade unionists and soldiers who saw her as a war hero, Starlight promises an ambitious program of public spending to build a new post-war life for veterans, reintegrate Severyana into Equestria, and build Equestria back better after the devastating wars of the last years."
+
+Option A: "A former Equalist, leading Equestria?"
+
+Option B: "We're off, on the road to friendship!"
+

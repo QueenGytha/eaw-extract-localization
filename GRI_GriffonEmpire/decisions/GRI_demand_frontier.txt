@@ -1,0 +1,63 @@
+================================================================================
+DECISION: GRI_demand_frontier
+================================================================================
+Name: "Demand Frontier States"
+Description: "The perfidious enemies of griffonkind have invaded the eastern frontier and now unlawfully occupy lands which are rightfully ours. We must demand their armies to vacate our territory immediately or face severe consequences. We are ready to crush their pathetic forces if need be!"
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - imperial.149
+  - imperial.150
+  - imperial.151
+
+--------------------------------------------------------------------------------
+EVENT: imperial.149
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Demands Land"
+Description: "An envoy from [From.Capital.GetName], the capital of the resurgent and mighty [From.GetName], arrived in [Root.Capital.GetName] today. She presented our leader an ultimatum written by [From.GetLeader], where they reasserted their claim over all griffon-majority territories east of the Creeper Mountains. They demand us to pull back our troops from the occupied regions at once and dismantle any administration we have established.\n\nIf we fail to do so within three days, they will use military force to retake the territories which were once theirs. Our government is in a mix of anger and panic, but we don't have much time to decide how to respond to the ultimatum."
+
+Option A: "We must avoid a war with them..."
+  - add_political_power = -75
+  - add_stability = -0.1
+  - add_war_support = 0.1
+  - triggers: imperial.150
+
+Option B: "These lands are ours by right of conquest!"
+  - add_political_power = 50
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - triggers: imperial.151
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.150 [triggered by imperial.149]
+--------------------------------------------------------------------------------
+Title: "Our Lands Returned"
+Description: "Three days have passed since our envoy delivered an ultimatum to [From.GetLeader], demanding them to cede our rightful lands back to us or face our full military might. For a while, there was uncertainty if they were going to accept this or not, but now we have received reliable reports that the [From.GetAdjective] forces have left the occupied territories, along with any administrative officials. Our own army can now move forth to assert our control of these lands. The locals will surely welcome as liberators who have freed them from pony rule!"
+
+Option A: "They made a wise choice."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.151 [triggered by imperial.149]
+--------------------------------------------------------------------------------
+Title: "[From.GetAdjective] Arrogance"
+Description: "Three days have passed since our envoy delivered an ultimatum to [From.GetLeader], demanding them to cede our rightful lands back to us or face our full military might. For a while, there was uncertainty if they were going to accept this or not, but now the time has run out and the [From.GetAdjective] forces have shown no signs of departure. In fact, it seems they have been fortifying their positions and preparing for war. Indeed, as soon as the time limit was reached, we received a telegram from [From.Capital.GetName] stating that our territories are theirs by right of conquest and would never be ceded to us. It seems we have no option but to declare war on the tyrannical occupiers of rightful Imperial land."
+
+Option A: "We must retake our lands by force."
+  - add_political_power = -25
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - declare_war_on
+

@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: FRV_Focus_18
+================================================================================
+Name: "The North-South Armistice"
+Description: "Fundamentally, our fight is about the ancient divide between Greater Providence and the rest of Kiria. Our recent battlefield successes have hopefully convinced the Rising Fire that granting us independence will be easier than pacifying the region."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - triggers: kirin_republic.106
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.106
+--------------------------------------------------------------------------------
+Title: "The North's Insolence"
+Description: "Rising Sun listened with a grim, unpleasant silence as her commanders gave their report on the situation in Fragrance. It was thoroughly bad news.
+
+"...nearly the whole of Kiria north of the Mellifluve Basin is either in their hooves already, or will be shortly. Revolutionary activity in the Radiant Vale is-"
+
+Rising Sun cleared her throat, and there was a sudden quiet. "Rebel activity," she corrected, "not revolutionaries, commander." There was quite an awkward pause before the commander nodded and shakily continued.
+
+"... rebel activity in the Radiant Vale is threatening our supply line between Vermilion and the sea. In all, Matriarch-Protector, even if we should turn this tide, the rebels are likely to make us pay dearly to reclaim the north. It may be best to consider..." the commander trailed off, averted his gaze, and meekly finished, "cutting our losses, and considering their demands for independence. Before they manage to spill into the Vermilion Basin itself."
+
+Rising Sun's face was obviously unamused."
+
+Option A: ""We will crush them, if it takes a thousand bloodied banners.""
+  - triggers: kirin_republic.103
+
+Option B: ""Fine. They can have Providence. We have Vermilion.""
+  - triggers: kirin_republic.107
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.103 [triggered by kirin_republic.106]
+--------------------------------------------------------------------------------
+Title: "Chrysanthemum Speaks"
+Description: "It's rare that the Rising Fire bother to send us any formal communications, but they did us the dignity of replying to our request for a cease-fire and peace.\n\n"To the insolent heretics of Fragrance,\n\nHoneyed words and red flags do not absolve you of your sins against Concord, and every new report of your continued disrespect for all Kiria holds sacred only further inspires our Banners to complete the great task you have given them - to demonstrate for all time that heresy, blasphemy, and treachery against Concord and the Matriarch-Protector Rising Sun are punishable by fire and death. You would do well to make your peace with Concord; you will find none from us.""
+
+Option A: "Then the battle for Fragrance continues."
+  - add_political_power = -75
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.107 [triggered by kirin_republic.103]
+--------------------------------------------------------------------------------
+Title: "The Rhapsody Accord"
+Description: "[This.GetNewspaperHeader]Today, following tense negotiations in Rhapsody, the revolutionary authorities of Northern Kiria and the Kirin Republic have come to terms and agreed to an end to their war. From humble beginnings as an urban revolt, few could have predicted the stunning success of the Fragrancese in conquering most of Northern Kiria. Seeing the writing on the wall, the Rising Fire authorities have conceded the full independence of the region, from Comely Cape to the Radiant Vale. After years of warfare in Kiria following the failure of the Great Gallop Forward, one can only hope that Kiria will enjoy a lasting peace from this agreement.
+
+No official comment from Matriarch-Protector Rising Sun has been issued, but all reports suggest she is consumed by an implacable fury at the Incarnadine Soldiery's failure to contain Fragrance's revolution."
+
+Option A: "The northern kirin are an ungrateful lot anyway. Good riddance."
+  - add_political_power = -200
+  - add_stability = -0.1
+  - add_war_support = -0.1
+
+Option B: "Damn the Mellifluve! Free forever flow together the Carmine, Willow, and Jubilee!"
+  - add_political_power = 150
+  - add_war_support = -0.1

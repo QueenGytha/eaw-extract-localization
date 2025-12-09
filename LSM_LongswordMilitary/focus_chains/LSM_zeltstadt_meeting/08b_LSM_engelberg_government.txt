@@ -1,0 +1,72 @@
+================================================================================
+FOCUS: LSM_engelberg_government
+================================================================================
+Name: "The First Engelberg Government"
+Description: "Longsword has been stabilized, and General Silvertalon is now ready to return the instruments of governance to Solarpluff Engelberg. The soon to be Prime Minister and his cabinet will have a lot of issues to confront, but as long as he leads a stable, harmonic, democratic government, there is nothing he cannot resolve."
+
+Prerequisites: (LSM_fight_extremism OR LSM_fight_corruption)
+Cost: 6 days
+
+Effects:
+  - triggers: longsword.146
+
+--------------------------------------------------------------------------------
+EVENT: longsword.146
+--------------------------------------------------------------------------------
+Title: "The Drive in Swordsson"
+Description: "Months of reform and reconstruction have not gone with no avail - Longsword has been deemed prepared for a peaceful transition to democratic governance. One way or another, all of Silvertalon's supporters have been pressured to go by the plan - already, the first political parties were forming and calm debates were being held in Swordsson on the future which the Republic will take from here on out. For a country which has spent the past few centuries under absolute monarchism, it is a radical step in a new direction, and many were still uncertain if that's where Longsword should have gone.
+
+"And what will you do after the transfer of power, Herr Silvertalon?" Solarpluff Engelberg raised the question as the two griffon politicians drove across the Swordsson city centre in the same carriage. The General remained stoic, as always, but still replied:
+
+"I've done my duty, Herr Engelberg. I became a soldier to be able to one day defend from something trying to destroy it, and this is as good of a culmination to my career as any. When that's been achieved, what else can I do? You and the common griff you represent are far better at governance than I am."
+
+"The Army will still require your service, I assume."
+
+"Only until a new generation grows up. I'm not as fit for modern war as I used to be, anyway."
+
+"I believe this is your stop, General," the driver suddenly spoke up as the vehicle came to a halt - the Swordsson garrison was not far from here. The General tipped his hat and stepped out."
+
+Option A: "I trust in you, Herr Engelberg."
+  - triggers: longsword.147
+
+--------------------------------------------------------------------------------
+EVENT: longsword.147 [triggered by longsword.146]
+--------------------------------------------------------------------------------
+Title: "Bullets Fly"
+Description (variant 1): "Shots, blood, chaos, disorder. The streets of Swordsson are overrun by panicking griffons after an unknown assailant draws his weapon in the middle of the main square and sprays a rain of bullets across the public. Several lose their lives in a matter of seconds, dozens more are left injured before the assailant is finally tackled by police officers and smashed to the ground.
+
+It soon becomes clear that the griffon was not a deranged maniac, but was rather an assassin with a very clear target - Solarpluff Engelberg, the chairgriff of the Longsword Provisional Government, who was among the crowds as the first bullets flew and was one of the first to perish during the attack.
+
+The assassin was a young griffon from the outskirts of Swordsson, a former member of the Reformisten, also known as the Black Cloaks. Though the core forced of the Reformisten and the Partisans were destroyed, remnants of both factions retreated to the countryside, using the folly of the forests and the swamps to strike back at our occupation forces. Throughout the past few months, they have committed several acts of terrorism across the countryside and raids upon undefended villages, building a feeling of terror in the average griffon farmer. Having remained active while the government focused upon rooting out internal corruption, they built enough boldness to send a terrorist act above all terrorist acts.
+
+The young griffon foamed at his beak, yelling at the officers for "collaborating with the degenerate Pony regime" and declaring that Grover II will rise from the grave and murder them all, when he was being taken away."
+Description (variant 2): "Shots, blood, chaos, disorder. The streets of Swordsson are overrun by panicking griffons after an unknown assailant draws his weapon in the middle of the main square and sprays a rain of bullets across the public. Several lose their lives in a matter of seconds, dozens more are left injured before the assailant is finally tackled by police officers and smashed to the ground.
+
+It soon becomes clear that the griffon was not a deranged maniac, but was rather an assassin with a very clear target - Solarpluff Engelberg, the chairgriff of the Longsword Provisional Government, who was among the crowds as the first bullets flew and was one of the first to perish during the attack.
+
+The assassin was a professional hitgriff from Lushi, hired by a cartel of financiers and Longswordian nobles gathered in opposition to Engelberg. The Provisional Government and its initial supporters across the country were and still are rife with corruption, concentrated around those who joined Silvertalon and Wavewing's Kamarilla out of opportunism and personal gain. Ever since the end of the civil war, their powers were becoming increasingly curbed in favor of legitimate democratic procedure - but at the very end, the government chose to focus on curbing the power of the Reformisten instead, allowing Engelberg's rivals to regain their strength and make a show of force.
+
+The hitgriff, once caught, followed the orders of the officers without any hint of resistance, merely saying that "his job has already been done"."
+
+Option A: "How could this happen?!"
+  - add_stability = -0.2
+  - remove_ideas = LSM_PA_SilWork
+  - triggers: longsword.148
+
+--------------------------------------------------------------------------------
+EVENT: longsword.148 [triggered by longsword.147]
+--------------------------------------------------------------------------------
+Title: "Raindrops"
+Description: "The Provisional Government began to dissolve overnight. The numerous factions and ambitious griffons within the temporary assembly in Swordsson could not agree on the person who should succeed Engelberg, much less any important issues which required immediate response. Some were already packing their bags and leaving, expecting a new civil war to break out - others were holding talks with army officers, requesting their support for a military coup to finally put an end to the disorder. Of course, every single politician wanted themselves to be the "honorable and modest dictator" placed in power if and when that happens...
+
+With a permanent scowl on his face, General Conrad Silvertalon returned to Swordsson. He had already received his assurances from the Rosewood Order - the Knights express their condolences and ensure that they will not act if Silvertalon does something... extreme. He did not even need to ask the civilian Army - they would follow his orders no matter what he did. He could become a Communist tomorrow and he was certain that at least half would brandish Caramel Marks's red books by the end of the week.
+
+So everyone was accounted for.
+
+Stepping in the center of the assembly, Silvertalon slammed his claw onto the ground to set the entire hall in complete silence, and began to read a military order to impose martial law, in all of Longsword. With a wavering, weakened voice - the General himself was uncertain whether this was the right move to take.
+
+But now he had nobody else he could trust to rule in his stead, and all of Longsword has proven itself to be unable to rule itself. Therefore, much like a parent with his children, more disciplining is needed. For a longer period of time. Until the nation learns what it did wrong."
+
+Option A: "I'll salvage what's left."
+  - add_political_power = 50
+  - add_stability = 0.1

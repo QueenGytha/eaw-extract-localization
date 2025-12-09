@@ -1,0 +1,72 @@
+================================================================================
+DECISION: WNG_beakolinis_march_mission
+================================================================================
+Name: "The March on Karthin"
+
+One-time decision
+
+Triggered Events:
+  - wingbardy.9
+  - francistria.86
+  - wingbardy.50
+  - wingbardy.79
+  - wingbardy.80
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.9
+--------------------------------------------------------------------------------
+Title: "The Fascists Seize Karthin"
+Description: "The crisis that has been consuming Wingbardy over the past few months has finally boiled over, as Giulio Beakolini marched into Karthin alongside his blackwing paramilitary supporters. Just a few hours before, Beakolini had made a simple announcement regarding the PNF's political program. They would rule Wingbardy by the end of the day, no matter the cost. \n\nAnd the cost would be steep indeed, as Karthin's inhabitants would come to find out over the next few hours. The blackwings moved quickly to secure control over the city's police stations, railways, and other institutions. Arrayed against them were the city's police forces and various anti-fascist paramilitary groups that had risen to resist the blackwings.\n\nGunfire echoed through the streets as the cities defenders hurriedly set up barricades. The offices of liberal newspapers and political parties were looted and burnt to the ground. Critics of the PNF were tracked down and punished. Parliament itself was invaded and occupied by the blackwings after a short battle. The only building that remained untouched was the royal palace, but this was cold comfort to the city's ordinary inhabitants.\n\nAs night fell, the burning buildings stood out like torches, providing ample illumination for the citizens to appreciate how far the eternal city had fallen. Shortly after, relief finally came to the city's beleaguered residents, as King Talonuel invited Beakolini to form a government over the radio. The new fascist government seems intent on stabilizing the situation, but much damage has been done."
+
+Option A: "At least it's over..."
+  - add_political_power = -100
+  - add_stability = -0.15
+  - triggers: francistria.86
+
+--------------------------------------------------------------------------------
+EVENT: francistria.86 [triggered by francistria.86]
+--------------------------------------------------------------------------------
+Title: "Beakolini Comes To Power In Wingbardy"
+Description: "When the news spread that Beakolini and his fascist party had come to power in Karthin, the members of LPF rejoiced and celebrated. In their eyes Beakolini was the founding father of fascism, and now he could lead the Karthinian Pact to a new golden age.\n\nEveryone else in the country was more reserved. Some of the nobles distrusted Beakolini and his fervent nationalism, while the commoners feared his warmongering speeches. In Tarrin, Wingbardians were already disliked and the fascists even moreso, especially as they had ties to LPF which had mistreated Tarrinians before.\n\nAs was custom, the leader of Francistria usually officially congratulated the new prime minister of Wingbardy for gaining their position, but this time perhaps it would be best to remain silent instead."
+
+Option A: "Congratulations, Beakolini!"
+  - add_political_power = 25
+
+Option B: "Say nothing."
+  - add_stability = 0.025
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.50
+--------------------------------------------------------------------------------
+Title: "The Wingbardian Civil War"
+Description: "Tensions have come to a head today, as the unstable situation has exploded into a full-blown civil war. The anti-fascist forces, made up mostly of republicans, socialists and communists have banded together under one banner, led by a "National Liberation Committee". The committee consists of Antonino Proletarino with the PCW, Giovanni Gacci of the PSW, and Giovanni De Gaspwingi of the PPW, bringing together a wide coalition of parties centered in Wrobert.\n\nMeanwhile around Falcor and Asbolus, Beakolini has received the blessing of King Talonuel to end the war, and now leads his Blackwings along with the rest of the royal army to put down the revolution. Fighting has already broken out all across the nation, as both sides seem willing to fight to the bitter end. Who will achieve victory though, is not yet certain."
+
+Option A: "Viva la rivoluzione!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.79 [triggered by wingbardy.50]
+--------------------------------------------------------------------------------
+Title: "The Conscription Question"
+Description: "As battle lines coalesce along partisan loyalties, serious questions have arisen regarding the recruitment of soldiers. The hopes for a swathe of willing volunteers have been dashed, and our commanders are desperately calling for new recruits. The obvious solution to this deficit would be enforcing conscription, but there are possible issues.\n\nShould we call upon drafted Wingbardians, many of them might not be in line with our ideals and committed to our cause. This, of course, means that they are not as willing to fight on as our more ardent volunteers and possibly lead to future problems such as desertion or, worse, defection. There is also the matter of 'diluting' the cause with griffons who aren't already supporting us.\n\nHowever, realities on the ground make it clear that we will be at a severe disadvantage if we do not enact conscription. We may have to sacrifice somewhat on our ideals to carry the revolution through to victory."
+
+Option A: "We need every griffon we can get."
+  - add_political_power = -25
+  - add_stability = -0.02
+  - add_ideas = limited_conscription
+  - add_ideas = extensive_conscription
+
+Option B: "The revolution shall be voluntary."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.80 [triggered by wingbardy.79]
+--------------------------------------------------------------------------------
+Title: "Good Help"
+Description: "The revolution is in full swing now, but domestic policies still require solving if we want to further our cause in the long run. We're forming our cabinet and, in turn, our government. It's become evident that there is a schism forming between the reformists and the radicals, and it would be in our best interest to placate at least one of these wings by inviting their influential members into our government. In this case, two candidates are available.\n\nGivanoe Wingomi is from the party's reformist wing and has long since been a strong, moderate voice in the party. He is a true believer in the cause and has pledged full support. However, Wingomi still believes that there is merit with some of the more outdated old system institutions that can be reformed in service to the revolution. Being a creature born from politics, Givanoe knows the inner workings of government and is well used to it, making him an obvious pick for an advisory position in our new state.\n\nAlternatively, the novelist Gennaro Bordiclaw is Wingomi's opposite in most respects. The more ardent and idealist among the party's radicals, Gennaro is known for his rhetoric pushing for greater freedoms and ideals in his writings. Were he to be appointed, not only would it appease the radicals, but Bordiclaw's writings may finally be applied and prove that we can go beyond. For the people and for the world.\n\nHowever, we may wish to forego appointing either one of these griffons to office. After all, giving power to one wing might rob us of our desired revolution."
+
+Option A: "Givanoe Wingomi will help keep stability."
+
+Option B: "Gennaro Bordiclaw is a true revolutionary!"
+
+Option C: "Neither will have our favour for now."
+  - add_political_power = 25
+

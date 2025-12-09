@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: BUF_get_support_against_confederates
+================================================================================
+Name: "Support against the Confederates"
+Description: "The Confederation has attacked us! We wanted peace, but now we must fight. "
+
+Prerequisites: BUF_maintain_harmony
+Cost: 4 days
+
+Effects:
+  - triggers: bufstate.41
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.41
+--------------------------------------------------------------------------------
+Title: "Support against [SCS.GetNameDef]"
+Description: "It is unlikely we will be able to beat the confederates alone, we have to a send an appeal to Equestria to help us."
+
+Option A: "Yes."
+  - triggers: equestria.71
+
+--------------------------------------------------------------------------------
+EVENT: equestria.71 [triggered by bufstate.41]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] Requests Help"
+Description: "We have received a plea for help from [BUF.GetNameDef], who are locked in conflict with the forces of the [SCS.GetName]. It falls on us to save them for their aggressors, we will fight for harmony! "
+
+Option A: "To war!"
+  - create_wargoal
+  - triggers: bufstate.42
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.42 [triggered by equestria.71]
+--------------------------------------------------------------------------------
+Title: [bufstate.42.t - not found]
+Description: [bufstate.42.d - not found]
+
+Option A: [bufstate.42.a]

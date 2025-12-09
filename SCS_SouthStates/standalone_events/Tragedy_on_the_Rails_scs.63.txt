@@ -1,0 +1,134 @@
+================================================================================
+EVENT CHAIN: scs.63
+
+TRIGGERED BY:
+  [EVENT] scs.63
+  [EVENT] scs.64
+  [EVENT] scs.65
+  [EVENT] scs.66
+
+Events in chain: scs.63, scs.67, scs.64, scs.65, scs.66
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.63
+--------------------------------------------------------------------------------
+Title: "Tragedy on the Rails"
+Description: "In the calm of the night, a train rolling along a desolate landscape erupts in flame and death. It careens into the scrublands, but not before closing with a small settlement and devastating its outskirts. All told, there are 39 dead and twice as many injured.
+
+There are a dozen theories, from a disgruntled rail worker to sheer bad luck. But there is some evidence recently uncovered by our agents that the Equestrian Brotherhood planned this attack, hoping to kill government agents on the train, which they did not. This kind of terrorism is insidious, and if there is any truth to our spy's report, we must act on it immediately."
+
+Option A: "Damn the consequences. Raid every bolthole!"
+  - add_political_power = -75
+  - triggers: scs.67
+  - triggers: scs.64
+  - triggers: scs.65
+  - triggers: scs.66
+
+Option B: "We don't dare risk false accusation."
+  - add_stability = -0.10
+  - triggers: scs.67
+  - triggers: scs.64
+  - triggers: scs.65
+  - triggers: scs.66
+
+Option C: "Focus the public on this crime."
+  - add_political_power = -100
+  - add_stability = -0.10
+  - triggers: scs.67
+  - triggers: scs.64
+  - triggers: scs.65
+  - triggers: scs.66
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.67 [triggered by scs.63]
+--------------------------------------------------------------------------------
+Title: "The Southern Crusade"
+Description: "The Royalist endgame is in full swing. Across the states, warbands of gunslinging 'knights' and fast-moving harriers seize villages and trading posts in the name of their Goddesses and of Equestria and Ponykind at large. Confederate soldiers tear off their insignia and turn on their commanding officers, and even some of our civil servants have occupied public buildings and taken prisoner valuable personnel. Our attempts to handle the situation have failed. All that is left is civil war."
+
+Option A: "Rise up, sons of the South!"
+  - add_political_power = -250
+  - add_stability = -0.25
+  - set_country_flag = SCS_royalist_civil_war_begun
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.64 [triggered by scs.63]
+--------------------------------------------------------------------------------
+Title: "The Flanchard Manifesto"
+Description: "Named for the mythic hero of Hoofington and largely of the south, Flanchard, this document has circled through the saloons and blackjack tables of a thousand dreary streets. Everypony from the lowliest ranch-hoof to the richest apple baron knows about it and has probably read some of it.
+
+It is an incendiary document, part bizarrely fervent psuedo-religious document, part political agenda, part philosophical dialogue, the manifesto is nevertheless compelling in its assertion that even a free south must owe a duty to the preservation of the Light. In this case, that obviously favors the Royalist cause. The author is unknown, but the publisher is the Brotherhood."
+
+Option A: "Sounds like its time for a ban."
+  - add_political_power = -20
+  - add_political_power = -50
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.65
+  - triggers: scs.66
+
+Option B: "It's drivel."
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.65
+  - triggers: scs.66
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.65 [triggered by scs.63]
+--------------------------------------------------------------------------------
+Title: "Brotherhood Infiltrators"
+Description: "Out of the corner of his eye, the colonel notices a gaggle of junior officers whispering in the mess. They've been more and more reclusive as of late, he notes. Less enthusiastic about their duties. But he hasn't let it get to him until now. Why would he? They keep up a brave face for the troops, after all.
+
+But now he pauses. A word floats up to him from their hushed conversation. 'Brotherhood' they whisper. His blood runs cold. He rises, thinking to challenge them, to ask questions, but realizes that he is all alone. Who would back him up? The junior officers outnumber him... and, by Harmony, who else have those scoundrels gotten to?"
+
+Option A: "Drive them out!"
+  - add_war_support = -0.05
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.64
+  - triggers: scs.66
+
+Option B: "It's just talk... right?"
+  - add_war_support = 0.05
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.64
+  - triggers: scs.66
+
+--------------------------------------------------------------------------------
+EVENT: scs.66 [triggered by scs.63]
+--------------------------------------------------------------------------------
+Title: "Gunslingers of Flanchard"
+Description: "Desertion plagues the Confederate Army. Soldiers form illegal clubs within the ranks, where Sergeants and Privates are equal. They are the Gunslingers, the knights of a new age, or more accurately, seditious throngs. They do not openly challenge the authority of the senate or of their senior officers, but sometimes notable Gunslingers just walk off base and don't come back. We can't account for more and more supplies, personnel... Our messages take longer and longer to geth through, even just memos across the base might take an hour...
+
+ It's almost as if someone is reading them all, copying them down, and making sure they keep tabs on our every move."
+
+Option A: "We have to crush this now, or else."
+  - add_political_power = -50
+  - add_manpower = 5000
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.64
+  - triggers: scs.65
+
+Option B: [scs.66.b]
+  - add_manpower = -5000
+  - triggers: scs.67
+  - triggers: scs.63
+  - triggers: scs.65
+  - triggers: scs.66

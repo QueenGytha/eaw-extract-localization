@@ -1,0 +1,73 @@
+================================================================================
+FOCUS: BAK_purge_the_military
+================================================================================
+Name: "The Little Black Book"
+Description: "As long as the Bakaran military maintains an independent ideology and power base, they will represent an unacceptable threat to the development of socialism. This threat can only be eliminated by purging disloyal elements from the officer corps and enforcing ideological orthodoxy from the top down. Publishing a book of quotations from President Bray Foam and distributing it widely would be a good start."
+
+Prerequisites: (BAK_rehabilitation_and_cooperation OR BAK_to_the_work_camps)
+Cost: 5 days
+
+Effects:
+  - add_ideas = BAK_army_purge_idea
+  - Grants Idea: "The Great Purge"
+    Description: "The Bakaran military is currently being cleansed of counter-revolutionaries and other enemies of the people. When the process is complete, an unquestionably loyal and capable force will emerge."
+  - triggers: bakara.34
+
+--------------------------------------------------------------------------------
+EVENT: bakara.34
+--------------------------------------------------------------------------------
+Title: "The First Trial"
+Description: "In the inaugural trial of Bray Foam's comprehensive review of the military, several high-ranking army officers stand accused of corruption, bribery, and misappropriation of state funds. Most scandalously, field marshal Tough Bunker is alleged to have sold Bakaran military secrets to foreign agents, with generals Direct Drive and Keen Perspective also being involved. All three ponies are also believed to have coordinated in the embezzlement of funds intended to go towards acquiring supplies for their troops, instead using the money to enrich themselves. These activities have left a substantial paper trail, giving prosecutors ample evidence to paint these three ponies as having been caught red-hooved. In their defence, the three claim that the allegations are false and that the documents proving their guilt are, in fact, forgeries produced by jealous rivals from within the army."
+
+Option A: "They are innocent."
+  - add_stability = 0.03
+  - triggers: bakara.35
+
+Option B: "Sack them and send them away!"
+  - triggers: bakara.35
+
+--------------------------------------------------------------------------------
+EVENT: bakara.35 [triggered by bakara.34]
+--------------------------------------------------------------------------------
+Title: "The Second Trial"
+Description: "The next trial which demands our attention involves the prominent advisors Forest Green, Windy Breeze, and Morning Light. An investigation into their pasts has revealed that all three have connections to reactionary militia groups, several of which opposed the government during Cobalt Wind's insurrection. We can not know their level of commitment to these organisations, but it is obvious their ideological sympathies lie far from the ZDS platform. Given the current political climate, can we trust ponies like that? The three ponies do not deny their pasts, but they all claim to have ceased involvement with the militias long before the recent unrest, and they all seem to have opposed Cobalt during the insurrection. They adamantly swear that they have always served the government loyally, and pledge to continue doing so in the future, if allowed."
+
+Option A: "They are innocent."
+  - add_stability = 0.03
+  - triggers: bakara.36
+
+Option B: "To the gallows!"
+  - set_country_flag = BAK_purge_1
+  - triggers: bakara.36
+
+--------------------------------------------------------------------------------
+EVENT: bakara.36 [triggered by bakara.35]
+--------------------------------------------------------------------------------
+Title: "The Third Trial"
+Description: "The last trial of our military review involves some of the most serious allegations yet. Advisors Star Bristle, Arctic Breeze, and Pearl Diver stand accused of masterminding a vast and sinister counterrevolutionary plot. It is alleged that these three ponies have been scheming in the shadows since the election, making plans to overthrow the government and establish a military dictatorship. The basis for these allegations are documents recovered during a raid on Star Bristle's residence, although the documents are said to contain highly sensitive information and have thus been kept secret from the public. During the trial proceedings, the three were defiant, refusing to recognise the authority of the tribunal or respond to any inquiries. All three ponies are respected and well-regarded leaders, leaving many skeptical of the evidence without having seen it for themselves."
+
+Option A: "They are innocent."
+  - add_stability = 0.03
+  - triggers: bakara.37
+
+Option B: "To the firing squad!"
+  - set_country_flag = BAK_purge_2
+  - triggers: bakara.37
+
+--------------------------------------------------------------------------------
+EVENT: bakara.37 [triggered by bakara.36]
+--------------------------------------------------------------------------------
+Title: "The Purge Ends"
+Description: "After countless trials, accusations, and intrigues, the long and painful process of purging the military has at last been completed. Our armed forces, up to the highest levels of leadership, have been cleansed of counterrevolutionary traitors and saboteurs. No longer will we have reason to look over our shoulders and fear insubordination from egomaniacal officers. Now there is no doubt that the soldiers of Bakara are on the side of the workers!
+
+With this, the power of the old and corrupt military aristocracy of Bakara has been shattered. In its place rises an unquestionably loyal force, dedicated to advancing the righteous cause of socialism. When the time comes, our troops will fight, and they will fight with a revolutionary fervour that will be impossible to resist. We will prove that no power can hope to stand against the might of a fully mobilised and united Bakara!"
+
+Option A: "The Bakaran military is the strongest in the world!"
+  - Grants Idea: "A Loyal Army"
+    Description: "The ranks of our army are composed of the most class-conscious elements of the working classes, utterly devoted to advancing the coming worldwide Socialist Revolution."
+  - Grants Idea: "A Loyal Army"
+    Description: "The ranks of our army are composed of the most class-conscious elements of the working classes, utterly devoted to advancing the coming worldwide Socialist Revolution."
+  - Grants Idea: "A Loyal Army"
+    Description: "The ranks of our army are composed of the most class-conscious elements of the working classes, utterly devoted to advancing the coming worldwide Socialist Revolution."
+  - Grants Idea: "A Loyal Army"
+    Description: "The ranks of our army are composed of the most class-conscious elements of the working classes, utterly devoted to advancing the coming worldwide Socialist Revolution."

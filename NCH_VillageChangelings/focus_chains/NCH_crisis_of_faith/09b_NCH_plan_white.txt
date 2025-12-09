@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: NCH_plan_white
+================================================================================
+Name: "The Farbrook Question"
+Description: "The ponies of Farbrook have been our ancient friends, but there have been doubts among our own people regarding the Farbrookians' true feelings. Before we decide what must be done about Farbrook, we must better understand where they stand."
+
+Prerequisites: NCH_take_the_initiative
+Cost: 9 days
+
+Effects:
+  - triggers: greneclyf.32
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.32
+--------------------------------------------------------------------------------
+Title: "What Must be Done with Farbrook"
+Description: "Farbrook has always been a friend to us. However they have shown us that friendship was false. In order to expand our influence, we must first deal with these traitors. But how should we approach this problem?"
+
+Option A: "A good old fashioned coup."
+  - triggers: greneclyf.33
+
+Option B: "A good old fashioned coup."
+  - triggers: greneclyf.34
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.33 [triggered by greneclyf.32]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supported Radicals"
+Description: "Greneclyf has supported radical elements within our country. No doubt this spells trouble for our nation looking forward. We should keep an eye on internal affairs."
+
+Option A: "Very well."
+  - set_country_flag = NCH_Plan_White_Flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.34 [triggered by greneclyf.33]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supports Reformers"
+Description: "Greneclyf has supported reformist elements within our government. They will attempt to slowly convert our nation to their ways."
+
+Option A: "Very well."
+  - add_ideas = NCH_Support_Conservatives_idea
+  - set_country_flag = NCH_FBK_Alliance_Fascist_Flag
+  - Grants Idea: "Support For Conservatism"

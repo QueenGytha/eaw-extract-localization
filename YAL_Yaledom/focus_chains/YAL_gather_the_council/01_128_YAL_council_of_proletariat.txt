@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: YAL_council_of_proletariat
+================================================================================
+Name: "Congress of the Communes' Delegates"
+Description: "With peace achieved and our borders secured, it is time for all of society to reflect on the path ahead. We will hold a Congress of Workers' Soldiers' and Students' Delegates from all over the Heartlands to discuss the future of the Communes. Two factions have formed around two powerful griffons. Anarchist Rector Erich Mühschnabel and Trade Union leader Karl Legreif."
+
+Prerequisites: YAL_start_integration_process
+Cost: 7 days
+
+Effects:
+  - remove_ideas = YAL_erich_spy_dispatched
+  - clr_country_flag = YAL_coup_prepared
+  - Grants Idea: "Communal Coordination"
+    Description: "The communes have agreed, for the sake of unity, to submit to the authority of the entire nation rather than just those within their group."
+  - triggers: yale.105
+  - triggers: yale.106
+
+--------------------------------------------------------------------------------
+EVENT: yale.105
+--------------------------------------------------------------------------------
+Title: "The Moment of Truth"
+Description: "The old theatre of Griffenheim was filled to the brink with people from all across the Herzland. Delegates from all the communes across the Herzland, workers, students and former soldiers were present to discuss and vote on the matters of the future. Present was the entire Outward Coordination Council too, as well as Rector Erich and Karl Legreif. The former was basking in the glory of his victory, getting cheap rounds of applause from his speeches. The latter had not spoken for the entire event, preferring to watch as the Rector grew ever more into his role. He had most of the crowd hanging from his beak and the way he could present the difficult theories of anarchism clearly was certainly appealing. It was easy to forget what kind of griffon he was dealing with.
+However, it was not quite enough for Karl Legreif. The small Rector in front of him was a sadistic troubled monster and he could snap at any moment. That was the truth Mühschnabel was hiding so masterfully in his lecture to the Congress. But Karl had come prepared. He had loyal armed comrades lying in wait outside and inside the theatre, he had secured positions within the senior leadership. And most importantly of all, he had the evidence, written declarations and documents, of Erich's many cruel acts. The trap was set, but would he spring it?
+Listening to Erich speak was so easy, his words were so convenient. When he spoke of his ideology, he carried the audience away and painted a picture in their minds. Karl himself had no aspirations of leadership, he simply wanted what was best and the longer he listened, the more he wanted to keep the illusion alive. The more he wanted to follow. The burden of his decision started to weigh on him more and more. He froze in place, and it was if time grinded to a halt around him. It would be so simple to just let the moment pass. To keep up the façade..."
+
+Option A: ""NO! You are a monster, Erich!""
+  - add_stability = -0.05
+  - retire_country_leader
+
+Option B: "Stay silent and let Erich Mühschnabel be."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: yale.106
+--------------------------------------------------------------------------------
+Title: "Father of the Revolution"
+Description: "The old theatre in Griffenheim, which was the meeting point for the delegates for the first congress, had completed its deliberations. Working in smaller groups and voting on proposals which would be brought before the entire plenum, the delegates of the proletariat voted on the affairs which concerned all the communes, like defence and justice for their conquered opponents. Overall, the spirit of libertarian socialism was strong and there was much optimism for the future.
+The congress was overwhelmed by the presence of one griffon, Erich Mühschnabel. Every time they would bicker amongst themselves, the Cyrusval Rector intervened. His speeches were inspiring and helped every delegate understand their place in the world. On the final day, he proposed to the plenum to have the liberation of Griffonia as their new goal. After his speech had already swept up the delegates, the congress voted overwhelmingly to pass the warlike resolution without further deliberation. Now, there was only one motion left by a delegate from the city of Yale.
+The male griffon, a former shopkeeper it turned out, began his defence of the motion. He recalled that it was Rector Mühschnabel who managed to finally put Cyrusval University firmly on the path to revolution. That it was the Rector who prepared the soldiers, the students and the workers for the uprising. And that later it was Erich who organised the defences against the rest of the imperialist rulers of the Heartlands. Then he complimented the Rector on his shining example today, where he managed to steer and lead discussions into the right tracks and imbued the congress with the spirit of revolution. There were shouts of agreement from the theatre benches as the griffon finished his argument. "And to recognise his efforts and in due consideration, this congress will give Erich Mühschnabel the title of Father of the Revolution."
+There was no need for a formal vote, as the yells and cheers of support from the overwhelming majority of delegates made it clear the motion was going to pass, although it was unclear what exactly this meant, or whether this was even something the congress could decide. Even an anarchist society needs its figureheads, it would seem."
+
+Option A: "This doesn't seem to be in accordance with our principles."
+  - add_political_power = 50

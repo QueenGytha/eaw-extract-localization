@@ -1,0 +1,61 @@
+================================================================================
+FOCUS: BRF_tame_bear
+================================================================================
+Name: "Operation: Tame The Red Wolf"
+Description: "In the name of justice, the King has ordered our soldiers and militiagriffons to arrest anyone suspected of being either a member of PLA or a sympathiser to the enemy cause. They, along with the numerous prisoners of war, shall all receive fair and just trials! The first suspects in line are the wicked leaders of the revolt..."
+
+Prerequisites: BRF_free_freedom
+Cost: 6 days
+
+Effects:
+  - add_political_power = -50
+  - add_manpower = -5000
+  - triggers: brodfeld_rework.9
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.9
+--------------------------------------------------------------------------------
+Title: "The Second Hunt"
+Description: "To ensure the stability and integrity of Brodfeld, our soldiers and militiagriffons have arrested anyone suspected of being a supporter of PCP, PLA or any other communist or socialist organization. Often, family members of suspects were detained as well, regardless of their age. Last time this was attempted it ended up sparking a civil war, but now the strength of the reds has been shattered and they are unable to resist.
+
+Thousands of new prisoners have been brought to already cramped prison camps across the nation, with the largest ones being in Larios and Whiteflower which hold tens of thousands of prisoners of war. Everyone will remain detained until each individual's role in the Civil War has been thoroughly investigated. Those who took up arms and fought will certainly be convicted of treason and thus receive harsh sentences.
+
+Death rates are high as malnutrition and disease ravage the crowded camps. Countless griffons are executed each day without trial. Mass graves near the camps fill quickly."
+
+Option A: "I have brought peace, freedom, justice and security to my Kingdom."
+  - add_stability = 0.05
+  - triggers: brodfeld_rework.58
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.58 [triggered by brodfeld_rework.9]
+--------------------------------------------------------------------------------
+Title: "Day of Judgement"
+Description: "The captured leaders of PLA were the first to face trial. The King himself, along with his son Tomado, travelled to Whiteflower's prison camp to witness the proceedings. The suspects, in face of overwhelming evidence, were all convicted guilty of high treason and were sentenced to die. While initially they were to be hanged, His Majesty barked in anger that they deserved a harsher punishment and demanded their impalement, which shocked everyone, especially the convicts and the Prince. Kloseu himself had banned impalement some years after the Kingdom was founded, but it seems he had changed his mind about the matter since.
+
+General Ion Soimescu ordered his hesitant soldiers to obey at once. While the whereabouts of the devil Filip Redglad are unknown, his second-in-command Richard Spear had been captured and was the first to be executed. Before his impalement he mockingly saluted the King and said "Long live the revolution!". One by one the traitors were killed. Cynthia, Brandon, Koldvin. The last convict, Theresa, glanced at the Prince, her eyes distraught with terror. The Prince gave her a pitiful sigh in return and averted her gaze.
+
+As soldiers carried her to the sharpened iron pike, she managed to get loose from their grasp and ran to Tomado. She fell on her knees in front of him. "I beg you, Prince, I know your father is a stranger to mercy, but surely you're better than him! I don't claim to be innocent, but I repent and beg for forgiveness! If you pardon me, I swear to never betray my country again!"
+
+Ion Soimescu immediately pulled out his pistol and was ready to shoot her before Tomado stepped in front of him. He turned to his furious father and said "She genuinely regrets her actions and asks for a royal pardon. If you do not give her a chance, then I no longer wish to be an heir to such a cruel and tyrannical griffon."
+
+Kloseu silently glared at his only child in both surprise and anger, his fists clenched.
+
+"Fine," he spat out. "She shall live. For now"."
+
+Option A: "She has one chance to redeem herself..."
+  - set_country_flag = GRW_leaders_executed
+  - triggers: brodfeld_rework.113
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.113 [triggered by brodfeld_rework.58]
+--------------------------------------------------------------------------------
+Title: "Filip Redglad Arrives"
+Description (variant 1): "After the capitulation of PLA in Prywhen, no one knew what happened to the infamous leader of the revolution, Filip Redglad. But now he has been seen crossing the border into Blackhollow, escorted by a clawful of fellow soldiers. Our border patrols welcomed them with open claws and guided them across the mountains to Murkbeak, where Filip met Reeve himself. They saluted each other and shook claws as comrades. Filip expressed his desire to continue fighting for the cause of socialism -- hoping to eventually liberate his homeland -- and Reeve allowed him to join the Blackhollow red army."
+Description (variant 2): "After the capitulation of PLA in Prywhen, no one knew what happened to the infamous leader of the revolution, Filip Redglad. But now he has been seen crossing the border into Blackhollow, escorted by a clawful of fellow soldiers. Our border patrols attempted to ambush and imprison him, so we could take care of him or send him back to his homeland, but the attack was repelled and our forces took several casualties. Afterwards Filip once again vanished, but according to reports from our spies he has joined the ranks of Reeve and his fellow revolutionary scum."
+
+Option A: "We will liberate Prywhen with his aid!"
+  - add_political_power = 100
+
+Option B: "Terrible news."
+  - add_stability = -0.1
+  - add_manpower = -32

@@ -1,0 +1,42 @@
+================================================================================
+DECISION: TAL_syndies_fight_miners_mission
+================================================================================
+Name: "The Miners Thorn"
+Description: "The Miners may have a devoted following and religious fervour, but their blind faith will lead the country only to ruin. They will continue to preach against our teachings unless we do something about it. 
+
+If you go below §R0%§! in the progress, there is a high chance that another civil war will occur. At that point you will have to win the civil war to keep the Syndies in power. 
+
+§RThis will repeat every 45 days, so you must keep an eye on it.§!"
+
+One-time decision
+
+Triggered Events:
+  - talouse.1025
+  - talouse.1026
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1025
+--------------------------------------------------------------------------------
+Title: "Miners Dealt With"
+Description: "In the great struggle for the soul of Talouse, we have scored a decisive victory over the miners and their superstitious nonsense. With skill and conviction, we espoused our ideals and swayed the hearts and minds of our citizens. They have seen our way and have completely embraced it. Now that the religious fanatics are deprived of both their leadership and the support of the broader population, they are no longer capable of posing a threat to our future stability. With this threat behind us, Talouse can realise its glorious destiny of liberating all the oppressed creatures of Southern Griffonia!"
+
+Option A: "The Revolution has been secured."
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1026
+--------------------------------------------------------------------------------
+Title: "Syndicalists Revolt!"
+Description: "In spite of our campaign to break the power of the syndicalist radicals, things have not gone according to plan. Although we thought we were making progress, they were in fact merely laying low and biding their time, waiting for the right moment to strike. That moment is now upon us, and syndicalists across the country are rising up in revolt. The situation is indeed dire, these rebels intend to topple the government and undo all our progress, but we will not allow this to happen! We shall defend the new order, and preserve our sacred way of life. For a worker's paradise!"
+
+Option A: "We must defend the Revolution!"
+  - add_ideas = TAL_flt_influence
+  - set_country_flag = TAL_civilwar_schism
+  - set_country_flag = TAL_civilwar_schism
+  - start_civil_war
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Anti-Miner Propaganda"
+  - Grants Idea: "Anti-Syndicalist Propaganda"
+  - Grants Idea: "FLT Influence"
+    Description: "Shortly after the end of the Falcor War, the Fronte Laburista Talusiano was formed, led by Emmanuel Talnara, factory worker turned journalist. The party sought to protest the abhorrent conditions in Talousian industry and appealed to urban labourers and the coal miners in the Highlands. Today, the party consists of a coalition of the majority- syndicalist factory workers and the more unorthodox miner communes. The FLT is said to have its claws wrapped around the neck of the nation's industry, with almost every factory worker in Talouse seemingly in their pocket. Though its grasp is gentle now, if it is upset, it may choose to tighten its grip, "choking" the industry and, alongside it, the economy."
+

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LSP_side_with_CHN
+================================================================================
+Name: "Side With the Queen"
+Description: "Rockfeller and Las Pegasus at large do not want to go to war, not really. War is only good for business when you don't have to fight it with your labor force. But if the bugs lose, they'll come for us next. Harmony forgive us."
+
+Prerequisites: LSP_steel_for_safety
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.103
+
+--------------------------------------------------------------------------------
+EVENT: lsp.103
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Seeks Protection"
+Description: "It seems the city of Las Pegasus has been taken over by one of her more infamous citizens. Rockfeller, an oil tycoon has taken over the city, leading the city like he would his business. Of course, the small city cannot hope to stand up to the larger forces in this world, so the shrewd businesspony is offering us a proposal. Our protection, for his help.\n\nIt would be unorthodox for our mighty nation to associate with such a small state, but Las Pegasus is a very strategic point, which could serve us well intact."
+
+Option A: "They can join us."
+  - triggers: lsp.104
+
+Option B: "We have no need for Rockfeller."
+  - triggers: lsp.105
+
+--------------------------------------------------------------------------------
+EVENT: lsp.104 [triggered by lsp.103]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus and the [From.GetFactionName]"
+Description: "We have received news that [From.GetNameDef] has accepted our offer to join their faction. It is an interesting arrangement for sure, but Rockfeller reckons this arrangement will bring prosperity to Las Pegasus."
+
+Option A: "Business cannot be done alone."
+
+--------------------------------------------------------------------------------
+EVENT: lsp.105 [triggered by lsp.104]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus and the [From.GetFactionName]"
+Description: "Unfortunately, [From.GetName] has refused an alliance. We will have to fight our wars alone. Of course an alliance was always a longshot, but the actual rejection means we might have to face some of the most powerful armies in Equus on our own."
+
+Option A: "Uh oh."

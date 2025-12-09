@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: ABY_unilaterally_revoke_treaty
+================================================================================
+Name: "Unilaterally Repeal The Treaty Of Katren"
+Description: "The Katren concession is a dagger pointed at the heart of Abyssinia. However, it is protected by the Treaty of Katren, which you were pressured to sign under duress. As its legality itself is questionable, you have the right to repeal it, but know that Wingbardy might response with military force. We must be ready to fight if necessary."
+
+Prerequisites: None (root focus)
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.80
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.80
+--------------------------------------------------------------------------------
+Title: "Abyssinia Unilaterally Repeals The Treaty Of Katren!"
+Description (variant 1): "Alarming news from Abyssinia: Gilippo Gappi, a diplomat dedicated to Zebrican affairs, is reporting that the Abyssinian government has made the rash and uninformed decision to unilaterally repeal the Treaty of Katren. This treaty established a demilitarized zone around the eponymous port, granted significant concessions to Wingbardian companies to extract mineral resources in the area and ensured the extraterritoriality of Wingbardians in Abyssinia, among other things. If Abyssinia does not respect this treaty, then our interests in the country are severely threatened.\n\nGarrison units in Katren are already reporting that Abyssinian units are moving into the formerly demilitarized zone of Katkat, which as triggered an exodus of Wingbardian civilians. While it is uncertain if Abyssinia will try to attack Katren itself, it is certainly possible. Multiple government officials are demanding the Wingbardian military to respond to this threat, while others are claiming the treaty was unfairly imposed upon Abyssinia in the first place."
+Description (variant 2): "Alarming news from Abyssinia: Gilippo Gappi, a diplomat dedicated to Zebrican affairs, is reporting that the Abyssinian government has made the rash and uninformed decision to unilaterally repeal the Treaty of Katren. This treaty established a demilitarized zone around the eponymous port, granted significant concessions to Wingbardian companies to extract mineral resources in the area and ensured the extraterritoriality of Wingbardians in Abyssinia, among other things. If Abyssinia does not respect this treaty, then our remaining interests in the country are severely threatened.\n\nWith Katren was already previously occupied by Abyssinia, this just confirms the complete loss of Katkat province as a whole, marking a failure in our foreign policy in Zebrica."
+
+Option A: "Mobilize the military!"
+  - declare_war_on
+  - triggers: abyssinia_news.2
+
+Option B: "The treaty wasn't exactly fair or legal anyways."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia_news.2 [triggered by abyssinia.80]
+--------------------------------------------------------------------------------
+Title: "The Abyssinian Crisis"
+Description (variant 1): "[This.GetNewspaperHeader]The ongoing border dispute between Wingbardy and Abyssinia has reached crisis point as the latter decided to unilaterally repeal the Treaty of Katren, claiming Wingbardy's occupation of the port town to be illegal. As the treaty demilitarized the surrounding province of Katkat and granted mining rights to Wingbardian companies, Wingbardy has decided to mobilize its armed forces in response to impose the treaty by force. Already, military units from both sides are moving into the disputed zone. War seems inevitable, and neither side has any interest in a diplomatic solution to the conflict."
+Description (variant 2): "[This.GetNewspaperHeader]The ongoing border dispute between Wingbardy and Abyssinia has reached crisis point as the latter decided to unilaterally repeal the Treaty of Katren, claiming to be illegal. While many see this as final confirmation that Wingbardy has been driven out of the Abyssinian mainland, the Wingbardian government disagrees and has formally declared war on Abyssinia, seeking to re-impose the treaty by force. War seems inevitable, and neither side has any interest in a diplomatic solution to the conflict."
+
+Option A: "We shall push them back into the sea!"
+
+Option B: "Those kittens shall fear the Wingbardian eagle!"
+
+Option C: "Why does Wingbardy even care about Abyssinia?"

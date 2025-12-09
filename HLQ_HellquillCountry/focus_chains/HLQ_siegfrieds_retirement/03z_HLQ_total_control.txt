@@ -1,0 +1,111 @@
+================================================================================
+FOCUS: HLQ_total_control
+================================================================================
+Name: "Might Makes Right"
+Description: "The world is a ceaseless battleground for all life, and through this fighting the strong rise to the top. Fairness and blind trust are weaknesses and will leave you prey, whether it is between nations or individuals. Hellquill shall rise above it, and truly embrace the one true law of the universe: the Strong eat the Weak!"
+
+Prerequisites: HLQ_the_hardliners
+Cost: 6 days
+
+Effects:
+  - Grants Idea: "Bureaucratic Darwhinnyism"
+    Description: "Competition breeds success, and only those who are most successful in their duties can earn the favour and approval of their leaders. Such is one of the primary principles of the Reformisten movement, even at the expense of efficiency."
+  - triggers: hellquill.59
+  - triggers: hellquill.51
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.59
+--------------------------------------------------------------------------------
+Title: "Kamphaus' Scheme"
+Description: "Demetrius Kamphaus had never been an overly sentimental griffon; preferring order and clarity to zealotry and fancies. That was why he had not joined Stackelberg's naive attempt to stop Wingfried, but it was also why he could not condone the path that this insane fool Edler was dragging Hellquill down. He had hoped that Wingfried would see some modicum of sense, but it seemed he was too addicted to Edler's poison. Thusly, if Hellquill was not going to turn into a parody of itself, Kamphaus had realized he had to do something drastic. To Tartarus with fanciful last stands, this was about cutting out a cancer before it spread further.
+
+Thankfully, the fact that the Sturmgreife were so enamored with their tools - like children carving their names on their favorite toys - provided a clean option. Wingfried's power was already unsteady, with many in high command seeing how he eagerly suckled at Edler's teat, seemingly heedless of what he was being fed. A knife in the night, one with the Sturmgreife symbols on, and an assassin shot dead by one of his sharpshooters, would cause it all to collapse. Wingfried would have been killed by the zealots that he had harbored, his name would be mud and the Sturmgreife would be ripped to pieces as the "truth" came out.
+
+He wasn't a sentimental griffon. He was a patriot and a soldier, and he would be damned before he let these jesters drag Hellquill's name in the mud."
+
+Option A: "Demetrius' plot is revealed and he is executed!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: hellquill.226
+  - triggers: hellquill.216
+
+Option B: "Wingfried dies and the Sturmgreife are blamed!"
+  - add_political_power = -100
+  - add_stability = -0.30
+  - add_ideas = HLQ_broken_economy
+  - set_country_flag = HLQ_demetrius_affair
+  - kill_country_leader
+  - Grants Idea: "The New Regime"
+    Description: "Since its formation in the crusades of Grover II, Hellquill has always stood as a firm rock against the pony tide, even as their wealth and griffonpower waned over the years. There could be no hope for a violent revolt against the established order, for the militant knights controlled most aspects of the state's apparatus.
+
+Nogriff could have predicted, though, that the mutiny would come from one of the knights' own, and now Hellquill is in turmoil as the normally rigid state structure suffers due to the ongoing anarchy."
+  - Grants Idea: "Economical Turmoil"
+    Description: "The rapid restructuring enacted by the coup has led to a collapse in economical stability, with foreign assets leaving the country en masse. The uncertainty in the government's ability to back the monetary value has also led to workers leaving their workplaces, seeking better fortune elsewhere. Swift measures are required to reestablish the public trust in the state."
+  - Grants Idea: "Pony Minorities"
+    Description: "In spite of nearly three hundred years of colonisation and griffonisation, there are still plenty of ponies living in Hellquill, still holding onto their ancient way of life and traditions. Some even actively subvert the state, seeking to overthrow the existing order."
+  - Grants Idea: "The Sturmgreife Rebellion"
+    Description: "Incensed by the takeover from [HLQ.GetLeader], the Sturmgreife have launched their own reactionary uprising, intent on maintaining their standing in Hellquill. Their fanaticism means there can be no negotiation, they must be put down by extreme force before they succeed."
+  - triggers: hellquill.225
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.226 [triggered by hellquill.59]
+--------------------------------------------------------------------------------
+Title: "The Zeltstadtquell"
+Description: "During the weeks that followed the integration of Longsword, Edler von Wingenberg acquired several patches of lands in the region of Panacea. Some thought that he planned to add them to his family's estates if not for the strange coming and going of drilling equipments. Eventually, he had legislation drafted to allow for the privatization of spring water.
+
+Today, he has announced that he was launching a new private company - a mineral water company - inspired by the "success" of the Sturm Zigaretten company in bringing "healthy and quality products to the griffons of Hellquill". his supporters are already claiming that the "Zelstadtquell" has medicinal properties, making it capable of curing many ailments through regular consumption. Some believe that he aims to eventually create a monopoly on mineral water in Hellquill."
+
+Option A: "First cigarettes, now mineral water... What's next?"
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.216 [triggered by hellquill.226]
+--------------------------------------------------------------------------------
+Title: "August Found Dead"
+Description: "Today, August von Ortelsberg has been found dead in his room at the temple of Eyr where he was living in seclusion. No trace of struggle were found and the autopsy mandated directly by the Führer found that he had committed suicide. Some seditious documents were found in his belongings. They were reported and archived but were kept out of the public eye. Should any knight protest, they could still be held under charge of contact with a known traitor, something easily "proven" with those documents.
+
+Despite his known popularity in the Order, no request for a ceremony in his honour was introduced in any of the temples in Hellquill."
+
+Option A: "Now, he'll finally keep his beak shut."
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.225 [triggered by hellquill.216]
+--------------------------------------------------------------------------------
+Title: "Sturm Zigaretten Bankruptcy"
+Description: "Today, the Sturm Zigaretten company has filed for bankruptcy, bringing a final blow to civilian allies of the Sturmgreife. Few were surprised at the announcement. The SZ cigarettes were known to be a poor product and without the constant bullying and pressure from the members of the Sturmgreife, many stores were quick to ditch them in favor of more popular brands.\n\nBeyond the value of the product itself, the fall of many members and shareholders of the company had caused chaos in the organization of the company. The disappearance of Edler von Wingenberg who had pushed the product was the final blow to the company."
+
+Option A: "The farce is over."
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.51
+--------------------------------------------------------------------------------
+Title: "Might Makes Right"
+Description: "Disappointment was a bitter pill to swallow, and as Edler stared at the back of Wingfried's head he silently stewed in it. Pathetic, weak, useless! And to think that he had believed that this weakling could have led them to glory. Edler found himself trembling with rage and disgust. It was unacceptable, utterly unacceptable, and he silently thought that at least he had gotten this inadequate fool to see the truth, even though it would be his undoing.
+
+"It has been a long time coming," Wingfried said as he looked out of the window, Edler almost snickering at how ironic that statement was. "But finally we are getting there. Hellquill is being reborn, and your part in it will not be forgotten."
+
+"Oh I am certain it won't," Edler said, pulling out his pistol as he walked up behind Wingfried and struck him over the head as hard as he could. Wingfried collapsed to the ground with a choked grunt, slowly trying to push himself up as Edler pushed him down against the floor again. "You think you could have led our glorious crusade, you infantile weakling?! You, the griff who could not even keep his own generals in line!?"
+
+"You... you absolute maniac, you think you'll... get away with this?" Wingfried asked unsteadily, trying to push him off. Edler only cackled.
+
+"There it is... you never truly realized what true justice was after all. Might makes right, and the strong eat the weak!" With that, he fired two shots into the back of Wingfried's head, killing him instantly. When the door opened he had stepped off Wingfried's corpse, standing behind his desk as Eisen Silberkrone came in along with two Sturmgreife.
+
+"Is the castle secured," he asked his second-in-command, who smirked.
+
+"It is, my Führer. Hellquill is yours. One people, one realm, one leader.""
+
+Option A: "Ein Volk! Ein Reich! Ein Führer!"
+  - add_political_power = -50
+  - add_stability = -0.10
+  - set_country_flag = HLQ_edler_in_control
+  - kill_country_leader
+  - triggers: hellquill.216
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.216 [triggered by hellquill.51]
+--------------------------------------------------------------------------------
+Title: "August Found Dead"
+Description: "Today, August von Ortelsberg has been found dead in his room at the temple of Eyr where he was living in seclusion. No trace of struggle were found and the autopsy mandated directly by the Führer found that he had committed suicide. Some seditious documents were found in his belongings. They were reported and archived but were kept out of the public eye. Should any knight protest, they could still be held under charge of contact with a known traitor, something easily "proven" with those documents.\n\nDespite his known popularity in the Order, no request for a ceremony in his honour was introduced in any of the temples in Hellquill."
+
+Option A: "Now, he'll finally keep his beak shut."
+  - add_stability = 0.01

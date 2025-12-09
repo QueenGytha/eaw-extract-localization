@@ -1,0 +1,37 @@
+================================================================================
+EVENT CHAIN: arcturian.25
+
+TRIGGERED BY:
+  [DECISION] HLR_Infiltration_Reaction HLR_Infiltration_Reaction
+           from: HLR_decisions.txt
+  [DECISION] HLR_react_to_sabotage "Purge the infiltrators"
+           from: HLR_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: HLR_decisions.txt
+  [DECISION] random_list random_list
+           from: HLR_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.25
+--------------------------------------------------------------------------------
+Title: "The [HLR.GetName] Stands Strong"
+Description: "In our constant struggle with the Dread League, it can be easy to lose focus on what we fight for. The forces of the Dread League are unrelenting, they have no morale to break, a constant stream of the dead is all that awaits our troops when they fight. 
+
+They strike from every direction, constantly harassing and killing our troops. Taking every opportunity to terrorize our forces.
+
+They burn our supplies, waiting until we are too burdened by famine and disease to strike.
+
+They sabotage our efforts at every single opportunity, in the hope that one day we will collapse. That we will be unable to continue our long battle against their dark forces.
+
+They are wrong. Whatever vile tricks and underclawed tactics they employ, they will never be able to defeat us. We are dedicated to our long vigil until the end, and they will never be able to shake us from our eternal duty."
+
+Option A: "For the [HLR.GetName]!"
+  - remove_ideas = HLR_poison_attack_idea
+  - remove_ideas = HLR_terror_attack_idea
+  - remove_ideas = HLR_sabotage_attack_idea
+  - clr_country_flag = HLR_attacked
+  - clr_country_flag = HLR_poison_attack
+  - clr_country_flag = HLR_terror_attack
+  - clr_country_flag = HLR_sabotage_attack

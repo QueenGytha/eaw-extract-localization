@@ -1,0 +1,75 @@
+================================================================================
+FOCUS: RCT_river_games
+================================================================================
+Name: "The River Games"
+Description: "Riverlands Cup is already an established tradition and has brought us all closer together. Indeed, few things can make people bond as well as sports do. Therefore we should organize a new grand event with a variety of different sports, allowing each member to excel in something even if hoofball isn't their cup of tea."
+
+Prerequisites: RCT_ready_the_storm
+Cost: 8 days
+
+Effects:
+  - add_stability = 0.1
+  - set_country_flag = is_competing_in_the_river_games
+  - triggers: rivercity.1934
+  - triggers: rivercity.1935
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1934
+--------------------------------------------------------------------------------
+Title: "Invitation To The River Games!"
+Description: "We have been invited to the River Games, the premier athletics event of the Riverlands, held every 4 years. This year's games are to be held in the River Republic. Traditionally, most nations of the Treaty of Coltstream have attended, and there is strong popular interest in the core events of sprint, sailing, jumping, javelin throwing and fencing."
+
+Option A: "Of course we will attend!"
+  - add_political_power = 10
+  - set_country_flag = is_competing_in_the_river_games
+
+Option B: "It sounds like a waste of time."
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1935
+--------------------------------------------------------------------------------
+Title: "The Games Begin"
+Description: "The River Games have officially begun with the completion of the Opening Ceremony. A strange unity has swept the usually squabbling Riverlands, as ponies snap up newspapers, crowd around radios, and offer unfounded opinions. All eyes are watching the River Republic."
+
+Option A: "I can hardly wait!"
+  - triggers: rivercity.1936
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1936 [triggered by rivercity.1935]
+--------------------------------------------------------------------------------
+Title: "The Results Are In!"
+Description: "[This.GetNewspaperHeader]As usual, the River Games delivered, with hoofbiting finishes, dramatic upsets, and inspirational accomplishments in nearly every field.
+
+The various sprints and marathons were consistently dominated by [won_river_games_sprint.GetRGWinnerSprint]. A usual favourite for ocean nations, the sailing events were carried by [won_river_games_sailing.GetRGWinnerSailing]. Long jump, popular despite its simplicity, was won by [won_river_games_longjump.GetRGWinnerJump]. The javelin category, harkening back to ancient military traditions, was held by [won_river_games_javelin.GetRGWinnerJavelin]. Finally, the prize for the noble art of fencing went to [won_river_games_fencing.GetRGWinnerFencing]."
+
+Option A: "A splendid display!"
+  - add_political_power = 20
+  - add_political_power = 40
+  - add_political_power = 60
+  - add_political_power = 80
+  - add_political_power = 100
+  - clr_country_flag = is_competing_in_the_river_games
+  - triggers: rivercity.1937
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1937 [triggered by rivercity.1936]
+--------------------------------------------------------------------------------
+Title: "Hosting the River Games!"
+Description: "It has been nearly 4 years since the last River Games, and it is fast approaching again. Invitations have been sent out."
+
+Option A: "A lot has happened since the previous games..."
+  - set_country_flag = is_competing_in_the_river_games
+  - triggers: rivercity.1934
+  - triggers: rivercity.1935
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1934 [triggered by rivercity.1937]
+--------------------------------------------------------------------------------
+Title: "Invitation To The River Games!"
+Description: "We have been invited to the River Games, the premier athletics event of the Riverlands, held every 4 years. This year's games are to be held in the River Republic. Traditionally, most nations of the Treaty of Coltstream have attended, and there is strong popular interest in the core events of sprint, sailing, jumping, javelin throwing and fencing."
+
+Option A: "Of course we will attend!"
+  - add_political_power = 10
+  - set_country_flag = is_competing_in_the_river_games
+
+Option B: "It sounds like a waste of time."

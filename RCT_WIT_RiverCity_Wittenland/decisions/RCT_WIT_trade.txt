@@ -1,0 +1,52 @@
+================================================================================
+DECISION: RCT_WIT_trade
+================================================================================
+Name: "The Magic of Sharing"
+Description: "The Unicorns in Wittenland spend most of their time on two things - partying and studying magic. Sadly, they focus far more heavily on the former than the latter. Despite their fecklessness, however, they are genuinely the most educated group of ponies in the Riverlands on the topic of applied magic, and we would do well to glean some of this knowledge from them. Hopefully that won't involve a tea party this time..."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - rivercity.32
+  - rivercity.39
+  - rivercity.38
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.32
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wants To Learn Magic From Us"
+Description: "[From.GetName] has approached us with a proposal of technological cooperation, focussing on magical development that would make use of our magical expertise."
+
+Option A: "We should build on our strengths."
+  - triggers: rivercity.39
+
+Option B: "We're already experts, why share?"
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.32]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.32]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."
+

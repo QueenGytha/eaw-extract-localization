@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: declare_the_kingdom
+================================================================================
+Name: "Declare the Kingdom"
+Description: "The Kingdom is formed! It is time we retake our rightful place in Griffonia and make our neighbors bend to their knees in the awe of our realm."
+
+Prerequisites: (mechanised_improvement_effort OR motorised_improvement_effort) AND society_improvement_effort AND (armour_improvement_effort OR artillery_improvement_effort)
+Cost: 8 days
+
+Effects:
+  - triggers: avian.20
+
+--------------------------------------------------------------------------------
+EVENT: avian.20
+--------------------------------------------------------------------------------
+Title: "The Proclamation of the Kingdom of Verenia"
+Description (variant 1): "With Trubach's victory, the three Houses have been tied together in a military dictatorship; The largest city of the region, Verenia, and his home city, is where the new government rules from; and as such, House Avian, Erie, and Eyrie no longer exists. Long live Trubach, Long live the Kingdom of Verenia!"
+Description (variant 2): "Kaiser Trubach Zypressen I, the ambitious patriarch of the newborn House of Zypressen. A military griffon through and through, he will stop at nothing to expand the domains of his nascent dynasty and see his House flourish."
+
+Option A: "Long live the Kingdom of Verenia!"
+  - remove_ideas = feudalism
+  - triggers: avi_news.1
+
+--------------------------------------------------------------------------------
+EVENT: avi_news.1 [triggered by avian.20]
+--------------------------------------------------------------------------------
+Title: "The Kingdom of Verenia Proclaimed"
+Description: "[This.GetNewspaperHeader]The series of unexpected twists that have been occurring in the territories of shattered Varenia continue as the realm has finally been fully united. However this developed in a completely different way than most assumed it would. For it was not House Eyrie, Erie or Avian which united the state, rather it was Trubach von Zypressen, a member of a previously rather minor noble family. According to the claims of the new, so proclaimed "Kaiser" of Verenia, this isn't simply just the duchy reborn, but rather a great kingdom which won't be content being a secondary realm trapped between Heartlands and Aquileia.
+
+Many are sceptical of such rumors, especially considering that even at the peak of it's power Verenia wasn't capable of anything even close to such conquests."
+
+Option A: "Only time will truly tell"

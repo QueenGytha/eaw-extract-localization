@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.12
+
+TRIGGERED BY:
+  [EVENT] war_justification.12
+
+Events in chain: war_justification.12, war_justification.212
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.12
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Confronts [From.GetAdjective] Fascism"
+Description: "'In modern history, perhaps even in history as a whole, there has been no worse tyranny than the iron grip in which [From.GetRulingParty] now holds [From.GetName]. People may argue that we should not provoke conflict, that we should trust [From.GetLeader] to honor treaties and promises in the future, but these people fail to see that treaties made under the reign of fascism are useless. To these dishonorable liars, might makes right, and the paper on which an agreement is written burns just as easily as the books of their detractors.'
+
+People who have long hoped to avoid a direct confrontation with [From.GetName] have now been strongly opposed by [Root.GetLeader], who argues that we in Machiavellian terms are merely postponing war to the advantage of the enemy. At this rate, we may strike the first blow after all."
+
+Option A: "There can be no peace in our time until they are gone."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.212
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.212 [triggered by war_justification.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Confronts [Root.GetAdjective] Fascism"
+Description: "'In modern history, perhaps even in history as a whole, there has been no worse tyranny than the iron grip in which [Root.GetRulingParty] now holds [Root.GetName]. People may argue that we should not provoke conflict, that we should trust [Root.GetLeader] to honor treaties and promises in the future, but these people fail to see that treaties made under the reign of fascism are useless. To these dishonorable liars, might makes right, and the paper on which an agreement is written burns just as easily as the books of their detractors.'
+
+Jealous of the glorious society we are building and the legacy it is founded upon, the [From.GetAdjective] seem prepared to start a war to destroy it. So much for their pretensions of peace."
+
+Option A: "Inevitable. Better to have it over with."

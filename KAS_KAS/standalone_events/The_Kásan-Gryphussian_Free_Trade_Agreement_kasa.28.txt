@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: kasa.28
+
+TRIGGERED BY:
+  [DECISION] ZES_generic_diplomacy "Diplomacy Actions"
+           from: ZES_decisions.txt
+  [DECISION] ZES_diplomacy_gru_tariff "Kása-Gryphus Tariff Region"
+           from: ZES_decisions.txt
+  [DECISION] FROM FROM
+           from: ZES_decisions.txt
+
+Events in chain: kasa.28, kasa.29, kasa.27
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.28
+--------------------------------------------------------------------------------
+Title: "The Kásan-Gryphussian Free Trade Agreement"
+Description: "The Kásans to our east have suggested that we open up our mutual border for trade, abolishing any existing tariffs and making sure that our goods are up to our mutual standards. And to think that we thought the Macawians would keep their claws in Kása in the future as well!"
+
+Option A: "Free Trade for Free Towns and a Free State!"
+  - add_ideas = ZES_gryphus_trade_zone
+  - Grants Idea: "Kása-Gryphus Trade Zone"
+    Description: "An agreement between Kása and Gryphus has led to formation of a free-trade zone where goods and commodities can pass between the two nations freely without any tariffs to the benefit of both countries."
+  - triggers: kasa.29
+
+Option B: "Tempting, but no."
+  - triggers: kasa.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.29 [triggered by kasa.28]
+--------------------------------------------------------------------------------
+Title: "The Open Border"
+Description: "With the Kásan-Gryphussian trade agreement signed and implemented, we are already starting to see increased trade across the border. With the trade contacts are made, and in those contacts, friendships are formed. Hopefully, these friendships will last for a long time."
+
+Option A: "Better to trade goods than blows."
+  - add_ideas = ZES_gryphus_trade_zone
+  - Grants Idea: "Kása-Gryphus Trade Zone"
+    Description: "An agreement between Kása and Gryphus has led to formation of a free-trade zone where goods and commodities can pass between the two nations freely without any tariffs to the benefit of both countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.27 [triggered by kasa.27]
+--------------------------------------------------------------------------------
+Title: "Gryphus Refuses"
+Description: "Sadly, Gryphus has rejected our offer."
+
+Option A: "What a shame..."
+  - add_political_power = 10

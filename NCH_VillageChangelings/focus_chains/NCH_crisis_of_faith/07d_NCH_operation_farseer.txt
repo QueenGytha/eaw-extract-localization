@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: NCH_operation_farseer
+================================================================================
+Name: "Operation Farseer"
+Description: "With many of our infiltrators in commanding positions, they can abduct, steal, and threaten the world's greatest minds to assist in our cause."
+
+Prerequisites: NCH_infiltrating_the_academia
+Cost: 9 days
+
+Effects:
+  - triggers: greneclyf.75
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.75
+--------------------------------------------------------------------------------
+Title: "The fight against Illiteracy"
+Description: "Illiteracy is a systemic issue, and it will take some time to remedy. But for now, Operation Farseer is underway."
+
+Option A: "Get reading!"
+  - triggers: greneclyf.76
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.76 [triggered by greneclyf.75]
+--------------------------------------------------------------------------------
+Title: "The fight against Illiteracy"
+Description: "Operation Farseer is seeing initial results. Changelings are beginning to be able to read and write. The young are taking well to this new initiative, however, progress is slow."
+
+Option A: "Excellent."
+  - triggers: greneclyf.77
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.77 [triggered by greneclyf.76]
+--------------------------------------------------------------------------------
+Title: "The fight against Illiteracy"
+Description: "Operation Farseer has continued with great success. Our new programme has achieved a high success rate and basic literacy skills are now commonplace. Soon, we feel illiteracy will be a thing of the past."
+
+Option A: "Better and better."
+  - triggers: greneclyf.78
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.78 [triggered by greneclyf.77]
+--------------------------------------------------------------------------------
+Title: "Illiteracy Iradicated"
+Description: "Greneclyf is now fully literate. Every changeling now has access to a basic education and can read and write."
+
+Option A: "Pass me my pen."
+  - add_ideas = no_lack_of_scientists
+  - remove_ideas = lack_of_scientists
+  - remove_ideas = lack_of_scientists1
+  - remove_ideas = lack_of_scientists2
+  - remove_ideas = lack_of_scientists3
+  - Grants Idea: "Negligible Illiteracy"
+    Description: "The literacy rate in this country is above 90%, primarily thanks to near-universal schooling. The fight against illiteracy here is therefore considered to be concluded."

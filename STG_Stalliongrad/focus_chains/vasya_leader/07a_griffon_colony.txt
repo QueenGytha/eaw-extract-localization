@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: griffon_colony
+================================================================================
+Name: "Griffon Colony"
+Description: "Our Griffon comrades are in a dire need of our assistance. We must help them!"
+
+Prerequisites: STG_advisors
+Cost: 3 days
+
+Effects:
+  - triggers: stalliongrad.46
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.46
+--------------------------------------------------------------------------------
+Title: "Griffon Comrades!"
+Description: "After death of Governor Teafeather, Griffon Colony has sunk into deep political crisis and Griffon proletariat is bleeding. We must support those who have finally gained class-consciousness and help them accomplish the revolution."
+
+Option A: "Right!"
+  - add_political_power = 35
+  - triggers: griffons.5
+
+--------------------------------------------------------------------------------
+EVENT: griffons.5 [triggered by stalliongrad.46]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad supports communists!"
+Description: "We did not find any agents yet, but there are multiple reports of Stalliongradians moving into our country through the Starlight Caverns most likely to sow dissent, bribe workers and spread their propaganda. We must find them as quick as possible."
+
+Option A: "No way!"
+  - set_country_flag = stalliongrad_influence
+  - add_timed_idea
+  - triggers: griffons.6
+
+--------------------------------------------------------------------------------
+EVENT: griffons.6 [triggered by griffons.5]
+--------------------------------------------------------------------------------
+Title: "Stalliongradian Influence"
+Description: "Our police successfully found all the places of occupation of Stalliongradian communists. We now have an opportunity to arrest all of them at once, or we could use them to bring the revolution to our country."
+
+Option A: "Arrest them and every worker related!"
+  - add_political_power = -50
+  - add_stability = 0.05
+  - remove_ideas = communist_influence
+  - set_country_flag = GRF_arrest_commies
+  - triggers: stalliongrad.47
+
+Option B: "Arrest only them!"
+  - add_political_power = -20
+  - add_stability = -0.1
+  - add_war_support = -0.05
+  - remove_ideas = communist_influence
+  - set_country_flag = GRF_arrest_commies
+  - triggers: stalliongrad.47
+
+Option C: "Support them!"
+  - add_stability = -0.1
+  - add_war_support = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.47 [triggered by griffons.6]
+--------------------------------------------------------------------------------
+Title: "Political workers are arrested"
+Description: "Police of the Griffon Colony annexed our political workers and common griffons that supported communist ideals. We can't tolerate that!"
+
+Option A: "Tak."
+  - add_political_power = -50
+  - set_country_flag = stalliongradians_arrested

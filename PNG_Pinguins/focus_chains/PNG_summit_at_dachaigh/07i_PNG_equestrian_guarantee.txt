@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: PNG_equestrian_guarantee
+================================================================================
+Name: "An Equestrian Guarantee"
+Description: "We must look to the south once more, we are incapable of defending our values of harmony from the other nations of the north. We should request a guarantee from [EQS.GetName], surely [EQS.GetLeader] will understand our plight."
+
+Prerequisites: PNG_closer_to_equestria
+Cost: 10 days
+
+Effects:
+  - triggers: penguin.17
+
+--------------------------------------------------------------------------------
+EVENT: penguin.17
+--------------------------------------------------------------------------------
+Title: "Request from Pingland"
+Description: "The penguins in the north have requested a guarantee from us, claiming that they aren't able to properly defend against the many threats up north. Guaranteeing them would protect one of the few bastions of Harmony in the frozen north."
+
+Option A: "Grant their Request."
+  - triggers: penguin.18
+
+Option B: "Decline."
+  - triggers: penguin.19
+
+--------------------------------------------------------------------------------
+EVENT: penguin.18 [triggered by penguin.17]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Guarantees us!"
+Description: "Today is a great day, for the [From.GetAdjective] government has granted us our request and have guaranteed us."
+
+Option A: "Great!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: penguin.19 [triggered by penguin.18]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Declines"
+Description: "Sadly, for reasons unknown, the [From.GetAdjective] government has declined our request."
+
+Option A: "Oh no!"
+  - add_political_power = -25

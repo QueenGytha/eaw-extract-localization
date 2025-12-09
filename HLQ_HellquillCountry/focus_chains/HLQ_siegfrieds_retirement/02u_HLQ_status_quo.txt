@@ -1,0 +1,76 @@
+================================================================================
+FOCUS: HLQ_status_quo
+================================================================================
+Name: "The Last True Knight"
+Description: "The Inner Circle has opted for tradition and stability. Urlach ap Cyrod, after years of impeccable service, shall lead us forward. We can take pride in having such a model knight carry the mantle of Aloysius."
+
+Prerequisites: HLQ_siegfrieds_retirement
+Cost: 5 days
+
+Effects:
+  - set_country_flag = hide_censor_press
+  - triggers: hellquill.19
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.19
+--------------------------------------------------------------------------------
+Title: "Urlach Becomes the New Grandmaster"
+Description: "After several raucous meetings, the Inner Circle ultimately designated Urlach ap Cyrod as the new Grandmaster of the Order of Hellquill. Ultimately, the most senior knights sided with him one by one after getting increasingly worried by Wingfried von Katerinburg's barely veiled threats.
+
+In his speech, Urlach praised the Inner Circle for seeing the light and standing firm in the face of doubt and unreasonable promises. He pledged to continue in the pawsteps of his predecessor, Siegfried von Trappenfeld, so that Hellquill would forevermore stand as a bastion of justice and faith.
+
+Despite his victory, Ulrach grew concerned after the vote. It had been much closer than he had anticipated and there had been so little enthusiasm in the upholding of tradition. And while he could understand that it took courage to stand by your ideals, perhaps, just perhaps there was indeed a need to listen and pay attention to what brought those modernists and extremists to stray away from the righteous path."
+
+Option A: "Time to get to work."
+  - add_political_power = 50
+  - triggers: hellquill.160
+  - triggers: hellquill.162
+  - triggers: hellquill.163
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.160 [triggered by hellquill.19]
+--------------------------------------------------------------------------------
+Title: "The Duel"
+Description: "Despite Urlach's nomination to Grandmaster, the rift between him and Wingfried didn't heal. Even as he swore his oath and began his duties, the Katerinian continued to smear him and put the Inner Circle's decision into question. And while he had not acted in rebellion, rumours spoke of some in his entourage such as the Sturmgreife leaders Edler von Wingenberg and Eisen Silberkrone who did. And such a situation couldn't be tolerated. Urlach pondered on the matter and ultimately decided to settle the matter as a knight.
+
+The Grandmaster found his rival at the Goldener Flügel Beer Hall, a favorite meeting place for knights, officers and more recently, the reformisten leaders. Wingfried was there, seated among friends of his. With many eyes looking towards him, Urlach walked up to the Katerinian who only greeted him with the least regard for protocole.
+
+"Wingfried von Katerinburg. For your repeated insults toward my person, I seek retribution and challenge you to a personal duel", upon which Urlach threw his gauntlet at Wingfried's paws.
+
+He seemed taken aback and took a moment to respond as silence quickly fell on the Beer Hall.
+
+"My Grandmaster! I... It's dishonourable of you! You're trying to use brute force to silence me! Everyone knows that unlike you, I do not practice sword fighting anymore! Do you challenge squires too?"
+
+"I am willing to leave you the choice of arms, despite being the offended party. Surely, force is not needed to yield a pistol."
+
+Once again, Wingfried tried to weasel his way out, asking for champions to be chosen. To which Urlach simply turned to the assistance and called up Hermann Steeltalon. The giant griff stood up and approached, smiling at Wingfried who did not return in kind. He stuttered before Urlach interrupted him.
+
+"You look unwell, brother Wingfried. And it would indeed be dishonourable of me to challenge an ill griff. Perhaps you should go on a vacation? You have my permission. I hear Soldau is lovely this time of year."
+
+"I... have heard the same... Thank you. Grandmaster."
+
+Option A: "Coward."
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.162 [triggered by hellquill.160]
+--------------------------------------------------------------------------------
+Title: "The Lumbering Beast"
+Description: "Yearly reports are coming in regarding the state of the economy. While there are some positive notes since the end of lord Trappenfeld's rule, the situation remains largely unchanged.
+
+The few economists working in the Order's administration point out several weaknesses that still affect the Hellquillian economy. The agricultural sector remains woefully archaic and in dire need of mechanization. Factories in the cities remain outdated and any improvement in the rural areas would first require investments to electrify the region. Credit remains difficult to obtain as many of the old families of the region are not optimistic enough to invest. As for trade, the chaos in the Empire and the cold relations with the Riverlands prevent any sort of improvement of our situation.
+
+This year's report is somewhat innovating as it reports for the first time in decades about the economical impact of the Posniaks' situation. Written by a newly-emigrated expert from Yale, the document points out that the effective segregation between Ponies and Griffons is one of the greatest burden on the Hellquillian economies. It does praise the lift of some restriction on travel and communication for Ponies across the nation as it has allowed an increase in activity. The expert's conclusion is that both larger investments and deeper pacification of the country are needed if we are to rekindle prosperity."
+
+Option A: "One step at a time..."
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.163 [triggered by hellquill.162]
+--------------------------------------------------------------------------------
+Title: "The Western Refugees"
+Description: "In the last weeks, we have seen an increasing numbers of refugees from the west entering our borders. Mostly originating from the core of the empire and the Principality of Katerin, they tell worrying tales of unrest and atrocities being committed there since his imperial Majesty's demise. These are often no random peasants but rather craftgriffs, scholars, merchants and others well-off citizens. It was surprising to many border guards as those griffons usually looked down on the Frontier. But to them, Hellquill had proven to be exceptionally stable and a place where tradition held firm. And to them who had lived through civil wars, revolutions and uprisings, it may mean that Hellquill could be a place to call home."
+
+Option A: "Let us welcome them."
+  - add_political_power = 10
+  - add_manpower = 2000

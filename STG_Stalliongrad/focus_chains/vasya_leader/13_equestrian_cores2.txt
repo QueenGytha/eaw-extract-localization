@@ -1,0 +1,105 @@
+================================================================================
+FOCUS: equestrian_cores2
+================================================================================
+Name: "Union with Equestria"
+Description: "Now that Equestria is communist it only makes sense that we join in a glorious union together."
+
+Prerequisites: com_equestrian_civil_war
+Cost: 2 days
+
+Effects:
+  - triggers: stalliongrad.59
+  - triggers: stalliongrad.72
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.59
+--------------------------------------------------------------------------------
+Title: "Victory of the Revolution!"
+Description: "Our war ended with a convincing victory for communism in Equestria. Now that the threat to our borders has disappeared, and Equestria has become our good neighbor, we are ready to build a bright future together. In December, 995th, we separated from the bourgeois capitalist Equestria. Now we are ready to return to the new, socialist Equestria. This will be our first step towards a new world."
+
+Option A: "The victims of this war will never be forgotten"
+  - annex_country
+
+Option B: "Equestria."
+  - triggers: eqscom.13
+
+--------------------------------------------------------------------------------
+EVENT: eqscom.13 [triggered by stalliongrad.59]
+--------------------------------------------------------------------------------
+Title: [eqscom.13.t - not found]
+Description: [eqscom.13.d - not found]
+
+Option A: [eqscom.13.a]
+  - triggers: stalliongrad.62
+
+Option B: [eqscom.13.a]
+  - triggers: stalliongrad.61
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.62 [triggered by eqscom.13]
+--------------------------------------------------------------------------------
+Title: "Union with [CRY.GetName]"
+Description: "Today we invited [CRY.GetName] into our Union. Let's hope they will not reject this proposal. Crystal ponies have suffered a lot of years of tyranny, but now they have a chance to be free."
+
+Option A: "Tak."
+  - triggers: crystalemp.3
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.3 [triggered by stalliongrad.62]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Proposes Union"
+Description: "We've received a message from Stalliongrad. They offer us to fully submit under their guidance."
+
+Option A: "Alright."
+  - annex_country
+  - triggers: stalliongrad.63
+
+Option B: "Yes - but we should retain a mesure of independence in internal affairs."
+  - set_country_flag = make_CRY_a_puppet
+  - triggers: stalliongrad.63
+
+Option C: "No."
+  - add_political_power = 150
+  - add_stability = 0.05
+  - triggers: stalliongrad.64
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.63 [triggered by crystalemp.3]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepted our invitation"
+Description: "They have accepted our terms. Now we need to manage the administration, should we erase the bounds or keep their sovereignty as a partner?"
+
+Option A: "Merge."
+  - annex_country
+
+Option B: "Puppet."
+  - clr_country_flag = make_CRY_a_puppet
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.64 [triggered by stalliongrad.63]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refused to join the Union"
+Description: "[From.GetName] decided to take their own path. It may be a problem in future, but there's not much we can do right now."
+
+Option A: "Let's keep an eye on them."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.61 [triggered by stalliongrad.64]
+--------------------------------------------------------------------------------
+Title: "[EQS.GetName] is ready to form Union"
+Description: "[EQS.GetLeader] has accepted our terms. We are ready to get back home."
+
+Option A: "Rodina zhdet."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.72
+--------------------------------------------------------------------------------
+Title: "Triumph of Revolution!"
+Description: "We have won at last. Equestria is united under one banner! From now on we will lead the ponies and all the other creatures to the world revolution and building of a world without need, hunger and misery! We have an ability to move our capital to other cities of Equestria now."
+
+Option A: "Move to Manehattan."
+
+Option B: "Move to Canterlot."
+
+Option C: "Stay in Stalliongrad."

@@ -1,0 +1,31 @@
+================================================================================
+DECISION: TRD_hire_whistleblowers
+================================================================================
+Name: "'Acquire' Bank Records"
+Description: "Von Hochsklaue's financial empire gives him power and leverage in Skyfall and beyond. However, should some of his records leak to the press thanks to let's say, a well-funded whistleblower, his power would be significantly affected. After all, if you can't trust your banker to keep your secrets, who can you trust?"
+
+Cost: 20 political power
+One-time decision
+
+Triggered Events:
+  - tradefed.24
+  - tradefed.25
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.24
+--------------------------------------------------------------------------------
+Title: "Dirty Deeds"
+Description: "Our agents have collected several binders of documents from Von Hochsklaue's banks and lawyers office. Just as we expected, they are full of compromising material. While it may not be enough to bring the banker down, it is certainly enough to sow chaos in his business relations and deeply embarrass him politically. Our agents are already leaking the documents to the press who is more than happy to make the Von Hochsklaue Papers front page news for days."
+
+Option A: "Von Hochsklaue won't be recovering from that one any time soon..."
+  - triggers: tradefed.25
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.25 [triggered by tradefed.24]
+--------------------------------------------------------------------------------
+Title: "An Unforeseen Side-Effect"
+Description: "Our role in the Von Hochsklaue Papers affair remains unknown to the wider public. However, we should have known better than to strike at the banking business and better review the leaked documents. As it turns out, the leaked documents contains some technical information that binds us to the whole affair. The focus remains on Von Hochsklaue himself but our standing has taken a beating."
+
+Option A: "Damn it."
+  - add_political_power = -25
+

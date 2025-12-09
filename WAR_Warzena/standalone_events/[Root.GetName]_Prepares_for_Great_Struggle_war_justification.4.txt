@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: war_justification.4
+
+TRIGGERED BY:
+  [EVENT] war_justification.4
+
+Events in chain: war_justification.4, war_justification.204
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.4
+--------------------------------------------------------------------------------
+Title: "[Root.GetName] Prepares for Great Struggle"
+Description: "'The [From.GetAdjective] are a people who will not part easily with power. However, they must also realize that the trajectory of our two nations can only end in a clash. We must steel ourselves for the struggle to come. For [From.GetName] will not be taken without a fight.'
+
+The possibility of an understanding between the similarly minded governments of [From.GetName] and [Root.GetName] has given way to a campaign to take their territory by force."
+
+Option A: "History will be written through our victory."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.204
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.204 [triggered by war_justification.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Prepares for Great Struggle"
+Description: "'The [Root.GetAdjective] are a people, who will not part easily with power. However, they must also realize that the trajectory of our two nations can only end in a clash. We must steel ourselves for the struggle to come. For [Root.GetName] will not be taken without a fight.'\n\nThe possibility of an understanding between the similarly minded governments of [Root.GetName] and [From.GetName] has given way to a campaign to take their territory by force."
+
+Option A: "Let them come!"

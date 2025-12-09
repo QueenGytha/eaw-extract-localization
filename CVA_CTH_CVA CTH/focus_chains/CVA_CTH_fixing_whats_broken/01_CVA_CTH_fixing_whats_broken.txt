@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: CVA_CTH_fixing_whats_broken
+================================================================================
+Name: "In Zeshmunazash's Memory"
+Description: "Through the fire and the storm we have fought. Despite the trials, and despite the loss of our beloved leader, we came out on top. Now, at the founding of the great Colthaginian Federation, Zarishat Zeirutid addresses the nation to honour the memory of her dear brother."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: colthaginian_federation.1
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.1
+--------------------------------------------------------------------------------
+Title: "On The Shoulders Of A Giant"
+Description: "The sun was too bright, the crowd too loud, and the gentle breeze did nothing to stop her headache. Zarishat took a deep breath as she held onto the pulpit, feeling her mouth water weirdly and a wave of nausea came over her. At least, her quickly covering her mouth and looking down probably came across as grief, and she swallowed to push the nausea down.
+
+"Fellow comrades of the revolution," she began, her voice raspy from the night before. "I never expected to be standing here before you today. This was meant to be my brother's moment... like everything else in life. He always stood there, shining like he was so much better than everyone else and-and we are all left weeping over his death." It was an exertion to correct herself, as all she wanted to do was to puke bile all over that self-righteous, arrogant pig she had endured her entire life. Getting back on topic, she continued with more fervor.
+
+"But I promise you, comrades of the struggle, that we are not stopping here. We are not quitting the struggle, indeed we have only begun! The revolution marches forward, and we shall complete my brother's labours! We shall punish those who ended his life, as we shall bring justice down upon those who have exploited and oppressed us for so long! The revolution lives!" She finished, actually managing to cry out and raise one hoof up to the air and provoke a thunderous response from the onlookers. It all kept going for way too long, and when she finally got off the stage she shook her head in exhaustion.
+
+She had a chance right now, a chance unlike anything she'd ever imagined possible. With her brother out of the picture, she was the one they looked to for leadership, and if she didn't seize this opportunity, she'd never see anything like it again. Who'd have thought the best thing her brother could do for her was to die..."
+
+Option A: "Now to take a nice, long nap."
+  - add_political_power = 30
+  - add_stability = 0.02
+  - triggers: colthaginian_federation.2
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.2 [triggered by colthaginian_federation.1]
+--------------------------------------------------------------------------------
+Title: "The Generalissimo"
+Description: "News are trickling in from Zebinop-Amanesya, where the old order has come roaring back. We had thought Gerza was dealt with, but he evidently isn't down for the count yet. Along with a cadre of loyalists and allies, he has seized the region, cut Colthage in two and caused chaos. His army is deeply dug in across the hilly region, and attempts to dislodge them have already failed. If we are to stop that zebra, it'll take resources we don't have right now."
+
+Option A: "Why couldn't he have just died?"
+  - triggers: colthaginian_federation.3
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.3 [triggered by colthaginian_federation.2]
+--------------------------------------------------------------------------------
+Title: "The Star Father's Children"
+Description: "Hippone has fallen.
+
+What information we have is disjointed and sometimes contradictory, but what we do know is that militants have seized the Hippone region. They are seemingly not connected to any of the factions we have contended with so far, and instead seem connected to the local patricians somehow. Wherever these masked figures come from though, they have quickly established a hard grip over the region. They are numerous and well armed, and the best we have managed to achieve is to contain them in Hippone, for now."
+
+Option A: "Who are these people even!?"
+  - triggers: colthaginian_federation.4
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation.4 [triggered by colthaginian_federation.3]
+--------------------------------------------------------------------------------
+Title: "The Political Mosquitoes"
+Description (variant 1): "It seems the Constitutionalists are determined to continue defying us. While their power has been broken, it's not fully gone yet, and they are hard at work trying to rally support against the Zarishat government. Their junior members — especially those that were allowed to remain on their posts after our takeover, have been relentlessly harrying us, attempting to sway our leaders with speeches and negotiations. Those senior members that we chased out of the government are out there working the government, trying to rally popular support for their ideas as well.
+
+That they, even after all that they have done, would presume to speak for the common zebra would be amusing, if it were not so annoying. Thankfully they are still weakened, and it is unlikely they will be a real threat instead of just a headache."
+Description (variant 2): "Zanno Mzelqatid is a son of a landowning well-off family in Western Colthage. He attended university in Wingbardy thanks to a government exchange program and there he became part of the ever growing urban middle class that read republican Griffonian literature and spoke out against the Zarcid regimen as an affront to Colthage's own republican traditions.
+
+In 1006, when the chaos of the Storm King's invasion was dying down, Zanno travelled around the nation gathering support from the citizenry to campaign for an end of Zarcid tyranny and promised them true political and economic reform. All that had to be done was for them to make their voices heard to the Senate. Unfortunately this led to Zanno being arrested a week before the senate voted Zalathel Zarca in as Sufrit. Zanno was eventually released from prison on bail, but managed to make his way across the border into the Hippogriff-run Zumidian Mandate where he declared the election as illegitimate and began gathering supporters.
+
+Personally, he is often seen as aloof and often not in touch with reality. In Wingbardy he ended up becoming an advocate of Spiritism and believes he is a medium who can talk to the dead and magical spirits. He claims the spirit of his dead brother visited him and asked him to dedicate his life to helping others, and to never drink alcohol or smoke. He is also a strong believer in homeopathy, a system of alternative medicine denounced by practitioners of both healing magic and medical science. Regardless, he is well liked by people he meets and is held in high regard by the employees of his plantations. He introduced sweeping education, medical, and social reforms for the plantation and the nearby towns, building schools and hospitals (staffed by actual doctors thankfully). He is against slavery and the semi-official class system in the nation and wishes to see a true liberal democratic Colthage."
+
+Option A: "Hah! As if they're actually relevant!"
+  - add_political_power = -10

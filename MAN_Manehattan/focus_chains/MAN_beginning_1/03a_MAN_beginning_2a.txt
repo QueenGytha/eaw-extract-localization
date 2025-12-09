@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: MAN_beginning_2a
+================================================================================
+Name: "The Manehattan Office of Public Safety"
+Description: "As much as she tries to spin it as a good thing, Protectress Lilac knows that there's just no way to make getting every pony in town registered and listed sounds fun, or non-threatening. Enter the MO-oPS! Responsible for protecting the citizens of Manehattan, from themselves and each other."
+
+Prerequisites: MAN_beginning_1_1
+Cost: 2 days
+
+Effects:
+  - add_ideas = MAN_registry_bureau
+  - set_country_flag = MAN_unlocked_MAN_registry_bureau
+  - Grants Idea: "Manehattan Office of Public Safety"
+    Description: "The MO-oPS is the Protectress Lilac's secret police, spy agency, and internal affairs division all rolled into one."
+  - triggers: MAN_ELF.26
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.26
+--------------------------------------------------------------------------------
+Title: "The Bureau's First Catch"
+Description: "The rebel in rags spat blood out on the filthy tiled floor.
+The interrogation room had been a public shower, once, with drains to carry away the excess water from the showerheads. They still work, of course, and the poor creature coughing on the ground had learned this when they subjected her to rounds of waterboarding.
+The Changeling officer tutted and offered her a hoofkerchief. "Oh, dear, I am so sorry! But you know how things go. When I do not get answers... My love for my queen is just so strong, it overcomes me! I am awfully passionate.
+She growls, but the officer takes no heed. When the Changeling bodyguard steps out of the shadows, the officer puts a hoof up to wave him off. "Nein, I can handle this."
+Turning to the pony on the floor, the officer says: "Liebchen, I understand what it means to have convictions. But wouldn't it be nice to have a full meal, maybe even something for the pain? Hm?"
+When the officer emerges from the showers a few hours later, he grasps a sheaf of stained papers - a list of names that the pony had eventually, inevitably, given up. As the detritus of the interrogation is cleared up, an investigation of the names incriminates several important collaborationists. How does the Ost-Kommando respond?"
+
+Option A: "Have them eliminated, we can't take any risks."
+  - add_political_power = -50
+
+Option B: "Investigate further on our current findings."
+  - add_political_power = -50
+  - add_stability = -0.025
+  - triggers: MAN_ELF.27
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.27 [triggered by MAN_ELF.26]
+--------------------------------------------------------------------------------
+Title: "Our Suspicions Confirmed"
+Description: "It turned out that our captive wasn't lying after all. The Protectorate's Changeling hierarchs have never completely trusted their collaborationist vassals. Equinoids are weak and paltry, after all. But their disloyalty was always seen as more self-interested than anything else. The insurgency was ideological and radical, and would never accept quislings.
+Apparently, we were wrong. There is a clear line of communication between our collaborators and the leadership of the Harmonic Resistance. While the collaborationist leaders and influencers have not completely gone over to the foe, they are not turning them in either. The infiltration goes deeper than we could have imagined. Even as our jaegers move in on the treacherous collaborationists and bring them back to us kicking and screaming, we can only pray that irreparable damage has not been done."
+
+Option A: "Root out the tumours."
+  - add_political_power = 50
+  - add_stability = -0.015

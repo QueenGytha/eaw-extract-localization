@@ -1,0 +1,39 @@
+================================================================================
+DECISION: call_vote_to_expel_nova
+================================================================================
+Name: [call_vote_to_expel_nova]
+
+Cost: 100 political power
+
+Triggered Events:
+  - rivercity.1925
+  - rivercity.1926
+  - rivercity.1938
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1925
+--------------------------------------------------------------------------------
+Title: "The Emergency Meeting"
+Description: "[From.GetName] had called an emergency meeting of the leaders of the River Federation in [From.Capital.GetName]. Grim faced, [From.GetLeader] explained that the current situation left their government no choice but to activate an emergency protocol in the Treaty of Coltstream to expel countries that used subterfuge to try and topple a member state government.\n\n[From.GetLeader] had a long list of wrongdoings committed by the ostensibly peaceful Rijekan government. Most of them came down to Nova Whirl's socialist government influencing the people of the Riverlands through secret changes in the treaties made between the River Coalition members. Of course Nova Whirl apologised again, blaming overzealous subordinates and bureaucratic errors. However, [From.GetLeader] was clearly done with Nova Whirl's apologies and pushed through the emergency vote. It is now up to every leader of the coalition to cast a vote to either expel [RCT.GetName] or leave them in the coalition. The fate of the Rijekans would be decided by a majority vote."
+
+Option A: "The Rijekans must go."
+
+Option B: "The Rijekans can stay."
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1926
+--------------------------------------------------------------------------------
+Title: "[Root.1926Title]"
+Description: "[Root.1926Desc]"
+
+Option A: "[Root.1926Button]"
+  - triggers: rivercity.1938
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1938 [triggered by rivercity.1926]
+--------------------------------------------------------------------------------
+Title: "[VoteResultTitle]"
+Description: "[VoteResultDesc]"
+
+Option A: "[VoteResultButton]"
+

@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: ZAR_big_boss_tobuck
+================================================================================
+Name: "The Big Boss Of Tobuck"
+Description: "Vasile cel Tradat has been the lynchpin holding Zarantia together in recent times, and the facade can finally be dropped. While he's of course a loyal servant of the Aguellid, it is he that you speak with if something needs to happen."
+
+Prerequisites: ZAR_broken_aguelid
+Cost: 3 days
+
+Effects:
+  - triggers: zarantia_vasile_coup.14
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_vasile_coup.14
+--------------------------------------------------------------------------------
+Title: "News Out Of The Desert"
+Description: "The situation has gone south and has done so fast! News out of the desert suggests that the tribes have risen against the Aguellid. To make it even worse, the forces we sent after them to be out of the way have defected, and we're now facing down not just errant tribes, but a full scale rebellion! The tribes we've bought off are still loyal, for now, but our Aguellid's authority is turning out to be not nearly what we hoped it'd be.
+
+Thanks to our mercenary hiring efforts we've got at least some forces out in the field, but this isn't the post Storm King anarchy. The tribes are not in chaos like they were back then, and they're determined to see us hang."
+
+Option A: "Get our forces in the field, time to pack and head out!"
+  - add_ideas = low_economic_mobilisation
+  - set_country_flag = ZAR_stopping_vasile_flag
+  - start_civil_war
+  - triggers: zarantia_socialist.1
+
+Option B: "Bring down the false Aguellid and her foreign puppetmaster!"
+  - add_ideas = low_economic_mobilisation
+  - set_country_flag = ZAR_stopping_vasile_flag
+  - start_civil_war
+  - triggers: zarantia_socialist.1
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_socialist.1 [triggered by zarantia_vasile_coup.14]
+--------------------------------------------------------------------------------
+Title: "The Red Banners Rise!"
+Description: "In the depths of Zarantia, the Imazeeb have watched the events of the last years in disgust. Mekiouzza's reforms, already overreaching and impopular, have mutated into something truly vile. Even those who once showed loyalty to the Aguellid's cause cannot deny what is plainly before them: Mekiouzza's dream lies dead, strangled to death by the foreigner who holds the leash of her daughter and who has clasped an iron grip on the city of Tobuck.
+
+Yet in the city of Shizra, far from the eyes of the foreigners, the reaction is growing, as the chieftess Izemrasen Tjenwitt has gathered the tribes in revolt against the Aguellid and against the foreign bastards that have degraded and insulted them all. No more Ageullids, no more talk of 'progress' and 'development' and no more putting their fates in the hooves of that blasted city!
+
+Uniting under the Red Banners, the tribes call out in anger to defend what is theirs and to tear back control of their fates. In a callback to the olden days before the Aguellid, Izemrasen has claimed the title of Amhaddi - protector - and sworn to step down the instant that her services to her people are no longer needed. Like countless people across the world - the Severyanians, the Coltvans, the Brodfeldians - the Imazeeb rise against those distant tyrants who would oppress them, secure in their knowledge that they stand as one united people, and that they will be the ones who decide their fates."
+
+Option A: "Rise Imazeeb, and retake your homes!"

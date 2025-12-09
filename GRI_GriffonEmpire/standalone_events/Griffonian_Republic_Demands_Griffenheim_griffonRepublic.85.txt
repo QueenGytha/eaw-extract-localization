@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: griffonRepublic.85
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: FAT_decisions.txt
+  [DECISION] FAT_demand_griffenheim "Demand Griffenheim from [From.GetName]"
+           from: FAT_decisions.txt
+  [DECISION] FROM FROM
+           from: FAT_decisions.txt
+
+Events in chain: griffonRepublic.85, griffonRepublic.86, griffonRepublic.87
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.85
+--------------------------------------------------------------------------------
+Title: "Griffonian Republic Demands Griffenheim"
+Description: "Following the annexation of Griffenheim in the peace treaty with the former Griffonian Empire their democratically inclined spawn, the Griffonian Republic, have sent a diplomatic message asking for Griffenheim to be returned to them. Their claim stems from the city being their original capital, and the place where the revolution first came to fruition, though those were both short lived. If we do turn over Griffenheim to them this will surely grant us a significant relationship boost with them, but do we really need or want that?"
+
+Option A: "It is time for the Republic to come home."
+  - triggers: griffonRepublic.86
+
+Option B: "It was our troops that bled for that land, not theirs!"
+  - create_wargoal
+  - triggers: griffonRepublic.87
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.86 [triggered by griffonRepublic.85]
+--------------------------------------------------------------------------------
+Title: "Griffenheim Comes Home"
+Description: "After decades under imperial rule our original capital has been liberated, not by us, but by a third party. That third party has accepted our diplomatic request for the return of Griffenheim. After so long those hallowed halls will once more ring with the bells of liberty, and we have our friends to thank for this gift."
+
+Option A: "The citizens of the Republic, now and forever, will never forget this act of kindness!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.87 [triggered by griffonRepublic.85]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Denies Us Griffenheim!"
+Description: "The fools of [From.GetName] have the gall to deny us our rightful capital - the capital of all griffons! There is no choice for us but to take it by force."
+
+Option A: "And take it by force we shall!"
+  - create_wargoal

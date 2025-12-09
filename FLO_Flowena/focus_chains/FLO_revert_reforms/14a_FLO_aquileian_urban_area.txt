@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: FLO_aquileian_urban_area
+================================================================================
+Name: "Aire Urbaine d'Aquileia"
+Description: "It is time we reunite with our Patrie and seek closer integration into Aquileia. We can become an autonomous urban area, under protection of their mighty military and with full access to their markets. All we need to do is send a diplomat requesting they grant us this status."
+
+Prerequisites: FLO_cooperate_with_companies
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.73
+
+--------------------------------------------------------------------------------
+EVENT: flowena.73
+--------------------------------------------------------------------------------
+Title: "A Request From Flowena"
+Description: "A diplomat has arrived from the small city-state of Flowena, whose relations with us have become increasingly warm in recent times. He formally requested that the regent [Root.GetLeader], would grant them the status of an autonomous urban region within Aquileia itself. Before the invasion of Emperor Grover I, Flowena was our northeastern bastion, responsible for guarding our border. It remained part of the Kingdom until Grover III granted it the status of an Imperial Free City in 871. Now they wish to return back to the good old days and ask for our protection."
+
+Option A: "We welcome them with open claws."
+  - triggers: flowena.74
+
+Option B: "Let them have their freedom."
+  - triggers: flowena.72
+
+--------------------------------------------------------------------------------
+EVENT: flowena.74 [triggered by flowena.73]
+--------------------------------------------------------------------------------
+Title: "Our Fatherland Embraces Us"
+Description: "Our diplomat returned from Aquila and brought us wonderful news: [From.GetNameDef] has accepted our request and [From.GetLeader] has granted us the status of an autonomous urban area. We are truly grateful and can now enjoy a new age of peace and prosperity!"
+
+Option A: "Vive la Aquileia!"
+  - add_political_power = 75
+  - add_stability = 0.1
+
+--------------------------------------------------------------------------------
+EVENT: flowena.72 [triggered by flowena.74]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our diplomat returned from [From.Capital.GetName] and brought us bad news: [From.GetNameDef] has refused our request, letting us remain independent. It is possible they are more than happy enough with the current state of affairs, or they simply don't think we're worth the effort. Whatever the case, we will have to survive on our own."
+
+Option A: "Unfortunate."
+  - add_political_power = -50
+  - add_stability = -0.05

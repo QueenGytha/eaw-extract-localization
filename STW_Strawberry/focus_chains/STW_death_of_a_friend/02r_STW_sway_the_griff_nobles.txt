@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: STW_sway_the_griff_nobles
+================================================================================
+Name: "Align the Nobility"
+Description: "The nobility is what really rules the Griffon Empire. Without their continued support, the apparatuses of the imperial bureaucracy would grind to a halt, finding themselves without skilled labour and local legitimacy. By bring the nobility in line with our agenda, we would severely undermine the authority and power of the [STW.GetGRIFascistLeaderName]."
+
+Prerequisites: (STW_hidden_resistance OR STW_open_resistance)
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.23
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.23
+--------------------------------------------------------------------------------
+Title: "Aligning the Nobility"
+Description: "If one was given to romantic idealism, one would perhaps imagine that the nobility would come hurrying to Gabriela's side, much like how they did during the revolution. Alas, things were not so simple, nor had they been back then. Nobles were, by necessity, an ambitious sort, and the game of politics was an eternal affair.
+
+While Gabriela knew that the [STW.GetGRIFascistLeaderName] would cause a stir among the nobility, she was not presuming that that would be enough on its own. If she wanted to sway the nobility to her side, a canny politician would have to make it worth their while as well. She did not expect the people to follow her only for duty's sake, not if they had a chance to provide for their families by playing their cards right.
+
+The question was just how generous she could be with those who came to her side."
+
+Option A: "I must trust that they see what is right for the empire."
+  - set_country_flag = STW_noble_support_small
+
+Option B: "They will be guaranteed tax breaks."
+  - set_country_flag = STW_noble_support_medium
+  - add_timed_idea
+  - Grants Idea: "Noble Taxes Lowered"
+
+Option C: "I will make sure they are allowed to expand their estates."
+  - set_country_flag = STW_noble_support_big

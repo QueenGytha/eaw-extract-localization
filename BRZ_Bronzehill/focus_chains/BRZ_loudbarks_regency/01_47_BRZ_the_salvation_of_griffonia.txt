@@ -1,0 +1,77 @@
+================================================================================
+FOCUS: BRZ_the_salvation_of_griffonia
+================================================================================
+Name: "The Salvation Of Griffonia"
+Description: "Herzland is unified – the first step is done. However, we increasingly feel the strain that the ever expanding borders put on our political structures, which so far have remained virtually unchanged from our times in Bronzekreuz. We need to call a congress of the National Union, so that we may organize the salvation of Griffonia."
+
+Prerequisites: BRZ_strawberrian_riches AND BRZ_retake_feathisia AND BRZ_retake_the_cities AND BRZ_march_into_katerin_and_angriver
+Cost: 6 days
+
+Effects:
+  - triggers: bronzehill_loudbark.1
+  - triggers: bronzehill_loudbark.2
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loudbark.1
+--------------------------------------------------------------------------------
+Title: "The Salvation Of Griffonia"
+Description: "Loudbark sighed. It was time. A party congress of the National Union had to be called. With the Herzland unified, it was quite clear that the structures of the old Bronzehill party weren't quite sufficient. But he had to admit that he hated the thought of it. In the times in Bronzehill he had avoided calling party congresses as much as he could. There were rifts in the NU that were as old as the party formation, which, if not properly controlled, could quickly get problematic. And so he had strongpawed the factions into falling in line preferably by personal conversations with their most influential members, or some veiled threats if needed. In the last years, things had rarely escalated anymore, but he knew all too well that the animosities weren't gone, just buried. For the moment.
+
+But it had to be done. With the Empire resurgent, the party was sure to grow ever more quickly, and some things needed to be sorted out, otherwise party and government would fall into legal chaos. And so, letters were sent out and documents drafted. Loudbark was a dog of action more than a pencil pusher, but this was important enough that he would stick his muzzle into the paperwork personally. Really, since he had taken the regency, he felt that his life really had turned into a steady stream of drafts, petitions and reports. He sighed again.
+
+And so, two weeks later, in the Imperial palace in Griffenheim, the party congress of the National Union party was held. It was tightly controlled affair, with every speech being pre-approved and all votes decided beforepaw. Carefully balancing between the factions ensured nothing would cause a stir. New members were approved, policy proposals adopted and branch offices formalized. And perhaps the biggest change, the formal name of the party was adapted to the new reality.
+
+The party had once set itself up to bring salvation to Bronzehill against communism and harmonic weakness. Now, it would serve to support the regency, to bring salvation for the Empire at large. As Loudbark left the party congress, he had mixed feelings. The party hung in the balance – how could it hope to bring the Empire into shape if it couldn't shape up itself?"
+
+Option A: "For Emperor and Empire, everyone."
+  - triggers: bronzehill_loudbark.5
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loudbark.5 [triggered by bronzehill_loudbark.1]
+--------------------------------------------------------------------------------
+Title: "Dancing On The Vulcano"
+Description: "When speaking to different notables from the party, Loudbark got increasingly the feeling he was dancing on a volcano, a volcano ready to erupt at a moment's notice. In particular he felt that the one glue that had held the party together for so long, namely undying loyalty to the Emperor, slowly started to fade as more and more griffons started to join. They simply didn't have the right attitude, he thought. They didn't feel that serving was their life's purpose, like a good Bronzehillian did.
+
+He would need to change policy. Until a proper reform of the party could be organized, new candidates would be vetted more strictly. This of course would have other side effects. Inevitably, local magnates from conquered territories would be snubbed, with all the consequences that would entail. And while this would perhaps hold things for now, it wouldn't work forever.
+
+He recalled a conversation with a certain Ramona von Pfennigfuchs, one of the most outspoken demanders of noble privileges in the party. Sadly she was important, her factories around Winterbell produced good clothing for the army. She was willing to sell it cheaply – but last night she had demanded his help in her negotiations with the Reichsgewerkschaft. And her threats had been all too clear, if he would not help her out the prices would increase sharply. Sure, he could try to nationalize her factory, but all of her suppliers happened to be her noble friends, likewise selling for a good price, but obviously only to her. So, soon enough, he would have to nationalize half of the Empire's economy, before being decried a socialist and possibly deposed for it. He rubbed his eyes. No, a forceful approach would not help here."
+
+Option A: "We need a political reform, and soon."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: bronzehill_loudbark.6
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loudbark.6 [triggered by bronzehill_loudbark.5]
+--------------------------------------------------------------------------------
+Title: "The Reactionaries Walk Out"
+Description: "The only thing to say about this day was that it could have been worse. The reactionaries could have tried to depose him, whether through the army or the party. From this, they had shied away – possibly fearing the consequences if they had failed. And so, they simply walked out, leaving the National Union en mass. On paper, this would mean that Loudbark would now be free to enact his policy with much less backlash. In practice... Well, in practice the problems had just started.
+
+He sat in his office to read the reports. This was, simply put, a disaster. He should have acted sooner. Why did he wait for so maar-damn long that they had made their move? Now, everything happened just like the reactionaries wanted it. Many perfectly loyal party members had left alongside them, out of misguided loyalty to their friends or easily resolvable dependencies.
+
+The consequences would be felt on every level. Half of the Empire's economy was in the claws and paws of the griffons and dogs that had just left the party. The resignation of important general staff members already were on his desk this morning. And the loyal contact griffons in the newly conquered territories had also shrunken significantly. Now, much time would be spend trying to find new dogs and griffons for the various posts in the administration and in the army, while also figuring out how to secure the supplies and tax revenue with a hostile economy at claw. It would not be easy."
+
+Option A: "This didn't go too well."
+  - add_political_power = -200
+  - add_stability = -0.2
+  - set_country_flag = BRZ_loudbark_party_reform_done
+  - add_timed_idea
+  - Grants Idea: "Party Walk-Out"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_loudbark.2
+--------------------------------------------------------------------------------
+Title: "Divisions In The Army"
+Description: "That had been even quicker than Loudbark had expected. Since its foundation, the army had played a big role in the National Union, which was one of its primary recruiting grounds. And when Loudbark had become Chancellor back in Bronzehill, this trend had only increased, and so, divisions within the party had naturally also replicated in the army. And now, whenever somegriffon in the army made a petition, he could be sure that not long afterwards, a second one would fly onto his desk.
+
+The issue today had been just very minor. It was on the analysis of the war games held at the Hundsfeld military academy. Both petitions claimed that current evaluation standards were unfitting for modern war, but their proposed changes could not be more different.
+
+One petition came from some senior griffon figures in the high command. While they had just recently been "reintegrated" into the reforged Imperial army, they were otherwise well established, most of them also having a noble title. And while these particular petitioners might have been griffons from the Imperial core, Loudbark was just all too sure that they represented a broader faction in the military best described as some sort of "old guard". Their ideas certainly read as such: Focus on strategic analysis, strict horizontal leadership, development of established doctrine. No experiments, but certainly a lot of experience, the Imperial regent summarized in his head.
+
+The other petition had much less influential names on it, but made up for it by having more, mostly from middle-ranking army officers. He could feel the pawwriting of the old "Union of Guardists" coming through here, one of the many smaller movements that co-founded the National Union. They must have found new friends, he thought. Perhaps others joined their bandwagon just to oppose "noble influences". Their ideas centred around the "mission-type tactics", giving officers a lot more freedom to achieve the objectives set out by their superiors. They military analysis focused on speed, adaptiveness and risk-taking, as well as a fair bit of experimentalism. But behind this, the political aspect was still clear – these were officers trying to make a name for themselves. And now, Loudbark had to decide if it would work for them."
+
+Option A: "For now, we had enough experiments."
+  - set_country_flag = BRZ_loudbark_bop_active
+
+Option B: "We always need fresh ideas."
+  - set_country_flag = BRZ_loudbark_bop_active

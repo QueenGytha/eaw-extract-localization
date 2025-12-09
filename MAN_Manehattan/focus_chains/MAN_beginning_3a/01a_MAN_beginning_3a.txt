@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: MAN_beginning_3a
+================================================================================
+Name: "Smash the Resistance"
+Description: "The ponies are resentful but still scarred from the war. Our meagre forces must be put to work snuffing out any open resistance we can find."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_stability = 0.05
+  - triggers: MAN_ELF.12
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.12
+--------------------------------------------------------------------------------
+Title: "Lilac's Visit to the Manehattan Polytechnic"
+Description: "As quoted from Queen Chrysalis herself: "The smart ones are always the first to cause trouble".
+And so Protectress Lilac planned to end that problem before it can even begin.
+Late last night, squads of Changelings jaegers from across the Protectorate gathered on street corners and alleyways in the middle of downtown Manehattan. Normally such an important operation would be touted and hinted at by our propagandists in order to drive up fear and anxiety, as a form of psychological warfare. This operation, however, would be all dark.
+The Manehattan Polytechnic institute was a focal point for engineering, the sciences, and higher education in general in the city, but its main campus building, open to the public, served little academic use, and the historic structure was instead rumoured to be a hotbed of Resistance activity.
+This would be ended fast. Under the cover of darkness, the jaegers approached on all sides and placed barrels of kerosene oil all along the outside of the building. Then, Lilac herself, an engineer by training, short-circuited the electrical system and set it all alight. The fire department arrived but it was too late. The symbol of learning under Celestial rule was gone, reduced to ashes.
+In all honesty, Lilac didn't really have that much concrete evidence that the campus building was indeed a hotbed of resistance activity. But she had faith in her rumours, and at any rate it was better to be safe than sorry."
+
+Option A: "What else did Chrysalis say? Ah yes, "I am Inevitable"."
+  - add_political_power = -50
+  - triggers: MAN_ELF.37
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.37 [triggered by MAN_ELF.12]
+--------------------------------------------------------------------------------
+Title: "Changeling Dispatches - The Manehattan Polytechnic Incident"
+Description: "<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: "The Collaborationist Constabulary are loyal to us."
+  - add_political_power = -50
+
+Option B: "Let the Police handle it, they can't do us harm."
+  - add_political_power = -50
+  - triggers: MAN_ELF.38
+
+Option C: "Hush the incident up, nothing happened."
+  - add_stability = -0.015
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.38 [triggered by MAN_ELF.37]
+--------------------------------------------------------------------------------
+Title: "Leaked Documents Indict Changeling Arsonists"
+Description: "[This.GetNewspaperHeader]<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: "That Police Commissioner is a dead pony!"
+  - add_stability = -0.025

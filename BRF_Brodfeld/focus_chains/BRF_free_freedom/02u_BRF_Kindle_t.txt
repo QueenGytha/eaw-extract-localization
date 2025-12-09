@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: BRF_Kindle_t
+================================================================================
+Name: "Secure Sydia"
+Description: "Sydia is our largest and most prosperous city, but is close to our eastern border. Greedy griffons of Gryphus surely covet its wealth! We must ensure they do not threaten our precious crown jewel and taint the holy Evi river with their filthy claws. Eviliana protect us from the heretic rats!"
+
+Prerequisites: BRF_project_horizons
+Cost: 8 days
+
+Effects:
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: brodfeld_rework.106
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.106
+--------------------------------------------------------------------------------
+Title: "Brodfeld Seeks Non-Aggression Pact"
+Description: "A diplomatic envoy arrived from Kivessin today. She informed us that King Kloseu wishes to sign a treaty of mutual non-aggression with us, for he does not wish conflict to erupt between our nations. If we do not agree, the envoy warned that we'd lose the King's trust and he might take "drastic measures" to secure the border with us."
+
+Option A: "Sign the treaty."
+  - triggers: brodfeld_rework.107
+
+Option B: "We cannot trust that cruel despot!"
+  - triggers: brodfeld_rework.108
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.107 [triggered by brodfeld_rework.106]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Promises Peace"
+Description: "Our envoy has returned and brought us good news. [From.GetNameDefCap] has agreed to sign a treaty of mutual non-aggression with us and will withdraw all their military units from the border. We have ensured peace prevails between our two nations."
+
+Option A: "Our border is secure. For now."
+  - add_political_power = 150
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.108 [triggered by brodfeld_rework.107]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refused To Sign"
+Description: "Today our envoy came back from her trip to [From.GetNameDef] with worrisome news. The devious plotters refused to sign a non-aggression pact, saying they do not trust us enough. It is clear they are preparing an invasion to depose our rightful king and install a puppet government. We must crush them before it is too late for us!"
+
+Option A: "Prepare for war!"
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - create_wargoal

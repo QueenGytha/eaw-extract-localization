@@ -1,0 +1,75 @@
+================================================================================
+FOCUS: HIP_SIR_dealing_with_the_partners
+================================================================================
+Name: "Dealing With The "Partners""
+Description: "Our alliance was always meant to be temporary. A means to an end until we inevitably backstab them and being them into our musical fold. But pacifying Equestria will take time, and a long war against our former allies is not in our interests at the moment. One way or another, our relationship with our new neighbors must be resolved."
+
+Prerequisites: HIP_SIR_the_partition
+Cost: 5 days
+
+Effects:
+  - triggers: hippogriff_abyss.66
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.66
+--------------------------------------------------------------------------------
+Title: "Rethinking Our Relationship"
+Description: "It was strange, being alone these days. No Aria to argue with her over how to do things, no Sonata to pester her with mindless requests. All Adagio had to accompany her was the sound of silence. There was a certain beauty to it, one that even her own music could not fully capture. There was a time and place to sing, after all; the absence in between made the moments of her talent shining bright all the more special.
+
+But alas, none of that was the reason she was here alone today. Plumage Moonfeather had finally returned from the lands of the changelings, the negotiations officially concluded. Normally this would be when she would play her cards, reveal her true colors and betray her allies without a second thought. But Equestria and its ponies was proving more resilient than she thought, and Adagio needed to put her attention on them. Her revenge needed to come first.
+
+And so, she was left with the question of what to do with their fellow emotion-feeding 'friends'. She could still betray them and cut ties, of course. War was not something she wanted just yet, but isolating themselves would make sure they wouldn't be caught off guard by a betrayal. Or, she could keep up the facade, maintain their alliance while still keeping them at a hoof's distance. As long as they each found a use for the other, or were too busy dealing with the ponies, mutual protection would keep anyone else from intervening.
+
+Or, she could take an entire new step in the other direction. The changelings' ability to shapeshift was admittedly impressive, even if it was run on love instead of hate. A few of them here or there could do wonders in crushing the last cells of resistance that remained actively fighting in Adagio's parts of Equestria, and absolutely obedient servants would surely help the changelings. It would be mutually beneficial, and would make her betrayal all the more punishing someday, as long as she expelled or dealt with the internal changelings simultaneously. And as long as they were dependent on her, they could never dream of doing such an act back at the sirens..."
+
+Option A: "Let's see if they're willing to cooperate."
+  - triggers: hippogriff_abyss.67
+
+Option B: "Everything is fine as it is."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+Option C: "Cut all ties with them, we're done."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.67 [triggered by hippogriff_abyss.66]
+--------------------------------------------------------------------------------
+Title: "Another Offer"
+Description: "While we expected a surefire betrayal soon by the sirens, it seems the opposite has happened instead. They have sent us a new offer, separate from the negotiations we once had, of collaborating in occupying the land of Equestria and subduing the ponies. If we supply them with changelings loyal to them who can act as deep-cover agents to infiltrate resistance cells, they will provide us with fanatically loyal thralls to work with. By combining our unique talents, we can subjugate the ponies easier and hopefully put an end to their foolish notions of rebellion.
+
+However, we must still be wary. The benefits are obvious, but so is the danger of allowing their subjects into our occupied territories and working closely with us. It is practically asking for a devastating backstabbing down the line. But, if it helps us prevent a full uprising by the ponies, perhaps it could be worth it for now..."
+
+Option A: "The benefits of this outweigh the risks."
+  - add_ideas = HIP_CHN_siren_occupation_collaboration
+  - Grants Idea: "Siren Occupation Collaboration"
+    Description: "Despite our suspicions, we are allowing the sirens to help us in our troubled occupation of Equestria through their use of completely obedient thralls, ensuring that we are one step ahead of any resistance."
+  - triggers: hippogriff_abyss.68
+
+Option B: "We would be fools to ever accept this offer."
+  - triggers: hippogriff_abyss.69
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.68 [triggered by hippogriff_abyss.67]
+--------------------------------------------------------------------------------
+Title: "A New Collaboration"
+Description: "Of course they had accepted. The changelings were fools, not being able to see what was right in front of them. Either that, or they were far too overconfident in their ability to keep their song contained. The agreement was still in its initial stages, but already crowds of enthralled ponies were moving across the border to work with the changelings, just as there were changelings moving to 'help' them. A so-called mutually beneficial agreement.
+
+Of course nothing was such under the surface. Adagio had already told Aria to keep a close eye on them, which she had been more than willing to do this time. Every single changeling had their position tracked, their disguise marked, and were being monitored by loyal thralls constantly. A single hint of disloyalty would result in their immediate musical correction.
+
+Perhaps the changelings were taking similar measures. Perhaps they weren't. It didn't matter now, and some day it wouldn't. When the time came that they finally relax their guard... that will be the time to strike. Until then, Adagio would wait."
+
+Option A: "A celebration to our new... 'friendship'."
+  - add_ideas = HIP_SIR_changeling_occupation_collaboration
+  - Grants Idea: "Changeling Occupation Collaboration"
+    Description: "Despite our suspicions, we are allowing the changelings to help us in our troubled occupation of Equestria through their use of deep cover and disguised agents, lessening the strain on our enthralled garrison forces."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.69 [triggered by hippogriff_abyss.68]
+--------------------------------------------------------------------------------
+Title: "Occupation Rejected"
+Description: "Perhaps the changelings had gotten wiser over the war and negotiations. Or perhaps they were still too incompetent to understand. Either way, our offer of 'mutual assistance' was rejected, and our cooperation has reached its limit. This is no defeat, though it does mean they likely expect to cut ties in the future. For now, though, the situation remains the same; a tenuous alliance, destined to be broken. They will hear the song, but not today.
+
+Someday, though, they will get the chance like all the rest do."
+
+Option A: "Oh well. Perhaps next time."
+  - add_political_power = -50

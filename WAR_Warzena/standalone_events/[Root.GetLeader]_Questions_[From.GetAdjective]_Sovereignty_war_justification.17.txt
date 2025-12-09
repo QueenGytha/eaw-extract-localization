@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.17
+
+TRIGGERED BY:
+  [EVENT] war_justification.17
+
+Events in chain: war_justification.17, war_justification.217
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.17
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Questions [From.GetAdjective] Sovereignty"
+Description: "'Who determines the borders of a nation and how are they determined? Whatever way people may have found in the past to justify where [Root.GetName] ends and [From.GetName] begins, we live in a new era. The strategic importance of this border cannot be overstated, and we are well within our rights to shift it to ensure the continued security of our people.'
+
+Listening to [Root.GetLeader]'s recent speeches, an invasion of [From.GetName] appears imminent. Dissenting voices have objected, but public support for war is on the rise."
+
+Option A: "We must rally behind this cause!"
+  - set_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.217
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.217 [triggered by war_justification.17]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Questions [Root.GetAdjective] Sovereignty"
+Description: "'Who determines the borders of a nation and how are they determined? Whatever way people may have found in the past to justify where [From.GetName] ends and [Root.GetName] begins, we live in a new era. The strategic importance of this border cannot be overstated, and we are well within our rights to shift it to ensure the continued security of our people.'
+
+Listening to [From.GetLeader]'s recent speeches, an invasion of [Root.GetName] appears imminent. Dissenting voices have objected, but public support for war is on the rise."
+
+Option A: "Has the world learned nothing from the Great War?"

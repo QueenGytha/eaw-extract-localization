@@ -1,0 +1,143 @@
+================================================================================
+FOCUS: CHN_post_war_1
+================================================================================
+Name: "Pax Chrysalia"
+Description: "The Changeling Queendom reigns supreme across Equus. The Diarchy has fallen, and with it, the Equestrian nation-state, crushed under the panzer treads and jackboots of the Heer. From the ashes of the Great War, the incipient Pax Chrysalia extends its tendrils across the continent, to usher forth a new era of Changeling domination and prosperity."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: changelings_paxchrysalia.1
+  - triggers: changelings_paxchrysalia.702
+  - triggers: changelings_paxchrysalia.2
+  - triggers: changelings_paxchrysalia.2
+  - triggers: changelings_paxchrysalia.3
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.1
+--------------------------------------------------------------------------------
+Title: "The Canterlot Victory Parade"
+Description: "[CHN_GetJachsRank] Jachs scribbled his signature onto yet another directive on his makeshift desk and let out a sigh, the sound echoed a thousand times by the towering and empty walls of the old throne room in Canterlot. Until a new administrative centre could be built in the occupied pony capital, [CHN_GetJachsRank] Jachs and his staff had set up a temporary headquarters inside of the castle. It might as well have been his new home also; after being installed to oversee the changeling occupation of Canterlot, his life had become nothing but a frantic flurry of paperwork as he tried to build a new governing apparatus from scratch, with little time for sleep, food, or personal hygiene in the meanwhile.
+
+The doors at the far end of the throne room burst open, and a female 'ling buzzed into the throne room, passing by the half-dozen makeshift desks and tables where other members of Jachs' staff similarly toiled away. She landed in front of Jachs' desk and saluted, her posture picture perfect as ever. "[CHN_GetJachsRank]!"
+
+Jachs tore his eyes away from the papers on his desk, grateful for the momentary reprieve. "At ease, [CHN_GetAlcippeRank] Alcippe. What is it?"
+
+"Missive directly from the Queen, sir," Alcippe said, holding out a piece of paper clutched in a chitinous hoof.
+
+Jachs groaned and rubbed his eyes. "Read it for me, would you? My eyes are strained enough as it is.""
+
+Option A: "This better not be some ego-stroking nonsense..."
+  - triggers: changelings_paxchrysalia.801
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.801 [triggered by changelings_paxchrysalia.1]
+--------------------------------------------------------------------------------
+Title: "A Royal Problem"
+Description: "Alcippe nodded and held the paper up. "'[CHN_GetJachsRank] Jachs, as you should rightly know, no victory can be complete without a parade. I will be visiting Canterlot in two weeks time, and I expect you to pull out all the stops for my arrival. This parade must be the greatest Equestria, no, the world has ever seen. The procession must last all day, from sunrise to sunset, with flyovers from our proud Luftwaffe heralding the procession of our panzer brigades down Mane Street. The survivors of the Royal Guard must be driven before our forces in chains, and the Canterlonian nobility will personally swear fealty to me in the Plaza of the Sun. Afterwards, there will be a feast to celebrate Equestria's new Pax Chrysalia that I have brought to them. Make it happen.'"
+
+Jachs stared blankly at Alcippe as he began to realize the scope of the Queen's demands. After a moment, Alcippe tucked the note away and cleared her throat, smiling apologetically. "I... suppose this means a lot of work for us, doesn't it?"
+
+Jachs pushed his chair away from his desk and stood up. "Come on, [CHN_GetAlcippeRank]," he called over his shoulder as he passed Alcippe by. "I need a drink. Badly. Then I'll figure out how the Queen expects us to pull this off.""
+
+Option A: "Anything for our victorious Queen!"
+  - set_country_flag = CHN_event_1_option_a
+
+Option B: "Can't we tone it back just a little?"
+  - set_country_flag = CHN_event_1_option_b
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.702
+--------------------------------------------------------------------------------
+Title: "Retreat from the Everfree"
+Description: "[CHN_GetAlcippeRank] Alcippe frowned at the reports crossing her desk, familiarizing herself with their contents before passing them along to [CHN_GetJachsRank] Jachs. Report after report of Heer soldiers abandoning their outposts set up around and inside the Everfree Forest had been trickling in since yesterday morning, and while Alcippe had first planned on setting them aside and dealing with an obvious discipline issue herself, the increasing frequency of the reports had her worried. The soldiers fleeing the forest had reported a marked increase in monster attacks and partisan ambushes, causing even greater casualties than the Heer had anticipated when it first created the garrisons. The increase in attacks, coupled with the extremely hostile environment, had attrited away half of the Heer's garrisons before they fell back. Even a detachment of the Queen's Guard, the bravest and most fanatical soldiers in the entire Hegemony, had fled the Everfree in chaotic retreat, claiming that the Pony of Shadows had been hunting them in the middle of the Castle of the Two Sisters, which they had been tasked with exploring. It was all very strange, and Alcippe had a feeling that something more was going on in the forest that the Heer didn't quite yet understand. Perhaps it would be best to mobilize some troops to the perimetre of the forest... just in case."
+
+Option A: "Trees aren't known to fight back, but this IS the Everfree we're dealing with..."
+  - set_country_flag = CHN_ZRS_has_spawned_not_uprising
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.400 [triggered by changelings_paxchrysalia.702]
+--------------------------------------------------------------------------------
+Title: "The Everfree in Anarchy"
+Description: ""It was horrible, [CHN_GetJachsRank]! I lost sixteen of my soldiers before I gave the order to retreat. Sixteen! To a bunch of plants!"\n\n"Easy, Hauptfeldwebel. Settle down," [CHN_GetJachsRank] Jachs instructed the sergeant. "Go take a walk, get a drink of water, and calm down. Your report is over." He nodded to a pair of soldiers standing by the door, who gently escorted the shell-shocked sergeant out of the conference room. Sighing, Jachs turned to the other officers seated around him: [CHN_GetAlcippeRank] Alcippe, his indispensable right hoof; Generaloberstabsarzt Marsilio, the Heer's surgeon general; and an assortment of local commanders from the central Equestria region. "The Hauptfeldwebel's report isn't an outlier," he said to them, tapping a plain folder sitting in front of him. "Many of you that have troops around the Everfree have reported back the same things, I'm sure. Attacks by pony insurgents wearing shamanistic paint and markings, who melt away like shadows into the undergrowth. An alarming increase in monster sightings around the Everfree; a reconnaissance plane even spotted a hydra." Picking up a sheaf of photographs, Jachs continued: "Furthermore, there have been raids by partisans who seem to be armed with unknown alchemical weapons." He spread the photographs across the table; one showed what had once been a changeling panzer, now a warped hunk of twisted metal. Another showed a changeling soldier sutured to the side of his burnt-out truck, chitin become steel where his carapace had fused with the door of the driver cab. "On top of all this, the tree line seems to be creeping forward at a frightening rate."\n\n[CHN_GetAlcippeRank] Alcippe nodded and provided some context. "Rail lines around the forest are being torn up by plundervines, and several of our scout posts have already been overrun with foliage. I'm not sure if you've ever seen anything like this, Generaloberstabsarzt?"\n\nMarsilio shook his head. "The Everfree Forest is a place of wild, untamed magic, opaque to even the greatest pony mages and scholars that lived near it," the surgeon general said. "We are fighting against magic that we do not understand. And I'm not sure if we'll win."\n\n"We will try," Jachs definitively stated. "It's the only thing we can do.""
+
+Option A: "Magic and Mother Nature, in revolt against the modern world."
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.405 [triggered by changelings_paxchrysalia.400]
+--------------------------------------------------------------------------------
+Title: "An Everfree Briefing"
+Description: "[CHN_GetAlcippeRank] Alcippe closed the door behind herself as she entered Generaloberstabsarzt Marsilio's temporary base of operations in Canterlot while the Heer worked to contain the rapid growth of the Everfree. She spied Marsilio sitting at his desk, muzzle deep in some reports and clacked her hooves together in a salute to get his attention. "Generaloberstabsarzt, you said you had reports for the [CHN_GetJachsRank]?"\n\n"I did," Marsilio did, swiftly noticing that only Alcippe had entered. "Where is he?"\n\n"Getting much needed rest," Alcippe said, stifling a yawn of her own. "I figured I would take on some of the simple things for him while he sleeps, like catching up on some of his reports."\n\n"You sound like you need some rest of your own, Alcippe," Marsilio said. When Alcippe shook her head, he shrugged and gestured to the chair across from him. "Well, my team has made some progress since we last spoke on this matter," he said as Alcippe sat down. "The short version is that at the rate the Everfree is growing, we have maybe under two months to contain its spread before the Heer's position in central Equestria becomes untenable. We need to do something before then to contain the forest.""
+
+Option A: ""And the long version?""
+  - triggers: changelings_paxchrysalia.8405
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.8405 [triggered by changelings_paxchrysalia.405]
+--------------------------------------------------------------------------------
+Title: "60 Days to Midnight"
+Description: ""The forest is growing outwards at a steady rate," Marsilio explained. He placed a map in front of Alcippe that marked the borders of the Everfree, and then ever-widening rings radiating out from it. "Plundervines are the first sign of its encroachment. These vines tear through roads, collapse bridges, and swallow towns whole. Then the trees move in, followed by the monsters and, inevitably, the partisans themselves. Not only that, but the forest is intensifying its inward growth. Soldiers and reconnaissance parties we're sending into the forest are suffering greater casualties, and many are simply going MIA within a few days. Swathes of forest that the Heer fells are almost fully regrown the following day; it's a constant effort just to keep the forest pushed back and to not lose any progress we gain. The more resources we commit to containing the forest, the more successful we are, but we are bleeding personnel and equipment at a staggering rate. We won't be able to keep this up for long."\n\n"So," Alcippe said, looking at the map between them. "What's the verdict, then? What should I tell Jachs when he's awake?"\n\n"Tell him that by my calculations we have just about two months to contain the forest," Marsilio said. "If it fully overruns the surrounding states, it will have grown too large and dense for us to hope to make any efforts in reversing its expansion. We will have to pull everything back and dig in around the perimetre just to make sure it doesn't overrun the entirety of Equestria. Right now, our military presence around the edges is slowing the growth, but eventually it will become too much to stop.""
+
+Option A: "Something needs to be done, and quickly."
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.2
+--------------------------------------------------------------------------------
+Title: "The Queen's Canterlot Rally"
+Description: "[CHN_GetJachsRank] Jachs struggled to stay awake as the parade rolled into its fifth hour. The past two weeks had seen him collect only a few hours of sleep in total, and he'd become increasingly reliant on refined mother's Love to keep his energy up to plan this nightmare of a parade. But as a formation of changeling fighter-jets swooped over Canterlot with a deafening growl from their engines, he allowed himself a little smile. He'd truly delivered everything Chrysalis had wanted, and then some.
+
+The Queen herself sat only a few seats away, a giddy — almost crazed — smile on her muzzle. The display of changeling might, juxtaposed with equine humiliation, was as satisfying to her as the purest Love in all the land. It was practically impossible for the Queen to retain her regal air; instead, she was more like a foal on Hearth's Warming Eve, or whatever the stupid Equestrian expression was. At the very least, a happy Chrysalis was infinitely preferable to a disappointed Queen.
+
+When it came time for the nobles to swear their fealty to her, however, the cracks in the facade began to show. The assembly of high-society types below the Queen refused to repeat the oath of loyalty until [CHN_GetAlcippeRank] Alcippe prompted them with the first sentence twice more, and even then they only did so begrudgingly. And as [CHN_GetJachsRank] Jachs looked out on the faces of the ponies who had been driven out of their homes to provide an audience for the spectacle, the only thing he saw was hatred and anger.
+
+Jachs swallowed hard and rubbed his eyes. The Queen was enjoying playing with her toys, yes... but it wouldn't be long before the pieces arrayed themselves against their master. And no matter how hard he tried, the [CHN_GetJachsRank] knew that all the tanks and planes in the world couldn't help him hold Equestria if the ponies never accepted the Changeling Hives as their new overlord.
+
+The parade itself was a masterpiece, sure, but the sleepless nights had hardly ended."
+
+Option A: "Brilliant... but worrying."
+  - add_political_power = 70
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.2
+--------------------------------------------------------------------------------
+Title: "The Queen's Canterlot Rally"
+Description: "[CHN_GetJachsRank] Jachs struggled to stay awake as the parade rolled into its fifth hour. The past two weeks had seen him collect only a few hours of sleep in total, and he'd become increasingly reliant on refined mother's Love to keep his energy up to plan this nightmare of a parade. But as a formation of changeling fighter-jets swooped over Canterlot with a deafening growl from their engines, he allowed himself a little smile. He'd truly delivered everything Chrysalis had wanted, and then some.\n\nThe Queen herself sat only a few seats away, a giddy — almost crazed — smile on her muzzle. The display of changeling might, juxtaposed with equine humiliation, was as satisfying to her as the purest Love in all the land. It was practically impossible for the Queen to retain her regal air; instead, she was more like a foal on Hearth's Warming Eve, or whatever the stupid Equestrian expression was. At the very least, a happy Chrysalis was infinitely preferable to a disappointed Queen.\n\nWhen it came time for the nobles to swear their fealty to her, however, the cracks in the facade began to show. The assembly of high-society types below the Queen refused to repeat the oath of loyalty until [CHN_GetAlcippeRank] Alcippe prompted them with the first sentence twice more, and even then they only did so begrudgingly. And as [CHN_GetJachsRank] Jachs looked out on the faces of the ponies who had been driven out of their homes to provide an audience for the spectacle, the only thing he saw was hatred and anger.\n\nJachs swallowed hard and rubbed his eyes. The Queen was enjoying playing with her toys, yes... but it wouldn't be long before the pieces arrayed themselves against their master. And no matter how hard he tried, the [CHN_GetJachsRank] knew that all the tanks and planes in the world couldn't help him hold Equestria if the ponies never accepted the Changeling Hives as their new overlord.\n\nThe parade itself was a masterpiece, sure, but the sleepless nights had hardly ended."
+
+Option A: "Brilliant... but worrying."
+  - add_political_power = 70
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.3
+--------------------------------------------------------------------------------
+Title: "The Queen's Canterlot Rally"
+Description: "[CHN_GetJachsRank] Jachs shifted uncomfortably in his seat, doing his best to pretend to not notice the side-eyed glare coming from the Queen only a few seats away. Instead of adopting her bombastic (and unrealistic) vision for a victory parade, the [CHN_GetJachsRank] and [CHN_GetAlcippeRank] Alcippe had sided with caution, cutting the parade down to only a few hours and keeping the citizens of Canterlot inside of their homes for the Queen's safety. While planes roared overhead and tanks rumbled down the streets, Queen Chrysalis' expression remained sour for most of the parade. It was quite obvious this hadn't been what she'd intended.
+
+When it came time for the nobles to swear their fealty to the Queen, it was at the end of changeling rifles gathered around the perimetre of the Plaza of the Sun. Though the oath of loyalty went off without a hitch, it was quite obvious to everyling present that there was little honesty carried in the words. It was at that point that the Queen left the parade in disgust and had the feast planned for after the event cancelled. "If these worthless ponies won't feed me their Love, then I won't feed them their bread," she proclaimed, right before flitting back to the castle.
+
+Jachs and Alcippe shared worried looks from across the aisle. They'd disappointed Chrysalis, and the Queen did not tolerate disappointments."
+
+Option A: "The Queen isn't pleased, but at least she's safe."
+  - triggers: changelings_paxchrysalia.4
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.4 [triggered by changelings_paxchrysalia.3]
+--------------------------------------------------------------------------------
+Title: "The Queen's Fury"
+Description: ""Pathetic!" Queen Chrysalis screeched, her powerful magic tossing antique wooden chairs about the castle's grand hall in frustration. "That was pathetic! That parade was barely worthy of being called a street fair in Soryth! This was supposed to be my grand moment of triumph, my hour of victory, and it was pathetic!"
+
+[CHN_GetJachsRank] Jachs and [CHN_GetAlcippeRank] Alcippe shared nervous looks, the two changelings inching a little further away from their furious queen. "Your majesty, it was for your safety," Jachs began, jumping on the grenade for his inferior. "Canterlot is not yet pacified, and straining our resources like that-!"
+
+"I don't care!" Chrysalis snarled, turning on the two changelings. "These are ponies, [CHN_GetJachsRank]. They are weak and pathetic little creatures. And you're telling me that Equestria is a threat to us still?!
+
+"Not to us, of course not," Jachs clarified, attempting to calm the Queen's rage. "Equestria is dead, its army dissolved. It poses no threat to our nation. But the ponies... all it takes is one bullet, your Majesty..."
+
+Queen Chrysalis scowled at him. "Who is in charge of the garrison in this city, [CHN_GetJachsRank]? Who kept the ponies trapped in their homes, making it plain to them all that we're so afraid of them we have to keep them locked up?"
+
+"Major Vascen, your Majesty."
+
+Chryaslis picked up one of the chairs and crushed it into twigs with her magic before scattering the splinters across the floor. "Tell Major Vascen that his services are no longer required in my army, and put someling that's not afraid of ponies in his place. The ponies must fear us, not the other way around!""
+
+Option A: "I'm glad I'm not that 'ling."
+  - add_political_power = -70

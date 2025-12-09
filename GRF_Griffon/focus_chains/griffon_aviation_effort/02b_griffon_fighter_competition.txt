@@ -1,0 +1,119 @@
+================================================================================
+FOCUS: griffon_fighter_competition
+================================================================================
+Name: "Foreign Fighter Competition"
+Description: "We have a choice between many different fighter models from foreign nations. Holding a fighter competition should help us to determine which is the most suited to our needs."
+
+Prerequisites: griffon_purchase_foreign
+Cost: 1 days
+
+Effects:
+  - triggers: griffonian.150
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.150
+--------------------------------------------------------------------------------
+Title: "Fighter Competition"
+Description: "A recent study of modern air combat has shown a critical weakness in our air force. Our fighters are severely behind developments in other countries. The Air Ministry has initiated a crash program to acquire a modern fighter as soon as feasible. Since domestic development would take an unacceptable amount of time, it has been decided to purchase a license from abroad. An additional budget has been authorised.
+
+Experts differ on what type of plane would be best suited to modernise our fighter wings."
+
+Option A: "A small, light interceptor."
+  - triggers: griffonian.151
+
+Option B: "A large, heavy fighter."
+  - triggers: griffonian.152
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.151 [triggered by griffonian.150]
+--------------------------------------------------------------------------------
+Title: "Light Fighter Competition"
+Description (variant 1): "The Air Ministry is looking to procure a new light fighter for offensive fighter sweeps and point defence, but the Foreign Office has suggested that political and diplomatic concerns should also play a role in deciding which country to buy from."
+Description (variant 2): "Citing national security, the [From.GetAdjective] government has refused to release a production license. We may have better chances elsewhere, or we can look at upgrading our existing planes as an emergency stopgap."
+
+Option A: "Approach the Empire."
+  - triggers: griffonian.153
+
+Option B: "Approach [WNG.GetName]."
+  - triggers: griffonian.153
+
+Option C: "Approach [JER.GetName]."
+  - triggers: griffonian.153
+
+Option D: "Approach [LCT.GetName]."
+  - triggers: griffonian.153
+
+Option E: "Approach [EQS.GetName]."
+  - triggers: griffonian.153
+
+Option F: "Use experience gained from the competition to improve our own planes."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.153 [triggered by griffonian.151]
+--------------------------------------------------------------------------------
+Title: "[From.GetAdjective] Fighter Competition"
+Description: "The [From.GetAdjective] Air Force is currently holding trials for a new light fighter. According to our Air Attache, our newest model is poised to win. A formal request from the [From.GetAdjective] government is expected shortly. 
+
+Representatives of the manufacturer are strongly in favour of the sale, but there are national security concerns about selling our most modern equipment to a foreign country. Should we permit the sale to go through?"
+
+Option A: "Absolutely."
+  - triggers: griffonian.155
+
+Option B: "We can't risk any leaks."
+  - set_country_flag = GRI_fighter_refused
+  - set_country_flag = WNG_fighter_refused
+  - set_country_flag = JER_fighter_refused
+  - set_country_flag = RIV_fighter_refused
+  - set_country_flag = EQS_fighter_refused
+  - triggers: griffonian.151
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.155 [triggered by griffonian.153]
+--------------------------------------------------------------------------------
+Title: "Fighter Competition completed"
+Description: "Following negotiations with the manufacturer and state officials, we have successfully secured a production license for a new fighter. An example of the plane has already arrived to train mechanics on its maintenance, and a full set of drawings and blueprints is expected shortly. Production can commence at any time."
+
+Option A: "Neat."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.152 [triggered by griffonian.155]
+--------------------------------------------------------------------------------
+Title: "Heavy Fighter Competition"
+Description (variant 1): "The Air Ministry is looking to procure a new heavy fighter for long range interception and bomber escort, but the Foreign Office has suggested that political and diplomatic concerns should also play a role in deciding which country to buy from."
+Description (variant 2): "Citing national security, the [From.GetAdjective] government has refused to release a production license. We may have better chances elsewhere, or we can look at upgrading our existing planes as an emergency stopgap."
+
+Option A: "Approach the Empire."
+  - triggers: griffonian.154
+
+Option B: "Approach [WNG.GetName]."
+  - triggers: griffonian.154
+
+Option C: "Approach [JER.GetName]."
+  - triggers: griffonian.154
+
+Option D: "Approach [LCT.GetName]."
+  - triggers: griffonian.154
+
+Option E: "Approach [EQS.GetName]."
+  - triggers: griffonian.154
+
+Option F: "Use experience gained from the competition to improve our own planes."
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.154 [triggered by griffonian.152]
+--------------------------------------------------------------------------------
+Title: [griffonian.154.t - not found]
+Description: "The [From.GetAdjective] Air Force is currently holding trials for a new heavy fighter. According to our Air Attache, our newest model is poised to win. A formal request from the [From.GetAdjective] government is expected shortly. 
+
+Representatives of the manufacturer are strongly in favour of the sale, but there are national security concerns about selling our most modern equipment to a foreign country. Should we permit the sale to go through?"
+
+Option A: "Absolutely."
+  - triggers: griffonian.155
+
+Option B: "We can't risk any leaks."
+  - set_country_flag = GRI_heavy_fighter_refused
+  - set_country_flag = WNG_heavy_fighter_refused
+  - set_country_flag = JER_heavy_fighter_refused
+  - set_country_flag = RIV_heavy_fighter_refused
+  - set_country_flag = EQS_heavy_fighter_refused
+  - triggers: griffonian.152

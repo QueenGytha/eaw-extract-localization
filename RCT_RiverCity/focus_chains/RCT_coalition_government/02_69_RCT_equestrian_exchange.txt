@@ -1,0 +1,70 @@
+================================================================================
+FOCUS: RCT_equestrian_exchange
+================================================================================
+Name: "Equestrian Exchange"
+Description: "Equestria is the most advanced nation of ponies in the world. They do not jealously guard their great knowledge, so all we need to do is ask them and we will surely receive scientific aid. If they desire, we can give them our studies as well and cooperate together to create a brighter tomorrow."
+
+Prerequisites: RCT_united_joint_river_works
+Cost: 8 days
+
+Effects:
+  - triggers: rivercity.318
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.318
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Cooperation"
+Description: "The skittish ponies of the Riverlands have long been cool to our overtures, suspicious of foreigners, quarrelsome amongst themselves, and doubtful of the legitimacy of alicorn rule.
+
+So it is to our great surprise that a diplomatic mission has arrived from [RCT.GetNameDef], requesting technological support and cooperation. Our advisors credit the influence of their leader, River Swirl, who once studied in Equestria.
+
+As pleased as we are to receive such an approach, this is not a decision to be made lightly."
+
+Option A: "Ongoing Cooperation."
+  - add_political_power = -25
+  - triggers: rivercity.319
+
+Option B: "Send a Technical Aid Mission."
+  - add_political_power = -25
+  - triggers: rivercity.320
+
+Option C: "Why not both?"
+  - add_political_power = -50
+  - triggers: rivercity.321
+
+Option D: "The East is too violent to be trusted with such power."
+  - triggers: rivercity.322
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.319 [triggered by rivercity.318]
+--------------------------------------------------------------------------------
+Title: "Equestrian Cooperation"
+Description: "Whilst not providing any special aid, Equestria has agreed to full cooperation between our research communities and sharing of progress."
+
+Option A: "Equestrian support will give us the edge we need."
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.320 [triggered by rivercity.319]
+--------------------------------------------------------------------------------
+Title: "Equestrian Aid"
+Description: "Whilst ruling out ongoing cooperation, citing the distances and effort involved, Equestria has provided a technical aid mission to help develop our basic industry and military package."
+
+Option A: "Every bit helps."
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.321 [triggered by rivercity.320]
+--------------------------------------------------------------------------------
+Title: "Equestrian Generosity!"
+Description: "Not only has Equestria agreed to full cooperation with our scientists, but they have assembled a technical aid mission to help get our basic military and industrial knowledge up to speed.
+
+Already ships arrive carrying the electronic and industrial wonders of the West!"
+
+Option A: "If not for pride, we could have asked decades ago!"
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.322 [triggered by rivercity.321]
+--------------------------------------------------------------------------------
+Title: "Equestria Refuses"
+Description: "Citing the difficulties of cooperating over long distances, and the long history of unchecked violence and abuse of technology in Griffonia, Equestria have refused to cooperate or support our research efforts."
+
+Option A: "Easy to say when Griffons aren't trying to murder you."

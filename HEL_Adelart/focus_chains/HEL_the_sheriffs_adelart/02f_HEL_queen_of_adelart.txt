@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: HEL_queen_of_adelart
+================================================================================
+Name: "L'ancienne Dynastie"
+Description: "The Discrets are not so blind as to be turned away from the Periphery forever. They will come sooner or later, so it would be better to be in their good books when the time comes. By sending a request for advisors now we can temper them slightly, make them think they're taking advantage of us and reap the benefits of the Aquileian tactics."
+
+Prerequisites: HEL_abolish_the_adelartian_language
+Cost: 7 days
+
+Effects:
+  - add_ideas = HEL_discret_advice
+  - Grants Idea: "Discret Stubbornness"
+    Description: "Despite their greed the Discrets have deigned to lend us some of their brightest minds to improve our defensive strategies and train our troops."
+  - triggers: adelart.71
+
+--------------------------------------------------------------------------------
+EVENT: adelart.71
+--------------------------------------------------------------------------------
+Title: "A Seal of Emerald Wax"
+Description: "A cloaked griffon recently arrived at court bearing a letter from one Sheriff Jean de Nottemagne of Adelart which was read, after a brief check on a nearby map. It painted a worrisome picture of banditry, disorder and dissent which was causing the deaths of many within the shrievalty.
+
+The letter ended with a request, not for weapons but for military advisors to shape up their domestic security forces to 'finally crush the bandits once and for all.' How shall we respond?"
+
+Option A: "Of course we will help!"
+  - triggers: adelart.72
+
+Option B: "What's an Adelart?"
+  - add_political_power = 10
+  - triggers: adelart.73
+
+--------------------------------------------------------------------------------
+EVENT: adelart.72 [triggered by adelart.71]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our diplomat returned with great news! [From.GetNameDefCap] has accepted our request for military aid and will be sending over some of their advisors to help us with our 'bandit problem.' So long as we keep them from questioning the fires and ensure the validity of their advice they shall be of great use to our military!"
+
+Option A: "Here come the advisors!"
+  - add_ideas = HEL_discret_advice
+  - add_ideas = HEL_proteus_advice
+  - Grants Idea: "Discret Stubbornness"
+    Description: "Despite their greed the Discrets have deigned to lend us some of their brightest minds to improve our defensive strategies and train our troops."
+  - Grants Idea: "Protean Fury"
+    Description: "Despite their greed the Archons have deigned to lend us some of their brightest minds to improve our offensive strategies and train our troops."
+
+--------------------------------------------------------------------------------
+EVENT: adelart.73 [triggered by adelart.72]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our diplomat has returned with unfortunate news. [From.GetNameDefCap] has refused our request for military aid and has left us on our own. It is unfortunate, but there is no use dwelling on it. We'll have to develop our tactics alone."
+
+Option A: "Shame."
+  - add_political_power = -15

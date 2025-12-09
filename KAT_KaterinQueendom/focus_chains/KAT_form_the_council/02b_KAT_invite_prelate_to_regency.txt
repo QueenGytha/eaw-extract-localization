@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: KAT_invite_prelate_to_regency
+================================================================================
+Name: "Invite the former Prelate To Lead"
+Description: "Although it is little more than a formality at this point, the time has come to officially declare former Prelate, or has he has styled himself once more, Prelate Duskfeather the leader of the Katerintreue. With him at the helm, Katerin will reform into a pious and prosperous country, a nation that cares for every griffon within its borders. And one that is prepared to defend the rights of its griffons to the last. "
+
+Prerequisites: KAT_blessings_of_the_three AND KAT_popular_front AND KAT_merchants_and_landowners
+Cost: 2 days
+
+Effects:
+  - remove_ideas = KAT_katerintreue_shortcomings
+  - remove_ideas = KAT_katerintreue_propaganda
+  - triggers: katerin.22
+
+--------------------------------------------------------------------------------
+EVENT: katerin.22
+--------------------------------------------------------------------------------
+Title: "Socialism and Religion"
+Description: "The barn was packed to the brim with griffons, all of them having come of their own volition from all over the countryside and gathering to hear the words of the wandering former Prelate. Having gone from being a distant authority figure to the nearest thing the desperate griffons of Katerin had to a listening ear, he was like water to a parched throat for the countless griffons who had, for years and indeed decades, endured nothing but insanity and tyranny.
+
+He spoke of things that would earn any regular griffon a place in the noose; of how the nobility were no more worthy than regular griffs, of how the injustices of the world could be overcome by the righteous and of how the people of Katerin were worthy in the eyes of the gods. He told them how to rise above the suffering they were living though and how to form their own local governments to let justice and law rule them, not capricious madness. Katerin's people could stand on their own four legs, he said, and they should do so if that was what it took. As in the distant land of Stalliongrad, where the ponies rose up to claim their own fate when their leaders forgot them, so could the griffons of Katerin assert their own power."
+
+Option A: ""Be no longer a subject, but the vanguard of the new world!""
+  - set_country_flag = have_regular_puppets
+  - clr_country_flag = herzland_diplomacy_blocked
+  - clr_country_flag = katerintreue_reforms
+  - clr_country_flag = KAT_katerintreue_regency_flag

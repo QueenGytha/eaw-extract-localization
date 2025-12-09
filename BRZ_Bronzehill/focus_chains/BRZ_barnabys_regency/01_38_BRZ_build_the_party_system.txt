@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: BRZ_build_the_party_system
+================================================================================
+Name: "Build The Party System"
+Description: "The prospect of elections has come closer, but for it to truly work, we need a party that can challenge the dominance of the PGHP. Our earlier meetings with reforms have brought some results, and maybe our regent has an ace up his sleeve."
+
+Prerequisites: BRZ_meet_the_reformers AND BRZ_designs_for_a_parliament
+Cost: 6 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: bronzehill_barnaby.5
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.5
+--------------------------------------------------------------------------------
+Title: "A Socialist Roundtable"
+Description: "The atmosphere in the room was a little tense, however, by this point Barnaby was used to worse by the constitutional committee. Although he had to admit that the committee had cooled down lately... He straightened his back, trying to stay focused on what was before him.
+
+Indeed, it was kind of a comical situation. This was ostensibly, if not officially, the founding conference for the second large party of the upcoming elections – and here he was again, being arguably the one to get things started. At least, there had been some smaller movements sprung up without his involvement.
+
+Genevieve Guildedwing spoke first. "I welcome you all to this roundtable for the discussion on the future of socialism. I am glad that so many griffons and dogs could make it. I don't want to beat around the bush: It is my intention to found a party that can collect the various movements for equality and justice and provide the people of these lands with an option to elect progress. Nothing less should be our common goal."
+
+After Guildedwing, several other figures from Herzland spoke, including Georgine Schüler, Gerben Kogchel and Rosey Softfur. Softfur and Woofingheart were the only two dogs in the room besides Barnaby himself, but in the ensuing discussion, they had an interesting role. As Barnaby had invited the two to the roundtable, he had mixed feelings. On the own paw, they would make the party stick to monarchism, and with Guildedwing at the helm, a little reassurance on this front would be valuable. On the other paw however, they surely would make the policies of the party to come more radical. This was the price to be paid.
+
+After several hours, the roundtable dissolved, and the results had been pretty good. The policy outlines had been agreed upon and the major positions in the party to come had been distributed. Two days later, the Socialist Party of the Griffonian Empire would officially be founded, with the first chairgriff and candidate for Prime Minister being Genevieve Guildedwing. The campaign season could start."
+
+Option A: "Finally, everything is ready."
+  - triggers: bronzehill_barnaby.6
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.35 [triggered by bronzehill_barnaby.5]
+--------------------------------------------------------------------------------
+Title: "The Regent's Intervention"
+Description: "Things weren't looking good. As Barnaby read the latest reports on public trust in parliament, he could only shake his head. It had been low for quite a while, but now it seemed it couldn't even get much lower.
+
+It knocked on the door and the party leaders Copperhill and [BRZ_barnaby_socialist_leader] entered. The old dog looked tired, while the griffoness just looked angry. Barnaby looked at them, trying to decipher their thoughts. It remained a mystery to him. He sighed.
+
+"I have invited you two into my office, as we have to react to some unfortunate developments. I am sure you have perhaps already noticed that the public perception of parliament has reached a new low. The government is in constant internal quarrel, and the opposition doesn't fare much better." He paused for a moment to look at the two politicians before him. "By now, I daily receive letters from the administration asking me to 'restore a responsible government', as they call it. The general staff has grown restless, and has asked for my support for a coup a good dozen of times by now. If this continues for even a day longer, I don't believe I can hold them back anymore." He closed his eyes. "Of course, I could now suspend parliament, dissolve the parties and rule by decree. Many dogs and griffons would cheer at this move. But this would mean to give up everything. And I would need to go to my old father and admit that he was right all along... But I'm not doing that. Instead you two will form a grand coalition government. Don't worry about the details – they are now my concern." Raising his voice a little, he continued: "You maar-damned puppyplay has gotten into this predicament, but you don't get to ruin my plans for the Empire any longer!"
+
+The two party leaders in front of him said nothing. They had perhaps not expected such an outburst from the otherwise ever calm regent. After a while, Barnaby continued with the plans he had developed, and there was no other option for the two than to accept."
+
+Option A: "Will the Empire ever be able to survive without a monarch?"
+  - add_stability = -0.2
+  - add_ideas = BRZ_grand_coalition
+  - set_country_flag = BRZ_barnaby_public_trust_over
+  - set_country_flag = BRZ_barnaby_public_trust_failed
+  - clr_country_flag = BRZ_barnaby_public_trust_active
+  - Grants Idea: "Grand Coalition"
+    Description: "The two major parties, PGHP and SPGR, have formed a coalition after a crisis of faith in the government. Unfortunately that means that neither of them can pursue an effective reform agenda, but at least the government is stable again."

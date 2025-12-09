@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: FLO_econ_reforms
+================================================================================
+Name: "Boost The Economy!"
+Description: "While Flowena's economy is steadily growing, we are still far behind more advanced nations who have fully industrialized. Our mayor knows exactly what to do to strengthen our economy and ensure rapid modernization."
+
+Prerequisites: FLO_new_year
+Cost: 4 days
+
+Effects:
+  - triggers: flowena.2
+
+--------------------------------------------------------------------------------
+EVENT: flowena.2
+--------------------------------------------------------------------------------
+Title: "The Mayor's Economic Miracle"
+Description: "After several weeks of hard work at the People's Palace, as well as several small-scale mostly private parties, Chocolat finished his new "Mayor's Economic Miracle"-program which was swiftly approved and officialized by other members of the ruling council, the Seigneurie. It greatly reduced taxes for patricians and members of the government while greatly increasing them for the lower class. He said this was "trickle-down theory" in practice: Low taxes on the upper class would enable them to invest large sums into the economy and increase its growth, thus creating new jobs as companies, mills and manufactories expanded. However funds would still be needed to cover expenses while the economy grew, so the poor would now pay more taxes for the free public services they already received.
+
+It did not take long for several hundred commoner families to fall into poverty and for woolworkers to protest on the streets, waving red banners. In the meantime patricians thanked Chocolat and invited him to parties which were better than ever thanks to their increased funds."
+
+Option A: "Oh no..."
+  - add_stability = -0.05
+  - add_ideas = poverty5
+  - Grants Idea: "Mild Poverty"
+    Description: "Due to various reasons, some citizens have significantly lower standards of living than the majority of the population, having lost their means to sustain themselves. They rely on the charity of others to survive and are unable to effectively contribute much to society."
+  - triggers: flowena.5
+
+--------------------------------------------------------------------------------
+EVENT: flowena.5 [triggered by flowena.2]
+--------------------------------------------------------------------------------
+Title: "Poverty Rates Increase"
+Description: "It seems our mayor's economic program is nowhere near as successful as he had hoped. Instead of reinvesting their money back into the economy, the patricians are either spending it on lavish parties or storing it safely in their banks. The Flowenan economy is beginning to show signs of stagnation as many common workers are unable to afford anything because of the high taxes. Unrest is slowly growing and some families are teetering on the edge of starvation."
+
+Option A: "Terrible news."
+  - add_stability = -0.025
+  - Grants Idea: "Low Poverty"
+    Description: "There exists a minority group of citizens defined by being poorer than most. Their number is not insignificant, and some of them resort to desperate measures to survive, such as begging or crime."

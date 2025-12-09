@@ -1,0 +1,226 @@
+================================================================================
+EVENT CHAIN: stability.23
+
+TRIGGERED BY:
+  [DECISION] crisis crisis
+           from: stability_war_support.txt
+  [DECISION] mutiny_1 mutiny_1
+           from: stability_war_support.txt
+
+Events in chain: stability.23, mutiny_event.1, mutiny_event.2, mutiny_event.3, mutiny_event.4, mutiny_event.5, mutiny_event.6, mutiny_event.7, mutiny_event.8, mutiny_event.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: stability.23
+--------------------------------------------------------------------------------
+Title: "Mutinies in the Army"
+Description (variant 1): "Alarming news have reach Military High Command about a number of units in our Army refusing orders from superior officers. While none of the units have left their position in the line, representatives of the soldiers have made it quite clear that they will not obey any orders to attack the enemy.
+
+The rebellion has so far been contained to a small number of battalions and a handful of training and support units, but many in the War Office fear that this uprising will soon spread to other units and may eventually render us unable to continue the war. Decisive action is needed."
+Description (variant 2): "Efforts to address the mutinies in the army have shown no effect. Emboldened by the lack of effective government response, the mutineers have expanded their list of demands to include an immediate cease-fire followed by a comprehensive peace treaty and demobilization.
+
+The War Office strongly recommends that we send a strong signal to the mutineers to deter any further action on their part."
+Description (variant 3): "With the government evidently unwilling or unable to address their issues, the mutineers have decided to take measures into their own hands. Elections for "Worker and Soldier Councils" have been announced, with the express goal of taking over the country and making peace with the enemy.
+
+Unless action is taken swiftly, these councils may very well end up replacing our government in some areas of the country and render us unable to continue the war."
+
+Option A: "We can't do anything about that now."
+
+Option B: "Surround the mutinous units with loyalists and order them to stand down."
+  - add_political_power = -75
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.1
+  - triggers: mutiny_event.2
+
+Option C: "Hold a patriotic speech before the mutineers."
+  - add_political_power = -125
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.3
+  - triggers: stability.23
+
+Option D: "Publicly announce that anyone found supporting the mutineers will be charged with treason."
+  - add_political_power = -80
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.4
+  - triggers: mutiny_event.5
+
+Option E: "Announce a peace initiative. Make sure it is unacceptable to the enemy."
+  - add_political_power = -135
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.6
+  - triggers: stability.23
+
+Option F: "Mobilize loyalist militias and arrest all soldiers not at their duty stations."
+  - add_political_power = -85
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.7
+  - triggers: mutiny_event.8
+
+Option G: "Offer the soldiers to permit them to elect their own officers."
+  - add_political_power = -145
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: mutiny_event.9
+  - triggers: stability.23
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.1 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "Mutiny Crushed"
+Description: "After a few hours of tense negotiations at barracks gates and in front line dugouts, the mutiny in our army is over. Faced with the prospect of a fight they could not win, the mutineers quickly decided to stand down. 
+
+The primary issue then became the fate of those that had refused orders. Military High Command has opted for clemency and assured the mutineers that they would not be punished harshly. A few examples have been made in which some soldiers were demoted to a lower rank and transferred to a different unit."
+
+Option A: "Let's hope that is the last of it."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.2 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "An empty threat"
+Description: "Attempts to scare the mutineers into submission have backfired spectacularly as the troops showed little fear of the units sent to supress them. Using skills honed on the front lines, they quickly organized a defense of their positions that would make any attempt to defeat them very costly. 
+
+The officers in charge of the loyalist units have pulled back and are awaiting further orders, but this small success has no doubt strengthened the mutineers' resolve."
+
+Option A: "No one could have predicted this."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.3 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: ""What ARE we fighting for?""
+Description: ""It's not uncommon for a soldier to doubt whether what he is doing is really worth it. Can anything justify the sacrifices we ask of you? Can we really demand you to potentially die in pursuit of a goal that you would never see?
+
+It is an unfortunate fact that we must live in the times we were born in. Fate has decided that we must be at war, to protect our freedom, our homes, our [Root.GetAdjective] way of life! We did not choose this war, it was forced on us! You know that I would not ask anything of you that I would not be willing to do myself, and I know that you will do whatever is necessary to secure victory."
+
+[Root.GetLeader]'s speech in front of the troops appears to have had the desired effect, as the soldiers broke out in spontaneous cheers and returned to their duties without more than the usual amount of complaining."
+
+Option A: "Good speech."
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.4 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "The Treason In War Act"
+Description: "While the War Office is doing its best to keep the current mutiny in the army from becoming widely known, censoring letters can only go so far. Soldiers on leave quickly spread the word that the army is no longer willing to bleed needlessly in this war.
+
+Without mentioning the mutiny specifically, [Root.GetLeader] announced today that the government would now consider any act that reflected a lack of commitment to the war to be treason.
+
+The punishment for treason is well known, and public support for the mutineers has all but evaporated. News of this was, of course, widely spread. Seeing little support from the general population, the soldiers have quietly resumed their duties."
+
+Option A: "We shouldn't have to spell this out."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.5 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "Crackdown Attempt Fizzles"
+Description: "While the War Office is doing its best to keep the current mutiny in the army from becoming widely known, censoring letters can only go so far. Soldiers on leave quickly spread the word that the army is no longer willing to bleed needlessly in this war.
+
+Attempts by the government to stem the tide have completely failed. Reports from the Secret Police indicate that the mutineers have a strong backing in the general public, making it unlikely that we can isolate and surpress them."
+
+Option A: "This disrespect for laws is deeply worrying."
+  - add_stability = -0.1
+  - add_war_support = -0.1
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.6 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "The [Root.GetAdjective] Peace Offer"
+Description: "[Root.GetLeader] announced to the press today that his latest peace offer has failed. While the causes for this unfortunate turn of events are very complex, the [Root.GetAdjective] demand that the other side pay for all damages caused, disarm completely and publicly acknowledge that they started the war may have been the final straw.
+
+Our enemies have responded in kind, calling our reasonable requests a demand for unconditional surrender. They have promised that they will prosecute this war until the bitter end. 
+
+With our enemies evidently unwilling to see reason and promising to fight on, attempts by the mutineers to force a peace settlement have collapsed."
+
+Option A: "Terrible shame."
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.7 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "Military Crackdown succeeds."
+Description: "Despite a few instances in which small groups of mutineers decided to make a fight out of it, our operation to crush the rebellion has been a stunning success. Relying on numbers rather than skill, loyalist militias surrounded the mutineers' strongholds and demanded their surrender. Most soldiers decided not to take up arms against their own countrymen and surrendered peacefully. 
+
+The ringleaders will be tried in secret court martials, but the average soldier will be sent back to the front, albeit in a different unit to prevent mutineers from forming new cells."
+
+Option A: "Well done."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.8 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "Brother against Brother"
+Description: "Our attempts to prevent the elections for the Worker and Soldier Councils have escalated the situation beyond even the most pessimistic estimation. Rather than surrendering, the mutineers have formed provisional Councils, elected field commanders and set up defenses in the streets. It is clear that they aim to make a fight out of this.
+
+The rifts in the army now run through every unit and often even between members of the same family. [Root.GetNameDefCap] stands poised at the edge of a civil war."
+
+Option A: "This keeps getting worse."
+  - add_stability = -0.1
+  - add_war_support = -0.1
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mutiny_event.9 [triggered by stability.23]
+--------------------------------------------------------------------------------
+Title: "A new breed of officer"
+Description: "Despite strong objections from the military, every unit in the [Root.GetAdjective] Army carried out elections to select their commander. The results have been very surprising, as most of the elected are accomplished soldiers with plenty of experience in the field. While many professional officers still consider this to be a personal insult, there can be little doubt that most soldiers dramatically prefer this situation."
+
+Option A: "This shouldn't work, should it?"
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress

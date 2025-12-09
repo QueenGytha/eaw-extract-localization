@@ -1,0 +1,176 @@
+================================================================================
+FOCUS: TRD_the_trade_union_congress
+================================================================================
+Name: "Ontwaakt! Verworpenen der Aarde!"
+Description: "Now that our revolution has been successful we must act quickly to establish a working government. We shall hold a congress in order to determine government policy and to decide on a Chairgriffon."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: tradefed.54
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.54
+--------------------------------------------------------------------------------
+Title: "The Trade Congress Begins"
+Description: "After the chaos that was the revolution, it has become clear to the once revolutionaries, now leaders what had to be done. They would hold to their promises to the people and hold a conference of any Griffon who wished to come to Skyfall to make their case on the government of the new Skyfall. Though before it even began, three candidates seemed to be in the head of the race.
+
+First is Growder of the Centralisten faction of the Vakbonden. A powerful orator, he has advocated the strengthening of the post of Chairgriffon and for the comprehensive planning of the economy by the state, which gives him strong support amongst the new Army and Navy.
+
+ Second is De Altesburg of the RSP. An advocate of Social democracy he is the most moderate of the three candidates and has the support of whatever remains of the bourgeoisie in Skyfall along with those who might not fully support this whole "Communism" thing.
+
+Last is Rosebeak of the primary, syndicalist faction. While he is generally in the center of the debate between Growder and De Altesburg, all Griffons know he will not "compromise". He is an advocate of traditional anarcho-syndicalist ideas and wishes to put the unions in charge of the entire nation as the national government."
+
+Option A: "Oh Joy..."
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: tradefed.55
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.55 [triggered by tradefed.54]
+--------------------------------------------------------------------------------
+Title: "Week I: The Republic's Economy"
+Description: "Following the chaos of the revolution and the destruction it caused to the land, the first thing on everyone's mind is how the economy will recover. As the big three all come forward with their own plans, the choice will be Skyfall's turning point.
+
+Firstly, Growder comes forward with his plan to centralize and control the economy through mass-nationalization of industry and resources. This has strong support from the military who could easily benefit from the nationalization of resources.
+
+Secondly is Rosebeak. He speaks of a traditional anarcho-syndicalist economy but in a way that has never been tried, he wishes for everything to be unionized, down to the very core of society and economics. This of course earns the support of the unions and many militias throughout the nations.
+
+Lastly is De Altesburg who unlike the others has delivered no fiery speeches about his economic policy, he has simply written it out and presented it to the congress. Befitting of his demenour the plan is one that is extremely moderate compared to his opponents, advocating for a market economy with limited private ownership while still maintaining many of the union values of Rosebeak's plan. This has the support of those involved in the professions of trade before the revolution and the many more moderates unions and those who's success relies on trade.
+
+How shall Skyfall's economy be run?"
+
+Option A: "Nationalisation shall save the Republic!"
+  - add_political_power = -25
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - set_country_flag = TRD_totalist_economy
+  - triggers: tradefed.56
+
+Option B: "Private ownership is not inherently evil!"
+  - add_political_power = 50
+  - add_stability = 0.075
+  - set_country_flag = TRD_harmonic_economy
+  - triggers: tradefed.56
+
+Option C: "Traditional anarcho-syndicalism is the true way!"
+  - add_political_power = 25
+  - add_stability = 0.05
+  - add_war_support = 0.025
+  - set_country_flag = TRD_syndie_economy
+  - triggers: tradefed.56
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.56 [triggered by tradefed.55]
+--------------------------------------------------------------------------------
+Title: "Week II: The Republican Army"
+Description: "After the whole mess of the economy was sorted out a group of militia leaders from all across Skyfall made a speech to the congress about the value the militias provide to the nation and how they should be maintained and strengthened.
+
+This drew ire from the Centralisten faction who afterwards sent up their own militiagriff who made the case for a more centralised military using the story of the death of his squad due to lack of organized command in the battle for the Skyfall Mint.
+
+Though despite the factions backing certain arguments there seems to be various opinions on all sides, though the militias are generally backed by Rosebeak and De Altesburg's RSP, while Growder backs his chosen candidate as harsh words are flung between the opposing military griffs... if you could even call them that yet...
+
+How shall Skyfall structure its army?"
+
+Option A: "An organised army is needed to safeguard the revolution!"
+  - add_political_power = -25
+  - add_war_support = 0.10
+  - set_country_flag = TRD_organized_army
+  - triggers: tradefed.57
+
+Option B: "Our militias shall guard us!"
+  - add_political_power = 25
+  - add_stability = 0.075
+  - set_country_flag = TRD_militia_army
+  - triggers: tradefed.57
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.57 [triggered by tradefed.56]
+--------------------------------------------------------------------------------
+Title: "Week III: Our Role Abroad"
+Description: "A new conflict has been growing within the congress, this time chiefly over Skyfall's foreign policy. For once Rosebeak and Growder seem to be on the same side, with both being set against the RSP. The conflict arose over how Skyfall should prosecute revolutions in other Griffonian states. Rosebeak and Growder are full heartingly behind the idea of expanding the revolution while De Altesburg has called for patience and caution.
+
+In any other circumstance the great revolutionary fervour would have easily overwhelmed the calls for peace, but the revolution is still in recent memory. While the argument for the revolution is generally stronger on the surface, many in the Army and Navy have cautioned Growder to simply fall behind the RSP on this one as they do not feel ready, and many unions have told Rosebeak it could ruin them if war was to come to early.
+
+How shall Growder and Rosebeak vote?"
+
+Option A: "The Revolution is eternal! Onwards to victory!"
+  - add_political_power = 50
+  - add_war_support = 0.075
+  - set_country_flag = TRD_internationalism
+  - triggers: tradefed.58
+
+Option B: "The Republic's interest are our first and foremost concern! We must secure peace."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - set_country_flag = TRD_peaceful_coexistance
+  - triggers: tradefed.58
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.58 [triggered by tradefed.57]
+--------------------------------------------------------------------------------
+Title: "Week IV: The Role of the Chairgriffon"
+Description: "In the final week over the congress the greatest debate has emerged, the debate over the power of the griffon to be elected by this congress. How much power should he hold over the state? Now of course with the autocracy of the Iron Chancellor in recent memory, no griffon will ever have total control, but the arguments keep flaring.
+
+Growder argues that the Chairgriffon needs expansive powers in order to protect the state from the evils of capitalism and monarchy. He says that the Chairgriff's sacred responsibility to defend the people must have no obstacles in his way.
+
+On the opposite end Rosebeak denounces Growder as a tyrant and a demagogue and has argued that the powers of the chairgriff should be limited and that power should be held by a legislature of union representatives. And that the chairgriff should only act as a figurehead to guide the people.
+
+At the end of the congress, wanting to avoid hostilities after its conclusion, De Altesburg proposed his own plan. One that would give the Chairgriff the same powers as any other member of the assembly of unions proposed by Rosebeak, while also granting the post the powers as the head of the military, a major point made by Growder's army and Navy backers.
+
+Who convinces the most griffs?"
+
+Option A: "It is the Chairgriffon's duty to lead the Republic! He shall lead alone and by example!"
+  - add_stability = -0.075
+  - add_war_support = 0.05
+  - triggers: tradefed.59
+
+Option B: "The Chairgriffon is first amongst equals! He should share his power!"
+  - add_political_power = 25
+  - add_stability = 0.05
+  - triggers: tradefed.59
+
+Option C: "It's just a glorified ceremonial role! He needs no powers!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - triggers: tradefed.59
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.59 [triggered by tradefed.58]
+--------------------------------------------------------------------------------
+Title: "The Votes Are In"
+Description: "And now as all the delegates conclude their voting, we must now see who shall serve as the Chairgriffon?"
+
+Option A: "The Republic holds its breath..."
+  - triggers: tradefed.60
+  - triggers: tradefed.61
+  - triggers: tradefed.62
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.60 [triggered by tradefed.59]
+--------------------------------------------------------------------------------
+Title: "The Centralistische Victory"
+Description: "As the vote counters exited their isolated counting room in the former chancellor's manor they spoke to no one. Walking silently and steadily towards the crowd awaiting outside the great hall of government. Stepping onto the podium outside one of the counters adjusted his glasses and began to read from the notecard in front of him:
+
+"Citizens of Skyfall, it has been our honor and duty to tally the votes of your representatives and declare who shall serve you as your first chairgriffon. And so without further delay, the first Chairgriffon of Skyfall..." He pauses for just half a second and takes a breath, not long enough for anyone to notice, but just long enough to put suspense into the air. "...is Adalbert Growder. Congratulations to all the candida..."
+
+Not one heard to rest of his speech. In the center of the plaza Growder's supporters began to chant their signature slogan "Louder for Growder!". It drove some insane but it was a strong rallying cry for a griffon with that same personality, a roaring crowd hyped up on revolutionary fervor. From the stage the counter could see Rosebeak walking away from the plaza, not so much disappointed in his loss, but disappointed in Skyfall. De Altesburg had walked over to congratulate Growder, always the gentlegriff he was. But Growder? His reaction was an anomaly. He was crying. This fiery and abrasive griffon was now crying tears of joy in the center of Skyfall. And the counter had hope for the future."
+
+Option A: "Say it louder! We want Growder!"
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.61 [triggered by tradefed.60]
+--------------------------------------------------------------------------------
+Title: "The RSP Victory"
+Description: "The party of De Altesburg and democracy has won out in the end. It is time to see how Skyfall will change..."
+
+Option A: "Let's hope they don't sell the country so quickly..."
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.62 [triggered by tradefed.61]
+--------------------------------------------------------------------------------
+Title: "The Rechtzinnig Victory"
+Description: "The party of Rosebeak and the unions has won out in the end. It is time to see how Skyfall will change..."
+
+Option A: "The Revolution is secure!"

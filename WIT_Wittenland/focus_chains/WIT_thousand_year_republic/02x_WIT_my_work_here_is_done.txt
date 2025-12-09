@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: WIT_my_work_here_is_done
+================================================================================
+Name: "My Work Here Is Done"
+Description: "A constitution has been drafted, the republican government properly established and parliamentary elections prepared. Everything is now ready for Wittenland's full transition into democracy, equality and liberty. Voliare, the interim leader of the nation, is content. Now he can finally step down, knowing the Republic is in safe hooves."
+
+Prerequisites: WIT_seek_recognition AND WIT_new_constitution
+Cost: 4 days
+
+Effects:
+  - triggers: wittenland.126
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.126
+--------------------------------------------------------------------------------
+Title: "First Parliamentary Elections"
+Description: "Many moons of preparations are finally over, and the entire country is abuzz as citizens vote on who should represent them in the newly formed unicameral parliament. Voting stations were filled to the brim with ponies in many towns, and even rural villagers participated actively. The three main parties, communist GAB, centrist HEF and libertarian capitalist HCG, had all campaigned across the nation, gathering support and encouraging ponies to vote for them. The temporary Council of Deputies had also been a battleground between the parties, as each one sought to increase their popularity by pushing through reforms that appealed to their voting base. Now it remained to be seen which party had the most public support among the populace.
+
+After the elections, President Voliare would appoint ministers in the government and, as his last act, choose a successor. He never intended to be the head of the nation for long, as he lacked political acumen and experience. Having to herd the squabbling parties for so long only made him tired of politics. He has been very open about his desire to resign and return to simple civilian life as a humble merchant. The ponies of Wittenland have for the most part respected his wishes, albeit some towns have commissioned statues depicting him and news reporters continue to harass him.
+
+As soon as the voting results came in, Voliare wrote down a list of ministers and the name of his successor, then left the capital, sailing his ship down the river, headed to distant lands. Ponies hope he returns home one day. Time shall tell if he will be disappointed or proud."
+
+Option A: "GAB secures the majority!"
+  - add_political_power = 50
+
+Option B: "HEF secures the majority!"
+  - add_political_power = 50
+  - triggers: wittenland.127
+
+Option C: "HCG secures the majority!"
+  - add_political_power = 50
+  - triggers: wittenland.127
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.127 [triggered by wittenland.126]
+--------------------------------------------------------------------------------
+Title: "Communist Coup!"
+Description: "Violet Plough and the rest of the communist party of GAB were not pleased with the election results. She denounced them as soon as they were revealed and claimed the vote had been rigged by "reactionaries and capitalists". GAB would renounce support of liberal "burgher" democracy and instead lead an immediate revolution to overthrow the government and impose a true dictatorship of the proletariat. Violet rallied the peasantry and workers of Wittenland with the words "Through struggle you will attain your rights!"
+
+Considering how rapidly the coup began, it was clear it had been prepared for a long time, and that the communists had planned to execute it should they lose the elections. Government buildings in many towns came under siege and in some cases surrendered to armed communist militants. Units in the army mutinied and raised red banners above their barracks. A large riot broke out in Wittenburgh itself, setting fire to homes of merchants and factory owners.
+
+The Republic was in crisis, its democracy threatened. But most of the army remained loyal to the Republic, or at least, fiercely opposed the communists if they still supported the restoration of the monarchy. Sigeweard Spellshield led his units to crush the communists before it was too late. The fate of the young Republic stood on a knife's edge."
+
+Option A: "The communists seize power!"
+  - add_political_power = -150
+  - add_stability = -0.25
+  - add_manpower = -1000
+  - add_manpower = -15000
+
+Option B: "The communists are beaten back!"
+  - add_political_power = 25
+  - add_stability = -0.1
+  - add_manpower = -15000

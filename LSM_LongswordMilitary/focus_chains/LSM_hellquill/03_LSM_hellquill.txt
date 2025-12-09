@@ -1,0 +1,72 @@
+================================================================================
+FOCUS: LSM_hellquill
+================================================================================
+Name: "Onwards to Hellquill"
+Description: "Our comrades to the north, the Hellquill knights, have too failed to renew their vows to the Empire, and now that we have chosen to take a pro-Imperial direction, it is time to see whether our comrades are willing to return as well. If not - they shall be brought to the fold by force."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - create_wargoal
+  - triggers: longsword.35
+
+--------------------------------------------------------------------------------
+EVENT: longsword.35
+--------------------------------------------------------------------------------
+Title: "The Issue Of Hellquill"
+Description: "While it has been agreed by many of the members of our government that [HLQ.GetName] and our state should become one, there have been arguments over how such a union should be achieved. Some suggest that we should try to achieve the union of our countries diplomatically. They argue that a country built on war and destruction would be extremely unstable and prone to internal conflicts. They are opposed by the more militant groups within our government who claim that not only would simply invading and conquering Hellquill be a far quicker solution, it would also justify us being the leaders of the newly formed state. "
+
+Option A: "Diplomacy is the answer. Send an envoy."
+  - triggers: longsword.36
+
+Option B: "Only war shall solve this issue!"
+  - add_political_power = 50
+  - add_political_power = -200
+  - add_war_support = 0.05
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: longsword.36 [triggered by longsword.35]
+--------------------------------------------------------------------------------
+Title: "An Offer From Longsword"
+Description: "After the County of Longsword collapsed into the civil war and the rebels emerged victorious we were preparing for a full on invasion from the south. However, we didn't expect that the new state of Longsword would send diplomats rather than soldiers. Instead of invading us they requested that we join their state peacefully. They assure us that if we join them, we will be given a substantial amount of autonomy and will not be charged for any real or proclaimed crimes. However the diplomats never stated what will happen if we decide against this proposal."
+
+Option A: "We shall accept."
+  - annex_country
+  - triggers: longsword.37
+
+Option B: "We respectfully decline."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: longsword.38
+
+--------------------------------------------------------------------------------
+EVENT: longsword.37 [triggered by longsword.36]
+--------------------------------------------------------------------------------
+Title: "The Hellquillians Accept"
+Description: "Our diplomats returned with truly great news. The leadership of Hellquill, after quite a few debates and some time of consideration, has decided to accept our offer and join our nation peacefully. Of course it will take a long time to properly integrate these new territories into our nation properly. However this is still a great day worth celebrating."
+
+Option A: "Welcome!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: longsword.38 [triggered by longsword.37]
+--------------------------------------------------------------------------------
+Title: "The Hellquillians Decline"
+Description: "Our diplomats have returned with extremely disappointing news. The leaders of Hellquill, despite our arguments and promises of peace and autonomy, have decided against our proposal of peaceful unification. This ignited a new argument between the members of our government. Some of them still believe in diplomatic resolution and thus think that we should accept this diplomatic defeat. Most, however, think that Hellquill must become part of our state, now."
+
+Option A: "We must respect their decision."
+  - add_political_power = -50
+  - add_stability = 0.05
+
+Option B: "To Tartarus with it! War it is!"
+  - add_political_power = 50
+  - add_political_power = -100
+  - add_war_support = 0.05
+  - create_wargoal

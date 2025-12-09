@@ -1,0 +1,45 @@
+================================================================================
+DECISION: LSP_death_timer
+================================================================================
+Name: "The End Draws Near"
+
+One-time decision
+
+Triggered Events:
+  - lsp.36
+  - lsp.3
+  - lsp.4
+
+--------------------------------------------------------------------------------
+EVENT: lsp.36
+--------------------------------------------------------------------------------
+Title: "The Bell Tolls For Thee"
+Description (variant 1): "The final hour has come. Even after three years of preparation for the inevitable... Rokenhar still never thought it'd come so soon. \n [Root.friendsAtDeathbed] \n There's a knock on the door. \n [Root.heirAtDeathbed] \n [Root.funeralProperMil] \n [Root.funeralProperOtherPoliticians] \n [Root.funeralProperEcon]"
+Description (variant 2): "An unassuming advisor for most of her life, Sugarquill came into the confidence of Mayor Rokenhar after she played a key role in ensuring that the city survived the radical forces that sought to destroy it. Indeed, many suspected that she was the true genius behind the near-miraculous salvation of the City. Now that the venerable Mayor has passed from this world, Sugarquill rules the city that she helped to save. No matter what happens, she will not allow all that they fought so hard for to die."
+
+Option A: "Sic Transit Gloria Mundi"
+  - add_political_power = 50
+  - add_political_power = -100
+  - add_stability = 0.05
+  - add_stability = -0.1
+  - set_country_flag = LSP_rokenhar_dead
+  - triggers: lsp.3
+
+--------------------------------------------------------------------------------
+EVENT: lsp.3 [triggered by lsp.3]
+--------------------------------------------------------------------------------
+Title: "Equestria Annexes Us"
+Description: ""Then it is settled," Liberty Skye's -- the most adamant of the reunionists -- words echo throughout the cobbled-together parliament hall. "Glad this whole dreadful business is over. The fence will be torn down first thing tomorrow and, with any luck, this entire mess will be forgotten once Equestria gets involved." \n\n Starry Plough grinds his jaw, seething with rage in his seat. Across the room, Pine Chest of the PCA smashes his hoof against the desk and demands the votes be recounted. The pro-monarchists sigh collectively, though ever-politely. And, above all, Mayor Rokenhar looks over the proceedings, as the unionists once again count the votes after Pine Chest's demands, probably for the third time tonight. \n\n "It's settled, as we said. The majority of parliament has agreed to unite with the Kingdom of Equestria, and that's that. No, we will not count again, Pine Chest." Liberty declares finally. \n\n With plenty of sighs and harrumphs, parliament hall slowly empties. Of course, those who failed to seize control now will not give up - the Mayor can see red-dressed communists running into the nearby alleys to plot and scheme, and can hear Pine Chest's ramblings to his ponies about a "righteous coup" even from inside his guarded car. But, on his way to the town hall, he can see something else as well. \n\n Equestrian police officers, already having been permitted on the streets of his city, arresting, policing, reorganizing and undoing all of his efforts for a free Las Pegasus. Rokenhar couldn't think of a way out of this one. Finally, his situation caught up to him - and it was over for good, now."
+
+Option A: "Load/Restart/Exit"
+  - annex_country
+  - triggers: lsp.4
+
+--------------------------------------------------------------------------------
+EVENT: lsp.4 [triggered by lsp.3]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Returns to the Fold"
+Description: "At around midday, a telegram arrived from the "government of Las Pegasus", eloquently detailing that there would be no more "government of Las Pegasus". As shocking as the news were to Equestrian officials, the document, written by Liberty Skye --the leader of a pro-Equestrian faction in their chaotic bureaucracy-- explained that in the wake of free and fair elections, the independent city voted to reunite with us. The border fences will be torn down first thing tomorrow morning and, with any luck, things will return to normal."
+
+Option A: "That was all rather anticlimactic... well, so long as the troops don't get distracted by the casinos."
+

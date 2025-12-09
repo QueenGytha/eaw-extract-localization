@@ -1,0 +1,65 @@
+================================================================================
+DECISION: BRZ_council_timeout_mission
+================================================================================
+Name: "Ongoing Powerstruggle"
+Description: "The factions in the Bronzehill Council are competing for influence."
+
+
+Triggered Events:
+  - bronzehill_council.2
+  - bronzehill_news.1
+  - bronzehill_council.3
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.2
+--------------------------------------------------------------------------------
+Title: "The Vote for a Chancellor"
+Description: "Over time, the pressure on the Bronzehill Council grew and grew. As nothing seemed to move forward, Count Ignatius had already tinkered on the idea of disbanding the council and throwing his support behind the regent in Griffenheim. However, now the Council gathered together and finally ended the deadlock. The chair of the council, Crown Prince Barnaby, announced a vote on who should be recommended to Count Ignatius to serve as "Chancellor" of the nation, a new position that would serve as head of government. This chancellor would then likely get to implement their vision for Bronzehill – if the loosing factions would let it happen. After the votes were counted, the winner was announced:"
+
+Option A: "Winston Copperhill"
+  - add_ideas = BRZ_unruly_nobility
+  - add_ideas = BRZ_disloyal_army
+  - Grants Idea: "Disloyal Army"
+  - Grants Idea: "Unruly Nobility"
+
+Option B: "Rufus Loudbark"
+  - add_ideas = BRZ_unruly_nobility
+  - Grants Idea: "Socialist Agitation"
+  - Grants Idea: "Unruly Nobility"
+
+Option C: "Rosey Softfur"
+  - add_ideas = BRZ_hostile_ignatius
+  - add_ideas = BRZ_unruly_nobility
+  - add_ideas = BRZ_disloyal_army
+  - remove_ideas = BRZ_the_socialist_laws
+  - Grants Idea: "Disloyal Army"
+  - Grants Idea: "Hostile Ignatius"
+  - Grants Idea: "Unruly Nobility"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_news.1 [triggered by bronzehill_council.2]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Breaks with Griffenheim"
+Description: "[This.GetNewspaperHeader]In a shocking move, Bronzehill has refused to back either claimants to the regency of the Griffonian Empire. [BRZ.GetLeader] has announced this morning that while they remain loyal to the Emperor, they cannot sit by and watch him be fought over like a prize by greedy griffons who seek to only advance their own objectives and wealth. [BRZ.GetLeader] went so far as to suggest that Bronzehill should take the regency, claiming that the only beings who could truly rule the Empire justly in the name of the Emperor are those whose loyalty to the Emperor is unquestionable.\n\nGriffenheim and Strawberry have denounced the move as a great betrayal to the Empire."
+
+Option A: "We will save the Emperor!"
+
+Option B: "Their loyalty will be tested."
+
+Option C: "How do they think they are?"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.3
+--------------------------------------------------------------------------------
+Title: "Steelpaw's Coup"
+Description: "Barker Steelpaw finally made his move.\n\nThe Bronzehill Council had been in deadlock for months at this point, but others have not been as idle. Early in the morning, a well-organized attack on Bronzekreuz cut the city's communication lines. Simultaneously, subversive elements in the army derailed an early response plan, while all across the country the mining dogs formed militias to patrol the streets.\n\nWhether intentionally or not, the Bronzetail family was tipped off and had decided to spend their days in the summer residence near Bellen. While their estate was quickly assaulted and taken, the Count and his family had already fled into the woods.\n\nAt ten o'clock, a radio message from Steelpaw could be heard on all channels. "Dogs of Bronzehill! I am speaking to you from Bronzekreuz to tell you that our comrades from the SPB have taken over the government. While the reaction will try to dislodge this act of revolution, we will stand our ground and fight. And then, we will march on Griffenheim to free Grover from those who wish to harm him, so he may lead us to freedom like Grover II once did.""
+
+Option A: "Hail Steelpaw, our saviour!"
+  - add_ideas = BRZ_unruly_nobility
+  - add_ideas = BRZ_disloyal_army
+  - add_ideas = BRZ_unrest_in_academia
+  - remove_ideas = BRZ_the_socialist_laws
+  - Grants Idea: "Disloyal Army"
+  - Grants Idea: "Unrest in Academia"
+  - Grants Idea: "Unruly Nobility"
+

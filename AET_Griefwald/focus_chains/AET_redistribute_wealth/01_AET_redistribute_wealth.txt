@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: AET_redistribute_wealth
+================================================================================
+Name: "Wealth for the People!"
+Description: "Now that we have wiped out three governments the wealth of their slain tyrants lies unguarded. We should take it all and then distribute it to the people, for it ultimately belongs to them."
+
+Prerequisites: AET_expand_AVI AND AET_expand_POM AND AET_expand_FLO
+Cost: 5 days
+
+Effects:
+  - triggers: greifwald.19
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.19
+--------------------------------------------------------------------------------
+Title: "Sharing the Wealth"
+Description: "Due to our recent welfare programs and improvements of the economy in general, we have managed to significantly reduce the poverty of our people!"
+
+Option A: "Wonderful stuff."
+  - triggers: greifwald.19
+  - triggers: greifwald.20
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.20 [triggered by greifwald.19]
+--------------------------------------------------------------------------------
+Title: "Freedom from Poverty"
+Description: "Our economy and industry continue to improve, and at this rate we will soon completely eliminate poverty in Greifwald! Long life the Free Territory!"
+
+Option A: "We have proven that anarchism works!"
+  - add_political_power = 50

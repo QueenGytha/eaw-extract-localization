@@ -1,0 +1,448 @@
+================================================================================
+FOCUS: GRI_eagleclaw
+================================================================================
+Name: "The Duchess"
+Description: "Duchess Gabriela Eagleclaw of the Strawberry Duchy, the late Emperor's cousin, is the only suitable choice for a regent. Who knows better to lead the nation than its stalwart protectors of tradition? The Empire shall be restored and the nobility's reputation will be purified."
+
+Prerequisites: GRI_industrialist_support AND GRI_minor_nobles
+Cost: 5 days
+
+Effects:
+  - add_political_power = 50
+  - add_political_power = 50
+  - add_stability = 0.10
+  - add_stability = 0.10
+  - set_country_flag = is_in_personal_union
+  - triggers: imperial.23
+  - triggers: grover.1
+  - triggers: imperial.66
+  - triggers: grover.19
+
+--------------------------------------------------------------------------------
+EVENT: imperial.23
+--------------------------------------------------------------------------------
+Title: "The Archon's Defiance"
+Description: "After securing a victory for the nobility in the Regency Council and alienating both the eastern vassals and the three Archons, things were finally somewhat stabilising in the Imperial Capital. Until today, that is.
+
+During a regular meeting of the Council, Archons Eros and Proteus promptly denounced Duchess Gabriela and her allies as heathens and traitors, and later left the Capital. They were shortly afterwards joined by the Senator of Romau, Rector Magnificus of Yaledom and the Baron of Angriver. Several hours after these events they all formally declared their secession from the Empire. Soon news arrived from Oldwingburg as well, about the local Peasant Council refusing to recognize a noble as the Regent and formally declaring independence. Meanwhile Katerin remains ominously silent, and no one knows what is taking place in those dark marshes..."
+
+Option A: "Curse you, Archons and traitors!"
+  - add_political_power = -100
+  - triggers: strawberry.3
+  - triggers: bronzehill.10
+  - triggers: feat.22
+  - triggers: marschen.16
+  - triggers: romau.2
+  - triggers: yale.49
+  - triggers: angriver.21
+  - triggers: katerin.17
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.3 [triggered by imperial.23]
+--------------------------------------------------------------------------------
+Title: "The Duchess Stays in the South!"
+Description: "When the news arrived in Readewetter it would be wrong to say that people were surprised. Rather, a kind of weary resignation settled in as the court was informed that Duchess Gabriela would, for the foreseeable future, remain in Griffenheim as regent for the only four year old crown prince.
+
+While few were so audacious to actually criticize the Duchess for her choice, the fact that they were only becoming more and more distant from their respected liege was hard to miss. One noblegriff was heard muttering that he guessed they should be happy they had not received the news vis the rumor mill, and even less bitter voices wondered if they were meant to just do nothing until she deigned to return.
+
+Whatever the duchy's personal feelings on the matter are, however, it must now come together to deal with this situation. Without someone on the throne, the apparatus of state is nigh paralyzed, and a solution must be found posthaste."
+
+Option A: "Has she utterly forgotten us?"
+
+[EVENT bronzehill.10 - not found in index]
+
+--------------------------------------------------------------------------------
+EVENT: feat.22 [triggered by strawberry.3]
+--------------------------------------------------------------------------------
+Title: "The Regency Debate"
+Description (variant 1): "The death of Emperor Grover has left the entire empire in turmoil. His heir is too young to rule alone and Griffenheim turned into a political showdown between two parties - those that supported Duchess Eagleclaw as regent and those that supported Archon Eros. Many griffons in Feathisia, along with the Duke himself, backed Duchess Eagleclaw and her more moderate policies. Now that the Duchess has rightfully taken control of the Imperial government, some lords have severed their vassalage and tensions are brewing. The Archons' defiance has enflamed political debate on where the country should head now."
+Description (variant 2): "The death of Emperor Grover has left the entire empire in turmoil. His heir is too young to rule alone and Griffenheim turned into a political showdown between two parties - those that supported Duchess Eagleclaw as regent and those that supported Archon Eros. Many griffons in Feathisia, along with the Duke himself, backed Duchess Eagleclaw and her more moderate policies. Now that the Archon has seized control of the Imperial government, Feathisia has severed their vassalage. The formal declaration of independence has enflamed political debate on where the country should head now."
+
+Option A: "A worrisome development..."
+  - add_political_power = -25
+  - triggers: feat.23
+
+Option B: "You will not get away with this, Archons!"
+  - add_political_power = -25
+  - triggers: feat.23
+
+--------------------------------------------------------------------------------
+EVENT: feat.23 [triggered by feat.22]
+--------------------------------------------------------------------------------
+Title: "The Coalition Breaks!"
+Description: "The economic crisis and the events in Griffenheim have eroded all sense of unity among the normally so stable coalition that governs Feathisia. The Liberaal Democratische Partij announced today that their differences with the FHP are irreconcilable. The LDP ministers have offered their resignation to Duke Gerlach, while the FHP remains in a minority government for the time being."
+
+Option A: "The Opposition must see reason!"
+  - add_political_power = -75
+  - add_stability = -0.10
+  - Grants Idea: "Governmental Crisis"
+    Description: "The so called Regency Debate has managed to tear any semblance of order in the Feathisian Parliament to pieces. As long standing grudges, dissatisfaction with the ruling coalition's policies and general dissatisfaction with the government have all finally reached a boiling point. The PvdA has lashed out against the poverty of the working class and while Gerben Kogchel, the leader, is somewhat reasonable, inflammatory comments by Stappenbeld, his communist ally and the Rozenkamp brothers, who are more millitant socialists have enflamed the left. The rightwing has seen the rise of ultranationalist Heeren along with the nationalist leader, Moldernik."
+  - triggers: feat.24
+
+--------------------------------------------------------------------------------
+EVENT: feat.24 [triggered by feat.23]
+--------------------------------------------------------------------------------
+Title: "The Vote of No Confidence"
+Description: "After a heated debate in the Feathisian Parliament, where the opposition viciously debated the FHP government, the pragmatism and gentleness of Feathisian politics seems all but gone. The PvdA and FNV fraction leaders shouted accusations at the prime minister, while the LDP also attacked them. At the end of the debate, which lasted until well after midnight, the opposition announced a vote of no confidence.\n\nWhen Feathisia woke up next day, the country learned that the government had been voted out, signalling the continuation of a turbulent time for the Grand Duchy. "
+
+Option A: "Back to the drawing board then..."
+  - add_political_power = -75
+  - add_stability = -0.20
+  - set_country_flag = FEA_new_government_formation
+  - triggers: feat.25
+
+--------------------------------------------------------------------------------
+EVENT: feat.25 [triggered by feat.24]
+--------------------------------------------------------------------------------
+Title: "Prime Minister Talonsley's Criticism"
+Description: "Talonsley, head of the LDP and prime minister in the LDP-FHP coalition has criticised the Grand Duke himself for the recent interventionism, accusing his friend of not thinking this through, while the liberal said he had warned against intervening too much in the economy. That the prime minister was so outspoken has shocked Feathisia and many wonder if this wound can be healed."
+
+Option A: "Et tu?"
+  - add_political_power = -25
+  - Grants Idea: "Duke Gerlach the Silent"
+    Description: "Grand Duke Gerlach IV Weijermars is known far and wide as one of the most reasonable leaders in Griffonia. The Duke, who earned his nickname 'The Silent' for his patience and calm, transformed his fief into the very first proper Constitutional Monarchy in Griffonia. The people of Feathisia love their Grand Duke and as long as he keeps listening to the concerns of his Griffons, this is unlikely to change"
+
+--------------------------------------------------------------------------------
+EVENT: marschen.16 [triggered by feat.25]
+--------------------------------------------------------------------------------
+Title: "News From the Capital"
+Description: "The uncertain situation in Griffenheim seems to have finally ended and the underaged Emperor has a regent to rule in his stead. The regent in question is Duchess Gabriela Eagleclaw, the aristocratic ruler of Strawberry who aims to keep the nobility in power while opposing the populist Archons. However, as a traditionalist she might allow us to keep our independence and liberty if we remain loyal to her and the Emperor.
+
+She might not.
+
+Now her rival, Archon Eros, gathered allies and rallied the populace against her, and all of Herzland worried about an uncertain future.
+
+An emergency meeting of the council was held soon after the news arrived. The arguments lasted for hours, with council members getting exhausted in the end. Ultimately, it was for naught as no agreement was made on what should be done about the situation, leaving all factions frustrated. After several more days the council finally decided that it might be wise to deny the legitimacy of the Duchess' regency and hold a referendum about declaring independence.
+
+Erebus, Dietrich, Archibald and Wingbert, tired of the squabbling, marched out of the Temple of Boreas without saying a single word, newfound determination in their eyes. They all seemed to have realized that the democracy of Greifenmarschen is unable to cope with the crisis. How they plan to resolve this issue is anybody's guess."
+
+Option A: "Perhaps it's time for some change..."
+  - set_country_flag = PYT_dictatorship
+
+--------------------------------------------------------------------------------
+EVENT: romau.2 [triggered by marschen.16]
+--------------------------------------------------------------------------------
+Title: "The Proclamation of the Regent"
+Description: "After a heated Debate in the Imperial Regency Council, the leaders of the southern imperial States have declared their formal secession and independence from the Empire. The Imperial Regent, held back by the squabbling aristocracy, decided not to act on this move. We are now under pressure from Archon Erion XII to push through, as well and declare our independence. Due to his large influence in our politics and society, resisting his demand would be to no avail..."
+
+Option A: "We walk a lonely road, for now."
+  - add_political_power = -250
+  - add_stability = -0.35
+  - set_country_flag = ROU_chaos_in_the_streets
+  - Grants Idea: "Political Violence"
+    Description: "With the proclamation of the new Imperial Regent the entire city is rioting!"
+
+--------------------------------------------------------------------------------
+EVENT: yale.49 [triggered by romau.2]
+--------------------------------------------------------------------------------
+Title: "A Regent has been chosen"
+Description (variant 1): "After months of squabbling, the factions in Griffenheim have finally chosen a regent. Duchess Gabriela Eagleclaw, cousin of the late Emperor, has come out on top and now has a firm control over Griffenheim and presumably her already wealthy estate as well. The council was forced to react and pick a side, as rumour had it that Archon Eros would not let his defeat slide so easily.\nIn Yale, all the rectors were present for an emergency gathering. As Mikusian expected, Gamia and Bruma were two birds of a feather and demanded that Yale would secede from the Empire, as Eros was the legitimate regent for young Grover VI. Cyrusval, demanded secession as well, naming a long list of alleged imperialist crimes the Empire had committed. This left the four central universities; Yale, Middenheim, Greengate and Greenback. The rectors of Middenheim and Greengate, who were not much for politics, were willing to stick with the Duchess, which was Mikusian's preferred option. Greenback, however, voted with the radicals. The university refused to be part of what they named "the spending of lives in useless conflicts."\nThis left Mikusian with no choice but to travel to Griffenheim to announce Yale's formal secession from the Empire. He hoped duchess Eagleclaw would swallow her pride and let the Rectorate be, but he feared that the country had to prepare for the worst."
+Description (variant 2): "After months of squabbling, the factions in Griffenheim have finally chosen a regent. Archon Eros VII, the highest priest in the Hierarchy of Boreas, has come out on top and now has a firm control over Griffenheim as well as the clergy. The council was forced to react and pick a side, as rumour had it that Duchess Gabriela Eagleclaw would not let her defeat slide so easily.\nIn Yale, all the rectors were present for an emergency gathering. As Mikusian expected, Gamia and Bruma were two birds of a feather and pleaded for Yale to support the Empire, denouncing Eagleclaw as a heathen noble. Cyrusval, demanded secession, however, naming a long list of alleged imperialist crimes the Empire had committed. Greenback also supported secession as they hoped to steer Yale away from any conflict. This left the other central universities; Yale, Middenheim and Greengate. Although Mikusian shared Greengate and Middenheim's loathing for religious authority, the three universities decided that the Archonate, now that it was in control of Griffenheim, was more likely to come out on top. Thus, those three decided to stick with the Empire, meaning a majority of rectors chose for loyalty to Griffenheim.\nMikusian sent a letter to Griffenheim the same day to announce to Eros that the Yale Rectorate fully intended on keeping the current arrangement it had with Griffenheim. He hoped the Archons would limit their ambitions and let the Rectorate be, but he feared that the country had to prepare for the worst, even though they tried to stay loyal."
+
+Option A: "We should prepare for the worst."
+  - set_country_flag = YAL_regent_chosen
+
+Option B: "Let's hope we can trust the Archon."
+  - add_political_power = 50
+  - set_country_flag = YAL_regent_chosen
+
+--------------------------------------------------------------------------------
+EVENT: angriver.21 [triggered by yale.49]
+--------------------------------------------------------------------------------
+Title: "Daggers in the Dark"
+Description: "Dark figures move in the night, their targets resting after a long and hard day of work. Their aim is to wrest control of Angriver away from the Baron and deliver it to the Republicans on the silver platter. The first attacks soon commence, with makeshift bombs going off in the barracks of the army, and militias moving to secure key government institutions. The fighting starts soon after. The garrison is bloodied, but they are better equipped and trained than the republican militia. The streets are consumed with a steel storm of gunfire, punctuated by large explosions rolling in the distance. As the Republicans move to attack the headquarters of the militia, the garrison moves to defend it. The fate of Angriver now rests on a knife-edge, and any faction could walk away victorious this night."
+
+Option A: "The Traitors are beaten back."
+  - add_political_power = 50
+  - add_stability = 0.03
+  - set_country_flag = ANG_the_barons_country
+
+Option B: "The Traitors wrest control of the Barony!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: angriver.22
+
+--------------------------------------------------------------------------------
+EVENT: angriver.22 [triggered by angriver.21]
+--------------------------------------------------------------------------------
+Title: "The Großmarschall's Last Stand"
+Description: "The traitors now control the Barony, their victory seemingly secure. But the location of the Großmarschall remains unknown to them, and they would surely panic if they knew where he was. Großmarschall Othmar Stoiber sits in the command seat of a tank, one of the few present in Angriver, and rides through the streets of Griffing with his personal guard and whatever other loyalist remnants he could gather in tow. Their destination is the headquarters of the Republicans, containing their officers and leaders. The complex itself is built like a fort and is well defended. \n\nThe Großmarschall intends to wipe out the leadership of the traitors with a single decapitation strike, aiming to inspire the crestfallen loyalists in the same act. As his forces reach the entrance to the Republican headquarters, the militia readies to attack his forces. The Großmarschall draws a sword and steps out of his tank. He intends to charge the headquarters of the traitors head-on with his griffons, their chances of success are slim. Whatever fate is ahead of him, the Großmarschall will meet it head-on."
+
+Option A: "He is defeated as expected."
+  - triggers: angriver.23
+
+Option B: "The Marshal defeats the Revolutionaries!"
+  - triggers: angriver.24
+
+--------------------------------------------------------------------------------
+EVENT: angriver.23 [triggered by angriver.22]
+--------------------------------------------------------------------------------
+Title: "A Bright Future"
+Description (variant 1): "With the final remnants of the old regime finally vanquished, Angriver has been delivered firmly into the claws of the rebels. But the ultimate fate of Angriver has yet to be decided, as the rebels who overthrew the old government are far from united. The revolution was broadly carried out by two factions. These two factions now wage an invisible war of influence, both sides seeking to take absolute control of the revolutionary forces, while sideling the desires of the other faction.\n\nFirstly, there is the National Republican Party lead by Gerhard Bluhm. The NRP is the local branch of the leading party of the Griffonian Republic and is comprised of a broad coalition of various democratic ideologies. The National Republican party advocates for a free and democratic society, with the various parties that make up the faction intending to run for office once elections are in place.\n\nThen, there are the Anarchists lead by Willie Scherler. The Anarchists have been waging a guerrilla war against the government for decades, and their forces comprise a large amount of the revolutionary militias. They intend to turn Angriver into an Anarchist paradise, one that is ready to defend itself at any cost.\n\nAs the shadow war rages on, no griffon could say with absolute clarity which faction would triumph. Once again the fate of Angriver rests on the whims of fate."
+Description (variant 2): "§YBorn§!: 29th of April, 957 in Romau\n\n§YBiography§!: Willie Scherler was once a professor of sociology at Cyrusval university in Yale. Passionate about his field and a staunch anarcho-syndicalist, he was popular with his students and became well-known for giving lively and rousing lectures. Ironically for an academic, he preferred actions over ideas and grew restless at his post. He came to resent his peers at the university for being armchair revolutionaries, and burned with a desire to take the future into his own claws.\n\nOne day he resigned from his position and left for Angriver to put his theories into practice. Filling a vacuum in leadership, he quickly became a rallying point for the disorganised socialist groups in Angriver, and in time came to lead all of them. It was under his direction that the Free State Army became reorganised into a trained and formidable guerrilla force.\n\nScherler has a forceful yet compassionate personality and is a natural leader, inspiring intense loyalty in his followers. He is a devout believer in the Gods, although he disdains the rigid structure and dogma of established temples, which he views as distorting and misrepresenting the true messages of the Gods for their own gain.\n\n§YPortrait By§!: Scroup"
+Description (variant 3): "§YBorn§!: 7th of July, 972 in Griffing\n\n§YBiography§!: Next to nothing is known about the formative years of Hera Eichberg. Although an ever-present figure in Angriver's social circles, she gained a reputation for being a cipher and rarely let slip any details about her personal life. Her apparent introversion and bizarre mannerisms left many observers baffled at her initial rise to political prominence, but at this point none still doubt her efficacy.\n\n§YPortrait By§!: Printik"
+Description (variant 4): "§YBorn§!: 31st of October, 946 outside Gerashofen\n\n§YBiography§!: Gerhard Bluhm was born in a small town in rural Angriver, the son of poor farmers. His humble upbringing did nothing to stunt his ambition, which led him to join the Imperial Army in the hope of gaining glory, but his hopes were dashed and he found himself disgruntled with the Empire's rigid and outdated military doctrine. When Kemerskai launched his Republican Revolution in 978 Bluhm was an enthusiastic supporter, believing the Empire was in need of drastic reform to thrive in a changing world.\n\nAfter the Revolution failed, Bluhm declined to follow his fellow Republicans in the Long March North. He instead returned to Angriver to form a resistance, beginning what would become a decades-long fight to free his homeland. With limited resources and a rag-tag force, Bluhm was a constant thorn in the side of the Barony. Unwavering resolve and courage are traits that Bluhm's soldiers always attributed to him during this period.\n\n§YPortrait By§!: cadillacdynamite"
+
+Option A: "Willie Scherler and his Anarchists shall free Griffonia!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_anarcho_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "Gerhard Bluhm and the National Republican Party create a provisional government!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_democratic_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: angriver.24 [triggered by angriver.23]
+--------------------------------------------------------------------------------
+Title: "The Marshal-Regent"
+Description: "Republican blood paints the streets, the disruption to Angriver has been dealt with and the Marshall stands at the top of it all. No longer will Angriver be stuck in the past, stuck in the ways of old while other nations modernise underneath our beaks. The Marshall promises peace, prosperity, happiness. \n\nThings never before given to the peasant people of Angriver, a shining new hope that comes with a new dawn. There are those that doubt the Marshall, but most, most are happy that there will finally be change within this rotting nation. \n\nAll hail the great Marshall! May his wisdom be infinite and his reign be blessed!"
+
+Option A: "Glory to Angriver!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = ANG_marshal_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: katerin.17 [triggered by angriver.24]
+--------------------------------------------------------------------------------
+Title: "The Empire Dissolves"
+Description (variant 1): "The news out of Griffenheim was yet another blow to the reeling principality. The power struggle in the capital had ended and [GRI.GetLeader] was now the head of the regency council. This has apparently caused an uproar, with half of the vassals seceding from the Empire. Imperial authority was slowly falling apart, and whether Katerin liked it or not, it had quickly become clear to the Katerintreue council that they could no longer rely on the Empire. The nobles quickly drafted a formal document announcing their secession and declaring the independence of Katerin. The ex-Prelate was ambivalent, caring little about the event, but the knights were deeply upset. They had served the Empire loyally for centuries, and such a declaration of independence was little more than an act of treason in their eyes. Yet even they had to admit that the Empire was now weaker than it had ever been."
+Description (variant 2): "The news out of Griffenheim was yet another blow to the reeling principality. The power struggle in the capital had ended and [GRI.GetLeader] was now the head of the regency council. This has apparently caused an uproar, with half of the vassals seceding from the Empire. Imperial authority was slowly falling apart, and whether Katerin liked it or not, it had quickly become clear to the Katerintreue council that they could no longer rely on the Empire. In silent discussion, the issue of telling Princess Diellza was soon raised. Her authority was still absolute, after all, and a servant soon headed for the princess' quarters to inform her.
+
+Ten minutes later, as the servant's body was hanging from the gallows outside the palace for the crime of displeasing the princess, the news was already spreading among the people as well, leaving the already suffering people to fall even deeper into despair. Those few who had hoped that some day, at some point, the Emperor could have intervened against their mad ruler were forced to face the bleak truth.
+
+No one was coming to save them now."
+
+Option A: "Katerin is lost within the storm of the new age."
+  - add_political_power = -20
+  - add_manpower = -1
+
+--------------------------------------------------------------------------------
+EVENT: grover.1
+--------------------------------------------------------------------------------
+Title: "Meeting The Emperor"
+Description: ""Grover, my child, could you please come out from your room?", the newly minted regent of the Empire, Gabriela Eagleclaw pleaded once again to the closed door. It was a grand success of politics to have come this far, for sure, and the look on Eros' face was priceless, but Gabriela now had a more personal conundrum to deal with. The young Emperor must be protected from things he could not truly understand yet.
+
+"Where is d-daddy? I want my daddy back!", the young Grover sobbed in his chambers. Gabriela could have easily gotten the door opened, but she didn't want to force the poor chick. She had to be motherly, especially to a griffon who had never had a mother. "Grover, I will explain everything if you allow me to come inside. I promise it will be better.", she spoke calmly and slowly.
+
+The little scheme was a success, and the doorway slowly opened. Gabriela did not have a moment to observe the insides before she was pounced on by her weeping nephew. Quickly, she embraced Grover and placed a claw on his head, comforting as best as she knew. "Mo- A-auntie Gaby? Why can't daddy come back? He was okay some time ago..."
+
+Nogriff relished the experience of death, Gabriela thought inwardly. "My dear nephew... Your father was strong, and wise, but... he is in a better place now. Which means you are the Emperor now. And I will be your regent."
+"Re-ject? What is that?"
+"It means I will be handling your more difficult duties until you grow up, and become a proper adult. Your father would have wanted this. He was a very dear friend to me, too."
+"Okay... but I still miss daddy."
+"We all do, but we cannot spend all day crying. There is much work left to be done. Would you like to come with me to the throne room?"
+The little Emperor's eyes brightened at the mention of the throne room. Gabriela knew he was very fond of the rich decorations.
+"A-alright. I think I am ready to go now."
+"Very good, my child. Make yourself presentable and we'll get going.""
+
+Option A: "You're in safe claws now, little Grover."
+  - triggers: grover.2
+
+--------------------------------------------------------------------------------
+EVENT: grover.2 [triggered by grover.1]
+--------------------------------------------------------------------------------
+Title: "The Emperor's Education"
+Description: "Gabriela patiently stood in the hallway in front of the dressing room, waiting for her nephew and future Emperor to emerge. Already the time has come for young Grover to begin his studies. He was slightly forlorn about losing his free time, but accepted with surprising maturity the responsibilities he would be subjected towards. Gabriela felt very attached to Grover, and felt disappointed in herself that she did not yet have children of her own. If they were precocious and adorable like her nephew, she'd find a husband immediately! Unfortunately, very few could meet her expectations. Before she could continue her train of thought, the door opened and Grover stepped out.
+
+"Ah, your majesty. You look quite satisfactory in your uniform.", Gabriela complimented, hoping to reduce the nervousness she knew Grover felt.
+"It's rather uncomfortable, auntie. Do I have to wear it?", Grover pleaded and stretched the collar of his shirt.
+"Clothes make the griffon, dear nephew. I assure you that in good time, you'll get used to them very much. Now, have you taken all the materials I told you to prepare?"
+"Yes, auntie. I am ready.", he retorted meekly.
+"Very good, my child. Now then, you should know that I have brought the finest tutors from Readewetter to teach you everything you'll need to know, such as history, arts, etiquette, rulership, economics, faith and more. Of course, you'll be given a proper pace so you don't feel burdened, but make no mistake, your studies are very important.", Gabriela finished her speech.
+"I know, aunt Gaby. But... won't you teach me too?", the young Emperor implored.
+
+Those small words struck Gabriela's heart more than she wanted to admit. If it were possible, she would educate her nephew by herself, but lately all sorts of distractions and responsibilities cut into the already small amount of time she could spare for Grover. He was, of course, quite capable being on his own, but no child should bear the weight of absent parents.
+"I... When my schedule is free, I will make time for you, my child. I promise." She spoke earnestly, hugging her nephew. He didn't respond after that, taking his time to appreciate Gabriela's motherly embrace.
+"Alright, dear nephew. We don't want you to be late for your first class, yes?"
+"No, auntie. I will go now.", and with that, the future Emperor departed in the opposite direction. Gabriela continued standing for a while, smiling at the increasingly smaller figure of her nephew. He shall make us all proud, she knew this."
+
+Option A: "His potential is limitless."
+  - triggers: grover.17
+  - triggers: grover.3
+
+--------------------------------------------------------------------------------
+EVENT: grover.17 [triggered by grover.2]
+--------------------------------------------------------------------------------
+Title: "The Roaring Tiger"
+Description: "The preparations for the young Emperor's birthday have been going on for several months. Caterers have been researching the Emperor's palate for hours on end in an attempt to discover the perfect menu for the event and the greatest interior designers available have been designing the venue for the event. The tide of gifts for the young ruler has been almost overflowing, with many nobles using this event as a chance to curry favor with the Emperor.\n\nBut it seems that among the flood of gifts, the Emperor's favorite comes directly from the embassy of the changeling lands. While this would normally not be a problem, as establishing strong ties with foreign allies is an important part of being Emperor, the gift itself was highly... unusual.\n\nWhile an exotic pet or expensive treasures might have been anticipated as gifts, what was not expected was a fully functioning Panzerkampfwagen VI Tiger, decorated in the imperial colors. While this unorthodox gift was not a problem in itself, it seems that somebody forgot to secure the keys to the tank. The Emperor soon showed up, dragging the top tank aces of the Empire with him, and demanded that he be put into the driver's seat.\n\nWhat followed was an impromptu crash course on tank command, as the Emperor set out into the countryside along with his crew, only returning after a massive griffonhunt had been started. On a positive note, it seems that the young Emperor showed skill as a tank commander, and has displayed interest in increasing funding to the Imperial Committee for Armored Research and Development, demanding another tank for his next birthday."
+
+Option A: "Hopefully, he will be better next year..."
+  - add_stability = -0.01
+  - add_manpower = -3
+
+--------------------------------------------------------------------------------
+EVENT: grover.3 [triggered by grover.17]
+--------------------------------------------------------------------------------
+Title: "Mischief Of Youth"
+Description: "Gabriela was delighted to have a private dinner with her dear nephew. Responsibilities and stress have only piled up, and she was aching for these little moments of respite. Had she known that ruling a vast state, much larger than her fiefdom, entailed this much paperwork, perhaps she'd consider giving Eros a chance. Of course, none of that would happen, and the peers' rights will be secured. Taking a careful bite of the Macawian watermelon slice, she turned her attention to the young Emperor, who seemed a little distraught.
+"My child, how are your studies? Are you progressing well?"
+"Uhh, yes, auntie. Everything is fine.", Grover responded rather unconvincingly, fiddling with his dessert. Gabriela might not have children of her own, but she could tell when someone was being evasive. Still, he was young and could be excused, but such habits must be excised before they would become troublesome.
+"Your grace, you remember our talk we had about falsehoods?"
+"I, I... yes, auntie. I remember. It's just that... I don't want to disappoint you.", he spoke in a low, embarrassed tone. "M-Mister Longbeak has caught me sleeping at his class. I can explain."
+
+Gabriela did not expect such a thing. At worst, she'd consider that her nephew was pulling pranks, but this seemed rather innocuous. "Nephew dearest, are you having troubles sleeping? I hope you're not having nightmares again."
+"No, auntie. Last week, when I was at the Palace Library, I borrowed a copy of "Bygone Griffons of Greatness". It was so interesting, I could read it all night!", he cowered a little when he saw his aunt's disapproving gaze, "Not that I did that or anything... but the lives of the past Emperors are so fascinating, I wondered how could I be as great like my ancestors. And to be honest, mister Longbeak's class is rather boring.", Grover finished quietly while swallowing the last piece of his Aquileian chocolate éclair.
+
+Gabriela pondered for a while on this knowledge. While sleeping during class was certainly a bad habit, the fact that the young Emperor showed such interest in history suggested a certain cleverness that his friends didn't share. Thus she made her decision.
+"Grover, you will not be disciplined. However, you will make up for what you missed, on your new class." He stared in confusion. "I think that you're ready to begin studying history. Mister Longbeak's services will not be required anymore for the time being, but I don't want to hear again that you're being tardy, alright?"
+"I-Yes, auntie! I won't let you down!""
+
+Option A: "There's no wrong in admitting."
+  - triggers: grover.4
+
+--------------------------------------------------------------------------------
+EVENT: grover.4 [triggered by grover.3]
+--------------------------------------------------------------------------------
+Title: "A Cause For Celebration"
+Description: "Grover had a keen feeling something was amiss today. There was nogriff to greet him after he exited his chambers, and the guards were missing, as well. He checked neighbouring rooms for any occupants, to no avail. For a moment he thought that when he wished for everygriff to disappear, it came true, but ultimately dismissed it as ridiculous. Passing next to the deserted Imperial Throne room, Grover went for the banquet hall. Surely, there would be at least something to eat if nogriff is around? Pushing the wide double doors outward, he did not expect what happened afterward.
+
+"HAPPY BIRTHDAY, GROVER!"
+
+The young Emperor went slack jawed at the spectacle. There was auntie Gabriela, many of his teachers, and even the palace servants! Many of them held wrapped presents in the claws, with smiles on their faces. He couldn't remember the last time he received so many congratulations! Rushing to hug his aunt, he beamed at her: "Aunt Gaby! What is this all about?", he asked in astonishment.
+"It is your tenth birthday, my dear nephew.", she retorted, stepping aside to show a mouthwatering chocolate cake with many strawberries from Strawberry Duchy, and ten candles waiting to be extinguished. "We've all gathered here to wish you the very best, and celebrate in style this momentous occasion. Now, go ahead and make a wish.", nudging him towards the table.
+Of course! How could Grover forget about his birthday? Thus he went forward, and blew the candles out. His wish would have to wait, for a more opportune time. Afterward, he spent many hours mingling with other griffons, who waited in a line just to give the Emperor a token gift and best wishes. The row of griffons seemingly never ended, as more and more arrived with each hour, important figures in the Empire, as well as his friends.
+Finally, once everygriff has left the banquet hall, Grover could have a seat and enjoy a slice of the exquisite cake with his only close family member.
+"I didn't think there would be so many guests, auntie. Am I really that important?"
+"Of course you are, my child. As the future Emperor of us all, many will seek to court your favour. It is up to you to determine whose pledges are genuine, and whom are merely plotting to use you for their ends. You'll learn in time, however."
+Grover knew that being an Emperor wouldn't be simple, but there was still so much to master. Still, he felt confident that he could make it. He was given everything he needed, and his aunt made sure nogriff could harm him.
+"I will be the best Emperor there was, auntie. I won't let you down.""
+
+Option A: "Happy birthday, Grover."
+  - triggers: grover.5
+
+--------------------------------------------------------------------------------
+EVENT: grover.5 [triggered by grover.4]
+--------------------------------------------------------------------------------
+Title: "Spoils Of War"
+Description: "Gabriela was pleased to hear of the newest Imperial conquest. Another upstart, insolent pretender crushed, another territory returned to the rightful Imperial rule. Now the bureaucrats would move in to administer the region as the garrison kept order, but the matter remained of knights who were taken as prisoners of war. Traditionally, their fate would be determined by the Emperor, but with the current circumstances, young Grover would simply read a previously written decision. Everything would be simple and proper.
+
+The Imperial Throne Room saw a bustle of activity, as the prisoners were brought in before the Emperor, awaiting their fate. Gabriela had to admit, her nephew may have only begun growing up, but already he seemed like a true ideal of a ruler. The captives didn't seem to be too enthusiastic as Grover recited a speech written by his aunt, and looked desperate enough to try to escape, if it weren't for the numerous guards. Soon, their sentences would be rendered, and Maar would decide their punishment in the afterlife.
+
+"...by the powers of Boreas, Eyr and Arcturius, I, the august Emperor Grover, declare you to be conscripted for Our service, and should your loyalties stand true, your holdings shall be returned and preserved for ages to come."
+
+Gabriela blinked in confusion, as her train of thoughts derailed. This wasn't how she instructed her nephew! Even the knights seemed rather surprised as they issued their pledges, soon after taken away by the Palace Guards. She had to speak with Grover, but carefully. Surely, he had a good reason for acting on his own, as Gabriela approached the throne.
+"Your majesty, why have you commanded them to your service? You know their fidelity is suspect, and could rebel as soon as they are left to their own machinations." The young Emperor set aside the heavy crown before responding: "We cannot always be heavy clawed on our subjects, auntie. They have done wrong, yes, but I believe they can be redeemed. We'll keep an eye on them, but if we show that we can be merciful, perhaps others will see fit to submit instead of fighting. Nogriffon has to die."
+
+Gabriela was astounded by this mature outlook. Certainly, she wasn't happy sending soldiers to their deaths, nor introducing rationing among the citizens, but they had a duty to help restore the Empire proper. Just as she remembered in her young days.
+"Your wisdom is notable, my dear nephew. I can only hope that we can avoid unnecessary bloodshed.""
+
+Option A: "What will it take to restore the Empire?"
+  - triggers: grover.6
+
+--------------------------------------------------------------------------------
+EVENT: grover.6 [triggered by grover.5]
+--------------------------------------------------------------------------------
+Title: "What The Heart Desires"
+Description: "Gabriela felt that with the recent ongoings, her precious time with nephew dearest was becoming sparsely thin. Sometimes she bemoaned her claws-on approach, but the state was her primary concern. Once Grover was old enough, and that day was rapidly approaching, he would have a stable nation, and there won't be a repeat of 978. Only then could Gabriela enjoy her well earned retirement. After ascertaining his location from a passing servant, she made her way to the Palace Gardens, where a most unexpected occasion was taking place.
+
+There stood the young Emperor, holding claws with a griffoness. Gabriela narrowed her eyes at this... intruder. Certainly, her bearing and outfit suggested a noble upbringing, but the way she looked at her nephew suggested a more ignoble goal. This had to be broken up before anything official occurred. Making her way past the carefully trimmed hedges, she was quickly noticed by the pair.
+"Auntie Gaby! You have to meet my companion, she is the daughter of the baron of..."
+But the Duchess gave little heed to what Grover was saying. She gave this little trollop, with her insincere smile and grabbing claws, her most scornful gaze, the one she was fond of using on uppity aristocrats who were getting a bit too self-indulgent. It didn't take long for the would-be Empress to make quick excuses and depart. Gabriela did not enjoy her victory for long before her nephew demanded answers.
+"Auntie, why did you do that? She wasn't harming me, we were just talking!", Grover complained with anger behind his words.
+"Grover, my child, you know I care for you more than anything else. I've lived long enough, and saw more than you can imagine. She was just using you for her own goals, no doubt on the instructions of her family. Many would sell their firstborn just so they could be related to the ruling family, and my intention was only to protect you."
+"I wasn't going to let myself be used, auntie! I'm not a child anymore!"
+"I have no doubts of your intelligence, nephew. But you must be aware that in these circles, even a suggestion of courtship could be taken the wrong way. You'll find a fine partner some day, no doubt, but now you are still vulnerable.", she moved in to place a claw on his shoulder.
+
+Grover pondered on these words for a while. "I understand, auntie. I just miss my friends, and the loneliness gets overwhelming at times."
+"It's never easy being at the top, Grover. This is something you'll have to handle on your own.""
+
+Option A: "Responsibilities come first."
+  - triggers: grover.7
+
+--------------------------------------------------------------------------------
+EVENT: grover.7 [triggered by grover.6]
+--------------------------------------------------------------------------------
+Title: "Of Faith And Piety"
+Description: "Her dearest nephew was growing up so quickly, and Gabriela was very proud of Grover. Soon enough he would take up the rein and chain of commanding, and she would watch from afar, in peaceful retirement, as Grover would rule justly and secure a bright future for all griffons, even for the ones who had some seditious thoughts. But before that day would come, Gabriela still had some lessons to share.
+
+"Auntie, I regularly attend the temple services, I already know about the Triarchy."
+"I am not claiming you are ignorant, my dear child, but some things should be learned from an... unbiased perspective." Gabriela briefly pondered on her old nemesis, Eros. It gave her such satisfaction to have replaced him with a much less temperamental griffon. "I know many priests and they're fine and upstanding griffons, but they can get rather blindsided when it comes to piety. Now, tell me what you know about the Triarchy."
+
+Grover seemed bored as he recited: "Boreas, Eyr and Arcturius created the griffons and blessed them with intelligence, strength, wisdom and physical forms. Maar, the eternal deceiver, attempted to corrupt the griffons, but was cast down before he could accomplish his fiendish task. Afterward, the gods remained in the heavens ever after, and their word is spread by the priesthood. The priests are led by prelates, which are in turn led by archons. Archons are chosen by a secret ritual known only to the few."
+"You've been very meticulous, my nephew, but some things have been obscured from you. For example, many griffons pay fealty to local deities, such as Eviliana and Sycaecia. Others gather in heretical cults that spread violence and nonsense, like the followers of Maar. But there is a grain of truth in their proselytising. Minor deities are just as worth celebrating, and Maar had a crucial role in creating griffons that most overlook. Of course, one can never be sure what is true about the mythical."
+
+Grover listened with rapt attention to Gabriela's words. He didn't think often about questioning his betters on their knowledge, but it seems that the larger picture is often obscured. "It was most intriguing, auntie."
+"When you formally ascend to the throne, dear Grover, you'll have much to pay attention to. Always be vigilant.""
+
+Option A: "Truth can be hard to grasp. Divinity, even more."
+
+--------------------------------------------------------------------------------
+EVENT: imperial.66
+--------------------------------------------------------------------------------
+Title: "The Imperial Banquet"
+Description: "The Imperial Banquet is an ancient Griffonian tradition that dates back to the glory days of the Empire. Every ten years, nobles from all corners of the Empire would assemble at the capital of Griffenheim to spend one - sometimes even two - joyful evenings together. This helped strengthen our ties with the many dukes and princes of the Empire, and allowed the Emperor to improve relations with them.
+
+The next Banquet is scheduled in just a few weeks, but our court is unsure about the exact procedures. Considering our weakened hold over the continent, it is unsure whether we should invite only those nobles still loyal to the Empire, or whether we should extend a claw to all who once were under our banner as a sign of good will."
+
+Option A: "We don't dine with traitors!"
+  - triggers: imperial.67
+
+Option B: "A grand feast for all!"
+  - add_political_power = -50
+  - triggers: imperial.68
+
+--------------------------------------------------------------------------------
+EVENT: imperial.67 [triggered by imperial.66]
+--------------------------------------------------------------------------------
+Title: "The Banquet"
+Description: "The night went along smoothly. Carriage after carriage arrived in front of the Imperial Palace, the most important of which were greeted by the regent, [Root.GetLeader], and even young Grover VI himself. This banquet was quite clearly one of the smaller ones, and the mood seemed to be sour at first. Soon, however, the memories of old returned to our guests, and the celebrations began. Games were played, words were exchanged, jokes were made. At the start of the Great Feast, the Duchess made a great speech. She spoke of ages long passed, and how it was the Empire's duty to carry on and reclaim its legacy and destiny. In the end, three cheers were had for our young Emperor."
+
+Option A: "We've made our resolve clear."
+
+--------------------------------------------------------------------------------
+EVENT: imperial.68 [triggered by imperial.67]
+--------------------------------------------------------------------------------
+Title: "An Invitation"
+Description: "A messenger from [From.GetNameDef] has just reached the court of [Root.GetLeader], delivering a formal invitation from [From.GetLeader]. It appears that despite our rivalry with the Empire, [Root.GetLeader] has been invited to the Imperial Banquet over in Griffenheim, an ancient griffon tradition that dates back over one hundred years. Many a dozen nobles have been invited, and we could use this opportunity to - just for one night - forget our differences and grudges with the Imperials."
+
+Option A: "It's all in good spirit, I suppose..."
+  - set_country_flag = banquet_agreed
+  - triggers: imperial.69
+
+Option B: "We don't dine with Imperial Scum!"
+  - add_political_power = 15
+  - triggers: imperial.69
+
+--------------------------------------------------------------------------------
+EVENT: imperial.69 [triggered by imperial.68]
+--------------------------------------------------------------------------------
+Title: "The Banquet"
+Description (variant 1): "Once a grand assembly of Griffonian nobility, the Banquet was a rather awkward experience for all. Only the few loyal nobles arrived to join us and celebrate, and the grand Imperial Palace has never seemed this empty. The Regent and young Grover VI also attended the Banquet, and tried to improve relations with the few nobles that showed up, but it was a quiet, uneventful and awkward night, nonetheless. The once Grand Feast at the end of the Banquet was nothing more but a reminder of how large and powerful the Empire once was, as the vast majority of the room remained unfilled."
+Description (variant 2): "The last night made for a rather disappointing and poor sight. Of the many nobles that were invited, only a small fraction decided to accept.[Root.GetGRIMajorsInvite] [Root.GetLeader] and young Grover VI attended as well, and attempted to lighten the mood in the rather empty-looking halls of the Imperial Palace. The Grand Feast marked the end of the celebrations, and yet many places on the table remained empty. The Regent thanked everygriff that showed up, and cursed all of those that remained home under their breath."
+Description (variant 3): "The last night was a night of pomp and old glory. Many of the invited nobles made up their minds and accepted our good will.[Root.GetGRIMajorsInvite] The great halls of the Imperial Palace were filled with nobility, truly reminding many of the old days of the Empire, and even bringing back nostalgia to some. The mood was light and joyful, and after some time even the deepest of grudges were forgotten about. The Grand Feast marked the end of the Banquet, and [Root.GetLeader] held a brilliant speech in which they thanked all visitors for their attendance and cooperation. During all the political rivalry and turmoil on the continent, the Banquet showed us that there can be peace between all of us, yet."
+Description (variant 4): "The Nobility on this continent appears to have seen reason and our good will, and all of them went ahead and accepted our invitation. Carriage after carriage they arrived at the Imperial Palace in Griffenheim, being greeted by the young Grover VI and [Root.GetLeader]. Among those nobles were loyalist as well as 'traitors', and even old rivals.[Root.GetGRIMajorsInvite] The mood was a bit shaky at the start, but the ice was soon broken, and old time grudges were forgotten in favour of light-hearted jokes and conversations. It seems that between all of the Griffonian politics, everygriff used this night to simply enjoy the company of each other. Even better, during the Grand Feast at the end of the celebrations, young Grover, with the support of the Regent, held a speech in front all of our guests, announcing his deep thanks to all of them, and stating that this night, if anything, is a sign that peace in Griffonia, between all of us, is possible, after all. We are griffons, in the end. The guests raised their mugs and cheered, and the Feast began."
+
+Option A: "At least we kept the traitors out..."
+  - add_political_power = -50
+  - clr_country_flag = banquet_agreed
+
+Option B: "Shouldn't have invited them, after all."
+  - clr_country_flag = banquet_agreed
+
+Option C: "A spark of old glory!"
+  - add_political_power = 25
+  - clr_country_flag = banquet_agreed
+
+Option D: "What a great night!"
+  - add_political_power = 75
+  - clr_country_flag = banquet_agreed
+
+--------------------------------------------------------------------------------
+EVENT: grover.19
+--------------------------------------------------------------------------------
+Title: "Of Ponies And Changelings"
+Description: "The mornings of Griffenheim tended to be surprisingly peaceful. It seemed that despite all the hustle and bustle of the city, the Griffons still valued their slow mornings, and as such, they tended to become quite alarmed when something out of the ordinary happened. That is exactly what happened that morning, as an Equestrian tourist ran desperately through the streets.\n\n"THEY ARE COMING, RUN, RUN EVERYPONY, RUN FOR YOUR LIVES"\n\nTheir screams echoed throughout the massive streets of the capital and caused quite a stir. Mistakenly many assumed that the treacherous communists had staged an uprising, or that a Wingbardian commando group had been sent to assassinate the Emperor.\n\nAs the Pony ran through the streets, they eventually reached the imperial palace, where they claimed to have information on a grave security threat. After eventually screaming their way in, they forced themselves into the imperial meeting room to speak to, or more likely scream at, the regent.\n\nBut as they opened the doors to the meeting room, the pony fainted out of shock and left the regent and changeling ambassador, which the regent had been meeting with, quite shocked. After recovering, the pony claimed that they had spotted changelings readying to attack and that they could be disguised as anyone, of course, this all happened in front of the changeling ambassador.\n\nThe pony was shortly escorted out and told to be more tolerant and friendly to other races."
+
+Option A: "How rude."
+  - add_political_power = 10

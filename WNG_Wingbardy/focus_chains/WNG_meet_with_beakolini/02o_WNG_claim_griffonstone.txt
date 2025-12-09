@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: WNG_claim_griffonstone
+================================================================================
+Name: "Claim Griffonstone"
+Description: "With the South secured, the ancient cradle of all griffons lies before us. Griffonstone has long since languished in its torpor, and its former glory is but a faded memory. Under Wingbardian rule, we shall restore its prestige and add to ours!"
+
+Prerequisites: WNG_pressure_falcor
+Cost: 8 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: wingbardy.2
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.2
+--------------------------------------------------------------------------------
+Title: "Wingbardy Claims the Griffonstone Crown"
+Description: "Mounting political pressure has come to a head today with the Wingbardian Government granting the king of Wingbardy the crown of Griffonstone. Such an act has shoked Griffons through the nation. Officials appointed by the Wingbardian government are already making moves to integrate what little freedoms we had with Wingbardy, forming an end of our two nations."
+
+Option A: "We welcome our king."
+  - triggers: wingbardy.3
+
+Option B: "We shall stand for our freedom!"
+  - triggers: wingbardy.4
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.3 [triggered by wingbardy.2]
+--------------------------------------------------------------------------------
+Title: "Griffonstone Folds"
+Description: "The Griffonstone government has been fully integrated into our own with little opposition."
+
+Option A: "Long live the king."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.4 [triggered by wingbardy.3]
+--------------------------------------------------------------------------------
+Title: "Griffonstone Rebels!"
+Description: "Forces still loyal to the Griffonstone government have rounded up our officials in protest of our planned merging of our nations. For all intents and purpouses, Griffonstone is now free from our control."
+
+Option A: "They shall pay for this treachery."
+  - create_wargoal

@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: BRF_deep_plan
+================================================================================
+Name: "A Deep Plan"
+Description: "Recent enemy offensives have pushed us back and cut off our capital! Our commanding officers must meet at once and come up with a plan to defeat the red hounds. Only by working together can they form a grand strategy that will win the war for us!"
+
+Prerequisites: BRF_stand_ground
+Cost: 5 days
+
+Effects:
+  - triggers: brodfeld_rework.4
+  - triggers: brodfeld_rework.114
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.4
+--------------------------------------------------------------------------------
+Title: "A Deep Plan"
+Description: "Our military officers met in a tent on a rainy night and discussed until daybreak. Many ideas and suggestions were shared, yet most of them were deemed impractical, overly ambitious or simply moronic. In the end, though, one plan emerged: Requesting foreign assistance.
+
+While some officers such as Lexandru were too proud to admit it, we are weak alone, with our economy in tatters and the enemy controlling half the country. Yet we don't have to be alone. Surely, foreign nations will recognize the threat of Redglad's radical revolution and send us immediate aid. We can especially look to Wingbardy, for the di Almieri dynasty is an old friend of the de Kissaus and will certainly help us in our darkest hour. For us to receive any aid from them, we must hold the port of Sydia at all costs."
+
+Option A: "Send a messenger to Karthin and pray to Boreas."
+  - add_ideas = BRF_deep_plan
+  - Grants Idea: "A Deep Plan"
+    Description: "Recent enemy offensives have pushed us back and cut off our capital! Our commanding officers must meet at once and come up with a plan to defeat the red hounds. Only by working together can they form a grand strategy that will win the war for us!"
+  - triggers: brodfeld_rework.5
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.5 [triggered by brodfeld_rework.4]
+--------------------------------------------------------------------------------
+Title: [brodfeld_rework.5.t - not found]
+Description (variant 1): "A ship from Wingbardy arrived in the harbour of Sydia today! Our griffons greeted the foreign sailors joyously as dozens of containers filled with modern rifles and equipment were unloaded from the vessel. Their captain told our harbourmaster that it was a "Gift from his majesty" and wished us luck with winning the war. Boreas bless Garibald!"
+Description (variant 2): "Our scouts informed us today that a foreign merchant ship was seen off the coast, flying the colours of Wingbardy. It approached our port, but when the communists fired warning shots it turned around and sailed back home. We will never know what the ship was bringing to us."
+
+Option A: "We are deeply grateful!"
+
+Option B: "Boreas has abandoned us..."
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.114
+--------------------------------------------------------------------------------
+Title: "Urgent Spy Report"
+Description: "A comrade informant from Karthin has informed us that our depraved monarchist enemies have asked the Kingdom of Wingbardy for help! A large shipment of weapons will be prepared and should arrive in Sydia in about two months.
+
+What should we do with this information, Comrade-General?"
+
+Option A: "We must capture the port!"

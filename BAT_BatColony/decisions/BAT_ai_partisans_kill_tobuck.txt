@@ -1,0 +1,40 @@
+================================================================================
+DECISION: BAT_ai_partisans_kill_tobuck
+================================================================================
+Name: [BAT_ai_partisans_kill_tobuck]
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - bat.93
+  - bat.96
+
+--------------------------------------------------------------------------------
+EVENT: bat.93
+--------------------------------------------------------------------------------
+Title: "Liberators No More"
+Description: "In dealing with the red snake, there could not be half-measures; no such thing as unnecessary cruelty. Regular army; loyal Auxiliaries; Frontier Forces and other paramilitary; the Nightmare's Hoof itself. Every available resource was marshalled with the single task of eradicating the red cancer before it could spread.\n\nIt was a long task. Long and dirty. A web on informant had to be implanted among the sympathetic populace to keep track of the NZLF; a carrot-and-stick approach was devised for dealing with labourers, with prizes for those meeting their quotas, encouraging them to keep an eye on their colleagues, and reporting them if necessary. Paramilitary groups and armed settler militias were constantly employed to break apart strikes and spread terror amongst unions. Veteran quick-reaction forces took the fight to the Liberation Front, razing training camps, supply dumps, and sympathetic villages to the ground.\n\nSuch thorough level of state terror finally brought fruit last week, as the SAS finally conducted simultaneous decapitation strikes against members of the NZLF leadership. Apparently, our harsh measure had driven them to the edge of desperation, forcing them to take an ever-active role, and thus exposing themselves.\n\nUnfortunately, our teams have failed to seize Dihya alive. Hopefully her death will be enough to break their spirit for good."
+
+Option A: "Socialism shall never take root in the Commonwealth!"
+  - remove_ideas = BAT_territorial_resistance_3
+  - set_country_flag = BAT_tobuck_dead
+  - clr_country_flag = BAT_tobuck_alive
+  - Grants Idea: "Native Resistance - §OMajor§!"
+    Description: "Our forces are engaged in a daily struggle. Bombs by the roadside, snipers and surprise attacks. We're holding the line so far, but this is not enough. We must strike back at once!"
+  - Grants Idea: "Native Resistance - §CReceding§!"
+    Description: "Resistance activities are receding all across the board, their resolve is breaking, and our forces are gaining ground. Let's not waste any time and let's strike them down once and for all!"
+  - triggers: bat.96
+
+--------------------------------------------------------------------------------
+EVENT: bat.96 [triggered by bat.93]
+--------------------------------------------------------------------------------
+Title: "The End Of The Bush War"
+Description: "Resistance activities are in sharp decline across the Commonwealth. With the biggest resistant groups dealt with, it seems the locals have finally come to accept our rule as inevitable, and a few have even started to view us with some sympathy, at least when compared to their previous rulers. Conversions are constantly growing over the last months; even now, there are talks amongst the High Command about down-sizing our detatchments assigned to anti-insurgency operation and let the loyalist militias deal with the mopping up. For all intent and purposes, the Bush War is over and the Commonwealth has endured."
+
+Option A: "To a thousand years more!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - add_war_support = 0.10
+  - clr_country_flag = BAT_resistance_enabled
+

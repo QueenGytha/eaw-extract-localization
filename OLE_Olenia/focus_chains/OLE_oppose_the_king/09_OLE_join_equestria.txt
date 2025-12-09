@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: OLE_join_equestria
+================================================================================
+Name: "Equestrian-Olenian Alliance"
+Description: "Equestria and Olenia are both great nations, but together we will be the defenders of peace and harmony throughout the world. Kauan eläköön Kuningatar!"
+
+Prerequisites: OLE_The_New_Monarchy
+Cost: 10 days
+
+Effects:
+  - triggers: olenia.514
+
+--------------------------------------------------------------------------------
+EVENT: olenia.514
+--------------------------------------------------------------------------------
+Title: "The All Ponies Front"
+Description: "[From.GetName] has recently been making several friendly diplomatic moves towards us, and have officially offered to create a formal alliance between our two nations. This alliance shall help us defend our nations in the dark times that are encroaching on us, shall we accept?"
+
+Option A: "We shall accept."
+
+Option B: "A guarantee of their independence is good enough."
+
+Option C: "No."
+  - triggers: olenia.515
+
+--------------------------------------------------------------------------------
+EVENT: olenia.515 [triggered by olenia.514]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] rejects our offer!"
+Description: "It seems that our offer of an alliance did not go over well with [EQS.GetName], and they have stated that they have no interest in such an agreement at this time."
+
+Option A: "Drat!"

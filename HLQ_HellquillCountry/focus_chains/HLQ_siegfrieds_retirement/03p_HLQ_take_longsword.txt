@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: HLQ_take_longsword
+================================================================================
+Name: "The Longswordian Mistake"
+Description: "South of the Griffking River lies the County of Longsword. Our brothers and sisters in arms. Our family. Our failure. We have remained idle as Count Pallas Dusktalon fell ever deeper in the clutches of the worst excess of the reformisten. Now these once prosperous lands lay ravaged by war. It is time for us to intervene and bring back order there."
+
+Prerequisites: HLQ_affirm_oaths AND HLQ_wholesale_education_reforms
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: hellquill.23
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.23
+--------------------------------------------------------------------------------
+Title: "The Knights Demand Submission"
+Description: "It seems our longtime friends in Hellquill have sent us a "request" today, or rather an ultimatum. They say that, in order to ensure continued prosperity and safety for the Empire and all Griffons, we must accept unification under their banner. We would no doubt bring shame over ourselves and our ancestors if we gave up our sovereignty just like that! And yet... we don't stand a chance against Hellquill and the Empire combined. Perhaps we should just avoid a pointless bloodshed?"
+
+Option A: "We have no choice but to accept."
+  - triggers: hellquill.17
+
+Option B: "Never! Longsword will be free!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: hellquill.24
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.17 [triggered by hellquill.23]
+--------------------------------------------------------------------------------
+Title: "Longsword Accepts"
+Description: "Huzzah! Our friends and allies in Longsword have seen reason in our polite request and have given in to our request for unification. Henceforth, Hellquillians and Longswordians shall stand as one, together!"
+
+Option A: "Great!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.24 [triggered by hellquill.17]
+--------------------------------------------------------------------------------
+Title: "Longsword Refuses"
+Description: "Those fools down in Longsword have unfortunately failed to see the reason in our most reasonable request for unification. Oh well. It was their choice, after all. If it is war they seek, then war they shall get!"
+
+Option A: "To war!"
+  - create_wargoal

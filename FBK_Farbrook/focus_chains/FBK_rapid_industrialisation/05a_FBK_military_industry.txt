@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: FBK_military_industry
+================================================================================
+Name: "An Arms Industry"
+Description: "Our weaponsmiths simply do not have the ability to make enough weapons to meet our needs. We must invest in new factories, these "armories" we've heard so much about, to arm our new soldiers."
+
+Prerequisites: FBK_forced_revolution
+Cost: 6 days
+
+Effects:
+  - triggers: FBK.51
+
+--------------------------------------------------------------------------------
+EVENT: FBK.51
+--------------------------------------------------------------------------------
+Title: "Investing In Our Defense"
+Description: "[Root.GetLeader] has always known the importance of defending [Root.GetName] from aggressors, and of the importance of well-armed warponies to that end. However, it is not certain how much they should spend on such - especially since the construction of more factories is only likely to destabilise our fragile developing society."
+
+Option A: "A modest investment will suffice."
+  - add_stability = -0.05
+
+Option B: "A significant investment is needed."
+  - add_stability = -0.10
+
+Option C: "For the glory of our people, we must have weapons!"
+  - add_stability = -0.15

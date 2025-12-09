@@ -1,0 +1,149 @@
+================================================================================
+EVENT CHAIN: mareland.54
+
+TRIGGERED BY:
+  [EVENT] mareland.54
+
+Events in chain: mareland.54, mareland.55, mareland.56, mareland.57, mareland.58, mareland.59, mareland.60, mareland.62, mareland.61, mareland.64
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.54
+--------------------------------------------------------------------------------
+Title: "The Problem In New Mareland"
+Description: "The problems in New Mareland have gotten worse ever since they partioned. A group called MARESOC is allegedly turning the country in some kind of tyranny, with ponies being starved on purpose. They even have started to mind control ponies to strip them of all their freedom. Equestria should do something, shouldn't it?"
+
+Option A: "We must free New Mareland from MARESOC's tyranny, no matter the cost."
+  - triggers: mareland.55
+
+Option B: "We cannot do anything to help them."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: mareland.55 [triggered by mareland.54]
+--------------------------------------------------------------------------------
+Title: "The Problem In New Mareland"
+Description: "Now that we have decided to help our ponies in New Mareland, we still have to decide on a course of action. Of course, we could strike MARESOC on our own, but that would involve a tricky invasion by sea. Our generals have advised us that we could also send a request for aid from nearby sympathetic griffons. Surely they want to stop the MARESOC movement as well."
+
+Option A: "We must strike soon to free our fellow ponies."
+  - set_country_flag = EQS_will_war_with_maresoc
+  - triggers: mareland.56
+
+Option B: "We should ask the griffons for help."
+  - set_country_flag = EQS_will_war_with_maresoc
+  - triggers: mareland.57
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.56 [triggered by mareland.55]
+--------------------------------------------------------------------------------
+Title: "Equestria Plots Against Us!"
+Description: "Our spies have uncovered interesting news. The ponies in Equestria, our ancient homeland, want to start a war against us. Apparently, they consider our policies against pony nature and horrifying. This calls for a massive propaganda campaign against Equestria, a nation that truly represents evil. Our citizens must know to fear and to hate everything Equestrian. They will know that we have always been at war with Equestria. They will forget we even came from them, because we are nothing like them and they will never desire peace with us."
+
+Option A: "We have always been at war with Equestria."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.57 [triggered by mareland.55]
+--------------------------------------------------------------------------------
+Title: "Equestria Wants Our Help Against MARESOC"
+Description: "The ponies in New Mareland have been up to some troubling things lately. They have converted to some communist movement they call MARESOC, which apparently brainwashes them into some sort of hatred towards everything harmonious. Equestria, the homeland of the New Marelanders, has decided to intervene and stop their madness. They have asked us for our help. We could use this to our advantage, if we want."
+
+Option A: "We shall help bring an end to such a nightmare."
+  - set_country_flag = will_help_against_maresoc
+  - triggers: mareland.58
+
+Option B: "We shall help... for a price."
+  - triggers: mareland.59
+
+Option C: "We want nothing to do with this."
+  - triggers: mareland.64
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.58 [triggered by mareland.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Will Help Us"
+Description: "The griffons come to our aid, they have decided that the nightmare of MARESOC has to end. We can count on our friends."
+
+Option A: "Excellent!"
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.59 [triggered by mareland.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wants Land in Return"
+Description: "The griffons want to help us, but they cite the imminent loss of life and money as reason that might concern their citizens. To quell opposition against the military intervention, they need the promise of land. This is of course nonsense, but they did formulate it in such a way that it doesn't look like an insult. Do we accept their demands?"
+
+Option A: "We must give them what they want."
+  - add_political_power = -50
+  - set_country_flag = will_help_against_maresoc
+  - triggers: mareland.60
+
+Option B: "No chance."
+  - triggers: mareland.61
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.60 [triggered by mareland.59]
+--------------------------------------------------------------------------------
+Title: "Equestria has Agreed to Our Terms"
+Description: "Equestria has decided to accept our proposal. If we win this war, we will be compensated fairly."
+
+Option A: "Most fortunate."
+  - triggers: mareland.62
+
+--------------------------------------------------------------------------------
+EVENT: mareland.62 [triggered by mareland.60]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wants Our Land!"
+Description: "It seems the forces of evil don't even want to fight us one versus one. Trying to secure every unfair advantage they can find, they have invited the griffons across our borders to join them in their crusade against the truth. All citizens must be ready to fight."
+
+Option A: "We've always been at war with [From.GetName]."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.61 [triggered by mareland.59]
+--------------------------------------------------------------------------------
+Title: "Equestria Has Refused Our Demands"
+Description: "The fools in Canterlot refuse our most fair demands. Guess they didn't need the help of our griffons. We'll see how it plays out then."
+
+Option A: "Their loss."
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.64 [triggered by mareland.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Will Not Help Us"
+Description: "The griffon state has refused our offer. They sympathised with our cause, but simply didn't dare spend the griffonpower and effort to fight such a battle. They wished us the best of luck in our endeavour, however."
+
+Option A: "Understandable."

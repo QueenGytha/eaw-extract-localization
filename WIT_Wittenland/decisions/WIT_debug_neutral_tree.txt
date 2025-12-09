@@ -1,0 +1,62 @@
+================================================================================
+DECISION: WIT_debug_neutral_tree
+================================================================================
+Name: [WIT_debug_neutral_tree]
+
+
+Triggered Events:
+  - wittenland_duel.13
+  - wittenland.31
+  - wittenland_duel.14
+  - wittenland.36
+
+--------------------------------------------------------------------------------
+EVENT: wittenland_duel.13
+--------------------------------------------------------------------------------
+Title: "Stalemate"
+Description: "The fireball hit Honoria's weakened shield, shattered it with ease and engulfed her in deadly flames which incinerated her instantly. Exhausted, White Star let her own protective magic flicker, and with the split-second drop of her own elemental protections, her own flames of anger set her mane ablaze. Soon she was running around and screaming as she burned alive. She ran headlong through a window and fell down into the rocky ground far below.\n\nThe crowd stared in horror. A death in a duel was rare enough, but two? This was a disaster. Honoria's retinue backed away and fled, and the Excubitors stood in confusion, unsure what to do.\n\nLord Wulfric stepped forward. "This barbaric display is White Star's doing. She pretended civility, but beneath it lay brute rage. And now she lies dead, killed by one of her own freed serfs."\n\nHe swept his gaze across the crowd. "Her reforms were mad, and this is the proof - self-immolation in the palace? A jumped-up merchant thinking they can run a nation? Our ancient traditions stained with blood and barbarism?"\n\n"All here know that without White Star I now have the Witenagemot's support. Therefore, I have no choice but to take her mantle. Are there any challenges?" The ponies in the room stood silently.\n\n"Then as my first act as King of Wittenland, I announce that all of White Star's reforms will be repealed one by one, and that our ancient long-lost glory shall be fully restored!""
+
+Option A: "A toast to the new King!"
+  - set_country_flag = WIT_Wulfric_Won_Flag
+  - set_country_flag = blocked_coalition_focuses_flag
+  - triggers: wittenland.31
+  - triggers: wittenland_duel.14
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.31 [triggered by wittenland.31]
+--------------------------------------------------------------------------------
+Title: "A New King In Wittenland"
+Description: "[This.GetNewspaperHeader]Chaos has erupted in the ancient unicorn society of Wittenland, as both Queen White Star and challenger, Honoria of the nouveau rich, perished in a duel for the throne. Conservative Lord Wulfric ascended to power shortly after, announcing that he would repeal White Star's reforms and restore Wittenland's glory.\n\nHowever, the lower classes seem to be unhappy with the news, and unrest has begun to brew in the country. It remains to be seen if King Wulfric and his supporters can hold on to power long enough to undo all of White Star's reforms."
+
+Option A: "A tragic turn of events."
+
+Option B: "The peasants will be kept in line."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland_duel.14 [triggered by wittenland_duel.13]
+--------------------------------------------------------------------------------
+Title: "A Spark"
+Description: "Across the land, the radio announced the news. White Star was dead, and with it, all hopes of a free Wittenland. Now Wulfric was King, and he intended to tear down everything she had accomplished.\n\nThe news also spoke of the challenger's demise, without mentioning her name. But Voliare realized what had happened. Honoria was dead too. She had thrown her life away and doomed Wittenland. Yet somehow, he was the one who felt guilty. He felt like he should've been there, supporting Honoria, cheering for her. Maybe then she would've won the duel, or lost it without dying in the process. But alas, he had abandoned her.\n\nA spark set his heart aflame. He had to redeem himself, and oppose Honoria's former master. It's the least he could do to honour the memory of his best friend. He ran into the central square of Wittenburgh, grabbed an empty crate, stood on it and began to speak to the crowd. He spoke boldly of what Wulfric would do, and that they needed to form a united front to oppose him before it was too late. At first, only a few listened to him. Then, more and more ponies gathered around him. When the sun set in the horizon, he had gathered an audience of thousands. Merchants, workers, unicorns, pegasi, earth ponies and even a couple of griffons listened to him speak of the importance of resisting the mage-nobles, of the flaws of the succession system and the monarchy itself, of the need for democracy and equality. He only stopped speaking when a group of Excubitors warned him and threatened to arrest him if he continued. He fled, but the crowd had heard enough. This, Voliare hoped, would be the spark ignited the flame."
+
+Option A: "The fire is lit."
+  - add_stability = -0.1
+  - triggers: wittenland.36
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.36 [triggered by wittenland_duel.14]
+--------------------------------------------------------------------------------
+Title: "A Funeral For A Queen"
+Description: "Thousands of ponies gathered in High Mane from all across the country to attend White Star's funeral. For the lower classes, she had been their hero and champion who had freed hundreds of thousands from serfdom. Some ponies had travelled here by hoof all the way from Hoofcester to grieve her unfortunate passing. Much of the mage-nobility was also there, except for the most hardcore conservatives as well as King Wulfric himself. His refusal to attend the ceremony was met with outrage among the commoners and his manor in Calcrond had already been vandalized. But for Wulfric, White Star's passing was nothing more than a cause for celebration. He had made a mistake when he had supported her challenge for the throne all those years ago, but now it didn't matter. White Star was out of the picture and Wulfric would save Wittenland from the dangers of liberalism and rabble rule.\n\nIn High Mane, the vast funeral procession left the citadel of the town, following a group of monks who carried White Star's black casket. The sun had set, for it was custom to bury the dead during the night, so ten thousand torches carried by ponies illuminated the escort. Meanwhile in Wittenburgh, Wulfric celebrated with a glass of fine wine and planned which one of White Star's reforms to repeal first.\n\nThe procession travelled through the town and beyond, reaching a series of funeral mounds of the Star dynasty. One freshly prepared mound was open, waiting for its occupant to arrive, laden with burial goods. Ponies had brought countless valuable treasures to White Star's tomb to accompany her in the afterlife. As the casket was carried inside the barrow, monks chanted mournfully and thousands of commoners wept. Finally, there was a loud thump as a heavy stone sealed the mound shut, forever."
+
+Option A: "Good riddance."
+

@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: LSP_trade_in_eqs
+================================================================================
+Name: "Trade With Equestria"
+Description: "Las Pegasus needs good will, food, and markets. Equestria needs steel, oil, entertainment... really everything. Celestia can be convinced that trade with us on good terms is in her best interest."
+
+Prerequisites: LSP_flatter_celestia
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.100
+
+--------------------------------------------------------------------------------
+EVENT: lsp.100
+--------------------------------------------------------------------------------
+Title: "Sending Weaponry To Our Allies In the Equestrian Civil War"
+Description: "Rockfeller got word from our possible allies that they will need as many weapons as possible. The civil war is looking to be a bloody slog. With the amount of wealth Las Pegasus has, it should be no problem for Rockfeller to send the shipment. Of course, we might need them for our own forces, but sending weapons might mean we can ally with the victor later on, securing our future."
+
+Option A: "Let's send those guns and help them out!"
+  - add_political_power = -100
+  - triggers: lsp.101
+
+Option B: "No, we can't afford it."
+  - triggers: lsp.102
+
+--------------------------------------------------------------------------------
+EVENT: lsp.101 [triggered by lsp.100]
+--------------------------------------------------------------------------------
+Title: "Quid Quo Pro"
+Description: "Our investment has paid dividend, as our potential ally has recognised our rule over Las Pegasus. Of course they cannot send us military aid at the moment, but positive press in their side of Equestria as well as more business contracts mean that we stand to profit from our arms shipment."
+
+Option A: "This should please the shareholders."
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: lsp.102 [triggered by lsp.101]
+--------------------------------------------------------------------------------
+Title: "Ex Nihilo Nihil Fit"
+Description: "Our decision to not help our potential ally in Equestria has not been taken lightly by the other side. They have run a series of smear articles on Las Pegasus, claiming we are an illegitimate rebellion. Furthermore, they are making business very difficult in the territory they hold."
+
+Option A: "Blast."

@@ -1,0 +1,60 @@
+================================================================================
+DECISION: BAN_demand_tribute
+================================================================================
+Name: "Demand Tribute"
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - bandit.2
+  - bandit.25
+  - bandit.26
+
+--------------------------------------------------------------------------------
+EVENT: bandit.2
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "Armed envoys arrived from [From.Capital.GetName] today, sent by their infamous boss Blackrock. They came to remind us of our status as a tributary and that it's time for us to pay, or else the raids will continue like before."
+
+Option A: "This way no blood is shed..."
+  - add_political_power = -50
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Tribute From Abroad"
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: bandit.25
+
+Option B: "We are now strong enough to resist them!"
+  - add_political_power = 25
+  - clr_country_flag = bandit_tributary
+  - triggers: bandit.26
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bandit.25 [triggered by bandit.2]
+--------------------------------------------------------------------------------
+Title: "Tribute from a Tributary"
+Description: "Carts full of gold, food and weapons have arrived today in Murkbeak. It is a result of our "diplomacy" working out in our favour. As long as we keep our tributaries cowering in fear of our retribution, we can expect more carts like these soon enough. At this rate, we might not even have to go out on raids anymore."
+
+Option A: "They know their place."
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bandit.26 [triggered by bandit.2]
+--------------------------------------------------------------------------------
+Title: "Disobedient Whelps"
+Description: "In a display of defiance, or what the boss thinks is more likely, imbecility, our tributary has refused to follow up on our agreement and deliver the payment. This will not stand and we shall show them in due time what happens to those who doublecross Blackrock."
+
+Option A: "Is that so? Time to prepare a raid."
+  - add_political_power = -50
+

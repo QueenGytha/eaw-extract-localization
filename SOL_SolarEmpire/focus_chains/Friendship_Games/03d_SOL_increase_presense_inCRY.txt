@@ -1,0 +1,763 @@
+================================================================================
+FOCUS: SOL_increase_presense_inCRY
+================================================================================
+Name: "Subjugate Crystal Ponies"
+Description: "We need to make sure that the Crystal Ponies accept their place as our subjects."
+
+Prerequisites: examine_the_situation
+Cost: 10 days
+
+Effects:
+  - triggers: solarempire.131
+  - triggers: solarempire.27
+  - triggers: solarempiresparkles.1
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.131
+--------------------------------------------------------------------------------
+Title: "Governing the Crystal Lands"
+Description: "[puppet_CRY.GetNameDefCap], our loyal subject and our companion in true harmony, is still much too forgiving towards her subjects. This tolerance of ponies who do not walk the path of harmony is a danger to them and by extension, to us. We should decide whether we want to change the ruler of our northern holdings, or keep the current princess in charge.
+
+[puppet_CRY.GetLeader], the current ruler of [puppet_CRY.GetNameDef], has wisely chosen to stay loyal to us. She has been a supporter of the old, weak, style of harmony and it still remains to be seen whether she can properly keep the crystal ponies in line. Sunrise Sparkle, our most fateful apprentice, has seen the light of truth and is ready to serve our cause. Sunrise is acquainted with the local populace and would make a most diligent administrator for the Crystal Province."
+
+Option A: "[puppet_CRY.GetLeader] will get a chance to show her loyalty."
+  - triggers: solarempire.132
+
+Option B: "Sunrise Sparkle will return order to the realm!"
+  - set_country_flag = SOL_twilight_governor
+  - set_country_flag = CRY_solar_governorship
+  - triggers: solarempire.133
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.132 [triggered by solarempire.131]
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Forever"
+Description: "Although the Celestia we knew has changed and she may never return to her old self, [Root.GetLeader] decided to subordinate herself to Daybreaker. The alicorn feared that resistance may just lead to yet more bloodshed and deep down, she hoped the Celestia she knew would come back. Luckily, Daybreaker decreed that [Root.GetLeader] could continue to rule the Crystal Empire. Although there would be a lot of oversight from Canterlot, [Root.GetLeader] hopes that she can at least protect her ponies somewhat in this arrangement."
+
+Option A: "We need to carry on."
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.133 [triggered by solarempire.132]
+--------------------------------------------------------------------------------
+Title: "The Grand Inquisitor"
+Description: "Grand Inquisitor Sunrise Sparkle arrived in the Crystal City with an entourage of loyal troops. Without as much as a struggle, the alicorn installed herself in the palace and started getting to work without any ceremony. There was much to do here, and it was a great honour that Empress Daybreaker chose Sunrise to administer this part of her empire. As she made herself comfortable on the throne which once belonged to her dear friend, she felt a moment of regret. But the feeling fleeted and soon the inquisitor couldn't even recall it. This was her new home and she had a new task. She would make her Empress proud."
+
+Option A: "It is time to spread true harmony."
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.27
+--------------------------------------------------------------------------------
+Title: "Solar Influence"
+Description: "[From.GetLeader] has requested of us to allow [From.GetAdjective] advisors back to [Root.GetName], claiming that [Root.GetName] is a subject of [From.GetName]."
+
+Option A: "We have no choice but to accept."
+  - triggers: solarempire.28
+
+Option B: "We will not bend!"
+  - create_wargoal
+  - triggers: solarempire.28
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.28 [triggered by solarempire.27]
+--------------------------------------------------------------------------------
+Title: [solarempire.28.t - not found]
+Description (variant 1): "[From.GetName] has wisely chosen to rejoin [Root.GetName], letting our advisors into their government."
+Description (variant 2): "[From.GetName], the fools, refused to rejoin us in their rightful place as our subjects!"
+
+Option A: "Perfect."
+
+Option B: "If that's what they wish..."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.1
+--------------------------------------------------------------------------------
+Title: "Preparations"
+Description: "Today would be an important day- not just for me, but for the Empire as a whole. My preparations were made, and the path before me was clear. I am to make the Crystal Empire bend it's knee to it's true, Solar Rulers- by whatever means necessary...
+
+My only hope is that Shining and Cadance are reasonable in the face of the new regime; that they can be brought to see Daybreaker's light as I have. But, if they cannot... well...
+
+That's why I am going, after all. I slid open my closet door with a quick and simple spell, and gazed at the three sets of clothing in the direct centre. Daybreaker had given me the mission, and I'd given myself three options. Making my choice, I levitated my selection out of the closet to dress in. I'd go as..."
+
+Option A: "A wayward rebel, clinging to the old ways - I can gauge Cadance's intentions."
+  - triggers: solarempiresparkles.2
+
+Option B: "A neutral party - perhaps I can get Cadance to see reason."
+  - triggers: solarempiresparkles.24
+
+Option C: "Grand Inquisitor - Cadance would be an utter idiot to oppose Daybreaker."
+  - triggers: solarempiresparkles.34
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.2 [triggered by solarempiresparkles.1]
+--------------------------------------------------------------------------------
+Title: "Arrival"
+Description: "I gazed about the train car as it ground to a halt, griffon-made Kolibri pistol hidden and tucked securely within my rags. For a brief moment, my eyes met a bat pony across from me- one of the very few that had seen my Empress' light. The barely a pony looked away from my superiority after a brief moment, though his gaze did betray his worry. Scorecard, I'd been told his name was. Not that I cared, much. Still, I had to at least pay some attention, if they were going to be successful.
+
+The station itself was bustling with activity, though I, Sunrise Sparkle, ignored all of that. Instead, I looked for my quarry- an Crystal Guard. Mindful of the shocked and confused stares, and the guard's nervous gaze. He no doubt had spotted a few things. Firstly that I was Twilight Sparkle. Or was, rather, but he didn't need to know that. Secondly that I was in the company of a bat pony and a couple other well-ragged ponies, clearly refugees. Thirdly, the well-battered and practically ancient .32 calibre revolver jammed in an equally ancient holster on my right hip.
+
+Determinedly, I ignored the gazes and his wariness, and trotted up to the guard, using my magic to remove and levitate the pistol and belt away from my barrel- and careful not to knock loose my Kolibri hidden away within the rags. "I am here to seek asylum from the Illegitimate Solar Imperial Rule. Please, Sir, I need to see my brother and sister-in-law.""
+
+Option A: "The guard approaches..."
+  - triggers: solarempiresparkles.4
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.3 [triggered by solarempiresparkles.2]
+--------------------------------------------------------------------------------
+Title: "Princess of Magic Arrives in Crystal Empire"
+Description: "[This.GetNewspaperHeader]In a shocking turn of events, former Equestrian Heir Apparent, Princess Twilight Sparkle, arrived in the Crystal Empire earlier this morning. Requesting asylum for herself and a troupe of escaped Lunar Rebels, the Equestrian Princess Twilight was quickly ushered into military care, and brought before Princess Cadance for an audience. No further news about the pony herself has left the Empire, though rumour-mongers have speculated several reasons for the Princess's self-imposed exile."
+
+Option A: "It's good to have her as our guest."
+  - add_political_power = 20
+
+Option B: "All according to plan..."
+
+Option C: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.4 [triggered by solarempiresparkles.3]
+--------------------------------------------------------------------------------
+Title: "Reception"
+Description (variant 1): "The guard squinted at me and my entourage for a few scant seconds, before nodding and accepting the ageing revolver. "Right away, ma'am. I'll take you directly to the Princess at once. Please follow me."
+
+With an inward sigh of relief, I nodded gently, and trotted along behind the guard. Step one was done; now it was time for step two."
+Description (variant 2): "He didn't seem to be buying it, by the squint of his eyes. I did my best not to let my nerves get the best of me, as my motley band of commandos did the same, behind me. It felt like an eternity as he judged me with his gaze, before giving a short nod. "Very well, follow me. I'll have to report this to my commanding officer, ma'am- you understand I'm sure- but otherwise I'll send you on your way."
+
+I exhaled a breath I didn't know I'd been holding. "Of course, sir. Can't be too careful, after all.""
+
+Option A: "Let's carry on."
+  - triggers: solarempiresparkles.41
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.41 [triggered by solarempiresparkles.4]
+--------------------------------------------------------------------------------
+Title: "Sister-in-law"
+Description (variant 1): "The rather dull guardspony rushed us to the throne room, as I put on the best Twilight Sparkle impression that I could, and Scorecard's group put on the best wayward Rebel impressions they could manage.
+
+Upon the guard's introduction of us, Cadance immediately leaped down from her pedestal, and pulled me into an impressively firm hug. "Oh my goodness, Twilight! I'm so glad that you're safe! Were you followed? Did they hunt you? Are you okay?"
+
+I wheezed slightly, as Cadance attempted to murder me by hugging, which she took for being a tad sickly, as she pressed a hoof to my forehead. "Cadance, I'm okayyyy, promise. Just a bit ragged, is all. We got out okay. I have no idea if we were followed." That seemed to ease her concern at least, as she led us to our rooms, to get cleaned up and food in our bellies."
+Description (variant 2): "The meeting took far too long to arrange, for my liking. Far, far too long for an asylum request. I would have to instruct Scorecard and his lackeys to be doubly careful with his preparations. Finally, I was allowed to enter the throne room, where my Sister-in-law was awaiting me. The tone was... cool, to say the least, but I could work with cool, if I had to.
+
+I gave Cadenza a respectful bow, from my position in front of her throne, as Scorecard and the twins did the same behind me. "Cadance, it's good to see you." I began, choosing my words carefully- she was already suspicious of me; being overly cold or overly honeyed with my words could blow my cover just as easily as being caught out as a spy. "I was starting to worry you wouldn't see me at all."
+
+"Yes, well... can't be too careful, after all. You'll have to pardon my concern, seeing as the guard who received you reported that you handed him a gun- I didn't even know you owned a gun, let alone had one. It's a relief to see you safe, though. Was your journey safe?"
+
+"It was... safe enough - as safe as something like that can get, in any case."
+
+"That is good to hear, at least. Come, Twilight, why don't I show you and your friends to your rooms?""
+
+Option A: "We will see what Cadance thinks."
+  - triggers: solarempiresparkles.5
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.5 [triggered by solarempiresparkles.41]
+--------------------------------------------------------------------------------
+Title: "Plan B"
+Description (variant 1): ""I've got to know, Twilight, how bad is it over there?" Cadance questioned, over a warm cup of Jasmine tea, as we sat together in a parlour, a warm fireplace crackling happily nearby.
+
+"Bad." I replied, keeping my tone sad. A few lies here and there, hidden amongst the truth would be the way forward, I felt. "Purges, ponies being sent to camps. I haven't seen or heard from the girls in a week." That bit, at least, was true. Re-education would take a few moons, after all. I paused, taking a sip of my tea. "Luna has been... deposed of, to put things mildly."
+
+To put them more firmly: she was gone. Permanently, this time.
+
+Whilst Cadance was stirring her own tea, trying to gather her thoughts, I chanced a gaze up to the wall clock- it'd been a couple hours. Hopefully, Scorecard hadn't run into any troubles."
+Description (variant 2): ""I've got to know, Twilight, how bad is it over there?" Cadance questioned, over a warm cup of Jasmine tea, as we sat together in a parlour, a warm fireplace crackling happily nearby.
+
+"Bad." I replied, keeping my tone sad. A few lies here and there, hidden amongst the truth would be the way forward, I felt. "Purges, ponies being sent to camps. I haven't seen or heard from the girls in a week." That bit, at least, was true. Re-education would take a few moons, after all. I paused, taking a sip of my tea.
+
+Whilst Cadance was stirring her own tea, trying to gather her thoughts, I chanced a gaze up to the wall clock- it'd been a couple hours. Hopefully, Scorecard hadn't run into any troubles."
+
+Option A: "The talk concludes, and Sunrise retires to her chamber."
+  - triggers: solarempiresparkles.15
+  - triggers: solarempiresparkles.6
+  - triggers: solarempiresparkles.7
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.15 [triggered by solarempiresparkles.5]
+--------------------------------------------------------------------------------
+Title: "Execute"
+Description (variant 1): "There was a slight knock on the door, as Scorecard let himself in, closing and locking it behind him. He looked frustrated, as I gazed questioningly at the bat pony from over my reading glasses. "Well?"
+
+"I was caught." He whispered softly, holding up a hoof to placate me. "I explained it away at being lost, but they're no doubt more suspicious. Nonetheless I did manage to get what I was looking for, so we have that going for us."
+
+I'd have said I expected better, but truthfully, I'd expected worse out of the barely a pony. "Very well. We'll go forward, cautiously. Give me a few hours to prepare; I'll find you." With a soundless nod, he turned about and left, locking the door back behind him. Just in case."
+Description (variant 2): "I looked up from the book I'd been reading, as somepony knocked gently on the door. "It's open." I greeted neutrally, unsure of who was at the door. As the familiar face of Scorecard entered the room, shutting it behind him with a smile, I shut the book, and gave the stallion my full attention. "Well?"
+
+"Everything is ready. Should be smooth sailing from here on out, Sparkle." He stated softly as he walked over, careful not to give anything that he did not have to away, in case we were being spied upon.
+
+"Good to hear. I'll come find you when I'm ready, then. Good evening, Scorecard."
+
+"And you as well, Sparkle." And with a nod, he was gone, as I settled back into my reading. I'd give it a few hours, then go forward with the operation. Tonight was to be a night of swiftness and precision, and I needed time to prepare myself, mentally. Soon."
+
+Option A: "Now, we just need to grab that brat..."
+  - triggers: solarempiresparkles.150
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.150 [triggered by solarempiresparkles.15]
+--------------------------------------------------------------------------------
+Title: "Almost there"
+Description: "Scorecard placed a hoof against the wall of the hallway we were in. Tapping soundlessly against it to a rhythm he only knew- the rhythm of a guard's hoofsteps. A long, tense, second, then he gave me a fanged grin and nodded. I couldn't help but smirk back. Pathetic excuse for a pony he may have been, but he was damn good at his work. I'd have to request Daybreaker for further use of his services, once this was all over.
+
+The four of us slunk into the next hall, and halted outside a particular room I'd known quite well. Princess Flurry Heart's bedroom. Hopefully, the filly would be sleeping quietly, and not raise quite a ruckus. I softly pushed the door open, and, as my eyes adjusted to the darkness, my breath died in my throat.
+
+Flash Sentry, a massive hoofcannon of some sort in on his hip, exhaled gently, moving his hoof away from the holster. "Jeez, Pr-Twilight. Scared me half to death."
+
+This moronic idiot was guarding my Niece? Now I was doubly glad I was stealing her away. "Ah, apologies...Corporal?"
+
+"Er. Major, actually. Got a battlefield commission!"
+
+"Major? You are moving up in the world, Flash." I started to doubt the sanity of my brother - putting Flash Sentry in any position of responsibility?
+
+"Mind if I step in for a minute? I wanted to see Flurry Heart again..."
+
+"Oh, of course, your hi- ma'am. No reason you can't. You are her aunt after all. Just keep it down, she is sleeping."
+
+I flicked my gaze momentarily back to Scorecard, who nodded and fell back from the door, to explain to the twins, as I myself stepped inside, closing the door gently behind me. Almost mechanically, I lit a small light spell with my horn, cantering gently over. "It's been so long since I've seen her, it feels.""
+
+Option A: "Flash Sentry seems to be intensely thinking about something..."
+  - triggers: solarempiresparkles.16
+  - triggers: solarempiresparkles.20
+  - triggers: solarempiresparkles.17
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.16 [triggered by solarempiresparkles.150]
+--------------------------------------------------------------------------------
+Title: "Success"
+Description: ""I mean, you were here just a few weeks ago, remember?" Flash then paused, as if he'd started to say something, then thought of something else.
+
+"Twilight, why is your magical aura yellow?"
+
+My heart skipped a beat, and my brain froze, as I turned to face the stallion, who was more confused than concerned. I no doubt had a troubled smile on my face.
+
+"Oh, well, you see-" a quick flick of my horn, and the minuscule Kolibri- smallest developed pistol in the world, apparently, chirped four times, it's normally incredibly inaccurate 2.7mm rounds travelling the short journey from the barrel to Sentry's barrel, as he flopped back, down and out for the count. Scorecard and the twins burst in immediately, carrying their own holdout weapons, consisting of a stiletto, another Kolibri, and a Solar Imperial made Welrod. I chanced a look over to Flurry; still sleeping soundly, and levitated her over in my magic, dropping the Kolibri- it's job was over. After awaiting a tense moment to make sure I wasn't interrupted, the four of us bunched up, my magic bringing Flurry close to my barrel, and I began to cast my oft-used spell.
+
+A few matrices and we were safely home across the border, Hollow Shades' quiet farmhouses greeting us. My niece snored gently, bringing a wide smile to my face. "Gentlecolts: well bloody done.""
+
+Option A: "The Empress surely will be pleased."
+  - triggers: solarempiresparkles.21
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.21 [triggered by solarempiresparkles.16]
+--------------------------------------------------------------------------------
+Title: "Flurry Heart captured"
+Description: "Sunrise Sparkle's gambit has paid off - Her Highness has just arrived with Princess Flurry Heart. The heir to the Crystal throne will be a most useful way to pressure the insolent alicorn on the Crystal throne."
+
+Option A: "Perfect. Send our demands."
+  - add_political_power = 150
+  - triggers: solarempiresparkles.22
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.22 [triggered by solarempiresparkles.21]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sends their demands"
+Description: "We have just received the demands from [From.GetLeader] - in exchange for Princess's Flurry Heart safety, we are to recognise Solar rule and submit ourselves to the Solar Imperial government."
+
+Option A: "We do not have any choice..."
+  - Grants Idea: "Flurry Heart imprisoned!"
+  - triggers: solarempiresparkles.39
+  - triggers: solarempiresparkles.23
+
+Option B: "I am sorry, Flurry, but we cannot submit to the Solar Tyrant."
+  - add_political_power = -750
+  - add_stability = -0.20
+  - add_war_support = -1
+  - triggers: solarempiresparkles.23
+
+--------------------------------------------------------------------------------
+EVENT: generic.18 [triggered by solarempiresparkles.22]
+--------------------------------------------------------------------------------
+Title: [generic.18.t - not found]
+Description: [generic.18.d - not found]
+
+Option A: "Unfortunate."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.39 [triggered by generic.18]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire submits to Solar Empire"
+Description: "[This.GetNewspaperHeader]In an expected turn of events, the Crystal Empire has accepted the Solar Empire's terms and treaties, following Sunrise Sparkle's bold and shocking kidnapping of Heir Apparent Flurry Heart right from under her family's muzzles. In a shocking show of goodwill, Daybreaker has allowed the royal family regular visits to their daughter, and has promised that she shall not be harmed so long as the Crystal Empire remains faithful to the Solar Empire. As such, it is no surprise that Princess Cadenza has agreed to Solar terms, for better or for worse."
+
+Option A: "We had no choice..."
+
+Option B: "All according to plan."
+
+Option C: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.23 [triggered by solarempiresparkles.39]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] responds to our demands"
+Description (variant 1): "[From.GetLeader] has agreed to our sensible proposal and recognised our rule over them. Imperial advisors are en route to [From.Capital.GetName] as we speak, to ensure that the terms of the deal are respected."
+Description (variant 2): "[From.GetLeader] has disregarded our proposal, and decided not to recognise our rule."
+
+Option A: "Very well."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.20 [triggered by solarempiresparkles.23]
+--------------------------------------------------------------------------------
+Title: "Flurry Heart captured"
+Description: "Disaster! Her Highness Princess Flurry Heart has disappeared alongside Twilight Sparkle, and we have just received a letter bearing a Solar seal, claiming that Flurry Heart is now a ward of the Empire. [From.GetLeader] demands that we accept her rule over us - otherwise, she cannot guarantee the well-being of the Princess."
+
+Option A: "This... this cannot be happening."
+  - add_political_power = -200
+  - add_ideas = flurryheart_imprisioned
+  - Grants Idea: "Flurry Heart imprisoned!"
+  - Grants Idea: "Royal Family"
+    Description: "Despite having roots in Equestria, the majority of Crystal Ponies are content with the Cadenza family on the Crystal Throne and see them as their rightful rulers."
+  - Grants Idea: "Royal Family"
+    Description: "Despite having roots in Equestria, the majority of Crystal Ponies are content with the Cadenza family on the Crystal Throne and see them as their rightful rulers."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.17 [triggered by solarempiresparkles.20]
+--------------------------------------------------------------------------------
+Title: "Complications"
+Description: ""I mean, you were here just a few weeks ago, remember?" Flash then paused, as if he'd started to say something, then thought of something else.
+
+My heart fell to the pit of my stomach in dread, as I heard the tell-tale sound of Flash's hoofcannon's hammer being cocked. "Twilight Sparkle's magic is magenta." He stated simply.
+
+I clicked my tongue, and turned about, slowly, so as not to provoke the stallion, maintaining my magical aura to avoid his suspicion. I didn't want to resort to my Kolibri- yet.
+
+Instead I used my magic to wrest the gun from his grip, as it discharged harmlessly into the ceiling. Flash closed the distance, slamming me into the ground, as the door to the room itself burst open. Jabbing a wing at my chest to expunge the breath from my lungs, his other tugged at a shrill- whistle, quickly brought to his mouth, as it sung out an alarm. A quick whip from Scorecard's Welrod, directly to Flash's head, knocked the stallion out, but the damage had already been done."
+
+Option A: "Leg it!"
+  - set_country_flag = SOL_sparkles_didnt_make_it
+  - triggers: solarempiresparkles.77
+  - triggers: solarempiresparkles.7
+  - triggers: solarempiresparkles.18
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.77 [triggered by solarempiresparkles.17]
+--------------------------------------------------------------------------------
+Title: "Treachery"
+Description: "Your Majesty, Twilight Sparkle has turned out to be a spy of the Solar Empire, with a mission to kidnap Her Highness Princess Flurry Heart! Unfortunately, while she has managed to escape pursuit, Her Highness is unharmed."
+
+Option A: "To think my sister-in-law would sink so low..."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.7 [triggered by solarempiresparkles.77]
+--------------------------------------------------------------------------------
+Title: "Treachery"
+Description: "Your Majesty, Twilight Sparkle has turned out to be a spy of the Solar Empire, with a mission to kidnap Her Highness Princess Flurry Heart! Fortunately, the Crystal Guard has prevented her from carrying out her dastardly plan. What should we do with her?"
+
+Option A: "Throw that... thing into the deepest dungeon we have."
+  - set_country_flag = SOL_twilight_captured
+  - set_country_flag = SOL_twilight_unavailable
+  - triggers: solarempiresparkles.8
+
+Option B: "Tell her to leave and never come back."
+  - triggers: solarempiresparkles.9
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.8 [triggered by solarempiresparkles.7]
+--------------------------------------------------------------------------------
+Title: "Sunrise Sparkle Captured"
+Description: "Your Imperial Majesty, we have received a report from [CRY.GetName] that Her Highness Sunrise Sparkle has been captured while on her mission. What should be done?"
+
+Option A: "It was a gamble, and she failed."
+  - add_political_power = -20
+
+Option B: "We have to get her back now - if only so that I can punish her myself."
+  - add_political_power = -100
+  - triggers: solarempiresparkles.10
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.10 [triggered by solarempiresparkles.8]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wishes to Negotiate"
+Description: "[From.GetLeader] has sent us a proposal to ransom the recently caught traitorous spy. This could be an opportunity to guarantee the safety and independence of [Root.GetName], if we play our cards right."
+
+Option A: "We demand guarantees of non-aggression and independence."
+  - add_political_power = -20
+  - triggers: solarempiresparkles.12
+
+Option B: "We will not negotiate with those snakes!"
+  - add_political_power = 20
+  - triggers: solarempiresparkles.11
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.12 [triggered by solarempiresparkles.10]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire Sends Their Demands"
+Description: "Princess Cadance has agreed to negotiate for the release of are faithful student, and she has sent forth a list of demands. Chief among these demands, and indeed perhaps the only thing we care about, is that a non-aggression pact be signed between the Solar and Crystal Empires. Crystal independence away from the Solar Throne is indeed a shameful prospect for us, but losing Sunrise Sparkle is worse."
+
+Option A: "Ah, let them have it."
+  - add_political_power = -100
+  - clr_country_flag = SOL_twilight_unavailable
+  - clr_country_flag = SOL_twilight_captured
+  - triggers: solarempiresparkles.14
+  - triggers: solarempiresparkles.42
+
+Option B: "They have the audacity to demand this?!"
+  - add_political_power = 20
+  - triggers: solarempiresparkles.13
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.14 [triggered by solarempiresparkles.12]
+--------------------------------------------------------------------------------
+Title: "Solar Empire Agrees"
+Description: "In an incredible diplomatic upset Daybreaker has agreed to our demands. A non-aggression pact will be signed, and the Princess' sister-in-law shall be turned back over to the Solar Empire. This is a sad and regrettable day for the Mi Amore family, but in this case it might be better to have personal dishonour rather than national death."
+
+Option A: "At least our subjects are safe for the time being."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.42 [triggered by solarempiresparkles.14]
+--------------------------------------------------------------------------------
+Title: "Solar Empire declares non-aggression towards Crystal Empire"
+Description: "[This.GetNewspaperHeader]Today in a landmark diplomatic conference the Solar and Crystal Empires have agreed to a non-aggression pact, conditional on the return of one of Empress Daybreaker's scions so recently captured by the Crystal Empire while attempting to kidnap young Princess Flurry Heart. While an air of shame surrounded both sides of the negotiations, international observers have agreed that this is a more severe setback for the Solar Empire's plans of rapid expansion, having been outmanoeuvred twice now in both clandestine and diplomatic fields."
+
+Option A: "Freedom and harmony will prevail."
+
+Option B: "Sunrise has some explaining to do."
+
+Option C: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.13 [triggered by solarempiresparkles.42]
+--------------------------------------------------------------------------------
+Title: "Solar Empire Declines"
+Description: "As one could have predicted, Daybreaker has refused our terms of non-aggression in return of Sunrise Sparkle. One may wonder what the solar tyrant is planning..."
+
+Option A: "We will see what comes out of this."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.11 [triggered by solarempiresparkles.13]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire Refuses to Negotiate"
+Description: "Princess Cadance has flatly refused to negotiate for the release of our faithful student. The fiends claim that she has been brainwashed and now seek to "help" her. If we do not rescue her soon who knows what vile ideas they could infect her head with."
+
+Option A: "We will come for her later."
+  - add_political_power = -20
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.9 [triggered by solarempiresparkles.11]
+--------------------------------------------------------------------------------
+Title: "Sunrise Sparkle Let Go"
+Description: "Your Imperial Majesty, it appears that [CRY.GetLeader] has decided that Her Highness Sunrise Sparkle, despite being found out and captured, will be let go and returned to the Empire."
+
+Option A: "She is lucky - yet she had failed."
+  - add_political_power = -20
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.18 [triggered by solarempiresparkles.9]
+--------------------------------------------------------------------------------
+Title: "Slip away"
+Description (variant 1): "I spun about, gazing at the door in shock, as pistol fire barked, splattering Scorecard's blood all over Axle Grease. The twins spun about, their own weapons- knives- at the ready, and were similarly cut down by what could only be the Crystal Guard. I quickly tossed my Kolibri out the open window above Flurry's bed, before letting my magic fall silent, holding my hooves up in surrender as Crystal Guards filled the room.
+
+"Twilight Sparkle of the Solar Empire, you are under arrest for plotting and attempted treason against the Crystal Crown, Espionage between two sovereign nations, and assuming Major Sentry does not survive, Murder. Do not resist."
+
+Like I had much of a choice."
+Description (variant 2): "Thinking quickly, I stood to my hooves, and motioned for the other three to come close. Wasting no time, I let out a flash teleport, as the room burst open, my breath momentarily catching in my throat as I came face to face with a very angry Shining Armor.
+
+We found ourselves out in the snow, as I allowed my fury to swell, lending heat to myself and the others. I wished for nothing more than to bring the holy ruination of my Empress' ruination down upon the Crystal Ponies. However, I had to remain calm and collected. The Crystal Guard would no doubt be looking for us, as Cadance's insistence, so time was of the essence. Quickly, I formed a spell Matrix, centred on Canterlot, and lit up my horn. At least we would escape to tell the tale."
+
+Option A: "At least I got out - but knowing Daybreaker, it might have been better to stay here."
+
+Option B: "I was so close..."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.6 [triggered by solarempiresparkles.18]
+--------------------------------------------------------------------------------
+Title: "Caught"
+Description: "I heard the pounding on my door as I roused myself from my sleep and immediately realised what'd happened. That idiot bat pony had gotten himself caught and that meant I was burnt. Thinking quickly, I took my Kolibri pistol, and gazing about myself, grit my teeth as I lit up my horn. Risky, but necessary, I swallowed the minuscule weapon, feeling somewhat sickly as I choked it down my throat. Then, I cast a long ago learnt medical spell to stave off the effects of the onset lead poisoning for a full forty-eight hours. Long enough for me to exhume the weapon- preferably by mouth- later. I then put on my sleepiest face, and stumbled over to the door, opening it.
+
+As I suspected, I was slammed quickly to the ground and placed in hoofcuffs, a horn bracket clamped at my horn's base to prevent magic.
+
+"Twilight Sparkle, you are under arrest for conspiracy of treason against the Crystal throne. If you resist, you shall be terminated with extreme prejudice."
+
+"Well sod you too, whatever your name is. Bloody wonderful thing to wake up to."
+
+A few hours of processing later, and I was in the dungeons, far below the castle itself. Ironic, in my opinion. Cadance and Shining had, of course, come down and given me the usual spiels, and I'd played the unrepentant zealot- which, to be fair, I probably am- and so I was left to my own devices. Waiting a few minutes to make sure I was fully alone, I moved to a dark corner of the room. I didn't have magic, but I still had a Kolibri, after all. It was all just about finding the proper time to break out, now."
+
+Option A: "It was worth a try..."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.24 [triggered by solarempiresparkles.6]
+--------------------------------------------------------------------------------
+Title: "Diplomacy"
+Description: "I sighed, as the Royal crier introduced me by my old name of Twilight Sparkle, though in the interests of diplomacy, I did not dare correct him. There, sitting upon her throne, a neutral frown across her face and that gaudy crown upon her head, sat Princess Cadenza of the Crystal Empire. Her neutral frown itself spoke volumes of what was to come ahead, as did Shining Armor's absence from the throne room. This would not be a friendly chat over lunch, but deathly important negotiations."
+
+Option A: "I stepped forward, and cleared my throat."
+  - triggers: solarempiresparkles.25
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.25 [triggered by solarempiresparkles.24]
+--------------------------------------------------------------------------------
+Title: "Solar Empire Envoy Commences Negotiations"
+Description: "Of note today in the Equestrian Lands, Princess Twilight Sparkle arrived in the Crystal Empire, Equestria's wayward northern province today in regards to continuing peace between the Crystal Empire, and the newly formed Solar Empire. While it is unknown what, if anything, will develop from these talks, they are regardless sent with the intention of continuing peace rather than marching onto the Palace with rifles and tanks. Regardless of the path chosen today by the two parties, a precedent has been set by the new regime- one we shall hope to be continued in the foreseeable future."
+
+Option A: "We will see what comes out of this."
+  - triggers: solarempiresparkles.27
+
+Option B: "We are not interested in talking with this snake!"
+  - add_political_power = -100
+  - triggers: solarempiresparkles.26
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.27 [triggered by solarempiresparkles.25]
+--------------------------------------------------------------------------------
+Title: "Let us begin"
+Description: ""In the interests of preventing any and all bloodshed between Equestrian ponies and other peoples, Her Highness Daybreaker of the Solar Empire has sent me on her behalf, to negotiate a peace between our two peoples, if possible." I gave a low, respectful bow, as she allowed me to finish my request, before raising back up onto my hooves to gauge her reaction.
+
+The mare considered it for several long moments, teeth chewing upon her lower lip, as she weighed her options. She gazed to me, then to the door, as if attempting to see the Solar Empire in the distance, far behind me.
+
+Cadence exhaled, letting her shoulders sag momentarily, before drawing herself back up into the regal figure she always presented herself as. "Very well, Twilight Sparkle. Let us negotiate, so that we may keep the peace between our nations. Follow me if you would, to a parlour I am having prepared for us. Do you have a preferred tea?"
+
+"Earl Grey, if you'd please." I replied, following her with a thin, neutral smile. I had a lot of work ahead of me, true, but perhaps Cadance would see the light, without destroying my family in the process."
+
+Option A: "We shall see if my sister-in-law is sensible or not."
+  - add_political_power = -40
+  - triggers: solarempiresparkles.28
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.28 [triggered by solarempiresparkles.27]
+--------------------------------------------------------------------------------
+Title: "Solar Demands"
+Description: "After much debate and back and forth arguing between our Princess Cadance and Twilight Sparkle- who is the diplomat representing the new Solar Imperial Regime- the Solar Empire's list of demands has been finalised for review by the Crystal Princess. Firstly, the Solar Empire has commanded, as in prior years, that we in the Crystal Empire return to the Equestrian Fold as their puppet state. Secondly, we shall be allowed to keep the Princess Cadenza as our ruler, though she will as expected have less freedom, and shall be more like the puppet Princess that she was originally supposed to be. We must now make a choice on whether we shall bend the knee to Solarist designs or not."
+
+Option A: "It is better to live on our knees than to die standing."
+  - triggers: solarempiresparkles.29
+  - triggers: solarempiresparkles.38
+
+Option B: "We still have our honour, pride and freedom!"
+  - add_political_power = 80
+  - triggers: solarempiresparkles.30
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.29 [triggered by solarempiresparkles.28]
+--------------------------------------------------------------------------------
+Title: "Reunited at last"
+Description: "I returned to the parlour with a quiet smile upon my face at Flurry's growth into a young mare, as I left her and Shining to their own devices, and I returned to Cadance and negotiations. 
+
+Cadence seemed conflicted as I re-entered the room, though I declined to mention it, letting her bring up her thoughts on her own terms. "I believe, Twilight, that our negotiations are coming to a close... After reviewing Daybreaker's terms, I have decided to agree unconditionally. You may return to her at your leisure, though you are always welcome to stay."
+
+My smile widened slightly, as Cadance and I shared a hug, and I took a seat anyways. "Between you and me, Cadance, I think I need some time to relax. Mind if I stay for a cup of tea or two?"
+
+"Not at all, Twilight," She smiled in return, as I raised my cup of tea, warming it with my magic. "Not at all." With Diplomacy off our minds, we could finally return to chatting about normal things, and good times, past and present. Like we were a normal family, again."
+
+Option A: "And, with a hopeful wish, maybe we could be one again."
+  - set_country_flag = CRY_dont_give_SOL_cosmetic
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.38 [triggered by solarempiresparkles.29]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire rejoins Solar Empire"
+Description: "[This.GetNewspaperHeader]In an interesting turn of events, the Crystal Empire has agreed to rejoin the Equestrian Fold, after a long series of diplomatic sessions between Princess Twilight Sparkle and Princess Mi Amore Cadenza. In a display of magnanimity, Empress Daybreaker eagerly welcomed the Crystal Ponies back to the Solar Empire, without punishment or harshness. Regardless of the new regime's intentions, they take good care of their own."
+
+Option A: "At least no blood had to be spilled."
+
+Option B: "It was high time this happened."
+
+Option C: "I see."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.30 [triggered by solarempiresparkles.38]
+--------------------------------------------------------------------------------
+Title: "Opportunity"
+Description: "I nearly screeched aloud as I exited the parlour for a mind-clearing walk. I held it in, of course, as befitting a mare of my occupation and standing, but Daybreaker herself, it was tempting. I'd been debated into a standstill by Cadance over the past week, to the point I was ready to rip my own mane out and eat it. To call her stubborn would be an insult to the Obstinate and mule-headed everywhere. For the past two days, we'd gone nowhere, arguing back and forth and back and forth about the Empire's eventual accession back into the Solar Empire. And, by extension, Cadance's flat refusal to do so.
+
+Flapping my wings in frustration, I made my way to the Royal Garden- a poor mockery of the Canterlot Garden, though that was to be expected from a poor mockery of a proper Empire. Still, I could use the change in pace to gather my thoughts. Making my way to the central pond- kept liquid by permanent heating spells that kept it at a nice moderate seventy-two degrees Fahrenheit-  I paused, as I watched Flurry Heart playing with my brother, and her father - Shining Armor."
+
+Option A: "Hmm, I have a funny idea..."
+  - add_political_power = -200
+  - triggers: solarempiresparkles.33
+  - triggers: solarempiresparkles.20
+  - triggers: solarempiresparkles.32
+
+Option B: "It's good to see them, circumstances notwithstanding."
+  - triggers: solarempiresparkles.31
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.33 [triggered by solarempiresparkles.30]
+--------------------------------------------------------------------------------
+Title: "Family"
+Description: "I smiled, softly. It was nice to see Shiny again, after what felt like a lifetime of political turmoil, at home and abroad. Deciding to relax for a few, I jogged over to the Stallion and my teenaged niece, as they went over the growing filly's fencing lessons, sparring back and forth across the grass. "Hey, you two."
+
+"Hey, Twily!" Came Shining's reply, as Flurry beamed- she'd always enjoyed seeing me.
+
+The growing mare then bounded over to me, much like she had when she was a young filly- still not used to her larger than average wingspan, it seemed. "Hi auntie! Howzit in Equestria?"
+
+Equestria? Had.. had Cadance been keeping the two in the dark? Shining made no moves to correct her...
+
+"Oh, busy, you know how it is."
+
+"I can imagine," Shining nodded, before continuing. "What with you being D-Princess Celestia's new Science minister and all that. What brings you here?"
+
+They had. They had really been keeping my little Flurry-burry in the dark. "Oh, you know. Bureaucracy. I'm overseeing the opening of a new academy here, perhaps Cadance mentioned it?"
+
+"Oh, yes, the Crystal Academy, right? It's about time that opened."
+
+"Quite so." A thought crossed my mind. "In fact, why don't the three of us go tour it before all the students swamp in, eh?"
+
+"Why, that sounds like a splendid idea! Flurry, why don't you go put away your fencing equipment, and we'll make a family outing out of it."
+
+"That sounds excellent. Here, Flurry, I can teleport us to your room, that should make it quick."
+
+"Sure, Auntie!" With her approval, I did so, as we arrived inside her palatial room. She went to put away her gear, and I went about drawing a spell matrix. She returned, somewhat confused as I hit her with a strong sleep spell, before she was able to say anything. I exhaled. That was easier than I'd hoped. Turning to the door, I locked it, and levitated Flurry's somewhat weighty body over to my own. She'd forgive me eventually. The task done, I planted myself within the spell matrix, and lit up my horn. Next stop? [SOL.Capital.GetName]."
+
+Option A: "With a flash of bright, yellow light, I was gone."
+  - triggers: solarempiresparkles.21
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.32 [triggered by solarempiresparkles.33]
+--------------------------------------------------------------------------------
+Title: "Family"
+Description: "I smiled, softly. It was nice to see Shiny again, after what felt like a lifetime of political turmoil, at home and abroad. Deciding to relax for a few, I jogged over to the Stallion and my teenaged niece, as they went over the growing filly's fencing lessons, sparring back and forth across the grass. "Hey, you two."
+
+"Hey, Twily!" Came Shining's reply, as Flurry beamed- she'd always enjoyed seeing me.
+
+The growing mare then bounded over to me, much like she had when she was a young filly- still not used to her larger than average wingspan, it seemed. "Hi auntie! Howzit in Equestria?"
+
+Equestria? Had.. had Cadance been keeping the two in the dark? Shining made no moves to correct her...
+
+"Oh, busy, you know how it is."
+
+"I can imagine," Shining nodded, before continuing. "What with you being D-Princess Celestia's new Science minister and all that. What brings you here?"
+
+They had. They had really been keeping my little Flurry-burry in the dark. "Oh, you know. Bureaucracy. I'm overseeing the opening of a new academy here, perhaps Cadance mentioned it?"
+
+"Oh, yes, the Crystal Academy, right? It's about time that opened."
+
+"Quite so." A thought crossed my mind. "In fact, why don't the three of us go tour it before all the students swamp in, eh?"
+
+"Why, that sounds like a splendid idea! Flurry, why don't you go put away your fencing equipment, and we'll make a family outing out of it."
+
+"That sounds excellent. Here, Flurry, I can teleport us to your room, that should make it quick."
+
+"Oh, that's okay Auntie, I can teleport myself, thank you!" And with a flash, she was gone. I blinked, then shrugged, looking to Shining.
+
+"That's impressive for her age. How's things?"
+
+"Well enough, I suppose.. how are the negotiations going?"
+
+"Ugh. I'm trying to relax, Shiny. You're keeping her in the dark?"
+
+"Just until we get it all sorted out, one way or another. I... don't want her worrying."
+
+"Alright, But-" whatever I was about to say was cut off, as Flurry returned, without her fencing gear."
+
+Option A: "I saved my words; there'd be time to talk, later."
+  - triggers: solarempiresparkles.31
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.31 [triggered by solarempiresparkles.32]
+--------------------------------------------------------------------------------
+Title: "Family"
+Description: "I smiled, softly. It was nice to see Shiny again, after what felt like a lifetime of political turmoil, at home and abroad. Deciding to relax for a few, I jogged over to the Stallion and my teenaged niece, as they went over the growing filly's fencing lessons, sparring back and forth across the grass. "Hey, you two."
+
+"Hey, Twily!" Came Shining's reply, as Flurry beamed- she'd always enjoyed seeing me.
+
+The growing mare then bounded over to me, much like she had when she was a young filly- still not used to her larger than average wingspan, it seemed. "Hi auntie! Howzit in Equestria?"
+
+Equestria? Had.. had Cadance been keeping the two in the dark? Shining made no moves to correct her...
+
+"Oh, busy, you know how it is."
+
+"I can imagine," Shining nodded, before continuing. "What with you being D-Princess Celestia's new Science minister and all that. What brings you here?"
+
+"Oh, Negotiations, between the Empire and.. Equestria."
+
+"What for, Auntie? Is something wrong?"
+
+"Oh, no, nothing to worry about, Flurry-Burry." I chuckled, sighing softly behind the smile. "Just looking over old agreements. Mind if I join you two? I need to de-stress for a while."
+
+"Of course, Twi. Hey, Flurry, why don't you show Twilight what we've been practising?"
+
+I sat down on the grass, as the two ponies took up fencing positions once again, and urged myself to relax."
+
+Option A: "Negotiations could wait for now."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.26 [triggered by solarempiresparkles.31]
+--------------------------------------------------------------------------------
+Title: "Stonewalled"
+Description: "Before a word could even clear my lips, Cadance spoke up. "No."
+
+I stopped. I closed my mouth. I regarded her words. "Beg your pardon, Cadance?"
+
+The Princess steeled her gaze, as if attempting to stare into my soul. Her gaze itself was a poor attempt at recreating my Empress', through to her credit, it could have frightened a lesser pony on a bad day. "No. And we both know the question for which the answer belongs."
+
+I pursed my lips, and nodded. "In the interests of peace and keeping my family from having to shed each others' blood, I will ask anyways, Cadance. Are you willing to negotiate with Empress Daybreaker?" I then judged her with my gaze, eyes sliding upwards from behind my low-sitting reading glasses, as I took stock of her body language. "Or are we to spill even more Equestrian Blood this century?"
+
+The Cold Hearted Princess of the Frozen North scowled openly. "If that is what it comes to, then that is what it shall come to. Begone, Solar Witch, on penalty of death if you see fit to return."
+
+I opened my mouth to say something in response, heat rising from my belly to my now smouldering mane, restrained fury building behind my eyes, as the frosty air around me hissed and crackled from the sudden change of temperature. "Very Well." I growled, resisting the urge to smite the upstart empress where she stood - such were the gifts of the Sol Invicta. But, I bit my tongue, turned upon my hooves, and left, head held high, and eyes brimming with fury at the embarrassment."
+
+Option A: "Their time would come - soon."
+  - add_political_power = -40
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.34 [triggered by solarempiresparkles.26]
+--------------------------------------------------------------------------------
+Title: "Grand Entrance"
+Description: "I stepped proudly off the Solar Imperial express train, flanked by veteran inquisitors to my left and right. I myself stood squarely in the centre of the formation, the robes and finery of my station as Grand Solar Inquisitor catching in the winter breeze, as I swept my gaze across the gathered guards. I smiled, widely, a territorial and unfriendly smile. "Greetings, my good mares and stallions. We've an appointment with Her Highness, Mi Amore Cadenza. You will take us to her, post-haste."
+
+Within minutes, we were being lead through the doors of the castle itself, a cadre of Crystal Guards surrounding us, carrying very real and very loaded rifles, at parade rest. Not even worth the effort to dispatch them, really, if it came to blows. It'd take... perhaps fifteen seconds; eight if I actually cared enough to focus on them.
+
+Cadenza seemed shocked, as I made my way towards her throne, until I was ordered to stop by the guards. 
+
+"I come bearing a message from Our Empress, Daybreaker: She Who Raises The Sun, Sol Invicta, the Dawn Hammer, True Goddess of this mortal world, may she reign eternally." I bowed, formally, as I presented my ruler's titles to Cadenza. After the requisite time passed, I returned to my standing position, and my Solar-touched gaze met that of Mi Amore Cadenza's - for the first time since I'd arrived, as I relished in her fear and uncertainty. "Her message is as follows: you shall return you and your ponies to our Solar Fold," I paused, to ensure I had her full attention, and that she fully understood my ultimatum."
+
+Option A: "Or, you shall be fully and utterly destroyed, and your fiefdom turned to ash."
+  - triggers: solarempiresparkles.35
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.35 [triggered by solarempiresparkles.34]
+--------------------------------------------------------------------------------
+Title: "Sunrise"
+Description: "I gazed in utter shock as Twilight- no, Sunrise Sparkle; The Twilight I knew was clearly dead and gone- marched her way into the throne room, her contingent of Solar Imperial Inquisitors surrounded by guards, and haughtily proclaimed to bow immediately to Daybreaker's rule or perish. Unholy fires blazed behind her eyes, as she proclaimed her Empress' rule, and I bit my tongue momentarily as she awaited my response. Steeling myself, I obliged the Solar Witch."
+
+Option A: "We have no choice but to agree - lest they make true on their threats."
+  - triggers: solarempiresparkles.37
+
+Option B: "We shall stand firm against tyranny, from any source. Be hone harlot!"
+  - create_wargoal
+  - triggers: solarempiresparkles.36
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.37 [triggered by solarempiresparkles.35]
+--------------------------------------------------------------------------------
+Title: "As it should be"
+Description: "Cadance steeled herself, as I stood proudly before her, before allowing her gaze to relax and her shoulders to slump slightly. "Very well. We shall recognise Daybreaker's regime as our continuing overlords, beginning immediately, and shall fall back into the Equestrian Fold."
+
+I smiled, widely, baring my grinning teeth. Cadance was no fool, after all. "So glad of you to see reason, sister of mine. Now, effective immediately...""
+
+Option A: "I shall replace you as the Princess of Crystal Empire."
+  - set_country_flag = SOL_twilight_governor
+  - set_country_flag = CRY_solar_governorship
+  - retire_country_leader
+  - triggers: solarempiresparkles.40
+
+Option B: "Crystal "Empire" will be ruled directly from [SOL.Capital.GetName]."
+  - add_political_power = -200
+  - annex_country
+  - triggers: solarempiresparkles.40
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.40 [triggered by solarempiresparkles.37]
+--------------------------------------------------------------------------------
+Title: "Crystal Empire submits to Solar Empire"
+Description (variant 1): "[This.GetNewspaperHeader]In an unexpected, but in hindsight obvious, turn of events, the Crystal Empire has returned to the Solar Fold, at the clear and concise warning of Grand Inquisitor Sunrise Sparkle. Having laid her demands and consequences for not accepting them upon Mi Amore Cadenza's hooves, Sunrise was deathly clear in what would result from Cadance's choices should she refuse to rejoin the Solar Empire. As such, Mi Amore Cadenza has decided to rejoin the Solar Empire, in order to stave off the immediate threat of war. Subsequently, Cadenza has abdicated and been replaced by the Grand Inquisitor, who, as rumours say, is delighted to introduce Crystal Ponies to the light of the Sun..."
+Description (variant 2): "[This.GetNewspaperHeader]In an unexpected, but in hindsight obvious, turn of events, the Crystal Empire has returned to the Solar Fold, at the clear and concise warning of Grand Inquisitor Sunrise Sparkle. Having laid her demands and consequences for not accepting them upon Mi Amore Cadenza's hooves, Sunrise was deathly clear in what would result from Cadance's choices should she refuse to rejoin the Solar Empire. As such, Mi Amore Cadenza has decided to rejoin the Solar Empire, in order to stave off the immediate threat of war. Crystal Empire thus had been annexed as part of Solar Empire proper, and direct rule from [SOL.Capital.GetName] has been implemented."
+
+Option A: "We had no choice..."
+
+Option B: "All according to plan."
+
+Option C: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: solarempiresparkles.36 [triggered by solarempiresparkles.40]
+--------------------------------------------------------------------------------
+Title: "Foolishness"
+Description: "Cadance steeled herself, a fire within her eyes rivalling my own. "No."
+
+"No?" I echoed, giving her a chance to renege on her poor wording.
+
+"No," she doubled down, "We shall stand firm against any and all tyranny, including that of your ruler. Be gone, harlot, and do not return."
+
+I wanted nothing more than to smite the insolent whelp where she stood. It would be a boringly easy task. A simple flick of the horn, and she would be naught but ash upon holy fire burnt ground.
+
+But, Daybreaker's orders had been clear. My mane smouldered, as the odour of Sulphur bloomed in the air, and I grit my teeth. "Very well, you miserable excuse for an alicorn. Your chance was given. Now the blood of your peoples falls upon your hooves." And with my words spoken, I turned upon my hooves, surrounded by my loyal inquisitors and the Crystal Guard, and headed back towards the train. War would come, and war would come soon. And then Cadance would know the true ruination of Daybreaker's Holy Sun."
+
+Option A: "She has brought doom on herself - and I will be its harbinger."
+  - create_wargoal

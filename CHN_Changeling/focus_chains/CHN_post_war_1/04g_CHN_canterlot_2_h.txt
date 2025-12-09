@@ -1,0 +1,77 @@
+================================================================================
+FOCUS: CHN_canterlot_2_h
+================================================================================
+Name: "Sweet and Elite"
+Description: "The impending coronation of Queen Chrysalis in Canterlot necessitates a lot of preparation, an important aspect of which is the procurement of musicians for the ceremony. To this end, the Equestrian cellist Octavia Melody will be called up to perform. It is not unlikely that she will voice some personal objections, but that she will perform is already a foregone conclusion."
+
+Prerequisites: CHN_canterlot_2_e
+Cost: 2 days
+
+Effects:
+  - triggers: changelings_paxchrysalia.507
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.507
+--------------------------------------------------------------------------------
+Title: "Sweet and Elite"
+Description: "Jachs and Alcippe arrived at the party half an hour after it began, fashionably late as expected of them. Both were dressed to the nines in their finest dress uniforms, as befitting as two soldiers of the Heer were expected to be in a party for Canterlot high society — or what was left of it. Most of the nobles had fled Canterlot as the Heer advanced, but the lesser nobles and socialites that remained were more than willing to climb the now vacant ranks under the watchful eyes of their changeling occupiers. It seemed some ponies cared less about patriotism to their country and more about getting a better seat at the dinner table.
+
+The spacious manor, claimed from an old noble family by some upstart socialite that Jachs couldn't bother to remember the name of, was filled with ponies and dotted with changelings. Jachs could tell at a glance that the party was filled with infiltrators disguised as the wealthiest and most attractive nobles, which the rest of the vapid and foolish guests fawned over, but he paid them no mind. He wanted to talk to one pony only, and that was the renowned cellist playing a soothing if somber melody in the mansion's ballroom.
+
+He waited a respectful distance away for Octavia Melody to finish her performance, and only when she set aside her bow did he approach. "Lovely song, that," Jachs said as he approached. "I can see why you were renowned before the war."
+
+"And during it," Octavia said, avoiding meeting Jachs' gaze by turning aside to the small table that held a glass of water and a bite to eat. "And now that all the concert halls are closed, and I've been blacklisted by the new government because I helped with Equestria's propaganda effort, I have to play at small parties like this one just to get by. Thank you for that, by the way."
+
+Jachs didn't let the thinly-veiled barb get to him; Octavia was just one of many ponies whose lives had been upended by the war. "A regrettable side effect of the nasty business we call war," Jachs said, trying to be sympathetic. "Which is why I'm here to talk to you. I've got a proposal that I think could benefit us both.""
+
+Option A: "..."
+  - triggers: changelings_paxchrysalia.8507
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.8507 [triggered by changelings_paxchrysalia.507]
+--------------------------------------------------------------------------------
+Title: "Prisoner Blues"
+Description: ""I want you to play at Queen Chrysalis' grand coronation in Canterlot," Jachs said. "Her Majesty deserves the greatest musicians in all of Equus to be there for her coronation, where she takes the crowns of both the Hives and Equestria for herself. You were one of the best." Seeing the flat look on Octavia's face, Jachs frowned and shifted his weight. "You'd be amply compensated..."
+
+"No." Octavia scowled at the [CHN_GetJachsRank]. "I will not play any music for you or your queen. My heart is with Equestria, not your blasted hives. And even if I wanted to, I know you don't want me because I'm the best. You want me because I am a symbol of what Equestria used to be like, and you want tie strings to my hooves and dance me in front of the world like your marionette. It's nothing more than a power play, and I value my beliefs more than I do my life. And I refuse to be a puppet dancing to another puppet's tune."
+
+While Jachs searched for a response, Alcippe bristled and stepped forward. "I'm afraid you don't have a choice here," she bluntly informed the mare. "And you will address the [CHN_GetJachsRank] with more respect."
+
+"[CHN_GetAlcippeRank]," Jachs cautioned his subaltern, shaking his head. Then he turned back to Octavia. "But she is right. This is non-negotiable. I am here to discuss compensation out of courtesy for services rendered. Do realise that others in my position would have forced you to play on a chain and not given you anything in return."
+
+It took a few moments before Octavia responded. "Pay me whatever you want. That's not the compensation I want. I want two things. First, I want Sapphire Shores to be allowed to host a concert for the Equestrian POWs that I know you still have locked up in camps. She's become persona non grata like me, and the concert would benefit her as much as it would those POWs. Next..." She hesitated, as if she wasn't sure she should make the request or not. "Do not go through with the POW parade I know you're planning for Chrysalis' coronation. Have some mercy in your heart, if changelings even have one. Equestria is defeated and broken; how much longer are you going to rub our faces in the dirt?"
+
+That took Jachs by surprise. "How did you even know about that? That was supposed to have been secret."
+
+"You'd be surprised what you hear at parties like this one," Octavia said. Then she picked up her bow and set it to her cello's strings, ready to start the next song. "Please, reconsider the parade. And help out Sapphire Shores. Do those things, and I'll put some effort into my performance come coronation day.""
+
+Option A: "A concert for the POWs won't hurt anybody."
+  - add_political_power = -150
+  - set_country_flag = CHN_event_8507_allowed_performance
+  - triggers: changelings_paxchrysalia.508
+
+Option B: "The last thing we need is a concert to give broken ponies false hope."
+  - set_country_flag = CHN_event_8507_NOT_allowed_performance
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.508 [triggered by changelings_paxchrysalia.8507]
+--------------------------------------------------------------------------------
+Title: "A Concert Behind Prison Walls"
+Description: "The bus arrived promptly at nine in the morning, carrying Sapphire Shores, Octavia Melody, and the rest of the ponies that would perform in the concert, along with their equipment. Jachs and Alcippe watched from the balcony ringing the warden's office on the west side of the Canterhorn Prison, where the Canterhorn Mountain rose up sharply behind them. Extra guards had been posted around the walls of the prison, and a pair of soldiers leaned against a mounted machine gun overlooking the yard below them, a belt of brass ammunition loaded and ready to fire at a moment's notice.
+
+A crude wood and steel stage had been erected at one end of the yard, and the POWs had been assembled across from it. Many of the ponies were covered in scars and bruises from clashes with their guards, and some were thin, almost emaciated in their prison clothes. But as Sapphire and Octavia began a passionate and lively performance, some of that energy was taken up by the prisoners, and they had a reason to smile for the first time in months, if not years.
+
+When it was over, and the guards had gradually dispersed the prisoners back to their barracks, Jachs and Alcippe went down to see Octavia. The cellist had just finished giving Sapphire Shores a hearty hug, and when she turned to Jachs, she couldn't entirely remove the smile from her face. "Thank you for this opportunity, [CHN_GetJachsRank]," she said. "It meant a lot to those prisoners to have this concert. Maybe you're not so bad... for a changeling."
+
+Jachs had a little chuckle at his expense. "I've been hearing that a lot lately, though I'm not sure how much I believe it. Perhaps there's some truth in there."
+
+"Perhaps," Octavia admitted. Then she looked Jachs up and down. "I hope you're not trying to butter me up, [CHN_GetJachsRank]. I'm married to my music, you know."
+
+Alcippe rolled her eyes and placed herself between Jachs and Octavia. "You know, we're not always after love — or Love. The [CHN_GetJachsRank] is merely a changeling who wants to do right by us all, ponies and changelings each."
+
+"It was a joke," Octavia said, backing off slightly. Then she bowed her head. "I hope today has opened your eyes some, [CHN_GetJachsRank]. Think about what I asked you before, about the parade. If you're really trying to do the right thing..."
+
+The second part of that sentence didn't need saying."
+
+Option A: ""I'll think about it, I promise.""
+  - add_political_power = 70

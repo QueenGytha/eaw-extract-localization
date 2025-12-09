@@ -1,0 +1,49 @@
+================================================================================
+DECISION: CRY_miamorefate_d
+================================================================================
+Name: "Fate of Mi Amore"
+Description: "Princess Cadance has been taken captive. She has offered no resistance, though the same cannot be said for her husband. Both of them are confined to the dungeon. Now one question remains: what do we do with a deposed alicorn?"
+
+Cost: 15 political power
+One-time decision
+
+Triggered Events:
+  - crysom.42
+  - equestria.48
+  - equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: crysom.42
+--------------------------------------------------------------------------------
+Title: "Prisoners"
+Description: "The imprisoned Mi Amore family has been in the dungeons for long enough, awaiting their fate. Now it is time for [Root.GetLeader] to decide what they wish to do with the royal family."
+
+Option A: "Execute them."
+  - add_political_power = 150
+
+Option B: "Put them deeper in the mountain."
+  - add_stability = 0.05
+
+Option C: "Release them."
+  - add_political_power = -50
+  - triggers: equestria.48
+
+--------------------------------------------------------------------------------
+EVENT: equestria.48 [triggered by crysom.42]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Releases the Princess"
+Description: "After cutting all ties with the Crystal City and exerting our influence on other nations to do the same, we have managed to isolate the Crystal City to almost completely. At last, it seems our pressure was enough upon them, because this morning, we have received a telegram from Crystal City stating that they accept our conditions and will release the Royal Family and put them on a diplomatic train towards Canterlot. This is a great success for our diplomatic efforts."
+
+Option A: "Huzzah!"
+  - triggers: equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: equestria.50 [triggered by equestria.48]
+--------------------------------------------------------------------------------
+Title: "Royal Family Returned!"
+Description: "Today, Princess Cadance and her family arrived in Canterlot. They were still visibly weakened from their time in the dungeons under the Crystal City but they have been recovering in private apartments in Canterlot. Both of Royal Sisters were there to welcome them in person as the train pulled into the station. A heartwarming reunion took place after weeks of fear and uncertainty about their fate and health. Several therapists and friends have paid them visits, both on their journey home, or has been rumoured to be visiting in the near future. It is yet unclear if they'll return to the north to rule over the Crystal Empire. In light of this joyous moment, a national holiday has been declared declared until the end of the week.""
+
+Option A: "Thank the Stars they are alright."
+  - remove_ideas = royal_family_imprisoned
+  - set_country_flag = royal_family_returned
+

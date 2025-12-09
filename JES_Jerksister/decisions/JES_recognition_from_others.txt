@@ -1,0 +1,55 @@
+================================================================================
+DECISION: JES_recognition_from_others
+================================================================================
+Name: "Request Diplomatic Recognition"
+Description: "Independence means nothing without sovereignty, and sovereignty requires recognition from other nations. We cannot form proper relations with others if they don't treat us as equals, instead of a band of separatist terrorists."
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - tarrin.16
+  - tarrin.17
+  - tarrin.18
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.16
+--------------------------------------------------------------------------------
+Title: "Tarrin Asks For Diplomatic Recognition"
+Description: "The separatists in Tarrin, who recently gained their independence from [FRN.GetNameDef], have sent us a diplomatic envoy, asking for their newborn nation to be recognized by our government as a sovereign country.\n\nAccepting this request would mean that we not only acknowledge their independence as legal, but also enables us to form friendly ties with the young country. However, doing so would also likely anger some Francistrians, who may still think that Tarrin is a rightful part of their nation. Not only that, but justifying the military occupation of an area is much easier if you do not recognize it as a legal entity. And in the end, does Griffonia truly need yet another tiny statelet that can hardly sustain itself?"
+
+Option A: "We recognize Tarrin's independence."
+  - triggers: tarrin.17
+
+Option B: "Tarrin should not be independent at all."
+  - triggers: tarrin.18
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.17 [triggered by tarrin.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Recognizes Our Independence!"
+Description: "Good news from [From.GetNameDef]! Their government has officially recognized our nation as a sovereign, independent country and has agreed to form diplomatic ties with us. This is a landmark moment in our national history, and helps us secure our hard-earned freedom. A [From.GetAdjective] embassy will soon be established in our capital, allowing us to form closer relations with them in the future."
+
+Option A: "A victory for our cause!"
+  - add_political_power = 25
+  - add_stability = 0.01
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.18 [triggered by tarrin.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Does Not Recognize Our Independence"
+Description: "Bad news from [From.GetNameDef]. Their government has officially refused to recognize our nation as a sovereign, independent country, and continues to consider that our country legally belongs to either Aquileia, Francistria or a Pan-Griffonian government. They have also rejected our proposal to establish a [From.GetAdjective] in our capital. This will make it difficult to form proper diplomatic relations with them, and endangers our liberty. We should be wary of them in the future."
+
+Option A: "We don't need their recognition anyways."
+  - add_stability = -0.01
+

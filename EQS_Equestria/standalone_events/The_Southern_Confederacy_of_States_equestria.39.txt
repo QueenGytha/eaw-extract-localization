@@ -1,0 +1,105 @@
+================================================================================
+EVENT CHAIN: equestria.39
+
+TRIGGERED BY:
+  [EVENT] equestria.39
+
+Events in chain: equestria.39, news.201, civwar.110, scs.2, changelings.11, changelings.12, ncr_eqs_civil_war.1, ncr_eqs_civil_war.2, ncr_eqs_civil_war.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.39
+--------------------------------------------------------------------------------
+Title: "The Southern Confederacy of States"
+Description: "With the civil war raging on across Equestria many ponies have simply forgotten about the southern parts of Equestria, it has resulted in the south declaring their independence from Equestria and forming their own confederacy of states. Several Equestrian garrisons have been seized and their equipment distributed to distributed to errant militia regiments."
+
+Option A: "At least they aren't more communists."
+  - add_ideas = eqs_civil_war
+  - Grants Idea: "War of the Two Sisters"
+    Description: "The unthinkable has happened - the once peaceful land of Equestria has been divided and torn apart in a vicious struggle. As [EQS.GetLeader] and [NLR.GetLeader] battle to claim supremacy over Equus, opportunists, revolutionaries and secessionists have proclaimed their own sovereign nation-states, deepening the conflict even further."
+  - triggers: news.201
+  - triggers: civwar.110
+  - triggers: scs.2
+  - triggers: changelings.11
+  - triggers: ncr_eqs_civil_war.1
+
+Option B: "The wind blows from The South!"
+  - add_ideas = eqs_civil_war
+  - Grants Idea: "War of the Two Sisters"
+    Description: "The unthinkable has happened - the once peaceful land of Equestria has been divided and torn apart in a vicious struggle. As [EQS.GetLeader] and [NLR.GetLeader] battle to claim supremacy over Equus, opportunists, revolutionaries and secessionists have proclaimed their own sovereign nation-states, deepening the conflict even further."
+  - triggers: news.201
+  - triggers: civwar.110
+  - triggers: scs.2
+  - triggers: changelings.11
+  - triggers: ncr_eqs_civil_war.1
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: news.201 [triggered by news.201]
+--------------------------------------------------------------------------------
+Title: "[GER.GetNameDefCap] Forces [TUR.GetNameDef] to Submit"
+Description: "[This.GetNewspaperHeader]\nBeing faced by diplomatic and military pressure from the [GER.GetFactionName] to both the east and west, the [TUR.GetAdjective] government has been thrown into political turmoil.\n\nFollowing German and Soviet threats, the new government that has emerged from the chaos is far friendlier to the [GER.GetFactionName] than the old. Several eastern territories have already been ceded to [SOV.GetNameDef]. \n\nIndeed, certain hastily silenced dissenters have argued that the new government follows [GER.GetLeader]'s every whim."
+
+Option A: "The new Turkish government secures our competitiveness in the Mediterranean."
+
+Option B: "The terrible force of [GER.GetFactionName] is felling countries like dominoes."
+
+Option C: "[From.GetNameDefCap] couldn't resist the strength of the [GER.GetFactionName]."
+
+Option D: "The alliance is strengthening our position."
+
+--------------------------------------------------------------------------------
+EVENT: changelings.12 [triggered by changelings.11]
+--------------------------------------------------------------------------------
+Title: "War With [From.GetName]."
+Description: ""A fractured Equestria is a weak Equestria, that much is certain. The current situation in the aftermath of the War of the Two Sisters is very favourable to us as we seek to end this Equestrian blight once and for all. While Equestria struggles to put back together the pieces from its catastrophic civil war, we will be sure to take advantage of the chaos and confusion. The foolish [From.GetName] have split off from Equestria. The fractured state of our greatest enemy shall make them all the easier to conquer. Piece by piece we shall devour Equestria until there is nothing left to conquer. Divided they shall fall to our might!"
+
+Option A: "To war!"
+  - create_wargoal
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_eqs_civil_war.1 [triggered by equestria.39]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Civil War"
+Description: "Equestria has descended into Civil War. The ponies living to our east have declared themselves in rebellion against [EQS.GetLeader]'s government and have formed the [SCS.GetName]. Meanwhile, in the East, forces loyal to Nightmare Moon have risen up to bring about eternal darkness over the land. The Sunshine Peninsular to our east has found itself cut off from the rest of Equestria and without protection. A proposal has been put forth to bring the territory under our administration for the time being. It is not expected that Equestria will retaliate, for now."
+
+Option A: "We should bring the Sunshine Peninsular under our protection."
+  - triggers: ncr_eqs_civil_war.2
+
+Option B: "We will watch the situation closely."
+  - triggers: ncr_eqs_civil_war.3
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_eqs_civil_war.2 [triggered by ncr_eqs_civil_war.1]
+--------------------------------------------------------------------------------
+Title: "[NCR.GetNameDefCap] has Seized the Sunshine Peninsular"
+Description: "NCR troops have entered and occupied the Sunshine Peninsular on our south coast. While this land-grab breaks our treaties, we have had reassurances that the ponies who live there will receive the same rights as the other ponies living under their rule. With our nation in chaos, there is very little we can do for now to stop this."
+
+Option A: "We should bring the Sunshine Peninsular under our protection."
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_eqs_civil_war.3 [triggered by ncr_eqs_civil_war.1]
+--------------------------------------------------------------------------------
+Title: "The Sunshine Peninsular joins the Confederacy"
+Description: "For a moment it appeared that the Sunshine Peninsular would fall under the control of the human occupiers, but it appears that the NCR has no interest in the souther coast. Worried for their future, the ponies living there have voted on joining the Confederacy, seeking safety with their fellow southern brothers."
+
+Option A: "Welcome friends."

@@ -1,0 +1,60 @@
+================================================================================
+FOCUS: EQC_form_communist_unions
+================================================================================
+Name: "Form Communist Unions"
+Description: "In order to gain autonomy, we need to reduce our dependency on Equestria. By forming self-regulating worker unions, we can remove our industrial addiction to Equestrian goods, while teaching our citizens the benefits of self-rule. Surely this will only reinforce their democratic ideals."
+
+Prerequisites: EQC_recognise_stalliongrad
+Cost: 8 days
+
+Effects:
+  - add_ideas = EQC_communist_unions1
+  - set_country_flag = has_supported_commie_party
+  - clr_country_flag = maresoc_is_angry
+  - triggers: mareland.23
+
+--------------------------------------------------------------------------------
+EVENT: mareland.23
+--------------------------------------------------------------------------------
+Title: "The First Socialist Conference"
+Description: "The Great Depression and the push for independence have awakened a leftist sentiment in the people of New Mareland. It is in these favourable times that the Communist Party of New Mareland holds its first conference. The ponies and griffons meet, not in a fancy conference hall, but in an abandoned harbour warehouse, to show solidarity with the plight of the working class. As the conference progresses, three factions have formed, each with their own agenda.
+
+Lufty Star still leads the traditional wing of the Party, advocating a form of communism not unlike the one Stalliongrad has been practising. The Equalist faction under Blueberry Frost has more extreme ideas about Equality, arguing for a society without money and class. The third faction had drafted their own charter called Mareland Socialism, or Maresoc for short. Shocked gasps and protests are heard as these ponies explain their ideas for a truly stable society. Capitalism, they argue, can only be defeated by removing the entire system and rebuilding it from the ground up. Introducing new structures of government and reordering society to suit the party's wishes. As the event comes to a close, the excited delegates all cast their vote on the vision for New Mareland they support."
+
+Option A: "The Communist Party will lead the vanguard of the revolution."
+  - set_country_flag = has_supported_commie_party
+  - triggers: mareland.24
+
+Option B: "The Equalists will unite us all in true harmony."
+  - set_country_flag = has_supported_equalists
+  - triggers: mareland.24
+
+Option C: "MARESOC is right. We can't trust the capitalists."
+  - set_country_flag = has_supported_maresoc
+  - triggers: mareland.28
+
+--------------------------------------------------------------------------------
+EVENT: mareland.24 [triggered by mareland.23]
+--------------------------------------------------------------------------------
+Title: "MARESOC Denounces the Socialist Alliance"
+Description: "The supporters of MARESOC simply differ to much from the rest of the Socialist Alliance. They do not allow for compromise and seem to have lost all reason. Instead of banding together with their fellow allies in the left, they have decided to prepare for their final struggle alone. Should the government act on these threats?"
+
+Option A: "Leave the communists to solve their own problems."
+  - set_country_flag = maresoc_is_angry
+
+Option B: "Crack down on their supporters!"
+  - add_political_power = -150
+
+Option C: "We will make these troublemakers see the light of Equality one way or another..."
+  - add_stability = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: mareland.28 [triggered by mareland.24]
+--------------------------------------------------------------------------------
+Title: "Purges Among the Left"
+Description: "While the Communists and Equalists are our "allies" against capitalism, they lack vision and give in to capitalist ideals such as voting, equality and free choice. They do not understand that this will merely give room for the old order to manifest itself again. Therefore these concepts must be eliminated from pony consciousness.
+
+While it may be unsavoury if the capitalist press gets word of it, we must take action against such counterrevolutionary ideas. We will make key figures of the other factions disappear and convince others to join us. It is too late for them to stop us now, the end of history awaits."
+
+Option A: "Let us unite the left and mould it in our image."
+  - set_country_flag = mersoc_has_secured_control_of_the_left

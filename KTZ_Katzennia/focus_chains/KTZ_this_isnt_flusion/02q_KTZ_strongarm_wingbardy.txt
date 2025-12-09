@@ -1,0 +1,77 @@
+================================================================================
+FOCUS: KTZ_strongarm_wingbardy
+================================================================================
+Name: "Just One Missing Piece"
+Description: "At long last we have accumulated sufficient strength to impose our will upon the perfidious Griffons who still retain a foothold in our rightful lands. The time has come to correct this historical anomaly."
+
+Prerequisites: KTZ_victory_parades
+Cost: 3 days
+
+Effects:
+  - triggers: katzen_AF.653
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.653
+--------------------------------------------------------------------------------
+Title: "A Small Cartographic Mistake"
+Description: "Kattail, flanked by his advisors, stood in front of an immense, ornate wood table onto which an intricate political map of Western Zebrica was laid out. Across the table from him stood a group of [katren_holder.GetAdjective] diplomats. Kattail glanced at the map, gesturing to his blistering conquests from Asstyria to Maretonia.
+
+'There is one error on this map, gentlebirds. Could you point it out for me?' the Kaiser said with an almost light-hearted tone. The diplomats looked to one another, uncertain of how to respond. One shook his head and slightly puffed out his chest.
+
+Assertively, he responded. 'There is no error, Herr Kattail. This map is correct. Your cartographers are very impressive.'
+
+'I suppose some aid will be needed.' A Katzen aide took out a set of pins and put them down on Katren and Purrsia. 'Is this better?'
+
+'These territories were rightfully ceded to [katren_holder.GetLeader] by past treaties. We are its legal controllers. This is not an error.', the same diplomat responded. There was whispering between the other Griffons.
+
+'Yes. Treaties signed with a now-defunct Abyssinian state. But consider.' Kattail grabbed a data sheet. 'Over the past five years, our industries, armies and population have all increased tenfold.' He looked back at the griffons. 'Have yours?'
+
+The griffons remained silent for a few seconds, alternatively staring at the map and then Kattail. 'And so?', one tentatively replied.
+
+'And so, draw your own conclusions, gentlebirds. I have nothing else to add and as such this meeting is dismissed. I expect to hear from [katren_holder.GetLeader] regarding the correction of this cartographic anomaly by the end of next week.' Kattail would stare at the diplomats as they shook their heads and departed while mumbling amongst themselves.
+
+He snickered to himself. He was usually more direct with his demands, but, given how irrelevant Wingbardy had become in the face of his ever-growing empire, he couldn't resist but put up this quaint little show every time a Cycle got to this point.
+
+After all, trying to conquer infinity can get a little repetitive after a while."
+
+Option A: "Will they yield? So exciting!"
+  - triggers: katzen_AF.615
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.615 [triggered by katzen_AF.653]
+--------------------------------------------------------------------------------
+Title: "Kaiser Kattail Demands Return of Abyssinian Holdings"
+Description: "The Katzen government, fresh out of a flurry of hugely-successful conquests throughout western Zebrica, has approached [ROOT.GetLeaderName] demanding for the immediate return of Katren and Purrsia to Abyssinian rule.
+
+Citing Katzennia's recent military success as proof of their validity, the demands leave no room for compromise and threaten immediate military action if they are not acceded to within the next week."
+
+Option A: "It is no use fighting over some sandy islands."
+  - triggers: katzen_AF.616
+
+Option B: "These are ours!"
+  - triggers: katzen_AF.617
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.616 [triggered by katzen_AF.615]
+--------------------------------------------------------------------------------
+Title: "[katren_holder.GetName] Returns Abyssinian Holdings!"
+Description: "Following brief yet intense negotiations, a triumphant speech had Kaiser Kattail announce the triumphant return of Katren and Purrsia to Katzen rule, finally wiping away the last traces of Griffonian influence over what used to be Abyssinia.
+
+In celebration, the Kaiser himself toured the reclaimed territories before meeting with the Ras of Purrsia, where he, in accordance with Katzennia's laws regarding nobility, was promoted to the region's Katzgovernor."
+
+Option A: "Excellent."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.617 [triggered by katzen_AF.616]
+--------------------------------------------------------------------------------
+Title: "[katren_holder.GetName] Refuses Return of Abyssinian Holdings!"
+Description: "Negotiations have all but broken down between Kaiser Kattail and [katren_holder.GetName], whose diplomats have decreed the return of Purrsia and Katren to be 'unthinkable' and an 'affront to their colonial sovereignty'.
+
+It has become clear that force of arms remains the only option if we want to reclaim these territories."
+
+Option A: "Quickly seize it by force!"
+
+Option B: "Then war it is!"
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - declare_war_on

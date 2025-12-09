@@ -1,0 +1,107 @@
+================================================================================
+FOCUS: WNG_the_republican_cause
+================================================================================
+Name: "The Republican Cause"
+Description: "In 978 the griffons dared to dream and ever since then, that dream has not died yet. The cause of liberty has defenders yet on this continent! Let us align ourselves with our fellow republicans and help put an end to tyranny. We will not accept anything less than our dreams becoming a reality!"
+
+Prerequisites: WNG_our_new_place_in_the_world
+Cost: 5 days
+
+Effects:
+  - triggers: generic.2
+
+--------------------------------------------------------------------------------
+EVENT: generic.2
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] seeks to join the [Root.GetFactionName]"
+Description (variant 1): "In the face of increasing threats to liberty and democratic values, the [alliance_applicant.GetAdjective] look to us as the defenders of freedom. They now wish to be admitted into our alliance, both to enjoy our protection and to stand with us against the forces that would threaten democracy."
+Description (variant 2): "Our plight to overturn the current world order has not escaped the notice of like-minded nations. The [alliance_applicant.GetAdjective] recognize that their best chance to carve out a prosperous future for themselves is to align with us in the coming conflict, and they have therefore offered to formally join us against our enemies."
+Description (variant 3): "[alliance_applicant.GetNameDefCap] has recognized that she must band together with fellow socialist republics to strengthen the place of Communism in the world. Accepting our leading role in the international plight of the worker, the [alliance_applicant.GetAdjective] now request to formally enter into an alliance with us."
+Description (variant 4): "As the current upheavals in international politics continue to reverberate through the world, the [alliance_applicant.GetAdjective] have deemed us to be their greatest chance of surviving these tumultuous times. They therefore request to be admitted into our alliance, so that we may weather the coming storm together."
+
+Option A: "All who stand for liberty and democracy may stand with us."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option B: "The world belongs to all who are strong!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option C: "If we stand together, the revolution cannot but prevail."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option D: "And weather it, we shall!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option E: "We are better off without them."
+  - triggers: generic.4
+
+--------------------------------------------------------------------------------
+EVENT: generic.3 [triggered by generic.2]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] welcomes us to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "The next day, Sköldsvärd returns to the conference room to meet a smiling but bleary-eyed President. "Congratulations," he says, extending a claw. "For better or worse, I am here to offer our decision."\n\nThe baffled monarch looks down at it. "What do you mean, my good griffon?" she asks.\n\n"While you were sleeping, Highness, my cabinet spent the whole night in debate. I will be honest with you and say that Vedina is not a partner that we looked for, but perhaps it is one that we needed. The finer points of our cooperation need to be ironed out, but the Entente and the Republic welcomes you into our fold."\n\nAn elated Sköldsvärd takes his claw and shakes it happily, startling the more formal among her retinue. She may be royal, but she is after everything still a griffon, and a young one at that. All of her hard work, her worries, and the future of her nature hanging over her, and for the first time in ages she feels like she can breathe."
+Description (variant 3): "[FAT.GetLeader] and Sköldsvärd converse long into the night, and even more the next day. He is a pragmatic griffon, and she finds him charming in a gruff sort of way. He's a veteran of both war and political disaster, and while he has sympathy for her harmonist outlook, he refuses to be tied down to it.\n\nEventually, they reach an accord. Vedina and the republicans will stand together against the Empire. It's high time that these warmongering conquerors meet their end!"
+Description (variant 4): "Vedina has always prized itself on honour. We have talked chivalry and courage into the ground, and take great pride in our traditions. But wisdom is also a virtue, and part of being a good knight is making the most of your strengths for a good cause. Few love the Empire, but they can see the wisdom in picking the devil you know. It might not be the bravest, but it is probably the safest course of action to hitch our star to the rising star of the Regent. Especially now that we have assurances that the Imperials will keep their claws off our culture and our society, perhaps we can help push them towards a better and more honorable course. Who knows? At best Vedina can help stabilize the continent. At worse, we'll be safe from our neighbors and a rapidly changing world. Long live the Empire! For better or worse."
+
+Option A: "Together we shall defend democracy."
+
+Option B: "None can stand against us!"
+
+Option C: "The workers' plight could not ask for finer champions!"
+
+Option D: "We shall set our differences aside, for now."
+
+--------------------------------------------------------------------------------
+EVENT: news.289 [triggered by generic.3]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] joins the [alliance_inviter.GetFactionName]"
+Description: "[This.GetNewspaperHeader]\nEarlier today, [alliance_inviter.GetNameDef] and [alliance_applicant.GetNameDef] issued a joint statement that the latter has now been formally granted member status of the [alliance_inviter.GetFactionName]. Whether this partnership will be used for offensive or defensive purposes remains to be seen, but undoubtedly extensive joint military planning is already under way."
+
+Option A: "We are stronger together."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option B: "They seek strength in numbers."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option C: "It will not avail them!"
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option D: "The war escalates..."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option E: "Our alliance grows stronger."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+--------------------------------------------------------------------------------
+EVENT: generic.4 [triggered by news.289]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] denies request to join the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "President [JER.GetLeader] had been distant for her whole visit, but today he just seemed grim. Sköldsvärd sat down as she had several times, and noticed that he did not speak at all right away.\n\n"I have unfortunate news," he said suddenly, startling her. "Your Highness, I confess that I had hoped that the Republic could aid you. I am sworn enemy of royalty, but griffon to griffon, I like you. But the Republic cannot afford to tie itself to a backwards nation, especially one under a royal yoke. The Empire's threat is too great, and the world is too dangerous for such sentimentality. I am sorry. The cabinet and the people's assemblies have spoken, and with a heavy heart, I must ask you to and your retinue to leave." He rose stiffly, and bowed before leaving a stunned royal behind him."
+Description (variant 3): "[FAT.GetLeader] is a hard griffon. He's seen too many dewy-eyed idealists die, and had to order the deaths of at least some of them. His life has become a quest to restore the republic, and he will stop at nothing. He is cordial to Vedina's lady, but as talks go on he seems more and more unimpressed with our military capability. Our lack of modern technology, our reliance on knights, and the state of our economy at last prompt him to quip that we've asked him to tie himself to a country with all of the problems he has, but worse.\n\nEventually, Sköldsvärd must concede defeat. The Republic is too embittered, too fragile, too desperate, and too stubborn to see the error of their ways. [FAT.GetLeader] and his government cannot be reasoned with. We can only hope that they aren't destroyed by the Empire."
+Description (variant 4): "There are moments that leave entire countries temporarily paralyzed, and this is one of them. Nobles in Turhamn sit in stunned silence, struggling to understand how everything could have fallen apart. The merchants have closed their shops. The peasants, even, have begun to worry about what the future holds.\n\nThe Imperial response to our petition is an open letter posted through Vedina which advises our benighted land to "look to your own defenses" and wishes us luck, but also officially cuts all ties between us. Not only will they spare no resources to preserve their protectorate, but in fact if they win out from the host of dangers assailing them then we may one day have an imperial army at our door. Times are bleak, and if even the Empire won't take us back, can we find friends elsewhere?"
+
+Option A: "They call themselves defenders of liberty?"
+
+Option B: "Then we will crush them, too!"
+
+Option C: "Their revolution is corrupt!"
+
+Option D: "Our differences were too great."

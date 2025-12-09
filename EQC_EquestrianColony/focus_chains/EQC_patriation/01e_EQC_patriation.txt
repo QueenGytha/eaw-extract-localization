@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: EQC_patriation
+================================================================================
+Name: "Patriation"
+Description: "We can no longer rely on Equestria for help. They have proven that they have no interest in our plight. The only hope for New Mareland is to seek our own path in the world."
+
+Prerequisites: None (root focus)
+Cost: 8 days
+
+Effects:
+  - add_ideas = EQC_patriation_idea
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = hide_surpress_fascism
+  - set_country_flag = hide_surpress_communism
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = hide_censor_press
+  - Grants Idea: "Patriation"
+    Description: "New Mareland will be free! We will decide our own future, and not bureaucrats from across the ocean who give no care or consideration to our situation."
+  - triggers: eqc_news.1
+
+--------------------------------------------------------------------------------
+EVENT: eqc_news.1
+--------------------------------------------------------------------------------
+Title: "New Mareland Seeks Patriation"
+Description: "[This.GetNewspaperHeader]An emergency session of New Mareland's Commonwealth Congress came to a close this morning with a vote of 150 to 76 in favour of seeking immediate separation of government from Equestria. This follows the collapse in negotiations between Equestria and New Mareland on the subject of New Mareland sovereignty and the poor economic situation that ravages the nation. The vote has been applauded by many as the first true step on the path of independence. The Governor-General and many in the ruling UEP have remained mute on the matter."
+
+Option A: "We stake our own path!"
+
+Option B: "We can only blame ourselves."
+
+Option C: "Interesting."

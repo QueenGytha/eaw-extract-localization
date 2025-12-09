@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: ZES_disband_monopolies
+================================================================================
+Name: "Divide the Companies"
+Description: "Many large corporations and monopolies held Gryphus in their claws. These entities are rotten to their foundation, born from schemeing and exploitation of the population. To ensure healthy competition, Pasarinha has decreed the dissolution of these companies into smaller entities in accordance to the antitrust laws."
+
+Prerequisites: ZES_gryphian_unrest
+Cost: 5 days
+
+Effects:
+  - triggers: kasa.83
+
+--------------------------------------------------------------------------------
+EVENT: kasa.83
+--------------------------------------------------------------------------------
+Title: "The Gara Sórti Suspicion"
+Description: "A new company was recently registered in Riaportu under the name of Gara Sórti Incorporated. Despite appearing out of thin air, it immediately acquired a great deal of smaller businesses and announced many projects. After some investigations, it appeared that it is primarily backed by wealthy Sicameonese-Gryphussian families. While their names don't appear on the records of those who directly participated in the management of the Gryphusische Südkontinent-Gesellschaft, there are strong suspicions that these families directly or indirectly benefited from their business. Our financial advisors also claim that many deals made by the new company point to a resurgence of the old Gryps-Süd GmbH network of relations and might be a front for some families currently under greater scrutiny.
+
+Overall, some think that the Gara Sórti pose an internal threat to the economic stability and fairness of Kása while also depriving native Gryphussian of economic prosperity. Overall, it would mean that the war of liberation may have been for naught as the old elite just remain in power by whitewashing themselves as Kásan. On the other hoof, some within the administration argue that the Kásan civil code would prevent Gara Sórti from ever gaining the kind of power the old Gryps-Süd GmbH had within the Free Towns. In addition, they would have to compete with Kásan and Macawian companies without any of the old advantages they had. Finally, unless these families were found guilty of crimes, we can't stop them from peacefully living their lives."
+
+Option A: "We can trust in Kásan labour laws to handle them."
+  - triggers: kasa.84
+
+Option B: "Break these up."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: kasa.84 [triggered by kasa.83]
+--------------------------------------------------------------------------------
+Title: "The Gryphussian Labour Unions Protest"
+Description: "This week a vast coordinated protest was organized by the Solidarity Movement and its leader Edward Piorowski against the Gara Sórti corporation. Edward Piorowski is a long-time fixture of the Gryphussian socialist opposition to the old regime. He was particularly involved in labour disputes against the unethical and brutal methods of the Gryphusische Südkontinent-Gesellschaft. It is therefore no wonder that when families with ties to the old corporation resurfaced to form the Gara Sórti corporation, he rallied his old comrades to denounce their attempt at maintaining their hold on the Gryphussian economy.
+
+While some feared that he may be attempting to take radical and violent action against his old foe, the protest was largely peaceful and seemed to be more about warning the corporation than staging any revolutionary action. Piorowski also took the occasion to call on the Kásan administration to strengthen the labour laws in Kása. He concluded his speech to the labour unions that should any unethical treatment of workers be resumed, strikes should be their immediate response."
+
+Option A: "Let us organize a mediation."
+  - add_stability = -0.05

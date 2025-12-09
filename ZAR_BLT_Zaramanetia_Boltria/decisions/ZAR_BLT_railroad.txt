@@ -1,0 +1,58 @@
+================================================================================
+DECISION: ZAR_BLT_railroad
+================================================================================
+Name: "Expanding the Trans-Zebharan to Camelkand"
+Description: ""
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - zarantia.301
+  - zarantia.3011
+  - zarantia.3012
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.301
+--------------------------------------------------------------------------------
+Title: "An Offer from Zarantia"
+Description: "The Imazeeb tribes of the desert have always valued trade, as transporting goods across the Zebhara was one of their few incomes. Yet, united under the state of Zarantia, they too have changed with the times. Their leader has contacted us about building a railroad across our territory to connect to a great trans-zebharan network. The clever zebras have of course written the deal so it will benefit them the most, as the core of the network goes through their lands, but there's no doubt we would benefit as well. Should we agree to the proposal?"
+
+Option A: "Let's do this!"
+  - add_timed_idea
+  - Grants Idea: "Payment to the Trans-Zebharan Railroad Initiative"
+    Description: ""
+  - triggers: zarantia.3011
+
+Option B: "Nah."
+  - set_country_flag = ZAR_expanding_railroad_refusal
+  - triggers: zarantia.3012
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.3011 [triggered by zarantia.301]
+--------------------------------------------------------------------------------
+Title: "The Railroad Expands"
+Description: "We have just received confirmation that [FROM.GetName] has agreed to our proposal, and that the railroad construction can begin at once."
+
+Option A: "Fantastic!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.3012 [triggered by zarantia.301]
+--------------------------------------------------------------------------------
+Title: "Our Offer Is Refused"
+Description: "Sadly, it seems [FROM.GetName] have refused our offer, and our plans to expand the railroad through their territory will have to be put on ice. Perhaps they will change their minds in the future, but for now the rail stops at their border."
+
+Option A: "Damn it!"
+  - add_political_power = 50
+  - clr_country_flag = ZAR_expanding_railroad
+

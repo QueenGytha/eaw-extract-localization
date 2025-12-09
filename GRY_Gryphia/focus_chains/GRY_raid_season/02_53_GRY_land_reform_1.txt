@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: GRY_land_reform_1
+================================================================================
+Name: "Seize Noble Property"
+Description: "The decadent nobles have done nothing but argue over petty differences and squander their wealth on frivolities. We will confiscate their vast estates and distribute them to our peasants, who are the true future of the state. 
+
+The nobles will undoubtedly be furious with this move, however..."
+
+Prerequisites: GRY_young_socialists
+Cost: 3 days
+
+Effects:
+  - add_ideas = GRY_comm_land_reform_1
+  - Grants Idea: "Seized Land From The Nobles"
+    Description: "We have redistributed the Nobles' land to the people. The peasants are happy, but the former nobles are absolutely furious. §RWe might face a counterrevolution soon§!, unless we can §Rfully break the landlords' power...§!"
+  - triggers: gryphianhost.125
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.125
+--------------------------------------------------------------------------------
+Title: "Reactionary Uprising!"
+Description (variant 1): "Terrible news! Our seizure of substantial parts of their estates has enraged the aristocrats, and our indecision in decisively stripping away their power has enabled them to rise up. They have banded together with disaffected elements within the military, as well as anti-communists the countryside over, and declared their intent to topple the Government and restore the old Hetmanate. Chaos descends upon our lands, as we slip into civil war..."
+Description (variant 2): "Hetman Bulba's closest associate, Vereskopadsky is determined to save his country from the brutal Communist thugs that killed his master and father-figure."
+Description (variant 3): "Hetman Bulba's closest associate, Vereskopadsky is determined to save his country from the brutal Communist thugs that killed his master and father-figure."
+
+Option A: "The Revolution shall triumph!"
+  - remove_ideas = GRY_communist_army
+  - set_country_flag = GRY_neutral_rebellion
+  - start_civil_war
+  - triggers: gryphianhost.126
+
+Option B: "Glory to the Hetman!"
+  - remove_ideas = GRY_communist_army
+  - set_country_flag = GRY_neutral_rebellion
+  - start_civil_war
+  - triggers: gryphianhost.126
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.126 [triggered by gryphianhost.125]
+--------------------------------------------------------------------------------
+Title: "Officers Defect!"
+Description: "More bad news! We have never been entirely sure of the loyalty of the old officer corps, but they seemed content to work for us in the past. Little did we know that this was only a ruse to buy time! Now that reactionary forces have risen up the overthrow Communism, several of our most skilled generals have defected, declaring their loyalty to the new Hetman and his army."
+
+Option A: "We should have purged them when we had the chance!"

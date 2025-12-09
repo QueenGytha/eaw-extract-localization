@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: HLR_Call_Help
+================================================================================
+Name: "A Plea for Aid"
+Description: "It is not enough.
+The Dread League is too strong.
+
+We must dispatch couriers to our nearest neighbours if we are to truly hold back the Dread League. We must hope for the best, as the future hinges on their decisions."
+
+Prerequisites: (HLR_Dying_Salvation OR HLR_No_Capitulation)
+Cost: 10 days
+
+Effects:
+  - triggers: arcturian.8
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.8
+--------------------------------------------------------------------------------
+Title: "The [HLR.GetName] Calls for Help"
+Description: "We have been visited by a messenger griffon from the [HLR.GetName] claiming to be under siege from skeletons and zombies. These bold claims are backed up by words alone, the messenger cannot provide the evidence that such a claim warrants.
+
+Do we answer their call for aid? We do not know how legitimate these claims are, but failing to help could lead to our demise if we do not aid their cause."
+
+Option A: "We should send them our soldiers to hold back this undead horde!"
+  - add_manpower = -5000
+  - triggers: arcturian.9
+
+Option B: "We can only supply our weaponry, make sure they receive it."
+  - triggers: arcturian.10
+
+Option C: "We cannot, or will not help them."
+  - triggers: arcturian.11
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.9 [triggered by arcturian.8]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Sends Us Recruits"
+Description: "[From.GetName] has sent us able bodies recruits to join our army. These soldiers are vital to our survival and the containment of the Dread League. We are forever in their debt."
+
+Option A: "We are eternally grateful for their aid."
+  - add_manpower = 5000
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.10 [triggered by arcturian.9]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Sends Us Weapons"
+Description: "[From.GetName] has sent us weapons to aid in the fight against the Dread League. They will be assigned to the newest recruits and the divisions struggling to cope on the front lines."
+
+Option A: "Guns are better than nothing, we must ensure they are put to use!"
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.11 [triggered by arcturian.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Denies Us Aid"
+Description: "[From.GetName] has refused to send us aid, it appears our warning were not heeded. The fools may have signed our deaths, and theirs by extension if we fail."
+
+Option A: "Our outlook on the future grows ever darker."

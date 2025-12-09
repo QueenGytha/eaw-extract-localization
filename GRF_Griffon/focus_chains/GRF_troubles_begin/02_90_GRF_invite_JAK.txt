@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: GRF_invite_JAK
+================================================================================
+Name: "Invite Jaki-Clan to the NRB"
+Description: "Jaki-Clan lies west of us, standing against the aggressors that surround them. We should invite them to the Northern Bloc to start building a mutually beneficial relationship and protect their sovereignty. Hoof to talon, the agreement that we reach should allow for a brighter future for both peoples. Let us hope they agree to it."
+
+Prerequisites: GRF_northern_bloc
+Cost: 5 days
+
+Effects:
+  - create_wargoal
+  - triggers: griffons.36
+
+--------------------------------------------------------------------------------
+EVENT: griffons.36
+--------------------------------------------------------------------------------
+Title: "An Offer To Join The Northern Bloc"
+Description: "We have been approached by a griffon envoy from the nation of Nova Griffonia. The diplomats speak of offering our nation the chance to join the Northern Bloc, a democratic union which promotes the basic rights of every individual. They mention a wide variety of plans, plans such as collaborative technological pursuits, an industrial development initiative, and several military drills that can be planned and implemented in the future.\n\nDo we accept, or do we decline? We may not see another proposal like this again."
+
+Option A: "We see no reason to decline this offer."
+  - add_political_power = 25
+  - triggers: griffons.37
+
+Option B: "We see nothing to gain from this.\nWe must decline."
+  - add_political_power = -25
+  - triggers: griffons.38
+
+--------------------------------------------------------------------------------
+EVENT: griffons.37 [triggered by griffons.36]
+--------------------------------------------------------------------------------
+Title: "Member State Of The Northern Bloc"
+Description: "Now a member state of the Northern Bloc, we stand to gain from our new-found allies and friends. Many great things await us down the path of cooperation, we were wise to accept their offer."
+
+Option A: "To a long and prosperous future!"
+
+--------------------------------------------------------------------------------
+EVENT: griffons.38 [triggered by griffons.37]
+--------------------------------------------------------------------------------
+Title: "An Offer Refused"
+Description: "Diplomatic or cultural differences have lead us to declining the offer to join the Northern Bloc. Cooperation simply wasn't possible between out nations, so we must simply observe the consequences of our decision."
+
+Option A: "It is a shame, but it never would have worked."

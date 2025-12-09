@@ -1,0 +1,49 @@
+================================================================================
+FOCUS: WIT_fight_against_radicalism
+================================================================================
+Name: "Take A Stand Against Radicalism"
+Description: "The River Coalition is endangered from within by extreme ideologies and ruthless rulers who do not care for the sanctity of law and order. If we wish to truly remain united, we must expunge these internal threats from our Coalition! We must contact other moderates in the Coalition and convince them that this act must be done as soon as possible, before it is too late."
+
+Prerequisites: WIT_centrist_paramilitary
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.135
+  - triggers: wittenland.136
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.135
+--------------------------------------------------------------------------------
+Title: "Regarding Radicals In The Coalition"
+Description: "The President of the Republic of Wittenland, [WIT.GetLeader], has proposed something very unusual: He says the River Coalition should not accept member-states that are proponents of dangerous and extreme ideologies, because they threaten the unity of the Coalition. He wishes to hold a vote about expelling these members from the Coalition.
+
+While he has a point, forcefully removing members from our Coalition would not only weaken it greatly, but dissuade any other nations from joining our alliance. We should therefore consider carefully if we want to vote yes on this proposal."
+
+Option A: "We must deny this proposition."
+
+Option B: "He is right, the Coalition is no place for extremists!"
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.136
+--------------------------------------------------------------------------------
+Title: [wittenland.136.t - not found]
+Description (variant 1): "[Root.GetLeader] submitted his proposal about expelling radicals from the River Coalition to other member-states, and now all the responses have arrived. Unfortunately, they are not what we had hoped for. A majority has rejected the proposition, saying that the River Coalition cannot weaken itself in these uncertain times, and that forcefully revoking membership is unprecedented and would dissuade other nations from joining the Coalition."
+Description (variant 2): "[Root.GetLeader] submitted his proposal about expelling radicals from the River Coalition to other member-states, and now all the responses have arrived. They are exactly what we had hoped for. A majority has approved the proposition and the proceedings to expel nations with radical governments from the Coalition is well underway. With this act, the Coalition will hopefully be more united in purpose than before."
+
+Option A: "It seems others aren't enlightened centrists like us..."
+  - add_political_power = -50
+
+Option B: "Excellent!"
+  - add_political_power = 50
+  - triggers: wittenland.137
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.137 [triggered by wittenland.136]
+--------------------------------------------------------------------------------
+Title: "Expelled From The Coalition!"
+Description: "Shocking news has arrived in our capital today, as other member-states of the River Coalition have decided to expel nations with radical governments. Apparently ours qualifies as one and as such, our membership and any privileges brought by it have been revoked.
+
+This proposition was put forward by [WIT.GetLeader] of Wittenland, who is himself radical in his centrism. Yet it seems like that does not matter, as a majority voted to accept his foolish idea. Now we are left on our own, without any allies."
+
+Option A: "The Coalition won't survive without us."
+  - add_political_power = -25

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: FRE_buy_bombers
+================================================================================
+Name: "Acquire Bombers"
+Description: "Lake City has the heavy aircraft we need to start a bomber force. Perhaps the Lake Ponies would be interested in a deal. If the price is right, perhaps they will be willing to part with some of their bombers."
+
+Prerequisites: FRE_build_airstrips
+Cost: 8 days
+
+Effects:
+  - triggers: freeponies.5
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.5
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Wants to Buy Some Bombers"
+Description: "Our friends all the way over in Pònaidhean have decided to start an air force. Although these ponies have only just now built their first airport, they are seeking to kick-start their air fleet with some foreign planes. Instead of starting with small fighters, they have set their sights on some heavier bomber craft. The Pònaidheans have offered a sizable sum of money, mostly in the form of valuable clothing, as compensation for us providing them with some of our old aircraft. Shall we sign the deal?"
+
+Option A: "They are part of the Coalition, so sure."
+  - triggers: freeponies.6
+
+Option B: "What good will those planes do in their hooves?"
+  - triggers: freeponies.7
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.6 [triggered by freeponies.5]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Sold Us Some Bombers"
+Description: "Our friends in [From.GetName] have accepted our terms! The planes are coming our way and soon we will be able to start training our airponies! This is a big win for diplomacy within the River Coalition and shows that we can indeed rely on our friends."
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.7 [triggered by freeponies.6]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Doesn't Want to Sell us any Bombers"
+Description: "Sadly, our friends from [From.GetName] don't want to sell us any bombers. They said that they'd rather keep the planes to themselves, for safety reasons. It seems that we will have to make our own planes if we want to actually use our new airfield..."
+
+Option A: "Awww..."

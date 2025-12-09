@@ -1,0 +1,59 @@
+================================================================================
+EVENT CHAIN: griffons.39
+
+TRIGGERED BY:
+  [EVENT] griffons.39
+
+Events in chain: griffons.39, griffons.40, griffons.41
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.39
+--------------------------------------------------------------------------------
+Title: "A Difficult Choice"
+Description: "Nova Griffonia has given us an ultimatum, we must either accept their terms and integrate into the nation, or we can resist and get "crushed under their talons" as they put it. Nova Griffonia seems eager to honour this promise though, choose wisely."
+
+Option A: "We must accept these terms, we can stand to lose everything."
+  - add_political_power = 25
+  - triggers: griffons.40
+
+Option B: "Never! We will not let ourselves be bullied into submission by them!"
+  - add_political_power = 50
+  - triggers: griffons.41
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.40 [triggered by griffons.39]
+--------------------------------------------------------------------------------
+Title: "The Integration of the Frontier"
+Description: "Virgil has given in to our demands.
+
+The Frontier will undergo a process of integration that should see the banditry and lawlessness eradicated from those lands. The Frontier was a mistake that should have been dealt with sooner."
+
+Option A: "We are glad we could end this issue peacefully."
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.41 [triggered by griffons.39]
+--------------------------------------------------------------------------------
+Title: "The Frontier Resists"
+Description: "Virgil did not take our threat as seriously as we thought he would. We can follow through with our promise, or simply turn the blind eye and pretend they don't exist.
+
+We must advise against the latter option however, as public opinion would plummet dramatically in response to our sudden change of mind."
+
+Option A: "War it is then.
+Law will be brought to the Frontier."
+  - add_stability = -0.05
+  - declare_war_on
+
+Option B: "We simply do not have the means to integrate them after a conquest."
+  - add_political_power = -50

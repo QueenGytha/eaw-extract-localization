@@ -1,0 +1,88 @@
+================================================================================
+FOCUS: FRN_the_counts_speech
+================================================================================
+Name: "The Count's Speech"
+Description: "For the first time during his reign, Count Francis IX has decided to hold a public speech addressing the nation. It will be broadcast on radio to every household that owns one and will concern the future of the nation. It remains to be seen if the Count can keep his stutter under control during the speech, however."
+
+Prerequisites: FRN_frexit AND FRN_talk_to_angry_bird AND FRN_curtail_privileges
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.36
+
+--------------------------------------------------------------------------------
+EVENT: francistria.36
+--------------------------------------------------------------------------------
+Title: "The Count Speaks"
+Description: "Francis took a deep breath, like someone preparing to leap off a cliff into water. He looked at the balcony door and could hear the chatter coming from outside. Thousands of griffons had gathered there and a microphone stood waiting for him, ready to broadcast his words across the nation and further beyond, and to record it permanently.
+
+"Are you sure you're ready for this?" his wife Bianca asked, caressing his cheek with her claw.
+Francis glanced at her and smiled. "With you by my side, I am ready for anything."
+
+The Count stood up and walked outside, slowly but not hesitantly. As he appeared, the griffons below noticed him and began to cheer, hailing their elusive ruler. With so many pairs of eyes focusing on him, Francis felt his old anxieties in the back of his mind, but he focused on everything he had learned over the years. Then, he began to speak.
+
+"I send to all my citizens. Both at home and gathered here. This message. W-with... with the same depth of feeling for each one of you as if I were able to cross your threshold. And speak to you. Myself. For too long. Have I stayed hidden in sight. Not acting like a true ruler. And f-figurehead of the nation. But no more! From this day on, I want my subjects to know who is their Count. For ultimately it is I who steer. The ship of state. And guide it through the storms. Yet in the end, I am a mere mortal just like you. With my own flaws. And shortcomings. N-no longer do I feel the need to hide them."
+
+"Francistria has already faced. Serious internal threats. And I assure you that I have done my b-best. To deal with them all. I hope this convinces you to trust me. As your sole and absolute sovereign. Vested with the power of the Trinity and the Gods. I wish for nothing but peace and prosperity. For my s-subjects. This is why I ask you to entrust me with having all this power. I may not be perfect. But I have good intentions. And a dream for a bright future. I will do my best to make this dream. A r-r... reality."
+
+Despite breaking down at the end, the audience did not mind and erupted into enthused jubilation, chanting "Long live the Count!". Francis couldn't help but smile, and looked behind him at Bianca. She was crying tears of pride and joy."
+
+Option A: "Long live the Count!"
+  - triggers: francistria.56
+
+--------------------------------------------------------------------------------
+EVENT: francistria.56 [triggered by francistria.36]
+--------------------------------------------------------------------------------
+Title: "A Red Dawn"
+Description (variant 1): "Count Francis IX entered the balcony of the Martlewing Castle, where Mario Vicino, leader of the PSA, was waiting for him. Yet the corpulent griffon paid no attention to him, instead looking down towards Francistria City.
+
+"Why did you wish to m-meet me here, Mario?" Francis asked and walked closer to him.
+Mario smiled warmly and pointed at the city hall in the distance. "Look. Isn't it wonderful?" A large red banner was waving on its roof, and armed griffons flocked around the building. Gunshots echoed in the distance.
+Francis' eyes widened. "Mario? W-what is happening?"
+He chuckled in response. "A revolution, of course. You've declawed the fascists, our biggest opposition, and provided us with the means to gain support and weaponry. Now it's just a matter of seizing power! Unfortunately, that includes removing you out of the picture." Mario pulled out a pistol from his pocket, still smiling, though his eyes seemed sorrowful. "Thank you for everything, mister Francis. I genuinely mean it. Arrivederci!"
+
+Before he could pull the trigger, Francis had already whacked it out of his claws and proceeded to punch him in the head, making him collapse onto the floor with a loud thump. As Francis was gasping for air, his heart racing, a knight came outside.
+"What is happening, Sir?" he asked in confusion.
+"A coup attempt. Quick, we need to-"
+"Sir, look!"
+Francis turned around and saw nothing but feathers at the spot where Mario had just been. He then looked up and saw the griffon flying away, albeit slowly due to his weight. The knight pulled out his heavy rifle and prepared to shoot.
+"No, don't! K-killing him would just create a martyr and accomplish nothing."
+The knight lowered the weapon. "What should I do, then, Sir?"
+"Go to the radio and tell Vittorio. To m-mobilize the army. Then, come with me. I will rally the c-castle guard. And lead them to liberate my city from those traitors.""
+Description (variant 2): "The former second-in-command of Francis VIII who fought alongside him in the Falcor War, Vittorio Felice is a scarred and old veteran. He is pragmatic and does not eschew using violence to solve problems. In his opinion, force is what forms nations and keeps them together, and Francistria is a shining example of this. He is known to be a LPF sympathiser, despite being a Francistrian nationalist first and Wingbardian second. In his eyes, Tarrinians are Francistrians too, they just won't admit it unless some sense is knocked into them."
+
+Option A: "The Count leads the loyalists to crush the traitors!"
+  - add_political_power = 100
+  - add_stability = -0.05
+  - add_manpower = -2500
+  - clr_country_flag = FRN_socialist_cooperation_flag
+  - triggers: francistria.129
+
+Option B: "The revolt succeeds!"
+  - add_political_power = -150
+  - add_stability = -0.5
+  - add_manpower = -5000
+  - set_country_flag = have_regular_puppets
+
+--------------------------------------------------------------------------------
+EVENT: francistria.129 [triggered by francistria.56]
+--------------------------------------------------------------------------------
+Title: "Aftermath"
+Description: "Francis flew back home from the capital, bruised and exhausted. The street battles had raged for hours and he had been near the front, commanding his soldiers as they suppressed the peasant revolt. Mario's militias had been dispersed and thousands of rebels were disarmed and detained. Yet it was a bittersweet victory as they had taken many losses and Mario himself had managed to escape.
+
+He landed in front of the gates of Martlewing Castle and took a deep breath. The guards saw him and immediately opened the gates for him. As he entered the courtyard, Bianca was already rushing to meet him.
+"Giosé! Are you alright?" she asked in a concerned tone.
+"I-I'm fine sweetheart. Don't worry about me."
+"I did! I worried so much... I am so glad you're mostly intact!" She leaped and embraced Francis, who was taken by surprise. He chuckled and hugged her back. "Well, I'm here now. Everything is fine."
+"I was worried because... I was going to tell you something, and I was afraid you'd never hear it."
+Francis raised an eyebrow. "W-what is it?"
+Bianca smiled. "It's good news, don't worry. I am, uh..."
+"Yes? You can say it, the g-guards can't hear us."
+
+"I'm pregnant."
+
+Francis' face froze, not showing any of the million emotions he felt. Yet eventually, anxiety overcame the others. "O-oh. I-I'm sorry, I c-could've prevented t-this-"
+Bianca giggled and embraced him tighter. "It's a good thing, silly. I am happy."
+Francis relaxed and smiled. "Ah. Well in that case, I am h-happy too.""
+
+Option A: "The succession is safe."

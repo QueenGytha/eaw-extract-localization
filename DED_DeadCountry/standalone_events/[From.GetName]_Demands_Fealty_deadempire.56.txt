@@ -1,0 +1,61 @@
+================================================================================
+EVENT CHAIN: deadempire.56
+
+TRIGGERED BY:
+  [DECISION] DED_black_crusade_decisions "Black Crusade"
+           from: DED_decisions.txt
+  [DECISION] DED_black_crusade_decisions "Black Crusade"
+           from: DED_decisions.txt
+  [DECISION] DED_shinespark "Demand Fealty From [From.GetLeader]"
+           from: DED_decisions.txt
+  [DECISION] FROM FROM
+           from: DED_decisions.txt
+  [DECISION] DED_silver_star "Demand Fealty From [From.GetLeader]"
+           from: DED_decisions.txt
+  [DECISION] FROM FROM
+           from: DED_decisions.txt
+
+Events in chain: deadempire.56, deadempire.57, deadempire.58
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.56
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Demands Fealty"
+Description: "[From.GetLeader] has demanded our obedience as the Ruler of Necromancers. As her Black Crusade rages on, we could join our fellows in their quest... or stand our ground."
+
+Option A: "Necromancers should stick together."
+  - triggers: deadempire.57
+
+Option B: "[Root.GetLeader] bows to no one!"
+  - add_political_power = 100
+  - declare_war_on
+  - triggers: deadempire.58
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.57 [triggered by deadempire.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Submits to Us"
+Description: "[From.GetLeader] has recognised [Root.GetLeader] as her sovereign and promised to aid us in our quest."
+
+Option A: "As it should be."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.58 [triggered by deadempire.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Refuses to Bow!"
+Description: "[From.GetLeader] has refused to recognise [Root.GetLeader] as her sovereign, and chose to stand their ground!"
+
+Option A: "Foolishness."
+  - declare_war_on
+  - create_wargoal

@@ -1,0 +1,132 @@
+================================================================================
+EVENT CHAIN: raiding.100
+
+TRIGGERED BY:
+  [DECISION] raiding_category "[Root.GetRaidCategoryName]"
+           from: raiding_decisions.txt
+  [DECISION] initiate_raid "Initiate a Raid on [From.GetName]"
+           from: raiding_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: raiding_decisions.txt
+  [DECISION] FROM FROM
+           from: raiding_decisions.txt
+
+Events in chain: raiding.100, raiding.1, raiding.4, raiding.7, raiding.8, raiding.9, raiding.10, raiding.11
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.100
+--------------------------------------------------------------------------------
+Title: "Incoming Raid!"
+Description: "Urgent news has arrived from [?defender_state_vs_@FROM.GetName], one of our border states! A marauding army from [From.GetName] has crossed the boundaries between our two nations and has engaged in looting, pillaging and burning down local settlements. Should we divert some of the troops from the frontline to handle this incursion?"
+
+Option A: "Protect the civilians, protect our towns!"
+
+Option B: "Unfortunately, we cannot spare any soldiers..."
+  - triggers: raiding.1
+  - triggers: raiding.4
+  - triggers: raiding.7
+  - triggers: raiding.8
+  - triggers: raiding.9
+  - triggers: raiding.10
+  - triggers: raiding.11
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.1 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Successful Raid!"
+Description: "Our prey was no match for our fierce warriors, and they've dispersed after a quick and decisive assault. Our raiding parties return home, with plentiful plunder!"
+
+Option A: "Tonight, we feast and drink!"
+  - add_political_power = 40
+  - add_manpower = 3000
+  - clr_country_flag = raid_in_progress
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.7 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Caravans Looted"
+Description: "The enemy has managed to break through and ambush a friendly caravan, taking with them all of the riches and slaughtering the accompanying merchants."
+
+Option A: "Curses!"
+  - add_political_power = -50
+  - add_stability = -0.02
+  - add_manpower = -500
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.8 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Garrison Slaughtered"
+Description: "Somehow, the enemy raiders have managed to break through our defences. Even worse, they have managed to take out an entire garrison of troops. This is an embarrassment to our armed forces!"
+
+Option A: "How could this happen!?"
+  - add_political_power = -25
+  - add_stability = -0.02
+  - add_war_support = -0.02
+  - add_manpower = -1250
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.9 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Manufactory Destroyed"
+Description: "Enemy forces have managed to slip past our defences and raided one of our manufactories. After a quick review, the workers reported that many of their tools were stolen and much of the machinery was broken."
+
+Option A: "We'll kill the bastards for this!"
+  - add_political_power = -25
+  - add_stability = -0.03
+  - add_manpower = -250
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.10 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Armouries Looted"
+Description: "The enemy has broken through and looted one of our armouries behind the frontline. They've taken as many guns as they could carry!"
+
+Option A: "Accursed vagabonds!"
+  - add_political_power = -25
+  - add_stability = -0.01
+  - add_war_support = -0.02
+  - add_manpower = -750
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: raiding.11 [triggered by raiding.100]
+--------------------------------------------------------------------------------
+Title: "Villages Slaughtered"
+Description: "Horrible news! Hostile raiders have reportedly broken through several gaps in our defences and entered nearby towns and villages. During the ensuing panic, these soldiers burnt down houses and shot down innocent villagers before finally retreating from the crime scene."
+
+Option A: "What sort of animals could do this..."
+  - add_political_power = -50
+  - add_stability = -0.03
+  - add_manpower = -5000
+  - add_manpower = -5000
+  - add_manpower = -5000

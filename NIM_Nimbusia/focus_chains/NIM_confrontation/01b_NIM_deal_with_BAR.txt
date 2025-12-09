@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: NIM_deal_with_BAR
+================================================================================
+Name: "Deal with Barrad"
+Description: "Now that the Magocracy's land is ours, we have to decide what to do with the mages and their shaken populace. We could persecute the criminals and emancipate the conquered, or make the new ponies into helots. Thirdly, we could instead rid ourselves of the mages and move the people out of this dangerous land. Some officers have other ideas for the mages, however..."
+
+Prerequisites: NIM_strike_at_BAR
+Cost: 3 days
+
+Effects:
+  - triggers: nimbusia.64
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.64
+--------------------------------------------------------------------------------
+Title: "The Issue of Barrad"
+Description (variant 1): "Now that the lands of the Barrad Magocracy are under our control, we have to decide what to do with the land and its former rulers. We have locked up the dark mages for now and are taking over the institutions they used to rule their dark domain. The dangerous and ever-changing weather and the corrupted nature of this place make travelling difficult, but we have managed.
+
+It is time to decide how to proceed. The most straightforward way would be to emancipate the population into our country, giving the innocent ones and the bravest soldiers citizenship, while executing the ponies responsible. Instead of citizenship, we could also helotise the new ponies. This will make integration more difficult, but might see us reap a better reward from this cursed land. Lastly, we could move the ponies away. There is no need for anypony to live in Barrad. We bury and destroy as much of the legacy of the terrible mages of Barrad and give the conquered peoples new homes in Nimbusia."
+Description (variant 2): "Now that the lands of the Barrad Magocracy are under our control, we have to decide what to do with the land and its former rulers. We have locked up the dark mages for now and are taking over the institutions they used to rule their dark domain. The dangerous and ever-changing weather and the corrupted nature of this place make travelling difficult, but we have managed.
+
+It is time to decide how to proceed. The most straightforward way would be to emancipate the population into our country, giving the innocent ones and the bravest soldiers citizenship, while executing the ponies responsible. Instead of citizenship, we could also helotise the new ponies. This will make integration more difficult, but might see us reap a better reward from this cursed land. Thirdly, we could move the ponies away. There is no need for anypony to live in Barrad. We bury and destroy as much of the legacy of the terrible mages of Barrad and give the conquered peoples new homes in Nimbusia.
+
+However, there is another option available to us. The unicorn mages of Barrad have discovered many secret findings. If we allow them to operate freely, we may be able to reap the rewards of their experiments ourselves, giving us a technological edge over our opponents. Even if they are unicorns, we should consider this option."
+
+Option A: "Grant citizenship to the Barradians."
+  - add_political_power = -50
+  - set_country_flag = NIM_core_BAR_unlocked
+
+Option B: "Helotise them as a conquered people."
+  - add_political_power = -50
+  - set_country_flag = NIM_core_BAR_unlocked
+
+Option C: "We should evacuate these lands."
+  - add_political_power = 100
+  - add_manpower = -150000
+  - add_manpower = -100000
+  - add_manpower = -125000
+
+Option D: "Contact these mages..."
+  - add_political_power = -150
+  - add_ideas = NIM_BAR_cooperation
+  - Grants Idea: "Cooperation with Barrad"

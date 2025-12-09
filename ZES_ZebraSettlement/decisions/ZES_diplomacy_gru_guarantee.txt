@@ -1,0 +1,52 @@
+================================================================================
+DECISION: ZES_diplomacy_gru_guarantee
+================================================================================
+Name: "Mutual Defence Pact with Gryphus"
+Description: "Strangely, we have found much common ground with the new Gryphussian regime, and most of all we both wish for peace. Maybe we could even ask them for a mutual defense pact, so that neither Gryphus nor Kása will need to stand alone if the worst comes to happen."
+
+Cost: 50 political power
+
+Triggered Events:
+  - kasa.30
+  - kasa.31
+  - kasa.27
+
+--------------------------------------------------------------------------------
+EVENT: kasa.30
+--------------------------------------------------------------------------------
+Title: "A Mutual Defense Treaty?"
+Description: "We have been approached by Kása with a quite interesting offer. Though our history has been somewhat fraught, the Kásans have suggested that since neither of us hold much in the way of imperialistic or expansionist ambitions, maybe it would be mutually beneficial to ensure each other's security, and be ready to come to each other's defence if needed. These are violent times, but maybe the Zebras can be the backup we need in case things get rough?"
+
+Option A: "We agree (but don't tell the order...)"
+  - triggers: kasa.31
+
+Option B: "This is a bit too much of a commitment for us..."
+  - triggers: kasa.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.31 [triggered by kasa.30]
+--------------------------------------------------------------------------------
+Title: "The Gryphus-Kása Defense Treaty"
+Description: "When Sinóra Pon fought the crusaders at Ebyron, she probably could not have imagined that one day we would stand shoulder to shoulder with the Gryphussians. Thankfully, cooler heads have prevailed in the west, and they have enthusiastically agreed to work together for our mutual defense. Things really do change for the better sometimes."
+
+Option A: "We stand together."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.27 [triggered by kasa.27]
+--------------------------------------------------------------------------------
+Title: "Gryphus Refuses"
+Description: "Sadly, Gryphus has rejected our offer."
+
+Option A: "What a shame..."
+  - add_political_power = 10
+

@@ -1,0 +1,92 @@
+================================================================================
+DECISION: JER_demand_tarrin_2
+================================================================================
+Name: "Reunification With Tarrin"
+Description: "During the First Revolution, the Countess of Tarrin was deposed and executed by local republicans. However, the Count of Francistria, a distant relative of the Discrets and a claimant of Tarrin, intervened and opportunistically occupied the region. Thankfully, fierce local resistance managed to eventually expel the occupiers, and now Tarrin is an independent Republic.
+
+The time has finally come for Tarrin to reunite with Aquileia proper. However, it is possible their current government wishes for autonomy - or even continued independence. We cannot tolerate separatism in [Root.GetNameDef], but perhaps we can make concessions."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - tarrin.26
+  - tarrin.27
+  - aquileia.255
+  - tarrin.28
+  - griffonian.1
+  - tarrin.29
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.26
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Reunification"
+Description: "A delegation from Aquila has arrived, sent here by [From.GetLeader] with the approval of Aquileian government. The delegation met with [Root.GetLeader] and officially proposed Tarrin's immediate reannexation into Aquileia.\n\nThe visitors were received with mixed feelings. While it is true Tarrin had always been closely tied with Aquileia, whether it was a kingdom or a republic, three decades of fighting for independence all alone has created a strong sentiment of nationalism among the Tarrinians. If they were able to earn their freedom by themselves, what do they need Aquileia for?\n\nOf course, realistically speaking, being part of Aquileia would bring great security to Tarrin against external enemies. But would it guarantee Tarrin's liberty? Some of [Root.GetLeader] advisors proposed that autonomy should be demanded from Aquileia, or that the request for reunification must be denied outright. Such responses would be likely to spark hostility from Aquileia. Should Tarrin risk open war with a powerful country?\n\nIn the end, it was up to [Root.GetLeader] to make the final decision, and respond to the delegation's request."
+
+Option A: "Let us reunite with our homeland!"
+  - triggers: tarrin.27
+
+Option B: "We won our freedom ourselves, so we deserve autonomy."
+  - triggers: tarrin.28
+
+Option C: "Vive le Tarrin! Vive la liberté!"
+  - triggers: tarrin.29
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.27 [triggered by tarrin.26]
+--------------------------------------------------------------------------------
+Title: "Tarrin Rejoins The Homeland"
+Description: "The delegation that was sent to Tarrin has returned, delivering with them a document which they presented to [Root.GetLeader]. On the paper was a signed agreement for Tarrin's reannexation into Aquileia proper, with all the necessary groundwork laid to smoothly reintegrate local administration. It is a great diplomatic victory, proving that the pen is mightier than the sword.\n\nHowever, there were some outbreaks of unrest in Tarrin when news of this spread, as local nationalists protested the act. It seems three decades of foreign occupation fostered a strong spirit of nationalism in Tarrin. However, with benevolent rule, it should die down over time, turning into healthy Aquileian patriotism."
+
+Option A: "At last."
+  - add_political_power = 75
+  - add_stability = -0.05
+  - annex_country
+  - triggers: aquileia.255
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.255 [triggered by aquileia.255]
+--------------------------------------------------------------------------------
+Title: "The Guide Deschemins"
+Description: "Today, a peculiar new book hit the shelves. Simply named "Guide Deschemins, a critical guide of Aquileian and world restaurants", the book attributes a rank and a small explanation of the quality of cooking of every major restaurant in Aquileia and a few foreign ones. While the world is no stranger to culinary critique, the exhaustivity of the guide and its method of secret undercover culinary critique has surprised many cooks. Louis Deschemins, born Louis de Galarza, has been the mastermind of the work.\n\nThe Tarrin-born de Galarza family is well-known in that region for its winery, traditional cheese making as well as hosting a yearly tasting contest of cheeses. Louis Deschemins, the new head of the family has continued the tradition but was always known to be an eccentric. After Tarrin reunited with Aquileia proper, the visionary Louis set out to transform the family business and tradition. Gathering a small posse of fellow culinary connoisseurs, he embarked on a great trip where, in disguise, they sampled various restaurants and ranked them according to a plethora of criterias. The Guide is the result of their work.\n\nThe guide already seems to be reshaping the world of fine dining as many restaurants have seen their customers vanishing or, on the contrary, turning out in droves based on the Guide's critique. In response to the success of his book, Deschemins has already promised to update his guide every year.\n\nNow, all cooks and restaurateurs in the world are haunted by a question: who among their clients could be the Deschemins inspectors? According to some, it could be anyone of them..."
+
+Option A: "It could be you! It could be me!"
+  - add_stability = 0.01
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.28 [triggered by tarrin.26]
+--------------------------------------------------------------------------------
+Title: "Tarrin Requests Autonomy"
+Description: "The delegation that was sent to Tarrin has returned, delivering with them a document which they presented to [Root.GetLeader]. However, it wasn't an agreement for reunification, but a petition from [From.GetLeader] for a guarantee of Tarrinian autonomy. If this request for self-governance would be granted for their young republic, then they would accept Aquileian sovereignty.\n\nWhile under Discret rule, Tarrin did have various degrees of autonomy over the centuries, what the Tarrinians are asking for now is not far from independence. Should such autonomy be granted to a strategically important border region? Some in the government even saw it as an insult, with Tarrinians denying the legitimacy of [Root.GetNameDef] and possibly inspiring separatism in other border regions with their boldness. Warhawks were already calling for Tarrin to be forcibly reannexed, to dissuade any separatist movements.\n\nThe Tarrinian request was understandable however, as three decades of foreign occupation had inspired strong nationalism in the area. If this compromise is not accepted, then Tarrinians may never fully accept Aquileian rule."
+
+Option A: "A reasonable compromise."
+  - triggers: griffonian.1
+
+Option B: "They ask for too much. Aquileia is indivisble!"
+  - add_war_support = -0.1
+  - create_wargoal
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.29 [triggered by tarrin.26]
+--------------------------------------------------------------------------------
+Title: "Tarrin Refuses Our Proposal"
+Description: "The delegation that was sent to Tarrin has returned, delivering with them a document which they presented to [Root.GetLeader]. It was an unsigned agreement for Tarrin's reannexation into Aquileia proper. The delegation explained that the Tarrinians had refused to even negotiate about any kind of reunification and asserted their status as a sovereign, independent nation, completely free from both Aquileia and Francistria.\n\nThe response was met with outrage in the government. Tarrin had traditionally been part of Aquileia, so the Tarrinians desiring independence seemed absurd. This bold separatism could spark unrest in other border regions if it was not dealt with swiftly. Calls were made for a military intervention to dismantle the "rebels" of Tarrin. Some noted the irony of this, how Aquileia was becoming the new Francistria, but they could do little to silence the calls for war.\n\nThe Tarrinian response was understandable however, as three decades of foreign occupation had inspired strong nationalism in the area. If an invasion of Tarrin is launched, then Tarrinians may never fully accept Aquileian rule."
+
+Option A: "Traitors! We must teach them a lesson!"
+  - create_wargoal
+

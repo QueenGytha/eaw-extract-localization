@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: FRN_nationalize_businesses
+================================================================================
+Name: "Nationalize Wingbardian Businesses"
+Description: "Wingbardian control over our economy needs to be curtailed. Local companies are unable to compete with foreign-owned behemoths such as Taloniel, which in turn drain money away from Francistria. PSA has proposed that we nationalize these companies, transferring their assets to state-owned ones. Francis has also decided to compensate the foreigners."
+
+Prerequisites: FRN_cooperate_with_socialists AND FRN_dismiss_wingbardian_advisors
+Cost: 6 days
+
+Effects:
+  - add_political_power = -50
+  - remove_ideas = FRN_reduced_military_dependance
+  - set_country_flag = FRN_WNG_nationalization
+  - Grants Idea: "Reduced Economic Dependence"
+    Description: "Wingbardian meddling in Francistrian economy has been further severed with the nationalisation of their key holdings, combined with cancellation of several unequeal special projects. The state must prove itself capable in handling these new resources, lest a recession sparks as a result."
+  - triggers: francistria.6
+  - triggers: francistria.8
+
+--------------------------------------------------------------------------------
+EVENT: francistria.6
+--------------------------------------------------------------------------------
+Title: "Francistria Nationalizes Wingbardian Assets"
+Description: "Bothersome news from Francistria: Count Francis has made the controversial decision to nationalize the assets of Wingbardian companies in Francistria. He stated that the reason for doing so was the excessive influence the foreign companies had over their economy, which drained funds away from their country. It is rumoured that the local socialists of the PSA encouraged the Count to do this act. Knowing his meek character, he only did this because he was coerced to do so.
+
+Several of our companies have now lost a substantial amount of wealth and property, including our mining companies which can no longer operate on Francistrian soil. However, the Count has personally compensated them for their losses out of his own pocket. Whether we like it or not, Francistrians are now much less dependent on the Wingbardian economy than they used to be."
+
+Option A: "They have the right to do this."
+  - add_political_power = -25
+
+Option B: "Issue sanctions in response!"
+
+--------------------------------------------------------------------------------
+EVENT: francistria.8
+--------------------------------------------------------------------------------
+Title: "Tarrinians Celebrate Nationalization"
+Description: "It seems the resistance fighters of FLNT are happy to hear that Wingbardian assets have been nationalized. Several Wingbardian companies have been accused of seizing land and property from locals in Tarrin and treating their workers poorly. Especially the activities of Wingbardian oil companies in Transista have been questionable at best.
+
+However, the Tarrinians now worry what the County will do with everything it has seized and how the now state-owned companies will treat Tarrinian workers. They are more than willing to go back preparing bombs and ambushes if the Francistrian government proves to be no better than the Wingbardian capitalists."
+
+Option A: "A brief respite."
+  - add_political_power = 10

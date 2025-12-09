@@ -1,0 +1,59 @@
+================================================================================
+EVENT CHAIN: daring_shadow.8
+
+TRIGGERED BY:
+  [DECISION] CES_shadow_category "The Shadow's Powers"
+           from: CES_decisions.txt
+  [DECISION] CES_shadow_join_crystal_empire "Return to the One True King"
+           from: CES_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: CES_decisions.txt
+  [DECISION] ROOT ROOT
+           from: CES_decisions.txt
+
+Events in chain: daring_shadow.8, daring_shadow.19, daring_shadow.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_shadow.8
+--------------------------------------------------------------------------------
+Title: "The King of the Umbrum"
+Description: "Something has changed. My tendrils have stretched far and wide throughout the realm, but never until now have I sensed one so... familiar. No, there is no doubt. The one whom I was created to be wielded by is near. This is an unfamiliar sensation, as I feel a... a yearning to release my host and return to him. However, I also sense that his will is... not as strong as that of my current host. How peculiar.
+
+If I do not act soon, my host will attempt to destroy him like the rest. But perhaps if this king's will is so weak, then he deserves to be destroyed."
+
+Option A: "I shall follow my current host's goal to the end."
+  - set_country_flag = CES_shadow_refused_sombra_annexation
+  - triggers: daring_shadow.19
+
+Option B: "I shall return myself to the one whom I was created for."
+  - triggers: daring_shadow.9
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_shadow.19 [triggered by daring_shadow.8]
+--------------------------------------------------------------------------------
+Title: "The Lost Umbrum Superweapon"
+Description: "It would seem that a long lost weapon that was intended for me to use has returned to this world. Unfortunately, it appears to be completely out of control and is no longer recognizing me as its rightful wielder. Regretfully, I must destroy it as I would all those who oppose me."
+
+Option A: "Who is even wielding it?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_shadow.9 [triggered by daring_shadow.8]
+--------------------------------------------------------------------------------
+Title: "The Lost Umbrum Superweapon"
+Description: "It would seem that a long lost weapon that was intended for me to use has returned to this world. However, it appears to be somewhat out of control... perhaps it is being wielded by another?
+
+Regardless, it appears to recognize me and is showing subservience to the rightful King of the Umbrum."
+
+Option A: "An imperfect weapon is still a useful one."
+  - annex_country

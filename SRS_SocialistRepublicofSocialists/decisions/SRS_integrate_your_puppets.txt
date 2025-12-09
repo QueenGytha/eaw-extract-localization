@@ -1,0 +1,55 @@
+================================================================================
+DECISION: SRS_integrate_your_puppets
+================================================================================
+Name: "Request Integration Of:
+The §Y[From.GetName]§!"
+Description: "Our friends in the [From.GetName] are our allies in the socialist cause. We should integrate them into our own country so we can work together better."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - socrep_grif.92
+  - socrep_grif.93
+  - socrep_grif.94
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.92
+--------------------------------------------------------------------------------
+Title: "Integration into the [From.GetName]"
+Description: "Our allies and friends in the [From.GetName] have requested a union between our country and theirs. This will allow us to share our military and industrial might, and work even closer together to further the revolutionary cause. However, this will result in our loss of soverignty."
+
+Option A: "Yes, they are our friends."
+  - triggers: socrep_grif.93
+
+Option B: "Yes, they are our friends."
+  - triggers: socrep_grif.94
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.93 [triggered by socrep_grif.92]
+--------------------------------------------------------------------------------
+Title: "Our Ally's Response"
+Description: "Our friends and comrades in the [From.GetName] have accepted our request for their integration into the [Root.GetName]. We stand together now closer than ever as allies in the socialist cause!"
+
+Option A: "Happy Day!"
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.94 [triggered by socrep_grif.92]
+--------------------------------------------------------------------------------
+Title: "Our Ally's Response"
+Description: "The leaders of the [From.GetName] have decided to reject our request for their integration into the [Root.GetName]. This is alright."
+
+Option A: "We can always ask again."
+  - add_political_power = -20
+

@@ -1,0 +1,39 @@
+================================================================================
+EVENT CHAIN: arisfirst.63
+
+TRIGGERED BY:
+  [DECISION] HIP_crack_opportunism "Strike the Weak"
+           from: HIP_decisions.txt
+  [DECISION] HIP_crack_opportunism "Strike the Weak"
+           from: HIP_decisions.txt
+  [DECISION] HIP_seize_cross_island "Cross Island or War!"
+           from: HIP_decisions.txt
+  [DECISION] HIP_seize_cross_island "Cross Island or War!"
+           from: HIP_decisions.txt
+  [DECISION] OWNER OWNER
+           from: HIP_decisions.txt
+  [DECISION] OVERLORD OVERLORD
+           from: HIP_decisions.txt
+  [DECISION] OWNER OWNER
+           from: HIP_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.63
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Demands Cross Island"
+Description: "After perfunctory diplomatic overtures, [HIP.GetNameDEF] has decided sent ultimatum, in the form of a large fleet of warships parked just off the coast of Cross Island. The demand is simple: cede Cross Island and the islands around it to the Hippogriffs, or face the wrath of their armies. The Aris armada is the dominant naval power in the region and their armies far outstrip our own. So while a few clamour to defend our independence, many in our government see no hope of victory and suggest we back down."
+
+Option A: "Let the hippogriffs have their damn island."
+
+Option B: "Absolutely not!"
+  - add_war_support = 0.1
+  - create_wargoal
+
+Option C: "We have always been at war with Phalangist Aris."
+  - add_stability = 0.1
+  - add_war_support = 0.1
+  - set_country_flag = fighting_maresoc
+  - declare_war_on
+  - create_wargoal

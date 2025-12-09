@@ -1,0 +1,71 @@
+================================================================================
+FOCUS: STW_FEA_cooperation
+================================================================================
+Name: "Our Brothers"
+Description: "Feathisia has always been our brother nation, sharing a common history and language which binds our two peoples together. In this time of crisis, it is only appropriate that we approach our friends, looking to work together to overcome the conflict ahead."
+
+Prerequisites: STW_expand_the_industry_council
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.8
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.8
+--------------------------------------------------------------------------------
+Title: "Cooperation with Feathisia"
+Description: "Feathisia has always had a close bond with our duchy, even when disregarding the contemporary rumors regarding Duchess Gabriela and Grand Duke Gerlach. Considering this, the level of cooperation between our two regions has been surprisingly lacking in recent times. There are excuses of course, the Duchess was bound in Griffenheim and the Grand Duke has accepted being a figurehead in Feathisian politics.
+
+With a new regent on the throne, however, it is time to start reconsidering this. Feathisia possesses a strong industry and a world-spanning trade network, with a large portion of our foreign trade already going through Rottendedam. It is time for us to contact the Grand Duke and the Feathisian Parliament to attempt to increase cooperation."
+
+Option A: "They will surely be open to the idea"
+  - triggers: strawberry.9
+
+Option B: "We should offer them the trade deal of a century!"
+  - add_political_power = -25
+  - triggers: strawberry.10
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.9 [triggered by strawberry.8]
+--------------------------------------------------------------------------------
+Title: "A Deal with the Strawberry Duchy?"
+Description: "As Duchess Gabriela has been preoccupied in Griffenheim with the Regency, there is now a new regent in her old domain. The new ruler of the Strawberry Duchy has sent us an offer to increase the trade between our two nations. The deal is a quite moderate one, and it will take some investment on our part, but the ministry offinance ensures us that it will be worth it in the long run."
+
+Option A: "Alas, we cannot accept right now."
+  - triggers: strawberry.12
+
+Option B: "Agreed!"
+  - add_political_power = -25
+  - triggers: strawberry.11
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.12 [triggered by strawberry.9]
+--------------------------------------------------------------------------------
+Title: "Sad News"
+Description: "Sadly, the Feathisians rejected our offer of economic cooperation. Citing uncertainties about the long term benefits of the deal, they regret to inform us that they cannot accept the deal as it is currently offered."
+
+Option A: "Disappointing..."
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.11 [triggered by strawberry.12]
+--------------------------------------------------------------------------------
+Title: "The Feathisian Response"
+Description: "Our offer has been accepted by the Feathisian government and we are beginning to loosen the trade restrictions that still exist. Already there has been economic activity in the area, and from what we understand several companies are rushing in to make the most of the opportunity presented."
+
+Option A: "Great news!"
+
+Option B: "Fantastic news!"
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.10 [triggered by strawberry.11]
+--------------------------------------------------------------------------------
+Title: "Strengthening Our Bonds with the Strawberry Duchy?"
+Description: "As Duchess Gabriela has been preoccupied in Griffenheim with the Regency, there is now a new regent in her old domain. The new ruler of the Strawberry Duchy has sent us an offer to increase the trade between our two nations in a quite ambitious way. The ministry of finance's predictions are quite pleasing, and the main question is going to be how much we are willing to invest."
+
+Option A: "Let's give our neighbors what they came for."
+  - triggers: strawberry.11
+
+Option B: "This is going to benefit our nations greatly!"
+  - add_political_power = -25
+  - set_country_flag = STW_grand_econ_response
+  - triggers: strawberry.11

@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: WIT_offer_deal_to_FRE
+================================================================================
+Name: "Offer An Irresistible Deal To Pònaidhean"
+Description: "Our neighbouring cousins in Pònaidhean suffer from a stagnant, underdeveloped economy. They could use our help and generous investments. Of course, we expect something in return: They agree to become our dominion, allowing us free access and use of their ports. Being a landlocked nation has such a negative impact on the economy, after all."
+
+Prerequisites: WIT_defang_state
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.140
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.140
+--------------------------------------------------------------------------------
+Title: "An Irresistible Offer"
+Description: "An emissary from Wittenland has crossed the Griffking and come to visit [Root.Capital.GetName]. They have presented our leaders with an offer they claim to be "irresistible": Wittenland will generously invest into our economy, helping us industrialise and modernize quickly. However, there was a catch. In return they would become our "guardian" and turn us into their dominion. They also require free access through our lands and unlimited use of our ports. It seems that above all, the Wittenlanders wish to gain access to the sea, but it cannot be denied that the offer is indeed very tempting, and we would still retain a good amount of autonomy.
+
+But is Pònaidhean's sovereignty for sale?"
+
+Option A: "We accept this gracious offer."
+  - triggers: wittenland.141
+
+Option B: "Our nation is not for sale!"
+  - triggers: wittenland.142
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.141 [triggered by wittenland.140]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Signs The Deal"
+Description: "The emissary we sent to [From.Capital.GetName] has returned from her diplomatic mission, and has brought with her a document, signed by [From.GetLeader] and other leaders of Pònaidhean. Indeed, our offer was irresistible and thus we are now obliged to invest into their economy. In return, they become our protectorate, and we gain vital access to the sea."
+
+Option A: "Fantastic!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.142 [triggered by wittenland.141]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Rejects The Deal"
+Description: "The emissary we sent to [From.Capital.GetName] has returned from her diplomatic mission, and has come with empty hooves. Despite her best attempts, she was unable to convince [From.GetLeader] and other leaders of Pònaidhean to sign the lucrative deal. It seems they'd rather remain free and independent in their mud huts rather than embrace modernity by becoming a protectorate."
+
+Option A: "Foolish tribals."

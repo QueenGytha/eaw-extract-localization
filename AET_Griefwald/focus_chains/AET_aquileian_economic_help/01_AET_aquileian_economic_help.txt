@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: AET_aquileian_economic_help
+================================================================================
+Name: "Request a Loan from Aquileia"
+Description: "The Aquileian economy is much larger than that of Greifwald. Due to our recent leanings into the Aquileian sphere of influence, we may be able to convince them to loan us a large amount of money at a token interest rate. This would allow us to improve our economy and industry, and reduce the poverty amongst our population."
+
+Prerequisites: AET_aquileian_industry
+Cost: 8 days
+
+Effects:
+  - triggers: greifwald.11
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.11
+--------------------------------------------------------------------------------
+Title: "Aquileian Economic Relief"
+Description: "Our close economic ties with the Aquileia have lead to our economy slowly recovering. However many Greifwaldians believe that this cooperation with the Aquileia might impeach upon their independence."
+
+Option A: "As long as the money is good..."
+  - triggers: greifwald.11
+  - triggers: greifwald.12
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.12 [triggered by greifwald.11]
+--------------------------------------------------------------------------------
+Title: "The Economy Reborn"
+Description: "After much effort on the part of the entire Greifwaldian nation and our Aquileian compatriots, poverty within our realm has become a thing of the past, and the future looks bright!"
+
+Option A: "Finally!"
+  - add_political_power = 50

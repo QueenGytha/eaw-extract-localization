@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: PYT_subsidise_agrculture
+================================================================================
+Name: "Subsidise the Farmers"
+Description: "Instead of supporting the merchants and artisans in urban areas, the government should aid the farmers, especially after poor harvests. With this we will not only ensure further development of the countryside but also receive support from grateful farmers."
+
+Prerequisites: PYT_distribute_land
+Cost: 5 days
+
+Effects:
+  - Grants Idea: "Agrarianism"
+    Description: "Greifenmarschen's peasants have decided to focus on maintaining an agricultural economy while modernizing it, neglecting urban development and industry in favour of agrarianism."
+  - triggers: marschen.5
+
+--------------------------------------------------------------------------------
+EVENT: marschen.5
+--------------------------------------------------------------------------------
+Title: "Farmers Show Support For the Government"
+Description (variant 1): "The peasants, as predicted, are grateful for our subsidies and aid. They are so grateful, in fact, that a pro-government march has been organized in Oldwingburg. The streets filled with cattle and wagons as the farmers praised us and told everyone to vote for us in the next elections."
+Description (variant 2): "The peasants, as predicted, are grateful for our subsidies and aid. They are so grateful, in fact, that a pro-government march has been organized in Oldwingburg. The streets filled with cattle and wagons as the farmers praised us and told everyone how great and wise [Root.GetLeader] is."
+
+Option A: "Wonderful!"
+  - add_political_power = 25
+  - add_stability = 0.01

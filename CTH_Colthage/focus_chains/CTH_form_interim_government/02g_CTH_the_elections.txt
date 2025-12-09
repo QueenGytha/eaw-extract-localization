@@ -1,0 +1,165 @@
+================================================================================
+FOCUS: CTH_the_elections
+================================================================================
+Name: "Hold Elections"
+Description: "The interim reign of Zarra is over and everything is finally ready for new democratic elections where the next Sufrit will be chosen. With the apparatuses of Zarcid repression dismantled, the fate of Colthage is back in the hooves of its citizens, as it always should have been."
+
+Prerequisites: CTH_freedom_of_speech AND CTH_liberation_of_labour AND CTH_rural_education AND CTH_put_zarcids_on_trial
+Cost: 4 days
+
+Effects:
+  - triggers: colthage_other.63
+  - triggers: colthage_other.64
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.63
+--------------------------------------------------------------------------------
+Title: "The Election Results"
+Description: "Today the citizens of Colthage went to the polls, as elections for a new Sufrit began. Citizenship was not universal, and not every Colthaginian qualified, despite promises from the constitutionalists to extend the franchise. As the restored constitution stipulated, one Sufrit was elected by the citizenry, while the Co-Sufrit was appointed by the Sufrit. Three major candidates emerged. The first was Batrun Zaryes, a popular general in the Colthaginian army. Secondly, there was Jezabzella Zeshmid, a harmonite patrician, whose campaign was hampered by harassment from unknown thugs and by multiple major donors inexplicably withdrawing support. Lastly, Zanno Mzelqatid, the leader of the Constitutionalists, rallied much of the moderate vote behind him, along with tactical voters afraid of Zaryes. The inability of the interim government to deal with the old order had disillusioned much of Zanno's base, however.
+
+As election day came to a close, the electoral commission announced a turnout of 59%. Several polling stations took a long time to report any results, meaning that it took until the morning after the election for the commission to announce a preliminary result; Zanno Mzelqatid got a slight majority of the vote. Jezabzella took the opportunity to speak over the airwaves, congratulating her rival on his victory.
+
+However, as Zanno gave his victory speech, Batrun Zaryes also came on the radio. The general announced his team was investigating several reports of voter fraud, pointing out that some of the polling booths which took the longest to report their results were in the western heartlands of Zanno. He denounced the constitutionalist as a fraud on the radio, threatening repercussions. Militarist and scientific senators, as well as several governors, soon rallied to demand a formal inquiry into the election, despite the commission's assurance the results were valid. Colthage was uneasy the next days, with citizens protesting on Zanno's behalf, but the Senate, still filled with supporters of the old order, refusing to ratify the election's result and demanding an inquiry."
+
+Option A: "I would never cheat, you have to ratify the vote!"
+  - clr_country_flag = CTH_has_zarra
+  - triggers: colthage_other.65
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.65 [triggered by colthage_other.63]
+--------------------------------------------------------------------------------
+Title: "Batrun Zaryes' Coup"
+Description: ""Za'al's beard. Can you repeat that?" Major Pazeb stared wide-eyed at the corporal, who had just come rushing into the Colthaginian Senate building's security office. 
+"Sir, a battalion of soldiers is marching through the city. They took over the prison, I think they freed many prisoners. They are on their way to the Citadel."
+"Whose soldiers? How did they get here?"
+"Our soldiers, major. Batrun Zaryes marches at their head."
+"Sweet mother Zanit..." Major Pazeb muttered, before jolting up on his hooves. "Get the senators and the delegates inside the building. Gather every zebra who can shoot a rifle. And get sandbags up here." The corporal saluted nervously and stormed out. "Commander of the Citadel! Ceremonial position, my flank. Of course, I had to be the one promoted away to the capital." Pazeb grumbled to himself, before grabbing a helm, a hipflask of rum and a rifle.
+
+A few minutes later the entire quarter was in chaos, with many zebras fleeing into the Senate building and its surroundings, and soldiers and police officers erecting barricades and sandbag walls. On the Senate's roof, a zebra shouted: "They're coming!" The work immediately ceased, shovels and hammers dropping to the ground as guns were drawn and cover taken. Pazeb huddled behind a sandbag, rifle in hoof, as a full column of soldiers marched up the street, halting a good fifty metres from him. In front of them stood General Zaryes, in full dress uniform, his medals gleaming in the sun.
+"Good afternoon, citizens. I have urgent business in the Senate building, so stand aside." The general's voice carried through the silent street.
+The major bit his lip, but then spoke up. "You are in violation of the Constitution of the Republic. Stand down, general."
+"I am merely coming to help the Senate ratify the right result." Zaryes smirked, staring at the Senate building, his final goal.
+
+Major Pazeb sighed deeply. The zebras around him stared anxiously as he aimed his Ochzor rifle, and pulled the trigger. A moment later, General Zaryes' body slumped down on the street, and his soldiers dispersed into cover to fight back. The firefight lasted the rest of the day, but without their leader, many of the coup's supporters surrendered and were arrested. Batrun Zaryes would close his eyes for the final time in sight of the Senate, his coup attempt suppressed before he could even declare himself Sufrit. "
+
+Option A: "Colthage is shaking on its foundations."
+  - add_stability = -0.05
+  - add_manpower = -397
+  - set_country_flag = CTH_zaryes_is_dead
+  - triggers: colthage_other.66
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.66 [triggered by colthage_other.65]
+--------------------------------------------------------------------------------
+Title: "The Bombardment Of Colthage"
+Description: "The City of Colthage descended into chaos. Much of the lower city, and the area around the Senate, were in control of Major Pazeb and constitutionalist supporting army units, but while Zaryes had been defeated, Zalathel Zarca escaped prison. He and what remained of his supporters had taken over much of the Byrza Citadel, raiding armouries which had been stocked with artillery and other heavy weapons for a potential attack against the capital. Citizens cowered in basements as the Zarcids aimed their howitzers at the Senate, bombarding the ancient building and demanding the 'illegitimate government' surrender. Relief came in the person of Bezelshazzar Zerutra, who led his forces to Colthage from the countryside. The general took over the defence effort, with Major Pazeb gladly giving him the title of Commander of the Citadel. He brought his own artillery, with which he took aim at the Temple of Za'al, and other citadel strongpoints of the Zarcids. Fires raged uncontrollably through the city as the two sides clashed, crushing civilians between their lines.
+
+In the Senate, the remnants of the constitutional government hid from the fighting, and Sufrit Zarra met with Zanno Mzelqatid. The Sufrit spoke, "Please, my friend. Let us go out there, and broker a peace between the two sides. We need to protect our people."
+Zanno shook his head. "There is no negotiating with these brutes, Sufrit. They speak only for themselves. We must endure."
+Zarra sighed. A loud boom echoed through the halls, as small pieces of the ceiling came down and the floor shook. Another impact. "We will be torn asunder. Zanno, Colthage does not have much endurance left. We must give way before she collapses."
+"Never! My brother told me to not give up. He said the Republic is worth fighting for. We cannot give up now!" Zanno's voice echoed through the hall, lifting the heads of the senators and others hiding inside. On their faces, weariness and fear were setting in. There was no end in sight."
+
+Option A: "Will someone stop this madness?"
+  - add_stability = -0.1
+  - add_manpower = -1061
+  - triggers: colthage_other.67
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.67 [triggered by colthage_other.66]
+--------------------------------------------------------------------------------
+Title: "The Ceasefire"
+Description (variant 1): "Suddenly, shells stopped falling. The sound of gunfire in the distance stopped entirely. The zebras in the Senate stared at each other, barely believing their ears. Only the soft creaking of the damaged building above them broke the silence. The Zebras were too tired to cheer, food had been rationed by the defenders for days now, and even water was running out. Zanno Mzelqatid got up from his makeshift bed, his eyes full of hope. "Maybe they won... Maybe we can go back to normal..." He muttered, making his way to the exit, talking to soldiers and finding his way to General Zerutra's headquarters. The city was in shambles, and even the small trip meant Zanno had to climb rubble multiple times. Soldiers saluted the leader of the constitutionalists as he reached Zerutra's office, and the general stood up to shake hooves with Zanno. "General, it is good to see you. I see the fighting has stopped. Do you have good news?"
+
+Bezelshazzar Zerutra gave a small smile. "Yes, I have been able to broker a ceasefire with Zarca." His smile dropped. "However, I will need you to drop your claim to the Sufrit's office. Zarca was adamant that you would not replace him."
+Zanno shook his head. "General, I cannot agree to that. You know how many have given their all for me to succeed? I cannot meet such demands, even if I wanted to."
+The general put his hoof on Zanno's shoulder. "Mister Mzelqatid, there is no reason to make this difficult. Resign."
+"No, no, no!" Zanno reiterated.
+"Then you leave me no choice." Zerutra raised his voice and shouted. "Guards, take Mzelqatid away, he is a threat to the peace!" The leader of the constitutionalists struggled with his depleted strength, but eventually he gave up.
+
+The Constitution of the Republic stipulated that in an emergency, a sufrit without a co-sufrit would be succeeded by the Commander of the Citadel, who was presumed to be in charge of the defence of the city. Carefully relaying the order of events to the rest of the country, Zerutra claimed the title of Sufrit, shaking hooves with Zalathel Zarca, who fully expected to be reinstated after the dust was settled. In his eyes, Zerutra had always been loyal, crushing any threats to the family. Within ten days of the coup, Bezelshazzar Zerutra was the most powerful zebra in Colthage."
+Description (variant 2): "Born in an impoverished rural village in Trotkat, Bezelshazzar Zerutra saw a military career as the only way to escape the poverty of his home. He did his best to learn how to read, immersing himself in books about great historical figures, which allowed him to become the personal secretary of a general. With his hoof in the door, Bezelshazzar could begin to climb the ladder of military hierarchy. He entered a cadet school, earned a commission and was soon promoted to captain. Under Zamilcar Zarca's rule, he led numerous "pacification campaigns" into rebellious regions such as Coltva and distinguished himself as a capable leader. He earned a reputation of always paying his soldiers, sometimes employing ruthless methods to acquire the funds needed.
+
+Numerous brutal operations to crush rebellions took a toll on the zebra, and he soon developed a dependency on alcohol. At the same time however, he was promoted to the rank of general, joining the upper echelons of Colthage's military. But this was not enough for him. The stories he had read as a colt, about larger-than-life heroes, instilled in him a desire to make his mark on history. He now dreamed of becoming Sufrit, hoping to succeed Zamilcar once he died.
+
+Soon the Zarca did die, but nothing went as expected. Colthage erupted into chaos, and the weakened central government was barely restored by Zamilcar's offspring. There was little Bezelshazzar could do besides help with crushing rebellions as always. After the dust settled, it was clear he wasn't the only one vying for power. But the competition and chaos only made him more determined. One day, he would become Sufrit, and he would make things right."
+
+Option A: "Finally I will have the chance to set things right."
+  - add_political_power = -200
+  - add_stability = -0.2
+  - add_manpower = -2384
+  - set_country_flag = CTH_colthage_militarists
+  - clr_country_flag = CTH_colthage_constitutionalist
+  - triggers: colthage_other.68
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.68 [triggered by colthage_other.67]
+--------------------------------------------------------------------------------
+Title: "The Death Of A Fallen Hero"
+Description (variant 1): ""Are we really going to do it?" One of the soldiers escorting Zanno Mzelqatid asked her comrade, clutching her rifle as they made their way to the prison in the lower city, the same one Zalathel had escaped from 10 days ago.
+"Orders are orders." The older sergeant sighed as they trotted into an alleyway. Zanno frowned, his eyes darting nervously between the two soldiers. "I don't think this is the way." He tried, while the two soldiers kept leading the would-be Sufrit to the end of the alley, until Zanno reached a brick wall. "Sergeant, private, I think we ought to head back now." Zanno tried again.
+"I'm sorry, please stand still. Close your eyes. It will be over soon." The private said, as the two soldiers trotted back a little, their rifles aiming at Zanno.
+The leader of the Constitutionalists froze to the ground, staring at the two barrels. "Brother, is this why you wanted me to try? You wanted me to come to you?"
+
+Two gunshots ended the life of Zanno Mzelqatid. He would never make it to prison.
+
+After Zanno's body was found in the alleyway, acting Sufrit Zerutra ordered a full investigation into his death, but no news came. In the west of the country, Zanno's supporters whispered that the sufrit ordered the killing to eliminate opposition. This rumour was soon fed by Zenut Zaranzid, who assumed the mantle of leader of the constitutionalists. The senior senator had fled Colthage when the fighting broke out, re-emerging in Zapsa. As the capital settled down from the fighting, the rest of the country started to stir. Protests were planned, pamphlets shared and schemes hatched. With his death, Zanno Mzelqatid turned from a disgrace to a martyr for the cause, his name carried on banners in every town in the west."
+Description (variant 2): "Zenut Zaranzid has much in common with the late Zanno Mzelqatid. He, too, comes from a landowner dynasty from western Colthage, and was influenced by liberal ideas during his studies. He also grew disillusioned with Zamilcar's authoritarianism, although he did not openly oppose the Zarcids. But this is where the similarities end.
+
+During Zamilcar's reign, there was a small uprising in the west. Zamilcar dispatched Batrun Zaryes to put it down. It was during this expedition that Zenut met him. Zenut negotiated on behalf of the rebels and managed to convince Batrun that their revolt was justified. Together, the two convinced Zamilcar to accept the demands of the rebels. Thus began an unusual friendship between a soldier and a politician.
+
+Zenut used his ties with Batrun to his advantage, becoming a Senator in the Colthaginian Senate. He, too, opposed the Scientifids despite supporting some of their policies. However, when Zamilcar turned against Batrun, Zenut had no choice but to find another ally. This ally was Zanno Mzelqatid, the head of the Constitutionalist movement.
+
+After Zamilcar's death, Zenut joined the anti-Zarcid movement, which was the right choice as the rebellion succeeded and Zalathel was overthrown. But Zanno did not listen to his advice about cracking down on Zarcid supporters. This proved to be a fatal mistake when the Ten Tragic Days occurred.
+
+Zenut was not surprised by the coup, and initially even supported Zaryes. But his old friend died in the chaos, and when Bezelshazzar Zerutra rose to power, he knew something had to be done to oppose him. He declared himself in rebellion of the coup and filled the void left by Zanno. However, he would prove to be a very different leader than him, in both good and bad ways..."
+
+Option A: "Let them hold their little rallies."
+  - add_stability = -0.2
+  - set_country_flag = CTH_mzelqatid_ded
+  - triggers: colthage_news.2
+  - triggers: colthage_other.69
+
+--------------------------------------------------------------------------------
+EVENT: colthage_news.2 [triggered by colthage_other.68]
+--------------------------------------------------------------------------------
+Title: "The Ten Tragic Days"
+Description: "[This.GetNewspaperHeader]In Colthage, after an election with contested results, one of the candidates, Batrun Zaryes, marched to the senate in an open coup. He was shot dead by the constitutionalists, but in the chaos Zalathel Zarca managed to escape prison. The ex-sufrit bombarded the senate with artillery fire, while another general, Zerutra, bombarded him back. Eventually, the two signed a ceasefire over the head of the constitutionalist government. The constitutionalist leader refused to resign and Zerutra had him arrested and himself be declared acting Sufrit on a technicality.
+After ten days, peace was restored to Colthage. This is not the end of unrest, however, as in the west, the constitutionalists are regrouping, while freedom fighters in Coltva and the northwest of the country are also rearming. It remains to be seen if Zerutra can hold on to power."
+
+Option A: "Bah! Colthage is a shining beacon of stability!"
+
+Option B: "The nation seems to be falling apart."
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.69 [triggered by colthage_news.2]
+--------------------------------------------------------------------------------
+Title: "The Second Civil War"
+Description: ""So, he calls me a counter-revolutionary usurper and a traitor? Bastard." Bezelshazzar Zerutra stood on the wall of the citadel of Colthage, gazing over the badly bruised city. A fresh wind always helped clear his head when it was needed. "I am about the only zebra left in this place who is loyal to this country. The things I sacrificed for her..." His eyes widened as memories flashed before his eyes. The pain returned. "No, they do not understand. I will not let them stop me. Not now." His eyes looked down to the hipflask of rum he carried. "Later. I will endure, for now."
+
+"Here we are again huh?" General Azruzaal Azarago smiled weakly, carefully cleaning out his ornate revolver.
+"Here we are again." General Orzagid replied, staring at the map. "Again, we find ourselves in Zapsa, with our backs against the Zumidian border." Soldiers were busy putting up the Constitutionalist flag in the town hall's meeting room, while Senator Zaranzid came in, stern faced. The two generals saluted.
+"Gentlecolts, how are we doing?" Zaranzid asked.
+Orzagid pointed at the map. "Not too much different from last time. We control a solid front line from the sea to Zalihli, but much of the rest of the country is unaccounted for."
+"I have heard rumours from Coltva that the zebras there might rise up as well!" Azarago added hopefully. "Zerutra is an old fox, sir. Let's not underestimate him."
+"But the things he did," Orzagid added, "We cannot let him stay in power."
+Zaranzid nodded "that is why we are here. To bring down the usurper and restore the constitution. We will not be put down!" In the back of the room, the soldiers cheered. The second civil war had begun."
+
+Option A: "The revolution is doomed to fail again."
+
+Option B: "Long live Zaranzid! Long live the revolution!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.64
+--------------------------------------------------------------------------------
+Title: "The Election Results"
+Description: "Today the citizens of Colthage went to the polls, as elections for a new Sufrit began. Citizenship was not universal, and not every Colthaginian qualified, despite promises from the constitutionalists to extend the franchise. As the restored constitution stipulated, one Sufrit was elected by the citizenry, while the Co-Sufrit was appointed by the Sufrit. Although multiple leftist candidates ran for the position as well, their inability to ally meant there were only two contenders on election day. The first was Zanno Mzelqatid, the leader of the Constitutionalists, who enjoyed much support from the middle class, more conservative voters, and the west of the country generally. He had been taking a hit in the polls recently due to the inaction of the interim government. His opponent was Jezabzella Zeshmid, the harmonite candidate, who campaigned aggressively, managing to form a broad coalition, with a solid base in the capital and cities along the north-eastern coast.
+
+As election day came to a close, the electoral commission announced that the turnout was 82%, the highest percentage in 30 years. Thousands of volunteers stayed up all night to count the ballots, with election officials eagerly sharing results with journalists and then radioing them to the commission in Colthage. Supporters of the two candidates stayed up late at night, glued to their radio as a preliminary result was declared;
+Jezabzella had won a slight majority of the votes. Many zebras rejoiced, but some waited anxiously for Zanno's calming voice to come over the radio waves. The constitutionalist conceded and congratulated Jezabzella, reminding his voters that leading opposition was as honourable a task as being Sufrit.
+
+Zanno had expelled any fear of post-election violence with his concession, and in the days after, the Senate convened to recognise the vote as legitimate, preparing for a new Sufrit to be instated."
+
+Option A: "The citizens of Colthage have spoken!"
+  - set_country_flag = CTH_colthage_harmonite
+  - clr_country_flag = CTH_has_zarra
+  - clr_country_flag = CTH_colthage_constitutionalist

@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: Remove_Harmonic_Stagnation
+================================================================================
+Name: "Renovate Political System"
+Description: "For the longest time, the practice of Harmony within our land has brought us peace and prosperity. It has, however, failed us and has allowed for war to come to our very doorstep. If we wish to survive this struggle, we must restructure our decentralized and democratic political system into something more... pragmatic."
+
+Prerequisites: Extreme_measures
+Cost: 10 days
+
+Effects:
+  - Grants Idea: "Stagnation of Harmony"
+    Description: "Much has been done to end stagnation, but after this war, the life of ponies will hardly be the same. Such is the price of innocence being lost to reality."
+  - triggers: equestria.16
+  - triggers: equestria.148
+
+--------------------------------------------------------------------------------
+EVENT: equestria.16
+--------------------------------------------------------------------------------
+Title: "Almost Recovered"
+Description: "The second set of reforms pushed through has changed Equestria for good. The reforms, eradicating bloat where it can be found and establishing several new departments for the purpose of reorganizing Equestria into a modern state with a modern state apparatus, rather than a modern state with an obsolete bureaucracy. The factories are reporting ever higher production numbers, the Crown ever higher tax income. Indeed, Equestria is about to finally jump into a new era of governance. No longer is it a loose group of advisors that advice the Crown, but rather a set Cabinet that are appointed by the monarchs with specific portfolios."
+
+Option A: "Good."
+  - Grants Idea: "Stagnation of Harmony"
+    Description: "Much has been done to end stagnation, but after this war, the life of ponies will hardly be the same. Such is the price of innocence being lost to reality."
+
+Option B: "Good."
+  - remove_ideas = harmonic_stagnation3
+
+--------------------------------------------------------------------------------
+EVENT: equestria.148
+--------------------------------------------------------------------------------
+Title: "Martial Law"
+Description: "We are in a state of war - declared or not. Peacetime laws, while preserving the liberties of ponies, are becoming a hindrance in these desperate times. Will due process be another victim of the changing world?"
+
+Option A: "[Root.GetName] is a harmonic society, war or not."
+  - add_political_power = 20
+  - set_country_flag = eqs_democratic_laws
+
+Option B: "Martial law has to be instituted."
+  - add_ideas = eqs_war_law
+  - set_country_flag = EQS_blueblood_allowed
+  - set_country_flag = EQS_war_law_set
+  - Grants Idea: "Martial Law"
+    Description: "The situation is growing increasingly desperate. Civil rights are to be suspended, curfews enacted, and military law will be applicable towards civilians. This arrangement will last until events allow us to relax, preferably after the war ends in our victory."
+
+Option C: "In order to defend [Root.GetName], laws have to be changed."
+  - add_political_power = -40
+  - add_ideas = eqs_war_law_extreme
+  - set_country_flag = EQS_blueblood_allowed
+  - Grants Idea: "Militarised Law"
+    Description: "The distinction between civilian and soldier has become rather muddled; everypony can be subjected towards a military tribunal if found guilty of obstruction, insubordination, defiance or defeatism. Only through an extreme change in our psyche can we hope to survive."

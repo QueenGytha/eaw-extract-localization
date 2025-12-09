@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: NCH_perpetual_revolution
+================================================================================
+Name: "Spreading the Revolution"
+Description: "We have seen the outside world. There are too many enemies to the our way of life, even among those who fancy themselves as communists. We can only safeguard ourselves by taking the initiative."
+
+Prerequisites: NCH_form_an_intelligence_network
+Cost: 10 days
+
+Effects:
+  - add_war_support = 0.20
+  - triggers: greneclyf.44
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.44
+--------------------------------------------------------------------------------
+Title: "Greneclyf moves to influence Farbrook"
+Description: "Farbrook is an ideal target for expansion. But how should we proceed? Should we influence them with gradual infiltration? Or should we press for an outright coup led by radicals within Farbrook?"
+
+Option A: "A coup is needed."
+  - set_country_flag = NCH_support_communist_rebels_flag
+  - triggers: greneclyf.45
+
+Option B: "Gradual influence."
+  - set_country_flag = NCH_support_socialists_flag
+  - triggers: greneclyf.46
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.45 [triggered by greneclyf.44]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supports Radicals"
+Description: "Greneclyf has supported radicals in our country. This will no doubt end in a bloody coup."
+
+Option A: "This does not bode well..."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.46 [triggered by greneclyf.45]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supports Reformers"
+Description: "Greneclyf has supported reformist elements in our country. This will result in a slow drift to their ideology."
+
+Option A: "Curses!"
+  - add_ideas = NCH_Support_Communists_idea
+  - Grants Idea: "Support For Communism"

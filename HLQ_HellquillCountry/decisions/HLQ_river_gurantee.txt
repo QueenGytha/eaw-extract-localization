@@ -1,0 +1,54 @@
+================================================================================
+DECISION: HLQ_river_gurantee
+================================================================================
+Name: "Seek a Guarantee from the River Federation"
+Description: "Though we were enemies once, that is no more. We should reapproach the ponies to our east and ask for their support and help, so that Hellquill may remain safe."
+
+Cost: 85 political power
+
+Triggered Events:
+  - hellquill.36
+  - hellquill.37
+  - hellquill.38
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.36
+--------------------------------------------------------------------------------
+Title: "The Hellquillian Request"
+Description: "The griffons of Hellquill have approached us within the capital today, not to declare war (for once) but to commence diplomatic talks. It appears that they have had a huge change of heart over these last few months, resulting in a much less aggressive stance overall and the creation of a new society where ponies and griffons in Hellquill can live together in peace. Now, they seek us out for formal support and a guarantee of independence. Is this a good idea?"
+
+Option A: "We shall guarantee them."
+  - triggers: hellquill.37
+
+Option B: "They don't deserve our protection."
+  - triggers: hellquill.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.37 [triggered by hellquill.36]
+--------------------------------------------------------------------------------
+Title: "The Federation Accepts"
+Description: "We've done it! The ponies of the River Federation have come to peace with us and our past, at long last. As such, they have agreed to guarantee our independence from any outside invader. This will aid our diplomatic effort towards the ponies, and protect us from any threat on the continent."
+
+Option A: "Most excellent!"
+  - add_political_power = 25
+  - set_country_flag = RIV_guarantee
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.38 [triggered by hellquill.36]
+--------------------------------------------------------------------------------
+Title: "The Federation Refuses"
+Description: "Unfortunately, despite our best intentions and efforts, the ponies of the River Federation have refused us and our polite request. Perhaps it was too early to attempt a rapproachment with the ponies."
+
+Option A: "There is always next time..."
+  - add_political_power = -25
+

@@ -1,0 +1,71 @@
+================================================================================
+FOCUS: GRW_northern_pressure
+================================================================================
+Name: "Northern Pressure"
+Description: "There are many small states to the north that we may be able to have join us with enough effort. It is time to expand the revolution."
+
+Prerequisites: GRW_secure_the_heart
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.36
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.36
+--------------------------------------------------------------------------------
+Title: "Northern Pressure"
+Description (variant 1): "Send the message to [ERI.GetNameDef], our revolution is not going to stop now. They will either submit or we will take them by force."
+Description (variant 2): "Send the message to [EYR.GetNameDef], our revolution is not going to stop now. They will either submit or we will take them by force."
+Description (variant 3): "Send the message to [ERI.GetNameDef] and [EYR.GetNameDef], our revolution is not going to stop now. They will either submit or we will take them by force."
+
+Option A: "Off it goes."
+  - triggers: griffonwill.37
+
+Option B: "Off it goes."
+  - triggers: griffonwill.37
+
+Option C: "Off it goes."
+  - triggers: griffonwill.37
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.37 [triggered by griffonwill.36]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] Pressures Us"
+Description: "Leader of [GRW.GetNameDef] has sent us a telegram, demanding our immediate surrender to their forces. They are planning to occupy the country and integrate it into their planned griffon superstate. Our government, consequentially, is going to be dismantled and sent to the streets."
+
+Option A: "Let them do it."
+  - annex_country
+  - triggers: griffonwill.38
+
+Option B: [griffonwill.37.c]
+  - triggers: griffonwill.399
+
+Option C: "Never."
+  - create_wargoal
+  - triggers: griffonwill.39
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.38 [triggered by griffonwill.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Replies"
+Description: "[From.GetAdjective] government has replied on the matter of our latest offer. They agree to put down their arms and surrender for our mercy. [GRW.GetLeader] is a true diplomat."
+
+Option A: "Splendid."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.399 [triggered by griffonwill.38]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees"
+Description: "We've received a response from [From.GetNameDef], they agree to become our puppet."
+
+Option A: "Great."
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.39 [triggered by griffonwill.399]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Declines Our Demands"
+Description: "The leaders of [From.GetAdjective] have sent us a telegram, declaring that they decline our demands to surrender."
+
+Option A: "They know what will come next."
+  - create_wargoal

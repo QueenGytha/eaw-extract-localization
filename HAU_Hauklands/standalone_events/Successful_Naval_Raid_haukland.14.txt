@@ -1,0 +1,27 @@
+================================================================================
+EVENT CHAIN: haukland.14
+
+TRIGGERED BY:
+  [DECISION] HAU_naval_raiding "Naval Raiding"
+           from: HAU_decisions.txt
+  [DECISION] HAU_naval_raid "Raid [From.GetName]"
+           from: HAU_decisions.txt
+  [DECISION] random_list random_list
+           from: HAU_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: haukland.14
+--------------------------------------------------------------------------------
+Title: "Successful Naval Raid"
+Description: "The raiding party we sent out returned with a full cargo of loot. Their mediocre navy and police forces were incapable to stop the Hauklandish tactic. Our lads plundered the coastal towns out of everything of value not nailed down to the floor while our planes patrolled over the town. They made it out of there before the land forces could arrive.
+
+As always, the loot has been sold in Haukland's black market and the benefits shared between the pirates, the support crew and of course, Meyer himself."
+
+Option A: "Sucks to be them... Drinks are on me!"
+  - add_political_power = 50
+  - add_manpower = -100
+  - add_timed_idea
+  - Grants Idea: "Successful Raid"
+    Description: "The pirate crews are still hungover from our last raid. We'll have to have them sober up, refuel the ships and planes and do some repairs before we can launch another one."

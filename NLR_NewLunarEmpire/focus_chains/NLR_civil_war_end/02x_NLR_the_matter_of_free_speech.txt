@@ -1,0 +1,103 @@
+================================================================================
+FOCUS: NLR_the_matter_of_free_speech
+================================================================================
+Name: "Social Engineering"
+Description: "It takes a few careful words to topple a regime. If the ponies are content in their lives, they won't cause issues, but even the overflowing cornucopia couldn't sway aside dedicated revolutionaries. Thus, it becomes necessary to decide how much should the freedom of speech be regulated, and should it be restricted at all. There is also the question of allowing political activity, as well."
+
+Prerequisites: NLR_civil_war_end
+Cost: 4 days
+
+Effects:
+  - triggers: lunas.51
+
+--------------------------------------------------------------------------------
+EVENT: lunas.51
+--------------------------------------------------------------------------------
+Title: "The New Nightmare Night"
+Description: "The stallion had been escorted to the palace in secrecy, meeting Nightmare Moon herself not in the throne room, but in a distant corner of the palace, away from prying ears. He was a tall, lanky stallion dressed in a poncho and a wide-brimmed hat. He would have projected mystery and a hint of danger, was it not for the rubber chicken sitting on his back.
+
+"So tell me, stallion, are the rumours of your skills true? I've heard that you are the greatest in your profession across the Empire."
+
+"My accomplishments speak for themselves, your majesty." The stallion answered calmly, his voice low, almost growling, "I've yet to fail even once. Tell me what you need done, and I will accomplish it."
+
+"My subjects celebrate Nightmare Night, yet it is a joke. They dress themselves as whatever childish, frightening thing they can find and leap out from corners, yelling 'boo'. They gather candy and laugh about petty scares. It is silly and it is insufficient to celebrate their empress. I want to see it reinvented into a night for the glory of the empire, see them gathered not for foalish goofs, but for a night of wonders and manic joy. I want it to be a night that surpasses all others, where the music does not stop until the light of dawn, if even then! Can you do this?" she asked, looking to the stallion, whose eyes had widened.
+
+"Can I ever!" he exclaimed, his voice rising in pitch. "I'm seeing parade floats down the streets, where each city block can come together to compete about the greatest one! There should be masquerade competitions too, with masks! Dressing as the "Spirit of Nightmare Night" to be as glamorous as they can be! Competitions to see who can come up with the craziest stunts to shock and thrill the audience! It'll be a night of mad wonders, your majesty, one that they'll never forget!" He was almost bouncing up and down, quivering with eagerness to get to work. Nightmare Moon smiled to herself. Finally, her night would become what it deserved to be."
+
+Option A: "Yes, this will do wonders for our image..."
+  - add_political_power = 20
+  - add_stability = 0.02
+  - triggers: lunas.511
+  - triggers: lunas.60
+
+--------------------------------------------------------------------------------
+EVENT: lunas.53 [triggered by lunas.51]
+--------------------------------------------------------------------------------
+Title: "Nightmare Night Celebrations"
+Description: "Last night, the Nightmare Night celebrations took place across the Lunar Empire. Ever since the fall of the old order, Nightmare Night has become arguably the most important holiday in the Empire. Unlike previously, it is now a night of wild celebration and parades throughout all the cities and towns. Grand parade floats depicting local heroes and legends as well as her majesty roll down the main streets, cider and wine flows freely and music and dancing fills the night as the masked ponies compete about who can be the most glamorous and exciting.
+
+Unlike the old Nightmare Night, which was about fright and relief, manic joy characterizes these celebrations as the ponies show their adoration for their Empress. The wild partying rages on throughout the Empire until dawn, when the exhausted partygoers finally collapse onto their - or maybe someone else's - beds. There's no guarantees, and fewer and fewer really care. After all what happens during Nightmare Night stays in Nightmare Night."
+
+Option A: "I still can't find my pants!"
+  - add_political_power = 10
+  - triggers: lunas.511
+
+--------------------------------------------------------------------------------
+EVENT: lunas.60 [triggered by lunas.53]
+--------------------------------------------------------------------------------
+Title: "Freedom Of Speech Or Freedom From Speech?"
+Description: "One of the big issues before Her Majesty is how much freedom should be given to her subjects in terms of speech. Many, especially her Chiropterran advisors, have suggested the full abolishment of these so-called 'liberties'. They are subjects, and they only need to say and think what Her Majesty decides. To allow needless expression would be to allow dissent.
+
+Meanwhile, Light Narrative - a former Disciple - has pleaded with her majesty to permit her subjects to speak freely. Better to hear their concerns in public media than first when things boil over, he advises.
+
+The entire issue is highly contentious, and in the end, the choice is Her Majesty's."
+
+Option A: "Let them speak freely, but add a few extra provisions."
+  - add_political_power = 30
+  - add_stability = -0.03
+  - set_country_flag = hide_censor_press
+  - triggers: lunas.61
+
+Option B: "Free is a relative term..."
+  - add_political_power = 50
+  - add_stability = -0.05
+  - set_country_flag = hide_censor_press
+  - triggers: lunas.61
+
+Option C: "They shall think and speak what we tell them to."
+  - add_political_power = -75
+  - add_stability = 0.05
+  - triggers: lunas.61
+
+--------------------------------------------------------------------------------
+EVENT: lunas.61 [triggered by lunas.60]
+--------------------------------------------------------------------------------
+Title: "The State Security Act"
+Description: "In a public statement from Nightmare Moon herself, the government has announced the complete and utter ban on all socialist organizations, parties, propaganda and media. This ban extends to all forms of it, be it anarchism, libertarian or authoritarian socialism or any other ideas based on or derived from the writings of Caramel Marks or her ilk. Membership in or activities in the service of any socialist organization will carry a jail sentence of up to 30 years. This includes any sort of teaching or propagation of socialist ideas, possession or distribution of socialist literature as well as the implementation of socialist principles anywhere in the nation.
+
+Referencing the existence of Stalliongrad as an example, Nightmare Moon has made it abundantly clear that she will not permit such aberrations to arise in her empire, and that unlike her sister, she will not hesitate to bring the full wrath of the Lunar Empire down on whoever attempts to spread this poison among her subjects."
+
+Option A: "Make sure to inform those National Bolsheviks that they're banned as well."
+  - triggers: lunas.62
+
+--------------------------------------------------------------------------------
+EVENT: lunas.62 [triggered by lunas.61]
+--------------------------------------------------------------------------------
+Title: "A Lesson From Severyana"
+Description: "As the issue of Stalliongrad and its errant political ideology was addressed, it jogged a memory in Nightmare Moon, a memory older than unified Equestria itself. Before the reign of the two sisters, the nobles of the Severyana region were famously firm with their subjects, and one of their methods of controlling their people was to keep the production and distribution of alcohol under their firm hoof. Not only did it help to fill their coffers, but they also could restrict its consumption to taverns and the likes, to control the population. The concept had fascinated Luna back then, yet Celestia had refused to make use of this policy as they ascended. Now, that the Empress of the Night rules alone, the question has come whether it is time to make use of this idea after all."
+
+Option A: "I am the Empress of the Night, not a cider-peddler."
+  - add_political_power = 50
+  - triggers: lunas.63
+
+Option B: "This is a great idea!"
+  - add_stability = -0.05
+  - triggers: lunas.63
+
+--------------------------------------------------------------------------------
+EVENT: lunas.63 [triggered by lunas.62]
+--------------------------------------------------------------------------------
+Title: "The Conclusion"
+Description: "The lands of Equestria had been nigh unchanged for a thousand years before Nightmare Moon returned, and the recent reforms are going to take a long time to settle in. All the same though, they are being implemented, and while change will be slow, it will be inexorable. It may take a year, it may take ten, but the empire will be reshaped according to Nightmare Moon's vision. After all, she has eternity."
+
+Option A: "The seeds have been planted."

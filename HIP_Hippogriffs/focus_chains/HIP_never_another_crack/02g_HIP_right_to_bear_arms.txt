@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: HIP_right_to_bear_arms
+================================================================================
+Name: "The Right To Bear Arms"
+Description: "The right to bear arms is a recent suggestion by Posada, who argues that the workers must be armed and organized into worker's militias, so as both to defend their homes and to overthrow any tyrant. Others see it as an legitimation of the armed gangs of "patriots" which helped Crack Lightning seize power in the first place."
+
+Prerequisites: HIP_political_failure AND HIP_military_failure
+Cost: 5 days
+
+Effects:
+  - triggers: antifa.14
+
+--------------------------------------------------------------------------------
+EVENT: antifa.14
+--------------------------------------------------------------------------------
+Title: "The Right to Bear Arms?"
+Description: ""Oh come on Silverstream," Posada protested, "You know I'm not gonna, you know?"
+
+"I dunno, we've had two takeovers in the last couple years, why not a third?"
+
+"Yeah but, I know full-well I'd be unable to hold onto power if I overthrew somegriff as popular as Skystar, just let off okay?"
+
+"Wow," chimed in Skystar, "That is the most confidence-inspiring thing in the history of confidence-inspirers!"
+
+"Okay, aaand I consider you a friend and a super good leader, happy?"
+Skystar gave a big dewclaws-up. "I really really like this bill, Posada," Skystar said, "But it doooooes kinda, you know, undermine my authority? If any group of factory workers are allowed to arm themselves and form a militia it's practically begging for trouble."
+
+Silverstream nodded. "Guns are scary!"
+"No scarier than runaway cars," Posada grumbled.
+"Which are scary!" countered Silverstream. "No but seriously. Wasn't the Phalanx like, a group of armed randos anyways? If everygriff's running around with weapons to 'defend their liberty and class interests' then what's left of friendship and Harmony, huh?"
+
+Skystar thought about it for a moment. "Okay," she said, "What if, hear me out, what if rather than letting the worker organizations train militias, which I can see the appeal of, what if we had mandatory training for all citizens? If we're gonna go to war soon, that could really help, and if everygriff has a part in the defence of the kingdom against invaders and tyranny..."
+
+Posada and Silverstream glanced at each other. "That's a terrible idea," they said simultaneously."
+
+Option A: "Posada's worker militia idea is approved."
+  - add_ideas = HIP_worker_militias
+  - Grants Idea: "Workers' Militias"
+
+Option B: "Silverstream is right, no militias."
+  - add_political_power = 50
+  - add_stability = 0.1
+
+Option C: "Skystar pushes through her idea."
+  - add_ideas = HIP_switzerland_conscription
+  - set_country_flag = HIP_switzerland_conscription_flag
+  - Grants Idea: "Mandatory Citizen Militias"

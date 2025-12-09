@@ -1,0 +1,107 @@
+================================================================================
+EVENT CHAIN: MAN_ELF.95
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF.95
+
+Events in chain: MAN_ELF.95, MAN_ELF_new.950, MAN_ELF.96, MAN_ELF.97, MAN_ELF.98, MAN_ELF.99, MAN_ELF.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.95
+--------------------------------------------------------------------------------
+Title: "An Impromptu Martyr"
+Description: "Prior to the Great War, the anti-establishment philosopher known as "Hoofdrich Chryzsche" was a figure notorious for his radical anti-monarchist views and contrarian attitude, but not much else. Equestria's defeat and the subsequent Changeling occupation seemed to revitalise his fiery rhetoric, however, as dissident ponies living under the new Changeling regime found themselves in need of an iconic figurehead to rally around, and the eccentric, populist Hoofdrich was the ideal character to play the role.
+To any critically-minded observer, the fact that he had been allowed to remain a vocal but outspoken opposition figure under the Protectress Lilac's rule, even whilst the real subversives of the Harmonic Resistance were being hunted relentlessly, seemed like an obvious indictment of his relative harmlessness in the grand scheme of things - a conveniently defanged talking head to satisfy the appetites of milquetoast dissidents.
+In the end, though, whether Hoofdrich's contrarian philosophy was of any real substance became immaterial to his image. Found dead this morning at his penthouse apartment on Manehattan's Bridleway, his corpse was still warm when the mainstream dissident newspapers, accusing the Changeling regime of having assassinated the philosopher, called for a general strike and street demonstrations in his memory."
+
+Option A: "What next?"
+  - triggers: MAN_ELF_new.950
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.950 [triggered by MAN_ELF.95]
+--------------------------------------------------------------------------------
+Title: "Containing the Fallout"
+Description: "Though the economic impact made by those in the workforce who had struck was decidedly minimal, by dusk there was a large congregation of ponies in downtown Bronclyn's Central Park holding vigil around a makeshift shrine for Hoofdrich, now having become a martyr of the Resistance. Nightfall saw groups of armed ponies descend on the park, forcing out the Constabulary present and erecting hasty barricades around their martyr's shrine. The flag of the [MAN.GetName] flying above the park's central plaza was torn down, symbolically defaced, and burnt, with the Equestrian royal banner raised in its place.
+Even then, such blatant dissent was no cause for concern to the Ost-Kommando. At daybreak, the massed ranks of Changeling troops and their Constabulary auxiliaries stationed around the park's perimeter would prepare their assault on the barricades. Panzers and artillery pieces would be brought up via the Maneway, and collaborationist scouts would erode the boundaries of the Resistance-occupied parkland. The encircled ponies readied their rifles and prepared to make a grim last stand around Hoofdrich's Shrine.
+At least, this was how things were supposed to go. Instead, the few companies of Changeling soldiers around the park found themselves surrounded by massive crowds of restive ponies, drawn there by the news of an impending massacre of Resistance. The armoured reinforcements never arrived because the Maneway rails had been sabotaged overnight, and the collaborationists, upon seeing the swelling and increasingly angry masses of Manehattanites who had shown up in opposition, simply melted away.
+The situation is quickly getting out of hoof as Fillydelphia and Albion convulse in sympathy riots, and if Manehattan is not pacified soon the rest of the Harmonic Resistance may well decide to further escalate the situation. Masked rioters battle with Constabulary and Changeling soldiers all over the city, and the population grows more restless by the minute. Lilac is awoken early and convenes the Ost-Kommando in an emergency meeting."
+
+Option A: "Lilac shall deal with the rabble personally."
+  - triggers: MAN_ELF.96
+
+Option B: "The local Changeling commanders can be trusted to defuse the situation."
+  - triggers: MAN_ELF.97
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.96 [triggered by MAN_ELF.96]
+--------------------------------------------------------------------------------
+Title: "Civil Unrest Defused by Protectress"
+Description: "[This.GetNewspaperHeader]The day's rash of riots throughout Manehattan, with the most serious occurrences of looting being witnessed along Manehattan's Bridleway, as well as the illegal occupation of Central Park, were broken up by midnight as the Garrison was deployed en masse, alongside the Constabulary, to quell the violence and restore order. The Protectress Lilac, clad in body armour and surrounded by a retinue of jaegers, was seen directing crowd dispersal operations across the metropolis. A source within the Constabulary credits the Protectress with the relatively low casualty rate, saying that "the Protectress being on site was the best thing that could've happened. Her presence held the Changeling officers in check, but nopony expected her to take command personally, and to deescalate the situation with a minimum of bloodshed as well.""
+
+Option A: "Lilac has a gentle side, it seems."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.97 [triggered by MAN_ELF.97]
+--------------------------------------------------------------------------------
+Title: "Security Forces Open Fire on Demonstrators!"
+Description: "[This.GetNewspaperHeader]Gunfire and sporadic explosions rang throughout the night, as the Garrison was deployed to retake control of Central Park. Armoured cars and light artillery were reported to have partaken in the clearance action, whilst live rounds and bayonets were used against rioters elsewhere in the metropolis. As the last barricades fell in the Park, several attacks on Changeling checkpoints and offices were reported, with streets becoming deadly battlefields under crossfire as the Harmonic Resistance skirmished with the Garrison. By dawn, the worst of the civil unrest seems to have been neutralised, though hundreds of casualties are suspected, many of whom were citizens or otherwise peaceful demonstrators. The violence may have been temporarily quelled, but defusing the anger within ponies' hearts will take diplomacy, compromise, and tact, not bullets and bloodshed."
+
+Option A: "We did what we had to do."
+  - add_political_power = -70
+  - add_stability = -0.05
+  - add_manpower = -300
+  - triggers: MAN_ELF.98
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.98 [triggered by MAN_ELF.97]
+--------------------------------------------------------------------------------
+Title: "[GetDateText] - Ost-Kommando Emergency Brief on the Present Situation"
+Description: "<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: "Send in the Panzers."
+  - triggers: MAN_ELF.99
+
+Option B: "Our Jaegers are the masters of the hunt."
+  - triggers: MAN_ELF.100
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.99 [triggered by MAN_ELF.98]
+--------------------------------------------------------------------------------
+Title: "After Action Report - the Manehattan Riots"
+Description: "<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: ""
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_manpower = -500
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.100 [triggered by MAN_ELF.98]
+--------------------------------------------------------------------------------
+Title: "After Action Report - the Manehattan Riots"
+Description: "<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: "The tumour has been excised."
+  - add_political_power = -50
+  - add_stability = -0.025

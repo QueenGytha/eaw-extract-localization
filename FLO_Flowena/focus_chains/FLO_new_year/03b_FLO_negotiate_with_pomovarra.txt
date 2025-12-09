@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: FLO_negotiate_with_pomovarra
+================================================================================
+Name: "Negotiate With Pomovarra"
+Description: "Our relations with Pomovarra are strained at best and they do not recognize our independence. The mayor wishes to not only improve our relations, but seek cooperation and understanding between our nations. He is preparing for a personal visit across the border to "establish peace that will last a thousand years"."
+
+Prerequisites: FLO_edu_reforms AND FLO_army_reforms
+Cost: 4 days
+
+Effects:
+  - triggers: flowena.8
+
+--------------------------------------------------------------------------------
+EVENT: flowena.8
+--------------------------------------------------------------------------------
+Title: "The Mayor of Flowena Visits Us"
+Description: "Today the mayor of the city-state on our border, Chocolat de Rosebrune, arrived on a diplomatic visit, escorted by loyal militiagriffs. He had sent invitations to the leaders of the rebels as well, wishing to bring them to the negotiating table with us. He did not ask for our consent and neither did he inform us of this, so when the rebels approached the capital our soldiers opened fire on them.
+
+While there were no casualties and the misunderstanding was cleared up soon after, it was a poor start for the negotiations that ruined the mood and sowed distrust among us. Harmann Camriz and Olivier Morel did not arrive in person either, having sent representatives to speak on their behalf. Clearly they refused to trust us in the slightest.
+
+Soon after everyone had gathered around the negotiating table, Chocolat began to speak. Then ramble. He kept blabbering empty platitudes and made empty promises of peace between the three factions, while clearly having no idea why the conflict had begun in the first place. After an hour of flowery talking, the rebel delegates grew tired and marched out of the room, claiming that this had merely been a distraction, or even a trap for their leaders that they had been too clever to fall into, and that Chocolat was our ally.
+
+Chocolat struggled to respond to these accusations and failed to entice the rebels to return. Soon after leaving, we even discovered that the rebel delegates had sabotaged our armouries and set them on fire! When Chocolat meekly asked us to recognise their independence, our response was short."
+
+Option A: ""You only made things worse! Get out!""
+  - add_war_support = 0.05
+  - triggers: flowena.9
+
+--------------------------------------------------------------------------------
+EVENT: flowena.9 [triggered by flowena.8]
+--------------------------------------------------------------------------------
+Title: "The Mayor's Masterful Negotiation"
+Description: "Our mayor has now returned from his journey to Pomovarra. His facial expression already told everything one needed to know: It had gone horribly wrong. Indeed, the Pomovarrans had been thoroughly insulted and our relations have been ruined for now. It will take great diplomatic effort to repair the damage done. Some even fear that Pomovarra might begin an armed conflict with us."
+
+Option A: "How is he such a failure?"
+  - add_political_power = -25
+  - add_stability = -0.025

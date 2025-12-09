@@ -1,0 +1,69 @@
+================================================================================
+FOCUS: LSC_griffking_empire
+================================================================================
+Name: "Proclaim the Griffking Empire"
+Description: "Finally, with both the west griffon and east pony civilizations and spirits united, we can proclaim a great realm which represents our exceptional achievement of mending both spirits. And the only fitting name for such a domain is based on the river which unites both Riverlands and Herzland - the Griffking."
+
+Prerequisites: LSC_integrate_herzland AND LSC_integrate_riverfed
+Cost: 6 days
+
+Effects:
+  - add_political_power = 100
+  - add_stability = 0.1
+  - triggers: longsword.123
+  - triggers: longsword.129
+  - triggers: longsword.124
+
+--------------------------------------------------------------------------------
+EVENT: longsword.123
+--------------------------------------------------------------------------------
+Title: "The Griffking Empire"
+Description: "[This.GetNewspaperHeader]With a radio address, the Vadeiva of what used to be the state of Longsword, Golden Morning, has proclaimed the beginning of a new era in the history of Griffonia. The status quo in east and west alike has fallen - the Griffonian Empire and the Riverlands have both been forcefully united under the banner of Longsword's integralist movement.
+
+Though his empire is surrounded by enemies, Morning declares the beginning of a future free of bloodshed between ponies and griffons. Whether his utopia lasts or collapses under its weight remains to be seen."
+
+Option A: "It shall last a thousand years!"
+
+Option B: "What?!"
+
+Option C: "So it seems."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.129
+--------------------------------------------------------------------------------
+Title: "In Griffenheim"
+Description: "The vast halls of the palace in Griffenheim were nothing like what Golden Morning or any of his fellows from Longsword had ever seen - while they had always known of the splendor of the capital of the Empire, seeing it first hoof was a different matter. The thrift of the griffons, while often devolving into greed, blessed Griffonia with numerous palaces as beautiful as this one - to infuse this trait into the Riverponies was one of the Vadeiva's many goals. Perhaps, one day, Rijekograd and Lake City will be able to match Griffenheim.
+
+Paying it little thought, Golden Morning sat down in the throne at the palace's heart, looked through the empty hall surrounding it, and finally turned his eyes to the ceiling.
+
+"Is it over?"
+
+The propaganda made sure to hide it, but by now, Morning was almost unrecognizable from the young, handsome stallion which had once joined the Longsword Liberation Army. The weight of each and every decision falls onto his shoulders, every single day passes as a string of tasks and orders from early morning to midnight, not a moment to himself, especially not during war, which at this point has become constant. The thought of sending thousands of creatures to death every day, the feeling that life is being reduced to numbers... All of it added to a severe toll, all of it left him frail, determined to push forward only with the knowledge that this struggle will bring a better life to everyone.
+
+After a few seconds, the stallion's expression soured. The voices in his head have turned dim over the years, and yet they all spoke in unison - it's not yet over. Golden Morning rose from the throne, making his way to the nearest window and staring out. The city continued to burn. The griffons were resisting, organizing underground societies, griffon nations outside of the Empire's reach will surely begin to act soon, too. And all of them wanted to expel the ponies out of Griffenheim. The real war was only beginning. 
+
+"Fine. Then I'll fight until it's over.""
+
+Option A: "Stay strong. Not much is left."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.124
+--------------------------------------------------------------------------------
+Title: "The Griffking Empire"
+Description: "The capital of the Griffon species, Griffenheim, is under the control of the Ponies of Vartai. Their leader, Golden Morning, has proclaimed a mockery of an Empire upon its ruins - the so-called "Griffking Empire", which proclaims to be a union of the Griffon and Pony species, achieved under force. Under his regime, Griffon culture is being stamped out, replaced by an unnatural mix of the traditions of both species, in name of an indescipherable higher ideal. Duty calls us to put an end to this disgrace, so what shall we do?"
+
+Option A: "We shall vanquish it off the face of Griffonia!"
+  - create_wargoal
+  - triggers: longsword.127
+
+Option B: "What?!"
+
+--------------------------------------------------------------------------------
+EVENT: longsword.127 [triggered by longsword.124]
+--------------------------------------------------------------------------------
+Title: "Vultures from [From.Capital.GetName]"
+Description: "The Griffons refuse to accept the legitimacy of the Griffking Empire, and rally to war against us. Today, [From.GetName] has cut all ties with us, joining an increasingly wide coalition of Griffon states which seek to evict us from Herzland. Another traitor to add to the list of challenges which our Vadeiva will overcome."
+
+Option A: "They will perish like the rest."
+  - add_war_support = 0.01
+  - add_manpower = 1000

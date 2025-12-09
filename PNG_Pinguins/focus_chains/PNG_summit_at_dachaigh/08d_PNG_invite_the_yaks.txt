@@ -1,0 +1,72 @@
+================================================================================
+FOCUS: PNG_invite_the_yaks
+================================================================================
+Name: "Invite the Yaks"
+Description: "The Yaks of the southwest do not see eye to eye with many of the big southern nations. Perhaps an invitation to a northern political union would sway their interest, a pact to defend the people and the interests of the north."
+
+Prerequisites: PNG_pact_against_griffonia
+Cost: 10 days
+
+Effects:
+  - triggers: penguin.8
+  - triggers: penguin.8
+
+--------------------------------------------------------------------------------
+EVENT: penguin.8
+--------------------------------------------------------------------------------
+Title: "Invitation to the Northern Pact"
+Description: "The penguins in the north have asked us to join their newly created faction, the Northern Pact. Should we join?"
+
+Option A: "Join."
+  - triggers: penguin.9
+
+Option B: "Decline."
+  - triggers: penguin.10
+
+--------------------------------------------------------------------------------
+EVENT: penguin.9 [triggered by penguin.8]
+--------------------------------------------------------------------------------
+Title: "Yaks Join the Pact"
+Description: "The Yaks have agreed to join the Northern Pact. "
+
+Option A: "Great!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: penguin.10 [triggered by penguin.9]
+--------------------------------------------------------------------------------
+Title: "Yaks Decline"
+Description: "The Yaks have politely declined to join the Northern Pact."
+
+Option A: "Damn."
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: penguin.8
+--------------------------------------------------------------------------------
+Title: "Invitation to the Northern Pact"
+Description: "The penguins in the north have asked us to join their newly created faction, the Northern Pact. Should we join?"
+
+Option A: "Join."
+  - triggers: penguin.9
+
+Option B: "Decline."
+  - triggers: penguin.10
+
+--------------------------------------------------------------------------------
+EVENT: penguin.9 [triggered by penguin.8]
+--------------------------------------------------------------------------------
+Title: "Yaks Join the Pact"
+Description: "The Yaks have agreed to join the Northern Pact. "
+
+Option A: "Great!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: penguin.10 [triggered by penguin.9]
+--------------------------------------------------------------------------------
+Title: "Yaks Decline"
+Description: "The Yaks have politely declined to join the Northern Pact."
+
+Option A: "Damn."
+  - add_political_power = -25

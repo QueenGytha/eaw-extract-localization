@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: NIM_education
+================================================================================
+Name: "Education for Perioikoi"
+Description: "With the pace of scientific progress increasing, the reformists are concerned that we are missing out on a vital pool of talent, namely non-citizen perioikoi. In an ambitious proposal, they demand funding for education for the children of non-citizens. The purists have responded with their own plan to renovate the Academy of Nimbusi into a centre for higher learning. For pegasi, that is."
+
+Prerequisites: NIM_what_to_grow AND NIM_silver_mines AND NIM_city_culture AND NIM_renovate_acropolis AND NIM_slave_affair
+Cost: 5 days
+
+Effects:
+  - triggers: nimbusia.30
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.30
+--------------------------------------------------------------------------------
+Title: "Education For Perioikoi"
+Description: "The purists and the reformists, already strong adversaries, find themselves opposed on the issue of education. Metakeros, the reformist leader, has championed a plan to get the perioikoi the same level of education as citizens, to improve the research potential of the nation. The purists see this as an attempt to dilute the rights of citizens as the ruling class and have proposed an alternative to expand the existing academy. With only limited political resources at their disposal, both parties can still choose to influence the Ecclesia and the Boule with bribes, flatteries and smearing campaigns, for a price."
+
+Option A: "Our education must be inclusive!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.31
+
+Option B: "Leave it up to the Gods."
+  - add_political_power = -20
+  - add_stability = -0.02
+  - triggers: nimbusia.31
+
+Option C: "Citizens first!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.31
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.31 [triggered by nimbusia.30]
+--------------------------------------------------------------------------------
+Title: "Andreia Attacks The Education Plan"
+Description: "Andreia's heart was pounding in her chest, almost as if it was trying to burst out. Nimbusi had been heating up ever since the last debate of the Ecclesia and she felt her victory was near. She had but to bash the education plan of the reformists and their unicorn leader Metakeros. The very idea of anypony letting themselves be led by a unicorn was making her disgusted. When she took over, there would indeed be much work to do...
+
+"Citizens, friends, we have gathered here tonight for a deliberation on the matter of education. Or at least, that is what you have been led to believe. For the reformists seek to give their lackeys citizenship, so they can control us all. Their weak, despicable perioikoi allies! Those ponies who are obsessed with coins and would rather sell their mothers than to fight a battle!" Andreia felt that she was letting herself go, her rage flowed uncontrollably out of her mouth into the ears of the crowd. "Instead, I seek to strengthen the knowledge of our children. The citizens of Nimbusia are the pride of the Gods and our proposal will ensure that they gain the best possible education. Vote for Nimbusia, or perish from the reformists' weakness." Andreia took a deep breaths, the speech, which almost devolved into her shouting. The Ecclesia was riled up and chanting phrases at her. Had she won already?"
+
+Option A: "Metakeros takes the stand."
+  - triggers: nimbusia.32
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.32 [triggered by nimbusia.31]
+--------------------------------------------------------------------------------
+Title: "Metakeros Retorts"
+Description: "Metakeros made his way to the stand, worry overtaking him. It seemed that his efforts had made the citizens more distrustful of perioikoi, more hateful towards foreigners and more militant. Or were these just the feelings that were already there manifesting themselves against him? He had to stop the purists, if they won this debate, who knows what else they could get away with?
+
+"Honourable citizens, everypony, thank you all for coming. I will cut to the chase, this meeting is about way more than a law about education. It is about determining who gets to participate and who gets excluded. I plan to give the children of those who labour hard for Nimbusia in the bureaucracy, as teachers or as merchants, the same rights as the children of soldiers. Honourable Nimbusians, is that not justice?" Metakeros let the question linger in the air for a few seconds, before continuing. "How much our dear Andreia may wish it, a society cannot persist on soldiers alone. Indeed, it is those that sacrifice their chance at battlefield glory for the good of society who deserve your admiration, honourable citizens. Be wary of letting anger over foreigners or a misplaced sense of superiority guide your gaze away from the truth. Support our wonderful class of perioikoi and grant them education!" Metakeros took a step back. The crowd had been silenced for the most part. Did he manage to turn the tide?"
+
+Option A: "May the Ecclesia be blessed with wisdom."
+  - triggers: nimbusia.33
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.33 [triggered by nimbusia.32]
+--------------------------------------------------------------------------------
+Title: "The Ecclesia Announces Their Decision"
+Description: "It seemed most citizens had already made up their mind, as the voting could start soon after Metakeros was done speaking. As tradition, a raise of hooves would determine the outcome. Both the reformist and the purist leader prayed to the gods for their victory..."
+
+Option A: "The Ecclesia grants education to the perioikoi!"
+  - add_manpower = 2000
+
+Option B: "The Ecclesia chooses to restrict education to citizens!"
+  - add_war_support = 0.05

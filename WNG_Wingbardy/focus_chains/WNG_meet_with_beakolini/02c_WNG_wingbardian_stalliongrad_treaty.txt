@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: WNG_wingbardian_stalliongrad_treaty
+================================================================================
+Name: "Wingbardian - Stalliongrad Treaty"
+Description: "Stalliongrad is a curious entity which split from Equestria. Though they follow the inferior communist ideology, necessity makes for strange bedfellows. Both our countries eye Equestria with suspicion, so our interests may align. Maybe they would be open to diplomatic overtures?"
+
+Prerequisites: WNG_meet_with_beakolini
+Cost: 4 days
+
+Effects:
+  - triggers: wingbardy.12
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.12
+--------------------------------------------------------------------------------
+Title: "Wingbardy Proposes a Treaty"
+Description: "In a surprising turn of events, representatives sent by Giulio Beakolini—architect of the fascist ideology—have come to Stalliongrad on a diplomatic mission. Although Mr. Beakolini has only recently taken his position within the Wingbardian state, he has already abandoned the previous government's hostile attitude towards our nation.
+
+The representatives are proposing a Wingbardian-Stalliongrad treaty of friendship and an economic and trade deal which would support our industrialisation goals. In addition, they offer to recognise us as the de jure government of our territory and establish full diplomatic relations with us. Although this deal seems quite favourable, many Stalliongradians question Beakolini's motives. No doubt the griffon has his own agenda, and sees us as little more than tools for advancing Wingbardian interests."
+
+Option A: "We shall accept this proposal."
+  - triggers: wingbardy.13
+
+Option B: "Fascism is antithetical to everything we stand for! "
+  - triggers: wingbardy.14
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.13 [triggered by wingbardy.12]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Agrees"
+Description: "Wonderful news, as our representatives return from Stalliongrad having signed a treaty formalising the amity between our two great nations! We now officially recognise the Stalliongradian government and have established a mutually beneficial economic relationship. This new accord will no doubt prove vital to ensuring our shared security in an increasingly dangerous world."
+
+Option A: "Excellent."
+  - set_country_flag = WNG_STG_treaty
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.14 [triggered by wingbardy.13]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Declines"
+Description: "Bad news, as our representatives return from Stalliongrad having failed to secure their cooperation for our proposed treaty of friendship. Despite continuous advances, the Stalliongradian government proved both hostile and intractable, killing any chance for a mutually beneficial relationship between our nations. This is highly unfortunate, as they would have proved a valuable check on Equestrian intentions."
+
+Option A: "Communist scum!"

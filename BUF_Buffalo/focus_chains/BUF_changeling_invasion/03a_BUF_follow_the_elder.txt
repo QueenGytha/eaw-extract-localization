@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: BUF_follow_the_elder
+================================================================================
+Name: "Follow the Elder"
+Description: "The Elder has suggested we seize the opportunity this war has brought us to quickly expand. Thunderhooves is unsure, and the two leaders will need to meet to decide on the best course of action."
+
+Prerequisites: BUF_changeling_invasion
+Cost: 10 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: bufstate.38
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.38
+--------------------------------------------------------------------------------
+Title: "Chief Greyhorn and Chief Thunderhooves"
+Description: "Chief Greyhorn wants to attack Equestria and retake the lands of the buffalo. Chief Thunderhooves wants to wait for a better moment to strike. Some say that appleloosian ponies may rise against Equestrian government."
+
+Option A: "We attack."
+  - set_country_flag = support_chief_greyhorn
+
+Option B: "We wait."
+  - set_country_flag = support_chief_thunderhooves

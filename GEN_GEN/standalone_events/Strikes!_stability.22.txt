@@ -1,0 +1,222 @@
+================================================================================
+EVENT CHAIN: stability.22
+
+TRIGGERED BY:
+  [DECISION] crisis crisis
+           from: stability_war_support.txt
+  [DECISION] strikes_1 strikes_1
+           from: stability_war_support.txt
+
+Events in chain: stability.22, strikes_event.1, strikes_event.2, strikes_event.3, strikes_event.4, strikes_event.5, strikes_event.6, strikes_event.7, strikes_event.8, strikes_event.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: stability.22
+--------------------------------------------------------------------------------
+Title: "Strikes!"
+Description (variant 1): "Production in several factories has slowed down dramatically over the last few days as the workers have declared a strike on all war production. Demanding "Peace and Bread!", they have so far refused all attempts to negotiate a settlement. Some in the government have advocated a sharp military response, followed by a swift execution of the ringleaders as enemy agents and traitors. However, others in the civil service have recommended a more measured approach, pointing out that a heavy-handed response may well backfire if the soldiers involved are not as loyal as we thought they were."
+Description (variant 2): "Government efforts to convince the strikers to return to work seem to have had no effect whatsoever. On the contrary, strikes have been reported in further factories, and the last few hold outs in the originally affected work sites have also put down their tools after facing the anger of their colleagues. While stockpiles have so far been able to cushion the blow to front line supplies somewhat, it is only a question of time before the production outages start to affect our ability to prosecute the war.
+
+The War Office has again urged the government to take an unyielding line with the strikers, but other factions inside the administration have suggested that offering to meet the workers half-way may be enough to convince them to return to work."
+Description (variant 3): "What started as industrial action in a few isolated places has now spread across the entire country, affecting even industries that are only connected to the war effort in tertiary ways. Even the workings of the government itself have become affected, as many low level clerks, messengers, and drivers have refused to show up to work in increasing numbers. 
+
+In many places, worker councils have taken over the factory buildings. Reports from the secret police indicate that some places seem to have started production of weapons again - for a major uprising against what is being called "The War Regime".
+
+Military High Command believes that decisive action by loyal troops could still win the day, while the civilian side of the government argues that this risks a civil war and certain defeat."
+
+Option A: "This will blow over."
+
+Option B: "Make a demonstration of military force in the towns."
+  - add_political_power = -75
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.1
+  - triggers: strikes_event.2
+
+Option C: "Make propaganda heroes out of the people still willing to work."
+  - add_political_power = -125
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.3
+  - triggers: stability.22
+
+Option D: "Draft the workers into military service and put the factories under military control."
+  - add_political_power = -80
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.4
+  - triggers: strikes_event.5
+
+Option E: "Offer to increase the food rations of workers."
+  - add_political_power = -135
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.6
+  - triggers: stability.22
+
+Option F: "Send in the troops, arrest the strikers, execute the ringleaders."
+  - add_political_power = -85
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.7
+  - triggers: strikes_event.8
+
+Option G: "Propose new welfare legislation."
+  - add_political_power = -145
+  - set_country_flag = crisis_solution_in_progress
+  - triggers: strikes_event.9
+  - triggers: stability.22
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.1 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "Order Restored"
+Description: "Moving quickly, Military High command mobilized a number of training units for service and formed ad-hoc groups of soldiers on leave. Marching these formations past the gates of the factories had the desired effect, as most strikers did not want to force a confrontation with potentially deadly consequences. The few that did try to persuade the soldiers to make common cause found their words having little effect as soldiers asked why the workers in the cozy rear should be allowed to let down the fighting men on the front."
+
+Option A: "Why indeed."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.2 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "Bloody Monday"
+Description: "Moving quickly, Military High command mobilized a number of training units for service and formed ad-hoc groups of soldiers on leave. Moving these formations to the affected cities proved a lot more difficult than expected, however, as the strikers blocked railway lines and forced the troops to march in on foot, giving them ample time to prepare. When our troops reached the barricaded factories, they found the strikers ready for them. Attempts to clear roads were met with furious attacks by the workers throwing stones and bottles at the soldiers. 
+
+In several instances, the troops opened fire to defend themselves, killing a number of strikers and wounding scores more. this only enraged the mob even further, with screams of "Murderers!" filling the air from bystanders. The mood in the capital turned dramatically in favor of the strikers. At nightfall, the soldiers retreated, leaving the barricades intact.
+
+There have been no further attempts to force the situation. The strikers remain in control of the factories, and no work is being done."
+
+Option A: "Not as planned."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.3 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "Heroes on the Production Front"
+Description: ""Industrial war is more than just divisions marching and planes bombing. It is more than just the duty of a soldier to fight and die for their country. An industrial war is won, first and foremost, in the factories and foundries. To abandon the battle on the assembly line is no better than abandoning it on the front line. And the victories of the assembly line should be celebrated just as much as the ones won by the front line."
+
+All available propaganda resources have been rerouted to show the work of the armaments workers in the best possible light. [Root.GetLeader] has personally approved a new award to be given out for workers who have exceeded their quota by more than 100%, and the first recipients have been sent on tours around the country to instruct other workers in their methods.
+
+It appears that this has made a lot of the strikers reconsider their stance. Work has resumed in all previously affected factories."
+
+Option A: "Heroes one and all."
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.4 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "The War Production Department"
+Description: "[Root.GetLeader] today announced some small changes to the draft. While skilled workers were previously exempted from the military draft, this exception has now been removed and all exempt men drafted immediately. At the same time, the War Office has been authorized to take direct control of any factory that produces goods relevant to the war effort if the leadership of those factories has shown a lack of ability.
+
+The announcement was met with silent resignation in the affected cities, especially once it was announced that anyone resisting would be treated the same as a soldier who refused to follow orders. While morale amongst the workers in the factories is at rock-bottom, production has restarted."
+
+Option A: "Should have done that from the start."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.5 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "A country in defiance"
+Description: "[Root.GetLeader] today announced some small changes to the draft. While skilled workers were previously exempted from the military draft, this exception has now been removed and all exempt men drafted immediately. At the same time, the War Office has been authorized to take direct control of any factory that produces goods relevant to the war effort if the leadership of those factories has shown a lack of ability.
+
+The announcement was met with great laughter in the affected cities, especially once it was announced that anyone resisting would be treated the same as a soldier who refused to follow orders. Policemen sent to deliver draft notices to workers were told to come back with more than ink on paper."
+
+Option A: "Perhaps we should."
+  - add_stability = -0.1
+  - add_war_support = -0.1
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.6 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "Useful Eaters"
+Description: "Without mentioning the strikes taking place, [Root.GetLeader] announced today that workers in war-relevant industries will get extra rations of sugar, coffee and meat to maintain their strength. Sadly, the rumors that the government was willing to hand out extra chocolate turned out to be false.
+
+While the ringleaders of the strike try to keep the workers from returning to work, most seem to have accepted that "Peace and Bread" were never going to happen and are happy with just the bread."
+
+Option A: "They better earn their keep."
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.7 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "Operation Black Oak"
+Description: "The troops assembled outside the towns overnight, maintaining noise and light discipline to keep the element of surprise. As the sun crept over the horizon and the workers manning the barricades at the factories looked forward to relief by the day shift, the assault columns moved in. The tired workers were sluggish to organize the resistance and quickly overcome. Leaving a small detachment to guard the prisoners, the troops sweept the town, arresting everyone on the list of known factory workers. By noon, the military had taken full control of the cities and instituted a curfew. No further resistence is expected. The majority of workers will soon be released on the condition that they return to work, the ring leaders will be held and put on trial. Death sentences are expected to be handed down."
+
+Option A: "Order has been restored."
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.8 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "The Battle of Oak Street"
+Description: "The troops assembled outside the towns overnight, but poor light and noise discipline gave the surprise away. As the troops moved in, they found the workers alert and ready for them. The first assault broke down in hails of thrown stones. A second assault with fixed bayonets was repulsed in brutal hand-to-hand fighting, leaving dozens of dead and dying in the streets.
+
+The officers in charge have pulled back to consolidate their forces, while the workers are extending their fortifications and arming themselves with the weapons left behind in the retreat. A second day of fighting is expected tommorrow, but Military High Command does no longer believe that victory is likely."
+
+Option A: "We are quickly running out of options."
+  - add_stability = -0.1
+  - add_war_support = -0.1
+  - clr_country_flag = crisis_solution_in_progress
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strikes_event.9 [triggered by stability.22]
+--------------------------------------------------------------------------------
+Title: "The Worker's Rights Protection Act"
+Description: "With tensions running high across the capital, [Root.GetLeader] announced a new law to protect the rights of workers even in times of war. The sweeping legislation mandates paid sick leave without limits, mandatory accident insurance for every worker, the right to join any union as well as, for the first time, the right for any employed women to have maternity leave after the birth of a child.
+
+While many in the government consider this nothing less than a complete surrender to the strikers, the results are conclusive: work has resumed in all factories."
+
+Option A: "Hopefully this will be enough."
+  - add_stability = 0.05
+  - clr_country_flag = crisis_in_progress
+  - clr_country_flag = crisis_solution_in_progress

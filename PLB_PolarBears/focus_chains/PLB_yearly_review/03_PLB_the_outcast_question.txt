@@ -1,0 +1,94 @@
+================================================================================
+FOCUS: PLB_the_outcast_question
+================================================================================
+Name: "The Outcast Question"
+Description: "They might act arrogant and superior to us, having mocked our pride, our dreams and the concept of a great united bear state. But we still control the borders and they don't. If we can't get support and help from bears at home, we will just take it from the bears abroad. We will open up the borders and accept the countless exiles that roam the world back home."
+
+Prerequisites: PLB_establish_tax_system
+Cost: 3 days
+
+Effects:
+  - triggers: polarbear.8
+
+--------------------------------------------------------------------------------
+EVENT: polarbear.8
+--------------------------------------------------------------------------------
+Title: "The Question of Outcasts"
+Description: "Of course, even if we are starting to take in outcasts in substantial numbers in an attempt to undermine the power of our subordinate clans, we still have to decide how far we go. After all, if a bear is exiled out of any lands inhabited by his kinds, instead of simply his own clan, then they must be quite the radical and in some cases even transgressors against all laws mortal and spiritual. Perhaps many of them had reformed in exile, perhaps they have dropped their absurd and amoral ideas that they fought and fell for. However we can never be sure, especially considering how long polar bears can hold down on their ideals, even during the darkest days of exile. Paw Wellington knew of course, being one of such dishonored and radical exiles who was banished who kept up his ideals of modernization and adaptation of griffon-like methods for decades.
+
+However, even if we are doing this in what is a clear insult and attempt to show power over other clans, it would perhaps be wise to not anger them too much. Perhaps limiting ourselves to the least dangerous groups would show both our power and dominance when it comes to where it matters to the other clans while also not causing too much outrage. On the other paw, we can simply accept everyone back and hope that when conflict arises we have enough new recruits that we are simply numerous enough so that no other clan thinks they can win. However, taking the more radical option could lead to losing our only current and firm ally, Lord Torben of Clan Svartpels..."
+
+Option A: "Let's limit ourselves to the most reasonable."
+  - Grants Idea: "The Exiles' Return"
+    Description: "Bears once previously exiled from the clans for their various transgressions are finally returning home, rejoining their homeland to share their knowledge abroad with the clans."
+  - triggers: polarbear.9
+
+Option B: "All bears are welcome back."
+  - set_country_flag = PLB_mechanites_return_flag
+  - Grants Idea: "Wave of Exiles"
+    Description: "Bears from all parts of the world are returning home, no matter the ideology or ideals, acting as both wells of knowledge but also destabilizing influences with their heretical and foreign ideas."
+  - triggers: polarbear.11
+
+--------------------------------------------------------------------------------
+EVENT: polarbear.9 [triggered by polarbear.8]
+--------------------------------------------------------------------------------
+Title: "Stupidity"
+Description: "The news spread like lightning of course, even for an untamed land without proper roads and communication, as was the intent. Across the polar bear inhabited lands clans reacted in absolute disbelief as they learned of what had happened... And they rose in revolt. Paw Wellington had been testing their patience for very long and now it was a perfect chance.
+
+In a giant fortress beneath the great mountains that stretched across lands of yaks and bears and even griffons, the princess of Clan Volsungr started marshalling her forces to save her kind from this idiot despot and perhaps show her kind a better way than this.
+
+Near the most northern shores, where even the hardiest of beasts couldn't endure the brutal winds, a lord of lightning and thunder took the news, of both the new order and disbelief. His friend could never order something like this, could he? No... It must have been an interference from none other than the accursed Changelings! Yes... They must have manufactured this to invade! And thus, the Lord of Thunder too raised his forces, depleted as his clan was from years of war.
+
+And of course, the Despot himself, left with no other options due to his own rash actions, prepared his armies for another march of unification."
+
+Option A: "I can still prove I am worthy!"
+  - add_stability = -0.3
+
+Option B: "I can still save us all!"
+  - add_stability = -0.3
+  - add_ideas = PLB_outcast_raids
+  - remove_ideas = PLB_unified_scientific_effort1
+  - remove_ideas = PLB_fish_farms1
+  - remove_ideas = PLB_polar_bear_army1
+  - Grants Idea: "Outcast Raids"
+
+Option C: "I can still save our freedom!"
+  - add_stability = -0.3
+  - add_ideas = PLB_severe_famine
+  - remove_ideas = PLB_unified_scientific_effort1
+  - remove_ideas = PLB_fish_farms1
+  - remove_ideas = PLB_polar_bear_army1
+  - Grants Idea: "Severe Famine"
+    Description: "Our food gone, our supply of fish and plants cut off; we are starving, almost every aspect of our clan crippled. If we are to survive, we need to secure a source of food, and fast."
+
+--------------------------------------------------------------------------------
+EVENT: polarbear.11 [triggered by polarbear.9]
+--------------------------------------------------------------------------------
+Title: "Insanity"
+Description: "The news spread like lightning of course, even for an untamed land without proper roads and communication, as was the intent. Across the polar bear inhabited lands clans reacted in absolute disbelief as they learned of what had happened... And they rose in revolt. Paw Wellington had been testing their patience for a long time, but this was pure insanity which should have never been allowed in the first place!
+
+In a giant fortress beneath the great mountains that stretched across lands of yaks and bears and even griffons, the princess of Clan Volsungr started marshalling her forces to save her kind from this mad tyrant and prevent the nightmare that would rise from this.
+
+Near the most northern shores, where even the hardiest of beasts couldn't endure the brutal winds, a lord of lightning and thunder took the news of the new order in disbelief. His friend could never be that mad, could he? No... It smelled of a conspiracy and something foul and disgusting... It smelled of bugs... No other creatures could have manufactured something so insulting yet destructive! They must have done this because they are afraid! They must have known what awaited their wretched kind if the North was truly united! But they would not be allowed to win! And thus, the Lord of Thunder too raised his forces, depleted as his clan was from years of war.
+
+And of course, the Despot himself, realizing now that he had ruined his dream, that he would now have to put down every clan, armoured himself with grim determination and an idea of salvation and marshalled his forces."
+
+Option A: "I do what must be done..."
+  - add_stability = -0.4
+
+Option B: "I will save them from the enemy!"
+  - add_stability = -0.4
+  - add_ideas = PLB_outcast_raids
+  - remove_ideas = PLB_unified_scientific_effort1
+  - remove_ideas = PLB_fish_farms1
+  - remove_ideas = PLB_polar_bear_army1
+  - Grants Idea: "Outcast Raids"
+
+Option C: "I must save them from madness!"
+  - add_stability = -0.4
+  - add_ideas = PLB_severe_famine
+  - remove_ideas = PLB_unified_scientific_effort1
+  - remove_ideas = PLB_fish_farms1
+  - remove_ideas = PLB_polar_bear_army1
+  - Grants Idea: "Severe Famine"
+    Description: "Our food gone, our supply of fish and plants cut off; we are starving, almost every aspect of our clan crippled. If we are to survive, we need to secure a source of food, and fast."

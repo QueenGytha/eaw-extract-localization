@@ -1,0 +1,70 @@
+================================================================================
+EVENT CHAIN: lushi_brodfeld.7
+
+TRIGGERED BY:
+  [EVENT] lushi_brodfeld.7
+
+Events in chain: lushi_brodfeld.7, lushi_brodfeld.8, lushi_brodfeld.9, lushi_brodfeld.10
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.7
+--------------------------------------------------------------------------------
+Title: "Payment for the Help"
+Description: "The Prince of Lushi has demanded a price for their help in the civil war. Do we give in to their outrageously high demands?"
+
+Option A: "Pay the full price."
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Paying Lushi for Help"
+  - Grants Idea: "Brodfeld's Payment"
+  - triggers: lushi_brodfeld.8
+
+Option B: "Half or nothing, Whitecrest."
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Paying Lushi for Help"
+  - Grants Idea: "Brodfeld's Payment"
+  - triggers: lushi_brodfeld.9
+
+Option C: "Don't pay at all."
+  - triggers: lushi_brodfeld.10
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.8 [triggered by lushi_brodfeld.7]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Pays for the Help"
+Description: "The King of Brodfeld has decided to pay the price for Lushian arms. It seems that he has seen reason after all. The de Kissaus can be trusted to uphold their bargains after all."
+
+Option A: "Great."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.9 [triggered by lushi_brodfeld.7]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Pays for the Help"
+Description: "The King of Brodfeld has decided to pay the price for Lushian arms. It seems that he has seen reason after all. The de Kissaus sneakily halved the payment, however. What are these scheming sons of Maar up to?"
+
+Option A: "What are they planning?"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.10 [triggered by lushi_brodfeld.7]
+--------------------------------------------------------------------------------
+Title: "Brodfeld refuses to pay!"
+Description: "The King of Brodfeld has refused to pay what he owes us. We should never have trusted a Kissau! Perhaps we should turn Lushian arms on him then?"
+
+Option A: "Outrageous!"

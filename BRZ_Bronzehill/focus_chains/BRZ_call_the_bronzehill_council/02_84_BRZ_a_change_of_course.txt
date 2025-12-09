@@ -1,0 +1,99 @@
+================================================================================
+FOCUS: BRZ_a_change_of_course
+================================================================================
+Name: "A Change Of Course"
+Description: "We have decided to accept the vote of the Bronzehill Council. Count Ignatius will step back, but now the Bronzehill Council needs to find a way out of the political crisis."
+
+Prerequisites: BRZ_the_councils_opens
+Cost: 5 days
+
+Effects:
+  - set_country_flag = can_declare_empire
+  - triggers: bronzehill_council.1
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.1
+--------------------------------------------------------------------------------
+Title: "Powerstruggle in the Bronzehill Council"
+Description (variant 1): "The vote for the "Bronzehill Regency" had brought the three parties together, and for a strange moment it looked like these dogs from all ends of the political spectrum would work together. However, as soon as the vote was over, their unity vanished as quickly as it had appeared.
+
+For a while it had remained unclear how Count Ignatius would react to this vote, but the reaction from the palace was remarkably mild. It seemed that for now the council was left on its own to figure out what to do next.
+
+Immediately, the three major factions began trying to rally other councillors to their side. At some point, the council would need to decide the political future, and all faction speculated that it could be them. Chairdog Barnaby voiced his support for Copperhill, however Loudbark also had some supporters already from the nobility and delegates from city councils. Softfur had barely any support for now, but she could bank on the workers on the streets to voice their support – if she could scare the councillors that otherwise the revolution would break out, she could perhaps force the council to vote for her.
+
+With this powerstruggle underway, the political developments of Bronzehill came to a halt. Demonstrations in the streets were happening any other day, the council could not agree on anything and the news had no other stories than the newest schemes of the factions in the council. There was only one question on everydogs mind:"
+Description (variant 2): "The vote for the "Bronzehill Regency" had brought both parties together, and for a strange moment it looked like these dogs from vastly different sides of the political spectrum would work together. However, as soon as the vote was over, their unity vanished as quickly as it had appeared.
+
+For a while it had remained unclear how Count Ignatius would react to this vote, but the reaction from the palace was remarkably mild. It seemed that for now the council was left on its own to figure out what to do next.
+
+Immediately, both major factions began trying to rally other councillors to their side. At some point, the council would need to decide the political future, and all faction speculated that it could be them. Chairdog Barnaby voiced his support for Copperhill, however Loudbark also had some supporters already from the nobility and delegates from city councils. But outside the council, the socialists under Steelpaw were lurking, using the political crisis to find a weakness in the government.
+
+With this powerstruggle underway, the political developments of Bronzehill came to a halt. Demonstrations in the streets were happening any other day, the council could not agree on anything and the news had no other stories than the newest schemes of the factions in the council. There was only one question on everydogs mind:"
+
+Option A: "Who will win this?"
+  - add_ideas = BRZ_powerstruggle_in_the_council
+  - Grants Idea: "Powerstruggle in the Bronzehill Council"
+    Description: "The political factions in the Bronzehill Council vie for power to take over the country. Political life in Bronzehill is largely in standstill until the Council can make up its mind."
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.4 [triggered by bronzehill_council.1]
+--------------------------------------------------------------------------------
+Title: "The City Councils Deliberate"
+Description: "In Bronzehill's political landscape, the city councils are quite powerful and as the only elected parts in the government structure, they featured a large variety of political ideas. Of course, quite a few councillors were invited from such an influential institution. Some of them had party loyalties to follow, but a surprising number of these councillors were not aligned to a party, or if they were, interpreted their party membership quite liberal. As such, a natural question arose: Who would get the support from most of them?"
+
+Option A: "Copperhill wins their support"
+
+Option B: "Loudbark sways a critical mass"
+
+Option C: "Softfur convinces the progressives"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.5 [triggered by bronzehill_council.4]
+--------------------------------------------------------------------------------
+Title: "Clashes in the Streets"
+Description: "While the powerstruggle in the Bronzehill Council continues, the protests on the streets have continuously increased in intensity. In response to the pressure from the left, the National Union has started to organize counter-protests, and as can be expected, the two groups eventually clashed. The Bronzehill police have all paws full trying to contain the escalating violence, but the situation eventually has now come before the Bronzehill Council. How will the councillors react?"
+
+Option A: "Loudbark's actions are applauded by the council."
+
+Option B: "The council condemns the violence."
+  - add_stability = 0.02
+  - add_war_support = -0.02
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.6 [triggered by bronzehill_council.5]
+--------------------------------------------------------------------------------
+Title: "Swaying the Nobles"
+Description: "When the vote over the "Bronzehill Regency" was announced, most nobles argued against it. It was quite clear that any upheaval to the Bronzehill political landscape could only come at their expense, and so the nobles were naturally closer to Ignatius' position. However, the vote passed, and slowly but surely most nobles have realized that the future of Bronzehill would lie in the paws of the parties, not the Bronzekreuz court. With fears about socialism on the rise, both Copperhill and Loudbark have positioned themselves to offer an alternative."
+
+Option A: "Barnaby's endorsement wins most nobles for Copperhill."
+
+Option B: "Loudbark successfully fearmongers against the socialists."
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.7 [triggered by bronzehill_council.6]
+--------------------------------------------------------------------------------
+Title: "The Student Movement"
+Description (variant 1): "Bronzehill has not as many students as other countries, due to having only few opportunities for higher education. Yet, the few students that do exist in Bronzehill are relatively well connected, and many other young dogs will follow them whenever they would organize protest actions. Like many youth movements, these actions have a left-leaning political tone, supporting the SPB, however not entirely. As most of the students come from well-off families, a number of them also tend to support the more mild approach of reform from the HKP. Naturally, Rosey Softfur and Winston Copperhill are trying their best on court these potential supporters."
+Description (variant 2): "Bronzehill has not as many students as other countries, due to having only few opportunities for higher education. Yet, the few students that do exist in Bronzehill are relatively well connected, and many other young dogs will follow them whenever they would organize protest actions. Like many youth movements, these actions have a left-leaning political tone, supporting the SPB. However, since the SPB's radical turn, many students have found themselves politically disillusioned. Winston Copperhill tries to convince them to support him as the logical alternative, but the student leaders are yet to make a commitment."
+
+Option A: "Copperhill's call for democracy convinces the students."
+
+Option B: "Softfur sways the students to her socialist ideals."
+
+Option C: "The students remain silent, but the workers won't."
+  - add_stability = -0.02
+  - add_war_support = 0.02
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.8 [triggered by bronzehill_council.7]
+--------------------------------------------------------------------------------
+Title: "The Last Undecided"
+Description: "The power struggle is now going on for quite some time, and the field of councillors that have not decided who they want to support is rapidly shrinking. However, in this climate, the race to convince the "last unaligned" is only accelerating, with all sides trying to get a critical mass of support."
+
+Option A: "Copperhill remains the voice of reason."
+
+Option B: "Loudbark can gather momentum."
+
+Option C: "Softfur can convince the undecided."
+
+Option D: "The council remains in deadlock."

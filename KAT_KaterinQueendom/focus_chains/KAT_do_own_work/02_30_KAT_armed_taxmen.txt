@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: KAT_armed_taxmen
+================================================================================
+Name: "Armed Tax Collectors"
+Description: "The griffons of Katerin are, to put it bluntly, destitute. Extracting tax revenues from them is akin to drawing blood from a stone. The solution to this issue is, of course, to smash the stone with a hammer. From this point onwards, the royal tax collectors of Katerin will carry arms wherever they go, in order to "incentivize" the proper payment of taxes by the populace."
+
+Prerequisites: KAT_legalize_banditry AND KAT_assign_yesmen
+Cost: 2 days
+
+Effects:
+  - add_manpower = -1500
+  - add_manpower = -500
+  - add_manpower = -500
+  - add_timed_idea
+  - Grants Idea: "Tax Revenues"
+  - triggers: katerin.54
+
+--------------------------------------------------------------------------------
+EVENT: katerin.54
+--------------------------------------------------------------------------------
+Title: "A Visit from the old Prelate"
+Description: "The gates outside the castle was seething with people as a crowd of peasants were loudly protesting outside. The line of soldiers in front of it would have opened fire, were it not for the presence of the former Prelate of Katerin. The ex-prelate, Heinrich Duskfeather, stood between the soldiers and the crowd, clutching his walking staff as he glared them down, stopping any of the soldiers from even dreaming of actually firing their guns.
+
+"Who among you hold authority?!" he demanded of the guards, "Where is your captain?!" He stood firm, reiterating the question until the royal guard captain came out from behind the line, ordering him to disperse the crowd. "You claim no authority over me, or the people of Katerin, other than what we indulge you to have, whelp!" Duskfeather snapped in response, leaving the entire line of soldiers to actually shiver in fear.
+
+"Unless madness has spread through the castle, your masters are still sane enough to understand their actions! They may cower behind their fragile claims to authority, but the gods see! The gods see and the gods WILL judge them, as will the people if they push hard enough! Woe unto your masters, for those who play with fire will get burned. Unless your cowardice is as absolute as your masters, tell them this. The people are watching, and the people will not suffer this much longer!""
+
+Option A: "Why was he not dealt with before he became this influential?"
+  - add_political_power = -10
+  - add_stability = -0.01

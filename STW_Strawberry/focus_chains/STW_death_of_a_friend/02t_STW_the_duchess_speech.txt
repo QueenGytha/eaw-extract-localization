@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: STW_the_duchess_speech
+================================================================================
+Name: "The Duchess' Speech"
+Description: "There is a new technology taking up residence in homes across our country: the radio. Using this, a single griffon can reach out speak to millions all at once, with no need to assemble for a speech! We must exploit this technology to bring the Duchess's voice to as many griffons as possible."
+
+Prerequisites: STW_political_reform
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.29
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.29
+--------------------------------------------------------------------------------
+Title: "The Duchess' Speech"
+Description: "It was late in the evening when Duchess Gabriela rushed into the Readewetter radio station, flanked on either side by the griffons of her council. The sun was still setting, and all around the Duchy she knew that her griffons would be settling into their cushioned seats with hot meals, cigars, or torn clothes in need of mending. Many of them would have radios perched atop their hearths or their tables, ready to share the results of games of sport or the exciting events of the latest radio drama. That day, however, there was something much more important that needed to be heard. 
+
+The station crew were surprised at first, stunned speechless by her unexpected arrival, but it didn't take long for Gabriela to make her intents clear. She ushered the radiogriffs away with patience and smiles, her words given weight by the quiet urgency simmering under the surface, and soon she was seated before the microphone. The radio host beside her cleared his throat, and a small red light flicked on, indicating that their words were now being broadcast live across the country.
+
+"Good evening, listeners," he said, voice smooth and calm despite the nervous glances he shot towards the Duchess. "We apologize for the late broadcast, and regret to inform you that your regular programming is being postponed. We have with us today none other than Duchess Eagleclaw herself. She would like to talk to you all." 
+
+He leaned back, looking to Gabriela and pointing a talon at her mic. "You're on," he mouthed. 
+
+With a deep breath, Gabriela leaned in."
+
+Option A: "Dear griffons of Strawberry..."
+  - triggers: strawberry.30
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.30 [triggered by strawberry.29]
+--------------------------------------------------------------------------------
+Title: "Listen To Me"
+Description: ""Dear griffons of Strawberry, gather close around your radios and listen to me. I know I've been absent this past year, and perhaps you may feel you owe me nothing in the wake of my neglect. But I come to you pleading forgiveness, not for my sake, but for the sake of our beautiful empire, for the sake of your cousins in Bronzehill and Feathisia, for the sake of your daughters studying in Romau and your sons working to support their families. For the sake of peace, I ask that you listen."
+
+"You all no doubt have heard of the tragic death of my dear friend and cousin, Emperor Grover V, and of the regency installed to rule in young Grover VI's stead until he comes of age. He is young and naive, and I put everything I had into earning my own place on the Council of Regents, not for power's sake, but to ensure that the young Grover would grow into a noble ruler who would guide our people into a bright future."
+
+"But I failed. The [STW.GetGRIFascistLeaderName] has instead taken control, and I shudder to think of what he might do with this power. Know this, my friends: whatever you may have heard of the [STW.GetGRIFascistLeaderName], he is not a gentle nor kind-hearted griffon. I know this from personal experience. He has a plan for all of us, and it is a plan that will plunge our Empire into terrible strife the likes of which only the eldest of you have seen before. We must not allow this future to come to pass. If it is the last thing I do, I will stop it."
+
+"Today my voice is carried by radio waves to your homes. To be allowed this privilege, we have exploited the copper of Bronzehill, the timber of Angriver, and the manufactured components of Feathisia. All of these came together to be assembled in the heart of our empire, Griffenheim. This radio is but an example of the good our unified empire can bring, a unity that is under threat by the [STW.GetGRIFascistLeaderName] at this very moment!"
+
+"Are you listening, friends? Do I have your ear? Good. Together, we can save the Empire.""
+
+Option A: "Mention the plight of the commoner"
+  - set_country_flag = STW_speech_common
+
+Option B: "Mention how much the nobles support means to you"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - set_country_flag = STW_speech_noble
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.31 [triggered by strawberry.30]
+--------------------------------------------------------------------------------
+Title: "I Know Your Plight"
+Description (variant 1): ""I know that it isn't easy to find the time to care about matters such as these. You all must support your families, and the squabbles of griffons such as myself and the [STW.GetGRIFascistLeaderName] can seem distant and insignificant next to your own troubles."
+
+"But you must understand, it is not the plots of the nobles that enacts change in this wonderful empire. It is the heart of the common griffon that works our fields, that pumps in our factories, that—when uncaring rulers come to threaten that which we cherish—bolsters our armies and stands firm against any that would attempt to destroy us."
+
+"It has always been you, my friends, and this is why I come to you now. I cannot save the Empire alone. But with your help, and with the help of your siblings and cousins and friends, nothing can stop us! We must band together, noble and commoner alike, and speak as one to let the [STW.GetGRIFascistLeaderName] and all like him know:"
+
+"We will not let him tear our empire apart! The Griffonian Empire was built by the heart of griffons, and we will defend our future!""
+Description (variant 2): ""I know there are those among you already thinking of how you can twist this situation to your own benefit. Yes, I'm talking to you, the nobles of the Strawberry Duchy, who have long sat on your small thrones and schemed to gather more and more power. But don't worry; I'm not here to take that away from you."
+
+"The Griffonian Empire has long been a nation defined by its nobility. It is us who guides the common griffon, who ensures their toil is not wasted on insignificant causes, who dons the magnificent armor of a knight and charges headfirst into battle. The commoners need us to survive. We are their guardians, their mentors, the leaders that keep them united in prosperity where alone they would fall behind."
+
+"Now I call on you once more. My fellow nobles, our very way of life is endangered, and it is time for us to band together and face the threat of the [STW.GetGRIFascistLeaderName] as a single voice!"
+
+"I know you've given much for the common griffon already, but now it is our responsibility to give yet more, for without us, the glorious empire we've forged will be torn asunder.""
+
+Option A: "We must seek to destroy the oppressors!"
+  - set_country_flag = STW_speech_fight
+
+Option B: "Only by respecting our brothers and sisters will we prevail."
+  - set_country_flag = STW_speech_meek
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.32 [triggered by strawberry.31]
+--------------------------------------------------------------------------------
+Title: "We Must Stand Together"
+Description (variant 1): ""But we must not act too rashly. We stand together, yes, but we stand together for peace above all else. By presenting a common front, united with our cousins across the Empire, then our oppressors will see that it is hopeless to oppose us! There is no need for bloodshed, and it's my sincere hope that, with all of your voices behind me, a peaceful solution can be reached."
+
+"We can lead by example. With your help, we can turn our beautiful duchy into a shining beacon of modernity, physical proof of the merits of cooperation. Those who are able, I ask that you leave your fields and turn instead to the gleaming factories within our cities. I will ensure that every worker is treated fairly and paid kindly, and together we will fill every home in the Griffonian Empire with examples of Strawberry industry."
+
+"Together, we can lead our cousins out of this dark time, into a new era of peace and prosperity, an era defined by a single goal shared among all griffons: forging the greatest nation the world has ever known!""
+Description (variant 2): ""But we must not act too rashly. We stand together, yes, but we stand together for peace above all else. By presenting a common front, united with our cousins across the Empire, then our oppressors will see that it is hopeless to oppose us! There is no need for bloodshed, and it's my sincere hope that, with all of your voices behind me, a peaceful solution can be reached."\n\n"We can lead by example. With your help, we can turn our beautiful duchy into a shining beacon of modernity, physical proof of the merits of cooperation. Those who are able, I ask that you leave your fields and turn instead to the gleaming factories within our cities. I will ensure that every worker is treated fairly and paid kindly, and together we will fill every home in the Griffonian Empire with examples of Strawberry industry."\n\n"Together, we can lead our cousins out of this dark time, into a new era of peace and prosperity, an era defined by a single goal shared among all griffons: forging the greatest nation the world has ever known!""
+
+Option A: "Thank everyone for their support."
+  - add_political_power = 25
+  - add_stability = 0.05
+
+Option B: "Thank the Nobles for their support."
+  - add_political_power = 75
+
+Option C: "Thank the Commoners for their support."
+  - add_stability = 0.05
+  - add_war_support = 0.05

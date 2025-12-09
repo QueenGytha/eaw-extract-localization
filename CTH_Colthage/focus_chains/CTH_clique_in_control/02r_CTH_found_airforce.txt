@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: CTH_found_airforce
+================================================================================
+Name: "Establish An Air Force"
+Description: "The Storm King's devastating invasion clearly demonstrated the value of air power on the modern battlefield. In light of this, the military wishes for us to establish an air force, although they are not in complete agreement on what precise role it should have."
+
+Prerequisites: CTH_reform_the_army AND CTH_lessons_from_insurgency
+Cost: 6 days
+
+Effects:
+  - set_country_flag = CTH_airforce_founded
+  - triggers: colthage_other.32
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.32
+--------------------------------------------------------------------------------
+Title: "The Role Of The Air Force"
+Description: "The prospect of creating an aviation combat force has ignited a fierce debate within the military as to how this new service should be organized. Most generals agree that the natural application of combat aircraft, and therefore the aviation arm of our military, is to act in support of ground forces. They believe flying units should be placed under the operational control of Army commanders so that they can cooperate and effectively support our troops.\n\nOn the other hoof, many admirals argue that given the importance of sea power with respect to regaining Colthage's naval supremacy, it is logical to place the Air Force under the authority of the Navy. Close integration would lead to maximum efficiency for our naval aviation forces. Most of all, they emphasise the potential of air power in coastal defense, insisting that it would take only a small number of planes to sink massive enemy battleships.\n\nOpposed to both of these views, a group of visionary generals and admirals argue that if placed under the hoof of a separate branch, we risk stifling the development of the Air Force. They believe that air power has to be autonomous and controlled by zebras who understand the new technology, new tactics, new strategies, and who will not waste precious air assets trying to assist old-fashioned armies and navies. In their view, our aerial warfare branch must be given autonomy to expand and grow efficiently, free from outside meddling.\n\nThe question lies before us: what kind of Air Force does Colthage need?"
+
+Option A: "An Air Force for the Army."
+  - add_ideas = battlefield_air_interdiction_spirit
+
+Option B: "An Independent Air Force."
+  - add_ideas = independent_air_force_spirit
+
+Option C: "An Air Force for the Navy."
+  - add_ideas = naval_reform_spirit

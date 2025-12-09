@@ -1,0 +1,91 @@
+================================================================================
+EVENT CHAIN: griffons.120
+
+TRIGGERED BY:
+  [DECISION] GRF_civil_war_cat "The §RNova Civil War§!"
+           from: GRF_decisions.txt
+  [DECISION] GRF_left_front_asking_STG_to_help "Request Direct Intervention from §RStalliongrad§!"
+           from: GRF_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: GRF_decisions.txt
+  [DECISION] STG "Severyana"
+           from: GRF_decisions.txt
+
+Events in chain: griffons.120, griffons.121, newsg.7, griffons.122
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.120
+--------------------------------------------------------------------------------
+Title: "Freedom Fighters Of Nova Griffonia Request Our Help"
+Description: "We have received an urgent message from our northern border. The progressive forces of Nova Griffonia, who have been fighting for the freedom of their country for the past few months, are suffering heavy losses from the reactionaries and militarists. The amount of assistance we provide them with is not enough, and democrat, socialist, and communist representatives are asking for an armed intervention in the conflict from us on the side of the people.
+
+The appearance of Severyanian troops at the front could significantly turn the tide of the war, but this could make the situation in the region more tense, and also harm the image of our state in the eyes of other countries. However, if we win, we will not only secure our northern borders, but also gain a potential ally."
+
+Option A: "Ponies will ALWAYS fight for liberty!"
+  - triggers: griffons.121
+  - triggers: newsg.7
+
+Option B: "We can only give you more military equipment"
+  - triggers: griffons.122
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.121 [triggered by griffons.120]
+--------------------------------------------------------------------------------
+Title: "We Yet Live"
+Description: "The soldier coughed, wincing as the bullet wound on his side bled out more with the motion. His vision was dizzy, and he could barely stand. Still, he held on to his rifle with an iron grip. His squad was routed by the fascists- he could hear the pops of gunfire storming outside- and he had taken refuge in a dilapidated cabin. But it was no fort. Sooner or later Highhill's thugs would rush in, and...
+
+He let out a shaky breath. The soldier couldn't know why it had all gone wrong. He only knew that somewhere along the way, they had started to run out of everything. More of his comrades came back dead or hurt badly enough that they wished they were. The glory of battle had run dry. No longer did he feel like he was a part of something larger than himself, righteous and just in every way. Now, he just wanted to go home. The sounds of battle grew closer. He had lost too much blood. He slumped, and waited for the inevitable.
+
+Suddenly, he heard a rumble in the distance. It grew closer, and closer, and the shouts of battle changed. With all his strength, he pulled himself up to the window. He couldn't believe his eyes. Rushing forwards were tanks, with red stars proudly shining on them! The fascists broke, turning tail and flying. Ponies, galloping behind the tanks, shot them down. The soldier collapsed, and though he felt cold and his vision blurred, his heart beat with elation. He heard hoofsteps, he felt himself being pulled away. But all he could think was that if the Severyanans were here, there was still a chance for a bright future. After so much bloodshed, they would finally win the war.
+
+The soldier couldn't know the game of politics that had been played. If he lived, he wouldn't understand until years afterwards. Nova Griffonia lived-"
+
+Option A: "But it lived at the cost of true freedom."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newsg.7 [triggered by newsg.7]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Intervention!"
+Description: "[This.GetNewspaperHeader]Today, Stalliongrad officially accepted the request of direct military intervention from Republican Nova Griffonia. Already, tanks and planes rush north to reinforce the dream of a free Nova Griffonia. The National Salvation Junta has denounced Stalliongrad as well as the Republicans for calling in foreign aid, but this may well turn the tide of the civil war."
+
+Option A: "For freedom!"
+
+Option B: "For the workers of the world!"
+
+Option C: "Stalliongrad has no authority!"
+
+Option D: "Commie scum!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.122 [triggered by griffons.120]
+--------------------------------------------------------------------------------
+Title: "Beginning Of The End"
+Description: "Heinrich Redtail sat alone. His makeshift war room, a repurposed storage closet, was empty. His map table was scattered with papers. He remembered the early days of the war, so full of enthusiasm. Now, the fire that had led him here was flickering. He felt cold as he looked at report after report of the front, all grim. But what his heart truly freeze was a nearly opened envelope, with the Soviet seal broken. Redtail took a drink of some hard liquor he had been able to scrounge up. It tasted like engine fuel.
+
+Unexpectedly, there was a knock at the door. He didn't say anything as Silverwing entered and saluted him. He nodded. "Wilhelm," he started, his voice more tired than he'd meant to show, "I didn't expect to see you here."
+
+"Truthfully, I am needed elsewhere. But I heard that we received a response from Stalliongrad. Communications are breaking down. If we want to coordinate anything with our allies then-" but the sickly griffon raised his talon to silence Silverwing. With another shuddering sigh, Redtail shook his head. "It's fine, forget about all that," he said, pointing his head towards the envelope, "It'll all be the same as before."
+
+Silverwing's expression twitched. He quickly strode to his desk and swept up the letter. His eyes flit down the page in with wide eyes. It took him many false starts before he could speak properly again. "This- This can't be. We have no proper alternatives if Stalliongrad will not support us. Griffs are losing spirit, platitudes are not going to get us out of this mess we have made!"
+
+"Nothing will," Redtail said with a strange emptiness in his voice. Silverwing stared in astonishment at him, but he continued. "The only thing we can do is keep fighting, and hope that we will beat Highhill back. To be honest, though-" he took another swig."
+
+Option A: ""I doubt that will happen.""
+  - add_stability = -0.1
+  - add_war_support = -0.15

@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: LUS_prywhen_research_treaty
+================================================================================
+Name: "Prywhen Research Treaty"
+Description: "The Communists have made some interesting discoveries that might be of use to us. Our scientists are jumping at the opportunity to cooperate with Prywhen. Let us send a request to Prywhen and ask them for a scientific cooperation agreement."
+
+Prerequisites: LUS_non_agression_pact
+Cost: 10 days
+
+Effects:
+  - triggers: lushi_prywhen.9
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.9
+--------------------------------------------------------------------------------
+Title: "Peaceful Research with Lushi"
+Description: "The nobles of Lushi have asked for our help yet again. They want us to sign a research treaty, working together on important research. Will we accept their help to make the world a better place?"
+
+Option A: "Of course!"
+  - add_political_power = -100
+  - triggers: lushi_prywhen.10
+
+Option B: "No need to share our knowledge with bourgeois."
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.10 [triggered by lushi_prywhen.9]
+--------------------------------------------------------------------------------
+Title: "Prywhen Accepts!"
+Description: "The communists have accepted our mutual research program!"
+
+Option A: "Hurray!"
+  - add_political_power = -100

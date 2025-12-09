@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: NCR_mission_to_stalliongrad
+================================================================================
+Name: "Mission to Stalliongrad"
+Description: "Across Equestria, there are many ponies with ideas. Although their closest ideological comrades back on Earth are those accursed Chinese, we have an opportunity to take their best ideas and mix them with our own to create a better version, a version fit for us."
+
+Prerequisites: NCR_strengthen_the_civilian_government
+Cost: 10 days
+
+Effects:
+  - triggers: ncr_isekai.1
+
+--------------------------------------------------------------------------------
+EVENT: ncr_isekai.1
+--------------------------------------------------------------------------------
+Title: "A Mission to Stalliongrad"
+Description: "It has been some time since we first looked at a map of this place. And all the while, we missed that a big nation was right there on our continent that was willing to open up and work with us. Stalliongrad, though they have some strange ideas about food, have also been quite successful in their endeavor separate from Equestria. Our mission is ready to go and ready to get a good deal from the ponies"
+
+Option A: "Let's go then."
+  - triggers: ncr_isekai.2
+
+--------------------------------------------------------------------------------
+EVENT: ncr_isekai.2 [triggered by ncr_isekai.1]
+--------------------------------------------------------------------------------
+Title: "The Humans Arrive"
+Description: "The city has seen a lot of strange beings and people come and go over the time, and ours are no exception. What happened today however, is a lot stranger. The 'humans' arrived earlier today from Gateway City with a proposal to work together. They seem harmless enough, even if their ideas about some other people back on their world is a bit...off-piste. Still, it seems promising to work with them."
+
+Option A: "Promising indeed."
+  - add_timed_idea
+  - triggers: ncr_isekai.3
+
+Option B: "But not promising enough."
+  - triggers: ncr_isekai.4
+
+--------------------------------------------------------------------------------
+EVENT: ncr_isekai.3 [triggered by ncr_isekai.2]
+--------------------------------------------------------------------------------
+Title: "A Reply"
+Description: "Exciting news! Stalliongrad has accepted our offer and will be helping us with setting up an industry and an economy free of Earth, and, hopefully one with appropiate socialist elements too."
+
+Option A: "Solidarity Forever!"
+  - add_timed_idea
+  - Grants Idea: "Industrial Aid from Stalliongrad"
+    Description: "In a show of solidarity, Stalliongrad is helping us with establishing our own independent foothold on the continent."
+
+--------------------------------------------------------------------------------
+EVENT: ncr_isekai.4 [triggered by ncr_isekai.3]
+--------------------------------------------------------------------------------
+Title: "Rejected"
+Description: "Terrible news. The Communists in Stalliongrad have not only refuted us, they refused to even let us in and sent us back to Gateway empty-handed. They have even had the gall for mock us and claiming that they would never work with us."
+
+Option A: "If they reject us..."

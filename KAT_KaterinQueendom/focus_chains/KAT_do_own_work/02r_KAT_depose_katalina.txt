@@ -1,0 +1,69 @@
+================================================================================
+FOCUS: KAT_depose_katalina
+================================================================================
+Name: "Depose Diellza"
+Description: "The time has come. Every single griffon with influence wants Princess Diellza gone, and the mad princess so deluded she thinks that she still controls the principality has far outlived her usefulness. No matter the differences we have, there is no griffon in Katerin will argue against this act."
+
+Prerequisites: KAT_a_test
+Cost: 2 days
+
+Effects:
+  - add_political_power = 50
+  - add_political_power = 50
+  - add_ideas = KAT_recovering_from_madness
+  - add_ideas = KAT_recovering_from_madness
+  - remove_ideas = KAT_glitterhoof
+  - remove_ideas = KAT_the_mad_princess
+  - remove_ideas = KAT_true_madness
+  - Grants Idea: "Recovering from the Madness"
+  - triggers: katerin.62
+
+--------------------------------------------------------------------------------
+EVENT: katerin.62
+--------------------------------------------------------------------------------
+Title: "A United Katerin"
+Description: "As the sun rose over the city, Katerin stood as one. From the former Prelate and the people who support him, to the knightly orders of Katerin and indeed even the Katerintreue, they all had come together. The gates of the palace were not battered down, but opened, and the steps up to the main keep was not contested by guards, instead they were the ones opening the doors.
+
+The limit had been reached for all of them, and on this day the reign of the mad princess was finally ended. Not a single shot was fired, nor was any blood spilled, as there was no one willing to stand on Diellza von Katerinburg's side in this moment, and as the palace guards broke past the barricaded door into her room, it was to arrest her on the spot.
+
+As it turned out, it would not be so easy for the revolutionaries. The princess was gone, as was Glitterhoof, and a window swayed slowly open in the wind. For the first time in decades the mad princess had actually left the castle, abandoning it to the revolution. While search parties are heading out to track her down, Katerin is still freed from her madness, today and hopefully forever."
+
+Option A: "The Madness has Ended."
+  - add_political_power = 100
+  - add_stability = 0.1
+  - triggers: katerin.63
+
+--------------------------------------------------------------------------------
+EVENT: katerin.63 [triggered by katerin.62]
+--------------------------------------------------------------------------------
+Title: "The Hunt is On"
+Description: "With news of Diellza being sighted close to the Griffonian border, the new regime has redoubled their efforts to find her. Local militias have begun guarding the border and griffhunters have been sent out to scour the woods. Somewhere out there, the mad princess is still lurking, and unless all that Katerin has achieved is going to fall apart then she must be tracked down."
+
+Option A: "Scour the region and leave no rock unturned!"
+  - triggers: imperium.4101
+
+--------------------------------------------------------------------------------
+EVENT: imperium.4101 [triggered by katerin.63]
+--------------------------------------------------------------------------------
+Title: [imperium.4101.t - not found]
+Description: "The madness of recent events in Griffenheim has, for the first time in decades, truly managed to surpass even these cursed lands. The best we can tell is that the Emperor - thought dead - has awoken once more, only changed. It is all a confusing jumble, and the most pertinent issue right now is princess Diellza, who reacted to the news with mania. She has tried to escape the castle, fleeing towards the resurrected emperor!"
+
+Option A: "The princess has fled towards Griffenheim!"
+  - triggers: imperium.4102
+
+Option B: "Mercifully, we managed to stop her."
+
+--------------------------------------------------------------------------------
+EVENT: imperium.4102 [triggered by imperium.4101]
+--------------------------------------------------------------------------------
+Title: [imperium.4102.t - not found]
+Description: ""My emperor... my emperor..." Diellza von Katerinburg kneeled before the Crystal Throne, staring with wide, awed eyes up at the griff that occupied it. She cowered before him, cradling the pony skull that never left her side. Only barely escaping when her entire realm had revolted against her, she had been found at the border and brought before the emperor.
+
+"YOU ALONE LOOKED AT ME WITH THIS REVERENCE BEFORE MY REAWAKENING. AS ILL AS YOU ARE, I HAVE NOT FORGOTTEN THIS. SPEAK TRULY, FROM THE DEPTHS OF YOUR HEART. WHAT DO YOU WISH FOR?" His light grew in intensity, washing over the broken princess, and the tears welled up in her eyes. Lowering her head, she cradled her only source of comfort as sobs racked her body.
+
+"I don't know..." she whimpered. "I don't know... I'm scared, I don't want to be scared. I don't want to be here. I don't want to hurt any more..."
+
+"THEN CLOSE YOUR EYES, DIELLZA VON KATERINBURG. LET ME GRANT YOU THE MERCY I COULD NOT BEFORE." Diellza silently obliged, and the Bronze Custodian stepped up beside her. He raised the glaive without a word and glanced to the throne. The emperor nodded, and the broken lineage of the von Katerinburg was finally, mercifully, allowed to end."
+
+Option A: ""MAY DEATH GRANT YOU WHAT LIFE COULD NOT.""
+  - annex_country

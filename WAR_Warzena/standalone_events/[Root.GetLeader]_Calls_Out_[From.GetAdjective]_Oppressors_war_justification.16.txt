@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.16
+
+TRIGGERED BY:
+  [EVENT] war_justification.16
+
+Events in chain: war_justification.16, war_justification.216
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.16
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Calls Out [From.GetAdjective] Oppressors"
+Description: "'My opponents would have you believe that my rule is like that of the [From.GetRulingParty] in [From.GetName]. They could not be more wrong. While [From.GetLeader]'s successes are the result of a recent fad, a destructive mass movement bent on bullying other nations into submission, the [Root.GetRulingParty] stands in opposition to that movement as the ones who will not submit. I am prepared to do whatever is necessary to eliminate this threat, even if it means war.'
+
+The [Root.GetLeader] regime has adopted a hostile policy towards the [From.GetAdjective] nation. Whatever our leaders may be called, fascist is a word reserved for our enemies."
+
+Option A: "Tradition and pragmatism will always triumph over fanaticism and terror."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.216
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.216 [triggered by war_justification.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Calls Out [Root.GetAdjective] Oppressors"
+Description: "'My opponents would have you believe that my rule is like that of the [Root.GetRulingParty] in [Root.GetName]. They could not be more wrong. While [Root.GetLeader]'s successes are the result of a recent fad, a destructive mass movement bent on bullying other nations into submission, the [From.GetRulingParty] stands in opposition to that movement as the ones who will not submit. I am prepared to do whatever is necessary to eliminate this threat, even if it means war.'
+
+The [From.GetLeader] regime has adopted a hostile policy towards the [Root.GetAdjective] nation. Our visionary plans for future greatness have put their nation to shame, and unsurprisingly, they feel threatened."
+
+Option A: "If they want to test our might, they will regret it."

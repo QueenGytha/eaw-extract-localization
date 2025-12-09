@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: NCH_automotives
+================================================================================
+Name: "Freemare Automotives"
+Description: "The pony enclave of New Mareland to the south-west has inherited a strong automotive tradition from Equestria, and it is home to the Freemare Automotive company. Following an economic depression, they may be looking for new business opportunities; let us offer them one that they can't refuse."
+
+Prerequisites: NCH_purchase_production_licenses
+Cost: 6 days
+
+Effects:
+  - triggers: greneclyf.81
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.81
+--------------------------------------------------------------------------------
+Title: "An offer from Greneclyf"
+Description: "An envoy from Greneclyf came today. They asked us to encourage one of our car production companies to do business in their country. This will no doubt grant them their expertise. Shall we oblige their request?"
+
+Option A: "Yes."
+  - triggers: greneclyf.87
+
+Option B: "No."
+  - triggers: greneclyf.88
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.87 [triggered by greneclyf.81]
+--------------------------------------------------------------------------------
+Title: "Brum Brum!"
+Description: "The Car Manufacturer we contacted has accepted our offer to allow them to do business in Greneclyf."
+
+Option A: "Race you."
+  - set_country_flag = NCH_EQC_cars_flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.88 [triggered by greneclyf.87]
+--------------------------------------------------------------------------------
+Title: "Cars will have to wait"
+Description: [greneclyf.88.d - not found]
+
+Option A: "What about my racetrack!"

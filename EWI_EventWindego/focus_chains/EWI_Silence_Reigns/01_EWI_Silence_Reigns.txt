@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: EWI_Silence_Reigns
+================================================================================
+Name: "A Secret Well Kept"
+Description: "You really shouldn't be reading this. Like do not tag switch over here, you won't have a good time. This country is literally unplayable."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: windego.1
+
+--------------------------------------------------------------------------------
+EVENT: windego.1
+--------------------------------------------------------------------------------
+Title: "The Answer"
+Description: "Don't read this."
+
+Option A: "Everyone dies."
+  - add_manpower = -9999999
+  - add_manpower = -9999999
+  - add_manpower = -9999999
+  - add_manpower = -9999999
+  - add_manpower = -9999999
+  - add_manpower = -9999999
+  - triggers: windego.2
+
+--------------------------------------------------------------------------------
+EVENT: windego.2 [triggered by windego.1]
+--------------------------------------------------------------------------------
+Title: "The End"
+Description: "It is done. We return to hiding once more."
+
+Option A: "So long."
+  - triggers: windego.3
+
+--------------------------------------------------------------------------------
+EVENT: windego.3 [triggered by windego.2]
+--------------------------------------------------------------------------------
+Title: "After The Storm"
+Description: "The last winter was colder than usual. Icy winds blew from the north and blizzards were common. At first we thought it was natural, but during that winter the border patrols of the Arcturian Order, which were once zealously guarding the border, were gone. They never returned.
+
+Now word has reached us from brave individuals who dared to venture into the frozen lands of the Order. They say that the land has been completely deserted. The towns and villages are empty husks and frozen corpses littered the ground.
+
+It is impossible to say for sure what happened, but the Order has apparently ceased to exist. Now no one controls the lands they once held. This presents an opportunity for us to move in and take it for ourselves. While the area is depopulated, we can take advantage of local natural resources. The question is, do we dare to claim such cursed lands?"
+
+Option A: "Don't see why not."
+  - annex_country
+
+Option B: "Let it be someone else's problem."
+  - set_country_flag = EWI_Refused_Annexation
+  - clr_country_flag = EWI_About_To_Be_Annexed
+  - triggers: windego.2

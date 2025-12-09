@@ -1,0 +1,46 @@
+================================================================================
+DECISION: EQS_bring_back_JUN
+================================================================================
+Name: "Approach Caballeron"
+Description: "The mere existence of Caballeron's "nation" is an absurdity. He is nothing more than a criminal entrepreneur, bereft of any legitimacy. But, regardless, we must make the effort to talk to him if we are to reclaim the deep Jungles without bloodshed. Hopefully his ego will not inhibit his reason."
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - equestria.112
+  - civwar.9
+  - equestria.113
+
+--------------------------------------------------------------------------------
+EVENT: equestria.112
+--------------------------------------------------------------------------------
+Title: "The Question of The Jungle Nation"
+Description: "The civil war is over and it is time for all lost territories to come back under motherly wing of Celestia. Caballeron has unlawfully seized power in our provinces. We can demand our territories peacefully, or attack them."
+
+Option A: "There's no time for ceremonies."
+  - create_wargoal
+
+Option B: "Let's talk."
+  - triggers: civwar.9
+
+--------------------------------------------------------------------------------
+EVENT: civwar.9 [triggered by civwar.9]
+--------------------------------------------------------------------------------
+Title: [civwar.9.t - not found]
+Description: [civwar.9.d - not found]
+
+Option A: [civwar.9.a]
+
+Option B: [civwar.9.b]
+  - triggers: equestria.113
+
+--------------------------------------------------------------------------------
+EVENT: equestria.113 [triggered by civwar.9]
+--------------------------------------------------------------------------------
+Title: "The Jungle Nation Refuses"
+Description: "The Jungle Nation refused to rejoin us. Caballeron has scoffed at our demands, claiming he is the Emperor of the Jungle he claimed by force, and will not give it up so easily."
+
+Option A: "Well, there's no other way then."
+  - create_wargoal
+

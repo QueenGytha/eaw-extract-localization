@@ -1,0 +1,96 @@
+================================================================================
+FOCUS: PYT_attack_GRF
+================================================================================
+Name: "Subjugate The Colony"
+Description: "Now that we have conquered all the lands of former Empire it is time to reclaim its wayward colony in Equus. It is only fair to do so. Afterall ponies have their own colony on our continent."
+
+Prerequisites: PYT_core_south_2 AND PYT_core_frontier_2
+Cost: 15 days
+
+Effects:
+  - triggers: imperial.61
+  - triggers: imperial.61
+
+--------------------------------------------------------------------------------
+EVENT: imperial.61
+--------------------------------------------------------------------------------
+Title: "The Empire Strikes Back"
+Description: "For a long time now, politicians and military staff within [Root.GetName] have eyed the renewed rise of the Griffonian Empire across the sea with a great deal of dread. Today, their fears have been confirmed, at last. A formal request was sent to [Root.GetLeader] by the Empire, in which is stated that our land was once part of the Imperial realm, and that it still belonged to the Empire nowadays. They demand our immediate submission to the Imperial Crown, and that we return our status back to that of a colony of the Empire. This would effectively undo all our efforts of making ourselves a strong, independent country. However, it is without a doubt that the Empire is a force to be reckoned with, once more. What is our reply?"
+
+Option A: "No! Never again!"
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: imperial.62
+
+Option B: "An Emperor does not bow to another Emperor!"
+  - add_political_power = 50
+  - add_war_support = 0.1
+  - create_wargoal
+  - create_wargoal
+  - triggers: imperial.62
+
+Option C: "It's our only option..."
+  - add_political_power = -300
+  - add_stability = -0.15
+  - add_war_support = -0.15
+  - triggers: imperial.63
+
+--------------------------------------------------------------------------------
+EVENT: imperial.62 [triggered by imperial.61]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] does not bend!"
+Description: "The fiendish fools over in [From.GetName] have had the audacity to refuse our rightful reclamation of Colonial soil. Very well. If they do not bend the knee voluntarily, we shall make them bleed until they do."
+
+Option A: "Have at them!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: imperial.63 [triggered by imperial.62]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] bends!"
+Description: "Those spineless cowards over in [From.GetName] have finally seen reason, and have agreed to our demand. [From.GetLeader] has already requested an audience with the Regency Council, willing to resubmit to the Empire. Our old colonial possessions finally return to the fold."
+
+Option A: "A wise Choice!"
+
+--------------------------------------------------------------------------------
+EVENT: imperial.61
+--------------------------------------------------------------------------------
+Title: "The Empire Strikes Back"
+Description: "For a long time now, politicians and military staff within [Root.GetName] have eyed the renewed rise of the Griffonian Empire across the sea with a great deal of dread. Today, their fears have been confirmed, at last. A formal request was sent to [Root.GetLeader] by the Empire, in which is stated that our land was once part of the Imperial realm, and that it still belonged to the Empire nowadays. They demand our immediate submission to the Imperial Crown, and that we return our status back to that of a colony of the Empire. This would effectively undo all our efforts of making ourselves a strong, independent country. However, it is without a doubt that the Empire is a force to be reckoned with, once more. What is our reply?"
+
+Option A: "No! Never again!"
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: imperial.62
+
+Option B: "An Emperor does not bow to another Emperor!"
+  - add_political_power = 50
+  - add_war_support = 0.1
+  - create_wargoal
+  - create_wargoal
+  - triggers: imperial.62
+
+Option C: "It's our only option..."
+  - add_political_power = -300
+  - add_stability = -0.15
+  - add_war_support = -0.15
+  - triggers: imperial.63
+
+--------------------------------------------------------------------------------
+EVENT: imperial.62 [triggered by imperial.61]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] does not bend!"
+Description: "The fiendish fools over in [From.GetName] have had the audacity to refuse our rightful reclamation of Colonial soil. Very well. If they do not bend the knee voluntarily, we shall make them bleed until they do."
+
+Option A: "Have at them!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: imperial.63 [triggered by imperial.62]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] bends!"
+Description: "Those spineless cowards over in [From.GetName] have finally seen reason, and have agreed to our demand. [From.GetLeader] has already requested an audience with the Regency Council, willing to resubmit to the Empire. Our old colonial possessions finally return to the fold."
+
+Option A: "A wise Choice!"

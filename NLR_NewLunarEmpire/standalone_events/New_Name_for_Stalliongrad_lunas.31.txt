@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: lunas.31
+
+TRIGGERED BY:
+  [DECISION] NLR_decisions "Imperial Decrees"
+           from: NLR_decisions.txt
+  [DECISION] NLR_rename_stalliongrad_decision "New Name for Stalliongrad"
+           from: NLR_decisions.txt
+
+Events in chain: lunas.31, news.208
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lunas.31
+--------------------------------------------------------------------------------
+Title: "New Name for Stalliongrad"
+Description: "We need to erase all mentions of Stalliongrad as a city. Steel Stallion was nothing but treasonous scum and his communist state nothing but a failed experiment. However, changing its name back to how it was before the Winter Revolution might not be ideal. Princessyn could make ponies think of Celestia, and there are no princesses in Equestria anyways, only an Empress. The populace of the city will not react to the name change happily as they cling on to their foolish revolutionary ideas. Perhaps it would be best to punish them by demolishing the city entirely and deporting its population to the surrounding countryside? While extreme, this would effectively quell any thoughts of resistance.
+
+What shall the fate of the city be, your majesty?"
+
+Option A: "Lunargrad, a fine name to honour myself."
+  - set_country_flag = stg_renamed_eqs
+
+Option B: "Rename it to Princessyn."
+  - set_country_flag = stg_renamed_eqs
+
+Option C: "No change is required."
+
+Option D: "Burn it to the ground."
+  - add_political_power = 200
+  - add_manpower = -10000
+  - triggers: news.208
+
+--------------------------------------------------------------------------------
+EVENT: news.208 [triggered by news.208]
+--------------------------------------------------------------------------------
+Title: "The Japanese Army Embraces Nanshin-ron"
+Description (variant 1): "[This.GetNewspaperHeader]The armed forces of Japan have longed acknowledge that [JAP.GetName] does not possess the natural resources needed for a prolonged war effort. With rising tensions and outbreaks of armed conflict involving the world's major powers, the threat of loss of import seems greater by the day.\nTo counter this, Japanese strategists have come up with a strategic plan to seize Western colonies in Southeast Asia and the Pacific. These resource-rich regions will fuel the Japanese war machine and allow it to continue more or less unhindered, as long as the colonial powers and the [USA.GetName] can be kept at bay."
+Description (variant 2): [news.208.d_sol - not found]
+
+Option A: "Are they really able to threaten our possessions?"

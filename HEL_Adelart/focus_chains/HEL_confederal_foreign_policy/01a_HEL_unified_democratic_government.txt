@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: HEL_unified_democratic_government
+================================================================================
+Name: "The Plea for Legitimacy"
+Description: "Though we have militarily conquered Aquileia, our new government lacks the recognition that their centuries-old political order did. To ensure that we maintain a beneficial amount of international legitimacy in the years to come, we must make an effort to place ourselves as the rightful successor of the now defunct Aquileian state."
+
+Prerequisites: HEL_move_against_greifwald
+Cost: 5 days
+
+Effects:
+  - add_stability = 0.05
+  - add_ideas = HEL_foreign_office
+  - Grants Idea: "Adelartian Foreign Committee"
+  - triggers: adelart.62
+
+--------------------------------------------------------------------------------
+EVENT: adelart.62
+--------------------------------------------------------------------------------
+Title: "Adelart Asks For Recognition"
+Description: "There have been rather notable developments in the west of our continent - the County of Greifwald is no more, now having been annexed by the proclaimed "Free Territory of Adelart". Despite the ruggish and rambunctious nature of these woodland griffons, they have taken it upon themselves to create a confederal-styled government.
+
+Even more recently, we have received a missive from them petitioning for the acknowledgment of their state's legitimacy. Should we grant these peculiar griffons the recognition they beseech?"
+
+Option A: "Griffons, yearning to be free! Of course!"
+  - triggers: adelart.63
+
+Option B: "Those tree huggers? No."
+  - triggers: adelart.64
+
+--------------------------------------------------------------------------------
+EVENT: adelart.63 [triggered by adelart.62]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Recognizes Us"
+Description: "We have received a reply from one of our dispatches. After consideration, they have deemed our nationhood legitimate and officially recognize our state and government!"
+
+Option A: "Excellent!"
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: adelart.64 [triggered by adelart.63]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Declares Us Ilegitimate"
+Description: "We have received a response from one of our dispatches. After a rather brief consideration, they have declared our state and its government illegitimate, snubbing our griffons as nothing but crazed "tree huggers"."
+
+Option A: "B-b-b-b-but we own Aquila!"
+  - add_political_power = -10

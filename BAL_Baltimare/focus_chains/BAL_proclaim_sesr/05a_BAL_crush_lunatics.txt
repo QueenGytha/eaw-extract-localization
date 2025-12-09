@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: BAL_crush_lunatics
+================================================================================
+Name: "Hunt Down The Lunatics"
+Description: "Lunarists, or as we call them, lunatics, are a threat to our revolution. They remain loyal to their tyrannical despot, Nightmare Moon, and her clique of military oppressors. It seems it was not enough to defeat them once, we have to do so again. Let the hunt begin."
+
+Prerequisites: BAL_hunt_monarchists AND BAL_erase_statism
+Cost: 8 days
+
+Effects:
+  - triggers: baltimare.29
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.29
+--------------------------------------------------------------------------------
+Title: "The Hunt"
+Description: "The lunarists thought that they could effectively oppose the victorious socialists by waging guerrilla war from their jungle hideouts and mountain caverns. Yet they were unaware that anarchist militants themselves were competent at asymmetrical warfare, and that several Neighua warchiefs volunteered to aid them against the thestrals, their mortal enemies.
+
+With help and guidance from the natives, bands of anarchist militants entered the jungles and a deadly game of cat and mouse began. Both sides attempted to use ambushes, traps and snipers, and the only difference between the tactics of the two sides was that the anarchists fought during the day while bats fought during the night.
+
+Much blood was shed on both sides, but eventually Stars Whirl, the defacto leader of the lunarists, died in a surprise attack. The leadership structure of the bats began to collapse as they had relied on the rigid hierarchy to lead them, but anarchists had no such issues. The lunarists found no high-ranking leaders to target, no hierarchy to collapse. There was none, after all.
+
+Soon most resistance had withered away and thousands of thestrals were taken prisoner. Neighua tribes celebrated and praised the anarchists for their valiant effort. The defenseless bat pony civilians then fled the South-East en masse, their homes being looted and burned by anarchists who saw them as Lunar loyalists and monarchist scum. Tens of thousands if not hundreds of thousands crossed the border, taking all they could carry with them. Many died on the way."
+
+Option A: "Well done, comrades."
+  - add_political_power = 50
+  - add_stability = -0.05
+  - add_manpower = -2500
+  - add_manpower = -5000
+  - remove_ideas = JUN_lunar_remnants
+  - triggers: baltimare.46
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.46 [triggered by baltimare.29]
+--------------------------------------------------------------------------------
+Title: "Thestral Refugees From The South-East"
+Description: "In recent months the anarchist rabble of South-Eastern Equestria have cracked down on lunarist resistance, and unfortuantely our brave general Stars Whirl fell in battle while bravely fighting against the rebel scum. The last remnants of resistance were destroyed and thousands of lunar loyalists were taken prisoner.
+
+Following this disaster, things got worse as the anarchists attacked the defenseless bat pony civilians, driving them out of their homes and calling them monarchist filth. Hundreds of thousands of refugess have now been pouring across the border, seeking refuge away from the anarchy and chaos of the South-East. It is clear the criminals must be brought to justice as soon as possible and order restored once and for all."
+
+Option A: "Racist fools."
+  - add_stability = -0.05
+  - add_manpower = 100000
+  - add_manpower = 100000
+  - add_manpower = 100000

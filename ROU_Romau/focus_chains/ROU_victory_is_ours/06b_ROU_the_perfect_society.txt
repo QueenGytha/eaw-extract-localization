@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: ROU_the_perfect_society
+================================================================================
+Name: "The Perfect Society"
+Description: "With the values of anarchy and Boreo-socialism spreading across Herzland, griffons enjoy free lives of plenty. Destitution, starvation and suffering are foreign concept to our griffons who are slowly beginning to forget those things ever existed."
+
+Prerequisites: ROU_expand_the_ranks AND ROU_red_archons AND ROU_support_culture
+Cost: 7 days
+
+Effects:
+  - triggers: angriver.54
+
+--------------------------------------------------------------------------------
+EVENT: angriver.54
+--------------------------------------------------------------------------------
+Title: "The Beating Heart"
+Description: "After a series of reforms Herzland has truly transformed into an anarchist utopia of true freedom, where everyone prospers under the watchful eyes of the Gods. Many capitalists abroad had predicted the immediate collapse of the Commune as clearly anarchy could not function on such a large scale, but they were proven wrong as the standard of living of Herzland's proletariat surpassed theirs.\n\nAs Scherler's first term as Chairgriffon ended, many thanked him for his work, but he warned them not to form a personality cult around him and said they had accomplished this feat together, in solidarity. Nevertheless he won the second elections and continued in his position for the foreseeable future."
+
+Option A: "The International Unites the Griffon Race!"
+  - add_political_power = 150
+  - set_country_flag = ANG_post_herzland_diplomacy
+  - triggers: angriver_news.2
+
+--------------------------------------------------------------------------------
+EVENT: angriver_news.2 [triggered by angriver.54]
+--------------------------------------------------------------------------------
+Title: "The Birth of the International"
+Description: "[This.GetNewspaperHeader]Yesterday, a massive international meeting took place in Griffenheim, attended by socialists, anarchists and communists from all around the world. Together, they founded a new organisation known as the International Workers' Association, or simply the International. It would seek to unite the disparate ideas of all left-wing movements under one cause, the cause of revolution and the overthrowing of capitalism."
+
+Option A: "Interesting..."

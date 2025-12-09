@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: RIV_friends_with_greneclyf
+================================================================================
+Name: "Send an Emissary to the Changelings"
+Description: "Off the coast lies an island inhabited by strange creatures called Changelings. They surely look more like ponies than the griffons do and we have heard stories about their Queen treading the path of Harmony. Perhaps if we reach out to them, we will be able to make an unlikely friend?"
+
+Prerequisites: RIV_develop_farbrook
+Cost: 5 days
+
+Effects:
+  - triggers: riverfed.9
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.9
+--------------------------------------------------------------------------------
+Title: "[From.GetName] has sent a Friendship Delegation"
+Description: "A boat arrived today, carrying a delegation from [From.GetName]. After a miscommunication almost led to us shooting at them, the diplomats explain that they have come to establish diplomatic ties and that it was truly the wish of [From.GetName] to be friends with us. Even more, they promise that all their friends in the Riverlands feel the same way and would be delighted to start talking with us!"
+
+Option A: "Let us work together for a better world."
+  - triggers: riverfed.10
+
+Option B: "Friends? It must be a trick. Who would ever want to be friends with us?"
+  - set_country_flag = RIV_NCH_has_rejected_friendship
+  - triggers: riverfed.11
+
+Option C: "We'd rather not."
+  - set_country_flag = RIV_NCH_has_rejected_friendship
+  - triggers: riverfed.11
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.10 [triggered by riverfed.9]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Accepted our Friendship Delegation"
+Description: "Our delegation to [From.GetName] reports that the changelings actually want to be our friend. It seems that diplomacy and openness truly work wonders. We can now begin to set up diplomatic channels and maybe even trade relations. Let us toast to our new friends!"
+
+Option A: "Together, we shall make a world of peace and prosperity."
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.11 [triggered by riverfed.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Rejected our Friendship Delegation"
+Description: "[From.GetName] does not want to be our friend, it seemed. They sent our delegation back home and were skeptical of our true motives. It seems that these changelings have a hard time trusting us. The news has been met with disappointment and some citizens are even offended that the islanders turned us down."
+
+Option A: "But I thought they liked love?"

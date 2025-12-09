@@ -1,0 +1,80 @@
+================================================================================
+FOCUS: YAK_begin_nationalization
+================================================================================
+Name: "Nationalization of Industry"
+Description: "Revolution needs control industry directly. We take over from stupid bosses and put experts in charge. Smart yaks who know how make industry big and strong! And also make representation for workers too, but experts more important because revolution must be exported fast. Enemies who hate communism attack us soon, so we attack first!"
+
+Prerequisites: YAK_red_junta
+Cost: 7 days
+
+Effects:
+  - add_stability = -0.05
+  - triggers: newyaks.56
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.56
+--------------------------------------------------------------------------------
+Title: "Karsakag in Revolt"
+Description: "The situation in Karsakag has deteriorated. Or more accurately, we've completely lost control of the situation and Karsakag is now held by insurrectionists. Earlier today, rebel forces took control of all government buildings within the city were seized, along with any military installations and the old city wall. The so called "Commune of Karsakag" was declared and a hastily designed flag was raised above the centre of the city.
+
+The Commune is clearly not a military threat, but it could become a political threat. Their first and foremost demand is an end to the nationalisation programs, followed by demands to hold immediate elections and decentralise power to the councils. The whole ordeal is more of an elaborate protest than the beginnings of some second revolution.
+
+Despite the ramifications of the city at Yakyakistan's centre going rogue, Yngvar has shown no intentions of giving in to their pressure, saying that the young idealists lack the resolve to maintain their stance for long."
+
+Option A: "They'll get bored."
+  - triggers: newyaks.57
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.57 [triggered by newyaks.56]
+--------------------------------------------------------------------------------
+Title: "They Didn't Get Bored"
+Description: "Yngvar glowered at the photo. In it, a slightly-less shoddy flag flew proudly over the Karsakag city centre, above giant red text on the walls reading 'NO TO TYRANT! DOWN WITH RED KHAN!' It had been almost three weeks since the declaration of the Commune, and the city wasn't budging an inch. The military had been barred from entry, and the demands of the communards had persisted. And the fact that it was Yngvar's hometown was not lost on the public.
+
+"Counterrevolutionaries!" Yngvar growled. Some of the other generals fidgeted nervously.
+
+"They clearly reds. Like us. Not counterrevolutionary." One of them posited, his attempts to sound calm twinged with discomfort.
+
+"Revolutionary not just about being red." Yngvar retorted. "It's about winning. Success of revolution above all. Yak revolution needs strength. Must crush invaders and reactionaries. This?" He gestured to the picture. "Stupid. Undermines Yaks. Weakens Yaks. Helps Changelings. Therefore, counterrevolutionary."
+
+It was clear to Yngvar that the generals were concerned, but it was clear to the generals that Yngvar's mind was made up."
+
+Option A: ""Arrest these conspirators.""
+  - triggers: newyaks.58
+
+Option B: ""Kill these reactionaries.""
+  - triggers: newyaks.59
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.58 [triggered by newyaks.57]
+--------------------------------------------------------------------------------
+Title: "The Revolution Eternal"
+Description: ""You are tyrant! You are despicable! You are stain on Yakyakistan and the revolution!" On and on Khutngvar went, screaming at Yngvar to no avail, not even prompting a change in expression. "You are... you are like brainchild of Allard and Chrysalis!"
+
+The Marshall's stony expression almost cracked. Almost. The assault on Karsakag had been a resounding success, with the commune capitulating in under an hour. A few had died upon resisting arrest, but most had submitted eventually. What he hadn't expected was for his cousin to have been one of the movement's most adamant supporters.
+
+Gradually, Khutngvar's screaming wavered, her voice beginning to break. Yngvar noticed tears beginning to form. "...You killed your own people. Fellow yaks..."
+
+Yngvar desperately tried to keep his face calm. "They got themselves killed. Soldiers did not have orders to kill. Should not have resisted. Maybe I am tyrant. But a necessary tyrant, for that is what Yaks need now." She simply stared at him in disbelief. "I am sorry for your loss. Take her away."
+
+Khutngvar began shouting again as the guards took her away, fury returning to her voice. "You are traitor to Karsakag! Murderer! Tyrant! I hate you!""
+
+Option A: "Yngvar didn't cry until he got home."
+  - add_manpower = -102
+  - remove_ideas = YAK_commune_of_karsakag
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.59 [triggered by newyaks.58]
+--------------------------------------------------------------------------------
+Title: "Red Dawn on Yakyakistan"
+Description: "Yngvar charged through the streets of Karsakag. He didn't need a map, the route was the same as it was all those years ago. The city was familiar, but the army – his army – had twisted it into a nightmarish parody. He remembered the bakery on the right, now charred and abandoned, its windows shattered by stray bullets. He remembered his old school on the corner of the leftward turn, now blown open by an artillery shell and burning. He remembered the market square as he sprinted straight through it, now littered with bodies and patrolled by grim soldiers, the tattered flag of the commune laying defeated in a pool of slush and blood.
+
+Left. Left. Straight ahead. Right. Left. Yngvar didn't stop, even as his breath grew ragged and strained. Another left. Right. Straight on. There was barely any time to think, and even when there was, the Marshall's concentration was splintered by sporadic gunfire - executions by pistol, on his authority. It was necessary, he thought to himself, again and again, more and more desperately. He closed his eyes, repeating the mantra, forcing himself to think about the consequences of letting them live, willing his nightmares of a Changeling occupation back into his mind. And then, he tripped on a loose flagstone.
+
+Yngvar slid across the road, rolling to the side and hiking up any limbs that could be caught out. He winced in pain as he raised himself back up, bruised and grazed but nothing broken, his thick uniform and hide softening most of the damage. Winded, he looked up, his breath hitched as he beheld the street of his cousin's home. He gave a gasp of relief as he noted the lack of damage to the houses: there were no craters, exploded buildings or fires. But he still had to be sure, he couldn't dare to hope.
+
+He hurried to No.20, and it was entirely as he remembered. An all-wood construction, painted in shades of mauve and maroon. He pressed onwards to the door, but something in Yngvar's peripheral vision brought him to a dead stop. A shape, slumped against the garden wall. Terror clawing at his face, he turned to his left. It was Khutngvar, his dear cousin. She was dead, a bullet wound in her head. The red wraps around her horns identified her as a communard. A 'reactionary'. The rest became a blur, as Yngvar collapsed to the ground, tears overwhelming him."
+
+Option A: "Yngvar didn't stop crying for half an hour."
+  - add_stability = -0.05
+  - add_manpower = -2145
+  - remove_ideas = YAK_commune_of_karsakag

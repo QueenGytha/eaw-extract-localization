@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: LSP_tax_breaks
+================================================================================
+Name: "Tax Breaks!"
+Description: "The two best words in the common tongue? Tax Breaks! Tax breaks for you, for you, for you, for--actually mostly just for the big producers in Las Pegasus. Gotta keep those indsutrial gears grinding! And also keep the casino lords happy."
+
+Prerequisites: LSP_supply_steel
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.93
+
+--------------------------------------------------------------------------------
+EVENT: lsp.93
+--------------------------------------------------------------------------------
+Title: "Tax Breaks for Investors"
+Description: "Rockfeller, the oil baron in charge of Las Pegasus, has a good understanding of business, and he'd like the Las Pegasus industry to expand into our lands. Sadly, our tax rates are just too high to make this lucrative. Of course, if we were to provide tax breaks, Las Pegasus is more than willing to funnel some of the difference straight back into our bank accounts."
+
+Option A: "Let them come!"
+  - add_political_power = 50
+  - triggers: lsp.94
+
+Option B: "We will not be bribed into changing our laws."
+  - triggers: lsp.95
+
+--------------------------------------------------------------------------------
+EVENT: lsp.94 [triggered by lsp.93]
+--------------------------------------------------------------------------------
+Title: "Kickback!"
+Description: "The Confederates have decided to go along with our scheme and have given our companies a big tax break. This allows them to employ workers on the cheap, driving down the price of labour here and in the Confederacy. This is great for the margin of profit, and it's making us a lot of bits!"
+
+Option A: "Cha-Ching!"
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: lsp.95 [triggered by lsp.94]
+--------------------------------------------------------------------------------
+Title: "Kicked Back!"
+Description: "It seems the Confederate leadership did not like our suggestion of tax breaks. Apparently we are a corrupt disgrace to our ponies. We'll have to take our business elsewhere, with more lax laws."
+
+Option A: "Principles will get them nowhere."

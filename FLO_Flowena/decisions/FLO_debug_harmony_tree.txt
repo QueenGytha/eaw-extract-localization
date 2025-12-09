@@ -1,0 +1,38 @@
+================================================================================
+DECISION: FLO_debug_harmony_tree
+================================================================================
+Name: [FLO_debug_harmony_tree]
+
+
+Triggered Events:
+  - flowena.79
+  - flowena.30
+
+--------------------------------------------------------------------------------
+EVENT: flowena.79
+--------------------------------------------------------------------------------
+Title: "Anna Delivers Ultimatum"
+Description (variant 1): "Chocolat and Bruno had dreaded this day for a week now. It finally came as Anna, accompanied by many patricians from other families as well as her own, entered the Mayoral office, a scroll in her claw. Chocolat hid behind his chair while Bruno defiantly stood in front of the office table.\nAnna raised an eyebrow and smiled. "It seems you were waiting for us."\n"Of course we were. You revealed your devious plans in public for all the city to hear! But I will not disappoint my father by letting our rivals usurp us so easily."\nAnna chuckled. "That would be foolish. Absolutely idiotic. Ahah... don't you see, de Rosebrune? The game is over. The commoners have turned against you, the patricians have abandoned you and even some of your relatives think it's time for change." Camille de Rosebrune, Bruno's cousin, looked down in shame. "I'm sorry, but this has to be done," she mumbled.\nBruno frowned. "You are right, but I am here to help my brother and make everything better. You can trust me, as I am not as... well, I doubt I will make the same mistakes he did."\nThis time Anna fully laughed. "You young fool. It's too late, don't you understand? Everyone has ran out of patience and refuse to give your brother a second chance. Sure, you might not be bad as him, but you are not the mayor. Which begs the question, what right would you have to rule us anyways? Are you trying to use your brother like a puppet for your own advantage?" She shook her head. "You should be ashamed."\nAt that moment Bruno realized his error, and that he should have accepted Chocolat's request and taken his place. But indeed, it was too late now.\nAnna opened her scroll and gave it to Bruno. It was a document of retirement, prepared for Chocolat and fully written. All it needed was a signature. "Admit it, you've lost. Tell your brother to sign the paper. Otherwise things won't end well for either of you. At all.""
+Description (variant 2): "Bruno de Rosebrune is the youngest son of Bronzino the Magnificent. During his childhood he was often neglected by his father, who spent much of his time taking care of his older brother Chocolat. Left on his own, Bruno became reclusive and focused on his studies. When he grew older his mother ensured he could afford studying at the University of Economics in Middenheim before passing away. Now, after many years, he has returned to his home city and replaced his brother as the mayor of Flowena. His extensive knowledge of economics will be put to good use."
+
+Option A: ""Fine. You win, de Indigo.""
+  - add_stability = 0.1
+  - retire_country_leader
+  - triggers: flowena.30
+
+Option B: ""Begone, populist! We will not be blackmailed!""
+  - add_political_power = 50
+  - add_stability = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: flowena.30 [triggered by flowena.30]
+--------------------------------------------------------------------------------
+Title: "A Refugee From Flowena"
+Description (variant 1): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Skyfall solely because of the whiskey which he greatly enjoyed. He said he was planning to apply for citizenship and buy a manor in the outskirts of Skyfall, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 2): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Rumare because he thought it was the most beautiful place on Griffonia. He said he was planning to apply for citizenship and buy a manor on a small island, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 3): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved across the ocean to Nova Griffonia because it was so far away from home. He said he was planning to apply for citizenship and buy a manor on the shores of Lake Kingsmere, where he would hold many parties. He promised to invite the officials if they allowed him to pass through the customs in the port."
+
+Option A: "The buffoon is welcome to stay."
+  - add_political_power = 1
+  - add_manpower = 1
+

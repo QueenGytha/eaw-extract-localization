@@ -1,0 +1,22 @@
+================================================================================
+FOCUS: BAN_cyrils_return
+================================================================================
+Name: "Cyrille's Return"
+Description: "The pieces are in place, and we are now prepared to strike. Blackrock's days are numbered. To freedom!"
+
+Prerequisites: BAN_rally_peasents AND BAN_steal_from_armories
+Cost: 10 days
+
+Effects:
+  - add_political_power = 50
+  - triggers: bandit.34
+
+--------------------------------------------------------------------------------
+EVENT: bandit.34
+--------------------------------------------------------------------------------
+Title: "The Blackhollow Civil War!"
+Description: "Lack of outside support has made preparations for the liberation of Blackhollow difficult, but nevertheless we have accomplished much and have rallied the griffons behind the Countess. Now it is time for her to reclaim her rightful throne from the bloody claws of Blackrock!"
+
+Option A: "We stand alone, but we persevere!"
+  - add_stability = -0.10
+  - set_country_flag = BAN_civil_war_started

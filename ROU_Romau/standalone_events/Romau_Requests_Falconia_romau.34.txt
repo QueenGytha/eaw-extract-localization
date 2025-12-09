@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: romau.34
+
+TRIGGERED BY:
+  [DECISION] ROU_land_requisition "Land Requisition"
+           from: ROU_decisions.txt
+  [DECISION] ROU_request_falconia "Request Falconia"
+           from: ROU_decisions.txt
+  [DECISION] FROM FROM
+           from: ROU_decisions.txt
+
+Events in chain: romau.34, romau.37, romau.38
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.34
+--------------------------------------------------------------------------------
+Title: "Romau Requests Falconia"
+Description: "[From.GetLeader] of Romau has visited us in the capital today, formally asking and even begging that we gift them with the land of Falconia to their east. This land is part of our realm, and so it is up to us to decide on the matter. Should we reward our loyal vassal?"
+
+Option A: "A reward for a loyal subject, of course."
+  - add_political_power = 50
+  - add_stability = 0.02
+  - add_war_support = 0.02
+  - triggers: romau.37
+
+Option B: "They overreach themselves."
+  - triggers: romau.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.37 [triggered by romau.34]
+--------------------------------------------------------------------------------
+Title: "The Transfer of Falconia"
+Description: "Griffenheim has shown us their gratitude for continued servitude, and they have awarded us control over the province of Falconia. Happy day!"
+
+Option A: "Magnificent!"
+  - add_political_power = -50
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.38 [triggered by romau.34]
+--------------------------------------------------------------------------------
+Title: "The Empire Refuses"
+Description: "Our request has been "politely declined" by the Imperials. This is most disappointing, and might indicate a lack of trust and gratitude from the Empire."
+
+Option A: "I'm sure they'll accept next time..."

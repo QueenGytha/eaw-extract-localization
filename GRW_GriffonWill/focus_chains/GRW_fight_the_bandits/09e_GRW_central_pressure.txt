@@ -1,0 +1,90 @@
+================================================================================
+FOCUS: GRW_central_pressure
+================================================================================
+Name: "Lissay Region Pressure"
+Description: "Many small states dot the Periphery and the Southern Herzlands. If we're quick we should be able to influence them before their respective overlords look their way."
+
+Prerequisites: GRW_secure_the_heart
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.63
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.63
+--------------------------------------------------------------------------------
+Title: "Pressure Lissay Region"
+Description: "We're going to take measures to get the griffons of [POM.GetName], [AVI.GetName], [FLO.GetName], [HEL.GetName] and [PYT.GetName] on our side in the global struggle against the exploiters."
+
+Option A: "Good."
+  - triggers: griffonwill.64
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.64 [triggered by griffonwill.63]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] Demands Contribution"
+Description (variant 1): "Given their new geopolitical position [GRW.GetNameDefCap] has demanded that we aid them in their struggle against the capitalists across the world.
+
+Their representatives have listed the options fairly honestly; We may formally join their country, be led by their country until we're ready to join them formally or we may refuse - Though they've stressed that it isn't a wise choice.
+
+Additionally, we may be one of the 'lucky few' to simply join their faction of our own free will.
+
+Ultimately, the choice lays with you."
+Description (variant 2): "Propelled by their temporary victories, [GRW.GetNameDefCap] has the gall to ask for us to join them.
+
+They've laid out a few options if we are to consider them, including Annexation, Puppeting or refusal.
+
+The choice is obvious, though they have stressed that we will 'Have our workers liberated, one way or another.'"
+
+Option A: "The faction is the best option."
+  - triggers: griffonwill.65
+
+Option B: "We haven't got a choice, have we?"
+  - triggers: griffonwill.66
+
+Option C: "Maybe we can preserve our people"
+  - triggers: griffonwill.67
+
+Option D: "I'd rather die standing..."
+  - triggers: griffonwill.68
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.65 [triggered by griffonwill.64]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Joins Our Faction"
+Description: "Our comrades in [From.GetNameDefCap] have decided to join us! They've understood that we can do so much more for the revolution united rather than against each other."
+
+Option A: "Let's welcome our new comrades."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.66 [triggered by griffonwill.65]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agreed to be Annexed"
+Description: "Seeing the way the wind is blowing, those leading [From.GetNameDefCap] have agreed to submit to our revolution completely. One more domino on Griffonia has fallen to us."
+
+Option A: "One by One."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.67 [triggered by griffonwill.66]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agreed to Become a Puppet"
+Description: "Understanding their position, [From.GetNameDefCap] has voluntarily chosen to be under our experienced leadership while they adjust to the revolution and adapt to their new situation."
+
+Option A: "Their chicks will thank them."
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.68 [triggered by griffonwill.67]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Doesn't Want to be Involved"
+Description: "How dare [From.GetNameDefCap]! They tried to call our bluff! They've decided that they're more important than our revolution! Their greed shall not be forgotten in the history books!
+
+Ultimately, the choice on their mistake of a state's survival rests in your claws."
+
+Option A: "Well then..."
+  - add_political_power = -50
+
+Option B: "We'll come for them."
+  - add_political_power = -200
+  - create_wargoal

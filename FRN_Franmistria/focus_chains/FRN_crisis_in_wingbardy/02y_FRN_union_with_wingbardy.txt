@@ -1,0 +1,94 @@
+================================================================================
+FOCUS: FRN_union_with_wingbardy
+================================================================================
+Name: "Union With Wingbardy?"
+Description: "Ties between [Root.GetNameDef] and Wingbardy have grown very close over the years, to the point where the border between the nations has practically ceased to exist. Pro-Wingbardians are now advocating for joining the Wingbardian nation, justifying it by shared culture and friendly relations. Perhaps they are right that becoming part of Wingbardy is good, but some disagree..."
+
+Prerequisites: FRN_draft_constitution AND FRN_francis_the_humble AND FRN_concessions_to_flnt
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.66
+
+--------------------------------------------------------------------------------
+EVENT: francistria.66
+--------------------------------------------------------------------------------
+Title: "The Fateful Referendum"
+Description: "Pro-Wingbardian factions such as LPF had gained a majority in the parliament after recent elections, possibly thanks to Wingbardian meddling and influence. The nobles of the Arengo who had always been supportive of pro-Wingbardy policies had never advocated for outright annexation of the nation, but alarmingly that is now what the parliament demanded. They claimed that [FRN.GetNameDef] was already, de facto, part of Wingbardy, so any annexation would be merely a formality. The region would likely still remain autonomous, with the parliament continuing to exist, but now [FRN.GetNameDef] would enjoy the protection and economic benefits of being part of the Kingdom itself.
+
+The matter was, however, too major to be decided by the parliament alone, as the anti-Wingbardian faction claimed. Therefore a referendum was agreed to be held, preceded by frantic campaigning by both sides, either to preserve what little remained of the country's sovereignty, or to join the Wingbardian nation.
+
+While all this happened, Count Francis took a birdwatching trip to the forested hills northwest of Volino, and was happy to spot many new birds he hadn't seen before."
+
+Option A: "The result of the referendum is YES!"
+  - triggers: francistria.67
+
+Option B: "The result of the referendum is NO!"
+  - add_political_power = 75
+  - add_stability = 0.05
+  - triggers: francistria.68
+
+--------------------------------------------------------------------------------
+EVENT: francistria.67 [triggered by francistria.66]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Joins Our Nation!"
+Description: "The parliament of [From.GetNameDef] has held a public referendum on requesting us to annex their nation, and the result was a resounding yes, possibly thanks to our own indirect influence on the vote. Now the [FRN.GetAdjective] nation shall become an autonomous province of Wingbardy, loyal to [WNG.GetLeader] and willing to sacrifice their lives for their new, greater homeland."
+
+Option A: "Wingbardians and [FRN.GetAdjective] have always been brothers!"
+  - set_country_flag = WNG_integrates_FRN
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: francistria.68 [triggered by francistria.67]
+--------------------------------------------------------------------------------
+Title: "The Last Martlewing?"
+Description: "Count Francis returned from his trip into the woods, humming a happy tune to himself. As he approached Martlewing Castle, Grandmaster Gina came to meet him.
+"Welcome back, Mister Debolino. I have good news for you: The referendum about joining Wingbardy did not pass."
+Francis' smile faded. "It d-didn't? Surp-prising. I was expecting to retire without i-issue."
+"Excuse me, Mister Debolino? Why would you wish to retire?"
+He shrugged. "What d-difference would it make? I am a m-meaningless figurehead by t-this point. I just w-want to live a normal c-civilian life. I was n-never supposed to be a C-Count anyways."
+"Well yes, we talked about these things, but as a Count you get to live in a castle and get respect as the nation's figurehead."
+Francis chuckled. "Respect? W-what respect? And I'd r-rather live in a hut in the w-woods than even in the Imperial P-palace in Griffenheim. I just w-want to be free."
+Gina sighed. "The vote didn't pass though, so I am afraid nothing changes."
+"No, you misunderstand. I w-was going to r-retire no m-matter what. The County r-remaining independent j-just means I have to a-abdicate."
+Gina's beak opened in shock. "Abdicate? But no Martlewing has ever abdicated!"
+"Heh, well, I am an e-exceptional Martlewing i-in many ways."
+"It is in your rights to do so, I suppose, but who will succeed you? Marco Martlewing? The parliament would never let him become ruler!"
+"I know. And I-I don't really c-care about the p-power games. As h-head of state, it will be up to y-you to figure out what to do. Either p-preserve what remains o-of the County, or d-dissolve it. The c-choice is yours."
+She frowned, yet saluted him nonetheless. "I shall do as you command, Mister Debolino. In any case, it has been an honour to serve you."
+Francis smiled. "You're o-one of the few g-griffons I c-consider to be a friend. T-thank you for your service, Grandmaster."
+
+For a brief moment, the stoic Grandmaster smiled as well."
+
+Option A: "Dissolve the monarchy."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - remove_ideas = FRN_francis_ns
+  - set_country_flag = have_regular_puppets
+
+Option B: "Make sure Marco Martlewing becomes Count."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_ideas = FRN_some_martlewing_ns
+  - remove_ideas = FRN_francis_ns
+  - set_country_flag = FRN_francis_abdicated
+  - Grants Idea: "Count Marco I Martlewing"
+    Description: "Marco was Francis VIII's uncle. When the Count had been alive, he had often taken care of the logistics while Francis VIII took care of the fighting itself. He has a calm, calculating mind and is somewhat obsessed with organizing efficient supply lines. He fully expected to succeed Francis VIII after his untimely death, but had no strong claim to the throne and the Arengo would rather have a weak Count that could function as their puppet. Now that Count Francis IX has abdicated, he asserted his claim to the throne and with the support of the loyal Knights of the Trinity, became the new Count of the country."
+  - triggers: francistria.130
+
+--------------------------------------------------------------------------------
+EVENT: francistria.130 [triggered by francistria.68]
+--------------------------------------------------------------------------------
+Title: "The New Count"
+Description: "Marco Martlewing, now Count Marco The First Martlewing after the coronation, was welcomed by Giosé Debolino Martlewing, formerly known as Count Francis IX Martlewing. He looked around the courtyard of Martlewing Castle in wonder. "Ah, I always dreamed that this would be my home! And now you are making all my dreams come true," Marco said. Giosé chuckled. "Y-you're welcome, your m-majesty." Marco followed Giosé as he toured him around the castle, showing all the rooms and introducing him to the castle's staff. Marco was friendly and talkative to all of them, already asking about what issues with the castle's management should be addressed. The last room Giosé showed to him was his personal office. As soon as he saw it, he went to reorganize the pencils and papers on the table into neat rows and piles.
+
+"S-seems like you're e-eager to get started," Giosé said. Marco nodded as he rearranged the furniture. "Of course! This has been the greatest day of my life, yet I have no interest in celebrating. There is much work to be done!"
+"I-I'm sure you'll b-be a much better C-Count than I was."
+Marco frowned. "Hm? What do you mean? You were a good Count."
+Now it was Giosé's turn to frown. "E-excuse me?"
+"You wisely asked the Wingbardians to improve our economy and military, you made the Grandmaster your closest advisor and you led the democratization of the nation thus ensuring future stability. You were an expert delegator and gave the right tasks to the right griffons."
+"Huh. I-I... never thought of it t-that way."
+Marco sat down in his office chair. "Remember, Giosé, be proud of your strengths. Not ashamed of your weaknesses."
+Giosé smiled and bowed his head in gratitude. "T-thank you, C-Count. Long m-may you r-reign.""
+
+Option A: "Yes, long may he reign!"

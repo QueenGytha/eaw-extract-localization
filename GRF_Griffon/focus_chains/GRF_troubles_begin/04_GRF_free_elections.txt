@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: GRF_free_elections
+================================================================================
+Name: "A New Era"
+Description: "With the old governor dead and the military coup averted, Nova Griffonia has barely dodged chaos, and now she can face the future as proud nation heading for its first elections."
+
+Prerequisites: GRF_form_republican_guard
+Cost: 2 days
+
+Effects:
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = hide_ban_communism
+  - set_country_flag = hide_censor_press
+  - triggers: griffons.4
+
+--------------------------------------------------------------------------------
+EVENT: griffons.4
+--------------------------------------------------------------------------------
+Title: "The Elections of [GetYear]"
+Description: "After the scare of Highhill's attempted coup, the political parties of Nova Griffonia have all come together, rallying around the need for democracy, liberty and open and fair eleections for the nation. As Nova Griffonia begins its first grand elections, three parties have coalesced to contend for leadership.
+
+The first is the Liberal Front, who seeks to largely continue the Teafeather administration's policies to ensure a free market and a stable society. Nova Griffonia is built on commerce, they say, and should continue so.
+
+Secondly is the Nova Griffonian Social Democratic Party, whose party leader worked closely with the old governor and who wishes to rebuild Nova Griffonia into a welfare state with a more restricted approach to market economics.
+
+The last contender is the Federation of Nova Griffonian Socialist Parties, who despite their radical ideas have sworn respect the democratic process and to abide by the election results. They are seeking to remake Nova Griffonia - democratically - into a socialist state.
+
+The ballots have been counted and the nation awaits the result with bated breath."
+
+Option A: "The NGSDF win the election!"
+
+Option B: "The FfNGSP wins the election!"
+  - add_political_power = 50
+
+Option C: "The LF wins the election!"

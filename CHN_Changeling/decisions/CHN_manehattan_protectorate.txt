@@ -1,0 +1,57 @@
+================================================================================
+DECISION: CHN_manehattan_protectorate
+================================================================================
+Name: "Form the Manehattan Protectorate"
+
+Cost: 25 political power
+
+Triggered Events:
+  - MAN_ELF.1800
+  - MAN_ELF_new.33731
+  - MAN_ELF_new.33909
+  - MAN_ELF_new.244
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.1800
+--------------------------------------------------------------------------------
+Title: "The Manehattan Protectorate"
+Description: "Equestria is over. The Changelings have won.\n\nFor the ponies, shock begins to shift into a more passive bleak helplessness. The war was horrifying and costly, and now it has ended in defeat. The whole of Equestria rocks back on its heels.\n\nThe victorious but over-extended changelings begin carving up their new territories into Commissariats and Protectorates, hoping to organize a new government swiftly before the malaise can become resentment. The Queendom is expanding, but for the moment, Chrysalis has extended to the breaking point of her reach.\n\n-------------------------------------------------------------------------------------------------------------------------------\n\nBy Royal Charter of Her Majesty Queen Chrysalis, we have decided to create a new administrative entity centred around the city of Manehattan.\n\nFor this tremendous responsibility, the Queen has chosen a bug named Lilac, who, despite scoring high in her class at our military academies, has been relegated to administrative work for a long time, albeit on the Queen's General Staff. Such prior experience shall serve her well, though, as she will be given command over the Protectorate to be established in that region.\n\nManehattan's new 'Protectress' has few resources, fewer allies, and the meanest city in all of Equestria to tame. The question now is... will you go with her, Commander?"
+
+Option A: "Establish the Manehattan Protectorate."
+  - add_manpower = -30000
+  - add_ideas = MAN_advisor_2
+  - add_ideas = changeling_garrison
+  - add_ideas = MAN_autonomous_puppet_state
+  - add_ideas = MAN_the_love_tax_CHN_buffs
+  - set_country_flag = is_changeling_puppet
+  - Grants Idea: "Tantalus"
+    Description: "An officer of the Queen's Guard, loyal only to her majesty Chrysalis. Sent to Manehattan to oversee the administration of the Protectorate, he is tasked with ensuring Lilac's loyalty to her monarch.\n"
+  - Grants Idea: "Nominal Sovereignty"
+  - Grants Idea: "The Love Tax"
+  - Grants Idea: "Changeling Garrison"
+    Description: "This polity is a military protectorate, vassal, or puppet state of the §Y[CHN.GetName]§!, ruled over by a §YChangeling Garrison§!.\n"
+
+Option B: "Play as the Manehattan Protectorate."
+  - add_manpower = -30000
+  - add_ideas = MAN_advisor_2
+  - add_ideas = changeling_garrison
+  - add_ideas = MAN_autonomous_puppet_state
+  - add_ideas = MAN_the_love_tax_CHN_buffs
+  - set_country_flag = is_changeling_puppet
+  - set_country_flag = MAN_player_select
+  - Grants Idea: "Tantalus"
+    Description: "An officer of the Queen's Guard, loyal only to her majesty Chrysalis. Sent to Manehattan to oversee the administration of the Protectorate, he is tasked with ensuring Lilac's loyalty to her monarch.\n"
+  - Grants Idea: "Nominal Sovereignty"
+  - Grants Idea: "The Love Tax"
+  - Grants Idea: "Changeling Garrison"
+    Description: "This polity is a military protectorate, vassal, or puppet state of the §Y[CHN.GetName]§!, ruled over by a §YChangeling Garrison§!.\n"
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.244 [triggered by MAN_ELF_new.33909]
+--------------------------------------------------------------------------------
+Title: "Year [?MAN.MAN_years_since_forming_var] of the Protectorate"
+Description: "Tonight, the atmosphere in the Crystaller Building was festive. Every Ost-Kommando officer present had finished up their duties for the day, but instead of returning to their various homes or barracks, they had all gathered at Lilac's luxurious penthouse suite to celebrate a special event. The Lady Protectress herself was especially cheerful, greeting every officer with a smile and directing them at the dining table, stacked with mouth-watering delicacies and the finest Love-derived beverages. Soon, everyone was seated.\nLilac tapped on her glass to hush the chatter. "May I have everyone's attention?" Lilac cleared her throat and continued once all eyes were on her. "Tonight is a very special occasion, as we celebrate the [?MAN.MAN_years_since_forming_var] year anniversary since the founding of the Manehattan Protectorate. But this time we're having this wonderful gathering because it is also the first anniversary of the Dominion of the Federation of Eastern Equestria, the inauguration of our new future as a sovereign nation."\nLilac was becoming emotional, and she was sure she could see a couple teary eyes around the table. "A lot has happened since we first arrived in our new home, and I would simply like to make it clear how proud and grateful I am of everyone in this room. Within the confines of our posting, we have achieved the nigh-impossible, by laying down the foundations of a nation where ponies and changelings alike can co-exist as equals, something once thought impossible. And none of it could have happened without you, officers of the Ost-Kommando, on whose shoulders the Federation stands." Lady Lilac raised her glass. "So here's a toast, to a bright new future!""
+
+Option A: "And here's to a hundred years more!"
+  - add_political_power = 150
+

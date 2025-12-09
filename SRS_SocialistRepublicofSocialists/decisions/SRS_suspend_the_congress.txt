@@ -1,0 +1,57 @@
+================================================================================
+DECISION: SRS_suspend_the_congress
+================================================================================
+Name: "Suspend the Congress!"
+Description: "The General Congress, though a venerable institution of popular democracy, has proved ill-suited to leading the people of the Socialist Republic of Skynavia through such turbulent times. The honoured military general Asper Sickleclaw will be temporarily given dictatorial powers in the hopes that such strong central leadership will lead our nation through its current struggle.
+
+Of course, such an undemocratic centralisation of power will be unpopular with the vast majority of Skynavian citizens, and they will only tolerate such a situation for a limited period of time before calling for the reinstatement of the General Congress, no matter the geopolitical circumstances."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - socrep_grif.30
+  - socrep_grif.31
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.30
+--------------------------------------------------------------------------------
+Title: "The Reinstatement of the General Congress"
+Description: "With the survival of our homeland assured, it is time to reinstate the General Congress. General Sickleclaw will be commended for his firm leadership that brought us through these troubling times unscathed. No doubt that every creature in Skynavia will be pleased to see the resumption of democracy at home.\n\nThere have been some rumblings, however, that Sickleclaw is harbouring dictatorial aspirations, and that he has acquired a taste for absolute power in his time governing over Skynavia. The General is a good griffon and a longstanding revolutionary stalwart by all accounts, so we should be able to count on a graceful cession of power. Not that we have anything to fear - the people of Skynavia will certainly not tolerate a dictatorship at home."
+
+Option A: "It's about time."
+  - add_ideas = SRS_the_general_congress
+  - add_ideas = SRS_the_general_congress_1
+  - clr_country_flag = removed_idea_SRS_the_general_congress_og
+  - clr_country_flag = removed_idea_SRS_the_general_congress_1
+  - clr_country_flag = SRS_suspended_the_general_congress
+  - Grants Idea: "The General Congress of the Socialist Republic of Skynavia"
+    Description: "The General Congress is the governing body of Skynavia, where otherwise normal citizens from electoral constituencies all over the country are nominated by their communities as delegates, and if successfully voted in, serve roughly 4-month terms representing their constituency at the Congress. This system is democratic and open, and ensures that no individual, clique, or political faction is able to dominate Skynavian politics.\n\nThe ever-changing makeup of the Congress, and the lack of political acumen of its delegates, means that Congressional proceedings are oftentimes circuitous, as every motion and proposal is scrutinised and discussed exhaustively. This is viewed as an acceptable price to pay for the democracy and liberty of the Skynavian people."
+  - Grants Idea: "The General Congress of the Socialist Republic of Skynavia"
+    Description: "The General Congress is the governing body of Skynavia, where otherwise normal citizens from electoral constituencies all over the country are nominated by their communities as delegates, and if successfully voted in, serve roughly 4-month terms representing their constituency at the Congress. This system is democratic and open, and ensures that no individual, clique, or political faction is able to dominate Skynavian politics.\n\nThe ever-changing makeup of the Congress, and the lack of political acumen of its delegates, means that Congressional proceedings are oftentimes circuitous, as every motion and proposal is scrutinised and discussed exhaustively. This is viewed as an acceptable price to pay for the democracy and liberty of the Skynavian people."
+
+Option B: "It's about time to do away with the bickering politicians."
+  - add_political_power = -200
+  - add_stability = -0.12
+  - triggers: socrep_grif.31
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.31 [triggered by socrep_grif.30]
+--------------------------------------------------------------------------------
+Title: "The Delegates' Ultimatum"
+Description: "There has been few times in Skynavia's history when the Internationalists and the Communalists agree with each other completely. This is one of those times - every single Delegate in attendance has demanded that the General Congress be reinstated and that democratic elections be resumed. And several leading Internationalists have implied dire consequences if their demands are unmet.\n\nAsper Sickleclaw, esteemed hero of the Socialist Revolution, must step down and cede power immediately to the General Congress and the people of Skynavia, or face the consequences!"
+
+Option A: "Back Down"
+  - add_ideas = SRS_the_general_congress
+  - Grants Idea: "The General Congress of the Socialist Republic of Skynavia"
+    Description: "The General Congress is the governing body of Skynavia, where otherwise normal citizens from electoral constituencies all over the country are nominated by their communities as delegates, and if successfully voted in, serve roughly 4-month terms representing their constituency at the Congress. This system is democratic and open, and ensures that no individual, clique, or political faction is able to dominate Skynavian politics.\n\nThe ever-changing makeup of the Congress, and the lack of political acumen of its delegates, means that Congressional proceedings are oftentimes circuitous, as every motion and proposal is scrutinised and discussed exhaustively. This is viewed as an acceptable price to pay for the democracy and liberty of the Skynavian people."
+
+Option B: "What's the worst they can do?"
+  - add_stability = -0.60
+  - set_country_flag = SRS_republic_of_skynavia
+  - declare_war_on
+  - declare_war_on
+  - start_civil_war
+  - create_wargoal
+  - create_wargoal
+

@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: bufstate.14
+
+TRIGGERED BY:
+  [EVENT] bufstate.14
+
+Events in chain: bufstate.14, equestria.69, bufstate.21
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.14
+--------------------------------------------------------------------------------
+Title: "The Strikes Continue"
+Description: "The strikes have continued for weeks, yet the workers, bribed by the companies, do not want to stop their routine of standing with posters in the centres of our villages. The chiefs have decided to send a formal appeal to [equestria.GetLeader] to stop this affair."
+
+Option A: "We'll solve this alone."
+  - clr_country_flag = one_pony_protest
+  - add_timed_idea
+  - Grants Idea: "Pony-Protesters"
+
+Option B: "[equestria.GetLeader] will calm them down."
+  - add_political_power = -20
+  - clr_country_flag = one_pony_protest
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Pony-Protesters"
+  - triggers: equestria.69
+
+--------------------------------------------------------------------------------
+EVENT: equestria.69 [triggered by bufstate.14]
+--------------------------------------------------------------------------------
+Title: "Buffaloes Request Solution"
+Description: "The Buffalo have sent an official appeal directly to Princess Celestia. They want her to decide who's right in the conflict surrounding economic affairs of [BUF.GetNameDef]. The ponies who's companies have been shut down are agitating their former workers to strike. They say the buffaloes are taking away their freedom, calling the buffalo government authoritarian and totalitarian. However, the buffaloes claim they are only protecting their independence and welfare of their citizens from Equestrian monopolies, that have recently started to extract oil in excessive amounts, using cheap buffalo labour."
+
+Option A: "Ponies have the right to do what they please."
+  - triggers: bufstate.21
+
+Option B: "Buffaloes have the right to defend their economic freedom."
+  - add_political_power = 10
+  - set_country_flag = protests_settled
+  - triggers: bufstate.21
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.21 [triggered by bufstate.21]
+--------------------------------------------------------------------------------
+Title: [bufstate.21.t - not found]
+Description (variant 1): "[From.GetLeader] did not respond to our request to tame the Equestrian companies."
+Description (variant 2): "[From.GetLeader] responded to our request to tame the Equestrian companies and their striking workers. The situation has stabilized."
+
+Option A: "Harmony, right?"
+  - add_timed_idea
+  - Grants Idea: "Pony-Protesters"
+
+Option B: "Pony Princess is a wise princess."
+  - add_political_power = 30
+  - remove_ideas = BUF_pony_protest

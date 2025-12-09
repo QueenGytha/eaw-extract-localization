@@ -1,0 +1,95 @@
+================================================================================
+EVENT CHAIN: prywhen.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_actions.txt
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: prywhen.1, prywhen.5, prywhen_news.1, prywhen.44
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.1
+--------------------------------------------------------------------------------
+Title: "The Civil War is Over!"
+Description: "The civil war is over, we are eternally thankful to our great comrade [GRW.GetLeader]. Let's rebuild and seek ways to spread the light of liberation to the rest of Griffonia! Now that the whole country is secured, we can move our high command to a proper city and set the capital for our nation."
+
+Option A: "Let the capital stay in the countryside."
+  - add_political_power = 150
+  - remove_ideas = war_of_liberation
+  - remove_ideas = the_final_push_GRW
+  - set_country_flag = prywhen_aggressiveness
+  - triggers: prywhen_news.1
+  - triggers: prywhen.44
+
+Option B: "Move capital to Kivessin."
+  - add_political_power = 150
+  - remove_ideas = war_of_liberation
+  - remove_ideas = the_final_push_GRW
+  - set_country_flag = has_set_capital_in_Kivessin
+  - set_country_flag = prywhen_aggressiveness
+  - triggers: prywhen_news.1
+  - triggers: prywhen.44
+
+Option C: "Move capital to Sydia."
+  - add_political_power = 150
+  - remove_ideas = war_of_liberation
+  - remove_ideas = the_final_push_GRW
+  - set_country_flag = has_set_capital_in_Sydia
+  - set_country_flag = prywhen_aggressiveness
+  - triggers: prywhen_news.1
+  - triggers: prywhen.44
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.5 [triggered by prywhen.1]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Lost the War"
+Description: "The Prywhenian Liberation Army has triumphed over the Loyalists. This may be the ideal moment to strike the PLA, while they are still recovering from the war. Should we launch an attack on the communists?"
+
+Option A: "Destroy the egalitarian rabble!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We are not ready."
+  - add_political_power = 100
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen_news.1 [triggered by prywhen.1]
+--------------------------------------------------------------------------------
+Title: "Prywhen Civil War Ends!"
+Description (variant 1): "[This.GetNewspaperHeader]After nearly three years of bloody fighting in the fields of Prywhen, the civil war ended with communist revolutionaries claiming the victory. The country is left devastated and it will take many months for the griffons to rebuild their homeland. The fate of Brodfeld royal family and the future of the Prywhenian griffons is now in the claws of [GRW.GetLeader]. The neighbours are worried by this turn of events."
+Description (variant 2): "[This.GetNewspaperHeader]After nearly four years of bloody fighting in the fields of Prywhen, the civil war ended with communist revolutionaries claiming the victory. The country is left devastated and it will take many months for the griffons to rebuild their homeland. The fate of Brodfeld royal family and the future of the Prywhenian griffons is now in the claws of [GRW.GetLeader]. The neighbours are worried by this turn of events."
+Description (variant 3): "[This.GetNewspaperHeader]After nearly five years of bloody fighting in the fields of Prywhen, the civil war ended with communist revolutionaries claiming the victory. The country is left devastated and it will take many months for the griffons to rebuild their homeland. The fate of Brodfeld royal family and the future of the Prywhenian griffons is now in the claws of [GRW.GetLeader]. The neighbours are worried by this turn of events."
+
+Option A: "A glorious day for communism!"
+
+Option B: "We will welcome those who flee persecution."
+
+Option C: "Worrisome news..."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.44 [triggered by prywhen.1]
+--------------------------------------------------------------------------------
+Title: "Open Up The Lord's Cellars!"
+Description: "The former King of Brodfeld has a huge private larder. Opening it up and distributing it to the public will reduce the effects of the ongoing famine for some time. However we will need to reform our agriculture to be able to fully get rid of the famine."
+
+Option A: "The Swine, hoarding food during a famine..."
+  - Grants Idea: "Famine"
+    Description: "We've run out of food! This is a very big problem, for very obvious reasons."

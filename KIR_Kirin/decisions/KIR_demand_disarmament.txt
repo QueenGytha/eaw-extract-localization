@@ -1,0 +1,66 @@
+================================================================================
+DECISION: KIR_demand_disarmament
+================================================================================
+Name: "Demand [FROM.GetAdjective] Disarmament"
+Description: "[FROM.GetAdjective] aggression has gone too far. Their ambitions are a threat to harmony, and we have a responsibility to rein them in to safeguard peace and liberty in Zebrica.
+
+§W§Y[FROM.GetNameDefCap]§! has met at least [?KIR.KIR_demand_disarmament_threshold|Y0] of our criteria to justify §Omilitary intervention§! against them:
+[FROM.GetKIRDemandDisarmamentReq]
+[FROM.GetKIRDemandDisarmamentReqA]
+[FROM.GetKIRDemandDisarmamentReqB]
+[FROM.GetKIRDemandDisarmamentReqH]
+[FROM.GetKIRDemandDisarmamentReqE]
+[FROM.GetKIRDemandDisarmamentReqF]
+[FROM.GetKIRDemandDisarmamentReqG]
+[FROM.GetKIRDemandDisarmamentReqC]
+[FROM.GetKIRDemandDisarmamentReqD]
+[FROM.GetKIRDemandDisarmamentReqI]§!"
+
+Cost: 75 political power
+
+Triggered Events:
+  - kirin.80
+  - kirin.81
+  - kirin.82
+
+--------------------------------------------------------------------------------
+EVENT: kirin.80
+--------------------------------------------------------------------------------
+Title: "Disarmament Ultimatum from [FROM.GetNameDef]"
+Description: "Kiria, citing our recent "un-harmonic" intrusions into foreign territory, has made demands for our immediate disarmament, in addition to the reduction in size of our standing army. The Kirian diplomats have given us a timeframe of three months to do so. In return, they have promised to enter into a non-aggression pact with us. They say this is to ensure peace and harmony in Zebrica.\n\nObviously, this is an affront to our sovereignty. However, Kiria, having emerged triumphant from the Grand Gallop Onward, is a fast-rising continental power in Zebrica, and the non-aggression pact we stand to gain, should we acquiesce to their demands, may be beneficial to our interests in the long run.\n\nThe kirin have threatened military intervention if we do not accept their ultimatum. It is clear that we must bend the knee to the Vermilion Throne, or prepare for war.\n\nSome senior military officers have suggested that we accept the Kirian ultimatum, not because we have any intention of conceding to their demands, but so that we may have an additional three months to mobilise our military and industry to prepare for a war against Kiria upon the expiration of the deadline."
+
+Option A: "We accept... for now."
+  - triggers: kirin.81
+
+Option B: "We bow to no one!"
+  - create_wargoal
+  - triggers: kirin.82
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.81 [triggered by kirin.80]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Accepts Ultimatum"
+Description: "[FROM.GetName] has accepted our ultimatum. According to the treaty signed and ratified by our diplomats and their leaders, they have three months to downsize their army according to our demands - a schedule that starts today. Should they comply fully, we will enter into a non-aggression pact with them as a sign of good will and amity between our nations.\n\nIf they fail to comply, however, we will have a mandate to militarily intervene against them."
+
+Option A: "A glimmer of hope for regional peace."
+  - add_political_power = 15
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.82 [triggered by kirin.80]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Rejects Ultimatum!"
+Description: "[FROM.GetName] has rejected our ultimatum. Negotiations between our diplomats and their leaders have broken down. [FROM.GetNameDefCap] will not disarm, choosing instead to continue down their path of warmongering and oppression.\n\nWe have thereby gained a mandate to militarily intervene against [FROM.GetNameDef], in order to proactively maintain peace and harmony in Zebrica - as is our duty as a harmonic power and a regional hegemon. We threaten war against [FROM.GetNameDef] not out of greed or bloodlust as they do, but to prevent further [FROM.GetAdjective] aggression against their neighbors - and ours - that will further destabilise our corner of Zebrica."
+
+Option A: "Harmony is non-negotiable."
+  - create_wargoal
+

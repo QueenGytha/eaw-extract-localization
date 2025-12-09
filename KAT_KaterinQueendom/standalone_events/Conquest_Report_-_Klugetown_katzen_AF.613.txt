@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: katzen_AF.613
+
+TRIGGERED BY:
+  [EVENT] katzen_AF.613
+
+Events in chain: katzen_AF.613, katzen_AF.614
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.613
+--------------------------------------------------------------------------------
+Title: "Conquest Report - Klugetown"
+Description: "Following protracted urban warfare, the microstate of Klugetown and its half-a-million inhabitants have fallen under Katzen control. However, due to the state's extensive criminal underground, the situation remains unstable, with the overstretched Katzenbodentruppen struggling to put down the extensive resistance exerted by members of Klugetown's various cartels.
+
+Owing to its position as a hub of Zebrican crime and illegal smuggling, it is unrealistic to hope for the problem to go away on its own. As such, the officers in charge of garrisoning Klugetown have brought forth two proposals to be considered.
+
+The first proposal suggests simply collaborating with Verko, the crime boss in charge of Klugetown, who has himself offered to work with us to act as a unifying force between the various organizations in Klugetown. One such agreement had already been established between Klugetown and the Storm King, which fostered Klugetown's prosperity and freed up the Storm King's forces for other purposes.
+
+This proposal would effectively eliminate the issue of Klugetowner resistance in the short-term, but shatters the possibility of turning into a properly-integrated part of our empire. We could, however, work to regulate the city's illegal activities in a way which benefits us, albeit this comes with the risk of bolstering crime across Katzennia as a whole.
+
+The second proposal is to toss Verko aside and work to uproot Klugetowner crime completely as to transform the city into a model Katzen state. This would be undertaken in collaboration with an Abyssinian resident of Klugetown known as Capper, known for his reformist pro-harmonic and anti-crime ideals.
+
+This would undoubtedly be significantly more expensive and might detract from our current conquests, but would allow us to experiment with societal remodeling and "Katzenification" of conquered territories, all while securing a powerful industrial and trade hub in the long run.
+
+Whatever option we pick, the choice must be undertaken quickly before Klugetowner resistance grows out of control."
+
+Option A: "Working with Verko is a safe bet given the situation."
+  - add_political_power = 50
+  - add_ideas = KLG_black_market
+  - Grants Idea: "The Black Market of the White Sands"
+    Description: "In Klugetown, anything can be bought for the right price. From exotic drugs to hardened mercenaries, from debt-slaves to forged papers, Klugetown offers services most other nations deem immoral if not outright illegal."
+
+Option B: "No compromises. Tear it down and rebuild it as Kattail orders!"
+  - add_political_power = -50
+  - add_war_support = -0.01
+  - add_timed_idea
+  - Grants Idea: "Klugetown Anti-Crime Campaign"
+  - triggers: katzen_AF.614
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.614 [triggered by katzen_AF.613]
+--------------------------------------------------------------------------------
+Title: "The New Klugetown"
+Description: "Although it has taken extensive effort, our program to stamp out Klugetowner crime bore fruit. The city's extensive criminal underground has been mostly rooted out, while the incorporation of Abyssinian settlers into the city's population has helped tighten our grasp on the area under Capper's leadership.
+
+It will still take several more years for it to truly be integrated into Katzen society, but the results bear promise regarding the prospect of further territorial integration."
+
+Option A: "Splendid."
+  - add_political_power = 100
+  - add_manpower = 50000
+  - add_ideas = KTZ_klugetown_integrated_idea
+  - Grants Idea: "Klugetowner Integration Expertise"

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LSP_tank_training_program
+================================================================================
+Name: "The Exchange Program"
+Description: "What might be the innocent name for exchanging resources, natural and manufactured shall also become the primary conduit for training soldiers in tank warfare."
+
+Prerequisites: LSP_mission_to_stalliongrad
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.61
+
+--------------------------------------------------------------------------------
+EVENT: lsp.61
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Requesting Tank Blueprints from us?"
+Description: "On the other side of Equus lies Las Pegasus. While it has been a state that has just found its legs under it, it still controls one of the premier industrial centers in the region. To that end, they are requesting that we aid them in the development of their armored divisions and regiments. However, the communique also reads that they are in 'a struggle for their very survival'. If this is true, then doing this may jeopardize the blueprints of the armored vehicles. On other hoof, it would be bordering on a betrayal not to help fellow socialists in need. Should we send the blueprints?"
+
+Option A: "Yes."
+  - triggers: lsp.62
+
+Option B: "No."
+  - triggers: lsp.63
+
+--------------------------------------------------------------------------------
+EVENT: lsp.62 [triggered by lsp.61]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad gives us Tank Blueprints"
+Description: "Exciting news, Everypony! At the latest party meeting, Stalliongrad has decided to send us blueprints of their tanks for our use. This is a crucial step forward in the impending liberation of all of Equus."
+
+Option A: "Three cheers for the Revolution."
+
+--------------------------------------------------------------------------------
+EVENT: lsp.63 [triggered by lsp.62]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad refuses to give us Blueprints"
+Description: "Bad news. After deliberation, Stalliongrad has decided against helping us with their expertise in armored material. While we will probably be able to overcome this, it is indeed a setback for the revolution."
+
+Option A: "Damn and blast!"

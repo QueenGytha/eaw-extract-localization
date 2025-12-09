@@ -1,0 +1,185 @@
+================================================================================
+DECISION: KIR_FS_Timer
+================================================================================
+Name: "KIRFORS Mandate Expires"
+Description: "KIRFORS was established by an extraordinary mandate enacted by the Morning Secretariat giving it the mission of protecting Kirian interests in Far South. Due to deep-seated opposition to the Intervention among the RaHP, a crucial concession to enable the passage of the mandate was the imposition of a strict schedule of one year for the conclusion of the Intervention. If KIRFORS's objectives are not achieved before then, then they must, by constitutional obligation, be forced to withdraw!"
+
+Cost: 15 political power
+One-time decision
+
+Triggered Events:
+  - kirin.330
+  - kirin_utility.44
+  - kirin.334
+  - kirin_utility.45
+  - kirin.336
+  - kirin.335
+  - kirin.350
+  - kirin_utility.43
+  - kirin.332
+  - kirin_utility.55
+  - kirin.3320
+  - kirin.333
+  - kirin.321
+  - kirin.331
+  - kirin.320
+
+--------------------------------------------------------------------------------
+EVENT: kirin.330
+--------------------------------------------------------------------------------
+Title: "The Far South Debacle"
+Description: "One by one the votes were tallied, and as the votes against the continuation of the Far South Intervention doubled, tripled, then quadrupled, dwarfing the hoofful of diehards still in favour of renewing the mandate, the Morning Secretariat tremoured in anticipation of the reckoning soon to come—for it was clear that Kiria's first foreign venture in the new millennium had gone badly wrong. Autumn Blaze herself had abstained from voting, while her own party—allowed a free vote on this occasion—had returned an almost unanimous result against the continuation of the KIRFOR's presence in the Far South.\n\n"Today, the last of KIRFORS withdrew from Talarayi, leaving behind enough weapons and equipment to fully outfit no less than three modern Banner-divisions. The natives who we sought to discipline and civilise are more united than ever before in their hostility to the Realm and to modern trade and commerce." The delegate spoke with bitter sarcasm lacing every word from her lips. "I want to give my honoured colleagues who supported this effort in Talarayi my compliments, for we have been the foreign monsters against which they united under one common purpose." The Morning Secretariat was boiling with anger, and calls rang out for the delegates to quiet down. Autumn Blaze, meanwhile, sat in her seat staring out into the air in front of her. The enormity of what she and the rest of the chamber had caused loomed over her, and she felt sick.\n\nTens of thousands dead, military defeat and humiliation, devastation and destruction all throughout [DEL.GetName], all for what? To try to "solve" Talarayi somehow? Defeat the zebras who for all they knew were just defending their homes from foreign encroachment? And in all this stood Kiria, a foreign invader and would-be conqueror, a sleeping giant freshly awakened which had bumbled itself into a humiliating and dishonorable catastrophe. For a brief moment, she felt like she understood why the Silence had once been viewed as necessary."
+
+Option A: "We're defeated and disgraced."
+  - set_country_flag = KIR_Autumn_Blaze_Unhappy
+  - set_country_flag = KIR_SSVC_1_available
+  - clr_country_flag = KIR_FS_WAR_Flag
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.334 [triggered by kirin.320]
+--------------------------------------------------------------------------------
+Title: "The First Light Dossier"
+Description: "After the cataclysmic destruction of the Golden City, KIRFORS and our efforts in the Far South has come under intense scrutiny. What was meant to be an intervention to protect our local partners had completely spiralled out of control. Questions are being asked by politicians, journalists and the bereaved family members who have lost their beloved ones in a poorly defined conflict that has caused countless deaths.\n\nThough there were initially some attempts to control the narrative, the entire situation exploded when an anonymous dossier, simply entitled 'First Light', arrived at Kiria's largest newspapers. The dossier contained photographs, copies of letters and internal documentation from KIRFORS. It described how the "Safe Zones" set up for the protection of the local tribes were little more than fetid prison camps where disease and malnourishment is rampant, with their captive inhabitants often used as slave labour. Local authority figures and religious leaders were rounded up and locked away, many times under appalling conditions to expire on their own. Religious sites and villages were carelessly demolished if they were deemed in the way, and SSVC agents have orchestrated land grabs across the region. Furthermore, the dossier revealed that numerous NAKP politicians and businesskirin affiliated with the SSVC had applied pressure on KIRFORS Supreme Commander, General Hyssop Garnet, to cover up these grave atrocities when reported to him by KIRFORS personnel and civilian witnesses.\n\nAlongside a now-iconic photograph of an emaciated zebra foal cradled in her mother's forelegs, the text on the last page of the dossier now adorn the front pages of newspapers and broadsheets across the Realm:\n"THIS is Kiria's great step into the wider world: by force of arms and to take by force whatever it wishes.\nTHIS is the "guidance" Kiria offer its neighbors: by clasping them in fetters and devastating their way of life.\nTHIS is how Kiria creates the future: by creating a wasteland and calling it harmony."\n\nAt a hastily-convened press conference, Premier Autumn Blaze, who sported dark bags under her eyes, vowed to order an independent investigation to prosecute all those involved. Across the Realm and in Fragrance in particular, the MWPK and trade unions have mobilised in massive protests against their provincial and mayoral NAKP delegates, including those in the Fragrance NAKP's powerful party machine who were implicated by the dossier. With many Fragrancese declaring that will boycott the NAKP, the popularity of the Fragrance NAKP has taken a sharp nosedive from which it may never recover."
+
+Option A: "How was all this allowed to happen!?"
+  - add_political_power = -50
+  - set_country_flag = KIR_NAKP_disgraced_flag
+  - triggers: kirin_utility.45
+  - triggers: kirin.336
+  - triggers: kirin.335
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.336 [triggered by kirin.334]
+--------------------------------------------------------------------------------
+Title: "The Price of Ambition"
+Description: "Cypress Snow felt his age weigh down on him as he stared out the window. How awful, how horrid. His good friend Ardent Bloom had gone all in on the SSVC, viewing it as the future for the NAKP, and Cypress Snow could see his hoofprints all over how the SSVC had worked to grab as much land a they could in Talarayi. The prospective prize of an entire resource colony had been too lucrative for his ambitious old friend, and now Ardent Bloom's cronies were all locked up awaiting trial.\n\nCypress Snow had never before seen such rage in Autumn Blaze's eyes, and he knew heads would roll here. This ambitious endeavour had turned into a poison that was creeping up the NAKP's leg. Soon it would spread to the entire body. There was no other choice but amputation. A few silent transfers of correspondence to the Truth and Accountability Committee had pinned the blame on Ardent Bloom squarely, casting him as the brain behind the awful actions of KIRFORS and the SSVC.\n\nThere had been no choice for Ardent Bloom but to step down in disgrace, and he now stood awaiting trial for all this. Cypress Snow knew he'd try to fight it, but the evidence was too overwhelming. Cypress had made sure of that."
+
+Option A: ""I'm sorry old friend, but I won't let you take the NAKP with you.""
+  - clr_country_flag = KIR_ardent_bloom_available
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.335 [triggered by kirin.334]
+--------------------------------------------------------------------------------
+Title: "The Talarayi Truth and Accountability Report"
+Description: "The report read like a horror story, and knowing she had been the hoof that pushed these events into action made Autumn Blaze queasy. Hyssop Garnet's plan of shock and awe had proven ineffective, and the entire campaign devolved into a drawn out war of attrition and mass murder, where the solution to the mobile tribes' jungle warfare was to burn down the jungles and herd the natives into "Safe Zones". Even worse, as KIRFORS had advanced, the SSVC had been right behind, claiming the land for 'further development' in tight coordination with the military.\n\nTheir plan was clear in its purpose; break the natives and use them as a cheap labour force for resource extraction on their ancestral land, now property of the SSVC. This was no defensive war, this was a war of conquest and enslavement, and she was culpable in it. She would have been angry, enraged even, but all she could feel was overwhelming shame. She had done this. She had let these events take place...\n\n"Recall Hyssop Garnet at once. Relieve him of his command and suspend him from active duty, pending further disciplinary action." She looked up to the ministers that sat around the table with her. "Get KIRFORS under control, and start pulling it back. Deploy regular forces if we have to. I want the entire board of the SSVC arrested as well. Put together a plan for how we'll get these zebras out of those damn camps and restore as much of their lives as we can."\n\n"What will we do about Talarayi?", somekirin asked. Autumn Blaze was distraught enough that she didn't even register who it was. What indeed?"
+
+Option A: "We'll pull out entirely. We've hurt them enough."
+  - clr_country_flag = KIR_SSVC_available
+  - clr_country_flag = KIR_SSVC_1_available
+  - annex_country
+
+Option B: "We have to replace what we took from them with something..."
+  - add_ideas = KIR_DEL_Aid
+  - set_country_flag = DEL_KIR_Autonomy_Status
+  - clr_country_flag = KIR_SSVC_available
+  - clr_country_flag = KIR_SSVC_1_available
+  - annex_country
+  - Grants Idea: "Aid to Talarayi"
+
+--------------------------------------------------------------------------------
+EVENT: kirin.350
+--------------------------------------------------------------------------------
+Title: "Mission Complete"
+Description: "After the fall of the Golden City and its subsequent destruction at the paws of the Thunder Tiger, KIRFORS is happy to report that their mission has been successful. General [KIRGetFSGeneralName]'s offensive - though it racked up immense casualties when the Tiger came down on the city - has finally broken the enemy's will to fight. Though some tribes have melted away into the jungles to continue fighting, the majority have either surrendered or been all but annihilated in their last stand in the city.\n\nKIRFORS will remain in the Far South to conduct stabilisation and peacekeeping missions, and administrative and governance functions will be given to the newly-formed South Sea Enterprise Territory, a corporate polity funded by Sycee, KIRIN Holding Corp and the SSVC as well as other Kirian corporations. The SSET will address the development of the Far South, its markets and resources, lessening the financial and administrative burden of this endeavour on the Kirian state. Though the situation escalated beyond what we had hoped, we stand victorious, and can finally help the locals leap forward into the modern era like we did."
+
+Option A: "A corporate government for a corporate state."
+  - add_political_power = 150
+  - add_ideas = golden_city
+  - add_ideas = golden_city_ruined
+  - Grants Idea: "The Golden City"
+  - Grants Idea: "Ruins of the Golden City"
+    Description: "The Ruins of the Golden City still contain much valuable loot. Surviving pillars of wrought gold, twisted and deformed by the Thunder Tiger's elemental holocaust, occasionally poke out from mountains of molten slag."
+
+--------------------------------------------------------------------------------
+EVENT: kirin.332
+--------------------------------------------------------------------------------
+Title: "Mandate's End"
+Description (variant 1): "Nirik Warlord"
+Description (variant 2): "§YPortrait by:§! Twotail813"
+Description (variant 3): "Autumn Blaze walked down the hallway towards the Morning Secretariat in silence, thinking about the vote yesterday. The needle that had been barely tipped in favour of the KIRFORS mandate had long since had tipped back in the other direction. This entire conflict had dragged for over a year at this point, and its justifications had been flimsy to start with. And now, after a year of pain and death and destruction across Talarayi with nothing to really show for it, what little faith most of the Morning Secretariat had had in the intervention had completely dissipated.\n\nThe Secretariat had voted to revoke the KIRFORS mandate, end the fighting, and withdraw from the Far South, and the entire government was currently going through a furious chain reaction of assigning blame. Fern Flare had assured her that impeachment was not in the cards, which honestly, was a small consolation. Kiria Awoken was blaming the RaHP and CST, who blamed the NAKP who was castigating the Morning Secretariat for lacking the will to see this conflict through.\n\nShe took a deep breath as she stepped into the Verdigris Rotunda, determined to make the best of the situation. There always was a way to make things a little better at least. Their retreat would have to happen in good order, and they'd evacuate as many of their zebras allies as possible. Hopefully, maybe, in due time things would settle down and maybe they could... she was interrupted by a wild-eyed messenger coming into the Morning Secretariat at a full sprint, panting as she stopped before Autumn Blaze."
+
+Option A: "Somehow, things got even worse."
+  - triggers: kirin.3320
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin_utility.55 [triggered by kirin.332]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Threatens War!"
+Description: "[FROM.GetNameDefCap] is massing troops on our border. We must prepare to defend ourselves against their invasion!"
+
+Option A: "To arms!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin.3320 [triggered by kirin.332]
+--------------------------------------------------------------------------------
+Title: "The Rogue Mandate"
+Description: ""We've tried to deliver the new orders to General Garnet's headquarters." The messenger, a bureaucrat from the Overseas Affairs Bureau, panted. "We're not getting any response. We tried to coordinate with a troop transport to get the message delivered... they were shot upon landing, we barely got a response from them before the ship was seized. We finally got a response back..." she showed Autumn Blaze the brief telegram that had come from KIRFORS.\n\n    'To Tartarus with all of you. I did not bury thousands of kirin here to have weak-kneed politicians and spineless bureaucrats abandon all we fought for. If you don't have the strength to finish this, I will if I so have to exterminate every last brute myself.'\n\nAutumn Blaze had to sit down, covering her face in despair, and the day would only get worse as more reports began to tumble in. KIRFORS had gone rogue, seizing full control of the area and planning to continue the war by any means necessary. Now unburdened by the rules of engagement and reforged into the Far South Purification Army, they were embarking on a campaign of genocide against the Talarayian zebras."
+
+Option A: "The horror, the horror!"
+  - add_war_support = -0.1
+  - set_country_flag = KIR_Autumn_Blaze_Unhappy
+  - set_country_flag = KIR_SSVC_1_available
+  - clr_country_flag = KIR_FS_WAR_Flag
+
+--------------------------------------------------------------------------------
+EVENT: kirin.333
+--------------------------------------------------------------------------------
+Title: "With Extreme Prejudice"
+Description: ""Wolfsbane, huh? I understand you fought in the Far South before it all went to pot there." The room was thick with smoke and the slow whirring of a lone fan on the desk in front of which Captain Wolfsbane stood at attention. Addressing him from the other side of the desk sat General Firethorn, Generalissimo of the Vermilion and Kirian Army, flanked by Special Operations Colonel Fall Leaves. To the side sat a quiet, bespectacled mare in civilian clothing. "This your best soldier?" Firethorn continued, and Fall Leaves nodded.\n\n"Yes ma'am," Wolfsbane responded. "I was part of the Long Range Company. We tracked down and eliminated enemy chieftains." The smell of fire and death came back to him, as did the angry scream of a zebra pushing through a hail of bullets towards him, desperate to defend his homeland. "I'm an assassin," he clarified after a second. Firethorn nodded slowly.\n\n"Then this will be right up your alley," she said, pushing a dossier over to him. Wolfsbane picked it up to study it. "Former General Hyssop Garnet, self-styled warlord of the Far South Purification Army." Wolfsbane wasn't surprised. "He's slaughtering his way through the southeast, and needs to be eliminated - with extreme prejudice."\n\n"This just keeps getting worse for Vermilion, doesn't it?" Wolfsbane asked quietly. Once again back to Talarayi, it seemed. Then again, he had never truly left those jungles."
+
+Option A: "Concord willing, Captain, that will depend on your actions."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: kirin.321
+--------------------------------------------------------------------------------
+Title: "The KIRFORS Collapses"
+Description: ""Come on, move, move, move!" Company Officer Azure Cloud roared to be heard over the sound of gunfire as she directed the last zebras and kirin that were running towards the harbour. There was chaos all around her, and she could hear explosions in the distance. Turning herself and running down the empty streets, she saw the now empty buildings of what was meant to have been the gateway to Talarayi, the newly built bars and stores that never would be open again. She suddenly ground to a halt, staring in disbelief at the overloaded zebra waddling out of the side door to one of the bars.\n\n"What in Concord's name are you doing, you lunatic?!" She yelled at the bar owner, an industrious zebra who had opened this 'bar' the very moment the trading port had opened. "Why are you not on the boats?!"\n\n"If I'm running away, I'm not leaving without my still!" The zebra yelled, reeling under the weight of the machine. "I spent a fortune on this thing and I won't leave it behind!"\n\n"Oh you absolute..." Azure made a split second decision, rushing in and helping him by taking some of the machinery off him. "Now run!" With the load split, the two managed to pick up the pace and soon came running out on the pier. Already, most of the boats had left, only a few smaller vessels still waiting for stragglers like them. Azure got the zebra onboard along with his still, leaping onboard as the ship began to move away from the pier. Rapidly picking up steam, the small ship began to head out to sea.\n\nPanting, Azure Cloud looked back at the coastline, and suddenly it hit her. They had failed... KIRFORS had failed, and all they had tried to build here was going to be burnt to the ground. Thousands of dead left behind, the landscape despoiled, all the hopes and dreams of the tribes they had met and traded with, an entire fledgling nation... abandoned. Sinking down, she clutched the railing as anger started to well up inside her."
+
+Option A: ""What was the point of all this...?""
+  - add_war_support = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: kirin.331
+--------------------------------------------------------------------------------
+Title: "To Premier Autumn Blaze"
+Description: "I am hereby announcing my resignation from the Kirian armed forces. Don't try to find me. You won't succeed, and enough innocents have already died for this pointless war.\n\nThis entire endeavour was doomed to fail from the start. We came here trying to dominate the natives with trade, and in doing so we ignored the laws of this land, trampled and looted their sacred sites and worked to undermine the priesthood for monetary gain. The NAKP claimed they wanted prosperity and to 'give them the tools of modernity', but they are nothing a poisoned thorn of greed in the heart of Kiria. Our nation has lost its way, and it'll rot from the inside as it lets itself be marched into bloodbaths at the behest of economic interests.\n\nI was taken to the Golden City, I saw the Tiger and heard it speak to the priests. If you would see them here, learn from them, you would realize how distant 'harmony' is to Kiria right now. We've all lost our way. I will find it again, and I will do so among these zebras.\n\nDamn the NAKP for their rampant greed and damn you for letting this happen.\n\nCoral River"
+
+Option A: "..."
+
+--------------------------------------------------------------------------------
+EVENT: kirin.320
+--------------------------------------------------------------------------------
+Title: "The Far South Debacle"
+Description: ""Our forces have been driven back and thrown into the sea, our enemies have captured weapons enough for an army, and they are more united than ever before." The delegate spoke with bitter sarcasm lacing every word from her lips. "I want to give my honoured colleagues who supported this effort in Talarayi my compliments, for we have been the foreign monsters against which they united under one common purpose." The Morning Secretariat was boiling with anger, and calls rang out for the delegates to quiet down. Autumn Blaze, meanwhile, sat in her seat staring out into the air in front of her. The enormity of what she and the rest of the chamber had caused loomed over her, and she felt sick.\n\nTens of thousands dead, military defeat and humiliation, devastation and destruction all throughout [DEL.GetName], all for what? To try to "solve" Talarayi somehow? Defeat the zebras who for all they knew were just defending their homes from foreign encroachment? And in all this stood Kiria, a foreign invader and would-be conqueror, a sleeping giant freshly awakened which had bumbled into a humiliating and dishonorable catastrophe. For a brief moment, she felt like she understood why the Silence had once been viewed as necessary."
+
+Option A: "We're defeated and disgraced."
+  - set_country_flag = KIR_Autumn_Blaze_Unhappy
+  - set_country_flag = KIR_SSVC_1_available
+  - clr_country_flag = KIR_FS_WAR_Flag
+

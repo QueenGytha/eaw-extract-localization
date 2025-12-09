@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: ZAR_let_this_sick_world_die
+================================================================================
+Name: "...We Shall Watch Over It."
+Description: "The lands of north Zebrica are purified, and the Garden of Igennet is growing. The disease may fester beyond the borders, and if it comes to us we will await with steel and fire. Yet here, we have created an island of purity in a sea of filth."
+
+Prerequisites: (ZAR_feeding_the_creation OR ZAR_feeding_the_destruction) AND ZAR_reverbrating_across_the_world AND ZAR_all_shall_fight AND ZAR_quelling_the_ruins AND ZAR_enduring_through_all AND ZAR_out_of_the_ashes AND ZAR_the_eldest_come
+Cost: 5 days
+
+Effects:
+  - triggers: zarantia_worm.14
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_worm.14
+--------------------------------------------------------------------------------
+Title: "The Marvel"
+Description: "Towering high above the army that surrounded it, the Worm Queen swayed back and forth as it gazed out across the sea, to where other lands were. She-who-was-Umalez remembered stories and tales, books read sitting by mama's side of the great things that lay there, the magical and wonderful - now revealed to be debased and twisted like all other things.
+
+"Stand and watch, wait and tend to," she spoke, her disciples all looking up at her. "The Garden of Igennet, pure and free, grows as is tended. Tainted waves beat fruitlessly against the shores. We watch and wait, we return home, we rest." In silence, the crowds around her realised what she meant, and soon cheers erupted. The wars were over, the Worm Queen had called for it all to end. They would finally rest, after months and years of fighting it was over!
+
+As the thousands cheered, the Worm Queen, she-who-was-Umalez, wept. The last flickers of old dreams and hopes were dying inside her, and soon there would be only the Worm Queen. She barely even remembered why she didn't want to continue this great work to cleanse the land, but that last sliver held her back. She looked back at the garden behind her, the garden where the disease that had taken everything would never again be allowed to come. It was clean, it was pure, and maybe it would be enough to quell the ancient rage that drove her. She could sweep the world, end the taint wherever she found it, but the last vestiges of what she was in her were tired. The goddess prayed that the world would take her mercy, begged that this was it, for if it was not, there would be no second chance for any of what she knew of."
+
+Option A: "Please... let it be enough now. I don't want to continue..."
+  - add_ideas = ZAR_the_holy_garden
+  - add_ideas = ZAR_severed_society
+  - Grants Idea: "Severed Society"
+    Description: "This society has cut itself off, violently, from the outside world, and it survives wholly on its own."
+  - Grants Idea: "The Unbreakable Sanctity Of The Blessed Garden"
+    Description: ""
+  - triggers: zarantia_news.1
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_news.1 [triggered by zarantia_worm.14]
+--------------------------------------------------------------------------------
+Title: "Worm Cult Ravages North Zebrica"
+Description: "[This.GetNewspaperHeader]Truly insane news has come from North Zebrica, as a bizarre cult has emerged from Zarantia and conquered all of North Zebrica. The "[ZAR.GetName]" have repudiated modernity and seek a return to an ancient way of life, and worship tatzlwurms as divine entities. Refugees from what was once Colthage have reported it is a thing of nightmares, with constant pillaging, looting, and burning.
+
+The future goals of the [ZAR.GetName] are uncertain, but one thing is certain: woe to the enemies of the Worm Queen."
+
+Option A: "How is this even possible!?"
+
+Option B: "Long live the Worm Queen!"

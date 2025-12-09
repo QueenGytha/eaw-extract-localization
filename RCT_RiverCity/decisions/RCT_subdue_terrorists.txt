@@ -1,0 +1,35 @@
+================================================================================
+DECISION: RCT_subdue_terrorists
+================================================================================
+Name: "Subdue Terrorists"
+
+Grants Ideas:
+  - Grants Idea: "Middling Anti-Socialist Militias"
+  - Grants Idea: "Pathetic Anti-Socialist Militias"
+
+Cost: 50 political power
+
+Triggered Events:
+  - rivercity.1931
+  - rivercity.19311
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1931
+--------------------------------------------------------------------------------
+Title: "Nationalism Persists"
+Description: "Despite the best efforts of our security forces and propagandists, nationalist resistance groups continue to be a threat to the revolution. The vast and rugged Riverlands provide excellent staging grounds for these organisations who operate in the shadows. When we close down an illegal printing press in one place, an armoury gets raided for guns somewhere else. We seem to be making little headway in uprooting the counterrevolutionary threat. In fact, some bureaucrats in the capital are suggestion that we stop our efforts and negotiate with these groups, so that we can stop the unrest. Of course that would cause us to lose all progress we did make."
+
+Option A: "We do not negotiate with terrorists."
+  - add_political_power = -25
+  - add_stability = -0.01
+  - add_war_support = -0.01
+  - triggers: rivercity.19311
+
+Option B: "We must step in before somepony gets hurt."
+  - add_political_power = 50
+  - add_stability = 0.01
+  - add_war_support = 0.01
+  - Grants Idea: "Powerful Anti-Socialist Militias"
+  - Grants Idea: "Middling Anti-Socialist Militias"
+  - triggers: rivercity.19311
+

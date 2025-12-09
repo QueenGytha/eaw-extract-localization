@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: HLQ_unite_with_lushi
+================================================================================
+Name: "Unite With The Lushians"
+Description: "In the south, the Lushian peasants have finally risen up against their oppressors and the Whitecrest have been cast out. Yet, their situation is precarious as their backwards country would struggle to oppose any invasion. Let us offer them to join us. United, we shall stand!"
+
+Prerequisites: HLQ_internationalism
+Cost: 6 days
+
+Effects:
+  - annex_country
+  - triggers: hellquill.81
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.81
+--------------------------------------------------------------------------------
+Title: "The Volksrepublik's Offer"
+Description: "Today, we have received a delegation in Lumium from the Volksrepublik of Hellquill and among them was a native of our lands: Ludwig von Pilater. A former knight who now fights for the reds. Go figure.
+
+It's not hard to remember the time when the twin realms of the Frontier acted as the Empire's grunt east of the Heartlands' border. But now, the red flag somehow flies over their land and ponies and griffons stand united rather than killing one another and their tyrans lay dead. Though some veterans of the Frontier revolutionaries who fought with us told us that some among the Hellquillians are difficult to work with if things don't go their way.
+
+Their envoy made a surprising case. The Hellquillians have made a strong case for uniting Lushi within their republic. They have promised us a federal status, a vote and a voice at the federal table and economic aid. Of course, it would mean the loss of much of our hard-fought sovereignty and watering down our ideals of peasant self-rule. But then again, the world is a dangerous place and three countries united fight better than a single one. The decision is ours!"
+
+Option A: "We shall accept!"
+  - annex_country
+  - triggers: hellquill.82
+
+Option B: "It is not in our best interest..."
+  - triggers: hellquill.83
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.82 [triggered by hellquill.81]
+--------------------------------------------------------------------------------
+Title: "Lushi Accepts"
+Description: "Today is a great day for the Volksrepublik. After a long deliberation, Taredan and his fellow revolutionaries agreed to our proposal for unification. Now, a socialist state stands from the Evi Valley to the edges of the Firtree woods. Who could have thought that something like this could ever happen when just a few years ago, senseless slaughter took place here? And yet, the red banner flies between East and West."
+
+Option A: "Wunderbar!"
+  - add_political_power = 50
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.83 [triggered by hellquill.82]
+--------------------------------------------------------------------------------
+Title: "Lushi Declines"
+Description: "Bad news comes from Lushi. Taredan has rejected our offers of peace.
+
+While some in the party went about is if moving on was the better option, a clique of hawkish leaders led by Ernst Fischer himself quickly forced the claw of the Volkscomittee. To him, Lushi was no more a revolutionary state than Blackrock's bandits was a few years ago and posed a threat to Hellquill. His followers argued that the offer of integration had been in itself a massive concession. But now, it was clear what was supposed to happen. In the end, the council caved and the order went through. Perhaps it was indeed true that the peasant republic was a danger to Hellquill and to themselves. Still it felt somewhat wrong to go to war when the two banners are those of the revolutionary red."
+
+Option A: "War it is then!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = HLQ_commies_attack_lushi
+  - declare_war_on

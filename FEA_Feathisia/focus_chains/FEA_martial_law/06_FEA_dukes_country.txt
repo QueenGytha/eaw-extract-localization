@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: FEA_dukes_country
+================================================================================
+Name: "The Duke's Country"
+Description: "Now that the upstarts and the criminals of society have been taken care of, the Grand Duke can finally focus to doing what he loves, taking care of Feathisia and her well-meaning citizens."
+
+Prerequisites: FEA_socialist_begone AND FEA_deal_with_the_ringleaders AND FEA_butcher_the_paramilitaries
+Cost: 4 days
+
+Effects:
+  - triggers: feat.60
+
+--------------------------------------------------------------------------------
+EVENT: feat.60
+--------------------------------------------------------------------------------
+Title: "The Duke's Country"
+Description: "Feathisia is run by one single Griffon now, Grand Duke Gerlach. The noble rules with an iron claw, but somewhere his good intentions still linger. Some of his plans are brilliant and altruistic, while some are based only on paranoia. It is a confusing time for the common Feathisian, who on the one claw sees his daily life improving, but on the other claw has his freedoms taken away. Whatever the case, the Grand Duke has asserted his dominance over the country and will rule it for the foreseeable future."
+
+Option A: "Long live the Duke!"
+  - add_political_power = 100
+  - add_ideas = FEA_dukes_country_idea
+  - Grants Idea: "The Duke's Country"
+  - triggers: feat_news.5
+
+--------------------------------------------------------------------------------
+EVENT: feat_news.5 [triggered by feat.60]
+--------------------------------------------------------------------------------
+Title: "The New Feathisia"
+Description: "[This.GetNewspaperHeader]The news events from Feathisia keep piling up. Their Grand Duke was almost killed in an assassination and it appears that he has retaliated harshly. Gerlach Weijermars disbanded parliament and killed many of the griffons who protested against him, a true change in character. All sense of democracy is gone from the country, which has become an absolute monarchy ruled by fear."
+
+Option A: "Interesting."
+
+Option B: "So much for constitutionalism."

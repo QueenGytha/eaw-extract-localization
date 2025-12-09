@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: CRY_subordination
+================================================================================
+Name: "Subordination"
+Description: "The Empire's reliance on Equestria is self-evident. Our future, as much as some nationalists may deny, will be inextricably linked with our southern neighbour. As such, our relations to them has to be finalised, one way or another."
+
+Prerequisites: CRY_miamore
+Cost: 10 days
+
+Effects:
+  - Grants Idea: "Equestrian Overlord"
+    Description: "The Crystal Empire had been a state separate from Equestria in the past, and as such, most of its inhabitants have strong opinions against Equestrian dominion. They may tolerate current circumstances for now, but it is an issue that will have to be addressed sooner or later."
+  - Grants Idea: "Equestrian Overlord"
+    Description: "The Crystal Empire had been a state separate from Equestria in the past, and as such, most of its inhabitants have strong opinions against Equestrian dominion. However, with some careful political manoeuvring, most of their complaints have been addressed and resolved, one way or another."
+  - triggers: crystalemp.21
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.21
+--------------------------------------------------------------------------------
+Title: "The Status Quo Continues"
+Description: "Although Princess Cadance is not deaf to the wishes of her citizens, the issue of Crystal Empire's status has remained unresolved. The plea for freedom has remained in the mind of many Crystal Ponies since the nation's reemergence. They worry about their culture slowly withering away, and much of their industrial output being given to Equestria. Large scale protests have been occurring for days now, demanding a fair and unbiased referendum on the matter. Despite the vocal calls for change, little violence has occured, with the government taking no action or stance on the matter. Weeks turned into moons, and the ponies' fervour has diminished, as they have cynically accepted the fact that they will remain Equestria's vassal state, a step away from full annexation."
+
+Option A: "Nothing needs to change."
+
+Option B: "We should fully join Equestria."
+  - triggers: equestria.57
+
+--------------------------------------------------------------------------------
+EVENT: equestria.57 [triggered by crystalemp.21]
+--------------------------------------------------------------------------------
+Title: "Integration of the Crystal Empire"
+Description: "The Crystal Empire government wishes to be integrated as an autonomous state in Equestria."
+
+Option A: "Alright then."
+  - annex_country
+
+Option B: "We cannot do that."
+  - add_political_power = 50

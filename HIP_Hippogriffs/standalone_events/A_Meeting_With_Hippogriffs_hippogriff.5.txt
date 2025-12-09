@@ -1,0 +1,54 @@
+================================================================================
+EVENT CHAIN: hippogriff.5
+
+TRIGGERED BY:
+  [DECISION] HIP_anti_harmonic_activities_committee_cat "Anti-Harmonic Activities Committee"
+           from: HIP_decisions.txt
+  [DECISION] HIP_reach_out_to_SMILE "Reach Out to SMILE"
+           from: HIP_decisions.txt
+  [DECISION] EQS "Equestria"
+           from: HIP_decisions.txt
+
+Events in chain: hippogriff.5, hippogriff.6, hippogriff.7
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.5
+--------------------------------------------------------------------------------
+Title: "A Meeting With Hippogriffs"
+Description: "A delegation from Hippogriffia has arrived with an unusual request. Citing concerns about growing communist and fascist influence in Hippogriffia, as well as the threat of infiltration from foreign powers, they have requested to coordinate a program where their "Anti-Harmonic Activities Committee" would share intelligence and training with SMILE. Director Bon Bon is enthusiastic about this plan, saying that it is just as important to protect harmony in Hippogriffia as it is in Equestria, but Princess Twilight Sparkle has expressed some reservations. She sees some of the AHAC's actions, such as the censoring of books, as unacceptably stifling to learning and damaging to the trust between Queen Novo and her subjects. She has suggested we politely decline the AHAC's offer. Ultimately, the decision is ours."
+
+Option A: "We're more than happy to help our Hippogriff friends."
+  - triggers: hippogriff.6
+
+Option B: "We want no part in this."
+  - triggers: hippogriff.7
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.6 [triggered by hippogriff.5]
+--------------------------------------------------------------------------------
+Title: "S.M.I.L.E. Accepts Our Request"
+Description: "Good news! S.M.I.L.E. has accepted our request to share information and training, and to coordinate our efforts in guarding harmony in our kingdoms. In her letter to us, Director Bon Bon spoke of the lessons S.M.I.L.E. gleaned in the aftermath of the Changeling infiltration of 1002, discussing the many subtle ways enemy agents can use the openness of a harmonist society to infiltrate it, and suggesting a number of preliminary steps to avoid similar security breaches in Hippogriffia."
+
+Option A: "We'll defend harmony together."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.7 [triggered by hippogriff.5]
+--------------------------------------------------------------------------------
+Title: "S.M.I.L.E. Rejects Our Request"
+Description: "Much to our surprise, Equestria has rejected our request to coordinate between the AHAC and S.M.I.L.E.. The matter apparently made it to the princesses' desks, because the response is signed by Twilight Sparkle herself. In it, she expresses concern over some of the book bans the AHAC has issued, stating that: "Harmony and knowledge go claw-in-fin, and harmony requires governing with a light hoof and trusting your subjects. However good the intentions behind it, the AHAC's activities undermine that trust. Therefore, [EQS.GetLeader] has regretfully declined your request to share intelligence between S.M.I.L.E. and the Anti-Harmonic Activities Committee."
+
+This comes as a great disappointment to the AHAC, whose chairpony Violet Facade expected our friends in Equestria to enthusiastically support our fight against extremism in Hippogriffia."
+
+Option A: "The Equestrians are less trustworthy than we thought."
+  - clr_country_flag = HIP_reached_out_to_SMILE

@@ -1,0 +1,21 @@
+================================================================================
+FOCUS: KIR_empire_focus_8b
+================================================================================
+Name: "The Corporate Tithes"
+Description: "Just as we owe much of our success to the support of our loyal VasCorps, the corporations owe their newfound record profits and riches to our business-friendly policies and cooperation. The state has sacrificed much to make the corporations happy, so it is time they begin to repay the debt they owe us."
+
+Prerequisites: (KIR_empire_focus_6a OR KIR_empire_focus_6b)
+Cost: 4 days
+
+Effects:
+  - set_country_flag = KIR_corporate_tithes_flag
+  - triggers: kirin_news.26
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.26
+--------------------------------------------------------------------------------
+Title: "Corporations Express Concerns over Tithes"
+Description: "[This.GetNewspaperHeader]In light of the recent establishment of Corporate Tithes, the 12 vassal corporations of Kiria, or VasCorps as they are more commonly known, have published a joint statement across the Realm voicing their concern with the new measures that the NAKP has decided to undertake. While the VasCorps insist that they are willing to pay their fair share in the interest of economic stability in the end, they have unanimously decried the new tithes as an overreach in taxation and a smothering burden that will stifle the growth of the free market. They concluded their statement with a message directly to Chairkirin Current, reminding him that it would be in the nation's best interests to be receptive to the VasCorps opinions, and expressed their wishes that any future business decisions such as this one be first presented to the corporations for their thoughts on the matter. It would, after all, be a troublesome development if the business interests of the NAKP and the VasCorps were to no longer align."
+
+Option A: "This might be bad for business."
+  - add_political_power = -75

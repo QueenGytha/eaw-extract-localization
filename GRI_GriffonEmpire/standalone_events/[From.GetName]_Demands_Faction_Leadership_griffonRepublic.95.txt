@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: griffonRepublic.95
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: FAT_decisions.txt
+  [DECISION] FAT_demand_faction_leadership "Demand Faction Leadership"
+           from: FAT_decisions.txt
+  [DECISION] FROM FROM
+           from: FAT_decisions.txt
+
+Events in chain: griffonRepublic.95, griffonRepublic.96, griffonRepublic.97
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.95
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Demands Faction Leadership"
+Description: "An official communique from [From.Capital.GetName], signed by [From.GetLeader] himself demands that [From.GetName] becomes "the guiding force in our alliance". What is our response?"
+
+Option A: "They are more powerful..."
+  - triggers: griffonRepublic.96
+
+Option B: "They can either listen to us or leave!"
+  - triggers: griffonRepublic.97
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.96 [triggered by griffonRepublic.95]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Transfers Faction Leadership"
+Description: "Predictably, [From.GetLeader] has seen wisdom and declared [From.GetName] to be the junior partner to [Root.GetName] in our alliance."
+
+Option A: "As it should be."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.97 [triggered by griffonRepublic.95]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses to Transfer Faction Leadership"
+Description: "Outrage! [From.GetLeader] has declined us our rightful place in the alliance. We have, naturally, promptly left that "group"."
+
+Option A: "We will make our own faction! With blackjack!"

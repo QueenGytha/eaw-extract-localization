@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: ARA_the_first_election
+================================================================================
+Name: "The First Election"
+Description: "With elections legalised, various parties have formed and are now competing. Political experts are suggesting that anyone could be the winner of the elections, save for the disgraced extremists."
+
+Prerequisites: ARA_deal_with_aftermath AND ARA_deal_with_dorotheos
+Cost: 5 days
+
+Effects:
+  - set_country_flag = ARA_elections_in_progress
+  - triggers: arantiga.5
+
+--------------------------------------------------------------------------------
+EVENT: arantiga.5
+--------------------------------------------------------------------------------
+Title: "The First Election"
+Description: "The news of the election made the nation rejoice, and all sorts of movements and parties began to campaign across the country, advertising for their cause and fighting for public support.
+
+Shortly before the election was held, there were about three possible candidates that could come out as the victor in the upcoming election. The reformist PR, the currently ruling conservative SDL, or the socialist PCNA.
+
+The vote has finally been held, and the results are in."
+
+Option A: "The Partito Riformatore secures a victory!"
+  - set_country_flag = ARA_PR_wins_election
+  - clr_country_flag = ARA_elections_in_progress
+
+Option B: "The Sostenitori retain leadership!"
+  - set_country_flag = ARA_SDL_wins_election
+  - clr_country_flag = ARA_elections_in_progress
+
+Option C: "The Partito Comunista Nazionale wins!"
+  - set_country_flag = ARA_PCNA_wins_election
+  - clr_country_flag = ARA_elections_in_progress

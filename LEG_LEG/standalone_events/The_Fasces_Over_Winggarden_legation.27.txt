@@ -1,0 +1,113 @@
+================================================================================
+EVENT CHAIN: legation.27
+
+TRIGGERED BY:
+  [DECISION] WIN_influence_category "The Legation Council"
+           from: WIN_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: WIN_decisions.txt
+
+Events in chain: legation.27, legation.30, legation.31, legation.32, legation.34
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.27
+--------------------------------------------------------------------------------
+Title: "The Fasces Over Winggarden"
+Description: "In the end, it happened far quickly that Gappi would have ever expected. By the time the griffon had begun to understand the true nature of the situation bubbling beneath the surface of normalcy, it was already too late; the bullets had already started flying, and Winggarden, his dream, was burning before his eyes. The only option left for Legate Gappi was to rush to his office, losing half of his bodyguards just to get there, and try to establish contact with whatever loyal elements were in the city.
+
+Thankfully, there were many. Even better, General Gevese was fully aware of the situation and ready to act accordingly. What followed was a ten-hour-long bloodbath as Winggarden's streets run red with blood; the Colthaginian quarter was firebombed and then stormed by Wingbardian Arditi assault teams through copious amounts of grenades. The Chiropterrans proved to be a tougher nut to crack, their Legionnaires being some of the best soldiers in the whole world. Still, Gevese had learned much about them and their tactics in the previous weeks, and he was ready to thoroughly destroy their aura of invincibility. Through superior Wingbardian numbers, the Chiropterrans were pushed back into their barracks, which were promptly levelled by artillery.
+
+As the dust settled, Gilippo Gappi stood as the only surviving legate of Winggarden, left to pick up the pieces of what had been his crowing achievement. Yet, there was no time to rest; both [CTH.GetNameDef] and [BAT.GetNameDef] would be enraged as soon as the reality of the situation became apparent, while [WNG.GetLeader] as well would soon demand an explanation on what had just happened. And, of course, there was [HIP.GetNameDef] to deal with; the Hippogriffs were surely plotting already.
+
+Gappi leaned back in his chair as he glanced around at what remained of his office. For good or ill, Winggarden was under full Wingbardian control. Now, he had to salvage what he could before it was too late."
+
+Option A: "Long live Wingbardy!"
+  - add_political_power = 75
+  - add_ideas = WIN_legation_volunteer_law_4
+  - remove_ideas = WIN_advisor_1
+  - remove_ideas = WIN_advisor_2
+  - remove_ideas = WIN_advisor_3
+  - set_country_flag = WIN_WNG_takeover
+  - clr_country_flag = unlocked_tear_gas_bombardment_tactic
+  - Grants Idea: "The Legation In Flames"
+    Description: "The end of Winggarden as we know it has come. The Legation system has buckled under the weight of its own makers. There is no peace amongst the city, chaos and violence have become the order of the day, and we must try to restore order with the resources we have."
+  - Grants Idea: "Legation Volunteers"
+    Description: ""
+  - triggers: legation.30
+  - triggers: legation.31
+  - triggers: legation.32
+  - triggers: legation.34
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.30 [triggered by legation.27]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "It seems there is still some shred of justice in this world after all. The Legation City of Winggarden, created to humiliate us and extract our wealth for the benefit of Colthage, Chiropterra, and Wingbardy, is in the process of falling apart. Consumed by greed, agents of these three nations engaged in brutal political infighting and backstabbing, leading to an utter collapse of the Legation government.
+
+Calling Winggarden unstable would be an understatement. It's not clear exactly what is going on at the moment, but reports from citizens tell of a city in chaos, and of a fierce power struggle for control. The fate of the city is still firmly up in the air. In light of this, our own forces are moving in closer to monitor the situation.
+
+This could be our big chance: if things continue to deteriorate, it will be a golden opportunity for us to retake the city. For the moment though, the eyes of Colthage, Chiropterra, and Wingbardy are all upon us, and we can't act too rashly without provoking retaliation. We'll just have to wait and see how the situation develops, as well as who, if anyone, comes out on top."
+
+Option A: "That was fast."
+  - remove_ideas = WIN_economic_concessions_2
+  - remove_ideas = WIN_economic_concessions
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.31 [triggered by legation.27]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "Even though the legation city had never been particularly stable, it was at least hoped that it could provide adequate reparations for the damages incurred by the North Zebrican War. Unfortunately, events that have transpired over the past few days seem to indicate that the concession will soon fail to do even that.
+
+Reports from stationed legionnaires tell of chaos and of an utter collapse of the Legation government, mostly as a result of political infighting. If it weren't for the fact that Ocean Spray was running things for us there, the home administration could probably deny any involvement in such outright; unfortunately he was, and he had a reputation.
+
+In any case the fate of the city remains uncertain as the Hippogriffians are currently too afraid to enter the territory over concerns of international retaliation. All the government can do now is wait and see who comes out on top; there's little else that Chiropterra can do until then, save for monitoring Hippogriffia to ensure they don't try anything stupid."
+
+Option A: "Let's hope that Ocean Spray isn't put on trial."
+  - remove_ideas = WIN_legation_profits
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.32 [triggered by legation.27]
+--------------------------------------------------------------------------------
+Title: "The Legation's Collapse"
+Description: "Even though the Legation City of Winggarden was never particularly stable, we were at least hoping that it could provide us adequate reparations for the damages incurred by the North Zebrican War. Unfortunately, recent developments have upended the balance of power within the concession, meaning that the flow of profits to Colthage has been cut off completely.
+
+Reports from zebras who have been expelled from the bureaucracy tell of chaos and of an utter collapse of the Legation government, mostly as a result of political infighting. The Legate we chose to protect our interests, Azizelqart Zahummid, proved to be more inept than we had anticipated and managed to get himself sidelined. Now he returns to [Root.Capital.GetName] in disgrace.
+
+Winggarden has tumbled out of our hooves: the fate of the city remains uncertain as the Hippogriffs are currently too afraid to enter the territory over concerns of international retaliation. All we can do now is wait and see who comes out on top, while also keeping an eye on Hippogriffia to make sure they don't try anything stupid."
+
+Option A: "Let's see how they manage without us!"
+  - remove_ideas = WIN_legation_profits
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: legation.34 [triggered by legation.27]
+--------------------------------------------------------------------------------
+Title: "The Winggarden Territory"
+Description: "Gilippo Gappi—architect of the Legation City of Winggarden and current Wingbardian Legate—originally envisioned that the international zone would generate tremendous wealth for Colthage, Chiropterra, and Wingbardy, with perpetual peace being maintained by a stable balance of power. However, thanks to unexpected developments, that balance has been broken, and the future of Winggarden changed irrevocably.
+
+Tensions between our three nations have been rising within the city for weeks, increasing proportionally with Wingbardian influence, until finally they boiled over. Our volunteers engaged in fierce fighting in the streets of Winggarden with Colthaginian and Chiropterran forces yesterday. Thanks to our griffon on the scene, General Gevese, Wingbardian forces emerged victorious in these skirmishes, leaving Gappi the only Legate still in the city: Winggarden is now under full Wingbardian control.
+
+How long this state of affairs will last, though, is unclear. The collapse of the Legation has left the city in chaos, and it is doubtful that the denizens of the city will be very happy with a Wingbardian ruling over them directly. Fortunately, Gappi has a plan to salvage things. He intends to elevate an ideologically committed hippogriff to take the reins as a figurehead and win the locals over. With any luck, Winggarden will be stabilised and brought fully into the Wingbardian sphere of influence."
+
+Option A: "Perhaps some good can come of this."
+  - remove_ideas = WIN_legation_profits

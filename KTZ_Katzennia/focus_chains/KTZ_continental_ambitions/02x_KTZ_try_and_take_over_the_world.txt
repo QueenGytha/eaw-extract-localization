@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: KTZ_try_and_take_over_the_world
+================================================================================
+Name: "Try and Take Over the World"
+Description: "The kats of this planet have been chosen to disengage with every idea that will hinder their ascension, all under Kattail's wisdom. It is every Katzen's destiny to rise from their desecration at the Storm King's claws and to secure glory... every Katzen's destiny but Kattail's, perhaps."
+
+Prerequisites: KTZ_what_are_we_going_to_do_now AND KTZ_what_i_do_every_cycle
+Cost: 3 days
+
+Effects:
+  - triggers: katzen_AF.111
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.111
+--------------------------------------------------------------------------------
+Title: "To Go Further Beyond"
+Description: "All is well. With the surrender of both the mighty Arisians and the dreaded Yetis, as well as the ongoing implementation of wondrous megaprojects across Zebrica, Kattail now found himself at the head of what would soon become this world's greatest superpower.
+
+Given his knowledge of war and the vast resources now available to him, the next step was obvious. While it remained relatively secretive for now so as to not stir up the still-integrating populations too much, a series of ambitious warplans was already being drafted, aiming to sweep over the rest of Zebrica and strike at both Griffonia and Equus in order to finally secure Kattail's hold over the entirety of this world.
+
+And yet, in the midst of it all, Kattail felt... uncertain. Was this really worth it? This world was not Flusion. Yes, it was rich and populated, but it wasn't quite as rich and quite as populated as the planet he was used to.
+
+But, most importantly, while he usually enjoyed the support of several billion Katzens on Flusion, here he only had a few scant million to work with, with the rest having to be assimilated into his society which of course complicated things quite a bit.
+
+Would this world's potential be sufficient to realize his grand vision? Would he even be able to defeat the remaining two-and-a-half continents with what he had amassed thus far? Even if he had done so before, was this world truly sufficiently capable to take on the galactic and then intergalactic scenes? Or was all of this little more than a waste of his time, an illusion of victory propped up by the Kaiser's own delusions of this world's true potential?
+
+Kattail pondered for a bit. As he knew well, his arrival on this world was just a fluke, and Cycle-shifting now would return him to his beloved world of Flusion, where he could once again return to his usual strategies. Should he leave this world, which had proven to be a fine distraction from his usual schemes, he had no doubts that the Abyssinian to whom he entrusted the role of Loris von Kattensbach would do a fine job at taking over for him, so at least his departure would not cause a catastrophic collapse.
+
+But he couldn't deny this world had great potential, only waiting for a guiding hand to realize it and bring its inhabitants to galactic glory. Did he really want to commit to this unpredictable world once more, or should he cut his losses and return to his usual strategies back on Flusion?"
+
+Option A: "...this world is too good to give up. Continue onwards!"
+  - set_country_flag = KTZ_endgame_start_flag
+
+Option B: "...this isn't worth his time. Loris can take it from here."
+  - remove_ideas = KTZ_taking_too_long
+  - set_country_flag = KTZ_kaiser_left
+  - clr_country_flag = KTZ_kattail_conquest_timer_active
+  - retire_country_leader

@@ -1,0 +1,123 @@
+================================================================================
+FOCUS: FRN_cement_alliance_marriage
+================================================================================
+Name: "Cement Our Alliance With Marriage"
+Description: "While our ties to the fellow members of the Karthinian Pact are close, they could be made even closer. There is an easy way to do so, too, as our Count is still unmarried. If we arrange a political marriage with one of our allies, we can not only create a stronger bond between our monarchies, but also gain a spouse to aid our Count."
+
+Prerequisites: FRN_develop_goldenfeather AND FRN_end_personality_cult
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.57
+
+--------------------------------------------------------------------------------
+EVENT: francistria.57
+--------------------------------------------------------------------------------
+Title: "A Prospect For Marriage"
+Description: "While the Arengo held meetings less and less often, it was still an unavoidable chore for the Count. Reluctantly he participated and could not avoid doing so, as the subject matter was all about him. Unfortunately, it also made the meeting more uncomfortable to him than normally.
+
+The nobles of the council were discussing the potential marriage of Count Francis, in his presence, without asking his opinions about it. They talked about him like some trade good that needed to be sold, and weren't shy of being honest how difficult he was to sell.
+
+"Who on earth would want to let their relative marry someone so useless?" Baron Dante complained. "By the time we find somegriff wanting to marry him, the Idol of Boreas will have been rediscovered."
+"Baron, surely you above all should understand that marriages are primary political and pragmatic in nature?" Viscountess Ippolita said. "You after all married Lady Bianca to improve cooperation between your backwards Barony and her prospering Ladyship."
+Dante glanced at Bianca, then grinned. "Ah yes, it was purely for pragmatic reasons. Nothing else."
+"We should not give up before even trying," said Governor-General Vittorio. "Let us just send a letter to one of our allies and see if they're interested in improving our relations."
+"...Shouldn't we consider what the Count himself thinks of the matter?" Lady Bianca asked, looking at Francis. "This is about finding a wife for him, after all."
+"What does it matter?" Ippolita said. "After the marriage ceremony, they don't need to meet each other except for the purposes of gaining an heir."
+Francis blushed and wished he was anywhere else but here.
+Baron Dante chuckled. "Hah, your marriage with Count Francis VIII was the opposite. You met all the time but never tried to get an heir."
+Ippolita frowned angrily and clenched her claws, but Vittorio intervened quickly. "Now now, let's not get distracted. We need to decide which ally to ask about the marriage.""
+
+Option A: "King Garibald surely has a Princess to spare."
+  - triggers: francistria.58
+
+Option B: "Let's try to get Duchess Ginevra's unmarried sister."
+  - triggers: francistria.58
+
+Option C: "Baroness Margareth needs a spouse just like Francis does!"
+  - triggers: francistria.58
+
+--------------------------------------------------------------------------------
+EVENT: francistria.58 [triggered by francistria.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Proposes A Marriage"
+Description (variant 1): "We have received a letter from the noble council of [FRN.GetNameDef], the Arengo, inquiring if a marriage between one of our princesses and Count Francis IX Martlewing would be possible.
+
+Such a marriage would surely make our ties even closer, and the di Almieri dynasty has long been friendly with the Martlewings. However, it is widely known that Count Francis is a weak ruler and that real power in the nation is held by the Arengo, which also sent the letter on behalf of the Count. Therefore the marriage would provide us little benefit. Accepting it would however reassure our strong friendship with the [FRN.GetAdjective] nation."
+Description (variant 2): "We have received a letter from the noble council of [FRN.GetNameDef], the Arengo, inquiring if a marriage between Duchess Ginevra's sister, Maria di Chiazbini, and Count Francis IX Martlewing would be possible.
+
+While we've always regarded Francistria as "a friend of our friend" and never had particularly close relations with them, but this could be an opportunity to address that. However, it is widely known that Count Francis is a weak ruler and that real power in the nation is held by the Arengo, which also sent the letter on behalf of the Count. Therefore the marriage would provide us little benefit. If we do accept, it would be as a token of friendship with the [FRN.GetAdjective] nation, instead of any short-term practical benefit."
+Description (variant 3): "We have received a letter from the noble council of [FRN.GetNameDef], the Arengo, inquiring if a marriage between our Baroness, Margareth Featherin, and Count Francis IX Martlewing would be possible.
+
+Our relations with the Francistrians were never particularly good and we were enemies in the past, though these days we are both members of the Karthinian Pact. Perhaps it is time we make amends with them? Not only that, but our Baroness is still unmarried and has no children. However, it is widely known that Count Francis is a weak ruler and that real power in the nation is held by the Arengo, which also sent the letter on behalf of the Count. Therefore the marriage would provide us little benefit. Are we desperate enough to accept the [FRN.GetAdjective] proposal?"
+
+Option A: "For the sake of amity between our nations, we accept."
+  - add_political_power = 25
+  - add_ideas = FRN_marriage
+  - Grants Idea: "Marriage With Count Francis IX"
+    Description: "Marriage ties have been formed with Francistria. Count Francis' spouse comes from our nation, bringing us closer together."
+  - triggers: francistria.59
+
+Option B: "We'd rather have someone without stutter, thank you."
+  - set_country_flag = FRN_WNG_rejected_marriage
+  - set_country_flag = FRN_TAL_rejected_marriage
+  - set_country_flag = FRN_ARA_rejected_marriage
+  - triggers: francistria.60
+
+--------------------------------------------------------------------------------
+EVENT: francistria.59 [triggered by francistria.58]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Our Proposal!"
+Description (variant 1): "A response to the letter that was sent to [From.GetNameDef] arrived, bringing with it good news: The Wingbardians agreed to arrange a marriage and King Garibald gave his blessings, allowing his youngest daughter, Princess Olivia, to marry Count Francis.
+
+The wedding was swiftly arranged and only a week later everything was ready. The streets of [FRN.Capital.GetName] were decorated with flowers and commoners flocked in the streets, excited to see the Wingbardian Princess. A heavily guarded procession escorted her to the Temple of Eyr, where the Count was anxiously waiting for her. The Princess was wearing the finest wedding gown money could buy, decorated with gold and diamonds, while Francis wore a humble suit. Griffons admired her beauty and murmured how lucky Francis was, while the Count himself tried his best to stay calm.
+
+The pair stood in front of the altar, and Prelate Pietra performed the necessary rituals. Then Francis and Olivia had to recite their marriage vows. While the Princess had an easy time, Francis kept stuttering and only succeeded on the sixth attempt, blushing as the audience stared at him. The couple placed golden rings on each other's claws and lastly the Prelate said "You may peck the bride."
+
+The audience clapped as the two hesitantly and awkwardly embraced one another. Then the two signed an official contract of marriage and were escorted outside by the knights, where commoners threw seeds at them and cheered. While the Princess did her best to appear happy, Francis could see in her eyes how she despised him."
+Description (variant 2): "A response to the letter that was sent to [From.GetNameDef] arrived, bringing with it good news: The Talousians agreed to arrange a marriage and Duchess Ginevra gave her blessings, allowing her sister, Maria di Chiazbini, to marry Count Francis.
+
+The wedding was swiftly arranged and only a week later everything was ready. The streets of [FRN.Capital.GetName] were decorated with flowers and commoners flocked in the streets, excited to see the Count's future wife. A guarded procession escorted her to the Temple of Eyr, where the Count was anxiously waiting for her. Surprisingly, Maria wasn't wearing anything special, but a fairly mundane black dress, which wasn't too different from Francis' humble suit. Griffons murmured about her but went silent as she glared at them, while the Count himself tried his best to stay calm.
+
+The pair stood in front of the altar, and Prelate Pietra performed the necessary rituals. Then Francis and Maria had to recite their marriage vows. At first Francis stuttered greatly, but Maria angrily demanded him to do it properly, so Francis slowly but surely succeeded on the third try. The couple placed golden rings on each other's claws and lastly the Prelate said "You may peck the bride."
+
+The audience clapped as Maria forcefully seized Francis and pecked him. Then the two signed an official contract of marriage and were escorted outside by the knights, where commoners threw seeds at them and cheered. Francis seemed flustered and even fearful of his wife, while Maria seemed to regard him as her servant."
+Description (variant 3): "A response to the letter that was sent to [From.GetNameDef] arrived, bringing with it good news: The Arantigans agreed to arrange a marriage and Baroness Margareth accepted the proposal to marry Count Francis.
+
+The wedding was swiftly arranged and only a week later everything was ready. The streets of [FRN.Capital.GetName] were decorated with flowers and commoners flocked in the streets, excited to see the Arantigan Baroness. A procession guarded by elite Arantigan soldiers escorted her to the Temple of Eyr, where the Count was anxiously waiting for her. The Baroness was wearing the traditional Arantigan wedding gown, which looked strange to [FRN.GetAdjective] eyes. Meanwhile Francis wore a generic, humble suit. Griffons murmured about her age and how she seemed too old, but were sure to remain silent when the Baroness herself was close. In the mean time the Count himself tried his best to stay calm.
+
+The pair stood in front of the altar, and Prelate Pietra performed the necessary rituals. Then Francis and Margareth had to recite their marriage vows. Margareth spoke her lines with clarity and precision, as if it was a military vow. Francis on the other claw kept stuttering, so the Baroness spoke his lines on his behalf. The couple placed golden rings on each other's claws and lastly the Prelate said "You may peck the bride."
+
+While Francis hesitated, Margareth firmly embraced him with little emotion. Then the two signed an official contract of marriage and were escorted outside by the knights, where commoners threw seeds at them and cheered. The Baroness' face was stern and serious as Francis sighed unhappily."
+
+Option A: "For the sake of amity between our nations, we accept."
+  - add_political_power = 75
+  - add_ideas = FRN_WNG_marriage
+  - add_ideas = FRN_TAL_marriage
+  - add_ideas = FRN_ARA_marriage
+  - Grants Idea: "Marriage With Baroness Margareth Featherin"
+    Description: "Marriage ties have been formed with Arantiga. Count Francis has married Baroness Margareth, bringing the two nations closer together."
+  - Grants Idea: "Maria di Chiazbini of Talouse"
+    Description: "Marriage ties have been formed with Talouse. Count Francis has married Lady Maria, bringing the two nations closer together."
+  - Grants Idea: "Princess Olivia di Almieri of Wingbardy"
+    Description: "Marriage ties have been formed with Wingbardy. Count Francis has married Princess Olivia, bringing the two nations closer together."
+
+--------------------------------------------------------------------------------
+EVENT: francistria.60 [triggered by francistria.59]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Proposal"
+Description: "After several days, an official reply to the letter arrived. Unfortunately, its content could be described as a polite way of saying "No". It seems [From.GetNameDef] has no interest in arranging a marriage at the present, though their mind might change in the future.
+
+The Arengo met again and discussed who to send a letter to next, or if the entire marriage project should be abandoned entirely. Of course, the opinion of the Count himself was ignored."
+
+Option A: "Perhaps we should ask Duchess Ginevra?"
+  - triggers: francistria.58
+
+Option B: "The di Almieri have always been our closest friends!"
+  - triggers: francistria.58
+
+Option C: "Hopefully Baroness Margareth is as desperate as we are..."
+  - triggers: francistria.58
+
+Option D: "Forget about it. Count Francis remains unmarried for now."
+  - add_political_power = -50

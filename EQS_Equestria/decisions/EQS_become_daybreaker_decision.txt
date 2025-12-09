@@ -1,0 +1,105 @@
+================================================================================
+DECISION: EQS_become_daybreaker_decision
+================================================================================
+Name: "[Root.BecomeDaybreakerScriptedLoc]"
+Description: "Princess Celestia is [Root.GetCelestiasSanity].
+The ponies and the military [Root.GetCelestiasPopularSupport]."
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - equestria.154
+  - bat.216
+  - equestria.157
+  - solarempire.2
+  - solarempire.1
+
+--------------------------------------------------------------------------------
+EVENT: equestria.154
+--------------------------------------------------------------------------------
+Title: "Supernova"
+Description (variant 1): "The enemy is on the horizon, relentlessly pushing towards complete and utter destruction of Harmony and Equestria. I had been too complacent, too weak to protect my ponies. But now, I see the error of my ways. I will stop at nothing until the enemies of Harmony are ashes and dust. I shall become what I was always destined to be!"
+Description (variant 2): "Surrounded by enemies, both internal and external, Harmony is in danger. My ponies need to be protected from them, even if they don't yet see the danger. I had been too complacent, too weak - but now, I see the error of my ways. I will stop at nothing until the enemies of Harmony are ashes and dust. I shall become what I was always destined to be!"
+
+Option A: "Harmony through Order. Peace through Strength."
+  - start_civil_war
+  - triggers: bat.216
+
+Option B: "Wait, what am I doing? Those aren't my thoughts, I am not like this!"
+  - add_political_power = -300
+  - add_political_power = -300
+  - remove_ideas = eqs_war_law_extreme
+  - remove_ideas = eqs_war_admin_extreme
+  - remove_ideas = eqs_media_control
+  - remove_ideas = eqs_order_idea
+  - triggers: equestria.157
+
+Option C: "They will know the power of the Sun!"
+  - set_country_flag = EQC_dont_break_free_from_SOL
+  - triggers: solarempire.2
+  - triggers: bat.216
+
+Option D: "Wait, what am I doing? Those aren't my thoughts, I am not like this!"
+  - add_political_power = -300
+  - add_political_power = -300
+  - remove_ideas = eqs_war_law_extreme
+  - remove_ideas = eqs_war_admin_extreme
+  - remove_ideas = eqs_media_control
+  - remove_ideas = eqs_order_idea
+  - triggers: equestria.157
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.216 [triggered by bat.216]
+--------------------------------------------------------------------------------
+Title: "The Blinding Dawn"
+Description: "Ominious news has reached our administration today. While we have known for a millennium that Nightmare Moon and Princess Luna were two sides of the same coin, many have secretly suspected that the same type of "alter ego" existed within Princess Celestia.\n\nOur suspicions were turned into reality today as telegrams confirmed that the once-pacifistic princess has transformed into a monstrous demon of fire and flames. She has promised a painful demise to all who oppose her, and she has already made good on that promise by literally burning several of her sister's followers to death shortly after proclaiming the formation of her new "Solar Empire."\n\nUnfortunately, this news was too big to censor. In the span of a few hours, it had already reached the furthest corners of Chiropterra. In the past our faith and resolve was always unshakable, though now our citizens are more terrified than we thought possible. [ROOT.GetLeader] has made several proclamations to try and calm the populace, but the damage was already done.\n\nOne thing is for certain: We must be ready. If this "Daybreaker" solidifies her control over Equus, then she will most certainly come for us next."
+
+Option A: "Our secret fears made manifest..."
+  - add_stability = -0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.157 [triggered by equestria.154]
+--------------------------------------------------------------------------------
+Title: "Supernova"
+Description: "No. This IS me now. This is what I have become. I am the ruler of Equestria, I am the Sun incarnate, I am a God amongst mortals who are weak and unfit to rule! I am Daybreaker!"
+
+Option A: "§YSol Invicta!§W"
+  - start_civil_war
+  - triggers: bat.216
+
+Option B: "§YSol Invicta!§W"
+  - set_country_flag = EQC_dont_break_free_from_SOL
+  - triggers: solarempire.2
+  - triggers: bat.216
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.2 [triggered by equestria.154]
+--------------------------------------------------------------------------------
+Title: "The Dawn Cometh"
+Description: "The world is on fire, and our great land is the cause! As the inferno grows ever hotter our imperious leader Empress Daybreaker has descended from on high to guide these flames properly. All shall know her personal wrath and tremble for she is their annihilation given form!"
+
+Option A: "All shall bow before the Sol Invicta!"
+  - clr_country_flag = remove_db_70_days
+  - clr_country_flag = remove_db_70_days
+  - triggers: solarempire.1
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.1 [triggered by solarempire.1]
+--------------------------------------------------------------------------------
+Title: "The Sun Shines High"
+Description (variant 1): "After an extensive tour of duty Empress Daybreaker has declared the front stable enough for her to return to the capital to continue the hard work of reorganising the nation and its new territory. As her airship passed over the land many subjects both old and new rushed out to wave hello to their beloved monarch. One mare doing just that had this to say on recent events, 'I'm just happy that the Empress is going to be taking a more personal touch in the government now. With her guiding light I know nothing can go wrong.' Other subjects had similar sentiments."
+Description (variant 2): "With peace reigning again, Empress Daybreaker has decided to return to the capital to continue the hard work of reorganising the nation and its new territory. As her airship passed over the land many subjects both old and new rushed out to wave hello to their beloved monarch. One mare doing just that had this to say on recent events, 'I'm just happy that the Empress is going to be taking a more personal touch in the government now. With her guiding light I know nothing can go wrong.' Other subjects had similar sentiments."
+
+Option A: "It's time for a working vacation."
+

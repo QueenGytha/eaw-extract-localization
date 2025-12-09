@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: WIT_barrad_ultimatum
+================================================================================
+Name: "The Barrad Ultimatum"
+Description: ""Ambrosius is a name I was not familiar with until recently. His story, however, invokes a great sense of kinship. He too wished to adjust the social order, but his mistake was thinking he could achieve success without forcing a change. In some other time, he could have been the king... But those are just daydreams. Ambrosius and his gang of four magocrats now face no choice but to submit.""
+
+Prerequisites: WIT_renegotiate_relations
+Cost: 7 days
+
+Effects:
+  - create_wargoal
+  - triggers: wittenland.80
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.80
+--------------------------------------------------------------------------------
+Title: "Wittenland Presents Ultimatum"
+Description: "Queen Honoria of Wittenland has sent us an ultimatum, demanding us to bend the knee in servitude to their rightful monarch. Indeed, there was a time when Ambrosius was but a humble subject of Wittenland, but that was long ago. Not only does she want us to recognize them as their overlords, she says we must share all our magical discoveries so that "more competent and sane ponies can utilize them".
+
+She has given us a limited amount of time to respond to this ultimatum. If we do not answer, or outright refuse it, it is likely Wittenland will use this as a casus belli to declare war. Honoria has us backed into a corner - but we may yet defeat her with our superior magical powers."
+
+Option A: "Perhaps cooperation is the best choice."
+  - add_political_power = -100
+  - triggers: wittenland.81
+
+Option B: "Let us see whose magic is stronger!"
+  - triggers: wittenland.82
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.81 [triggered by wittenland.80]
+--------------------------------------------------------------------------------
+Title: "Barrad Bends The Knee"
+Description: "The magocrats of Barrad have wisely accepted our demand to recognize Queen Honoria as their rightful ruler, meaning Barrad is now a vassal state. Not only that, but they have agreed to share their morally questionable yet undoubtedly beneficial magical discoveries with us, allowing us to utilize them for our own purposes. Not only has Barrad been reclaimed, but we now have a powerful ally. If they get any ideas about breaking free again, Queen Honoria will make sure they'll regret it."
+
+Option A: "The best possible outcome."
+  - add_political_power = 50
+  - add_ideas = NIM_BAR_cooperation
+  - Grants Idea: "Cooperation with Barrad"
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.82 [triggered by wittenland.81]
+--------------------------------------------------------------------------------
+Title: "Barrad Rejects Ultimatum"
+Description: "The magocrats of Barrad have foolishly refused our demand to recognize Queen Honoria as their rightful ruler. It seems they have overestimated their own strength, thinking their magic will somehow save them. Queen Honoria is eager to prove how wrong they are and has ordered the army to mobilize. This will be like another magic duel, except on a far grander scale. In the end, there is no doubt Wittenland will stand victorious."
+
+Option A: "Let's teach these eggheads a lesson!"
+  - add_political_power = -10
+  - create_wargoal

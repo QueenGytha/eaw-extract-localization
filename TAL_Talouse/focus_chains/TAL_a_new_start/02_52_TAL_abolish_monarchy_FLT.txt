@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: TAL_abolish_monarchy_FLT
+================================================================================
+Name: "Abolish the Monarchy"
+Description: "The Talousian monarchy is the most embarrassing remnant of feudalism that has yet to be purged from our society. It has long been evident that appointing a head of state using the hereditary principle is undemocratic, unfair, and elitist. The age of royalty is well and truly over, and the age of the workers has finally begun!"
+
+Prerequisites: TAL_get_rid_of_other_parties AND TAL_dispose_coal_clause_FLT
+Cost: 5 days
+
+Effects:
+  - add_stability = -0.1
+  - triggers: talouse.50
+
+--------------------------------------------------------------------------------
+EVENT: talouse.50
+--------------------------------------------------------------------------------
+Title: "Confiscate the Crown!"
+Description: "During the campaign of 1007, Talnara criticised the Talousian monarchy as anachronistic and outdated; something Talouse had long since outgrown but that was still holding society back. Most provocatively, he called for its complete abolition, saying that an undemocratic, hereditary monarchy was incompatible with a classless society. Now the FLT has emerged triumphant, it finally has the power to deal with the issue definitively.
+
+The formal abolition of the monarchy took place this morning without much fanfare, carried out by FLT officials in a closed-door session. Afterwards, soldiers were dispatched to occupy the Royal Palace and evict Duchess Ginevra from the residence. Facing no resistance from the Royal Guard, their mission proceeded without incident and all of the mansion's wealth and treasures were confiscated. Supporters of the FLT hailed the operation and celebrated her removal as ushering in an "age of equality" for the nation.
+
+The revocation of the Duchess's titles and privileges marks the downfall of a centuries-old dynasty. An ignominious conclusion for such a storied bloodline, but in the end few griffons were willing to rise in her defence. Ginevra's future plans are not known for certain, although she is rumoured to be contemplating fleeing the country."
+
+Option A: "Good riddance."
+  - remove_ideas = TAL_duchess_ginerva
+  - set_country_flag = have_regular_puppets

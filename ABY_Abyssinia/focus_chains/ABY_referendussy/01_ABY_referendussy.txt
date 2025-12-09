@@ -1,0 +1,241 @@
+================================================================================
+FOCUS: ABY_referendussy
+================================================================================
+Name: "The [GetYear] Constitutional Referendum"
+Description: "To ensure lasting political stability, an agreement has been made with monarchist forces that a popular referendum will be held, allowing the Abyssinian people to decide which form of government they prefer. Every citizen will be allowed to vote regardless of wealth, status or race. While holding a vote in a war-torn country will be difficult, a deal is a deal."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_stability = 0.15
+  - clr_country_flag = ABY_conscripts_raised
+  - triggers: abyssinia.186
+  - triggers: abyssinia.203
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.186
+--------------------------------------------------------------------------------
+Title: "Voting For Abyssinia's Future"
+Description: ""What are you going to vote for, Enkara?" a cat asked from a donkey standing behind him. The two were standing in line at a voting booth, waiting for their turn to cast their votes. The building they were in had an artillery shell-sized hole on its wall that was being actively - and loudly - repaired by a group of workers.
+"Tamrat, I can barely hear you in this infernal noise!" the donkey replied with frustration. "But if you asked what my vote is, too bad. I'm not telling."
+"Oh come on, I'll tell you mine," Tamrat Pawit said with a smirk. "I'm voting for the republic, of course! That's why I joined this revolution in the first place."
+"Yeah, what IS that donkey voting for?" a cat behind them asked. Suddenly a lot of the other people waiting in line became curious as well.
+Enkara the donkey scowled. "Hey, I didn't fight for Sennacherib! Stop staring at me like that. I'm a high ranking officer in the army of the Republic!"
+"So you're voting for the republic, right?" Tamrat asked with an even bigger smirk.
+"My vote is none of your business! The ballots are meant to be secret, anyways."
+"I say screw the republic!" a lanky old cat, barely standing on one leg and leaning on a stick, grumbled. "They've caused nothing but chaos. We need the monarchy back to restore peace and order!"
+Enkara glared at him. "Watch your tongue, many brave fighters gave their lives to topple it!"
+"So you ARE voting for the republic too!" Tamrat said and chuckled.
+"Well, I lost a leg to restore it!" the cat with a missing leg responded and raised a clenched paw in the air. "Long live the monarchy!"
+Tamrat, still smiling, gave up his spot on the line to step in between Enkara and the cat veteran. "Now calm down you two. The referendum is being held to solve this dispute. Let's all just cast our votes and see the results, shall we, friends?""
+
+Option A: "The REPUBLIC gets a majority of the votes!"
+  - triggers: abyssinia.187
+  - triggers: abyssinia.201
+  - triggers: abyssinia.193
+
+Option B: "The MONARCHY gets a majority of the votes!"
+  - triggers: abyssinia.189
+  - triggers: abyssinia.190
+  - triggers: abyssinia.191
+  - triggers: abyssinia.192
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.187 [triggered by abyssinia.186]
+--------------------------------------------------------------------------------
+Title: "The First Citizen"
+Description: "Hundreds of cats crowded inside a soup kitchen as meat stew was being distributed free of charge. Sharp Spear looked at the sight with a smile on her lips.
+Fahd Al-Kasaar stood besides her. "I don't know much about politics, but I feel like this is going to make them vote for you in the upcoming elections."
+Sharp's smile was swiftly replaced by a frown. "I'm not doing this to get votes, Fahd. You know that. I'm doing this to try and fix the mess I've caused."
+Now it was Fahd's turn to smile. "I know. I'm teasing you. Besides, pretty sure most of them were going to vote for you anyways. It's not like there's any other good options. I'm surprised the Patriot isn't running for the position of the First Citizen."
+"It's concerning. Not the Patriot, I mean. But especially the poor are starting to see me as a larger-than-life figure. I've had two military victories in a short span of time, and they still believe my promises. They're starting to forget I'm just some mare."
+"That should make your power grab smoother," Fahd said in a teasing tone.
+"Oh shut it," Sharp said without actually sounding offended. "The constitutional amendment to create the position of First Citizen combines the head of state and head of government into one, yes, but I'm fine with anycreature else having that position. I simply got tired of all the bickering in the transitional government."
+Fahd shrugged. "Guess you'll be stuck here dealing with the bickering of the parliament instead, once they're elected. Don't you miss home?"
+She sighed. "This is my home now. I'll just... have to get used to all this.""
+
+Option A: "She is merely first among equals."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.201 [triggered by abyssinia.187]
+--------------------------------------------------------------------------------
+Title: "Falling Apart At The Seams"
+Description: "The atmosphere in the conference room was tense as Sharp Spear tried to maintain her composure in front of her "allies".
+"We won the referendum," the oldest cat in the room said with a creaky yet determined voice. "The Abyssinian Patriotic Front must accept defeat. I say we deny them any position in parliament."
+"The entire treaty with them was a betrayal of the revolution!" a cat in glasses said. "Tear apart that worthless piece of paper. The APF only continues exist because we allow it to exist. Let us excise this capitalist-feudalist tumour from the Abyssinian body!"
+"We are not violating the treaty we signed," Sharp said calmly yet sternly.
+"The one YOU signed!" the cat in glasses exclaimed and pointed an accusatory claw.
+The pony's calmness rapidly disintegrated and she placed her hooves on the table. "You think enough Abyssinians haven't died? You have more mass graves to fill? The treaty was meant to guarantee peace and stability. I would unite with anyone to do right and with no one to do wrong!"
+Before the communist cat could retort, the republican cat spoke. "She has a point. Let us not take things too far, then. But nevertheless, I believe we should keep them at arm's length, even if they manage to win the elections somehow. The Patriot cannot be trusted. We need to avoid any cooperation with them."
+"...Is that a demand?" Sharp asked.
+"Sounds too harsh," he replied. "More of a... request. But if you cannot fulfill our humble request, accept this offer of compromise, then I do not see how the United Republican Front can remain united."
+With a heavy sigh, Sharp said:"
+
+Option A: ""Then it will be divided.""
+  - add_political_power = -25
+  - add_stability = -0.05
+  - set_country_flag = ABY_urf_split
+
+Option B: ""I accept this request.""
+  - set_country_flag = ABY_block_cooperation_with_apf
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.193 [triggered by abyssinia.201]
+--------------------------------------------------------------------------------
+Title: "A New Threat"
+Description: ""I assure you, these cats have nothing to do with your movement," the cat in desert robes explained to Sharp Spear.
+She rubbed her forehead with her hoof and groaned. "I guess I'll have to take your word for it... you've had no defectors from the Patriotic Front?"
+Reluctantly, the cat nodded. "A few, after the referendum results were made public. But officially they have formed no breakaway faction. This resistance movement has no association with us whatsoever, I swear on Baast."
+"I believe you, I believe you," she replied with exasperation. "I have my own suspicions on who to blame. I've tried to get constant flow of intel on the whereabouts of Catrina Tabby. She fled the country during the initial revolution, but returned some moons ago. Recently, I've completely lost track of her."
+"You believe she has formed an underground rebel organization with the goal of restoring the monarchy?"
+The mare shrugged. "It's all I can think of, because I believe you to speak the truth."
+"The Patriotic Front does not recognize the legitimacy of the Catwe dynasty. I shall inform the Patriot. He will aid your forces. Together, we can find Catrina and put an end to her plans."
+Sharp forced a polite smile. "I'd appreciate it. My soldiers stretched thin as they are.""
+
+Option A: "An enemy of my enemy is my friend."
+  - add_ideas = ABY_monarchist_resistance
+  - Grants Idea: "Reactionary Resistance"
+    Description: "A mysterious rebel movement has been conducting raids on government forces. Sharp Spear believes they are led by none other than Catrina of the Catwe dynasty."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.189 [triggered by abyssinia.193]
+--------------------------------------------------------------------------------
+Title: "The Return of the King..?"
+Description: ""I was... quite prepared for this meeting to be awkward, you know" Sharp Spear said with a chuckle, trying to ease the tense atmosphere.
+Gomez, who was morosely slouched on the opposite end of the table, said nothing and stared down blankly.
+"So um, please don't make it even more awkward..."
+There was some movement in his face, finally. Unfortunately, it was a rather passive-aggressive expression: a smile with sharp fangs visible. "You know, I should've been thankful for your little 'revolution'. For several reasons, in fact. First, I got to experience a civilian life free of obligations. Still was rather stressful, though. Second, I got to see someone else be an even worse ruler than I was, leaving Abyssinia in an even worse state."
+Sharp winced and lowered her ears. "Y-yes, I know... you're welcome, I guess." She took a deep breath and her ears straightened. "But I have no intention of giving up. Now, the people have decided they want the monarchy back, and I believe both of us want to respect their wishes."
+For a moment, Gomez just stared at her intensely. "You know, I like your determination. It is something I lacked. You've ended up in a hole deeper than the one I was in, yet you're still trying to climb out of it..."
+"So, you agree to become the King again?"
+He chuckled dryly. "You're getting impatient." Then he shrugged. "Sure, from what I've read you just want me to be a powerless figurehead. With no power comes no responsibility, which sounds fine to me."
+Sharp relaxed, as if a great weight had just been thrown off her shoulders. "Thank you."
+"...One more thing," Gomez said, rubbing his paws nervously. "You're the new 'chief minister', right? So will you make sure I get enough government funds for my... personal needs?"
+She glared at him. "Yes, you'll get money for your opium addiction, don't worry. Your former wife informed me in advance about it.""
+
+Option A: "Are we sure this king will live long?"
+  - add_political_power = 25
+  - add_ideas = ABY_monsoc_gomez
+  - Grants Idea: "King Gomez Mawkonnen"
+    Description: "Somehow, Gomez returned. He had already accepted being overthrown and was embracing his civilian life abroad when duty called him back home. Now, he is the ceremonial head of state of the nation, left with little to no actual power. But his people want him on the throne, so on the throne he shall sit."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.190 [triggered by abyssinia.189]
+--------------------------------------------------------------------------------
+Title: "The New Queen"
+Description: "Morticia Addisu took the crown that was offered to her and placed it on her head without any fanfare. "So, I'm officially the queen regnant now?"
+Sharp Spear nodded as the cats participating in the coronation ceremony began to disperse. "Correct."
+"Though I read that constitution of yours. You really just wanted me back to act as a ceremonial figurehead without any actual power?"
+The purple pony shrugged. "Hey, the Patriotic Front wanted you back, not me. My original plans involved no monarchs."
+Morticia narrowed her yellow eyes. "I see. Would you be willing to change your mind?"
+Sharp appeared offended by the question. "What do you mean?"
+"I know you've practically made yourself head of government by getting elected as the 'chief minister'. You probably have the power to amend the constitution a little and give me some more responsibility, no?"
+"I, uh, technically, yes, but-"
+"Then do it, or get Catrina on the throne instead," Morticia demanded. "I want to help the Abyssinian people too. It's not just you."
+Groaning, Sharp replied: "Ugh, fine. But the future parliament won't like this..."
+"I trust you'll be able to convince them. You wouldn't want a scandalous abdication to deal with, do you?"
+Now it was the mare's turn to narrow her blue eyes. "No. There's a lot of things I don't want. But I'll concede this time, because I trust you. Don't make me regret this."
+Morticia smiled. "I won't. Worry not, little pony.""
+
+Option A: "Long live the Queen!"
+  - add_ideas = ABY_monsoc_morticia
+  - Grants Idea: "Queen Morticia Addisu"
+    Description: "Though her claim to the throne is disputed, Morticia Addisu still belongs to the House of Clawomon and has expressed sympathy for the revolution. However, she also intends to take a more active role in government than merely being a figurehead. While most of the time, she simply runs charities, sometimes she does like to interfere with decisions made by Sharp Spear or the parliament."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.191 [triggered by abyssinia.190]
+--------------------------------------------------------------------------------
+Title: "The Empress of the Abyssinians"
+Description: ""I want this to be quick, and done with minimal fanfare," Sharp Spear explained to a feline attendant. "Understood?"
+The cat nodded, bowed and left the room.
+"You know," Fahd Al-Kasaar said, standing besides her, "You could've just refused the title after getting elected."
+"And let Catrina take the throne? I'd rather die," she replied and headed towards the throne room in the former royal palace with long and loud hoofsteps.
+Fahd followed behind her. "Surely you could've just gotten a puppet king or queen instead? Some harmless Clawomon, a relative of the late Gomez and Morticia."
+"I know you don't want me to do this, because I am not happy with it. But it's not about my happiness. I have to do it. Catrina is by far the most legitimate claimant to the title of Queen, so I had to get rid of it and create a new elective monarchy."
+Fahd sighed. "As you say, Empress."
+Sharp stopped sharply and turned to glare at him. "Please don't call me that. Not even teasingly."
+The stallion stared at her in surprise and lowered his head. "Sorry, Sharp. I didn't mean to offend you, but don't you think the new title is a bit... much?"
+"Got any better ideas? I can't even pronounce half the Abyssinian titles. I'm hoping it makes the citizens think of Imperators of the Karthinian Republic instead of Griffonian Kaisers. Besides, the transitional government approved it."
+"You could've picked a title you're comfortable with..."
+Sharp exhaled out of exasperation and rubbed her forehead with her hoof. "I know, Fahd. Thanks for caring about me, really. But let's not have this conversation right now. I have a stupid coronation ceremony to attend."
+He nodded meekly, then embraced her."
+
+Option A: "She embraced him back."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.192 [triggered by abyssinia.191]
+--------------------------------------------------------------------------------
+Title: "Dissolution of the United Republican Front"
+Description: "The atmosphere in the conference room was tense as Sharp Spear tried to maintain her composure in front of her "allies".
+"We will continue to advocate for a republican form of government," the oldest cat in the room said with a creaky yet determined voice. "It is entirely possible the Patriotic Front manipulated the referendum to get a favourable result."
+"The entire treaty with them was a betrayal of the revolution!" a cat in glasses said. "A return to capitalist-feudalism robber baronies! Mockery of everything Caramel Marks stood for!"
+"Actually," Sharp said with a forced and almost mocking smile, "Caramel Marks initially advocated for reform within the Equestrian monarchy, rather than overthrowing it entirely."
+That seemed to only offend the cats more. The elderly republican shook his head. "The United Republican Front has lost its purpose if its leading figure tolerates monarchy now. As such, I have proposed that the Popular League and the Abyssinian Socialist Party split from the URF."
+"We agree with this proposal," the cat in glasses said, and the other cats in the room nodded.
+The lone pony sighed wearily. "I was expecting this. So be it, then. I will formally dissolve the United Republican Front. However, I have plans to form my own political organization, the Revolutionary Liberation Movement."
+"There can be no true liberation under a monarchy!" one of the cats shouted angrily.
+Still smiling, Sharp narrowed her eyes, and said:"
+
+Option A: ""We shall see about that.""
+  - add_political_power = -25
+  - add_stability = -0.05
+  - set_country_flag = ABY_urf_split
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.203
+--------------------------------------------------------------------------------
+Title: "Why Socialism?"
+Description: "Fahd and Sharp were lying down, legs folded underneath them as they were quietly reading books. While Sharp's eyes darted quickly, Fahd's eyes moved slower as he tried to decipher the mystical symbols commonly known as letters. After a short time, he let out a tired sigh. "Reading's exhausting. Can I stop for a little?"
+Sharp smiled at him warmly. "Of course." She glanced at his opened book while he stood up to get some coffee. "You've made good progress today. Three pages in an hour! The more you read, the less tiring it will get."
+"I hope you're right," Fahd said, then poured a cup of coffee with his mouth.
+Sharp, too, took a break, placing her bookmark on the opened pages and closing the book. "For me, it's not tiring at all. Relaxing, in fact. It's nice to take a break from all the politicking."
+Fahd returned, holding a tray with a steaming hot cup of coffee and a mug of honey wine with his hoof. As he offered Sharp the mug, he noticed the title of the book she had been reading, though it took him effort to read it. "'Capital. The Political Economy of Equestria'... hm, wasn't that written by that one pony? Curl Mark or whatever?"
+Sharp nodded while drinking her wine. "Yeah, the Abyssinian communists can't stop talking about her."
+"Hm, I see..." Fahd lied back down and took a sip from his cup. "You know, Sharp, what's the appeal of this whole 'socialism' thing anyways? I thought you would've been happy just ending slavery in Abyssinia and being done with it."
+"Well, I wanted to ensure the permanent eradication of any forms of slavery in Abyssinia, and I soon realized that required figuring out why slavery existed and how I could prevent it entirely. Not long before I met you, I got in touch with the republican and socialist rebels. I learned a lot from both of them. They opposed monarchy, feudalism and slavery and saw them as intertwined. All three are built on exploitation of the unfree peasants and slaves. The answer is empowering the masses by giving them control over politics and economics, displacing the entrenched elite."
+"Aah, um, right. But... I heard socialism was slavery, everything is public property and that in Stalliongrad nohor- I mean nopony owns their clothes or even toothbrushes?"
+Sharp frowned. "What..? That's nonsense, though Stalliongrad has its fair share of problems. I don't intend to be a glorified bandit or enforce my ideals on anyone. But... slaves were property, I was property. And I sure as Tartarus don't want anyone to be treated like property ever again!" She stood up and started holding a speech. "It makes no difference if the owner is a feudal lord, a businessperson or the state government. Every creature deserves freedom to live without work if they so desire, and to fully control their own destiny. I am a warrior for not just socialism, but liberty as well in equal measure! Others may sacrifice democracy for the sake of socialism, or vice versa, but I do my best to avoid such a fate."
+Fahd stared at her, surprised by how emotional she got. "Wow. That's... you've always been a mare of ideals, heh. Sadly, I think I only understood half of that.""
+
+Option A: "Sharp rolled her eyes, then laughed."
+  - triggers: abyssinia.212
+  - triggers: abyssinia.209
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.212 [triggered by abyssinia.203]
+--------------------------------------------------------------------------------
+Title: "Anti-Sharp Spear Propaganda"
+Description: ""'The Maregyptian Tyrant-Pharaoh will enslave all of catkind'. Did I read that right?" Fahd asked from Sharp with a smug grin.
+She glared at the propaganda poster in his hooves. "Yes. You did. Good job."
+The stallion jabbed her playfully with his hoof. "Oh come on, it's just some nonsense that mischievous youth plastered on the walls."
+"It's part of a wider pattern. Some cats really don't like having a foreign pony leading their country."
+"You think they're specieist? Or maybe they just believe you're power-hungry."
+"I'm not!" Sharp insisted. "You really know how to tease me, don't you. If the civil war hadn't broken out, I'd be nowhere near Abyssinia right now."
+Fahd nodded with a chuckle. "I know, I know. Y'know, they'll be happy once you've finished fulfilling your grand plans. Maybe they'll even imagine it was their brave posters that convinced you to resign and leave the country."
+Now Sharp chuckled as well. "Yeah, I bet they will."
+There was a brief pause as Fahd's grin faded. "...You sure you don't want to visit home yet? You really only want to go after you've resigned?"
+"I can't risk it. If I leave the country for even a day, who knows what may happen. A coup or something."
+"Shame. How does your family feel? Been a while since you told me about their letters."
+Sharp inhaled sharply. "They're... I believe they miss me, but it's been so long they probably don't think about me much anymore. I really let them down by staying here instead of going home like I promised."
+Fahd patted her on the shoulder. "Don't say that. They have other things to worry about in their lives, I'm sure. Have you thought of inviting them here like I suggested before?"
+"I... maybe later. But thanks, Fahd. For everything."
+The stallion winked at her. "I'm always here if you need me.""
+
+Option A: "Let the cats hiss as much as they want."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.209 [triggered by abyssinia.212]
+--------------------------------------------------------------------------------
+Title: "On Slavery"
+Description: "Excerpts from Sharp Spear's first published book, titled "On Slavery":
+
+"Those who claim slavery is 'natural' seem to think we are little more than talking animals, only capable of following our instincts. Yet things like civilization and morality are inherently unnatural, and they differentiate us from wild beasts. Where in nature can slavery even be found?"
+"It is indeed curious how the greater majority of those who defend the practice of slavery have never experienced slavery themselves."
+"When Emperor Grover I abolished slavery in the Griffonian Empire, it was quickly replaced with serfdom, which was little better. When Queen Mewodora II abolished the enslavement of Abyssinian cats, they were quickly replaced with slaves of other races. No matter what, the slave-owners will always try to find a legal loophole that allows them to continue their oppression."
+"If slavery is good for the slaves, then slave revolts wouldn't have repeatedly occurred throughout history all across the world."
+"Slavery isn't 'redeemed' by outlawing the mistreatment of slaves. If anything, such a ban simply acknowledges that slaves have rights, and cannot be treated like inanimate objects. Ultimately, limiting the freedom of an individual is a kind of mistreatment as well."
+"There is no economic justification for slavery, especially after the invention of factories and machines."
+"Slavery is the ultimate form of social stratification and inequality. Thus, the only way to guarantee the permanent end of slavery is creating a society where all individuals are as free and equal as practically possible.""
+
+Option A: "Supporters of slavery have been really quiet since this dropped."

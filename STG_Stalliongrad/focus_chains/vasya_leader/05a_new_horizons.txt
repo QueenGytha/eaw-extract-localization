@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: new_horizons
+================================================================================
+Name: "New Horizons"
+Description: "Starlight's village future has always been intertwined with ours. All that's left is to make it formal."
+
+Prerequisites: expand_the_plan
+Cost: 4 days
+
+Effects:
+  - triggers: stalliongrad.42
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.42
+--------------------------------------------------------------------------------
+Title: "Starlight Village"
+Description: "For a decade now, Starlight Village brought up by infamous Starlight Glimmer, was sitting at our doorstep. After all of the internal threats has been dealt with, we're ready to make them a part of our state. We are bound to send an appeal to [STL.GetLeader] about unification with Stalliongrad."
+
+Option A: "Off you go."
+  - triggers: starlight.1
+
+--------------------------------------------------------------------------------
+EVENT: starlight.1 [triggered by stalliongrad.42]
+--------------------------------------------------------------------------------
+Title: "An Offer from Stalliongrad"
+Description: "Stalliongrad has successfully ended their food and political crises and looks to be once again on the road to prosperity. They have formally invited us become part of their nation."
+
+Option A: "It was bound to happen..."
+  - triggers: stalliongrad.43
+
+Option B: "Our Town, not yours!"
+  - add_political_power = 70
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.43 [triggered by starlight.1]
+--------------------------------------------------------------------------------
+Title: "Starlight Village"
+Description: "[STL.GetLeader] agrees on the terms and their people will be glad to join us."
+
+Option A: "Annex."
+  - annex_country
+  - triggers: news.23
+
+Option B: "Puppet."
+  - triggers: news.23
+
+--------------------------------------------------------------------------------
+EVENT: news.23 [triggered by stalliongrad.43]
+--------------------------------------------------------------------------------
+Title: "Zog Defiant"
+Description: "[This.GetNewspaperHeader]Diplomats from [ITA.GetNameDef] have delivered an ultimatum to [ALB.GetNameDef], demanding the latter's annexation into Greater Italy. \n\nIn a brave act of national leadership, King Zog has refused to yield to the Italian demands, urging the Albanian people to resist pressure from [ITA.GetNameDef]. \n\nNevertheless, foreign military experts agree that [ALB.GetNameDef] has little chance of resisting an invasion."
+
+Option A: "For how long can [ALB.GetNameDef] fight back?"

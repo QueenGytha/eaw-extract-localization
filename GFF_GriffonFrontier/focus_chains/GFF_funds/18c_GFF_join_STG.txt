@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: GFF_join_STG
+================================================================================
+Name: "Join the Socialist Union"
+Description: "Stalliongrad, naturally our closest ally, has recently announced their wish to form a union, or alliance, with those who wish to defend the worker and preserve the revolution. Such an alliance would greatly benefit us, and we would be best to send an envoy their way, at once."
+
+Prerequisites: GFF_go_east
+Cost: 10 days
+
+Effects:
+  - triggers: frontier.11
+
+--------------------------------------------------------------------------------
+EVENT: frontier.11
+--------------------------------------------------------------------------------
+Title: "The Griffons' Proposal"
+Description: "It seems that the griffons have embraced Socialism, even better they've decided to send an ambassador in an attempt to join the Socialist Union, what shall we do?"
+
+Option A: "Allow them to join."
+  - add_political_power = 20
+  - triggers: frontier.12
+
+Option B: "I don't trust those pigeons..."
+  - add_political_power = -20
+  - triggers: frontier.13
+
+--------------------------------------------------------------------------------
+EVENT: frontier.12 [triggered by frontier.11]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Accepts"
+Description: "It seems that Stalliongrad has accepted our petition to join their union."
+
+Option A: "Workers of the world unite!"
+  - add_political_power = 40
+
+--------------------------------------------------------------------------------
+EVENT: frontier.13 [triggered by frontier.12]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Refuses"
+Description: "It seems that Stalliongrad has denied our petition to join their union."
+
+Option A: "I thought we were beyond sectarianism!"
+  - add_political_power = -40

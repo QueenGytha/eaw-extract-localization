@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: LUS_non_agression_pact
+================================================================================
+Name: "Negotiate with Prywhen"
+Description: "The leaders of the PLA seem more reasonable than we at first assumed. If we look away from their purges of nobles for a bit and focus on pragmatism, we should be able to work with them. We have but to convince their leadership that a non-aggression pact is in both our interests."
+
+Prerequisites: LUS_befriend_prywhen
+Cost: 4 days
+
+Effects:
+  - triggers: lushi_prywhen.3
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.3
+--------------------------------------------------------------------------------
+Title: "Non-Aggression Pact from Lushi"
+Description: "The bourgeoisie and imperialists of Lushi are back with a new proposal. It seems that they are afraid of the people's army and seek a non-aggression pact with us. One the one claw, this would defend one of our most vulnerable flanks from invasion, on the other claw, such a deal might be a massive disappointment to those oppressed griffons in Lushi."
+
+Option A: "We must be pragmatic, accept."
+  - triggers: lushi_prywhen.4
+
+Option B: "We cannot abandon principles, decline."
+  - triggers: lushi_prywhen.5
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.4 [triggered by lushi_prywhen.3]
+--------------------------------------------------------------------------------
+Title: "Prywhen Accepts"
+Description: "The communists have accepted a mutual non-aggression pact. We can rest soundly at night, knowing that the red tide will leave our home alone."
+
+Option A: "Good."
+  - add_political_power = 30
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.5 [triggered by lushi_prywhen.4]
+--------------------------------------------------------------------------------
+Title: "Prywhen Declines"
+Description: "It appears that the communists have plans to attack us after all, since they are not willing to sign a binding pact of non-aggression. Very well, if they come, we will be ready."
+
+Option A: "There's nothing we can do."

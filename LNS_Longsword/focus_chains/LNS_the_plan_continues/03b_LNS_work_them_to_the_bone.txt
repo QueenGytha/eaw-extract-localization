@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: LNS_work_them_to_the_bone
+================================================================================
+Name: "Labour Camps"
+Description: "The ponies must be slaughtered, yes, but it would be more beneficial if we force them to work for us first. We shall set up camps in Varėna, have them work to the bone."
+
+Prerequisites: LNS_public_executions AND LNS_steal_their_property
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.72
+
+--------------------------------------------------------------------------------
+EVENT: longsword.72
+--------------------------------------------------------------------------------
+Title: "The Varėna "Correctional" Camp"
+Description: "The prisons are flooded with criminal ponies as of recent weeks. Our efforts to rid ourselves of their degeneracy have been so effective that we've simply run out of room to put them! Thankfully a great-minded member in our midst has suggested the bright idea of putting the scum in work camps and making sure they're useful until death! Even better, we will open it near Varėna! That way we'll no doubt break the sympathizer stronghold in the city and also eliminate logistical issues, considering many of the prisoners are from that damned city too... Smart thinking, everygriff!"
+
+Option A: "We're finally putting those oversized vermin to use!"
+  - add_stability = 0.05
+  - add_manpower = -4000
+  - triggers: longsword.73
+
+--------------------------------------------------------------------------------
+EVENT: longsword.73 [triggered by longsword.72]
+--------------------------------------------------------------------------------
+Title: "An Unfortunate Situation"
+Description: "Contrary to previous beliefs, the idea to open up a forced labour camp so near to a city chock full of anti-government supporters wasn't the best idea. It didn't take long for local Partisan cells to gather up and launch an organised operation on our brand new camp, killing much of its guard and outright overrunning the area before freeing all who were already interned there and recruiting any of them willing to join the growing resistance. What is wrong with these creeps? We've killed so many of them and they just seem to get angrier! Is anything ever going to break their will?!"
+
+Option A: "What are we doing?! Send in the troops! NOW!"
+  - add_political_power = -50
+  - add_stability = -0.03
+  - add_manpower = -500
+  - set_country_flag = LNS_partisan_camp_units

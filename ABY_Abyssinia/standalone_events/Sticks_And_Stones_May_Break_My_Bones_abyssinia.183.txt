@@ -1,0 +1,68 @@
+================================================================================
+EVENT CHAIN: abyssinia.183
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: abyssinia.183, abyssinia.182, abyssinia.204
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.183
+--------------------------------------------------------------------------------
+Title: "Sticks And Stones May Break My Bones"
+Description: "The central hospital in Panthera was so full of patients that some had spilled onto the hallways and even outside. As Sharp Spear tried to enter the building to visit an old friend of hers, she had to navigate the maze of beds and stretchers full of injured, sick or famished patients. The fighting in the civil war had caused wounds, the chaos of the conflict had disrupted food logistics, and the lack of food had caused disease to run rampant. Sharp Spear did her best to focus her gaze on her path, blocking out the world of misery all around her.
+
+Eventually, she entered a cramped hospital room and saw her friend. Bontu, the zebra she had known since becoming a slave, was lying on a bed with her leg in a splint. She was sleeping, so Sharp sat down on a chair next to her and waited patiently. When she eventually woke up, she was startled by the visitor. "Sharp? What in God's name are you doing here?"
+"Thought I'd pay you a visit and check how you're doing. Had a free spot in my schedule to do so."
+Bontu frowned, in a mixture of confusion and frustration. "How nice of you. But you do know that ultimately, you're responsible for what happened to my leg?"
+Sharp tilted her head. "What? But I thought you were injured from the shrapnel of an artillery shell."
+"And why was that shell fired? Because of you! You and your crazy dreams of making Abyssinia some sort of paradise. Instead, you've made it Tartarus!"
+Sharp winced, as if she had just been stabbed. "Bontu, please, I had the best intentions. And I haven't given up yet."
+"Your stubbornness is going to be your doom," Bontu muttered.
+"No, I've learned from my mistakes. I swear, I will fix all this mess. And while I can't heal your leg, I'll make sure you get everything you need."
+Bontu took a pained breath and sighed. "Remember the plantation we lived on? Life was hard, but we had each other. That was enough to make life bearable. But ever since you left to lead your revolution, everything's just gotten worse and worse. So forgive me for being sceptical."
+Sharp could no longer look at her and stared at the floor instead. There was a drawn out, uncomfortable silence. It was only broken when she finally said:"
+
+Option A: ""No, forgive me. I am sorry for leaving you behind.""
+  - add_timed_idea
+  - Grants Idea: "Scars Of Strife"
+    Description: "The civil war left parts of the country in ruins, and the population is still recovering from the extreme violence. While physical damage may be healed and destroyed buildings can be rebuilt, the torn soul of Abyssinia will take much longer to be mended."
+  - triggers: abyssinia.182
+  - triggers: abyssinia.204
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.182 [triggered by abyssinia.182]
+--------------------------------------------------------------------------------
+Title: "The Panthera Peace Accords"
+Description: ""The so-called 'Patriot' really did not come?" Sharp Spear asked.\nThe feline resistance fighter seated on the conference table shrugged. "He has entrusted me as his representative. He prefers to remain in hiding."\nResisting the urge to call him a coward, Sharp refocused on the papers in her hooves. "So, let's get straight to the agenda of this meeting. I assume you've all read the preliminary treaty?"\nThe dozen cats around the table nodded.\n"Good, that will save me some time. To summarize: a constitutional referendum will be held to decide Abyssinia's form of government. The old constitution will be suspended until then. The Abyssinian Patriotic Front will agree to cease hostilities against government forces, and will integrate their command structure into the army of the Republic. They will not be disarmed. The leadership of the Patriotic Front will not be held criminally accountable for treason. The Patriotic Front will participate in any new government that will be formed."\nFahd, sitting next to her, whispered: "When you read it for me, I said that this is a lot of concessions. You really didn't change your mind?"\n"Fahd, everyone can probably hear you. This isn't a big table. And no, I did not." She spoke normally so her voice was clear. "Peace is more important to me than political dogmatism. I may not be cat, but I do not want to appear like a foreigner imposing change upon Abyssinia. I've realized that to make this country a better place for every creature, every creature needs to work together. Even those who have radically different political values."\n"And what about Sennacherib?" Fahd asked.\nSharp narrowed her eyes. "Those who are unwilling to compromise or cooperate, of course, will face the consequences of their actions.""
+
+Option A: "May this peace last."
+  - add_political_power = 75
+  - add_stability = 0.15
+  - set_country_flag = ABY_peace_with_patriots
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.204 [triggered by abyssinia.183]
+--------------------------------------------------------------------------------
+Title: "A Day Of Remembrance"
+Description: "The [Root.GetAdjective] flag fluttered in the wind as the sun set behind the distant mountains, painting the sky in burning orange. Sharp Spear and Fahd Al-Kasaar walked through the crowded war cemetery for Abyssinian cats, with rows upon rows of myriad engraved gravestones, and followed the path to the non-Abyssinian graveyard, which was far more diverse. Here were buried the donkeys, ponies, horses and zebras who had perished during the civil wars.
+
+Sharp and Fahd stopped in front of a small burial mound. The purple mare took a deep breath, gathering strength to look at it, while Fahd placed a supportive hoof on her shoulder. "A year has passed since it ended," Sharp mumbled. "I know you died after the fighting had stopped, but the wound that ended up killing you was caused by the conflict. Indirectly, I am responsible for your death. At least... at least I got to say sorry before it was too late." Sharp tried to smile, but her mouth quivered and she started weeping. "I'm sorry, Bontu, I still am..." she whispered bitterly. Fahd embraced her.
+
+After she had calmed down, the stallion took out items needed for a veneration ritual originating from Bontu's homeland. Together, the two sprinkled the grave mound with palm oil and salt. On that moment, a strong gust of wind blew from the south. Sharp turned to face it, then smiled again. "That was probably a coincidence, but... I want to believe that was her.""
+
+Option A: "May Abyssinia never suffer so much again."
+  - add_stability = 0.01

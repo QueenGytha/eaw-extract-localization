@@ -1,0 +1,152 @@
+================================================================================
+FOCUS: GRF_new_economy
+================================================================================
+Name: "New Economic Policy"
+Description: "It has become obvious that the Griffonian Empire will not reunite in the near future, leaving us without our primary source of manufactured goods and practically crashing our economy. Only quick and decisive action will be able to save us from the brink of utter collapse now."
+
+Prerequisites: None (root focus)
+Cost: 20 days
+
+Effects:
+  - add_political_power = 25
+  - Grants Idea: "Stagnated Economy"
+    Description: "The worst is now thankfully over, but we are not out of the water yet."
+  - Grants Idea: "Newly Industrialised Society"
+    Description: "Despite industrialising, this nation has not yet caught up to more advanced nations. Some traditional institutions still do all they can to stop the seemingly inevitable march of progress. Yet their efforts appear increasingly futile as the society around them continues to change rapidly. A majority of the population is already living in cities and working in the industrial sector, while communication and transportation technologies are being used to connect the growing capital to all corners of the nation, as well as the larger world beyond. Soon enough, this society can call itself modern by any definition of the word."
+  - triggers: griffons.94
+  - triggers: griffons.95
+
+--------------------------------------------------------------------------------
+EVENT: griffons.94
+--------------------------------------------------------------------------------
+Title: "Dampened Flames"
+Description: "To say that Teafeather had been stressed lately would be putting it mildly. For the governor, being in office felt like trying to stay the course in the middle of a hurricane. He could do his best to weather the storm, and keep his crew safe, but he could do nothing to fight against its destruction. He could not show it, of course, but every morning he dreaded seeing the papers pile up on his desk. Those were the news bulletins, the reports and missives from all corners of Nova Griffonia explaining to him in great detail how dire the situation was. A riot here, a protest there, a murder he needed his griffs to investigate, the list always went on and on. And always, despite the nagging thought in the back of his mind that told him it would be for naught, he worked to resolve it.
+
+It was with this mindset that he began his morning. As Teafeather rifled through his daily reports, however, his expression softened. There were still fires to put out, it was nothing as miraculous as a stop-gap in the chaos, but there was something different. In plain black-and-white he read about griffs going back to work, mining towns cooling their tempers, the economy stopping its freefall in its tracks to something manageable. It seemed that for once, things were going well.
+
+The governor let himself smile. That fateful strike, it seemed, was not the spark of the second revolution he so feared. He couldn't get ahead of himself just yet, but just this once he allowed his heart to hope that all would be well in the end."
+
+Option A: "Back to work!"
+  - remove_ideas = GRF_great_winter_strike
+
+--------------------------------------------------------------------------------
+EVENT: griffons.95
+--------------------------------------------------------------------------------
+Title: "In The Snowy Mountains..."
+Description: "It was dark, windy, and cold enough for his feathers to start frosting at the tips. Still, Klaus felt a bead of sweat drip down his forehead. He lay on his belly, rifle in claw, and gave his companion a glance. Eckhart crouched low, binoculars glued to his face, and clicked his tongue. "Yup," he said, "Those are commies."
+
+They looked down from a steep hill, covered by sheer rock and pines. It overlooked a rough, rarely used trail below. From this distance they could see a line of griffons and ponies trudging along it. They walked with no light. Some carried rifles, but most of them were hauling crates between them. This close to the southern border, it didn't take a genius to figure out what they were arms smugglers. Klaus cursed internally. He had one job! Pull the patrols away from the partisans, that was it! But Eckhart was too persistent. He liked him, even so far as to call him a friend. But he was no communist, not like Klaus.
+
+"Let's head back," the griff in question said. "No point in shooting these guys out, ey? Let's just write it down, they can't call us slackers then."
+
+Klaus looked on as the scout turned his back. What could he do? Let him talk and the whole operation would be compromised. Silence him, and he would remember it for the rest of his days. He didn't have the time to consider it any longer though. He stood up and raised his rifle..."
+
+Option A: "But he couldn't pull the trigger."
+  - triggers: griffons.101
+
+Option B: "A single shot rang out across the pass."
+  - set_country_flag = GRF_communist_weapons_caches
+
+--------------------------------------------------------------------------------
+EVENT: griffons.101 [triggered by griffons.95]
+--------------------------------------------------------------------------------
+Title: "The Dark Winds Of The Snowy Mountains"
+Description: "Another meeting for the Central Committee of the Communist Party was in progress. Having finished discussing the agenda, the leaders began to collect their things, but they were interrupted by Wheatin's voice: "Don't disperse, comrades, we have one more very important issue left. A special commissioner from the Socialist Federation of Nova Griffonia has arrived with an appeal from his leadership. Comrade Miron, you can speak now."
+
+A dark green griffon, dressed in a coat and hat, came out. Placing his hat on the table, he pulled out from his inner pocket a yellowed note with traces of moisture on it. Unfolding it, the griffon cleared his throat and began to read. The letter was written in Severyanian, but the griffon read it with the characteristic burry accent of the inhabitants of Nova Griffonia. The essence of the letter was that a crisis has been brewing in his state for a long time. Now that the forces of reaction are poised to seize power, the progressive forces of his country need the support of their more capable comrades in the south more than ever.
+
+"...Everything suggests that a revolutionary situation is approaching. In this regard, we ask our Severyanian comrades to help the cause of the coming socialist revolution. We consider it imperative to ensure the supply of equipment necessary for our forces to successfully fight the reactionaries- for democracy, republic and independence. The most preferred route for such supplies would be a remote pass in the mountains to our border. The technical side of the operation would be entrusted to a special Military Revolutionary Committee, formed by a number of our leaders from the Federation and led by Comrade Redtail..." the griffon said. The griffon finished, and waited for the council's response as he creased the note he had read from in his claws."
+
+Option A: "We have to support our comrades!"
+  - triggers: griffons.96
+
+Option B: "We can offer nothing above the current level of aid."
+  - add_political_power = 5
+
+--------------------------------------------------------------------------------
+EVENT: griffons.96 [triggered by griffons.101]
+--------------------------------------------------------------------------------
+Title: "Infiltration From The Snowy Mountains!"
+Description: "The governor's office was in chaos, more so than usual. Even through the thick, wooden doors, any griffon with half their hearing intact could tell that the situation inside was dire.
+
+"-and I do not appreciate being called an idiot for offering the sensible solution! Stalliongrad is hardly stable, if we just negotiate them then they will have no choice but to listen-" Triton's voice, already strained, was interrupted harshly.
+
+"Idiot!" Highhill barked, "I'll call you that again, because only an idiot would try bribing a communist! Those ponies hate money- they'll hang you for even trying!" Triton gasped, protesting to the marshal's vulgarity, but he was promptly talked over. "There's only one language these creatures understand, and that's the wrong side of an R1!"
+
+Teafeather massaged his temples. There had already been reports of rising hostilities, stolen equipment, and even missing soldiers, along the southern border. But now the situation had turned for the worse: it turned out there had been a massive arms smuggling campaign directed by Stalliongrad-affiliated ponies, right under the army's beak! Not only was this embarrassing, it meant that an uncountable number of guns were now in the claws of communist partisans. The governor took the time to mentally curse Redtail, and the justice system too for not imprisoning him any longer.
+
+"-call me a warhawk all you want," he heard Highhill say through the maelstrom of his thoughts, "but those mountains aren't a playground. If we don't strike now, they'll think they can do anything!"
+
+Teafeather was tired. More tired than he had ever been before. He was a fool to think the strikes would be the end of his troubles. He wondered, like he had done many times before, if he could call himself a good leader after the way he handled so many of those crises. All the same, moping about it wouldn't solve anything. Teafeather sighed and cleared his throat, "Alright, gentlegriffs, listen...""
+
+Option A: ""Stalliongrad will deny everything. We will only reinforce the border.""
+  - add_political_power = -25
+  - add_war_support = -0.05
+
+Option B: ""They might want to help their 'comrades', but we can still negotiate with them.""
+  - triggers: griffons.108
+
+Option C: ""We cannot let them disrespect us. Highhill, prepare your troops.""
+  - add_war_support = 0.1
+  - set_country_flag = STG_GRF_border_war_ai_flag
+
+--------------------------------------------------------------------------------
+EVENT: griffons.108 [triggered by griffons.96]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Wants Us To Stop Supporting the Socialist Federation"
+Description: "An urgent message was received by government telegraph: representatives of Nova Griffonia say that they have received information about a coup d'etat being prepared by local socialists. They also claim Severyanians support them with money and arms, and demand that we stop supporting these, as they write, "bandits and disruptors of public order".
+
+It is curious that at the same time they are offering us to make a small trade agreement. Obviously this is an attempt to buy our neutrality, but perhaps there is a point in it."
+
+Option A: "The murderers even dare to label the true fighters for democracy as "bandits"!"
+  - triggers: griffons.110
+
+Option B: "Why not?"
+  - add_political_power = -25
+  - add_timed_idea
+  - Grants Idea: "Payments from Nova Griffonia to Resolve the Conflict"
+  - triggers: griffons.109
+
+--------------------------------------------------------------------------------
+EVENT: griffons.110 [triggered by griffons.108]
+--------------------------------------------------------------------------------
+Title: "Between A Rock And A Hard Place"
+Description: "Triton's mouth felt dry. "They..." he stuttered, "Stalliongrad has refused to stop supporting the communist radicals in our borders. They also vehemently rejected our trade deal, Governor." He watched Teafeather let out a long, suffering sigh as he massaged his temples. Highhill, meanwhile, burst out in laughter.
+
+"And what did I tell you, featherbrain? They were never going to agree, but you didn't listen, and now look at us: we're a laughingstock!" He snapped his head to the Governor, "-and you! You agreed to this! You've let these commies make a mockery out of us!"
+
+"Watch your tone, Erwin," Teafeather snapped, "I'm no idiot for not wanting to spill blood."
+
+"Ah, but now we'll have to! I'm your friend, so I forgive you anyhow. Now though, now you listen to me. We need to strike hard, and strike now! Only battle will wash this humiliation from us!"
+
+"No," Triton spoke up, having snapped himself out of his shock. "We absolutely cannot afford any kind of conflict. Even pressuring them will be disastrous for us! Governor, please, see reason! For the sake of the colony, retreat."
+
+Governor Teafeather clasped his talons together and thought hard as the other two griffons got into another shouting match. War, or humiliation? How far was he willing to push Nova Griffonia? He sighed again, and a determined expression spread across his face. "Enough!" he shouted, loud enough to silence the two, "No more squabbling. I have made my choice.""
+
+Option A: ""We have no choice but fight and teach Stalliongrad a lesson.""
+  - add_political_power = 50
+  - add_war_support = 0.1
+
+Option B: ""I don't care how humiliating it is. We will retreat.""
+  - add_political_power = -25
+  - add_stability = -0.05
+  - add_war_support = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: griffons.109 [triggered by griffons.110]
+--------------------------------------------------------------------------------
+Title: "A Deal To Celebrate"
+Description: "There was a pop, and white foam sprayed out wildly from the bottle of champagne. The governor's ballroom was packed with what seemed to be the entire Harmonic coalition. Triton, standing in the center of it all, raised the bottle high with a grin on his face. "Let us rejoice now, friends, for we have just bought our peace with the Stalliongradians! Let us drink for our bright future!" Cheers rippled through the crowd, and the party kicked into full swing. The atmosphere was alive with music and dance. After all, not only had they avoided war, but had also cut off the radicals from their very source.
+
+Not everygriff was happy. Marshal Highhill stood off in his own dark corner, glowering, nursing a shot of whiskey. Finally, Triton made his way to the old Marshal. "What's the matter now, Erwin?"" he asked, no brightness left in his voice. "I invited you as a point of courtesy. Why do you look as if you'll bite somegriff's head off?"
+
+"Do you really believe all that peace nonsense?" Highhill asked bluntly. "It's all clearly a charade, and we should be preparing to protect ourselves, instead of drinking ourselves stupid!"
+
+Triton was taken aback by the suddenness of his outburst, but he recovered. "I wouldn't have said it if I didn't believe it, and I don't appreciate you insinuating otherwise. But to your point, I think you're far too cynical, marshal! You see, it doesn't matter what the ponies say they believe, they still bent to our bits, didn't they? And they will keep bending, so long as we don't blink. I thought you of all griffons would understand this."
+
+Highhill gave him a level glare, and the two stood in a tense standoff. It was Triton that turned away first, and as he walked away he said, "I do hope you enjoy the rest of the party, Marshal. Good day.""
+
+Option A: "What does the Marshal know, anyhow? More wine, please!"
+  - add_political_power = 50
+  - add_timed_idea
+  - Grants Idea: "Payments to Stalliongrad to Resolve the Conflict"

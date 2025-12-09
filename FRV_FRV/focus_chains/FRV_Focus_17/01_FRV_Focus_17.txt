@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: FRV_Focus_17
+================================================================================
+Name: "Our Own Destiny"
+Description: "We've bloodied Rising Sun's nose, but we can't afford to push our luck. Sooner or later, the industry and population of Kiria under her rule will overwhelm us. Right now, while we still have the advantage, we should offer Rising Sun a tolerable out and sue for the independence of Fragrance as a city-state."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - triggers: kirin_republic.102
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.102
+--------------------------------------------------------------------------------
+Title: "Fragrance Calls For Peace"
+Description: ""We may never see eye-to-eye, but we are all kirin brothers and sisters, and for us to murder each other in the streets like animals is the last thing that Concord would want. Please, in the name of peace and charity, and to save the lives of thousands of creatures who may die if this war continues, withdraw your forces, end your bombardment, and leave us alone!"
+
+The Fragrancese have made a few communiques requesting that we 'leave them alone', but this seems to be their first formal proposal. They were even kind enough to include a proposal (somewhat generous to themselves) as to the new border, and ensure us that they would stop their rabble-rousing in Greater Providence. Heretical as they may be, storming the city would be a disastrously bloody affair... it may be best to cut our losses and be magnanimous.
+
+... then again, when have revolutionaries of their ilk ever stopped rabble-rousing?"
+
+Option A: "It's too late for peace. Kiria must see that Fragrance's isolence will not be tolerated."
+  - triggers: kirin_republic.103
+
+Option B: "Let them have their miserable little city. We have all of Kiria to rebuild."
+  - triggers: kirin_republic.104
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.103 [triggered by kirin_republic.102]
+--------------------------------------------------------------------------------
+Title: "Chrysanthemum Speaks"
+Description: "It's rare that the Rising Fire bother to send us any formal communications, but they did us the dignity of replying to our request for a cease-fire and peace.
+
+"To the insolent heretics of Fragrance,
+
+Honeyed words and red flags do not absolve you of your sins against Concord, and every new report of your continued disrespect for all Kiria holds sacred only further inspires our Banners to complete the great task you have given them - to demonstrate for all time that heresy, blasphemy, and treachery against Concord and the Matriarch-Protector Rising Sun are punishable by fire and death. You would do well to make your peace with Concord; you will find none from us.""
+
+Option A: "Then the battle for Fragrance continues."
+  - add_political_power = -75
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.104 [triggered by kirin_republic.103]
+--------------------------------------------------------------------------------
+Title: "Fragrance Victorieux!"
+Description: "[This.GetNewspaperHeader]Rising Sun's banners may have swept victorious across Kiria, but they found themselves halted by the plucky defenders of Fragrance. The siege of the city was marked by the brutality of urban combat and numerous reports of atrocities, but against all odds, the city has remained unbowed. Though the Fragrancese have been loudly calling for peace for weeks, it was the Rising Fire who abruptly and laconically announced that they were granting the city independence. It is speculated that the mounting costs and casualties of the siege forced the hooves of Rising Fire military planners.
+
+In spite of the sudden declaration of peace, Rising Fire banners remain in place around Fragrance, and early attempts to enter and exit the city were rebuffed. It seems that Fragrance will enjoy its independence, but will remain totally isolated and under embargo by the Kirin Republic."
+
+Option A: "A city of ingrates, not worth the blood it would take to bring them to hoof."
+  - add_political_power = -150
+  - add_stability = -0.05
+  - add_war_support = -0.1
+
+Option B: "To peace and to freedom! And now, to rebuild..."
+  - add_political_power = 150
+  - add_war_support = -0.1
+  - add_ideas = FRV_embargoed
+  - Grants Idea: "The Vermilion Embargo"

@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: TBK_warzena_referendum
+================================================================================
+Name: "The Miharzehir Referendum"
+Description: "The little strip of land we Tobuckians call Miharzehir has long been claimed by the Warzenans to be an occupied territory. Vasile is of the opinion that what happened under the storm king should stay buried with that old yeti, but if those zebras want a referendum... Oh, then they will have their 'free and fair' vote for who the land goes to."
+
+Prerequisites: TBK_old_culture_new_republic AND TBK_i_am_tobuck
+Cost: 6 days
+
+Effects:
+  - triggers: tobuck_vasile.6
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.6
+--------------------------------------------------------------------------------
+Title: "Miharzehir Referendum"
+Description: "When [TBK.GetNameDefCap] proposed that we hold a referendum in the occupied state of Miharzehir, the administration was already suspicious. They might have been able to win such a democratic poll legitimately, but if there's one thing that anybody can say about Vasile it's that he never plays fair and recent events have proven just that.
+
+To the surprise of absolutely nobody, the referendum was an utter farce. [TBK.GetNameDef] did almost nothing to hide their blatant rigging of the event. Vasile and his government are of course adamant that this supposed 'will of the people' should be followed to a tee, but we are left with a choice. Warzena can either simply let this old, mostly useless and underpopulated territory go, or we can repudiate their clearly ridiculous vote and declare war. Of course, Hippogriffia would not help us in such an aggressive conflict that does not interest them; but the republic should be easy to crush if we so choose.
+
+What course shall we take?"
+
+Option A: "Miharzehir is worthless, we might as well accept the result."
+  - triggers: tobuck_vasile.7
+
+Option B: "This is simply unnacceptable!"
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.7 [triggered by tobuck_vasile.6]
+--------------------------------------------------------------------------------
+Title: "Warzena Folds"
+Description: ""...and, as the results show, we have received an overwhelming majority in Miharzehir for our republic to remain united and free from the shackles of ancient tyranny! The people of Tobuck have spoken and the democratic process has shown its worth and - together - we shall march forward into modernity, prosperity and freedom for all!"
+
+The President was almost taken aback by the incredible applause that followed as he finished his address to the public. Perhaps it was the knowledge that the referendum they had arranged was more than just a little rigged, or maybe it was that he hadn't been expecting such genuine support from citizens that entirely distrusted their government only a short while prior. He had to suppose that sticking it to those outsiders was just a really good way to reaffirm trust; after all, it had worked with Chiropterra as well.
+
+The old bird waved his claws, meaning to quieten his supports for just a moment. "I would also like to briefly extend a word of thanks to you, those of you who have turned up today and those of you who are listening in from afar. I may have put my talons in the doorway at first, but it is the average citizen of Tobuck that makes our republic truly great. It is your confidence and support that keeps this place running. All my successes are thanks to you and what we have achieved together is truly a demonstration of your collective will!"
+
+He threw his claws up in the air and received another round of applause that was just as loud as the last, though - it seemed - a little more earnest this time. Was he really becoming attached to this little rump state in a desert backwater, or was that just his ego talking? Or, perhaps, was it a bit of both?"
+
+Option A: "Long live the republic! Hail to the President!"
+  - add_stability = 0.05

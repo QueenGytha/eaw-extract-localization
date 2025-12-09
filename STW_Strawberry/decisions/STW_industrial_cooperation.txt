@@ -1,0 +1,43 @@
+================================================================================
+DECISION: STW_industrial_cooperation
+================================================================================
+Name: "Industrial Cooperation with [From.GetName]"
+Description: "The Empire has always prospered when its separate parts were working together. By taking advantage of mutual business opportunities between us and [From.GetName], both of our nations will grow stronger."
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - strawberry.35
+  - strawberry.36
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.35
+--------------------------------------------------------------------------------
+Title: "Strawberry Cooperates With Local Business!"
+Description: "Businessgriffs from Strawberry Duchy have visited lately, engaging in talks with several of our prominent domestic businesses. Agreements have been made and contracts have been signed, and our economy is already feeling the benefits of Strawberry's patronage. This is the very economic cooperation that the Empire was built upon!"
+
+Option A: "Business is booming!"
+  - triggers: strawberry.36
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.36 [triggered by strawberry.35]
+--------------------------------------------------------------------------------
+Title: "Dividends From Cooperation With [From.GetName]!"
+Description: "After a brief period of investment, we're already feeling the benefits of our economic cooperation with [From.GetName]! Idols are flowing freely across the border to the benefit of both nations, and the time has come to reap the rewards of our wise investments."
+
+Option A: "The industrial insight will be very helpful!"
+  - clr_country_flag = STW_industry_bonus_1
+
+Option B: "The industrial insight will be helpful!"
+  - clr_country_flag = STW_industry_bonus_2
+
+Option C: "Strange benefits from the industry..."
+  - clr_country_flag = STW_industry_bonus_3
+
+Option D: "These new roads will serve us well!"
+  - clr_country_flag = STW_industry_bonus_4
+
+Option E: "This new factory will serve us well!"
+  - clr_country_flag = STW_industry_bonus_5
+

@@ -1,0 +1,156 @@
+================================================================================
+FOCUS: SIC_cyan_issue
+================================================================================
+Name: "The Cyan Issue"
+Description: "Somehow, the unnatural abomination that is the County of Cyanolisia continues to exist, even with the best efforts of the Asterionese. It's time to extinguish the last vestiges of old Imperial reign in the south by ending Cyanolisia's freakish existence once and for all!"
+
+Prerequisites: SIC_beyond_snowtops
+Cost: 8 days
+
+Effects:
+  - create_wargoal
+  - triggers: sicameon.138
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.138
+--------------------------------------------------------------------------------
+Title: "Preparing A Delegation To Cyanolisia"
+Description: "The revolution has swept through Cyanolisia. Yet, this has created a serious problem for Sicameon. Cyanolisia was no ordinary country, inhabited by a majority of minotaurs but ruled by a griffon majority. Their existence was no more than the result of a wound inflicted by the Grover dynasty's imperialism. And that wound has been left to fester.
+
+While the most internationalists among us have argued for cooperation and alliance with the newly formed socialist state, many more advise caution. Some have argued for a policy of non-aggression, leaving the Cyanolisians and Asterioneses to settle their grievances without interference. A final faction, by far the least prominent, has argued not for cooperation or neutrality but rather aggression. They argue that even under socialist rule, Cyanolisia is doomed to fall into chaos and anarchy. The consequences from such a collapse would inevitably pull us into a conflict there and as such, we should strike pre-emptively.
+
+An extraordinary meeting of the government has been called to end the debate and take a decision."
+
+Option A: "Unlike the minotaurs, we have no reason to attack them."
+  - triggers: sicameon.22
+
+Option B: "Together, we can stand tall against reactionaries!"
+  - triggers: sicameon.42
+
+Option C: "They were never supposed to be independent."
+  - triggers: sicameon.117
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.138]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.42 [triggered by sicameon.35]
+--------------------------------------------------------------------------------
+Title: "Sicameon Proposes A Mutual Guarantee"
+Description: "A petition arrived from the Parishes of Sicameon today, with an offer. A mutual guarantee of our independence from outside powers. While it would prevent us, like in an non-aggression pact from using our full range of tools outside of our borders, it could shore up our flanks against an invasion, if one such should happen.\n\nWe should note, however that we can probably find a way later to get out of this...just don't take too much care of our reputation abroad."
+
+Option A: "We accept."
+  - triggers: sicameon.43
+
+Option B: "We have other plans for them."
+  - triggers: sicameon.21
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.43 [triggered by sicameon.42]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Mutual Guarantee"
+Description: "We have today signed a historic treaty. A treaty that will provide for our common defence, wherever it may be needed, against whomever may attack us or out new allies. Whenever, wherever, whomever."
+
+Option A: "We shall defend each other!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.117 [triggered by sicameon.43]
+--------------------------------------------------------------------------------
+Title: "An Ultimatum From Sicameon"
+Description: "Disturbingly, a demand has arrived from Midoria today. They demand that we sign a "Treaty of Mutual Cooperation", which would require us to allow Sicameonese military detachments to be stationed in [Root.capital.GetName] and align all of our foreign policy with Midoria. In return, they offer that they will protect us from threats both foreign and domestic, wherever they may be.\n\nFurthermore, they are requiring that we instill a "Liason Office" which would enjoy extraterritoriality in our nation to "assist law enforcement". All of this would effectively make us little more than a Sicameonese puppet. And yet, with the dangers in the world, is it worth it?"
+
+Option A: "We can benefit from their protection, surely?"
+  - add_stability = 0.05
+  - triggers: sicameon.118
+
+Option B: "Our sovereignty will not be relinquished so easily!"
+  - add_political_power = 50
+  - add_stability = -0.05
+  - add_war_support = 0.1
+  - triggers: sicameon.119
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.118 [triggered by sicameon.117]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Becomes A Protectorate"
+Description: "The people of [From.GetNameDef] have seen the light and have wisely chosen to sign the Treaty of Mutual Cooperation with our diplomats. Now, they will follow us, provided we provide for them."
+
+Option A: "We shall do our duty and defend them."
+  - add_political_power = 25
+  - add_stability = 0.025
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.119 [triggered by sicameon.118]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Offer"
+Description: "Strangely, the people of [From.GetNameDef] have refused our most generous offer of a Treaty of Mutual Cooperation. Even in the face of what could be, they have declined with no further comment. On the other claw, there is jubilation amongst our more military minded people"
+
+Option A: "Those fools will regret this!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - create_wargoal

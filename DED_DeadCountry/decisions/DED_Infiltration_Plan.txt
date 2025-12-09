@@ -1,0 +1,264 @@
+================================================================================
+DECISION: DED_Infiltration_Plan
+================================================================================
+Name: "Infiltrate Their Homes"
+Description: "While our legions of the damned and undead are an impressive sight to behold, they still falter before the great walls of the Arcturian bastions.
+
+Senior liches and necromancers within the Society of Bones have come forward with a bold plan in order to remedy this situation. Their idea is to deploy especially skilled and sadistic necromancers deep into Arcturian lands. Once in position, they will then run rampant, sowing panic, anarchy, and disorder amongst our foe."
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - deadempire.25
+  - deadempire.26
+  - deadempire.40
+  - deadempire.43
+  - deadempirenews.1
+  - arcturian.22
+  - deadempire.55
+  - arcturian.124
+  - deadempire.41
+  - deadempire.44
+  - arcturian.23
+  - deadempire.42
+  - deadempire.45
+  - arcturian.24
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.25
+--------------------------------------------------------------------------------
+Title: "Creating an Enemy Within"
+Description: "While our legions of the damned and undead are an impressive sight to behold, they still falter before the great walls of the Arcturian bastions.\n\nSenior liches and necromancers within the Society of Bones have come forward with a bold plan in order to remedy this situation. Their idea is to deploy especially skilled and sadistic necromancers deep into Arcturian lands. Once in position, they will then run rampant, sowing panic, anarchy, and disorder amongst our foe.\n\nHowever, before this plan can move forward, we must determine what the main objective of this operation is."
+
+Option A: "Operation Famine: Destroy their food."
+  - set_country_flag = DED_Poison
+  - triggers: deadempire.26
+
+Option B: "Operation Death: Terrify their knights."
+  - set_country_flag = DED_Terror
+  - triggers: deadempire.26
+
+Option C: "Operation War: Ravage their industries."
+  - set_country_flag = DED_Sabotage
+  - triggers: deadempire.26
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.26 [triggered by deadempire.25]
+--------------------------------------------------------------------------------
+Title: "The Operation Begins"
+Description: "Today, a group of truly powerful necromancers crossed through a weakly defended portion of the Arcturian border and into their lands. While the task force may appear small, the combined magical might of the selected individuals is rivaled by none, except for Rosa herself. All it will take is the discovery of a single graveyard before the Arcturians are confronted with an army at their rear.\n\nAnd when such a time comes, our armies will be prepared to exploit this weakness."
+
+Option A: "It's only a matter of time before we have the Headmaster's head."
+  - triggers: deadempire.40
+  - triggers: deadempire.41
+  - triggers: deadempire.42
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.40 [triggered by deadempire.26]
+--------------------------------------------------------------------------------
+Title: "Growing Hunger Within the Arcturian Order"
+Description: "Reports have come in, telling of our task force's exploits. Great fields of grain have been set alight. Granary stores, which were once thought safe and well preserved, have suddenly succumb to rot. Caravans of food, travelling towards military bases and cities alike, have been plundered. All across the Arcturian lands, the belts of peasant, noble, and knight alike have tightened as meals continue to grow leaner.\n\nYet, the head of our task force has called for this most ambitious plan yet. He is done with merely terrorising the countryside and wishes to set his sights on something grander. His plan calls for a risky raid upon the granary at Tarpian Rock, the largest in the order's lands and also the primary source of food throughout the capital. Its loss would absolutely devastate our enemy and most assuredly lead to a food crisis."
+
+Option A: "The best of luck to our necromancers."
+  - triggers: deadempire.43
+  - triggers: arcturian.22
+  - triggers: deadempire.55
+  - triggers: arcturian.124
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.43 [triggered by deadempire.40]
+--------------------------------------------------------------------------------
+Title: "A Daring Raid"
+Description: "Our operatives infiltrated the holy city in the dead of night, raising an army of the undead right in the heart of the Order's lands.\n\nThis army then proceeded to split into three forces. Force A laid siege to the order's central keep, while force B ran amok through the city. Both of these objectives proved futile and were quickly met by stiff and overwhelming resistance by the city guard, local knights, and quickly assembled militias.\n\nHowever, these were just a distraction for force C to advance towards the city's central granary. This force met little resistance and upon arriving at the structure sacked the building, burning both the structure, and its vast stores of food, to the ground.\n\nWith their mission accomplished, the remaining necromancers exfiltrated the city, leaving behind a populace which will soon be devastated by famine within the coming weeks."
+
+Option A: "If an army marches on its stomach, then the Arcturians are doomed?"
+  - add_ideas = HLR_poison_attack_idea
+  - set_country_flag = HLR_poison_attack
+  - set_country_flag = HLR_attacked
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Famine"
+    Description: "Griffons and Ponies alike are starving in the streets, and even our troops at the front grow weak with hunger. The situation is catastrophic, but we have no choice but to endure."
+  - triggers: deadempirenews.1
+
+--------------------------------------------------------------------------------
+EVENT: deadempirenews.1 [triggered by deadempire.43]
+--------------------------------------------------------------------------------
+Title: "The Dark Crusade on the Arcturian Order!"
+Description: "[This.GetNewspaperHeader]Reports have come in from the cold north of Griffonia, speaking of the shambling undead and vile necromancers.\n\nApparently, in the shroud of night the Arcturian Order witnessed a raid on one of their border towns. Soldiers sent to investigate found no survivors... or bodies. The Order has declared a state of emergency as they fear the Dread League marches upon their borders.\n\nThe worst is to be feared if the stalwart Arcturians fail to stand up to the Dread menace. Dark days are upon us, and the dead march upon the living."
+
+Option A: "Mors Lucis. It is time to end the reign of Light."
+
+Option B: "We must hold our lines against these fiends!"
+
+Option C: "A most concerning development, prepare our defences."
+
+Option D: "We shall watch with amusement, foolish necromancers."
+
+Option E: "These are dark days, prepare for the worst."
+
+Option F: "How entertaining, but it is none of our concern."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.22 [triggered by arcturian.22]
+--------------------------------------------------------------------------------
+Title: "The Great Fire"
+Description: "In the dead of night, a Dread League army materialised within the middle of Tarpian Rock. At first it seemed that this force was merely assembled to run havoc through our city and cause panic.\n\nHowever, as the battle dragged on a fire was reported within the east side of town. When the battle was finally over, it was discovered that the main enemy force was merely a distraction for a smaller enemy strike team which besieged the city's granary, burning the structure to the ground.\n\nWithout the granary, it is reported that the city only has a couple weeks worth of food left."
+
+Option A: "Those demons have no honour going after our food."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.55 [triggered by deadempire.40]
+--------------------------------------------------------------------------------
+Title: "Failed Terror Attack"
+Description: "News has finally broken on the fate of our task force deployed deep into the Arcturian lands.\n\nAccording to its surviving members, the force was baited into assaulting a small township near the border. During this assault it was suddenly beset on all sides by knights of the Arcturian Order. The battle which followed can only be described as a massacre, as these highly trained Arcturian cut through our ranks with little resistance.\n\nThe few necromancers who survived have fled towards our border and have made no further attempts at continuing their mission."
+
+Option A: "I should've sided with the vampires."
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - triggers: deadempirenews.1
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.124 [triggered by arcturian.124]
+--------------------------------------------------------------------------------
+Title: "Strike Force Destroyed"
+Description: "One of our border patrols encountered a contingent of necromancers on a mission behind enemy lines. They were successful in detaining the necromancers long enough for reinforcements to arrive and destroy the undead strike force. Whatever they were doing, they have failed and everyone involved has received a commendation."
+
+Option A: "Good show chaps."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.41 [triggered by deadempire.26]
+--------------------------------------------------------------------------------
+Title: "Art Exhibition"
+Description: "Reports have come in, telling of our task force's exploits. Our necromancers have led a very brutal warpath through the bordering regions, terrorising both knights and peasants alike.\n\nThey hit the Arcturians when they're on patrol, massacring whole units when they are beyond the safety of their keeps. It is then, not uncommon, for the remaining Arcturian to hold up in these fortress until we pass. In order to entice a more impassioned response, our necromancers have begun erecting monuments to their victories, using the bodies of knights as a building material. This usually has the desired effect of enraging the fortified units into sallying forth, and thus, leading to further causalities and even greater monuments.\n\nHowever, our task force commander wishes to plan something greater. He proposes the construction of a monument so grand that they can see it from Tarpian Rock. Now in order to accomplish such a thing he will need building materials, a good location, and the right inspiration.\n\nThe location is easy, just outside the End, the largest of the Arcturian fortresses. How about building materials? Well, according to some information extracted in a previous raid, there will be a column of fresh recruits heading north to reinforce the End's garrison. Lastly, inspiration? Our commander assures us that will not be a problem."
+
+Option A: "Let's make Pickman proud."
+  - triggers: deadempire.44
+  - triggers: arcturian.23
+  - triggers: deadempire.55
+  - triggers: arcturian.124
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.44 [triggered by deadempire.41]
+--------------------------------------------------------------------------------
+Title: "Piece de Resistance"
+Description: "The final nail hits its mark as a drone clambers down from the monument before us. Its a master piece of modern art, a towering showcase of passion, agony, pain, and raw creative desire funnelled into a monstrous pyramid that stands nearly 25 meters tall.\n\nOh sure, maybe it's not enough to be seen all the way at the Headmaster's keep, but it sure has the attention of the End's garrison. Even now, those pathetic knights watch as we lay the final touches to our work. They're too stricken by fear to sally forth and stop our desecration. They truly are cowards.\n\nIt's this cowardice which poisoned their ranks during our ambush, when they refused to aid their comrades. An ambush which provided more then enough materials for the architectural wonder before us.\n\nThe commander looks pleased at his work. However, he doesn't linger long, instead opting to bleed away into the night and continue his work elsewhere. However, the word of his artistic genius will spread amongst the ranks of the Arcturians with ease, reminding each knight of what lies in store for them if they venture beyond their precious walls."
+
+Option A: "Can someone make a miniature for my desk?"
+  - add_ideas = HLR_terror_attack_idea
+  - set_country_flag = HLR_terror_attack
+  - set_country_flag = HLR_attacked
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Terror"
+    Description: "Raw, animal terror grips the heart of the common Arcturian, robbing them of their sense of duty, honour, and even common sense"
+  - triggers: deadempirenews.1
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.23 [triggered by arcturian.23]
+--------------------------------------------------------------------------------
+Title: "An Act of Brutality"
+Description: "Bodies, just an endless pile of bodies. That is all that lies before our warriors at the End.\n\nIt all begin in the morning when a battalion of fresh recruits were expected to relieve our exhausted knights. Instead, just as they entered our view, they were immediately beset by the Dread League and slaughtered. However, this act alone was not enough for the sadistic necromancers before our walls. No, instead their leader began to dictate orders and over the next few hours, the bodies were meticulously arranged and assembled into a pyramid of desecration.\n\nBy dusk, the project was completed and the Dread League raiders faded into the night. Yet, even for hours after, our garrison refused to move. They were too sickened by fear to leave their safety in order to properly bury the dead.\n\nThis fear has begun to pollute our ranks, as tales of this atrocity spread like a plague throughout our lands."
+
+Option A: "We can't hide behind our walls forever."
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.42 [triggered by deadempire.26]
+--------------------------------------------------------------------------------
+Title: "A Change in Strategy"
+Description: "Reports have come in, telling of our task force's exploits. They have been busy at work, prowling along the various roadways of the Arcturian Order and harassing the supply lines of our foe. Wagon loads of timber, iron, charcoal, weapons, and all sorts of other goods and materials have been seized and either destroyed or used by our ever-growing insurgency.\n\nHowever, our forces have grown to such an point that the Arcturians have begun to reform their transport network. Instead of lone wagons or short convoys they have formed large caravans which have been paired with military escort, severely hampering our raiding efficiency.\n\nIn order to adapt to this change in the strategic situation, the commander of the task force has begun to examine the Arcturian lands for a weak point. A location which, if destroyed, would severely hamper their ability to fight.\n\nThat location would be the Sir Steele quarries, a series of mining operations located within Lifelake which produce saltpetre, a key ingredient to gunpowder. If we were to sabotage this facility, we'd be denying the enemy their main source of munitions."
+
+Option A: "Wipe Sir Steele off the map."
+  - triggers: deadempire.45
+  - triggers: arcturian.24
+  - triggers: deadempire.55
+  - triggers: arcturian.124
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.45 [triggered by deadempire.42]
+--------------------------------------------------------------------------------
+Title: "Cave In"
+Description: "Our plan went off without a hitch. It all began on the eve of our attack, when a small portion of our forces broke away from the main body and raided the town adjacent to the quarries. This diversionary attack worked like a charm and the knights tasked with the quarries' defence left behind only a skeleton crew while they rode off to save the village.\n\nThis skeleton crew was soon taken care of by our own. With the defenders gone, our necromancers went to work, absolutely ravaging the facility. Key equipment was destroyed, structures were razed, and the delicate tunnel network destroyed.\n\nIt will take weeks, if not months, for the site to be repaired. All the while, the Arcturians need for gunpowder will only worsen."
+
+Option A: "What use are muskets without gunpowder?"
+  - add_ideas = HLR_sabotage_attack_idea
+  - set_country_flag = HLR_sabotage_attack
+  - set_country_flag = HLR_attacked
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Sabotage"
+    Description: "Our production of saltpetre has been shattered, introducing a bottleneck which is crippling the production of ammunition and explosives."
+  - triggers: deadempirenews.1
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.24 [triggered by arcturian.24]
+--------------------------------------------------------------------------------
+Title: "Gunpowder Crisis"
+Description: "The Sir Steele quarries are one of the most important strategic resources within our realm, as they produce nearly 80% of our saltpetre, a key ingredient in gunpowder.\n\nSo, it can only be called a disaster that the facility has been hit by a devastating raid. Last night, the nearby township, also known as Sir Steele, was raided by Dread League forces. In response, the local garrison commander drew his troops away from the site to engage the enemy and attempt to rescue the township. While successful in this endeavour, he did leave the quarries nearly undefended.\n\nClearly, the Dread League anticipated this, as upon the commander's return, he found the quarries ransacked with equipment destroyed, storage warehouses razed, and most critically, the tunnel network completely collapsed.\n\nIt will take ages to get this facility back online, all the while our armies have only needed an increasing quantity of gunpowder."
+
+Option A: "Will we be forced to return to the sword?"
+

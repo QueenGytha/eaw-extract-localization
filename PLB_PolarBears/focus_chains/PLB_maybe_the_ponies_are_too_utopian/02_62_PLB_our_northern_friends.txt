@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: PLB_our_northern_friends
+================================================================================
+Name: "Our Northern Friends"
+Description: "There is only one other race that makes their home this far north, and that is the penguins. We have had a long friendly relationship with them, and now we can cement that relationship with an official pact opening the way for further cooperation. All polar bears are sure that they will accept our proposal with great excitement."
+
+Prerequisites: PLB_harmony_of_frost
+Cost: 5 days
+
+Effects:
+  - triggers: volsungrb.53
+
+--------------------------------------------------------------------------------
+EVENT: volsungrb.53
+--------------------------------------------------------------------------------
+Title: "The Polar Bear Emissaries"
+Description: "Polar bears from the west have crossed the border today, seeking [PNG.GetLeader] for a new diplomatic proposal of friendship. The ursines, long known for their fierce and combative nature, were unusually reserved and official when they had entered Dachaigh. Yet another strange change ever since the new Queen of theirs, Eira had taken leadership.
+
+The agreement is simple for now. A document reaffirming the long friendship of penguins and polar bears as the twin races of the far north, a pact of non-aggression, and an opening of opportunities for further cooperation between nations. It is true that those to the west have regarded us with hospitality over centuries, and we have many common ties. They clearly expect us to agree, however, and rejecting this may anger them and have... consequences."
+
+Option A: "Of course we will sign with our fellow polar race!"
+  - triggers: volsungrb.54
+
+Option B: "We have other, better plans right now."
+  - triggers: volsungrb.55
+
+--------------------------------------------------------------------------------
+EVENT: volsungrb.54 [triggered by volsungrb.53]
+--------------------------------------------------------------------------------
+Title: "Friendship Rekindled"
+Description: "Just as we expected, the emissaries we sent have returned today with the document of friendship signed and approved. Not only does it cement our agreement of non-aggression in a growing dangerous world, but it also opens the way for further cooperation and perhaps even protection. This was mostly an official ceremonial moment, as nobear expected them to decline. Either way, this is a great day for the bonds of inter-race camaraderie."
+
+Option A: "We knew we could trust our penguin friends."
+  - set_country_flag = PLB_penguin_cooperation
+
+--------------------------------------------------------------------------------
+EVENT: volsungrb.55 [triggered by volsungrb.54]
+--------------------------------------------------------------------------------
+Title: "The Penguin Betrayal"
+Description: "Shocking news, for the penguin nations has declined our attempts for diplomacy. Their refusal has left many bears shocked and confused, for the long former friendship between us has been well-documented and their choice now is shocking and rather uncharacteristic. Many are now calling for war, saying that our neighbors are not clear of mind and that something foul is afoot. And the Queen is inclined to agree. If they do not want to sign non-aggression, then they must be planning war instead, so we must strike first!"
+
+Option A: "But what could have even caused this?"
+  - create_wargoal

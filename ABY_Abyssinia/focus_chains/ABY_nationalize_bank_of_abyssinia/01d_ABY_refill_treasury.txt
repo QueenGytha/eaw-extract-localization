@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: ABY_refill_treasury
+================================================================================
+Name: "Refill The [Root.ABY_royal_loc_cap] Treasury"
+Description: "With foundations for economic recovery laid, we can now focus on our crippling lack of funds. There are several options to weigh against each other, each of them with positive and negative aspects. You will have to decide which method we shall use to restore some of your lost wealth."
+
+Prerequisites: ABY_abandon_gold_standard AND ABY_seek_trade_partners
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.63
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.63
+--------------------------------------------------------------------------------
+Title: "Replacing What Was Lost"
+Description (variant 1): ""I presume you know the agenda of today's meeting?" Dejen asked from Gomez while shuffling some papers in his paws.
+
+The [ROOT.ABY_king_loc_cap] slouched on his throne. "Yes, yes, restoring the realm's lost wealth. I still can't believe I managed to lose everything my ancestors had collected over the centuries. There were many irreplacable family heirlooms the treasury."
+"Like the Misfortune Malachite?"
+Gomez frowned.
+"You should stop thinking so much about the past, as you cannot go back and change things. We have no option but to cope with what happened and try to build a better tomorrow."
+Tension dissipated from Gomez's face. "Well said. So, how do we stop being as poor as beggars?"
+"Unlike beggars, we have multiple options at our disposal. The first and most obvious one is to temporarily raise taxes so income surpasses expenditure. Obviously, this could lead to minor unrest and political wrestling. Another option is to contact a foreign bank and try to negotiate a favourable long-term loan. We'll have to pay it back eventually, but at least we will not be crippled by lack of funds. The third option is to order the State Bank of Abyssinia to produce additional currency straight into the treasury. However, due to our currency having a fixed exchange rate to another one, this option is not available to us."
+"Hrm. So both options have a downside?"
+"Sometimes in life, there is no way to avoid negative consequences."
+"I sure have learned that. Give me a moment to think, will you?"
+Dejen bowed respectfully. "Of course, your Majesty.""
+Description (variant 2): ""I presume you know the agenda of today's meeting?" Dejen asked from Gomez while shuffling some papers in his paws.
+
+The [ROOT.ABY_king_loc_cap] slouched on his throne. "Yes, yes, restoring the realm's lost wealth. I still can't believe I managed to lose everything my ancestors had collected over the centuries. There were many irreplacable family heirlooms the treasury."
+"Like the Misfortune Malachite?"
+Gomez frowned.
+"You should stop thinking so much about the past, as you cannot go back and change things. We have no option but to cope with what happened and try to build a better tomorrow."
+Tension dissipated from Gomez's face. "Well said. So, how do we stop being as poor as beggars?"
+"Unlike beggars, we have multiple options at our disposal. The first and most obvious one is to temporarily raise taxes so income surpasses expenditure. Obviously, this could lead to minor unrest and political wrestling. Another option is to contact a foreign bank and try to negotiate a favourable long-term loan. We'll have to pay it back eventually, but at least we will not be crippled by lack of funds. The third option is to order the State Bank of Abyssinia to produce additional currency straight into the treasury. This would, however, result in a temporary sharp decrease of the currency's value."
+"Hrm. So every option has a downside?"
+"Sometimes in life, there is no way to avoid negative consequences."
+"I sure have learned that. Give me a moment to think, will you?"
+Dejen bowed respectfully. "Of course, your Majesty.""
+
+Option A: ""My subjects will understand the necessity of taxes.""
+  - add_timed_idea
+  - Grants Idea: "High Taxes"
+    Description: "Taxes are the primary source of income for any government. However, citizens tend to dislike having to contribute a portion of their hard-earned income for the greater good of the nation. Especially rich citizens, who usually worked the least to earn their wealth."
+
+Option B: ""Borrowing someone else's money is a quick and dirty solution.""
+  - add_timed_idea
+  - Grants Idea: "Foreign Loan"
+    Description: "Abyssinia has secured a loan with a reasonable interest rate from an overseas bank. Eventually, it will have to be paid back, but that's a concern for future generations. For now, it's sufficient to simply pay the interest."
+
+Option C: ""Haha, money printer go brrrr!""
+  - add_timed_idea
+  - Grants Idea: "Inflation Surge"
+    Description: "The State Bank of Abyssinia controls the monetary supply of the realm. As such, nothing stops it from just making money, especially now that the gold standard has been abandoned. However, filling the treasury in such an artificial manner will result in a temporary increase of inflation."

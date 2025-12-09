@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: NIM_city_culture
+================================================================================
+Name: "The Ecstasy of Foreigners"
+Description: "Xenoi, foreigners, have been causing problems in the city. Often drunk on wine, these magi from Wittenland are a nuisance. The reformists have taken up the cause for the foreigners, hoping to combat xenophobia. The others factions, meanwhile argue over a suitable punishment for the unicorns."
+
+Prerequisites: NIM_boule_deliberates
+Cost: 3 days
+
+Effects:
+  - triggers: nimbusia.9
+  - triggers: nimbusia.3
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.9
+--------------------------------------------------------------------------------
+Title: [nimbusia.9.t - not found]
+Description (variant 1): "Ponetagoras had made a name by taking up causes that seemed all but lost. With arguments, clever use of words and sheer charisma, he has gotten many ponies acquitted in his career. His opponents knew this and tried all sorts of disruptive tricks to prevent the reformist from speaking. However, the Boule's praesidium caught on to this and allowed Ponetagoras to deliver his oration.
+
+The philosopher started praising Nimbusian wine and by weaving myth and reality together, he suggested that Nimbusian wine was indeed ambrosia, the drink of the Gods! Even most of his opponents had to admit that saying otherwise would be blasphemy. And that was precisely what Ponetagoras wanted to hear. Continuing his argument, the pegasus argued that the Wittenlanders, tasting the divine drink, were merely possessed by the divine spirit. Any actions committed while "drunk" were then merely the will of the Gods. To go against that would be blasphemy as well. Therefore, the Wittenlanders were only guilty for obeying the Gods of Nimbusia!
+At the end of the day, the Boule had to agree with the reformists..."
+Description (variant 2): "The traditionalists had to pull a couple of tricks to stop the famed reformist lawyer Ponetagoras from speaking. By using some procedural changes, they managed to postpone the reformists' speech by a day, while being able to have Demarescios give his oration today. In it, the wise pony first stated that the crimes the foreigners committed were light, but the repercussions were large. A society was a close kinship of friends and it could only remain virtuous if the friends trusted each other. The Wittenlanders had broken the trust of the Polis and therefore had to leave the circle of friends.
+
+Demarescios reiterated again, that the group of friends needed to be careful about who to let in, as to keep the group's traditions alive. He said that he bore no ill will against the Wittenlanders, but that they had to be politely instructed to leave Nimbusia. The Boule, then, found themselves agreeing on this, skipping the pleas of the other factions."
+Description (variant 3): "Speushippos managed to secure the stage in front of the Boule for himself. His speech roused the representatives with nationalist fervour. Indeed, the pegasi state had been the protector of the Riverponies since ancient times. But the unicorns of Wittenland, instead of being grateful, used the peace we paid for with our blood to feast and drink. To add insult to injury, the Wittenlanders brought their wasteful nature to Nimbusia. If the ponies of Nimbusia were to continue to respect our laws, the government had to make a point. Arrest the unicorns!
+
+At this point much of the Boule was riled up and emotional, many did not expect Speushippos to use rhetoric, a form of arguing his master Palton despised. While the emotional Boule members drafted a warrant to be voted on by the Ecclesia, the more astute political minds of the country wondered whether Speushippos was not getting influenced more by his patron, Andreia."
+
+Option A: "A brilliant piece of oration!"
+  - add_political_power = 15
+
+Option B: "[Root.GetNimbusia9ABad]"
+  - add_political_power = -25
+
+Option C: "We should be careful, indeed."
+  - add_political_power = 15
+
+Option D: "[Root.GetNimbusia9BBad]"
+  - add_political_power = -25
+
+Option E: "We should arrest the Xenoi."
+  - add_political_power = 15
+
+Option F: "[Root.GetNimbusia9CBad]"
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.3
+--------------------------------------------------------------------------------
+Title: "The Citizens' Verdict"
+Description: "The Boule's sessions went together with a spike in anti-foreigner sentiment, especially in the countryside. Now that the deliberations are done, the people have to decide. Many citizens recognise that cooperating with our neighbours is a necessity in these times, nevertheless, many citizens consider the unicorns' behaviour unacceptable. In the end, the Ecclesia votes to..."
+
+Option A: "... promote an open society!"
+  - add_timed_idea
+  - Grants Idea: "Unicorn Culture"
+    Description: "The noble unicorns of Wittenland are well known for their extravagant parties and high culture. While this is often looked down apon as decadent by many of our people, as our cities develop we may begin thinking about importing some of this culture."
+
+Option B: "... send the troublemakers home."
+  - add_stability = 0.03
+
+Option C: "... call for the arrest of the Wittenlanders!"
+  - add_war_support = 0.03

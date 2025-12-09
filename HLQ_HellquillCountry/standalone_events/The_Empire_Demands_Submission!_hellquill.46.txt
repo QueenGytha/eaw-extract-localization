@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: hellquill.46
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: HLQ_decisions.txt
+  [DECISION] HLQ_GRI_demmand_the_knights_obay "Demand the Knights Keep To Their Old Oaths"
+           from: HLQ_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: HLQ_decisions.txt
+  [DECISION] FROM FROM
+           from: HLQ_decisions.txt
+
+Events in chain: hellquill.46, griffonian.1, hellquill.47, hellquill.48
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.46
+--------------------------------------------------------------------------------
+Title: "The Empire Demands Submission!"
+Description: "A letter has arrived today, bearing the Emperor's seal. What could prompt the Empire to turn their attention to us? A cursory reading reveals that the Empire demands their rightful vassal, the Knightly Order of Hellquill, to place themselves under the Empire's aegis, for the Riverponies have risen up in vast numbers to destroy the griffon way of life. While we've remained neutral thus far in the conflict, there's no telling when the ponies will turn their attention on ourselves. How shall respond to the Emperor?"
+
+Option A: "The ponies are a great threat, we must submit."
+  - triggers: griffonian.1
+  - triggers: hellquill.47
+
+Option B: "We can handle the ponies on our own!"
+  - create_wargoal
+  - triggers: hellquill.48
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.47 [triggered by hellquill.46]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Submits"
+Description: "The leader of [From.GetName], [From.GetLeader] has arrived today in [Root.Capital.GetName] to swear oaths of fealty to the Emperor. Predictably, they have bowed before our might."
+
+Option A: "We welcome our new vassal."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.48 [triggered by hellquill.46]
+--------------------------------------------------------------------------------
+Title: "A Diplomatic Insult!"
+Description: "Outrage! [From.GetLeader], the leader of [From.GetName] has rejected our rightful demand, claiming they don't need our protection against the Riverpony extremists! They need to be taught a lesson in manners, and know to bow before their betters!"
+
+Option A: "Their lands are forfeit to us!"
+  - create_wargoal

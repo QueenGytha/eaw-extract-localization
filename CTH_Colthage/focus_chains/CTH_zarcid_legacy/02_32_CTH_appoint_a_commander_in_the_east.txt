@@ -1,0 +1,401 @@
+================================================================================
+FOCUS: CTH_appoint_a_commander_in_the_east
+================================================================================
+Name: "Appoint The Commander Of The East"
+Description: "The generals of Colthage spend much of their time plotting and politicking, and the rest on ensuring their own forces are in good shape. It is time for the First Sufrit to appoint one of them to take up the mantle of commander of the east. But who would be capable to pacify the unruly region before it spirals out of control into a full-scale rebellion?"
+
+Prerequisites: CTH_reinforce_the_eastern_garrisons
+Cost: 5 days
+
+Effects:
+  - triggers: colthage_coltvan.1
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.1
+--------------------------------------------------------------------------------
+Title: "The New Commander of The East"
+Description (variant 1): ""Father, how did you deal with generals as problematic as these?" Zalathel Zarca, Sufrit of Colthage and heir to the Zarca Family's power, sighed as he looked up to the portrait of his father. The only answer he received was Zamilcar's proud gaze staring down from his office's wall. Taking power had been easy, but one particular problem of the Zarca inheritance was frustrating Zalathel: Coltva.
+
+Just like himself, the Coltvans had fought a war of attrition against the Storm King, but now they resisted Colthaginian control as well. Under the guise of land reform, rebel leader Zeshmunazash Zeirutid rallied the forces of Coltva. The situation was dire. Although the Colthaginian forces outgunned the rebels for now, they lacked a clear strategy. To crush the rebels, Zalathel needed to appoint one of his generals to lead the way, as he himself was indispensable in Colthage.
+
+Two candidates had come forward, although sadly both of his brothers had passed up the job. First to apply was Bezelshazzar Zerutra, ever looking to increase his own influence. It was no secret that the zebra was an addict, but he could lead a fight. If given enough incentive, Bezelshazzar would pacify Coltva, but Zalathel worried about increasing the sly general's power.
+
+The other applicant was Jebzel Zoblos, whose distaste for the Coltvan people was well known. This zebra would do whatever was within her power to crush the rebels. But she had a one-track mind, and Zalathel feared that the general might pass up opportunities to undermine the rebellion in different ways than brute force. There was also another zebra Zalathel had in mind who could've been a good candidate: Ziliad Annizalid. Unfortunately, he had proven himself to be a traitor and had defected to the constitutionalists, so he was now sitting behind bars. After weighing the two available candidates for a while longer, the Sufrit decided to name as Commander of the East... "
+Description (variant 2): ""Father, how did you deal with generals as problematic as these?" Zalathel Zarca, Sufrit of Colthage and heir to the Zarca Family's power, sighed as he looked up to the portrait of his father. The only answer he received was Zamilcar's proud gaze staring down from his office's wall. Taking power had been easy, but one particular problem of the Zarca inheritance was frustrating Zalathel: Coltva.
+
+Just like himself, the Coltvans had fought a war of attrition against the Storm King, but now they resisted Colthaginian control as well. Under the guise of land reform, rebel leader Zeshmunazash Zeirutid rallied the forces of Coltva. The situation was dire. Although the Colthaginian forces outgunned the rebels for now, they lacked a clear strategy. To crush the rebels, Zalathel needed to appoint one of his generals to lead the way, as he himself was indispensable in Colthage.
+
+Three candidates had come forward, although sadly both of his brothers had passed up the job. First to apply was Bezelshazzar Zerutra, ever looking to increase his own influence. It was no secret that the zebra was an addict, but he could lead a fight. If given enough incentive, Bezelshazzar would pacify Coltva, but Zalathel worried about increasing the sly general's power.
+
+The second applicant was Jebzel Zoblos, whose distaste for the Coltvan people was well known. This zebra would do whatever was within her power to crush the rebels. But she had a one-track mind, and Zalathel feared that the general might pass up opportunities to undermine the rebellion in different ways than brute force. The final candidate was Ziliad Annizalid, a general who sympathised with the constitutionalist faction. By all accounts Ziliad was a decent zebra, and his mild manners might help legitimise Colthaginian rule and make Zeirutid seem as the ruthless party. However, Zalathel feared the general might try to advance his own faction in Coltva, replacing one problem for another. After weighing the candidates for a while longer, the Sufrit decided to name as Commander of the East... "
+
+Option A: "Bezelshazzar Zerutra."
+  - set_country_flag = zerutra_coltva
+  - triggers: colthage_coltvan.2
+
+Option B: "Jebzel Zoblos."
+  - set_country_flag = zoblos_coltva
+  - triggers: colthage_coltvan.10
+
+Option C: "Ziliad Annizalid."
+  - set_country_flag = annizalid_coltva
+  - triggers: colthage_coltvan.16
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.2 [triggered by colthage_coltvan.1]
+--------------------------------------------------------------------------------
+Title: "Bezelshazzar Imposes Martial Law In Coltva"
+Description: "Couriers and criers spread the news through the towns of Coltva: General Bezelshazzar Zerutra had arrived with a fresh contingent of troops and a mandate from the Sufrit to restore order. His first order of business was to impose martial law. Several of the protections of the Colthaginian Constitution would be suspended in Coltva and more powers granted to the military over local police and military. Aiding the rebels in any way, such as providing directions, lodgings or supplies, would be criminal and was subject to trial by military tribunal.
+
+The news had a chilling effect on the Coltvans, with many of the zebra on the fence about the Zeirutids deciding to withdraw support. Another proclamation the general had spread was even more surprising to the Coltvans. Bezelshazzar intended to make his new headquarters in the Metzudah quarter of Kizil-Zeb, the historical centre of the town. This was a bold move and many zebras considered this a direct challenge to Zeshmunazash. Abandon his influence in the city and suffer a propaganda defeat, or fight, with Colthage still having the upper hoof in soldiers and materiel and risk losing it all.
+
+For now, Kizil-Zeb's usual garrison was still in place, a light enough detachment to allow the Zeirutids free roam of the city, as Bezelshazzar secured other strategic locations first, intend on giving the rebels time to respond to his challenge. The Colthaginians played their first move, and Coltva held its breath to see if Zeirutid would let himself be caught off-guard."
+
+Option A: "General Zerutra, you are a bold one."
+  - triggers: colthage_coltvan.3
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.3 [triggered by colthage_coltvan.2]
+--------------------------------------------------------------------------------
+Title: "The Kizil-Zeb Gambit"
+Description: "Commander of the East Bezelshazzar Zerutra looked out over the city of Kizil-Zeb from his headquarters, positioned on a hill outside the city. His troops had split up into multiple columns, preparing to move into the city from different angles. The start of the operation would not be much trouble, with the modern outskirts of the city consisting of broad straight lanes with clear avenues of attack. The real problem would be the Metzudah quarter, the hilltop which once housed a fort from which the ancient Colthaginian trading post of Kizil-Zeb grew. The streets were windy and narrow, with the buildings crammed against each other in a tight maze.
+
+But general Zerutra knew that it was not the layout of the city which made this operation so peculiar. As he peered through his binoculars, he spied for any sign of enemy movement in the city below, but he could not pierce through the tight inner-city alleys. The real difficulty of this operation was his lack of knowledge of the enemy's intention. If they had left the city open, then the challenge would be to ascertain that without having to ransack every building in the city. If not, Bezelshazzar would only find out when his troops would be stuck in close quarters fighting, denying him the use of his artillery. Of course, Bezelshazzar had full confidence in his professional soldiers in a pitched battle.
+
+The general smirked, as he had the rebels right where he wanted them. Either they trapped themselves in a siege, or they fled, showing they were nothing more than frightened peasants. Satisfied with himself, he retreated into his tent, closing the flap and taking out his favourite spirit-expanding substance. He grimaced as his eyes lit up in anticipation."
+
+Option A: "Time to spice up the thrill of victory!"
+  - triggers: colthage_coltvan.4
+  - triggers: colthage_coltvan.9
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.4 [triggered by colthage_coltvan.3]
+--------------------------------------------------------------------------------
+Title: "Bezelshazzar's Triumph"
+Description: "A few hours after he retreated into his tent, his adjutant pulled a dazed general Zerutra out of his tent and into his open roofed car. As the vehicle drove into Kizil-Zeb, his aide tried to explain the events of the day to his superior. The rebels had fled, and except for a few close calls with nervous soldiers and scared civilians, the city had been taken without incident. Although Bezelshazzar's eyes barely showed a hint of acknowledgement, his mouth curled into a sheepish smirk. What followed was a hastily arranged parade through the Metzudah quarter, with the citizens of the city watching their 'conqueror' transition from an almost catatonic state to pretending to be a god in his motorcade, slowly back to normal at the end of the day. Bezelshazzar's troops, already well aware of their general's inclinations, tried to ignore the embarrassment as best they could.
+
+However, little changed. Bezelshazzar's troops now had the unenviable task of keeping a tight watch over his new headquarters, with the city still being an refuge for rebels, while Zeirutid had his hooves free, able to strike wherever he wished from his hideouts in the mountains. Furthermore, any propaganda effect the Colthaginians had hoped to gain from the capture of the city was nullified by Bezelshazzar's absurd behaviour during the parade. Word of the debacle had even reached back to Colthage itself, with the Sufrit writing an angry letter to his general, demanding some sort of success, although The Commander of the East did not seem fazed by Zarca's threats.
+
+The general would leave the occupation to his aides, while he locked himself in his office, devising new plans to break the Cotlvan resistance. And behind closed doors, he often chose to forget about it all..."
+
+Option A: "Colthage can't afford many more victories like this one."
+  - triggers: colthage_coltvan.5
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.5 [triggered by colthage_coltvan.4]
+--------------------------------------------------------------------------------
+Title: "A Cache Of Booze"
+Description: "The Commander of the East, general Bezelshazzar Zerutra, sat on a chair on the balcony of his headquarters in Kizil-Zeb, looking at the bunch of papers he had received a day ago, and then out over the city, and then back over the papers again. He sighed and took a sip of water. No alcohol, no drugs, not even a pipe. Not on the day that everything hung in the balance. In front of him lay terms given to Bezelshazzar by Zeshmunazash Zeirutid. The rebel leader had them smuggled into the compound with a booze delivery, his signed letter politely hoping that peace could give more pleasure than even the stiff drinks. On a personal note, Zeirutid thanked the Colthaginian for taking over Kizil-Zeb without bloodshed, and mentioned how Colthaginian soldiers often acted more justly than the police officers they were assisting.
+
+The terms themselves, Bezelshazzar had to admit, were reasonable. Though worded with the skills of a seasoned negotiator, the terms were plain and without the ambiguous language which treaties were usually known for. However cunning his adversary was, he was not underhoofed. Colthage would retain sovereignty over Coltva, but the locals would be allowed a great deal of autonomy. The general had never been much of a farmer, but the papers spoke in passionate words about a land reform plan Zeirutid wished to implement, which would allow all Coltvans to take care of themselves.
+
+So now the unenviable decision was up to Bezelshazzar. Would he accept these terms, and defend his compromise with the rebels he was sent to root out to the Senate and the Sufrit? Or would he keep fighting these tenacious farmers? If he chose the latter, Zeirutid's letter plainly recommended him to save the alcohol for the Colthaginian wounded."
+
+Option A: "I will accept the terms, a toast to peace!"
+  - set_country_flag = CTH_peace_with_coltva
+  - triggers: colthage_coltvan.6
+
+Option B: "I will not risk my career for these farmers, Colthage will have order."
+  - triggers: colthage_coltvan.7
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.6 [triggered by colthage_coltvan.5]
+--------------------------------------------------------------------------------
+Title: "The Price Of Peace"
+Description: "The august halls of the Colthaginian Senate were busier than usual, as the scandal of the Commander of the East reached its conclusion. On the speaker's stand stood general Zerutra, surrounded by stone benches full of ill-humoured senators. Bezelshazzar recognised several senior officers amongst them, and when they noticed him looking, he was met by angry gazes. The murmuring died down as the eldest senator, president of the Senate by ancient precedent, tapped his staff on the ground and motioned for Bezelshazzar to speak.
+
+"Honoured senators, Colthaginians, I come bearing the gift of peace, yet my name is used in these halls as if I were her killer." Accusations of treason and addiction already started flying towards the general from the officers and their militarist supporters. In the following hour, Bezelshazzar spoke to a tumultuous senate about land reform and regionalism, becoming an unwilling advocate for the Coltvan cause. Afterwards, the first motion passed moved for the Sufrit to appoint a new Commander of the East, a sensitive political blow questioning Zalathel Zarca's authority directly.
+
+The stern-faced Sufrit declined his turn to speak, and after the Senate session was adjourned, met up with Bezelshazzar, flanked by two Sacred Band soldiers. "Good afternoon, general Zerutra. First of all, I regret the Senate's decision today."
+
+The general frowned, surprised by the Sufrit's seeming mildness. "It is understandable, if anything they would have wanted the final say on the agreement, although I doubt they would have accepted."
+
+"You have to make difficult decisions in the field, Zerutra, and every soldier lost in Coltva would have been missed elsewhere." Now the general was truly baffled, did Zarca become soft? The Sufrit noticed his general's surprise and let out a rare smile. "Do not think I agree with Zeirutid's plans. He is still a traitor and will get justice in time. But Colthage cannot be divided, not now. Have a good day, general." Bezelshazzar nodded dutifully, although privately he strongly doubted if Zalathel would ever be able to get Zeirutid in front of a judge. The general shook his head when he left the Senate himself, taking a sip of some of the drink Zeirutid had sent him weeks earlier."
+
+Option A: "It would have been a shame to put this on a wound."
+  - add_political_power = -75
+  - set_country_flag = dutchy_asked_for_this_for_some_reason
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.7 [triggered by colthage_coltvan.6]
+--------------------------------------------------------------------------------
+Title: "The Word Spreads"
+Description: "The mountain air was blowing through Zeshmunazash Zeirutid's mane as the zebra descended down to a village in one of the many small valleys that dotted the Coltvan hinterland. Under his hoof, the leader of the Coltvan rebellion was holding rolls of pamphlets. His compatriots, descending the steep path after him, did the same. "Careful now, I will take it personally if any of you falls and gets there before me." Zeirutid joked, his eyes focused downwards, careful with every step. There had been a lot of grumbling when the rebel leader had asked for volunteers for delivering pamphlets, as his fellow rebels all styled themselves dashing heroes instead of delivery colts. The grumbling turned into embarrassment when the rebel leader announced he'd just do it himself, after which volunteers rapidly applied.
+
+The zebra did not stay on the streets of the village for long and hurried to a larger building where they were quickly led in by an elderly zebra mare who smiled brightly. "Zeshmunazash, in the flesh!" She would say warmly, before inspecting the stacks of papers the Coltvan rebels gratefully put down. "We will have these spread over Coltva and beyond soon enough. I wish they didn't contain such awful news..." The mare would sigh and shake her head.
+
+"Coltvans need to know what is happening. The Commander of the East has crossed the line. Any zebra who was hoping for a peaceful solution cannot look away anymore."
+
+Again the mare would sigh. "It is simple when you bring it like that, I suppose." The mare would walk over to another room while muttering; "Now, you and your intrepid gunslingers have earned a reward for your daring actions today, what can I give you from my refrigerator?""
+
+Option A: ""Yogurt, if you'd please!""
+  - triggers: colthage_coltvan.8
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.8 [triggered by colthage_coltvan.7]
+--------------------------------------------------------------------------------
+Title: "On the Brink of War"
+Description: ""I come here with a simple message, my sufrit, the situation is spiralling out of control. Your appointee has only worsened the situation. Perhaps another zebra would have been a better fit."
+
+Zalathel Zarca wheezed at the zebra's accusation, impatient with the governor who was twenty years his senior. This stallion, who had been in charge of Coltva until the Commander of the East arrived, was a leftover from his father's inner circle. "Governor, you ask for patience, while I have waited to act for months. You are the one who did not manage to bring back order after the yetis were driven out. I do not care at all for your military advice. Tell me about this situation properly or go back to your duties."
+
+Sensing that he had little to gain from questioning the Sufrit's decisions, the governor elaborated on the Coltvans instead. "Zeirutid grows bolder by the day, encouraged by his swelling numbers. Due to, ahem..." The zebra stallion coughed politely, "Recent events, many Coltvans that were ambivalent towards us have drifted to the rebel camp. Your commander has broken what little trust the common Coltvan had left for us. Only the towns with a direct armed presence are still controlled by us and even just supplying our troops is getting expensive, as the soldiers no longer trust local suppliers."
+
+The governor eyed at the Sufrit expectantly. He had known the reign of Zamilcar Zarca, and expected Zalathel, like his father, to come up with some sort of creative solution. The sufrit, meanwhile, nodded solemnly. "So be it, I shall dispatch new orders to the garrison and mobilise reserve forces." He then turned his attention directly to the governor. "I believe we are resigned to trot the path of war, it is the only way left to save our Republic. Prepare your staff to evacuate from Kizil-Zeb immediately if the worst should occur."
+
+The governor frowned, "You see no other way, my sufrit?" Zalathel shook his head."
+
+Option A: ""If the Coltvans do not bend, they will have to be broken.""
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.9 [triggered by colthage_coltvan.8]
+--------------------------------------------------------------------------------
+Title: "Battle of Kizil-Zeb"
+Description: "The buzzing of mosquitoes was annoying general Zerutra. Otherwise, his little cloud was perfect. Truly the gods themselves could not even enjoy such comforts, if it wasn't for that blasted buzzing. With a rip his cloud was engulfed in light, and the buzzing turned into shouting, with the cacophony of battle audible in the distance. Bezelshazzar's adjutant rushed towards him and saluted, the rest of the general's staff waiting at the entrance. "Sir, the rebels, they are fighting back. They say Zeirutid is in the city, but we can't get to him. What do we do sir?"
+
+General Zerutra took a deep breath, and he seemed to be coming back to his senses. In his head an incredible migraine started stirring, instead of on a cloud he found himself at the edge of a roaring volcano. "We must stop it, before it is too late." The commander stated with a fearful gaze, barely present.
+
+His adjutant looked befuddled, stammering back. "I just told you, we can't reach him, we can't win like this-"
+
+Bezelshazzar cut off his second, "It's all going to erupt, if we don't stop it now. We have to use everything we have..."
+
+"Everything sir?" Bezelshazzar was asked by his staffer, to which he nodded determinedly. Half an hour later, the roar of dozens of howitzers silenced the volcano and brought the general back into reality. "Holy mother Aztarte..." He muttered, running towards the sound. "Cease fire, cease fire by the gods!" The general screamed his lungs out and managed to stop the barrage mid-fire. However, the damage was done. Bezelshazzar slumped down defeated as he watched the blaze on the horizon from amidst his cannons. No zebra came to comfort him, nor did the rebels come to capture him, as they were busy fighting the firestorm engulfing the historic city centre.
+
+News of the Battle of Kizil-Zeb soon spread, even making it to overseas papers, but the artillery barrage only galvanised Coltvan resistance. And at the next Zeirutid raid, the Colthaginians heard cries of: "Remember the Metzudah!""
+
+Option A: "This was the last time, I swear."
+  - add_manpower = -2500
+  - add_manpower = -1500
+  - triggers: colthage_coltvan.7
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.10 [triggered by colthage_coltvan.9]
+--------------------------------------------------------------------------------
+Title: "The Siege of Coltva"
+Description: "General Jebzel Zoblos arrived in Coltva at the head of a large military convoy. Once in the province, the mare had her forces disperse, with sizable groups heading for Kizil-Zeb, Coltartan, and even across the interior to Marelaka. All urban settlements would receive a sizeable influx of soldiers. At first, it seemed like the new Commander of the East merely intended to strengthen the garrison, but nothing could be further from the truth. Arriving in Kizil-Zeb at the head of her forces, Jebzel Zoblos would be quick to dash any hope of a gentle regime. She commanded her forces to set up camp, and ordered all non Coltvans to leave the city. Within hours, Colthaginian soldiers had set up checkpoints at every access road, and patrols had been set out to make sure no zebra could leave the city. Telecom-cables were cut, making communication to the outside difficult. Even sea-access was denied by a destroyer blocking the port. Meanwhile, the same scene would repeat itself around cities and towns all over Coltva.
+
+After the initial shock had worn off, several zebras from both in and outside Kizil-Zeb would attempt to come close to the Colthaginian perimeter, but were sent away, with warning shots if they were insistent. General Zoblos was watching with glee as she saw more and more of the city's inhabitants eye her perimeter with concern or desperation, as the realisation of what had happened sank in. Eventually, she ordered her soldiers to bring one of the braver Coltvans who had been hanging around one of the roadblocks for a while to her. The young Coltvan, barely a stallion, would look at the Colthaginian general with a contemptuous glare, held down by two of Jebzel's soldiers. "Let me go, you brutes!" The zebra demanded, struggling against the soldiers in vain while Jebzel smiled amusedly.
+
+"You Coltvans can do nothing but squirm after all..." She leaned closer, grinning widely. "Until you filthy peasants stop resisting the rule of your superiors, you and all the others in those mud huts over there will not be receiving any company, understood?"
+The Coltvan's eyes widened and his squirming only grew more intense. "You will not get away with this, you filthy daughter of Zargon! May the Deeplord swallow you and drag Colthage down with it!"
+The stallion's curse would just make Commander of the East chuckle. "Take it up with Zeirutid. And tell your leader it is up to him to decide if you will ever see fresh food again." Jebzel gestured towards her soldiers and they carried the young stallion away."
+
+Option A: "They will break soon."
+  - triggers: colthage_coltvan.11
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.11 [triggered by colthage_coltvan.10]
+--------------------------------------------------------------------------------
+Title: "Zeirutid Protests"
+Description: "Sufrit Zalathel Zarca shook his head and reread the letter on his desk, before looking up to the portrait of his father. As always, Zamilcar did not provide any advice, just a stern gaze. Zeshmunazash Zeirutid was the last zebra the Sufrit expected a letter from, not least a letter so polite, with attached photographs and reports from Colthaginian civil servants in Coltva:
+
+"Dear Zalathel,
+
+I write to you in the understanding that we both share the common decency of zebra, by which I mean a basic respect for sentient life, especially when it comes to civilians and foals. That common decency seems to not be universal, however, as your new Commander of the East has demonstrated. By besieging the cities of Coltva (which are Colthaginian cities!) she has forced the civilian population into the conflict, causing much unnecessary suffering and a lack of food. Although I oppose you politically, I believe you understand your duty as Sufrit is to defend Colthaginian citizens. Therefore, I request that you replace Jebzel Zoblos with a zebra who is not willing to endanger civilian lives. In case information about the gravity of the situation has not reached you yet, I have attached photographs and reports by your civil servants about the extent of Zoblos' crimes.
+I implore you to make the right decision.
+
+Yours Sincerely,
+
+Zeshmunazash Zeirutid"
+
+Zalathel had no idea how the Coltvan even managed to send him a letter, and he could only guess the zebra's intentions. Zarca had to admit Zoblos' methods were excessive, to put it mildly. If Zeirutid was desperate enough to beg for a replacement, however, could that mean the blockades were actually working? If that was the case, perhaps this strategy might save more lives than it would cost, in the long term."
+
+Option A: "Keep Jebzel, her methods seem to be bearing fruit."
+  - triggers: colthage_coltvan.12
+  - triggers: colthage_coltvan.13
+
+Option B: "I will not stand for this. Ziliad will salvage the situation."
+  - set_country_flag = annizalid_coltva
+  - clr_country_flag = zoblos_coltva
+  - triggers: colthage_coltvan.16
+
+Option C: "I will not stand for this. Bezelshazzar will salvage the situation."
+  - set_country_flag = zerutra_coltva
+  - clr_country_flag = zoblos_coltva
+  - triggers: colthage_coltvan.2
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.12 [triggered by colthage_coltvan.11]
+--------------------------------------------------------------------------------
+Title: "The Breakout"
+Description: ""Our objective tonight is simple, everyzebra." Zeirutid's calming voice was carried by short wave radio to attics and hideouts all over Kizil-Zeb, where Coltvan rebels clutched their revolvers and rifles tight while listening to their leader. "We escape the blockade and head for the mountains, where we have freedom of movement. For that we need to break this blockade. Everything depends on speed and coordination. Wait for my signal flare, then strike as one to overwhelm the enemy. We can do this; I will see you on the other side." With those words, Zeirutid cut off the transmission and loaded his flare gun and swung his rifle over his shoulder. Without a word the zebra headed outside, towards the rally point for his unit.
+
+Half an hour later, the silence was deafening. Zeirutid's left his unit on the edge of the city, sneaking forward himself. There he was, prone in the tall grass, as close to the entrenched Colthaginians as he dared. This had to be enough time for all units to assemble. The Coltvan reached for his flare gun and aimed towards the sky. The flare set of a cascade of action. Coltvan battle cries came from behind him and confused shouts from the front. With unflinching focus, the rebel leader grabbed his rifle and took aim at the trenches. The ringing of his shot cut through the air; the scream of his target muffled by the cranking of the bolt. A second shot sowed confusion and fear as zebra dug for cover. More flares lit up the sky and searchlights aimed towards his comrades. Zeirutid's third shot was already drowned out by fire from all sides. His eyes lost focus as he heard the hoofsteps of his comrades' race towards the trenches. Leaping to his hooves himself, Zeirutid joined them into the fray. His hooves hit the sand of the trenches. To the left a flash illuminated a frightened young Colthaginian face. With a rushed gallop and the butt of his rifle, she falls down. Safe for now. Breathing heavily, the Coltvan looks around to see only his comrades left standing in the trench, but lights and shouting in the distant indicated Jebzel' forces would soon come to plug the hole. Zeirutid again grabs his flare gun, the second flare signalling to the Coltvans it was time to scatter."
+
+Option A: "The Rebels have breached the perimeter!"
+  - triggers: colthage_coltvan.7
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.13 [triggered by colthage_coltvan.12]
+--------------------------------------------------------------------------------
+Title: "Meeting the Other Zeirutid"
+Description: ""Finally, Zarishat Zeirutid. We found her last night in a Kizil-Zeb attic after the breakout, ma'am." The soldier pointed his hoof over his shoulder towards the cell door. "Although she might not be very cooperative."
+General Jebzel Zoblos, grinned eagerly. "Oh, she will be forthcoming, I am sure!" The general then opened the cell door and trotted inside. The captured zebra inside looked like a mess. Her mane was ruffled and unkept, her eyes, which had big bags under them, stared at the general groggily. Jebzel sat down in front of Zeirutid. "Good afternoon, prisoner."
+
+Before Jebzel could say more, Zarishat interrupted, her voiced drenched in irony. "Jebzel Zoblos. You have got the wrong sibling, you just missed him. Zesh is out of town."
+The taunt managed to wipe the smile of Jebzel's face. "No, I think you are exactly who I need, Zarishat. Your brother has been quite the thorn in my side, you see."
+
+"You and me both, general." No change in tone. Now even the ever-confident Jebzel gave the Zeirutid a confused look. Was this an act? The sister seemed nothing like the brother, yet her sources told her Zarishat was with Zeshmunazash for most of the rebellion. Maybe this was just the entrance she needed. Her grin returned.
+
+"If that is so, why don't you help me get rid of this thorn? I will get you and any zebra you want out of here in no time. And you can get your home back too, if you want." Focus appeared in Zarishat's disinterested eyes, but nevertheless, the offer seemed to not phase her.
+"I'd help if I could. If Zesh had one hideout he'd have been caught already. Listen, he is way smarter than you are. If you care about your career just give up, that's my advice to you."
+Jebzel started to wheeze and punched her hoof onto the table. "Who do you think you are talking to, you filthy Coltvan? I don't think you understand. If you, or any of the other prisoners related to the rebels, don't give me something, I will have you all killed!"
+
+"Thus proving my point. For every zebra you kill, you will create a small village of rebels. Murder has a way of getting zebras riled up." General Zoblos did not even hear Zarishat's final words, she already got up and left."
+
+Option A: "We will find Zeirutid. No matter the cost."
+  - triggers: colthage_coltvan.14
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.14 [triggered by colthage_coltvan.13]
+--------------------------------------------------------------------------------
+Title: "Nothing Can be Done"
+Description: ""I didn't sign up for this, Za'al be my witness." Captain Pazeb took a big sip from the bottle of rum on his desk and took a pen in his hoof. "Why did it have to be me?" Also on his desk were multiple files of alleged rebels. The last few days, after new instructions from the Commander of the East, the definition of rebel widened considerably. At the same time, the burden of proof needed lowered and the sentence for any rebellious act was heightened. Death would be the only acceptable sentence. But Captain Pazeb was convinced the general did not sign these sentences herself. Surely then she would understand the stress she had put her officers under with these orders!
+
+After another big sip of rum, the zebra took a paper in his hoof. "Sixteen... Not even an adult. Did not show up to his landlord for work three days ago. Known slacker. Three citizens testify suspicious behaviour. Yea, yea, I'm sure some bastard was looking for a way to fire you, young stallion. Poor sod." With a flick of the pen Pazeb signed the death sentence.
+
+"Right, what have we here?" The next paper contained the details of an elderly mare. "Some sort of innkeeper? Already well above the age to retire. I don't think she can hold a rifle anymore. Let's hope no zebra will miss you. Nothing can be done."
+
+A third. A fourth. A group of six. Then Captain Pazeb lost count. Nothing can be done. Ten more? Another zebra might be worse. How big was today's stack? At least he cared. He'd say to himself. He would intervene. If it was something really bad. That's why the captain had to play along. There would be a time to make his stand. Pazeb fantasised about his heroic intervention. But surely those Coltvans would understand. Nothing can be done right now."
+
+Option A: "My bottle is empty."
+  - add_manpower = -1000
+  - triggers: colthage_coltvan.15
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.15 [triggered by colthage_coltvan.14]
+--------------------------------------------------------------------------------
+Title: "The Coltartan Camp"
+Description: "The newest structure in Coltartan was a compound surrounded by electric wire on the outskirts of the town. Ramshackle guard towers were manned day and night, overseeing the prisoners inside. Every day, columns of prisoners were marched into the camp. Some were wearing suits, some poor workers' clothes. Young, old, stallion, mare. The only thing the prisoners shared was their Coltvan heritage and having been designated a 'dangerous element' by Jebzel Zoblos. The barracks the Coltvans had to sleep in were shoddily made and the beds were whatever the Colthaginian soldier could find for them. Despite his orders, newly promoted Camp Commander Pazeb worked with local farmers to get the prisoners as much food as he could. None of his subordinates protested. No soldier lifted a hoof when he arranged pickups for arrested foals. Most of the soldiers guarding the camp were silent, only speaking when communication was necessary. Then there were the few who were louder than ever. Who could not care for the judgemental looks of the others as they consumed their lust for power over the innocent.
+
+Despite following his orders in the most gentle way he could think of, Pazeb had noticed the latest afront by Jebzel had broken something among the Coltvans. For every 'danger' they'd arrest, there would be a retaliation. By now, the camp was the only safe place for Colthaginians in the entire city. He did not know how to respond. He did not have it in him to enact reprisals. The Commander did not want anything anymore. Perhaps it would be better if he went home? No. If Pazeb went home, home would be ruined as well. At least he, and the others, still had innocent memories of home. The Coltvans did not even have that. And they would have their revenge."
+
+Option A: "This can't have been the plan."
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.16 [triggered by colthage_coltvan.15]
+--------------------------------------------------------------------------------
+Title: "Police Reform"
+Description: ""Congratulations on your promotion, commissioner." General Ziliad Annizalid smiled gently at the Coltvan, before moving over to the window of his office. "You are to be the first Coltvan police commissioner in half a century, if my notes are right."
+
+Izavel Quarzaim nodded and trotted towards the Commander of the East. "An honour I never expected, sir. One I can still scarcely believe." She pulled two cigars out of the pack in her front pocket. "But a lot of positions opened up recently. You are taking quite the risk, if I can be candid. Hah, you fired half the department! Smoke, sir?"
+
+Annizalid smiled as he looked over the sun laden street in front of his window, but he shook his head at the mare's offer. "Colthage has no need for police officers for whom the law is a means to an end, commissioner. I want Kizil-Zeb, and all the other towns and villages in Coltva to thrive, and for that the zebras here need to be able to trust the law is on their side."
+
+"Alright." The mare put one cigar back, before lighting her own. "The governor is probably going to whine to Zarca. Along with the big landowners. But I will not mess up this shot at peace, general." The police commissioner grinned. "Makes me wonder, was the corruption just as bad over in the capital?" A trail of smoke started rising from the cigar out of the open window.
+
+Annizalid's smile faded at the question. "The Storm King left our institutions in tatters and opportunists took advantage." He sighed and looked down at the medal on his uniform. "The rot goes deep. But for now, let us focus on what is within our reach, commissioner Quarzaim."
+
+Izavel took another puff from her cigar. "Za'al defends the just, general. Your actions will not be in vain. You've given me more hope in a week than I have had since I joined the force. Don't forget to keep some for yourself.""
+
+Option A: ""Let us focus on the task at hoof, commissioner.""
+  - triggers: colthage_coltvan.17
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.17 [triggered by colthage_coltvan.16]
+--------------------------------------------------------------------------------
+Title: "The End Of Army Looting"
+Description: ""Come on, captain, don't be such a bore. We just got some rum for the night. We didn't break nothing. We even got you a bottle!" One of the soldiers in Captain Pazeb's office, in the Coltartan army barracks was making excuses for their behaviour.
+With a smile, the captain took the bottle the soldier gifted him. "I can't fault you for your taste private, but our foraging trips are over now, general's orders. So you better treat every Coltvan as if they are the Sufrit's mother from now on."
+"Old Zarca's wife is still kicking?" One of the other soldiers asked defiantly.
+"Yes, corporal, and we are going to pay her a visit. When you are there, you can explain why we took all her rum. Now move out soldiers."
+
+The trio of looters saluted and then followed the captain out, with the alcohol they had acquired. Captain Pazeb marched unflinchingly to Coltartan, the soldiers behind him getting ever more embarrassed at the stares the locals were giving them. Pazeb made sure to parade the trio the long way around to the liquor store. Looking inside, the captain saw the clerk jump behind the counter when she saw uniforms. He knocked softly, raising his voice. "Good evening miss, we have come to return some goods. Could we come in?" Without waiting for an answer, the Colthaginian opened the door and the four entered the store. One shelf was laying on the floor, pieces of glass bottles scattered about the store. "This is what breaking nothing is, huh?" Pazeb muttered before trotting to the counter and putting his bottle on the counter, along with the coins to pay for it. "I apologise for the mess, ma'am, on behalf of the military."
+
+The zebra behind the counter cautiously raised her head. "Huh? Are you, are you serious?" The officer's warm smile and the shy looks of the soldiers behind him convinced the clerk before Pazeb ever could. "Yes, the ones who vandalised the store! That must have been a month's worth of damage."
+
+"I see how it is." The army captain pondered for a moment before smirking, grabbing the rum he bought and turning to face his zebras. "You are staying here tonight to clean up the damage. And then you are helping this clerk every evening until she reckons you made it up to her." He glared at the soldiers. "And if I catch any of you with alcohol for the next month, you're peeling potatoes until your hooves fall off. Are we understood?""
+
+Option A: ""Sir, yes sir!""
+  - triggers: colthage_coltvan.18
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.18 [triggered by colthage_coltvan.17]
+--------------------------------------------------------------------------------
+Title: "Another Cause Another Rebel"
+Description: ""My sufrit, I am sorry for the interruption, but could you spare a moment?" Zalathel Zarca looked surprised at the young officer who just came storming up to him in the Senate hallway. However, he was not the zebra to say no to some attention.
+
+"Very well, lieutenant, report."
+The zebra mare took a second to catch her breath, before giving the sufrit a sealed envelope. "A dispatch from our agents in Coltva, sir. There is a change in political activity."
+
+Zarca smiled, shaking his head as he broke the seal. "I appreciate your enthusiasm, but you did not need to gallop all this way to tell me the rebellion is losing strength." He unfolded the paper. "Although it never hurts to be the bringer of good news."
+
+The mare started shuffling on the spot a bit, her eyes looking at the dispatch nervously and her beating heart wishing she had been more clear to the highest ranking commander in the country. Meanwhile the sufrit's smile soured as he scanned the paper. Commander of the East Annizalid had managed to lower support for the main Coltvan rebel group; the Liberation Army of the East, this has come at a cost. Many former rebel sympathisers have started openly supporting the Constitutionalist faction of Zarca's one-time challenger Zanno Mzelqatid. This may be due to the general's own influence. When he finished reading, the sufrit's gaze, now annoyed, fell back upon the mare. "I see." Was Zalathel's only curt comment.
+
+The zebra in front of him was furiously hoping Za'al would grant her the power to sink into the floor and disappear, but the lack of divine intervention made her ask; "What are you going to do now, sir?""
+
+Option A: ""We will let Annizalid finish his work, and monitor the situation.""
+  - triggers: colthage_coltvan.19
+
+Option B: ""He can't be trusted. I will replace Annizalid with Zerutra.""
+  - set_country_flag = zerutra_coltva
+  - clr_country_flag = annizalid_coltva
+  - triggers: colthage_coltvan.2
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.19 [triggered by colthage_coltvan.18]
+--------------------------------------------------------------------------------
+Title: "A Landowner's Courtesy"
+Description: ""Mister Bodazthart will see you now, mister Zarca." The waitress tilted her head subtly towards the backroom door. The Gilded Arabian was an upper-class Ladies & Gentlecolts' Club, a den for the old money to strengthen their networks and do business. Zalathel Zarca stood up from his chair and trotted towards the backroom, where one stallion was waiting. Zaalshillek Bodazthart embodied old money. A grey mane and a gentlecolt's moustache adorned him, and the stifling smoke from his Cyanolisian cigar made the air moody. "Mister Zarca, thank you for coming on such short notice."
+"It is my pleasure mister Bodazthart." Zalathel lied through his teeth, sitting himself down in front of the landowners' unofficial leader. Few zebras could make the sufrit cancel his business to meet them, but Zaalshillek was one of them.
+
+Much to Zarca's annoyance, the next 30 minutes were spent on pleasantries, smoking, a few drinks and a plate of falafel. Zarca spent the time imagining himself arresting the old-fashioned zebra, but he knew full well he could not antagonise his most supportive faction. Finally, Bodazthart cleared his throat, and pragmatism seeped into his overly familial tone. "Now then, Zalathel, I did not call you here merely to talk about my kids and the farm." He put out his third griffonian cigar on the ashtray. "My friends in Coltva have been telling me your new appointment has been interfering with their business. They are telling me this may have an influence on their ability to donate to your cause, unless the interference would be removed, of course."
+
+It took Zalathel Zarca all of his willpower to keep calm during Bodazthart's command disguised as concern. "Mister Bodazthart, general Annizalid tells me he is merely making sure labour laws are being followed. If your friends hadn't treated Coltvans as glorified slaves-"
+Bodazthart interrupted, his tone still as sweet as before; "My friends are helping Coltvans see the virtue of hard work. I am merely relaying my friends' concerns about mister Annizalid as a courtesy to you, and to your father. As always, the decision is yours, and I will respect it either way." He smiled and briefly looked at the door, signifying the conversation was over. Zarca briefly nodded and then left the club, heading straight for his office, wondering yet again if he should replace his commander."
+
+Option A: "If the landowners want slaves, they can just buy slaves."
+  - triggers: colthage_coltvan.20
+
+Option B: "Zerutra will put Bodazhart's concerns to rest."
+  - set_country_flag = zerutra_coltva
+  - clr_country_flag = annizalid_coltva
+  - triggers: colthage_coltvan.2
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.20 [triggered by colthage_coltvan.19]
+--------------------------------------------------------------------------------
+Title: "Rebels Return To Their Fields"
+Description: ""Stop here please, corporal." Captain Pazeb said to his driver, who stopped the car in front of the wooden fence surrounding a small farm plot. "That gate was fixed since we came by here last week. Let's check it out." The captain and his driver got out of their vehicle, trotting into the property, with the corporal holding on to his rifle. Pazeb pointed towards a small barn. "Remember? That was nailed shut, now the door is open." The two zebras got close and then entered the wooden building, looking around. Both froze when they heard the distinctive sound of an Ochzor revolver being cocked.
+
+"Who's there?" A young stallion's voice said from behind a haybale.
+"I am Captain Pazeb of the Colthaginian Army, on patrol. Now come out friend, we were just having a look around." Pazeb said calmly, as the corporal aimed his rifle at the hay. After a sigh, the Coltvan emerged from behind the hay, revolver still drawn at the two others. "Army huh, I was afraid you were with the Liberation Army." He nodded at the corporal and both put their guns down. "What brings you here, captain?"
+"Just patrolling, and I couldn't help but notice this farm looks lived in again. Was the rebel life not for you, my friend?" Pazeb smiled, "Don't worry, we're not here to catch the other side's deserters."
+
+The Coltvan farmer gave a brief chuckle. "Guess you could say that. After I heard about the new police, and your commander standing up to the landowners, the old farm started calling to me." The stallion smirked. "Picked up my folks from Coltartan as well, they told me the captain there is a good zebra."
+
+Pazeb shook his head. "All that work and I still get aimed at. Either way, good luck with restoring your farm.""
+
+Option A: ""And good luck with restoring Coltva, captain.""
+  - triggers: colthage_coltvan.21
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.21 [triggered by colthage_coltvan.20]
+--------------------------------------------------------------------------------
+Title: "The Pilot Light"
+Description: "Zeshmunazash Zeirutid looked out over the small valley in the center of Coltva. Even this place, so far removed from the patrols of the Colthaginian troops, was becoming unsafe for him. General Ziliad Annizalid, constitutionalist and Zarca's surprising pick for Commander of the East, had managed to dwindle support for the Liberation Army. And he had done it without compromising on the structure of the Coltvan economy. Much to Zeirutid's disappointment, a change in tone was enough to convince many peasants to lay down their arms. Although the rebel leader had applauded the changes Annizalid did propose, including actually enforcing the rights of Coltvans towards the landed class, the Colthaginian was not willing to, or perhaps, not able to, break the power of the landowners.
+
+Rain started falling, but the zebra was too proud to go inside for now, standing defiant against the weather. Zeirutid was not the only one, of course, who was still defiant. But he had to be reasonable. Despite some support from the remaining hardliners, it would be amoral and unfruitful to continue the fight without support from the populace. "One good zebra is all it takes to protect the worst ones," he lamented. Zeshmunazash grabbed his rifle and held it firmly in his hooves. His mane started to hang low due to the water. But perhaps it was the weather which returned Zeirutid's resolve to him. "Perhaps his consciousness will call him to us at some point. Or to move against Zarca. And then the wound will be exposed again." The Coltvan turned around and grinned to himself. "I could not ignite the uprising today, but that does not mean there is no fuel for the fire." Finally the rebel leader headed inside, shaking his mane clean."
+
+Option A: ""I will keep the flame alive, if necessary, alone.""
+  - triggers: colthage_coltvan.22
+
+--------------------------------------------------------------------------------
+EVENT: colthage_coltvan.22 [triggered by colthage_coltvan.21]
+--------------------------------------------------------------------------------
+Title: "Peace In Coltva"
+Description: "Izavel Quarzaim, police commissioner of Kizil-Zeb, was making her way towards Coltva Square, the centre of the city. Only before the Storm King's rampage had the streets been so lively on a normal day. Foals were playing, and elderly zebra were sitting on benches in front of their homes instead of glaring at the street from behind curtains. With the police and the military now friendly, and the Liberation Army disintegrating, the people regained control of the street. Coltva Square too had become the bustling hub it was meant to be. Some zebras even took the time to fix up the fountain, which now made for a nice place for the young zebras to hang out. The cafés and restaurants around the square were inviting her in, but the commissioner had one specific place to go.
+
+"Ah, commissioner, I hope you will forgive me for changing the place where we meet for today. The weather simply demanded it."
+General Annizalid said when Quarzaim approached and sat down. "Not at all, Commander, I think you deserve to enjoy the fruits of your labour." She smiled genuinely; Kizil-Zeb had been peaceful for weeks now. Instead of rebel plots Quarzaim now investigated thefts and bar brawls.
+"Come now commissioner, the Coltvans did this themselves. I just reached out my hoof. They had no reason to trust me, but they took the chance." Quarzaim's retort was stopped by the waiter asking for their order, and soon both zebras were enjoying a coffee.
+
+"But I wanted to ask, Ziliad." The two had moved to a first name basis for a while now, despite Quarzaim's initial reservations. "What about Zeirutid?"
+"Nowhere to be found. He did leave a note on my desk, however."
+The commissioner raised her eyebrow. "What did it say?"
+"He said he had to stop fighting for now, but that I was not addressing structural flaws in our system." Annizalid smiled. "I think he sees a lot more flaws than I do."
+Quarzaim shook her head and chuckled, "Speaking of flaws, is Zarca jealous of you yet?"
+"Oh yes, he recalled me a few times already,""
+
+Option A: ""But I can afford to ignore his letters for a while longer.""
+  - set_country_flag = CTH_peace_with_coltva

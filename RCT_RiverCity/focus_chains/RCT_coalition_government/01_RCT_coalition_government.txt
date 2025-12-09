@@ -1,0 +1,190 @@
+================================================================================
+FOCUS: RCT_coalition_government
+================================================================================
+Name: "Divided Government"
+Description: "The start of River Swirl's second term as Chancellor has not been an easy one. Runner-up Nova Whirl has gathered a strong left-wing coalition against River Swirl and her Rijeka Harmony Party. The two leaders and their parties have radically different ideas about policies, which might result in a political deadlock. Unless a solution is found the government may cease to function."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - triggers: rivercity.13
+  - triggers: rivercity.25
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.13
+--------------------------------------------------------------------------------
+Title: "The Poverty Issue"
+Description: "One of the bitterest and most acrimonious disputes between the Harmonist and Socialist parties is the issue of poverty. Thousands of mares and stallions live on barest subsistence, and it is extremely hard for any of the poor to find gainful employment. This stagnation has continued for several years now, and both sides blame each other for failing to act appropriately. The Harmonists, being the majority party, have proposed a bill that would increase investment in industry and infrastructure, arguing that this growth would create new jobs for the poor to take up and lift themselves out of poverty, while the Socialists are unconvinced, preferring the implementation of extensive social welfare programmes. Nova Whirl, leader of the Socialist opposition party, has condemnded the Harmonist plan, calling it the "Fat Cat Benefit Act", and has threatened to expel any Socialist that supports it from her party. If more than 90% of her party follows her line on this issue, then the Harmonists may fail to secure a big enough majority to pass the bill."
+
+Option A: "The Bill finds sufficient bipartisan support."
+  - set_country_flag = RCT_bill_succeeds
+  - set_country_flag = RCT_bill_fails
+  - triggers: rivercity.14
+  - triggers: rivercity.16
+
+Option B: "Nova Whirl cracks the whip, killing the Bill."
+  - set_country_flag = RCT_public_blames_harmonists
+  - set_country_flag = RCT_public_blames_you
+  - triggers: rivercity.26
+  - triggers: rivercity.15
+  - triggers: rivercity.16
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.14 [triggered by rivercity.13]
+--------------------------------------------------------------------------------
+Title: "[Root.ResultOfBillTitle]"
+Description: "[Root.ResultOfBillDesc]"
+
+Option A: "[Root.ResultOfBillButton]"
+  - add_political_power = 25
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.16 [triggered by rivercity.14]
+--------------------------------------------------------------------------------
+Title: "The Rural/Urban Divide"
+Description: "The second issue to cause dissent in the parliament, the Sabor, is the issue of rural versus urban concerns. The Harmonist party draws much of its support from the rural farming population, while the Socialists rely almost entirely on urbanites and factory workers for their votes. However, in recent years the farmers have begun to feel that even the Harmonists are not really their friends, as they have spent more and more time dealing with budgetary and economic concerns, and less time addressing the issues that matter to them. They complain of a lack of good infrastructure, making it hard to sell their crops, of the high cost of fertiliser, making farming less profitable than it could be, and especially of the lack of policing in remote rural areas. River Swirl absolutely cannot afford to lose the farmers' support, and so she has drafted a Rural Development Plan with a view to consolidating their loyalty to Harmony. The Socialists, understandably, are less enthusiastic about this plan. While they cannot scupper the Bill entirely, they are advising that it be amended substantially to spread its funding between urban and rural areas - a move that would benefit them, and only them. The only question that remains is whether or not they will be able to secure enough support from the less-loyal Harmonists to get what they want..."
+
+Option A: "The Bill passes, unaltered."
+  - set_country_flag = RCT_rural_success
+  - set_country_flag = RCT_rural_failure
+  - triggers: rivercity.17
+  - triggers: rivercity.19
+
+Option B: "Enough Harmonists defect that the Bill must be amended."
+  - set_country_flag = RCT_mixed_investment_works
+  - set_country_flag = RCT_mixed_investment_fails
+  - triggers: rivercity.26
+  - triggers: rivercity.18
+  - triggers: rivercity.19
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.17 [triggered by rivercity.16]
+--------------------------------------------------------------------------------
+Title: "[Root.UrbanRuralTitle]"
+Description: "[Root.UrbanRuralDesc]"
+
+Option A: "[Root.UrbanRuralButton]"
+  - add_political_power = 25
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.19 [triggered by rivercity.17]
+--------------------------------------------------------------------------------
+Title: "The Talzar Commune"
+Description: "The third issue that has come before the Cabinet is an odd one. A group of urbanite, upper-middle class city ponies has left their dwellings in Rijekograd and taken up a primitive, agrarian mode of existence in the Talzar Hills, located in the state of Coltonia. They have begun to forget that they are, in fact, part of our country, and ignore the central government's orders. They refuse to pay their taxes, refuse to respect police officers, and in general act as if they were a completely independent country. Things have come to a head, as a tax collector was attacked by the Talzarites when she tried to force them to comply with the law. This has led to fresh tensions in government. On the one hoof, this is a flagrant attack on a government official, and cannot be tolerated. On the other, the official was a tax collector, and most of the public is having a hard time mustering much sympathy for a tax collector. Still, there is a general consensus that *something* ought to be done about these play-pretend farmers. After much wrangling, it has been agreed that one more diplomatic envoy should be sent to tell them to buzz off, but both political parties have suggested their own candiates for the task. The Harmonists favor the hard-muzzled marshal Hector Lipizzan, while Nova Whirl herself has offered to go as the Socialist representative."
+
+Option A: "Marshal Hector will whip some sense into those hippies!"
+  - set_country_flag = RCT_wildheart_success
+  - set_country_flag = RCT_wildheart_failure
+  - triggers: rivercity.20
+  - triggers: rivercity.22
+
+Option B: "Nova Whirl will see to this personally."
+  - set_country_flag = RCT_novaswirl_talz_success
+  - set_country_flag = RCT_novaswirl_talz_failure
+  - triggers: rivercity.26
+  - triggers: rivercity.21
+  - triggers: rivercity.22
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.20 [triggered by rivercity.19]
+--------------------------------------------------------------------------------
+Title: "[Root.TalzarTitle]"
+Description: "[Root.TalzarDesc]"
+
+Option A: "[Root.TalzarButton]"
+  - add_political_power = 25
+  - add_political_power = -50
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.22 [triggered by rivercity.20]
+--------------------------------------------------------------------------------
+Title: "Nova Makes Her Move"
+Description: "It is no secret that River Swirl and Nova Whirl hate each other, and constantly attempt to undermine each other's positions, but it was only today that their mutual disdain came fully to a head. At the climax of a particularly heated debate, Nova Whirl publicly proclaimed a motion of No Confidence in the Chancellor, and as if planned in advance, her entire party followed behind her. This puts River Swirl in an untenable position - she can no longer run a democratic government without at least the nominal confidence of the second largest party. If her own party was united, they might have been able to press on and simply ignore the Socialists, but the HSR is a loose coalition of conservatives, liberals, and social democrats united only by their fear and mistrust of the SKR. Many of her own party members abstained from voting or even (shockingly) voted No Confidence also, leaving the Chancellor with few options. She will have to go back to the polls."
+
+Option A: "Dissolve the Government and hold a snap election!"
+  - add_stability = -0.30
+  - set_country_flag = RCT_election_is_on
+  - triggers: rivercity.23
+
+Option B: "Invoke the Emergency Powers Bill and suspend the Constitution until this crisis is sorted out."
+  - add_stability = -0.1
+  - remove_ideas = RCT_unstable_government
+  - set_country_flag = RCT_harmony_prevails
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.23 [triggered by rivercity.22]
+--------------------------------------------------------------------------------
+Title: "Debate In Coltovac"
+Description: "As part of the campaign trail, both candidates have engaged in an extensive debate in Coltovac. As both are well-known for hating each other and have intimate knowledge of each other's political foibles, this debate drew a huge crowd, expecting to see mud-slinging on an unprecedented scale - and they were not disappointed. Though the umpire tried to keep the debate on point, it quickly devolved into a shouting match about who was responsible for the government's inability to get anything done. Police eventually had to disperse the crowd and end the "debate" prematurely in order to prevent a riot from breaking out. Nonetheless, the crowd on that day was more impressed..."
+
+Option A: "...by River Swirl."
+  - triggers: rivercity.24
+
+Option B: "...by Nova Whirl."
+  - triggers: rivercity.24
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.24 [triggered by rivercity.23]
+--------------------------------------------------------------------------------
+Title: "Day of The Deputy"
+Description: "As the short snap election nears its close, both parties realised the need to keep River Swirl and Nova Whirl away from each other, for fear that the closing debate of the campaign would result in a riot in the capital. As such, this debate was chaired by a representative chosen by the party leadership, rather than by the party heads themselves. On one side, the Harmonists were represented by Marshal Hector Lipizzan, while the Socialist Party elected Nova's second-in-command, Caramel Haze, to speak for them. This debate, though more orderly than the previous, was still filled with fiery oration, as Caramel Haze is a far more stringent Stallionist than Nova Whirl, while Hector is a stern anti-Communist. Thankfully, the animated rhetoric did not result in animated rioters, and at the end of the day, the crowd was most convinced by..."
+
+Option A: "...Hector's patriotism."
+
+Option B: "...Caramel's revolutionary zeal!"
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.26 [triggered by rivercity.24]
+--------------------------------------------------------------------------------
+Title: "The Emergency Powers Bill"
+Description: "The HSR is a broad tent of political viewpoints, united only by their fear and hatred of Communism. As such, they rarely agree on anything, and River Swirl cannot even trust the majority of them to support her on hard issues most of the time. However, today, in a rare display of unity, the party has unanimously passed a resolution to provide the Chancellor with wide-ranging powers in the event of an "Emergency". Ostensibly meant to preserve the Republic's ability to fight wars and suppress rebellion without being crippled by obstructionist politicians, many note that the Bill leaves the definition of "Emergency" up entirely to the discretion of the Chancellor, and thus is a dangerous first step on the path to autocracy. Despite these concerns, the HSR has been so disgusted by the recent Socialist attempt to paralyse our democracy that it has consented to allow this bill to be drawn up. The Bill was voted through by a rare united front of Harmonists, and now all that River Swirl needs to do is sign the Bill into law..."
+
+Option A: "I must think this over for a while."
+  - set_country_flag = RCT_effin_gommies
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.21 [triggered by rivercity.26]
+--------------------------------------------------------------------------------
+Title: "[Root.TalzarTitle]"
+Description: "[Root.TalzarDesc]"
+
+Option A: "[Root.TalzarButton]"
+  - add_political_power = 25
+  - add_political_power = -50
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.18 [triggered by rivercity.21]
+--------------------------------------------------------------------------------
+Title: "[Root.UrbanRuralTitle]"
+Description: "[Root.UrbanRuralDesc]"
+
+Option A: "[Root.UrbanRuralButton]"
+  - add_political_power = 25
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.15 [triggered by rivercity.18]
+--------------------------------------------------------------------------------
+Title: "[Root.AreWeBlamedTitle]"
+Description: "[Root.AreWeBlamedDesc]"
+
+Option A: "[Root.AreWeBlamedButton]"
+  - add_stability = -0.03
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.25
+--------------------------------------------------------------------------------
+Title: "The Election Comes To A Close"
+Description: "[Root.ElectionResultsDesc]"
+
+Option A: "[Root.ElectionResultsButton]"
+  - remove_ideas = RCT_unstable_government
+  - set_country_flag = RCT_communism_prevails
+  - set_country_flag = RCT_harmony_prevails
+  - clr_country_flag = RCT_election_is_on

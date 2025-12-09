@@ -1,0 +1,71 @@
+================================================================================
+EVENT CHAIN: lakecityflavor.13
+
+TRIGGERED BY:
+  [EVENT] lakecityflavor.12
+  [EVENT] lakecityflavor.13
+
+Events in chain: lakecityflavor.13, lakecityflavor.14, lakecityflavor.12, lakecityflavor.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.13
+--------------------------------------------------------------------------------
+Title: "A Royal Birthday"
+Description: "During the First Principality of Lake City, the birthday of the Grand Prince or Princess was a national holiday that the entire nation celebrated. Across the land parades were planned, patriotic decorations adorned buildings, and the gates of Hoofboka Palace were opened for the public, a rarity considering the private nature of the monarch.
+
+At noon, the Grand Prince or Princess would then stand upon one of the palace's balconies, with their entire family, and address the public, thanking them for their well wishes and loyalty. This was then followed by a small speech.
+
+While Heavenly Snow has requested that his birthday not be celebrated, his senior advisors are attempting to consult him to do otherwise. This event could act as a much-needed morale boost for our Ponies as the celebrations would hopefully distract them from the worst of the restoration's growing pains."
+
+Option A: "Heavenly Snow folds, may the birthday plans commence."
+  - triggers: lakecityflavor.14
+
+Option B: "We must respect the Grande Prince's wishes."
+  - triggers: lakecityflavor.15
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.14 [triggered by lakecityflavor.13]
+--------------------------------------------------------------------------------
+Title: "Happy Birthday, Heavenly Snow!"
+Description: "Across the nation, bells chimed at noon, ringing once for each year of Heavenly Snow's life. Buildings, both private and public, have decked themselves out in bunting embroiled with the royal emblem and colours.
+
+In Jezeragrad, a parade passed through the city, making sure to detour near the palace. It lasted for well over an hour as military units, troops of performers, floats, and flocks of loving citizens joined together to celebrate the Grand Prince's birthday.
+
+Later in the day, the gates of Hoofboka Palace were opened and crowds numbering in the tens of thousands swarmed through to catch a rare opportunity of the royal grounds and gardens. Then, at noon, the Grand Prince and his wife took their place upon a balcony, waving to the crowds.
+
+Heavenly Snow thanked his subjects for coming out to wish him a Happy Birthday, and appreciated their loyalty. He then gave a brief speech discussing the bright future ahead for Lake City and his ambitions for a utopian society."
+
+Option A: "Here's to another year!"
+  - add_political_power = 5
+  - add_stability = 0.01
+  - triggers: lakecityflavor.12
+
+Option B: "Happy Birthday, but must we see this every year?"
+  - add_political_power = 5
+  - add_stability = 0.01
+  - set_country_flag = hide_birthdays
+  - triggers: lakecityflavor.12
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lakecityflavor.15 [triggered by lakecityflavor.13]
+--------------------------------------------------------------------------------
+Title: "Happy Birthday, Heavenly Snow?"
+Description: "The Ponies of Lake City were distraught to learn that the Grand Prince would not be resuming the tradition of celebrating his birthday in a grand fashion. However, they respected the wishes of their monarch and will make sure to keep their celebrations private.
+
+However, the Prince seemed relieved at not having his birthday turned into a national event. He thanked his generals, ministers, and advisors for their support of his decision before retreating to his quarters for a more personal birthday ceremony.
+
+This event was attended by just himself, his wife, and a few personal friends."
+
+Option A: "Happy Birthday, Heavenly Snow."
+  - add_stability = -0.03

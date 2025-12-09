@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: BUF_conquest_of_homeland
+================================================================================
+Name: "Conquest of Homeland"
+Description: "At long last, we can retake our ancient home! The buffalo will roam free!"
+
+Prerequisites: BUF_NLR_war
+Cost: 5 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: bufstate.38
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.38
+--------------------------------------------------------------------------------
+Title: "Chief Greyhorn and Chief Thunderhooves"
+Description: "Chief Greyhorn wants to attack Equestria and retake the lands of the buffalo. Chief Thunderhooves wants to wait for a better moment to strike. Some say that appleloosian ponies may rise against Equestrian government."
+
+Option A: "We attack."
+  - set_country_flag = support_chief_greyhorn
+
+Option B: "We wait."
+  - set_country_flag = support_chief_thunderhooves

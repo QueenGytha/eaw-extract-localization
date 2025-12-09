@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: FLO_fate_of_rosebrune
+================================================================================
+Name: "The Fate Of Our Rivals"
+Description: "Now that we have at last usurped our nemeses and liberated Flowena from their oppressive rule, we must decide what to do with them. Maybe it is best to simply exile them, or perhaps we can show them mercy when they would've shown us none and thus prove our moral superiority."
+
+Prerequisites: FLO_champions_of_the_people
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.81
+
+--------------------------------------------------------------------------------
+EVENT: flowena.81
+--------------------------------------------------------------------------------
+Title: "Deciding Their Fate"
+Description: "Almost a century ago we were ousted by our fellow patricians and de Rosebrune, our most bitter rivals who had lead the conspiracy against us, seized power in the city and held it until now. Many in our family say time has come for payback, while others think by showing mercy we prove our moral superiority over them. We could banish the entire wicked and greedy family from Flowena, forbidding them from entering our home city ever again, or simply remove them from all positions in the Seigneurie and ensure they shall never step with their paws inside the People's Palace. The kindest proposal is to simply leave them be, and a few of our family members even say we could learn to cooperate with each other at last. Ultimately, it is up to Anna de Indigo to decide, for she is the mayor and the current head of the family."
+
+Option A: "Exile them."
+  - add_political_power = -100
+  - add_stability = 0.1
+  - set_country_flag = FLO_rosebrune_unavailable
+
+Option B: "Ban them from the Seigneurie."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - set_country_flag = FLO_rosebrune_unavailable
+
+Option C: "Leave them alone."
+  - add_political_power = 50
+  - add_stability = -0.1
+  - set_country_flag = FLO_sekrit_bypass

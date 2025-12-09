@@ -1,0 +1,75 @@
+================================================================================
+FOCUS: MIT_coalition_victory
+================================================================================
+Name: "Fascio-Communist Victory!"
+Description: "Many said it couldn't be done, but the unified coalition of the fascists and the communists have finally secured an electoral majority. Asterion waits with bated breath for how these parties made up of minotaurs, who once swore that real change could only come through violent revolution, will govern."
+
+Prerequisites: MIT_political_effort
+Cost: 8 days
+
+Effects:
+  - add_political_power = 50
+  - Grants Idea: "Remaining Divisions"
+  - triggers: asterion.50
+  - triggers: asterion.56
+
+--------------------------------------------------------------------------------
+EVENT: asterion.51
+--------------------------------------------------------------------------------
+Title: "A Heated Debate"
+Description: "Another debate has broken out in the legislature today over policy decisions that are drawn out firmly on party lines. Only one faction can come out on top here, who will it be?"
+
+Option A: "The fascists carry the debate."
+  - add_political_power = -25
+
+Option B: "The communists carry the debate."
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: asterion.52 [triggered by asterion.51]
+--------------------------------------------------------------------------------
+Title: "Communist Support Grows"
+Description: "A new socialist campaign has begun to gain traction amongst the people, strengthening the communist position in the coalition."
+
+Option A: "Socialism is socialism."
+
+--------------------------------------------------------------------------------
+EVENT: asterion.53 [triggered by asterion.52]
+--------------------------------------------------------------------------------
+Title: "Fascist Support Grows"
+Description: "A powerful orator has spoken at a fascist rally in one of our major cities today. Reports are saying the people were very convinced."
+
+Option A: "Asterion forever!"
+
+--------------------------------------------------------------------------------
+EVENT: asterion.54 [triggered by asterion.53]
+--------------------------------------------------------------------------------
+Title: "Enótita Loyalists Protest"
+Description: "Ever since the coalition took power, old members of the Enótita has been protesting our policies that they see as "un-democratic". While technically they have the full right to do this, we would prefer if they didn't."
+
+Option A: "It's their democratic right."
+  - add_political_power = -5
+
+Option B: "Crack down on these troublemakers!"
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: asterion.55 [triggered by asterion.54]
+--------------------------------------------------------------------------------
+Title: "Deadlock in Parliament"
+Description: "Things are beginning to grind to a halt in the parliament today as the rifts between the coalition members grows even wider, preventing the country from doing almost anything."
+
+Option A: "The differences between us are too great."
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: asterion.56
+--------------------------------------------------------------------------------
+Title: "Minister Tensions"
+Description: "A new member of the cabinet for our nation must be chosen and both members of the coalition are pushing their own candidates. Who wins out in the end?"
+
+Option A: "The Fasistikí Paliá Frourá candidate is chosen."
+  - set_country_flag = MIT_fascist_path
+
+Option B: "The Kókkini Katharótita candidate is chosen."
+  - set_country_flag = MIT_communist_path

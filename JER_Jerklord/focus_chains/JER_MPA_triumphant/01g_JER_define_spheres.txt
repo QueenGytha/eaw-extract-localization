@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: JER_define_spheres
+================================================================================
+Name: "Propose The Volino Agreement"
+Description: "The Volino Agreement is a treaty that if signed, will allow the freedom of movement between the Wingbardian's Karthinian Pact, and our own Entente. While this will increase immigration and ease of trade between our two factions, it will also serve to keep ourselves and our spheres of influences from conflicting with each other."
+
+Prerequisites: JER_new_friends
+Cost: 5 days
+
+Effects:
+  - triggers: aquileia.157
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.157
+--------------------------------------------------------------------------------
+Title: "The Volino Proposal"
+Description: "The Aquileian Republic has sent us a diplomatic proposal, the Volino Agreement. Under it, our nations and those in our factions would have freedom of transit between each other, which the Aquileians say will ease trade and immigration between us. It will also better define our spheres of influence and help pave the way for future cooperation. What do we say?"
+
+Option A: "We agree!"
+  - triggers: aquileia.158
+
+Option B: "We must respectfully decline."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: aquileia.159
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.158 [triggered by aquileia.157]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Accept"
+Description: "Our diplomats have reported back with success! The Wingbardians have chosen to sign the Volino Agreement, allowing full freedom of transit between our two nations. This is a great stepping stone for future cooperation."
+
+Option A: "Splendid!"
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.159 [triggered by aquileia.158]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Decline"
+Description: "Unfortunately, Wingbardy has chosen to decline the Volino Agreement. For whatever reason, Beakolini rejected our proposal, sending our diplomats home empty-clawed. While this does not mean the end of our diplomatic options, it does not bode well for any further agreements in the near future."
+
+Option A: "Sad!"

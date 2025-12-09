@@ -1,0 +1,63 @@
+================================================================================
+DECISION: GRF_demand_delayed_payment
+================================================================================
+Name: "Demand Delayed Payment from [From.GetName]"
+
+
+Triggered Events:
+  - griffons.70
+  - griffons.71
+  - griffons.72
+
+--------------------------------------------------------------------------------
+EVENT: griffons.70
+--------------------------------------------------------------------------------
+Title: "[From.GetName] demands payment"
+Description: "Luckily for us, [From.GetName] previously agreed to our request for a delayed payment for their mercenaries. Now, they believe that the delay has gone on for too long, and they are demanding us to pay our debts."
+
+Option A: "Time to empty our wallets..."
+  - remove_ideas = GRF_got_mercs_delayed
+  - remove_ideas = TRD_got_mercs_delayed
+  - clr_country_flag = considering_delaying_payment_
+  - add_timed_idea
+  - add_timed_idea
+  - triggers: griffons.71
+
+Option B: "Not a penny for those bastards!"
+  - remove_ideas = GRF_got_mercs_delayed
+  - remove_ideas = TRD_got_mercs_delayed
+  - clr_country_flag = considering_delaying_payment_
+  - create_wargoal
+  - triggers: griffons.72
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.71 [triggered by griffons.70]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] is paying their debts"
+Description: "As we demanded, [From.GetName] is now finally coming back to paying off their debts with us. Finally they are fullfilling their half of the bargain, too."
+
+Option A: "Money is what it's all about!"
+  - add_timed_idea
+
+Option B: "Money is what it's all about!"
+  - add_timed_idea
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.72 [triggered by griffons.70]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses to pay"
+Description: "Incredibly enough, those bankruot bastards in [From.GetName] have refused to pay off their debts with us. While we, naturally, fullfilled the contract by sending them valuable and expensive mercenary troops, they have now refused to pay for these very troops!\n\nWe will certainly not let this stand. If they won't pay voluntarily, then we will make them pay by force!"
+
+Option A: "We'll get our pay. One way or another."
+  - create_wargoal
+

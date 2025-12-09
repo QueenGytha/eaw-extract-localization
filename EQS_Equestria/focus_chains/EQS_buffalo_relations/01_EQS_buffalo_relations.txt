@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: EQS_buffalo_relations
+================================================================================
+Name: "Buffalo Relations"
+Description: "Even after the Applelosan settlement, the bonds between local ponies and buffalo remain tenuous, at best. While the native creatures only seek to preserve and maintain their way of life, undisturbed and static for centuries, greedy developers see the buffalo land and dream of riches both on the ground and under it. Surely, there must be a compromise that satisfies the teachings of harmony?"
+
+Prerequisites: None (root focus)
+Cost: 5 days
+
+Effects:
+  - triggers: equestria.2
+
+--------------------------------------------------------------------------------
+EVENT: equestria.2
+--------------------------------------------------------------------------------
+Title: "Buffalo Problem"
+Description: "Pinkie Pie, the Element of Laughter has volunteered to go to the Buffalo as an envoy to broker an agreement between Equestria and the Buffalo. However, the risk of going alone into what probably qualifies as something close to hostile territory has given several senior military officers pause and they have directly petitioned the Crown to instead greenlight a full military 'intervention' to the Buffalo to end the problem once and for all. However, despite the Dotted Line Report, the optics of the Royal Guard engaging in what qualifies as an illegal occupation would give even the most hardened militarist in Equestria pause.
+
+Of course, while a full military occupation and invasion would definitively solve the problem of the Buffalo once and for all, even at the cost of losing the moral high ground, an envoy opens the door to both peaceful coexistence and maybe even the integration of the buffalo into Equestria itself. There's just one problem with an envoy and diplomatic propositions and pressure. The Buffalos could always end up rejecting our advances which would leave us out of options, out of a solution and out of a good image. But ultimately, a solution must be taken. What should be our course of action?"
+
+Option A: "Send the envoy. Such militaristic rhetoric does not have a place in our nation."
+  - add_political_power = -35
+  - triggers: bufstate.1
+
+Option B: "Start the engines, let's get this over with."
+  - add_political_power = -250
+  - add_stability = -0.15
+  - add_war_support = -0.15
+  - declare_war_on
+  - create_wargoal
+  - triggers: bufstate.2
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.1 [triggered by equestria.2]
+--------------------------------------------------------------------------------
+Title: "Equestria's friendship"
+Description: "An official envoy was sent to our chiefs from Equestria. They offer their friendship and want to resolve all of the past misunderstandings. Sheriff Silverstar did not attend the procession, however. Can we trust the ponies?"
+
+Option A: "Their intentions are genuine."
+  - triggers: equestria.63
+
+Option B: "Never trust a pony."
+  - set_country_flag = buffalo_denied_friendship
+  - triggers: equestria.64
+
+--------------------------------------------------------------------------------
+EVENT: equestria.63 [triggered by bufstate.1]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] accepts our friendship"
+Description: "Negotiations with the buffalo chiefs took a whole day, however, Chieftess Strongheart managed to persuade them to accept our friendship and cooperation. Buffalo and ponies stand united."
+
+Option A: "Great."
+  - add_political_power = 20
+  - set_country_flag = got_buffalo_response
+
+--------------------------------------------------------------------------------
+EVENT: equestria.64 [triggered by equestria.63]
+--------------------------------------------------------------------------------
+Title: "Buffalo chiefs do not see us as friends"
+Description: "Negotiations with the buffalo chiefs took a whole day, and, despite the efforts of Chieftess Strongheart to persuade the chief council, the old grudges took over the chiefs' hearts. They do not wish to be closer to the ponies of Equestria."
+
+Option A: "Oh, what can we do then..."
+  - set_country_flag = skip_annexing_buffalo
+
+Option B: "The generals were right all along..."
+  - add_political_power = -230
+  - add_stability = -0.10
+  - declare_war_on
+  - create_wargoal
+  - triggers: bufstate.2
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.2 [triggered by equestria.64]
+--------------------------------------------------------------------------------
+Title: "Equestria Chooses War"
+Description: "Our worst fears are confirmed, as it seems that the treacherous government of [EQS.GetName] has decided to attack us without provocation. We shall teach those ponies how buffalo fight!"
+
+Option A: "We will defend our land to the last!"

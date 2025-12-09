@@ -1,0 +1,32 @@
+================================================================================
+DECISION: CHN_severyana_protectorate
+================================================================================
+Name: "Form the Severyana Protectorate"
+
+Cost: 15 political power
+One-time decision
+
+Triggered Events:
+  - changelings.903
+  - stalliongrad.98
+
+--------------------------------------------------------------------------------
+EVENT: changelings.903
+--------------------------------------------------------------------------------
+Title: "Our Town is not ours anymore :c"
+Description: "Never trust changelings!"
+
+Option A: "Damn it!"
+  - set_country_flag = is_changeling_puppet
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.98
+--------------------------------------------------------------------------------
+Title: "The War is Over"
+Description: "The war against Changelings is over and the new overlords are dictating their own rules. Stalliongradian Republic is going to be reformed into a new state under Changelings' protectorate."
+
+Option A: "Is this the end?"
+  - add_political_power = -300
+  - set_country_flag = is_changeling_puppet
+  - retire_country_leader
+

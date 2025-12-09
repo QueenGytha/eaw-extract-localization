@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: FRN_cooperate_with_socialists
+================================================================================
+Name: "Cooperate With PSA"
+Description: "Partito Socialista Agrario, the agrarian socialist party, has always opposed Wingbardian influence and protests the rise of fascism. Count Francis thinks their ideas align with his own and considers asking for their assistance. This must be kept secret from the nobility and the blackwings of LPF, for they despise leftists."
+
+Prerequisites: FRN_allies_not_subjects
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.4
+
+--------------------------------------------------------------------------------
+EVENT: francistria.4
+--------------------------------------------------------------------------------
+Title: "An Unlikely Ally"
+Description: "The leader of PSA, Mario Vicino, wandered in the entrance hall of Martlewing Castle, his beak open in awe and eyes wide open. "Mamma mia, such a fancy abode for a mere clawful of griffons!" he exclaimed.
+
+"P-please, keep it q-quiet," Count Francis asked, standing next to him. "This meet-ting is supposed to be sec-cret."
+"My apologies, mister Francis. I am simply amazed by the luxury your family has. I lived my entire life in a mud hovel, eating grandma's pasta every day! Meanwhile I am sure you enjoy a different species of fish every meal."
+"N-no, I don't e-eat much. A-anyways, I have some q-questions for you, first of-of all."
+"Go ahead, then. I am very curious to know why a Count wishes to talk to a lowly peasant like me."
+"You and your p-party oppose W-Wingbardian influence, right?"
+"Yes," he said and nodded.
+"You also have the b-best interest of the p-people in mind?"
+"Yes of course," he said and nodded again.
+"And you want to d-do something about those b-blackwing... blackwing thugs?"
+"Yes, yes!" he said and nodded quickly. "Why are you asking all this?"
+"Y-you are perfect then. I-I am asking for y-your help."
+His eyebrows rose. "My help? Of me and PSA? Oh, such a privilege! Francis VIII would've loved to behead us all personally. You are not at all like him!" He grabbed Francis' claw and shook it enthusiastically. "Mister Francis, from now on you are considered our comrade!"
+Francis smiled ever so slightly. Behind him in the shadows, an eavesdropping guard turned to leave. She had heard enough. Zarfatti would be furious when she revealed this meeting to her."
+
+Option A: "Well this was unexpected."
+  - set_country_flag = FRN_socialist_cooperation_flag
+  - triggers: francistria.5
+
+--------------------------------------------------------------------------------
+EVENT: francistria.5 [triggered by francistria.4]
+--------------------------------------------------------------------------------
+Title: "A Scandalous Ally"
+Description: "On the following day, the frontpage of Campi di Taloncana contained the news about Count Francis personally endorsing the communist PSA party. Soon rumours began to form of the cause of the strange act. Fascists of LPF were, unsurprisingly, outraged and claimed the leader of PSA Mario Vicino had somehow extorted or threatened the Count for political favours. Once Lady Bianca of Eatela heard of this, she immediately took a train to Francistria City to meet with the Count.
+
+"If I may ask, what were you thinking?" Bianca asked. Francis was sitting behind his desk, absentmindedly shuffling papers so he had an excuse to avoid eye contact.
+"Y-you told me I should g-get help. And s-so I did."
+"But why some dirty communist peasants? I'm not angry, I just want to understand. It's... strange."
+Francis let out a deep sigh. "They are l-like me, the p-peasants. Always op-pressed and bullied and t-told they can do n-nothing. But unlike m-me, these socialists st-truggle to make the world a b-better and more eq-qual place, free of oppression and f-fear. It's b-better to ask, why wouldn't I ask t-their help?"
+
+Bianca nodded, now realizing his motivation. "I... see. If you put it that way, I can understand why you did it. But it was still a rather silly thing to do, as the fascists and nobles are upset."
+"To Tartarus with them," Francis muttered, without stuttering. "Bunch of bullies. I don't care for them."
+Bianca raised an eyebrow. "Not even me? I'm a noble, after all."
+With a faint smile, Francis glanced at her eyes. "With you, I sup-pose I c-can make an excep-ption.""
+
+Option A: "Let's hope this all turns out well."
+  - add_political_power = -50
+  - triggers: francistria.7
+
+--------------------------------------------------------------------------------
+EVENT: francistria.7 [triggered by francistria.5]
+--------------------------------------------------------------------------------
+Title: "Tarrin Socialists Express Support"
+Description: "An unexpected message has been delivered to Count Francis from the Tarrin Liberation Front. While the police suspected the letter to contain a bomb, it proved to be completely innocuous and was presented to the Count. In the message, Corina Trasviraire, the leader of the socialist faction in the resistance movement, commended Francis for choosing to cooperate with their comrades in the PSA and for boldly refusing to back down even after protests from the fascists of LPF. She wished he would listen to the advice of Mario Vicino in regards to the rights of peasants and workers. As a further sign of cordiality, she promised the Tarrinian socialists would not commit any acts of terrorism for an entire week."
+
+Option A: "They have the right to do this."
+  - add_political_power = 10

@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: RCT_declare_riverland_soviet_union
+================================================================================
+Name: "Proclaim The Riverland Socialist Union"
+Description: "[Root.SocialistUnionProclamationDesc]"
+
+Prerequisites: (RCT_everypony_must_fight OR RCT_KGB_misinformation)
+Cost: 8 days
+
+Effects:
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - triggers: rivercity.1917
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1917
+--------------------------------------------------------------------------------
+Title: "Nova Whirl Sends An Invitation"
+Description: "A delegation from River Republic arrived in our capital today. They presented us a formal invitation from Chancellor Nova Whirl to join the new Riverland Socialist Union, which will replace the old River Coalition. Treaty of Coltstream and all its clauses will be nullified and all countries are asked to sign the new Treaty of Rijekograd, which requires every member nation to have a socialist constitution that abolishes private ownership and promotes liberty and equality in all facets of society. If we do not accept, we will not join this Union."
+
+Option A: "We happily accept her invitation."
+  - annex_country
+
+Option B: "What?! This is outrageous!"
+  - create_wargoal

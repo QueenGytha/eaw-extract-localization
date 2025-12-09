@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: NIM_fascism_focus_12
+================================================================================
+Name: "Forced Industrialisation"
+Description: "We cannot afford to let our industry fall behind. Whatever the cost, we need new factories now! Luckily, we have an excess of labour. We can lower the supply of labourers and increase demand..."
+
+Prerequisites: NIM_fascism_focus_9
+Cost: 8 days
+
+Effects:
+  - add_manpower = -20000
+  - add_manpower = -10000
+  - triggers: nimbusia.55
+  - triggers: nimbusia_news.2
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.55
+--------------------------------------------------------------------------------
+Title: "Atrocities In Nimbusia"
+Description: "It was well known that Nimbusia had a peculiar way to deal with some of their ponies. The Helot class of Nimbusians were barely treated better than slaves and did most of the hard work in the country. However, the River Coalition allowed it, since the Nimbusian Pegasi Army was essential for the protection of the alliance. However, a new political faction has taken hold of Nimbusia, instating an even more ruthless military dictatorship. Reports are reaching us that Helots are now killed arbitrarily and indiscriminately in a campaign to control the populace through fear. This completely contradicts the founding principles of the Treaty of Coltstream. What do we do?"
+
+Option A: "We must stop this!"
+
+Option B: "We cannot afford to antagonize Nimbusia..."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_news.2
+--------------------------------------------------------------------------------
+Title: "Atrocities In Nimbusia"
+Description: "[This.GetNewspaperHeader]News from purist-controlled Nimbusia has slowly been travelling to the outside world. It was a well-known fact that the Nimbusians had a class of slaves to cater to their every need, but usually, these helots were treated quite well. The purists, however, have grown paranoid about a helot uprising and have gone to extreme measures to quell any dissent. Random killings are being used to spread fear amongst the poor ponies who are now at the mercy of their own government. "
+
+Option A: "They're just helots though!"
+
+Option B: "This cannot be left unanswered!"
+
+Option C: "I thought they hated us, not each other."
+
+Option D: "Terrible."

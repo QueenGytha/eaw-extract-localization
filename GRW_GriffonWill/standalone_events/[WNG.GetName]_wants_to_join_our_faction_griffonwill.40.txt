@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: griffonwill.40
+
+TRIGGERED BY:
+  [DECISION] GRW_defense_of_the_revolution "The Revolution"
+           from: GRW_decisions.txt
+  [DECISION] GRW_WNG_faction "Faction With Wingbardy"
+           from: GRW_decisions.txt
+
+Events in chain: griffonwill.40, griffonwill.41, griffonwill.42
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.40
+--------------------------------------------------------------------------------
+Title: "[WNG.GetName] wants to join our faction"
+Description: "[WNG.GetName] has sent us a telegram, stating that they will grant us the 'prestigious honor' of being in their faction."
+
+Option A: "Join [WNG.GetAdjective] Faction."
+  - triggers: griffonwill.41
+
+Option B: "Ask them to join our alliance."
+  - triggers: griffonwill.42
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.41 [triggered by griffonwill.40]
+--------------------------------------------------------------------------------
+Title: "A Word From [GRW.GetNameDef]"
+Description: "We've received a word from a well-known revolutionary, [GRW.GetLeader], they want to join the faction we've created to bring global communism to this world."
+
+Option A: "Of course, they can join."
+
+Option B: "No, it's best for them to stay out of our affairs."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.42 [triggered by griffonwill.40]
+--------------------------------------------------------------------------------
+Title: "A Word From [GRW.GetNameDef]"
+Description: "We've received a word from a well-known revolutionary, [GRW.GetLeader], they want us to join the faction they've created to spread the revolution throughout the griffon continent. What do we reply?"
+
+Option A: "We have to join!"
+
+Option B: "What's the point?"

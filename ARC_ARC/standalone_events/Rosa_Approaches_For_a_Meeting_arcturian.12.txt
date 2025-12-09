@@ -1,0 +1,315 @@
+================================================================================
+EVENT CHAIN: arcturian.12
+
+TRIGGERED BY:
+  [DECISION] DED_war_plans "Dread War Plans"
+           from: DED_decisions.txt
+  [DECISION] DED_Diplomacy_Plan "Try 'Diplomacy'"
+           from: DED_decisions.txt
+  [DECISION] FROM FROM
+           from: DED_decisions.txt
+
+Events in chain: arcturian.12, deadempire.16, arcturian.13, deadempire.17, arcturian.15, deadempire.21, deadempire.22, deadempirenews.1, deadempire.18, arcturian.16, deadempire.24, arcturian.17, deadempire.23, arcturian.14, deadempire.19, arcturian.18, arcturian.19, deadempire.20, arcturian.20, deadempire.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.12
+--------------------------------------------------------------------------------
+Title: "Rosa Approaches For a Meeting"
+Description: "In a startling turn of events we have been approached by the vampyric leader of the Dread League itself, Rosa Maledicta. In a magical message stuffed into the desecrated corpse of one of their undead soldiers the vampire lady claims that the continued fighting between our two factions is pointless, and that she would like to schedule a meeting in person to discuss an end to hostilities."
+
+Option A: "We have been fighting for so long... Why not?"
+  - set_country_flag = HLR_Diplomacy
+  - triggers: deadempire.16
+
+Option B: "A trick, and a faint to boot!"
+  - triggers: deadempire.15
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.16 [triggered by arcturian.12]
+--------------------------------------------------------------------------------
+Title: "Rosa Decides How To Proceed"
+Description: "In the darkest underground of Magehold a plan is brewing. The villainous vampire queen is plotting a grand scheme to destroy the meddling Holy Order of Arcturius once and for all. This time she plans not to use sword, nor gun, nor obscure magical artefacts. Instead, she intends to use her seductive vampyric body and wit to win over their leaders with guile. She now only needs to choose her opening words."
+
+Option A: "I shall woo their leader personally."
+  - triggers: arcturian.13
+
+Option B: "I shall make overtures of peace, and use their rejection to break them."
+  - triggers: arcturian.14
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.13 [triggered by arcturian.13]
+--------------------------------------------------------------------------------
+Title: "Dread League Goes For the Top"
+Description: "Rosa met with the leader of the Holy Order recently on a small island off the coast. While their underlings discussed things in the main lobby of the lodge the vampire queen isolated the leader of the Holy Order in a room with a candlelight dinner and a magical artefact that plays a music from across the sea known as smooth jazz. She intends to discuss things more personally."
+
+Option A: "Let's get down to business then."
+  - set_country_flag = HLR_Dealing_With_The_Devil_Flag
+  - triggers: deadempire.17
+
+Option B: "Cut the theatrics, Rosa."
+  - set_country_flag = HLR_Dealing_With_The_Devil_Flag
+  - triggers: deadempire.18
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.17 [triggered by arcturian.13]
+--------------------------------------------------------------------------------
+Title: "Aren't I a Pretty Pony?"
+Description: "Now that the leader of the Arcturian Order is quite smitten with Rosa, she feels she needs to go further. She demands makeup, a record player, candles, and a rather revealing black dress. Whatever she has planned, that griffon is sure going to get a surprise indeed."
+
+Option A: "You go girl!"
+  - triggers: arcturian.15
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.15 [triggered by arcturian.15]
+--------------------------------------------------------------------------------
+Title: "A Day on the Frozen Beach"
+Description: "On the cold rocky shore where the arctic ocean met the island the leaders of two nations swore to be mortal enemies walked. Rosa Maledicta, the vampire queen, asked why they must fight. They are so much alike, both warriors, both servants of the supernatural, both locked away from the world in the frozen north. They have only each other to spend time with, so why not spend it together?"
+
+Option A: "Why not?"
+  - set_country_flag = HLR_more_in_common_than_you_think_flag
+  - triggers: deadempire.21
+
+Option B: "Because we hate each other?"
+  - triggers: deadempire.22
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.21 [triggered by arcturian.15]
+--------------------------------------------------------------------------------
+Title: "Join us..."
+Description: "Brilliant news! The leader of the Holy Order of Arcturius has accepted our proposal. They will now join us in our black crusade. The leader of the Arcturian Order only needs to sign our peace treaty, and their lands will be ours."
+
+Option A: "Lets hope they don't reconsider."
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.22 [triggered by arcturian.15]
+--------------------------------------------------------------------------------
+Title: "They rejected us!"
+Description: "Dire news. It seems our attempts at diplomacy have failed and now the Arcturian Order is readying its troops. We must attack now, else the element of surprise will be lost!"
+
+Option A: "Blast!"
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - triggers: deadempirenews.1
+
+--------------------------------------------------------------------------------
+EVENT: deadempirenews.1 [triggered by deadempire.15]
+--------------------------------------------------------------------------------
+Title: "The Dark Crusade on the Arcturian Order!"
+Description: "[This.GetNewspaperHeader]Reports have come in from the cold north of Griffonia, speaking of the shambling undead and vile necromancers.\n\nApparently, in the shroud of night the Arcturian Order witnessed a raid on one of their border towns. Soldiers sent to investigate found no survivors... or bodies. The Order has declared a state of emergency as they fear the Dread League marches upon their borders.\n\nThe worst is to be feared if the stalwart Arcturians fail to stand up to the Dread menace. Dark days are upon us, and the dead march upon the living."
+
+Option A: "Mors Lucis. It is time to end the reign of Light."
+
+Option B: "We must hold our lines against these fiends!"
+
+Option C: "A most concerning development, prepare our defences."
+
+Option D: "We shall watch with amusement, foolish necromancers."
+
+Option E: "These are dark days, prepare for the worst."
+
+Option F: "How entertaining, but it is none of our concern."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.18 [triggered by arcturian.13]
+--------------------------------------------------------------------------------
+Title: "Turn Back to the Light"
+Description: "'This is not the way, Rosa.' The words of the leader of the Holy Order cut through the air of the room. Rosa is taken aback, possibly even angry. The Grandmaster continues, calling Rosa's actions evil, and then explaining in great detail on multiple levels why that is so. Then he switches tracks, speaking of the righteousness of his cause, and going into great detail about why that is so. 'It is good,' he says, 'to do good. You can feel this too, Rosa. Join the light side of this conflict, and you shall be truly free.' Finally, Rosa is given space to respond."
+
+Option A: "Is it truly possible for even someone like me to be saved?"
+  - triggers: arcturian.16
+
+Option B: "It is too late for me..."
+  - triggers: arcturian.17
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.16 [triggered by arcturian.16]
+--------------------------------------------------------------------------------
+Title: "Rosa Considers"
+Description: "Rosa seems thoughtful as she exits the meeting. She seemed moved by our words and distant. Perhaps our subtle hints are having an effect on her. Perhaps under all of that monster, there's a mare there after all."
+
+Option A: "It's okay Rosa..."
+  - set_country_flag = HLR_this_is_not_the_way_rosa_flag
+  - triggers: deadempire.24
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.24 [triggered by arcturian.16]
+--------------------------------------------------------------------------------
+Title: "An End to the Dread League"
+Description: "Rosa sighs, she can't do this anymore. It feels wrong. Ever since the start of these negotiations she has been having second thoughts. The world is changing, and she too must change. The Dread League should be no more, and they must see the light. Else there won't be a world left to hope for. Soon the Arcturian Order will invite us into their arms. It will be over soon."
+
+Option A: "Rosa chooses peace."
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.17 [triggered by arcturian.17]
+--------------------------------------------------------------------------------
+Title: "Some Colourful Language"
+Description: "It seems our attempts at turning Rosa was met with laughter and some rather unpleasant conversation. We will have to ready the soldiers, there probably wont be any coming back from this."
+
+Option A: "Well drat."
+  - triggers: deadempire.23
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.23 [triggered by arcturian.17]
+--------------------------------------------------------------------------------
+Title: "Enough of this nonsense!"
+Description: "This is foolish. Rosa is no saint. She is not misunderstood! She is death, and if those fools cannot see it, then she will just have to prove it to them. Ready the war machines. We march to battle."
+
+Option A: "Boring conversation anyway."
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - triggers: deadempirenews.1
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.14 [triggered by arcturian.14]
+--------------------------------------------------------------------------------
+Title: "Dread League Talks Peace"
+Description: "At a remote location negotiations have started between representatives of the Dread League and the Holy Order of Arcturius on the ever elusive topic of peace. The Dread League vampyric leader Rosa has opened as such though, speaking of peace and harmony, of an end to the fighting that has gone on for centuries. Her goal, she claims, is for everyone to lay down their arms and finally be free to go about their lives in peace. In the frozen wastes of the north, why add hardship by fighting?"
+
+Option A: "Harmony and peace? It's what we've always wanted..."
+  - set_country_flag = HLR_Dealing_With_The_Devil_Flag
+  - triggers: deadempire.19
+
+Option B: "This is clearly a trick, you scoundrel!"
+  - set_country_flag = HLR_Dealing_With_The_Devil_Flag
+  - triggers: deadempire.20
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.19 [triggered by arcturian.14]
+--------------------------------------------------------------------------------
+Title: "Dread League Reconsiders"
+Description: "Rosa is taken aback by the Holy Order's acceptance of peace, and so calls for a recess. Together with her cohorts the vampire queen debates what to do. Their entire strategy rested on the Arcturians hating them so much it would break them, but that didn't happen and now it is the Dread League that has stumbled. They had never even considered that peace might be an option. The Holy Order would almost certainly insist that they give up their evil ways, and it now appears that that might be enough to end the fighting. Could they do that? Just up and embrace life and the light after all this time?"
+
+Option A: "There is a certain draw to righteousness..."
+  - triggers: arcturian.18
+
+Option B: "It's time we activated Plan B and start the invasion."
+  - triggers: arcturian.19
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.18 [triggered by arcturian.18]
+--------------------------------------------------------------------------------
+Title: "Dread League Accepts Proposal"
+Description: "After much deliberation, Rosa has decided to accept the proposal of her opposite number in the Holy Order. The world shall surely feel this day for years to come, for the undead hordes of the North shall soon be no-more. Rosa Maledicta has chosen her path, and it leads back to the light she shunned so long ago."
+
+Option A: "It is good to do good."
+  - set_country_flag = HLR_this_is_not_the_way_rosa_flag
+  - triggers: deadempire.24
+
+
+========================================
+  PATH 12
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.19 [triggered by arcturian.19]
+--------------------------------------------------------------------------------
+Title: "Dread League Rejects Proposal"
+Description: "The Dread League has exited negotiations, and declared that there is to be war. It seems that the last proposal of the Holy Order was too much to contemplate. Rosa Maledicta has chosen her path, and it leads ever deeper into the darkness she ran to so long ago."
+
+Option A: "To do bad is so much better."
+  - triggers: deadempire.23
+
+
+========================================
+  PATH 13
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.20 [triggered by arcturian.14]
+--------------------------------------------------------------------------------
+Title: "They Thought Themselves so Holy..."
+Description: "With the Arcturian Order surprised at Rosa's words, she states blandly that they are corrupt and incompetent. They have given everything to protect he world from the Dread League, and in truth the Dread League wanted to bring peace and harmony to the world. Rosa implores them to join her."
+
+Option A: "You go girl!"
+  - triggers: arcturian.20
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.20 [triggered by arcturian.20]
+--------------------------------------------------------------------------------
+Title: "Dread League Turns the Table"
+Description: "Rosa smiles cruelly at the anger of the Holy Order representatives. She laughs, and declares their hypocrisy to all. They claim to fight for peace and harmony, but when push comes to shove they seek only bloodshed. They decry the Dread League for doing without shame what they themselves revel in with lies. They may speak of the differences between them, but in actuality they're already the same. What point is there to this war? The Dread League has already won."
+
+Option A: "She's right, we've betrayed Arcturia. The darkness is all we have now."
+  - set_country_flag = HLR_more_in_common_than_you_think_flag
+  - triggers: deadempire.21
+
+Option B: "All the darkness in the world cannot extinguish the light of a single candle."
+  - triggers: deadempire.22
+
+
+========================================
+  PATH 14
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.15 [triggered by arcturian.12]
+--------------------------------------------------------------------------------
+Title: "Holy Order Declines"
+Description: "Negotiators for the Holy Order have flatly rejected the statement of their Dread League counterparts."
+
+Option A: "Blast!"
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - triggers: deadempirenews.1

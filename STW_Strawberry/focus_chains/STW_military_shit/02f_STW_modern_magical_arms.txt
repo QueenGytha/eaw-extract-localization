@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: STW_modern_magical_arms
+================================================================================
+Name: "Collaborate with Bronzehill"
+Description: "The mountains of Bronzehill are rich with crystal charged with magical energy. It has been theorized for a while now that this energy could be harvested for all sorts of purposes. Most important of which is that it could be used within new, energy-based, weaponry which would put traditional small arms to shame in terms of killing potential."
+
+Prerequisites: STW_griff_tech AND STW_radar AND STW_new_guns_n_shit
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.100
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.100
+--------------------------------------------------------------------------------
+Title: "Research Collaboration with [From.GetName]"
+Description: "We have been contacted by representatives from the Strawberry Duchy. They are currently involved in trying to create magical weaponry, and they hope to make use of our crystals in their experiment. If they succeed, we have been promised to receive full access to their research data."
+
+Option A: "We accept the offer."
+  - triggers: strawberry.101
+
+Option B: "No."
+  - triggers: strawberry.102
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.101 [triggered by strawberry.100]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Agrees"
+Description: "Our request for crystals from Bronzehill was met with approval, and our experiments can now go ahead, with both our and the Bronzehill scientists eagerly awaiting the results."
+
+Option A: "Fantastic."
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.102 [triggered by strawberry.101]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects"
+Description: "Sadly, Bronzehill has rejected our deal, not being convinced by the offer of sharing our technology."
+
+Option A: "We do this the slow way, then."

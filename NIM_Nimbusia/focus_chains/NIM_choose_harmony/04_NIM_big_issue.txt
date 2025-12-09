@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: NIM_big_issue
+================================================================================
+Name: "A Pair of Wings"
+Description: "The issue of Star Chaser, the griffon who is adamant that he is a pegasus, has polarised the political climate in the Boule. The reformists see his willingness to try and fit in as an example for non-citizens and support the bird. The traditionalists are fine with letting the harmless and delusional griffon stay, while the purists openly accuse Star Chaser of espionage."
+
+Prerequisites: NIM_censorship AND NIM_guard AND NIM_education
+Cost: 5 days
+
+Effects:
+  - triggers: nimbusia.35
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.35
+--------------------------------------------------------------------------------
+Title: "The Curious Case of Star Chaser"
+Description: "It was one of the weirdest cases that ever came before the citizen-court of Nimbusi. A month or so ago, a griffon by the name of Star Chaser had requested entry into the country. However, the bird seemed completely convinced he was, in fact, a pegasus who got lost from his homeland. He considered his beak a muzzle, his claws as hooves and his feathers a mane. Amused and confused by the bird's story, the border guard let "Star Chaser" into the country.
+
+Everypony thought that would be the end of it, just a weird griffon walking around the streets of the city. However, Star Chaser has asked to complete the Trials of the Cyclone, wanting to become a citizen just like his "fellow pegasi." The law did not state what precisely constitutes a pegasus and the griffon seemed both harmless in his intents and a natural talent at combat and flying. But, like everything these days in Nimbusia, the case of Star Chaser got politicised.
+
+The reformists support the bird taking the Trials of The Cyclone, stating that everypony can become a citizen, not based on race, but based on merit. They see the griffon as an inspiration for the perioikoi, who still lacked their citizenship. The traditionalists do not want a griffon to besmirch the legacy of the holy trials, but promise the bird that he will be treated well if he drops the case. The purists, meanwhile, have capitalised on the always present fears of griffon invasion, stating that Star Chaser is a Griffenheim spy! Regardless, it is up to the court to decide what will happen."
+
+Option A: "Let him do the trials!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.54
+
+Option B: "Let him stay, he's harmless."
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.54
+
+Option C: "Arrest the spy!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.54
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.54 [triggered by nimbusia.35]
+--------------------------------------------------------------------------------
+Title: [nimbusia.54.t - not found]
+Description (variant 1): "To the surprise of his squad and the Nimbusian public, the griffon Star Chaser has performed admirably at the Trials of the Cyclone. Even though the deck was stacked against him, with many ponies having problems cooperating with the griffon initially. However, the bird's honesty and bravery in the face of adversity earned him the respect of his younger compatriots. At a humble ceremony, as is tradition, the pegasi that passed the trial got given the rights of citizenry. Many of the reformists, who had come out in large numbers to watch Star Chaser gain his rights, cheered on the new citizen and many more were inspired to be just a little less close-minded when they saw a griffon perform the feats many usually thought only a pegasus could accomplish."
+Description (variant 2): "After being denied his citizenship, Star Chaser was not seen for a couple of days. But it appeared that afterwards, he had made peace with the idea. To the surprise of everypony, the bird did his best to fit in either way, finding a job as a clerk. It didn't take too long for the ponies of Nimbusi to get used to the griffon who thought he was a pegasus and to accept his presence. Despite the griffon making friends and fitting in, the ponies were happy that traditions were honoured and Star Chaser wasn't allowed to become a citizen."
+Description (variant 3): "The purists made sure that the griffon would be in custody with ponies they trusted. It was said that Star Chaser was interrogated for 5 days straight by the military, who wanted to make sure the griffon confessed to espionage. And indeed, in a public hearing, the once proud griffon, with his feathers ruffled, gave his confession, visibly shaking. The bird seemed unconvinced of his testimony himself, but that did not stop Star Chaser from admitting to being Friedrich Razorclaw and that griffons could never be ponies, to not even mention become a Nimbusian citizen. For the public even this forced testimony was enough to tip the balance and throw the griffon out of the country."
+
+Option A: "Congratulations Star Chaser!"
+  - add_political_power = 40
+  - add_manpower = 1
+
+Option B: "This is the best we could do for him."
+  - add_political_power = 40
+
+Option C: "Was he really a threat?"
+  - add_political_power = 40

@@ -1,0 +1,142 @@
+================================================================================
+FOCUS: FLO_mediate_between_giants
+================================================================================
+Name: "Mediate Between Giants"
+Description: "The tensions between Aquileia and the Empire keep rising and war between them seems inevitable. We are caught in the middle and both desire to seize our lands before the other can. To prevail, we must come in between the two major powers and try to talk some sense into them. Only then can we avoid total war engulfing us all."
+
+Prerequisites: FLO_flowena_will_be_free
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.65
+  - triggers: flowena.65
+
+--------------------------------------------------------------------------------
+EVENT: flowena.65
+--------------------------------------------------------------------------------
+Title: "Negotiations In Flowena"
+Description: "The patricians of Flowena, concerned by growing tensions, have invited our dignitaries to their city. They wish for peace to prevail between Aquileia and the Griffonian Empire, reasoning that very little could be gained from such a large conflict. If Aquileia were to win, they would need to subjugate the independent-minded peoples of Herzland, and vice versa. The unrest following victory and the devastation that usually results from modern warfare would make all the war effort worthless. Hundreds of thousands of soldiers and civilians would certainly die for naught. Neutral countries too would suffer greatly, caught in the brutal crossfire between us.
+
+It all seemed reasonable, but the emissaries of the opposing side clearly thought otherwise. They continued to push their claims and demands and we did the same in return. Mayor Bruno of Flowena did his best to calm us all down and said Boreas was ashamed of our bickering. Surely we would benefit and profit more from mutual cooperation and peace?"
+
+Option A: "Perhaps we should give peace a chance."
+  - triggers: flowena.66
+
+Option B: "We cannot have peace with those bastards!"
+  - triggers: flowena.67
+
+--------------------------------------------------------------------------------
+EVENT: flowena.66 [triggered by flowena.65]
+--------------------------------------------------------------------------------
+Title: "Negotiations Succeed"
+Description: "After many hours of tense discussions and arguments which almost devolved into clawfights, the dignitaries from Aquileia and the Griffonian Empire have finally managed to find some common ground thanks to our mayor Bruno. They have realized how bloody the war between them would be and that more could be gained from mutual peace. At the end of the day, a grand agreement was signed, the Griffenheim-Aquila pact, where both sides promised to respect each others' borders and sovereignty. Several trade deals were signed with Bruno's encouragement as well, and in gratitude both sides promised to leave us alone and respect our neutrality.
+
+It remains to be seen if this peace will last, but we are hopeful."
+
+Option A: "This is a miracle!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - triggers: flowena.69
+  - triggers: flowena_news.1
+
+--------------------------------------------------------------------------------
+EVENT: flowena.69 [triggered by flowena.66]
+--------------------------------------------------------------------------------
+Title: "Negotiations Succeed"
+Description: "After many hours of tense discussions and arguments which almost devolved into clawfights, our dignitaries have finally managed to find some common ground thanks to the Flowenan mayor Bruno de Rosebrune. We have realized how bloody the war between us would be and that more could be gained from mutual peace. At the end of the day, a grand agreement was signed, the Griffenheim-Aquila pact, where both sides promised to respect each others' borders and sovereignty. Several trade deals were signed with Bruno's encouragement as well, and in gratitude both of us have promised to leave Flowena alone and respect their neutrality.
+
+It remains to be seen if this peace will last, but we are hopeful."
+
+Option A: "This means war!"
+  - add_war_support = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: flowena_news.1 [triggered by flowena.69]
+--------------------------------------------------------------------------------
+Title: "The Griffenheim-Aquila Pact"
+Description: "[This.GetNewspaperHeader]Diplomats from the Griffonian Empire and Aquileia concluded what observers are describing as a historic agreement today with the signing of the Griffenheim-Aquila Pact. This non-aggression pact stipulates that both sides respect mutual borders and maintain open trade between each other. Flowena was a signatory to this treaty as well and both have agreed to respect the neutrality of the tiny city-state. Some sceptics say this peace treaty will not last for long, but many remain hopeful."
+
+Option A: "Peace in our time, perhaps?"
+
+--------------------------------------------------------------------------------
+EVENT: flowena.67 [triggered by flowena_news.1]
+--------------------------------------------------------------------------------
+Title: "Negotiations Fail"
+Description: "The diplomats of [From.GetNameDef] have stormed out of the People's Palace, frustrated after many hours of pointless arguing and clawfighting which ultimately lead nowhere. Despite his best attempts, our mayor Bruno failed to calm the two sides who kept pushing their claims and demands. In fact, the emissaries even saw his interventions as insulting and say we would pay dearly for disrespecting representatives of such mighty nations."
+
+Option A: "Arcturius save us..."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - triggers: flowena.68
+
+--------------------------------------------------------------------------------
+EVENT: flowena.68 [triggered by flowena.67]
+--------------------------------------------------------------------------------
+Title: "Negotiations Fail"
+Description: "Our emissaries have returned from Flowena with bloodied clawmarks on their faces. It seems negotiations completely broke down and devolved into fighting. The dignitaries claim that the opposing side kept aggressively making demands and refusing to talk with them, no matter how much they tried to reason with them. Not only that but the leader of the city-state, Mayor Bruno de Rosebrune, tried to intervene in the negotiations and insulted both sides by trying to give them advice. Clearly the arrogant merchant needs to be taught a lesson in humility. We will not tolerate this!"
+
+Option A: "This means war!"
+  - add_war_support = 0.05
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: flowena.65
+--------------------------------------------------------------------------------
+Title: "Negotiations In Flowena"
+Description: "The patricians of Flowena, concerned by growing tensions, have invited our dignitaries to their city. They wish for peace to prevail between Aquileia and the Griffonian Empire, reasoning that very little could be gained from such a large conflict. If Aquileia were to win, they would need to subjugate the independent-minded peoples of Herzland, and vice versa. The unrest following victory and the devastation that usually results from modern warfare would make all the war effort worthless. Hundreds of thousands of soldiers and civilians would certainly die for naught. Neutral countries too would suffer greatly, caught in the brutal crossfire between us.\n\nIt all seemed reasonable, but the emissaries of the opposing side clearly thought otherwise. They continued to push their claims and demands and we did the same in return. Mayor Bruno of Flowena did his best to calm us all down and said Boreas was ashamed of our bickering. Surely we would benefit and profit more from mutual cooperation and peace?"
+
+Option A: "Perhaps we should give peace a chance."
+  - triggers: flowena.66
+
+Option B: "We cannot have peace with those bastards!"
+  - triggers: flowena.67
+
+--------------------------------------------------------------------------------
+EVENT: flowena.66 [triggered by flowena.65]
+--------------------------------------------------------------------------------
+Title: "Negotiations Succeed"
+Description: "After many hours of tense discussions and arguments which almost devolved into clawfights, the dignitaries from Aquileia and the Griffonian Empire have finally managed to find some common ground thanks to our mayor Bruno. They have realized how bloody the war between them would be and that more could be gained from mutual peace. At the end of the day, a grand agreement was signed, the Griffenheim-Aquila pact, where both sides promised to respect each others' borders and sovereignty. Several trade deals were signed with Bruno's encouragement as well, and in gratitude both sides promised to leave us alone and respect our neutrality.\n\nIt remains to be seen if this peace will last, but we are hopeful."
+
+Option A: "This is a miracle!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - triggers: flowena.69
+  - triggers: flowena_news.1
+
+--------------------------------------------------------------------------------
+EVENT: flowena.69 [triggered by flowena.66]
+--------------------------------------------------------------------------------
+Title: "Negotiations Succeed"
+Description: "After many hours of tense discussions and arguments which almost devolved into clawfights, our dignitaries have finally managed to find some common ground thanks to the Flowenan mayor Bruno de Rosebrune. We have realized how bloody the war between us would be and that more could be gained from mutual peace. At the end of the day, a grand agreement was signed, the Griffenheim-Aquila pact, where both sides promised to respect each others' borders and sovereignty. Several trade deals were signed with Bruno's encouragement as well, and in gratitude both of us have promised to leave Flowena alone and respect their neutrality.\n\nIt remains to be seen if this peace will last, but we are hopeful."
+
+Option A: "This means war!"
+  - add_war_support = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: flowena_news.1 [triggered by flowena.69]
+--------------------------------------------------------------------------------
+Title: "The Griffenheim-Aquila Pact"
+Description: "[This.GetNewspaperHeader]Diplomats from the Griffonian Empire and Aquileia concluded what observers are describing as a historic agreement today with the signing of the Griffenheim-Aquila Pact. This non-aggression pact stipulates that both sides respect mutual borders and maintain open trade between each other. Flowena was a signatory to this treaty as well and both have agreed to respect the neutrality of the tiny city-state. Some sceptics say this peace treaty will not last for long, but many remain hopeful."
+
+Option A: "Peace in our time, perhaps?"
+
+--------------------------------------------------------------------------------
+EVENT: flowena.67 [triggered by flowena_news.1]
+--------------------------------------------------------------------------------
+Title: "Negotiations Fail"
+Description: "The diplomats of [From.GetNameDef] have stormed out of the People's Palace, frustrated after many hours of pointless arguing and clawfighting which ultimately lead nowhere. Despite his best attempts, our mayor Bruno failed to calm the two sides who kept pushing their claims and demands. In fact, the emissaries even saw his interventions as insulting and say we would pay dearly for disrespecting representatives of such mighty nations."
+
+Option A: "Arcturius save us..."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - triggers: flowena.68
+
+--------------------------------------------------------------------------------
+EVENT: flowena.68 [triggered by flowena.67]
+--------------------------------------------------------------------------------
+Title: "Negotiations Fail"
+Description: "Our emissaries have returned from Flowena with bloodied clawmarks on their faces. It seems negotiations completely broke down and devolved into fighting. The dignitaries claim that the opposing side kept aggressively making demands and refusing to talk with them, no matter how much they tried to reason with them. Not only that but the leader of the city-state, Mayor Bruno de Rosebrune, tried to intervene in the negotiations and insulted both sides by trying to give them advice. Clearly the arrogant merchant needs to be taught a lesson in humility. We will not tolerate this!"
+
+Option A: "This means war!"
+  - add_war_support = 0.05
+  - create_wargoal

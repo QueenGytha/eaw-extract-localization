@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: griffon_only_strong_will_survive
+================================================================================
+Name: "Survival Of The Strongest"
+Description: "The world is growing dangerous. Our nation will have to be strong to face the coming storm, because ultimately, only the strongest will survive. We will make sure that WE are the strongest. And when the dust settles, we will be mightier than ever before."
+
+Prerequisites: (griffon_noble_birthright OR griffon_gather_support OR griffon_fundations_of_a_modern_state)
+Cost: 10 days
+
+Effects:
+  - add_ideas = griffon_fascism_support_idea_trait
+  - add_ideas = griffon_fascism_support_idea
+  - Grants Idea: "Supremacist Gatherings"
+    Description: "Our citizens are starting to believe that a strong government should rule our country."
+  - Grants Idea: "Supremacist Gatherings"
+    Description: "Our citizens are starting to believe that a strong government should rule our country."
+  - triggers: griffonian.3
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.3
+--------------------------------------------------------------------------------
+Title: "The Fight for Survival"
+Description (variant 1): "Warfare has always been the Griffonian way. Before the Idol of Boreas, there was war. After the artefact disappeared, there was war again. If our nation and our unique people are to survive, the nation must militarise. [Root.GetLeader] has realised this and has given excessive powers to the supremacists to transform the country. Even though both traditionalists and harmonists have protested, we are convinced that this will be our best bet to survive these troubling times."
+Description (variant 2): "Our government has long since realised the dangers of our continent. Hungry powers loom over our borders and even worse, communists lurk within them. To protect our monarch and the nation, we have once again reaffirmed our supremacist thought. Only by strengthening the state and the military, will we carve out a future for [Root.GetName]."
+Description (variant 3): [griffonian.3.d_ng_change - not found]
+Description (variant 4): [griffonian.3.d_ng - not found]
+
+Option A: "We will survive, no matter the cost."
+  - add_political_power = -150
+
+Option B: "We have chosen the right path."
+  - add_political_power = 100

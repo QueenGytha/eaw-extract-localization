@@ -1,0 +1,98 @@
+================================================================================
+EVENT CHAIN: civwar.21
+
+TRIGGERED BY:
+  [EVENT] civwar.21
+
+Events in chain: civwar.21, baltimare.21, baltimare.28, baltimare.27, baltimare.26, baltimare.19
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.21
+--------------------------------------------------------------------------------
+Title: [civwar.21.t - not found]
+Description: [civwar.21.d - not found]
+
+Option A: [civwar.21.a]
+  - triggers: baltimare.21
+
+Option B: [civwar.21.b]
+  - triggers: baltimare.19
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.21 [triggered by baltimare.21]
+--------------------------------------------------------------------------------
+Title: "The Griffons Depart"
+Description: "The syndicalists of Sicameon have returned from the frontline to the harbour in Baltimare. A thousand arrived, 612 are now preparing to leave back home, among them Jorge Orellana who saw action in battle. He took part in repulsing a thestral night attack, chased a native with a bayonet and bombed a Celestial loyalist trench with a grenade. Unfortunately, near the end of the war he was wounded by a sniper's bullet. While he was able to continue acting in command, he no longer fought in person, and has now received medical treatment by Mage Meadowbrook herself.\n\nHe has promised to Golden Delicious, who had become his good friend during the war, that he would write a novel based on his experiences while he waited for his wound to fully healed."
+
+Option A: "Farewell, comrades."
+  - add_manpower = -612
+  - triggers: baltimare.28
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.28 [triggered by baltimare.21]
+--------------------------------------------------------------------------------
+Title: "Our Fighters Return Home"
+Description: "The conflict in south-eastern Equestria has finally ended. Our volunteers, or at least those who are still alive and healthy, have returned back home across the ocean from Baltimare. Many of them didn't make it, but those who did are celebrated as heroes by leftists in our nation.\n\nJorge Orellana participated in the fighting and was badly wounded, but survived. He said he now plans on writing a novel based on his experiences during the war."
+
+Option A: "We look forward to what he writes."
+  - add_manpower = 612
+  - clr_country_flag = SIC_george_is_away
+  - triggers: baltimare.27
+  - triggers: baltimare.26
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.27 [triggered by baltimare.27]
+--------------------------------------------------------------------------------
+Title: ""1048" By Jorge Orellana"
+Description: "[This.GetNewspaperHeader]Today a new novel was published in Sicameon, written by Jorge Orellana who participated in the South-East Equestrian Civil War on the side of the Baltimare Republic. The book is fictional and describes a dystopian society that exists in the year 1048, simply known as The State. It controls all of Equus while two other superpowers control Griffonia and Zebrica. All three are in perpetual war, and The State, though nominally socialist, is a totalitarian government that uses magic for extensive surveillance, propaganda and brainwashing. The MARESOC party of New Mareland has sued him for slander, though he claims he was unaware of the party's existence and instead based the novel on his experiences in the Baltimare Republic, where PON and IES implemented increasingly authoritarian policies."
+
+Option A: ""The State" isn't socialist at all, this really is slander!"
+
+Option B: "The State is what all socialist nations become."
+
+Option C: "Interesting, if controversial."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.26 [triggered by baltimare.26]
+--------------------------------------------------------------------------------
+Title: ""Homage to Baltimare" By Jorge Orellana"
+Description: "[This.GetNewspaperHeader]Today a new novel was published in Sicameon, written by Jorge Orellana who participated in the South-East Equestrian Civil War on the side of the Baltimare Republic. The book is a personal account of his experiences during the conflict and contains many details not only about the fighting but also about the revolutionary society created by the libertarian socialists of CAN-TER, which he claims was truly one where the "working class was in the saddle" and a haven of freedom and equality. He however criticized the communists of PON and IES for giving concessions to reactionaries, relying on foreign support and almost betraying the revolution. The book has received mixed reviews and has been banned in several countries."
+
+Option A: "Well written, comrade!"
+
+Option B: "Burn all copies of this nonsense."
+
+Option C: "Interesting, if controversial."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.19 [triggered by baltimare.19]
+--------------------------------------------------------------------------------
+Title: "Defanging The Congress"
+Description: "Today CAN and TER managed to push a controversial piece of legislation through the Congress: many responsibilities and powers of the body would be delegated to lower levels of government, to local municipalities and communes. This made communists and state socialists so outraged that they marched out of the city hall in protest, but there was nothing they could now do.\n\nThe law immediately went to effect and communes formed their own councils. They were now responsible for their own legislation, healthcare, law enforcement, military, education and so on. In fact, the Congress was left with so little power that most communists no longer saw any reason to stay in it and resigned. Several protests to this change arrived from Stalliongrad, which feared that the revolution was now critically endangered. Fresh militiapony recruits found this strange as they joined the reserves of Baltimare, ready to take up arms and defend their homes more eagerly than ever before."
+
+Option A: "Who needs the state anyways?"
+  - add_stability = 0.1
+  - add_war_support = -0.1
+  - add_manpower = 10000
+  - set_country_flag = BAL_commie_advisors_blocked

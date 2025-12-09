@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: griffons.173
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: GRF_decisions.txt
+  [DECISION] GRF_call_back_calims_on_STG "Remove our Claims on Stalliongrad"
+           from: GRF_decisions.txt
+  [DECISION] STG "Severyana"
+           from: GRF_decisions.txt
+
+Events in chain: griffons.173, griffons.174
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.173
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia call back their claims"
+Description: "Stalliongrad received word that the government of Nova Griffonia had renounced its claims on the Severyanian territories. Frankly, the very fact that the two allies had claims against each other was questionable. It had been important in the past, but now there is no need for this dispute between the peoples of the two countries: everyone is free to visit the border areas."
+
+Option A: "There are better things to do than squabble over land"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: griffons.174
+
+Option B: "We have come too far to falter now"
+  - add_political_power = -15
+
+Option C: "We are for good neighborly relations!"
+  - add_political_power = 50
+  - add_stability = 0.025
+  - add_war_support = 0.025
+
+--------------------------------------------------------------------------------
+EVENT: griffons.174 [triggered by griffons.173]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Call Their Claims Back Too"
+Description: "A smile crept its way across Redtail's beak while watching the Stalliongrad squad of ponies patrol about the other side of the border. Recent rumors would claim such a sight as provocative at best, aggressive at worst, but Redtail aimed to quell such troublesome hearsay. The homeland of the revolution had rescinded their claims for Nova Griffonia's southern territories after the two states managed to reach a diplomatic resolution. What sense was there left for comrades of the same principles, let alone ideologies, to be enemies?
+
+Seeing with his keen eyes that the patrol discreetly taken notice of their presence, Redtail beamed with pride with a flap of his wings.
+
+He then reached out and began waving a claw back and forth.
+
+The majority of the patrol ignored his moment, but one pony tailing near the rear paused, his puzzled grimace clear as day. Redtail immediately locked eyes with the pony and now continued waving his claw. The pony, firmly confused, slowly lifted a hoof and hesitantly waved back.
+
+A camera snapped beside Redtail and he lowered his claw, smiling all the same. The red-feathered griffon turned to his entourage of guards and reporters, excitedly waiting for the picture to print."
+
+Option A: "Hurray."
+  - add_political_power = 25
+  - add_stability = 0.05
+  - add_war_support = 0.05

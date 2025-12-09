@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: OLV_a_great_expedition
+================================================================================
+Name: "The Future Of Trade"
+Description: "The dealings of trade and coinage is not something a proud warrior bothers with, but it is instead the domain of Kaupmenn, rich merchants with extensive contacts in distant lands. They may be commondeer, and thus by law uninfluential, but to disregard their financial expertise would not result in a prosperous future for Austurland."
+
+Prerequisites: OLV_trade_grants AND OLV_agricultural_reforms AND OLV_bandits
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.32
+  - triggers: austurland.31
+
+--------------------------------------------------------------------------------
+EVENT: austurland.32
+--------------------------------------------------------------------------------
+Title: "Matters Of The Economy"
+Description: "With a few strokes of a pen, then final contracts between Ygritte's government and the Kaupmenn are finalized. The Kaupmenn would support Ygritte's endeavors of economic modernization within Austurland, granting her access to a vast economic base to use in her efforts, in exchange for favorable government contracts and preferential trade agreements in the coming years. 
+
+It had taken a lot of work to convince them that her plans had merit, arguments over future tax laws and land reform had gone well into the night more than once, but Ygritte's charisma proved greater than the merchant's reluctance. With the hard part over, all that remained was dragging Austurland's economy kicking and screaming into modernity, a daunting task, but one that Ygritte knew that she was up to."
+
+Option A: "§GYou have convinced the Kaupmenn to support your plans.§!"
+  - set_country_flag = OLV_trade_success
+
+--------------------------------------------------------------------------------
+EVENT: austurland.31
+--------------------------------------------------------------------------------
+Title: "Matters Of The Economy"
+Description: "As the final delegation of merchants stormed out of the hall, Ygritte contemplated what had gone wrong. On paper, the Kaupmenn should have been supportive of her economic reforms, they would make a killing off government contracts and the boost in demand for foreign goods, but alas it had all fallen through. The kaupmenn might have been one of the few modernizing forces within the country, but that did not make them incautious, far from it. 
+
+Many nobles resented their swift rise up the social ladder, and as a result, the kaupmenn jealously guarded their wealth and existing revenue streams. Perhaps they had feared reprisal from the nobility, or the new taxes that a strengthened central government could enact. No matter the reason, the fact remained that Ygritte would have to reform the economy without the help of the wealthiest deer in Austurland."
+
+Option A: "§RYou have failed to convince the Kaupmenn to support your plans.§!"
+  - set_country_flag = OLV_trade_fail

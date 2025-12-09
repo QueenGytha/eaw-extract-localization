@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: BAN_down_river_drug_trade
+================================================================================
+Name: "Downriver Drug Trade"
+Description: "The lands of Falcor are still weak from their conflict with Wingbardy. With much of their efforts dedicated to keeping the nation together, the boss thinks it would be a good idea to set up contacts to trade illegal narcotics. They'll have a very hard time stopping us. We'll be rich!"
+
+Prerequisites: BAN_black_market_expansion
+Cost: 10 days
+
+Effects:
+  - triggers: bandit.9
+
+--------------------------------------------------------------------------------
+EVENT: bandit.9
+--------------------------------------------------------------------------------
+Title: "Riding High"
+Description: "The depressed denizens of Falcor are the perfect consumers for our goods. With their hatred of Wingbardy, it is an easy entry point into the drug trade, with little competition from the Karthin Mafia. The trade is lucrative and Blackrock has spent the last three days deciding which extravagant luxury she was going to get for herself. A swimming pool? A marble statue of herself? A golden gun? With the drug money, everything was possible. It was a win-win, for her."
+
+Option A: "Screw the rules, I have money!"
+  - add_political_power = 20
+  - add_ideas = BAN_growing_drug_trade
+  - Grants Idea: "Growing Drug Trade"
+    Description: "Our newly established smuggling ring is returning a handsome return."
+  - triggers: bandit.91
+
+--------------------------------------------------------------------------------
+EVENT: bandit.91 [triggered by bandit.9]
+--------------------------------------------------------------------------------
+Title: "The War on Drugs"
+Description: "Recently, drug-related deaths have increased drastically. Cheap drugs have been flooding in over the borders and from the few smugglers we managed to capture, the source is clear. The Blackrock Bandits over in Blackhollow. Somehow, these griffons have managed to find truckloads of narcotics and they have chosen our country to start their drug empire. The police is doing the best they can, but with so many new drug-addicts and the rise of all sort of crime coming with it, we will be fighting the war on drugs for a long time."
+
+Option A: "We will protect the [Root.GetAdjective] Way!"
+  - add_political_power = -20
+  - add_ideas = BAN_growing_drug_trade_bad
+  - Grants Idea: "Growing Drug Trade"
+    Description: "As of lately, we've caught wind of criminals and smugglers trading contraband in our nation. This is having a negative effect on our economy."

@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: BRF_decide_future
+================================================================================
+Name: "Decide Our Future"
+Description: "Now that our recovery from the civil war is nearing completion, we must decide the path our Kingdom shall take from now on. Should we focus on defence (and offence) or should we instead strive to bring back the good old days of prosperity?"
+
+Prerequisites: BRF_reconst_infrastructure AND BRF_save_culture AND BRF_care_defence
+Cost: 8 days
+
+Effects:
+  - triggers: brodfeld_rework.16
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.16
+--------------------------------------------------------------------------------
+Title: "Path of the Future"
+Description: "Today the Senate gathered in Kivessin to discuss the future and decide what direction the country should take. Many proposals were made, which came from two camps: The pacifists, who wanted the government to focus on maintaining a healthy economy, and the militarists, who wanted the army and navy to be strengthened so turmoil would never destroy Prywhen again. In the end, it was up to Enrico Chivaldori to decide which proposals would be approved."
+
+Option A: "We will choose the path of Flowers."
+  - add_ideas = BRF_focus_civilian
+  - Grants Idea: "The Path of Flowers"
+
+Option B: "We will choose the path of Steel."
+  - add_ideas = BRF_focus_military
+  - Grants Idea: "The Path of Steel"
+    Description: "Brodfeld has taken the path of steel and is preparing for inevitable war."

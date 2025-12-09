@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: FAT_widespreadlandreform
+================================================================================
+Name: "Widespread Land Reform"
+Description: "The only way to remove the serious risk of famine in our nation is to give the farms and land back to the people, and remove the capitalist exploitation that has occured. By redistributing land and food, our famine will disappear in no time."
+
+Prerequisites: FAT_twomarshalsonerepublic
+Cost: 5 days
+
+Effects:
+  - remove_ideas = GRW_risk_of_famine
+  - triggers: griffonRepublic.44
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.44
+--------------------------------------------------------------------------------
+Title: "Famine Recovery"
+Description: "Since the start of our efforts aimed at stopping, and making the famine less deadly, we have managed to help countless griffons, and to keep many more from dying. While situation isn't perfect now, more and more farms and mills are returning to their usual production quotas. But it will still take time before we can safely let things run on their own, especially since there is still few places where hunger is a very real danger to everyone."
+
+Option A: "Focus on making everything returning to work as normal."
+  - remove_ideas = GRW_famine_start
+  - Grants Idea: "Famine"
+    Description: "We've run out of food! This is a very big problem, for very obvious reasons."
+  - triggers: griffonRepublic.45
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.45 [triggered by griffonRepublic.44]
+--------------------------------------------------------------------------------
+Title: "Famine is Over"
+Description: "Today marks the day when the famine has ended, and our food supply is as good as never before. It wasn't easy, and we sadly have to count death in thousands, but this must serve as a warning to us all, that we shouldn't let ever again for such chaos to run wild among in countryside. And as such, our policies of soldiers escorting supply trains, and that of inspections, are here to stay."
+
+Option A: "Some small impositions are a small price for keeping everygriff fed."
+  - remove_ideas = GRW_famine_start

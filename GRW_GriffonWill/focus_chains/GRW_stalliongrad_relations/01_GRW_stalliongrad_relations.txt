@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: GRW_stalliongrad_relations
+================================================================================
+Name: "Stalliongrad's Help"
+Description: "As a fellow communist state, it's only right that we send out a voyage by sea, to Stalliongrad, and see what manners of advanced technology they can share with us."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - triggers: griffonwill.12
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.12
+--------------------------------------------------------------------------------
+Title: "A Journey To Stalliongrad!"
+Description: "We have finally taken over the port of Sydia. Now we are able to send a ship to ask Stalliongrad of assistance in our struggle. All preparations are made, what shall we ask from them?"
+
+Option A: "An advanced tank."
+  - triggers: stalliongrad.114
+
+Option B: "A modern plane."
+  - triggers: stalliongrad.114
+
+Option C: "Some prototype rifles."
+  - triggers: stalliongrad.114
+
+Option D: "Advisors!"
+  - triggers: stalliongrad.114
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.114 [triggered by griffonwill.12]
+--------------------------------------------------------------------------------
+Title: "The Prywhenian Liberation Army asks of help"
+Description (variant 1): "Yesterday an old cracked sailing ship appeared at the port of Petershoof. It was filled with griffons, who waved red banners and shouted "Komrads!" all across the harbour. Our sailors warmly greeted them and provided accommodation in their ships and showed them the city. They were generally amazed by Equestrian architecture and all technological advancements of the ponies across the ocean. The griffons, however, had a mission. They said they've come from Prywhen, a land in Griffonia now plunged into a bloody civil war, peasants fighting against their tyrant lord. The leader of Prywhen revolutionaries have sent this party to sail over the whole world to appeal to the ponies of Stalliongrad to provide help in any form possible to ease the struggle of all griffons. The global revolution is near, says [GRW.GetLeader]. Taking our current situation into consideration and the ship they took for this journey, we spare that much."
+Description (variant 2): "Yesterday an old cracked sailing ship appeared at the port of Petershoof. It was filled with griffons, who waved red banners and shouted "Komrads!" all across the harbour. Our sailors warmly greeted them and provided accommodation in their ships and showed them the city. They were generally amazed by Equestrian architecture and all technological advancements of the ponies across the ocean. The griffons, however, had a mission. They said they've come from Prywhen, a land in Griffonia, where the peasant revolution has succeeded. Now the country is undergoing rapid industrialisation and collectivisation processes. The leader of Prywhen revolutionaries have sent this party to sail over the whole world to appeal to the ponies of Stalliongrad to provide help in any form possible to ease the struggle of all griffons. The global revolution is near, says [GRW.GetLeader]. Taking our current situation into consideration and the ship they took for this journey, we spare that much."
+
+Option A: "Send them a tank."
+  - triggers: griffonwill.13
+
+Option B: "Send them a plane."
+  - triggers: griffonwill.14
+
+Option C: "Send them weapons."
+  - triggers: griffonwill.15
+
+Option D: "Prepare a military mission."
+  - add_political_power = -50
+  - add_timed_idea
+  - Grants Idea: "Military Mission to PLA"
+  - triggers: griffonwill.16
+
+Option E: "Don't send anything."
+  - triggers: griffonwill.17
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.13 [triggered by stalliongrad.114]
+--------------------------------------------------------------------------------
+Title: "Our Brave Sailors Have Returned!"
+Description: "And with gifts! Not only have they brought home a working MS-1 tank, but we are now capable of producing our own."
+
+Option A: "A tank! How nice."
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.14 [triggered by griffonwill.13]
+--------------------------------------------------------------------------------
+Title: "Our Brave Sailors Have Returned!"
+Description: "Our expedition to Stalliongrad has returned with a beautiful I-15 warplane. Not only is it fully functional, but we will also be able to construct our own very soon!"
+
+Option A: "I-15? A metal bird? Nice!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.15 [triggered by griffonwill.14]
+--------------------------------------------------------------------------------
+Title: "Our Brave Sailors Have Returned!"
+Description: "Our expedition to Stalliongrad has returned with the latest Stalliongradian rifles. Not only that, but they have provided information to help manufacture them in our own factories!"
+
+Option A: "Finally! No more muskets!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.16 [triggered by griffonwill.15]
+--------------------------------------------------------------------------------
+Title: "Our Brave Sailors Are Back."
+Description: "They brought gifts? What? No? Ponies? Advisors?"
+
+Option A: "Oh huh."
+  - add_timed_idea
+  - Grants Idea: "Stalliongradian Advisors"
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.17 [triggered by griffonwill.16]
+--------------------------------------------------------------------------------
+Title: "Our Brave Sailors Have Arrived"
+Description: "What news do you have, travellers? Stalliongrad refused?"
+
+Option A: "How!?"
+  - add_political_power = -10

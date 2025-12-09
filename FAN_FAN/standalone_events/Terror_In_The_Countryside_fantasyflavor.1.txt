@@ -1,0 +1,77 @@
+================================================================================
+EVENT CHAIN: fantasyflavor.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 345 days)
+           from: eaw_on_startup_general_on_actions.txt
+
+Events in chain: fantasyflavor.1, fantasyflavor.2, fantasyflavor.3, fantasyflavor.4
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.1
+--------------------------------------------------------------------------------
+Title: "Terror In The Countryside"
+Description: "Attacks by monstrous beasts are nothing unusual in the countryside, and hardy commoners have no choice but to get used to it. Usually, monsters are driven off or killed as soon as they are seen, and sometimes they manage to injure or even kill a person or two. But worryingly, news has arrived in the capital of something much worse.
+
+Word has spread of a terrifying monster preying on lone individuals, mothers and even the young. It attacks, kills and feasts on flesh before disappearing into the night. There have been an alarmingly high number of such attacks reported in a small area. The locals are terrified, and their attempts to find the beast have been in vain. As casualties are mounting, they have now petitioned the government for aid.
+
+The story of this beast is becoming popular, and many citizens now look to us, expecting us to help the victims. While this originated as a local issue, it has now gained attention across the country. If we do nothing, the populace will be disappointed."
+
+Option A: "We'll do what we can to help."
+  - triggers: fantasyflavor.2
+
+Option B: "They can handle it themselves, surely."
+  - add_political_power = -25
+  - add_stability = -0.025
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.2 [triggered by fantasyflavor.1]
+--------------------------------------------------------------------------------
+Title: "The Beast Eludes Us"
+Description: "After the petition for aid, we decided to hire the finest monster hunters in the land to go and slay the foul beast. However, in their latest report, the hunters say that they have failed to find the beast, as it leaves no tracks behind. Attacks on vulnerable individuals have continued and some are locking themselves inside their homes, refusing to even go outside.
+
+Speculation has been rife across the country about the beast. Some say it is a Chimera, an Ophiotaurus or a Manticore, while others claim it might be a Bugbear, a Roc or even a fearsome Dragon. If the beast can fly, it would explain the lack of tracks. Intellectuals claim that it is merely a hungry wolf, nothing more.
+
+The monster hunters are requesting more aid, and are even proposing a large-scale thorough sweep of the area by hundreds of armed persons. It would be an expensive operation, and some in the government are reminding us of the sunk cost fallacy and say we should just give up, though this would greatly harm our reputation."
+
+Option A: "Send in the army!"
+  - add_manpower = -2500
+  - triggers: fantasyflavor.3
+
+Option B: "This is a waste of time."
+  - add_political_power = -50
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.3 [triggered by fantasyflavor.2]
+--------------------------------------------------------------------------------
+Title: "The Beast Is Slain!"
+Description: "After we sent a sizeable number of soldiers to help the monster hunters, the area was searched thoroughly and any possible hiding places of the beast were torn down. As the area was surrounded, the beast could not escape on land, and sentries were positioned to guard the skies day and night, preventing it from flying away.
+
+As the operation was nearing its conclusion, the beast was finally found and slain. Or well, it was a group of beasts. The hunters identified them as Pukwudgies, small, colourful and spiked creatures with large, fanged mouths, resembling porcupines in appearance. Their size explains the lack of tracks and their large number explains the number of attacks. According to the soldiers, all such beasts in the area have been exterminated, and the locals should be safe.
+
+The public is pleased, yet also disappointed. The beast seemed far more threatening when it was an unknown danger. When it was revealed to be a pack of small hungry pukwudgies, some even expressed sympathy for them, thinking they were simply trying to survive, and that they could've been captured easily instead of being killed."
+
+Option A: "Well, it's finally over."
+  - add_political_power = 50
+  - add_stability = 0.01
+  - add_manpower = 2500
+  - triggers: fantasyflavor.4
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.4 [triggered by fantasyflavor.3]
+--------------------------------------------------------------------------------
+Title: "The Beast Is Slain, Again"
+Description: "After the pukwudgies were exterminated, the monster hunters and the soldiers left the area, and the locals returned to their normal, routine lives.
+
+Or so they thought.
+
+Only a few days after the sweeping operation, the beast attacks continued like before. The commoners were terrified, yet knew that the government was unlikely to help a second time, and that the public didn't care about them now that the danger had been officially declared to be over. So they decided to deal with the beast themselves, acquiring weapons and making sure no one was ever alone in the wild.
+
+Eventually, one group of them was attacked when it was dark, but they were carrying a torch. It was thrown at the beast which burst into flames and perished. The charred remains of the creature were presented to the local governor, who then showed it to a cryptozoologist. They identified the beast as a rogue Timberwolf, a wolf-like creature made of twigs, logs and branches. They are rare outside of the Everfree Forest, but have been spotted elsewhere in the world on occasion. Due to their lightweight body, they leave no tracks.
+
+After the incident, the beast attacks ended for good, and the area returned to peace and tranquility."
+
+Option A: "How awkward..."
+  - add_political_power = -25

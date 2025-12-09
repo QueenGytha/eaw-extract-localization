@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: CES_harmony_1_1
+================================================================================
+Name: "Daring Do and the Soldiers of Sunlight"
+Description: "Equestria still lives! Ponies all throughout the Southeast are celebrating in the streets at the news! We mustn't waste any time; send a telegram to Canterlot immediately!"
+
+Prerequisites: CES_pw_intro_4
+Cost: 4 days
+
+Effects:
+  - set_country_flag = CES_loyalist_path
+  - triggers: daring.16
+  - triggers: daring.22
+
+--------------------------------------------------------------------------------
+EVENT: daring.16
+--------------------------------------------------------------------------------
+Title: "The Question of the Southeast"
+Description: "Harmony has achieved another victory today, as we have received word from the Southeast that the Celestial Resistance, who have remained loyal to Celestia and Equestria have won over the Nightmareists and other contenders. Now, a messenger has come from Canterlot asking what to do next. Some say that they should be reintegrated posthaste into Equestria, while others believe that with the situation remaining volatile they would better serve harmony by remaining autonomous and organizing themselves while we focus on other matters. They certainly have proved themselves capable... what shall we tell them, Princess?"
+
+Option A: "Our administration is stretched too thin currently; let them remain autonomous."
+  - triggers: daring_harmony.1
+
+Option B: "We earnestly welcome back our little ponies."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: daring_harmony.1 [triggered by daring.16]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Southeast"
+Description: "News has arrived from the Equestrian Privy Council today - Princess Celestia has elected to allow us to remain as an autonomous state for the time being. The official reason is due to the strain of administering to the rest of the country due to the chaos the civil war had brought, and as a reward for restoring harmony to the Southeast without the Princess' help.
+
+The only condition to our semi-independent existence is that the Princess has stated in no uncertain terms that we are to help Equestria defend herself from any and all threats to harmony."
+
+Option A: "We'll send our thanks and assurances to uphold Harmony above all."
+  - declare_war_on
+  - Grants Idea: "Half-existing Government"
+    Description: "The first building blocks have been put in place for a real government, though until it is fully functional, we are still suffering from a lack of cohesion."
+
+--------------------------------------------------------------------------------
+EVENT: daring.22
+--------------------------------------------------------------------------------
+Title: "The Flickering Sunlight"
+Description: "Like many writers, Daring Do preferred to read words out loud to check how believable they sounded. The words before her were facts, but so hard to accept that they seemed almost unbelievable. She recited the report before her, each syllable filling her with more and more dread. "Failing defense lines in... Casualties rising by... Occupied territory expanded to..."
+
+The only part she would not dare say aloud were the facts, numbers, and names. She couldn't believe this intel. Her only, momentary relief came with the reports of how many civilians managed to flee to safety. She had to face the facts, even if they made her sick and lightheaded.
+
+Equestria was on the verge of capitulation. The enemy advances have been intense, and the defenses have not held up their promise. Town by town, Equestria was being consumed. And now, Southeast Equestria had to make a difficult choice.
+
+Daring Do removed her hat and held it in her mouth, deep in thought. Two roads were before her: She could give the green light to reach out and formalize relations with Equestria. Maybe the Southeast was the little miracle that Equestria needed to make a comeback. Maybe they could turn the tide. But what if she went for it? Were there even enough troops to compete with the army seeping into Equestria's territory. What if they couldn't stop the tide? What if she'd lead countless lives to die in-vain? What if it was smarter to stand down, and live to fight another day? Or was it now or never?
+
+She would never abandon Equestria, she would never give up on Harmony. But what good would Southeast Equestria be if it rushed without any strength or strategy? What if she'd do more harm than good? A charge to save Equestria could spell suicide. And yet, if Equestria couldn't win from her current position, how much could the Southeast offer with even less military might?
+
+Daring took a deep breath. She was a leader for many reasons, and one of them was to make difficult choices such as these. She whispered to herself, the words she was about to write..."
+
+Option A: "We will never leave Equestria's side."
+
+Option B: "I'm so sorry, Princess."
+  - clr_country_flag = CES_loyalist_path

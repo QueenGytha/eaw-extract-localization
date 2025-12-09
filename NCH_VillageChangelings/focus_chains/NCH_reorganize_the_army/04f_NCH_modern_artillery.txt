@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: NCH_modern_artillery
+================================================================================
+Name: "Greda Guns"
+Description: "Wingbardy's heavy weapons have long been renowned for their efficacy, and many have called their artillery the most fearsome on the continent. Greda is an old cannon designer, and they may be willing to share their designs with us if we make a good enough offer."
+
+Prerequisites: NCH_purchase_production_licenses
+Cost: 6 days
+
+Effects:
+  - triggers: greneclyf.80
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.80
+--------------------------------------------------------------------------------
+Title: "An offer from Greneclyf"
+Description: "An envoy from Greneclyf came today. They asked us to encourage one of our artillery production companies to do business in their country. This will no doubt grant them their expertise. Shall we oblige their request?"
+
+Option A: "Yes."
+  - triggers: greneclyf.85
+
+Option B: "No."
+  - triggers: greneclyf.86
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.85 [triggered by greneclyf.80]
+--------------------------------------------------------------------------------
+Title: "Guns for Greneclyf"
+Description: "The Artillery Manufacturer we contacted has accepted our offer to allow them to do business in Greneclyf."
+
+Option A: "Excellent."
+  - set_country_flag = NCH_greda_flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.86 [triggered by greneclyf.85]
+--------------------------------------------------------------------------------
+Title: "Refused"
+Description: "The Artillery Manufacturer we contacted has declined our offer to allow them to do business in Greneclyf."
+
+Option A: "Aww."

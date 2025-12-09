@@ -1,0 +1,42 @@
+================================================================================
+DECISION: lie_to_aqulia
+================================================================================
+Name: "Send Diplomatic Overtures to [JER.GetName]"
+Description: "Emissaries will be sent to [JER.GetName] in hopes of securing their protection. We must be careful how we word our proposal, or the Aquileians will see through our deception. The risk is worth it, however, if it means getting others who covet the riches of Skyfall off our backs."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - fezera.18
+  - fezera.17
+  - fezera.35
+
+--------------------------------------------------------------------------------
+EVENT: fezera.18
+--------------------------------------------------------------------------------
+Title: "Beakstream Leaked To The Press!"
+Description: "Despite the precautions taken, with the utmost secrecy we could muster, the Beakstream plan has been partially exposed by the press. It is nothing that can be concretely proven, but the public will demand an investigation into the matter. The government would lose all credibility and we would face civil unrest, or worse. [JER.GetLeader] has convened with his close advisors and decided upon the next course of action: we shall categorically deny any involvement with the Fezzerians, and stage a false flag operation to give us an excuse to invade them. Patriotic fervour will hopefully be enough to get the public to forget all about Beakstream, and our soldiers will ensure any evidence is burned..."
+
+Option A: "We shall see that they are ruined!"
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: fezera.17
+--------------------------------------------------------------------------------
+Title: "Diplomacy With [FEZ.GetNameDef] Concludes"
+Description: "Our negotiations with Fezera have concluded. Mayor Godard has visited Aquila today to sign a new treaty of friendship guaranteeing Fezera's independence. The truth is he was there to present the full secret deal to a clawful of trusted members of our administration. The Fezzerians have set up a financial holding for various securities under the name of Beakstream. Officially, it is a new semi-public institution in Fezera that will allow various financial institutions and brokers to have their securities available for clearing and settlement. Considering the number of financial organizations in the conquered Skyfall, this is all pretty unsuspicious. The complexity of the system and the secrecy rules for banking that Fereza has specially tailored for it will allow us to divert fund in perfect secrecy for all purposes. We essentially now have our very own slush fund to use for both political gain and covert actions.\n\nThe difficult part of the operation has been to defend our policy to let [FEZ.GetNameDef] remain a free nation. We have downplayed the importance of the Aquilephone community in Fezera and emphasized our attachment to peace in this troubled era. This is also where Beakstream has already proven deeply useful to help smooth the edges and fund our propaganda on the matter more effectively."
+
+Option A: "A toast to our new friends!"
+  - triggers: fezera.35
+
+--------------------------------------------------------------------------------
+EVENT: fezera.35 [triggered by fezera.17]
+--------------------------------------------------------------------------------
+Title: "[JER.GetName] Guarantees Our Independence"
+Description: "Mayor Godard has just returned from Aquila and with something more than a crate of fine wine in his luggages. The final plan for Beakstream has been approved and with it, our demands for an Aquileian guarantee.\n\nAt the price of maintaining a black fund bank for them, something we do anyway, we have now gained a powerful ally ready to defend us against anyone that would ever get the imbecilic idea of threatening us! On the plus side, we now have a claw deep into Aquileia's government, ready to abuse it if they ever get any funny ideas about "uniting the Aquileian-speaking world"..."
+
+Option A: "Hook, line and sinker."
+  - add_political_power = 50
+

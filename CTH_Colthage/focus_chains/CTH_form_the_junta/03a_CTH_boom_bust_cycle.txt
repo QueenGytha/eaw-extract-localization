@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: CTH_boom_bust_cycle
+================================================================================
+Name: "The Boom-Bust Cycle"
+Description: "Our reorientation of the Colthaginian economy and the effects of the economic policies applied by the Feathara girls have already begun to yield stunning results. Liberalizing the economy and ending all state intervention has led to rapid economic growth - perhaps too rapid, but that's a problem for the future!"
+
+Prerequisites: CTH_loans_for_recovery
+Cost: 6 days
+
+Effects:
+  - add_ideas = CTH_economic_boom
+  - Grants Idea: "Economic Expansion"
+    Description: ""
+  - triggers: colthage_other.125
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.125
+--------------------------------------------------------------------------------
+Title: "Financial Crisis!"
+Description: "Zebras across the country are in a state of panic as our once booming economy is rapidly going bust—a new recession is upon us. It seems deregulation coupled with eased restrictions on financial and capital transactions led to greatly inflated asset prices. The resulting overheated economy is now crashing down as the bubble bursts and asset prices tumble, with countless businesses going bankrupt overnight.
+
+The recession is already hitting Colthage hard, and serious economic hardship is spreading throughout the country. Rates of consumption and investment are plummeting, badly affecting consumer confidence. Most devastating of all for average citizens, household real income is dipping sharply. One thing is certain: we're all in for a rough year..."
+
+Option A: "Oh well, it'll get better eventually."
+  - Grants Idea: "Economic Recession"
+    Description: ""
+  - triggers: colthage_other.126
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.126 [triggered by colthage_other.125]
+--------------------------------------------------------------------------------
+Title: "The Economy Recovers"
+Description: "It was only a matter of time, but after poring over the latest financial indicators our economists are confident in declaring that the recession which once gripped the nation has officially ended. Not only that, but they see the beginnings of a post-recession boom! The data shows countless new businesses are being opened, while household incomes are increasing and unemployment is decreasing. One thing is certain: happy days are here again."
+
+Option A: "The economy is doing laughably good! Haha!"
+  - Grants Idea: "Economic Expansion"
+    Description: ""
+  - triggers: colthage_other.125

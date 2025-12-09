@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: OLV_noble_rights
+================================================================================
+Name: "Revocato Privilegia"
+Description: "Of course, the Jarl didn't expect the nobles to simply accept her new, bolstered rulership. Their many privileges ensure they will remain a thorn in her side, and she wishes to eliminate this semblance of opposition. It is up to them to decide whether they will peacefully accept, or be forced under a more intimidating solution."
+
+Prerequisites: OLV_for_the_crown
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.34
+
+--------------------------------------------------------------------------------
+EVENT: austurland.34
+--------------------------------------------------------------------------------
+Title: "The Privilegia"
+Description: "The nobles of Austurland, while not as powerful as the nobility in feudal Griffonia, still enjoy a host of privileges and rights that place them far above the common deer. A commoner bringing a legal case against a noble is, at best, ill-advised, and the nobility still retains a large amount of autonomy from Ygritte's government. 
+
+Convincing them to give up these rights would go a long way to centralize control over the country over Ygritte, and vastly simplify a number of issues with taxation. But that is far easier said than done. 
+
+The nobles have maintained their rights over many generations, and to say that an upstart jarl challenging those rights would have a tough time of it would be an understatement. But the attempt has to be made. Of course, if diplomacy fails, Ygritte could always grab her axe to convince the nobles to see reason through less discreet ways. "
+
+Option A: "§YYour Huskarl allies were able to convince the 'nobility' to follow the party line.§!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = OLV_rights_curtailed_violently
+
+Option B: "§YYou were able to convince the nobility to step down.§!"
+  - set_country_flag = OLV_rights_curtailed_peacefully
+
+Option C: "§YYou decide to cut the pleasantries short and cut down anyone who disagreed with you.§!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - set_country_flag = OLV_rights_curtailed_violently_berserker
+
+Option D: "§YYou were unable to make the nobility see reason.§!"
+  - set_country_flag = OLV_rights_remained
+
+Option E: "§YYou were unable to make the nobility see reason.§!"
+  - set_country_flag = OLV_rights_remained
+
+Option F: "§YYou were unable to make the nobility see reason.§!"
+  - set_country_flag = OLV_rights_remained

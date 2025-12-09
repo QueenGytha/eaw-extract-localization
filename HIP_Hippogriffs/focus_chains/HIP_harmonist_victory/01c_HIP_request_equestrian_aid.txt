@@ -1,0 +1,93 @@
+================================================================================
+FOCUS: HIP_request_equestrian_aid
+================================================================================
+Name: "Request Equestrian Assistance"
+Description: "Equestria has some scholars and southeastern moonspeakers who may know how to untangle the webs of hatred and twisted religion which bind the Chiropterrans. We should invite them here as advisors on how to handle the Chiropterran situation."
+
+Prerequisites: HIP_deradicalize_chiropterra
+Cost: 4 days
+
+Effects:
+  - triggers: hippogriff.54
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.54
+--------------------------------------------------------------------------------
+Title: "A Request From [HIP.GetNameDef]"
+Description (variant 1): "We have received an unusual request from our friends in [HIP.GetNameDef]. Over a thousand years ago, the remnants of Nightmare Moon's legions fled Equestria and settled on the shores of North Zebrica. There they created Chiropterra, a militant theocracy devoted to bringing about the Nightmare's return.
+
+Now the hippogriffs have defeated Chiropterra, but they are having trouble pacifying the territory. The Chiropterrans cling fanatically to the memory of their long lost goddess and have refused to accept that the war is over. To resolve this crisis, the hippogriffs are requesting that we send them Equestrian Moonspeakers and other ponies who understand traditional thestral religious practices.
+
+[HIP.GetLeader] seems confident that with our help they will be able to get through to the Chiropterrans and end the bloodshed. Many Moonspeakers have already volunteered for the journey, eager to meet their distant kin and help bring peace to a troubled land. However, honoring this request will require sending some of our citizens into a war zone, where they may be injured or killed."
+Description (variant 2): "We have received an unusual request from our friends in [HIP.GetNameDef]. Over a thousand years ago, the remnants of Nightmare Moon's legions fled Equestria and settled on the shores of North Zebrica. There they created Chiropterra, a militant theocracy devoted to bringing about the Nightmare's return. We now know that Chiropterra played a significant role in the outbreak of our civil war and provided military aid to the Lunar Empire.
+
+Now the hippogriffs have defeated Chiropterra, but they are having trouble pacifying the territory. The Chiropterrans cling fanatically to the memory of their lost goddess and have refused to accept that the war is over. To resolve this crisis, the hippogriffs are requesting that we send them Equestrian Moonspeakers and other ponies who understand thestral religious practices.
+
+[HIP.GetLeader] seems confident that with our help they will be able to get through to the Chiropterrans and end the bloodshed. Many Moonspeakers have already volunteered for the journey, eager to prove their loyalty and bring an end to the last remnant of the Lunar Rebellion. However, honoring this request will require sending some of our citizens into a war zone, where they may be injured or killed."
+
+Option A: "It is our duty to help."
+  - add_political_power = -25
+  - triggers: hippogriff.541
+
+Option B: "It's too dangerous."
+  - triggers: hippogriff.542
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.541 [triggered by hippogriff.54]
+--------------------------------------------------------------------------------
+Title: "The Equestrians Arrive"
+Description (variant 1): "Leather Drums trotted excitedly alongside a platoon of heavily armed hippogriffs. For most ponies going into a war zone would be a nightmare, but he was treating it like a grand adventure.
+
+"Hey," said the soldier beside him, "We appreciate you being here, but-"
+"No need to thank me!" Leather exclaimed, "I never would've passed up an opportunity to meet my long lost Chiropterran kin."
+"Yeah, that's great, but try to move more quietly. We're passing through a very dangerous sector."
+Leather smirked. "Have you considered that maybe you have so much trouble here because you're too afraid to approach the locals?"
+
+The platoon caught sight of a village, and before he could be told not to, Leather Drums darted right in. The villagers were all in hiding, but when they realized he was a thestral they began to emerge.
+"Who are you?" asked a sickly colt.
+"I'm Leather Drums, a Moonspeaker from Ayacachtli."
+"Do you mean New Ayacachtli?"
+"No, old Ayacachtli, back in Equestria."
+
+Gasps and quiet murmurs filled the village. "Are you with the hippogriffs?" said a young mare.
+"Yes."
+"Why?" she asked, horrified.
+"Well I know they've done some things to you that were not so nice, but I promise they're not bad creatures. I'm here because I want to help end the war."
+"If you're not fighting for the Nightmare," shouted an old stallion, "then you're a heretic!"
+
+To everypony's surprise, Leather smiled. "Staying true to our faith doesn't mean dying for Nightmare Moon. Before the Lunar Rebellion, before even the arrival of Princess Luna, there was only the moon to guide our people...""
+Description (variant 2): "Leather Drums trotted alongside a platoon of heavily armed hippogriffs. For most ponies going into a war zone would be a nightmare, but for him it was a chance at redemption.
+"Be careful," said the soldier beside him, "we could get hit at any moment, don't let your guard down."
+"Thank you, but I'll be alright." Leather said, flashing a weak smile. "I fought in the Battle of Manehattan, I'm quite familiar with the stress of combat."
+
+The platoon caught sight of a village, and before he could be told not to, Leather Drums darted right in. The villagers were all in hiding, but when they realized he was a thestral they began to emerge.
+"Who are you?" asked a sickly colt.
+"I'm Leather Drums, a Moonspeaker from Ayacachtli."
+"Do you mean New Ayacachtli?"
+"No, old Ayacachtli, back in Equestria."
+
+Gasps and excited murmurs filled the village. "Were you there to witness the return of the Nightmare?" said a young mare.
+Leather winced. "...Yes, I was."
+"Then why aren't you back there, fighting the solar tyrant?"
+
+Leather took a deep breath. "I don't know how to tell you this, so I'll be blunt: the war is over, we lost. Nightmare Moon is gone forever."
+
+The villagers became enraged. "If you're not fighting for the Nightmare, then you're a heretic!" shouted an old stallion.
+Leather's expression grew stern. "That's a lie! I've seen all of my friends die horrible deaths fighting for the Nightmare, and now I've learned the truth. She's not our goddess, she's an evil tyrant! She threw our lives away fighting a hopeless war for power! If you continue to fight for her, you'll all die too!"
+
+Shrieks of horror followed, then silence. "What do we have left?" someone muttered.
+Leather smiled. "There's more to our faith than Nightmare Moon. Before the first Lunar Rebellion, before even the arrival of Princess Luna, there was only the moon to guide our people...""
+
+Option A: "The villagers listened, hanging on every word."
+  - add_political_power = 50
+  - set_country_flag = HIP_equestrian_help
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.542 [triggered by hippogriff.541]
+--------------------------------------------------------------------------------
+Title: "Equestria Refuses"
+Description: "Equestria has refused to help us deal with the insurgency in Chiropterra. They claim that they cannot risk the lives of their citizens by sending them into an active war zone.
+
+This refusal is tremendously disappointing. Many in our military were counting on Equestrian aid to help end the insurgency. Since the Chiropterrans are the descendants of exiles who came to North Zebrica from Equestria, it seemed only fair that they should help us handle them. It appears we will have to find a way to deradicalize the Chiropterrans on our own."
+
+Option A: "So much for helping friends in need."

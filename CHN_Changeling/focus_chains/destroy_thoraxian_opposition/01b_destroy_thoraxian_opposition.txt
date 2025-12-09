@@ -1,0 +1,178 @@
+================================================================================
+FOCUS: destroy_thoraxian_opposition
+================================================================================
+Name: "Destroy Thoraxian Resistance"
+Description: "The remnants of filthy harmonic terrorist groups have once again activated in various hive-cities across the country. Multiple intelligence sources state that they will soon begin their final rebellion against the legitimate government. However, our loyal agents are already working on locating their hideouts. We shall make our final move. The resistance will be crushed."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - add_war_support = 0.05
+  - triggers: changelings.59
+
+--------------------------------------------------------------------------------
+EVENT: changelings.59
+--------------------------------------------------------------------------------
+Title: "Countrywide Raids"
+Description: "The Secret Police of Vesalipolis, Ditrysium, Volistad, Lyctida, Sicarus, Phantine and other changeling cities have begun the top secret operation named "Disharmonisierung". Raids on the Thoraxian Resistance network were undertaken in every corner of the country. VOPS infiltrators located Thoraxian resistance cells, then shared the information with nearby active patrols. Within hours, the entire resistance network that Thorax had managed to establish across the hives was in ruins, and thousands of changelings had 'disappeared' in the middle of the night. Most Thoraxian supporters are dead, and those that aren't soon will wish they were. Civilian casualties are minimal, and any civilian deaths have been blamed on the actions of the radical Thoraxians as further justification for the need to capture Thorax himself and stop the violence. Civilian awareness of the operation is none. Regrettably, despite our successes, Thorax himself has escaped to one of our eastern neighbours."
+
+Option A: "He will not evade us for long."
+  - add_manpower = -1000
+  - add_manpower = -1000
+  - add_manpower = -1000
+  - add_manpower = -1000
+  - remove_ideas = political_divisions
+  - triggers: changelings.63
+
+--------------------------------------------------------------------------------
+EVENT: changelings.63 [triggered by changelings.59]
+--------------------------------------------------------------------------------
+Title: "The Hunt for Thorax"
+Description: "Queen Chrysalis stormed into VOPS headquarters in the foulest mood anyling had ever seen her in. She marched past the array of changelings trying desperately to look busy, only briefly pausing to scan them contemptuously before approaching the VOPS head of intelligence, Vaspier Orn Kladisium. She kicked open Vaspier's office and slammed a manila folder onto his desk, snarling with rage as the papers crumpled in her magical grip. Vaspier flinched, but he didn't say anything until his queen had spoken. Interrupting Chrysalis when she was in one of her bouts of fury could be... unwise. "He got away," Chrysalis hissed, her voice deathly quiet. "Thorax escaped."
+
+Vaspier slowly nodded, trying to appease his irate queen. "My Queen, I am working hard to locate him right now—"
+
+"Silence," she barked harshly. "You failed, Director. I had half a mind to have you shot as a Thoraxian yourself before I remembered you're just that incompetent. I thought no one was supposed to be able to escape your watch?"
+
+"Forgive my failure," he replied with a wince. It was better to take the Queen's insults on the chin than to try and fight back; defending one's self could easily be misconstrued as treason in the eyes of the furious queen. "We were mounting an operation to capture Thorax, but it appears someling in VOPS tipped him off; he has allies inside the organization as well, it would seem. I am in the middle of reviewing my agents now so that it doesn't happen again."
+
+"There shouldn't BE any Thoraxian spies in MY spy agency in the first place," she replied icily. "That alone doesn't give me any hope that you know what you're doing. Since I want this done right, I'll lay it out for you anyway. He'll flee to a harmonic nation, so send out all the spies we have into Equestria, the Crystal Empire, and Yakyakistan. Disregard any potential political fallout; they will not declare war over apprehending an internal traitor anyway."
+
+"All of them, my Queen?" Vaspier echoed.
+
+"ALL of them!" she nearly roared. "I want him found and dealt with NOW!"
+
+Vaspier humbly bowed his head. "Of course, Your Majesty. I'll give the order."
+
+Satisfied, Chrysalis turned to leave. She glanced back over her shoulder, and a hint of a vicious smile crept across her snout. "One more thing, Vaspier." He looked up cautiously. "I want him alive.""
+
+Option A: "As you say, Your Majesty."
+  - triggers: changelings.64
+
+--------------------------------------------------------------------------------
+EVENT: changelings.64 [triggered by changelings.63]
+--------------------------------------------------------------------------------
+Title: "The Thorax Report"
+Description: "§RTOP SECRET§!
+
+§RVOPS COMMAND EYES ONLY§!
+
+Our intelligence traced Thorax into Yakyakistan. Agents were deployed en masse and equipped with the best recon and signal equipment available, as well as chloroform and other incapacitating chemicals. Infiltration was made difficult by the small sizes of yak communities and the fact that the yaks were already suspicious, so many infiltrators stayed out of inhabited areas and observed from afar. We conjecture Thorax had already spread rumors of changeling action, although it is possible that the yaks near our border have simply become paranoid by nature. We lack any definitive evidence on this point and leave it to further investigation.
+
+Regardless, one of our agents encountered Thorax in Yakistown. Unfortunately, the large number of guards present enabled Thorax to get away before he could be captured. Thorax fled south, pursued by our agents. Miscommunication resulted in his escape into the Crystal Empire, and he arrived in the Crystal City ahead of any of our pursuing agents. We had suspected he would travel there, however, and pre-emptively stationed spies in the city.
+
+An assassination would be easy to arrange, but as the mission required him alive, this was not an option. He pled his case in his true form before Princess Cadance, who expressed sympathy with his cause and drew parallels between Chrysalis and Sombra. Another attempt to capture him in the Crystal City went awry as local guards intervened. In a classic display of harmonic weakness, Thorax urged Cadance to show mercy to the spy sent to kidnap him. Our agent has been imprisoned for ten years under espionage charges, and we hope to liberate her soon.
+
+Thorax journeyed south to Equestria, where the trail went cold. All attempts to locate him were stymied not by a lack of information, but by a massive amount of contradictory information. Reports flooded in about Thorax's appearance in Baltimare, Las Pegasus, Canterlot, Stalliongrad, Hjortland, and even in Vesalipolis itself. While some of these may be a sign of popular hysteria, it seems more likely that this was deliberately spread in an effort to paralyze VOPS. Regrettably, in this it largely succeeded. At this point we have nowhere to concentrate our investigation on, and it is probable Thorax will flee the continent."
+
+Option A: "Chrysalis isn't going to like this..."
+  - triggers: changelings.65
+
+--------------------------------------------------------------------------------
+EVENT: changelings.65 [triggered by changelings.64]
+--------------------------------------------------------------------------------
+Title: "Another Option"
+Description: "Chrysalis paced back and forth in her personal quarters. One insolent grub had given the entire Heer and the best agents of VOPS the slip. Incompetents, the lot of them! She was surrounded by idiots, maybe even traitors. While Vaspier was clearly not a traitor, the ease with which Thorax continued to elude him made her suspicious he did have inside help from somewhere in VOPS. With a sigh, she called out to her Queen's Guard captain. "Lacin, please come in."
+
+The Captain of the Queen's Guard entered with a bow. "What is it, my Queen?"
+
+"You are the only one I can trust for this. I need you to do a top-to-bottom audit of VOPS. No executions, no arrests. Discretion is key; say you're looking through the evidence to try to find Thorax. In truth, your mission will be to find the Thoraxians in VOPS. I don't care about petty corruption, but I will not suffer traitors. Vaspier is above suspicion; he's incompetent but loyal. Consider everyone else a suspect. If you find anything, bring the evidence to me directly. I'll deal with it."
+
+Lacin saluted. "At your command."
+
+Chrysalis smiled. "Thank you. I did have one other matter to discuss."
+
+ Lacin raised an eyebrow quizzically. "What is it, my Queen?"
+
+"As Thorax is currently beyond our reach, I had the idea to hold a trial with a loyal skilled infiltrator masquerading as him. We'll be able to 'charge' him, he'll 'confess', and we'll have him 'executed'."
+
+Lacin chose his words carefully. "That would be a useful thing indeed, should we be able to do so successfully. If he is proven to be alive and free, however, the people may be upset at our deception."
+
+Chrysalis considered his words. He was right, of course. And yet not doing anything would make the government look weak. What should she do?"
+
+Option A: "We will hold this trial, and broadcast it to the entire nation!"
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Auditing VOPS"
+    Description: "The Queen's Guard is conducting an audit of VOPS to root out any remaining Thoraxians. This has severely slowed down any expansions to the agency."
+  - Grants Idea: "Auditing VOPS"
+    Description: "The Queen's Guard is conducting an audit of VOPS to root out any remaining Thoraxians. This has severely slowed down any expansions to the agency."
+  - triggers: changelings.66
+  - triggers: changelings.68
+
+Option B: "A fake trial isn't worth the potential risks. Just focus on VOPS."
+  - add_political_power = -100
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Auditing VOPS"
+    Description: "The Queen's Guard is conducting an audit of VOPS to root out any remaining Thoraxians. This has severely slowed down any expansions to the agency."
+  - Grants Idea: "Auditing VOPS"
+    Description: "The Queen's Guard is conducting an audit of VOPS to root out any remaining Thoraxians. This has severely slowed down any expansions to the agency."
+  - triggers: changelings.68
+
+--------------------------------------------------------------------------------
+EVENT: changelings.66 [triggered by changelings.65]
+--------------------------------------------------------------------------------
+Title: "The Trial"
+Description: "The infiltrator playing Thorax was marched, chains weighing him down, to the courtroom. In attendance were Her Majesty Queen Chrysalis, Hivesmarschall Trimmel, Captain of the Queen's Guard Lacin Cardo, Director of VOPS Vaspier Orn Kladisium, the accused's brother General Pharynx, and numerous other officers and leaders. A large radio set ensured every word would be transmitted across the nation to countless homes.
+
+"Thorax," Chrysalis called down from her seat. "You stand accused of treason, conspiracy, and terrorism. How do you plead?"
+
+"Guilty," the infiltrator whimpered in Thorax's pathetic voice. "But I was only trying to help our people!"
+
+"And all you had to do was start a conspiracy to overthrow Her Majesty, claiming the lives of hundreds of thousands of changelings in the process," Lacin replied with a snarl. "My Queen, I urge you, do not let this traitor escape justice!"
+
+Chrysalis smiled wickedly. "I wouldn't dream of it, Lacin. Now, Thorax, do you have anything to say to your followers?"
+
+"I never meant to hurt anyone," Not-Thorax pleaded. "I only wanted to bring Harmony to our nation. But it's clear I've failed. So, to any Thoraxians out there, I beg you: stop conspiring. We won't succeed. Our only option is to go into hiding and hope things change someday in the future."
+
+Chrysalis nodded her approval. "Good. Then I believe we are done?" When no one spoke up, she nodded. "For his crimes, I sentence Thorax to death by firing squad." The room erupted into cheers. The fake Thorax was escorted out as Chrysalis smiled.
+
+Across the nation, families of changelings celebrated. Chrysalis had stopped the traitor's schemes and saved the Changeling Lands."
+
+Option A: "For the Queen!"
+  - add_political_power = 100
+  - triggers: changelings.67
+
+--------------------------------------------------------------------------------
+EVENT: changelings.67 [triggered by changelings.66]
+--------------------------------------------------------------------------------
+Title: "The Response"
+Description: "Last night, a radio message was broadcast across the Changeling Lands, in the voice of someone presumed dead.
+
+"My fellow changelings," Thorax began, "I am pleased to tell you that I am alive and free. Chrysalis failed to capture me, and in her mad rage she decided to fake having done so. I assume she had a Queen's Guard disguise as me and confess to all those crimes. For the record, I deny all charges levied against me. My actions were not treason, but liberation; not terrorism, but resistance. Opposing an unjust regime is the just course of action."
+
+"To all my friends still holding out, I urge you, do NOT give up. Things may be dark now, but I know Harmony isn't doomed. Keep your heads down, and help where you can. Revolution is currently impossible, so we'll have to do good in little ways."
+
+Thorax's voice cracked in pain. "Pharynx, I know we have our differences, but please remember that no matter your politics, I still love you. I hope when we meet again, it's as friends and not enemies. Take care of yourself."
+
+"Chrysalis," Thorax continued after a momentary pause, "I will never give up trying to defeat you. But if there is any care left in your black heart for your people, you will not throw away changeling lives because of your own shame over Canterlot. Please, please think of the cost of war. And if you continue to kill and oppress our people... you will meet the same fate all tyrants throughout history have met."
+
+"A state of Free Changeling Hives is still possible. Don't give up hope! Harmony will prevail!"
+
+Though censorship teams were immediately deployed to cover up the address, it seems that the news still managed to slip out into the public consciousness. Today, Chrysalis's government is the laughingstock of the country... at least behind closed doors. While noling would dare mention the incompetence of the Queen and her supporters in broad daylight, many jokes are being held at the expense of the government in private. Even many staunch loyalists are having a good chuckle over the "reanimated traitor," mocking their leaders for their lies and incompetence. "How many Queen's Guards does it take to catch one traitor?" one popular new joke goes. "Two—one to catch him, and one to BE him!""
+
+Option A: "Damn it all."
+  - add_political_power = -300
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: changelings.68 [triggered by changelings.67]
+--------------------------------------------------------------------------------
+Title: "VOPS Audited"
+Description: "Queen's Guard Captain Lacin Cardo reviewed his notes with Vaspier on the recent audit of VOPS. Though Queen Chrysalis had instructed him to go through VOPS by himself to look for Thoraxians, he knew that Vaspier would know what he was up to as soon as he started sniffing around infiltrator files. Instead, he approached Vaspier himself and proposed to work together with The Great Imperial Nobody, knowing that a changeling doesn't get a moniker like that without being more competent than the Queen gave him credit for.
+
+"Four Thoraxians in all," Lacin said, frowning at the notes in front of him. "I'm surprised there were this few."
+
+Vaspier only smiled back at him with that insidious smile of his, as if he knew every secret about yourself you knew, and maybe even a few you didn't. "I'm surprised there were this many," he said, and Lacin had the suspicion that there were more changelings discreetly removed from VOPS that Vaspier wasn't telling him about. "Though I suppose that's what I get for not handling staff reviews personally. This incident will not happen again."
+
+"It better not," Lacin said, closing his folder of notes and standing up. "Otherwise I don't think you'll be the head of VOPS much longer."
+
+"I'll worry about my head; you worry about yours," Vaspier said with a nod. "After all, calling someling a Thoraxian these days is a very serious allegation. But I think we'll both get through this just fine, so long as we stick together."
+
+Though Vaspier's warning made his shell crawl, Lacin merely gave the head of VOPS a curt salute. "Of course. I'll let the Queen know that everything has been taken care of.""
+
+Option A: "Chrysalis will be most pleased to hear this."
+  - add_political_power = 100
+  - add_manpower = -4

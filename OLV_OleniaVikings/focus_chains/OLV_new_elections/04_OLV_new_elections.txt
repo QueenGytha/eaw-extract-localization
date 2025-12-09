@@ -1,0 +1,150 @@
+================================================================================
+FOCUS: OLV_new_elections
+================================================================================
+Name: "The First Election"
+Description: "It is finally high time to hold the long-awaited elections. Our reforms are finishing, and it is time to see who the people choose to lead them."
+
+Prerequisites: None (root focus)
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.72
+  - triggers: austurland.73
+
+--------------------------------------------------------------------------------
+EVENT: austurland.72
+--------------------------------------------------------------------------------
+Title: "The First Election"
+Description: "Austurland now prepared for its first fully democratic election. While some degree of royal ascent was still required for legislative matters, a great deal of power had been invested in the position of forsætisráðherra, or prime minister, in effect making them the real leader of the nation. The three major parties within the Althing have been heavily campaigning, as the first Prime minister of Austurland will have the power to shape the countries institutions and economic policy.
+
+The candidate of the conservative KP is Asbjoern Hallgilsson. A noble by birth, Ásbjörn represents a broad continuation of the old structures of power. His promises of stable development and contacts with the church have made him and his party a force to be reckoned with, but some members of his party have been concerned by his continuous evasiveness about his past. Many nobles have been brought down by the discovery of skeletons in their closets.
+
+Next is the candidate of the AU, Jurek Valgardursson. A noted journalist and the host of Austurlands first radio news broadcast, Jurek seeks to reinforce Austurlands infant democracy, while using the new powers of the government to kickstart the economic development of Austurlands countryside. Many have been drawn in by his humility and friendliness, though his party worries that he lacks the memorability to secure the election.
+
+Last, but certainly not least, is Ulfdis Aresdottir, representing the ASS. Ulfdis is unique amongst the candidates, being the only one to have received a formal education at a university. Ulfdis traveled to the Riverlands as a young doe, working odd jobs to fund her education while becoming involved with the growing communist movements in the region. Upon hearing of Austurland's new reforms, she quickly returned to her homeland and began organizing the ASS. Her parties program of industrialization and welfare has earned them much support with the lower classes of Austurland, who might just decide it's course for the first time in its history."
+
+Option A: "Asbjoern Hallgilsson is elected the first Forsætisráðherra of Austurland!"
+  - add_political_power = 75
+  - add_ideas = OLV_neutrality_prime_minister
+  - set_country_flag = OLV_neutrality_victory
+  - Grants Idea: "Asbjoern Hallgilsson"
+  - triggers: austurland.78
+
+Option B: "Jurek Valgardursson is elected the first Forsætisráðherra of Austurland!"
+  - add_political_power = 75
+  - add_ideas = OLV_democratic_prime_minister
+  - set_country_flag = OLV_democratic_victory
+  - Grants Idea: "Jurek Valgardursson"
+
+Option C: "Ulfdis Aresdottir is elected the first Forsætisráðherra of Austurland!"
+  - add_political_power = 75
+  - add_ideas = OLV_socialist_prime_minister
+  - set_country_flag = OLV_socialist_victory
+
+--------------------------------------------------------------------------------
+EVENT: austurland.78 [triggered by austurland.72]
+--------------------------------------------------------------------------------
+Title: "ASS Protests The Election"
+Description: "The victory of the KP at the polls and the appointment of Asbjoern Hallgilsson as prime minister was bound to be controversial. But few could have predicted the violent reaction of the ASS. The ASS leadership decried the election result as an outright fabrication, a thin veneer over the continuing dominance of the nobility. The party further went on to declare that Yigittes leadership was at best incompetent, and at worst outright sinister.
+
+The Jarl's decision to slowly phase out slavery instead of outright abolishing it only fanned the flames and many within the ASS now believe that the current democracy is merely a pretense for the Jarl and the nobles to build up power. Culminating in a violent purge of all dissent and the reinstitution of thralldom. With dissent amongst the commondeer rising, and the ASS losing faith in electoral politics, Austurlands first elections might also be it's last."
+
+Option A: "Rest assured, that is not our intent."
+  - add_stability = -0.05
+  - add_ideas = OLV_commoner_resistance_3
+  - Grants Idea: "Chaos In The Countryside"
+    Description: "The government has completely lost the support of the common citizens of the country, large swathes of the countryside openly defy the central government, and the cities suffer daily riots. If the government intends to regain any legitimacy, it must put an end to this anarchy."
+  - Grants Idea: "Rioting"
+    Description: "The current government has little popular support, and demonstrations against the regime have turned into full-blown riots. Many deer are losing faith that the government will protect them, and the situation is dire. "
+  - Grants Idea: "Unrest"
+    Description: "Protests against the government are common, though mostly peaceful. Popular opinion is divided, with many opposing the government enough to protest openly."
+  - triggers: austurland.79
+
+--------------------------------------------------------------------------------
+EVENT: austurland.79 [triggered by austurland.78]
+--------------------------------------------------------------------------------
+Title: "Raising Dissent"
+Description: "Despite the best efforts of the government, the political climate within Austurland has started to grow violent. It all started with a few cases of graffiti and vandalism in Hornnavík. This prompted the government to increase the police presence in the city, a move that only angered its inhabitants more. Protests against the measures started, and the local police force was deemed incapable of dealing with them. In response several members of the KP offered to loan their retinues to supplement the police.
+
+The noble trained Huskarls were ill-fit to police the streets and their violent manner only enflamed the situation. Soon the ASS started organizing larger protests against the government, protests which soon turned into riots. As the underclasses of Austurland saw no other way to make their displeasure known. 
+
+But amongst all the chaos, rumors have started to spread. Reports of a paramilitary organized by the ASS, and trained by Olenian expatriates. What little intelligence the government receives about this growing threat is simply lost in the chaos, and tensions within Austurland continue to climb towards a boiling point."
+
+Option A: "Oh Deer..."
+  - add_stability = -0.05
+  - add_ideas = OLV_commoner_resistance_3
+  - Grants Idea: "Chaos In The Countryside"
+    Description: "The government has completely lost the support of the common citizens of the country, large swathes of the countryside openly defy the central government, and the cities suffer daily riots. If the government intends to regain any legitimacy, it must put an end to this anarchy."
+  - Grants Idea: "Rioting"
+    Description: "The current government has little popular support, and demonstrations against the regime have turned into full-blown riots. Many deer are losing faith that the government will protect them, and the situation is dire. "
+  - Grants Idea: "Unrest"
+    Description: "Protests against the government are common, though mostly peaceful. Popular opinion is divided, with many opposing the government enough to protest openly."
+  - triggers: austurland.80
+
+--------------------------------------------------------------------------------
+EVENT: austurland.80 [triggered by austurland.79]
+--------------------------------------------------------------------------------
+Title: "The Coup"
+Description: "The pressure inflicted upon Austurlands nascent institutions by the recent unrest has proved too great to bear. Early in the morning, a large gathering of thralls and commondeer, aided by communist paramilitary forces, forced their way into Jarl Ygritte's great hall. Similar scenes were happening all over the country, as the communists made their move.
+
+But strangely, at the head of the group stood not the leaders of the ASS, as many would have expected. Instead, the mob was lead by a group of Olenian exiles, headed by Gulrain Lisvalder. The demands of the mob were simple, Ygritte would abdicate the throne and cede all power to the newly formed NSSF. A new party formed by the merger of the ASS with Lisvaldr's Olenian exiles. 
+
+The fate of Austurland hung in the balance, and with the guns of the communists pointed at her, Yigitte's only hope was to talk them down. The communist coup would fail if she managed to wrestle popular support back from their hooves, but such a task might be beyond her."
+
+Option A: "Ygritte manages to calm down the mob."
+  - add_political_power = 75
+  - add_stability = 0.05
+  - triggers: austurland.81
+
+Option B: "The United Socialist Front manages to coup the government!"
+  - add_ideas = OLV_reactionaries_idea
+  - add_ideas = closed_economy
+  - remove_ideas = OLV_commoner_resistance_3
+  - remove_ideas = OLV_commoner_resistance_2
+  - remove_ideas = OLV_commoner_resistance_1
+  - remove_ideas = OLV_noble_resistance_3
+  - remove_ideas = OLV_noble_resistance_2
+  - remove_ideas = OLV_noble_resistance_1
+  - remove_ideas = OLV_banditry_3
+  - remove_ideas = OLV_banditry_2
+  - remove_ideas = OLV_banditry_1
+  - Grants Idea: "Reactionaries On All Sides"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: austurland.81 [triggered by austurland.80]
+--------------------------------------------------------------------------------
+Title: "Lisvaldr Flees Austurland"
+Description: "Strange news reached the desk of the Jarl today, as the Olenian exile Gulrain Lisvaldr has apparently fled the country along with his group of supporters. Lisvaldr had been the leader of the communist coup that was only narrowly avoided thanks to Ygritte's personal charisma, but with tensions dissolved he quickly found himself becoming irrelevant. Both within Austurlandic society as a whole, and within the Austurlandic communist movement.
+
+The government had no intention of punishing him or anyone else involved in the coup, they had no desire to inflame tensions. And so many are confused as to why he even decided to flee the country. Some theorize that he was simply afraid of a reprisal by the government, others that the senseless mockery from his fellow communists about failing the revolution twice grew too much for him. Whatever his reasons, it seems that Lisvaldr and his communists are no longer a threat to Austurlandic democracy."
+
+Option A: "Why did he even run away?"
+  - add_political_power = 50
+  - add_stability = 0.03
+  - remove_ideas = OLV_commoner_resistance_3
+  - Grants Idea: "Rioting"
+    Description: "The current government has little popular support, and demonstrations against the regime have turned into full-blown riots. Many deer are losing faith that the government will protect them, and the situation is dire. "
+  - Grants Idea: "Unrest"
+    Description: "Protests against the government are common, though mostly peaceful. Popular opinion is divided, with many opposing the government enough to protest openly."
+
+--------------------------------------------------------------------------------
+EVENT: austurland.73
+--------------------------------------------------------------------------------
+Title: "The First Election"
+Description: "The final step of Austurland's transition to democracy is near, and the time has come for the young republic to elect its first president. Three parties have managed to gain enough political prominence to have a chance at winning, but no party commands a lead in the polls yet. The conservative AI, the liberal AU, and the socialistic ASS.
+
+None would be surprised if the AI came to power, as they enjoy the support of the nobility and the temples, two institutions with a vast amount of influence over Austurlandic society. The AI claims to represent traditional Austurlandic values of piety and honor, and mostly appeals to the more affluent deer within Austurland. An AI mandate would change little about the current shape of Austurlandic society, though many would take that as a good thing.
+
+The next party with a viable shot at the presidency is the AU. A gathering of liberal scholars and middle-class merchants, the AU would continue the democratizing course Jarl Ygritte put Austurland on, seeking to entrench liberal democracy as the new status quo. 
+
+The final party with any chance of winning is the Austurlandic Socialist Party, or ASS. The ASS has sharply attacked the other parties, claiming that they simply offered a more palatable version of the thralldom that many had endured before. While promising to build a society shaped through reason and egalitarianism themselves, instead of letting the old forces of superstition and greed dictate their lives."
+
+Option A: "The AI wins the election!"
+  - add_political_power = 75
+
+Option B: "The AU wins the election!"
+  - add_political_power = 75
+
+Option C: "The ASS wins the election!"
+  - add_political_power = 75

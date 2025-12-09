@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: HLR_northerntribes_peace
+================================================================================
+Name: "Invitation to Fiana"
+Description: "To our west lies the Northern Tribes, a kingdom ruled by [NTR.GetLeader]. An alliance with them would be highly attractive. Their capital, Everfrost, is the second largest city in the north, offering a wealth of industry. Their terrain is dense with forests and hills, offering a very defensible situation. Lastly, their monarch is aligned with harmonic values, meaning they are a natural ally."
+
+Prerequisites: HLR_our_faction
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: arcturian.121
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.121
+--------------------------------------------------------------------------------
+Title: "Rising Tensions"
+Description: "As we expand, some of our neighbours show signs of nervousness. We must decide how to approach this."
+
+Option A: "Reassure them and invite them into our faction."
+  - triggers: arcturian.122
+
+Option B: "Their fears are well founded. Sound the drums of war."
+  - triggers: arcturian.123
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.122 [triggered by arcturian.121]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "Our envoy has good news. Our proposal has been accepted and they are hammering out the treaty at this moment."
+
+Option A:
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.123 [triggered by arcturian.122]
+--------------------------------------------------------------------------------
+Title: "War in the North"
+Description: "Our forces are ready. Let's bring these recalcitrants to heel."
+
+Option A:
+  - create_wargoal

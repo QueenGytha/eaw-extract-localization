@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: TBK_warzena_union
+================================================================================
+Name: "Harmony In Warzena"
+Description: "The history of Warzena and Tobuck is not an easy one to overcome, but it is one that gives our citizens something to reflect upon. Our Hazrumenian family will never be torn apart by squabbles and ridiculous conflicts over land. Never another custodianship!"
+
+Prerequisites: TBK_harmony_alliance_internal_development AND TBK_harmony_alliance_economy
+Cost: 5 days
+
+Effects:
+  - declare_war_on
+  - create_wargoal
+  - triggers: tobuck_wallnut.19
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.19
+--------------------------------------------------------------------------------
+Title: "Invitation To The Hazrumenian Union"
+Description: "As of late, our old equine friends in Tobuck have taken a rather drastic turn in policy. Far from the fraudulent republic that existed mere years ago, there now exists a harmonic federation helmed by none other than [TBK.GetLeader]. Many are understandably surprised by this rapid political development, but up until recently relations have still been relatively frosty.
+
+Despite our lacklustre efforts regarding foreign relations between our nations, this morning the administration received a truly fascinating telegram which contained an interesting offer. [TBK.GetNameDef] has offered us a position in the Hazrumenian union, an alliance and economic union. Though accepting this proposal requires us to forfeit minor parts of existing foreign policy and may involve a little compromise regarding economics, the Hazrumenian union could provide our nation with incredible wealth and prosperity.
+
+Needless to say that the 'Hazrumenian Question' has become rather divisive. Clearly [TBK.GetNameDef] is not demanding our subjugation and we shall benefit from their assistance, but many question if it is worth relenting some of our sovereignty."
+
+Option A: "Let us join our Hazrumenian friends!"
+  - triggers: tobuck_wallnut.20
+
+Option B: "We cannot forfeit our national integrity."
+  - triggers: tobuck_wallnut.21
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.20 [triggered by tobuck_wallnut.19]
+--------------------------------------------------------------------------------
+Title: "The Warzenan Assent"
+Description: "After what we assume to be much internal debate, the Warzenans have accepted our offer of union; seeking to benefit economically and militarily from cooperation!
+
+Over the coming weeks we expect a litany of minor issues in the process of internally integrating a new member into the union both militarily and economically, but none of these should last. Already [TBK.GetLeader] had arranged for a state visit to secure local support for the union and to reassure any uncertain elements within the Warzenan state.
+
+Today is a great day for the federation and for the union, one that shall be recorded in history as a positive turning point for cooperation across the Hazrumenian region for years to come."
+
+Option A: "The federation haughtily welcomes its new friends!"
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.21 [triggered by tobuck_wallnut.20]
+--------------------------------------------------------------------------------
+Title: "Warzena Rejects Our Offer"
+Description: "After what we assume to be much internal debate, the Warzenans have unfortunately declined our proposed offer of union; citing primarily the issue of national sovereignty.
+
+This was not unexpected given Warzena's history of less-than-warm diplomatic relations with Tobuck and their qualms over what they consider to be the 'occupied' territory of Miharzehir. This response is nevertheless unfortunate and [TBK.GetLeader] has publicly voiced their simultaneous dissatisfaction as well as their understanding of the reasoning behind the decision. No harm was done, in the end.
+
+On the other hoof, some elements within their administration have asked that we do not entirely abandon our goal of a Hazrumenian Warzena, which leads us to believe that they may not decline the deal if we propose it again at a later date."
+
+Option A: "A shame, but our dream lives on."

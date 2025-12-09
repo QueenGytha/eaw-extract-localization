@@ -1,0 +1,48 @@
+================================================================================
+DECISION: TAL_pl_fight_flt_mission
+================================================================================
+Name: "The FLT Problem"
+Description: "Despite losing the election fair and square, the FLT seems determined not to give up their fight. Supporters of the FLT have started protesting against our government, demonstrating with the intent of riling up the people. We must try and seek out methods to firmly show that our ideology is the right choice for the nation. 
+
+If you go below §R0%§! in the progress, there is a high chance that another civil war will occur. At that point you will have to win the civil war to keep the PL in power. 
+
+§RThis will repeat every 60 days, so you must keep an eye on it.§!"
+
+One-time decision
+
+Triggered Events:
+  - talouse.1015
+  - talouse.1016
+  - talouse.1017
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1015
+--------------------------------------------------------------------------------
+Title: "The Demise of the FLT"
+Description: "At last, our campaign to free us of that most persistent thorn in our side has ended in complete success. Neutralisation of high-ranking members has led to a precipitous degradation of the FLT's organisational capability, making each operation easier than the last. Lacking ordered leadership and coordination, the last remaining terrorist cells are isolated and incapable of posing any serious threat. The FLT is dead in all but name.\n\nThrough our tireless efforts, Talouse is finally safe from the scourge of violent radicalism. Now that this extremist ideology no longer threatens our nation's stability, the future is brighter than ever, and we move towards it with Harmony in our hearts."
+
+Option A: "Good work, everygriff."
+  - remove_ideas = TAL_flt_influence
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1016
+--------------------------------------------------------------------------------
+Title: "Terror Attacks by the FLT"
+Description: "A peaceful morning was shattered today as Talousians found themselves subjected to a string of coordinated bombings targeting the country's infrastructure and industrial centres. FLT mouthpieces were quick to claim responsibility for the bombings and have urged citizens to join them in their campaign of violent resistance against their rightful government. Today's despicable attacks inflicted heavy damage and resulted in the deaths of many innocent civilians. Precise casualties are not known at the moment, but are estimated to be in the hundreds."
+
+Option A: "We will punish those responsible!"
+  - add_manpower = -250
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1017
+--------------------------------------------------------------------------------
+Title: "The FLT Revolt"
+Description: "Unfortunately, our efforts to permanently break the power of the FLT have not gone according to plan. Although we thought we were making progress, our enemies were in fact merely laying low and biding their time, waiting for the right moment to strike. That moment is now upon us, and traitors across the country are rising up in revolt. The situation is indeed dire, these rebels intend to topple the government and destroy Talouse, but we will not allow this to happen! We shall defend the new order, and preserve our glorious future. In the name of Harmony!"
+
+Option A: "Some griffons just don't know when to quit..."
+  - set_country_flag = TAL_civilwar_with_flt
+  - set_country_flag = TAL_civilwar
+  - start_civil_war
+  - add_timed_idea
+  - Grants Idea: "PL Support"
+

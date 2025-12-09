@@ -1,0 +1,87 @@
+================================================================================
+DECISION: FLO_seek_false_pact
+================================================================================
+Name: "Seek False Pact of Peace"
+Description: "By signing a treaty of non-aggression with our neighbour, we may earn their trust and make them believe we won't attack them. When we do, they'll be caught unprepared and defenseless."
+
+Cost: 50 political power
+
+Triggered Events:
+  - flowena.47
+  - flowena.124
+  - flowena.48
+  - flowena.125
+  - flowena.49
+
+--------------------------------------------------------------------------------
+EVENT: flowena.47
+--------------------------------------------------------------------------------
+Title: "An Envoy From Flowena"
+Description: "A dignitary from the small city-state of Flowena came to visit our leader in [Root.Capital.GetName]. She told us how his home city is pursuing a policy of neutrality and wishes no conflict between our two countries. Her only request was that we respect this desire and promise to never attack them. In return, they won't send their mercenaries after us either."
+
+Option A: "A reasonable request."
+  - add_war_support = -0.05
+  - triggers: flowena.124
+  - triggers: flowena.48
+
+Option B: "We have other plans for them..."
+  - add_stability = -0.05
+  - triggers: flowena.125
+  - triggers: flowena.49
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.124 [triggered by flowena.47]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Trusts Us"
+Description: "Our dignitary has returned from his journey to [From.Capital.GetName], the capital of the [From.GetNameDef]. She brought us good news as they have made a formal promise to respect our neutrality and never attack us. Their military forces have pulled away from our border, so it seems they have foolishly trusted our prince. Little do they know he has no intention of keeping his word..."
+
+Option A: "Most excellent."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.48 [triggered by flowena.47]
+--------------------------------------------------------------------------------
+Title: "A Pact Of Non-Aggression"
+Description: "Our dignitary has returned from his journey to [From.Capital.GetName], the capital of the [From.GetNameDef]. She brought us good news as they have made a formal promise to respect our neutrality and never attack us. Their military forces have pulled away from our border, so they seem to be willing to stand by their word."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.125 [triggered by flowena.47]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our dignitary has returned from his journey to [From.Capital.GetName], the capital of the [From.GetNameDef]. Unfortunately they did not fall for our tricks and did not sign a treaty of non-aggression with us. We will have to defeat them fairly in battle, it seems."
+
+Option A: "It was worth a try."
+  - add_political_power = -25
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.49 [triggered by flowena.47]
+--------------------------------------------------------------------------------
+Title: "Negotiations Failed"
+Description: "Our dignitary has returned from his journey to [From.Capital.GetName], the capital of the [From.GetNameDef]. Unfortunately they have no desire to maintain peace between our two nations, making it clear they might have plans to invade our city in the future. It seems we must ready our forces and remain vigilant, for war may be coming soon."
+
+Option A: "Merde!"
+  - add_political_power = -25
+

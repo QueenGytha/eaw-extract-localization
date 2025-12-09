@@ -1,0 +1,178 @@
+================================================================================
+DECISION: TRO_CTH_fight_communism_2
+================================================================================
+Name: "Overthrow §RCommunism§! In §Y[FROM.GetNameDef]§!"
+Description: ""
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - trotkart_colthage.50
+  - trotkart_colthage.51
+  - trotkart_colthage.52
+  - trotkart_colthage.53
+  - trotkart_colthage.54
+  - trotkart_colthage.55
+  - trotkart_colthage.56
+  - trotkart_colthage.58
+  - trotkart_colthage.57
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.50
+--------------------------------------------------------------------------------
+Title: "Diplomatic Missive - Hippogriffia"
+Description: "To whomever, it may concern,\n\nWe regret to inform you that the diplomatic corps of the Colthaginian Republic has chosen you to act as the chief diplomatic official to the Republic's negotiations with the perfidious Kingdom of Aris, may Za'al help your soul. Contained within this diplomatic missive are the talking points you shall be discussing with Aris' representative, one Violet Facade, make sure to study the talking points thoroughly before proceeding with the negotiations, which shall take place in Zapsa at exactly 18:00.\n\n1. The Hippogriffs, perfidious as they are, will doubtlessly request that Republic's unique relationship with the various criminal syndicates be thoroughly investigated. While the Sufrit sees no inherent issue with temporarily cooperating with the criminal elements of the Republic, the Arisians will doubtlessly push for their agents to be allowed to assist in curtailing said elements, as such, it is your goal to assure the Hippogriff representative that we are fully capable of handling the situation. However, if the Sufrit has chosen to curtail the vast majority of the criminal elements within the country it is advisable to simply let the Arisians have this small diplomatic victory.\n\n2. Minister of Defence Zoblos is a... Rather a controversial figure among certain emigrée circles. She has been accused of several, for the lack of a better term, war crimes by the ever treacherous Harmonites and Coltvans currently eeking out an existence suckling upon the teet of Aris. There are multiple ways to approach this situation - The first and most simple solution is simply denying the allegations, the second, by far more pointless solution is attempting to prove that all sides of the conflict were culpable for the crimes the emigrée community has brought up. There is also the wildcard solution of simply making all of the Republic's wartime records public. Ultimately the Sufrit truly does not care about what the fish think about Zoblos, so simply do whatever you think will give us a more advantageous position during the negotiations.\n\n3. Make sure to triple-read this one. The fact of the matter is that the Sufrit truly does not care if the Arisians see our government as amoral as long as the Republic is capable of reaping economic benefits from this deal. Thus, once you have appropriately wined and dined Miss Violet Facade, you are to bring up the matter of trade ties between our two nations. The Arisians will doubtlessly push back citing their desire to isolate themselves from the rest of North Zebrica. However, what they want does not matter. Push for full-blown free trade between our two nations, but only do so if you are quite sure that the concessions we have already given or intend to give in the following two points will be sufficient enough to sway them. If you are quite sure you will not be able to sway the Arisians to our way of thinking attempt to offer them a more limited trade deal.\n\n4. As you may already know, the Hippogriffs are a school of utterly insufferable fish with delusions of grandeur, as such, they had perceived their intake of Colthaginian refugees as some sort of duty they must uphold. With the Republic stabilised they will now demand that said refugees be taken back. To be quite frank, we have no issues with acquiescing to this demand. However, you are to make it so that Miss Violet Facade is given the impression that we are reluctant to give more weight to any concessions you might have already requested from the Arisians.\n\n5. To put it bluntly, neither the Sufrit nor the Senate cares about Zumidia, but the Hippogriffs don't know that. If need be throw the Zumidians to the sharks to get more benefits out of the Hippogriffs, that is all."
+
+Option A: "Affirmative."
+  - triggers: trotkart_colthage.51
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.51 [triggered by trotkart_colthage.50]
+--------------------------------------------------------------------------------
+Title: "The Matter Of The Syndicates"
+Description: ""I can assure you that we have everything under control." The diplomat stated as they poured another cup of tea. The board room had been arranged for this meeting, the long table covered with reports and documents as Violet Facade and the Diplomat sat next to each other. The mediators were wanting in the other rooms in case things got heated, the runners were on standby for anything that might be required, and all angles were covered, excluding the talks themselves.\n\n"Really? Because my intelligence suggests that the cartels have free reign in your nation and in some instances, it looks like they're running the place. How can we begin to have any kind of diplomatic negotiations when these criminals can sabotage anything we agree to?" Violet Facade stated, looking up from the various notes that lay around her.\n\n"Very droll Violet but I think you're overblowing the issue. These "Cartels" as you call them, are nothing more than some gangs and the odd politician with perhaps too much influence. I don't know where your information is coming from, but I assure you it's not accurate." The diplomat reassured an almost pointless attempt but still.\n\n"Uh huh?" She asked eyebrow cocked, not buying the story for a moment. "Aris would like to be sure that these talks are stable and that fruitful. To that end I am authorised to offer you support in removing these blockages from our path, be it information or resources, we do happen to know quite a lot about the goings on in Colthage I assure you. It is to both of our benefits that these talks go as smoothly as possible." She smiled as sipped her tea."
+
+Option A: "Assure the Hippogriffs we have a handle on the situation."
+  - set_country_flag = TRO_HIP_diplo_1_A
+  - triggers: trotkart_colthage.52
+
+Option B: "How we handle the Syndicates is our own matter."
+  - set_country_flag = TRO_HIP_diplo_1_B
+  - triggers: trotkart_colthage.52
+
+Option C: "Allow the Hippogriffs to assist us in dealing with the Cartels."
+  - set_country_flag = TRO_HIP_diplo_1_C
+  - triggers: trotkart_colthage.52
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.52 [triggered by trotkart_colthage.51]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Zoblos"
+Description: ""Shall we turn to the question of the military, specifically the conduct of several of your officers during the most recent of your civil wars." Violet flipped through a few pages.\n\n"Could you narrow it down a bit? Quite a few officers were fighting in that war." The diplomat returned, trying to find the relevant information in their notes.\n\n"Jebzel Zoblos. The chief of defence, an interesting choice I might say considering her history."\n\n"It is because of her history that she was granted the position. She did not allow herself to be bound by traditional war tactics and doctrines and used innovative strategies to overcome the enemies of our Republic." A note of pride in the diplomat's voice.\n\n"By which you mean she slaughtered every creature in her path and burned several towns to the ground for not giving in to her demands."\n\n"Those rumours were never proven and the Sufrit would not allow a zebra like that to command the armed forces."\n\n"I have it on good authority. Our concerns are working with a commander of this calibre would make any military collaboration difficult to maintain. The Generals of Hippogriffia won't like working with a murderer." Violet gave the diplomat a pointed look.\n\n"Jebzel Zoblos won't be an issue, here's what we're gonna do.""
+
+Option A: "Assure them that Zoblos' conduct will be "thoroughly" investigated."
+  - set_country_flag = TRO_HIP_diplo_2_A
+  - triggers: trotkart_colthage.53
+
+Option B: "Flatly deny Zoblos' complicity."
+  - set_country_flag = TRO_HIP_diplo_2_B
+  - triggers: trotkart_colthage.53
+
+Option C: "Offer the Hippogriffs wartime reports from all sides."
+  - set_country_flag = TRO_HIP_diplo_2_C
+  - triggers: trotkart_colthage.53
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.53 [triggered by trotkart_colthage.52]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Trade"
+Description: ""The Republic has a lot to offer with many high-quality goods and sitting at the centre of the tri-continental shipping lanes it is perfectly placed to provide access to the markets that you're looking for." The diplomat offered a few financial reports to emphasise their point.\n\n"Yes and with a liberal interpretation of the mean on tariffs and embargoes. I can agree that the Republic does sit at the crossroads of trade but your industrial base is somewhat lagging behind our own. If you were to grant access to your ports, I'm sure we could provide some advice and guidance on straightening out your factories." Violet returned with her offer.\n\nThe Diplomat struggled to restrain themselves. Who was this soggy horse to insult the industrial might of the Republic?\n\n"I assure you that the industrial base of the Republic is more than a match for your own. I have it on good authority that our GDP is significantly higher than that of Hippogriffia."\n\n"It would be if your industries weren't run on bribes and underhoof dealings. Kilo for Kilo, we out-produce you, it is only because of the size of the Republic that you outproduce us and realistically you should be making three or four times more than what you are. We don't want any corruption to influence our factories you understand, we've had enough issues there already but access to the shipping lanes and in exchange for some advisors would help sort out your... problems.""
+
+Option A: "Push for a full-blown market cooperation."
+  - set_country_flag = TRO_HIP_diplo_3_A
+  - triggers: trotkart_colthage.54
+
+Option B: "Make a mental note to send a bribe to Moonfeather."
+  - set_country_flag = TRO_HIP_diplo_3_B
+  - triggers: trotkart_colthage.54
+
+Option C: "Acquiesce to a vastly limited trade agreement."
+  - set_country_flag = TRO_HIP_diplo_3_C
+  - triggers: trotkart_colthage.54
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.54 [triggered by trotkart_colthage.53]
+--------------------------------------------------------------------------------
+Title: "The Matter Of The Refugees"
+Description: ""Now, onto a difficult subject, the issue of refugees. During the various civil wars which took place within the Republic, a large amount of zebra sought sanctuary within our lands. We had no issue with this but with the current situation, we are now encouraging these zebra to return to their homeland. Most are taking this up freely as I'm sure you're aware but we would like some guarantees that they will be allowed to return unmolested." Violet pressed forward with her list of requirements.\n\n"Well, of course, they are our citizens, we'll welcome them back with a warm embrace." The diplomat replied slightly insulted at the accusation that they would harm their zebra but remaining composed nonetheless.\n\n"Good but there is the issue of hippogriffs going the other way, you see, as the situation develops there are concerns that many of our citizens might seek refuge in the Republic's lands. We want the same guarantees that they will be able to settle in the Republic for the duration of the ongoing crisis and beyond should they choose."\n\nIn truth it wouldn't be much of a problem. The Republic was already a melting pot of different species as the wars had brought mercenaries from all over the world to settle down and bring their families. There was even a small population of hippogriffs within the republic already so it wasn't a big deal but it was still a good bargaining chip."
+
+Option A: "Tell the Hippogriffs that we are ready for them to send every refugee they have."
+  - set_country_flag = TRO_HIP_diplo_4_A
+  - triggers: trotkart_colthage.55
+
+Option B: "A limited plan for refugee reintegration should be put into place."
+  - set_country_flag = TRO_HIP_diplo_4_B
+  - triggers: trotkart_colthage.55
+
+Option C: "Reluctantly acquiesce to taking the refugees back."
+  - set_country_flag = TRO_HIP_diplo_4_C
+  - triggers: trotkart_colthage.55
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.55 [triggered by trotkart_colthage.54]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Zumidia"
+Description: ""Finally, we have the subject of Zumidia." Violet Facade turned to the last page of her notes. "This land is of course valuable territory but we're willing to concede that it is within the Republic's sphere of influence as a gesture of goodwill which we hope will be appreciated."\n\n"No no, we could not accept should a generous offer." The diplomat retorted, returning her polite urging. "My government insists that Zumidia be held within the Hippogriffian sphere, to show our respect for your nation."\n\n"While that is kind it is still the offer of Hippogriffia to the Colthaginian Republic and we would be rather disappointed to see it rejected, you see we'd hoped that this concession would be seen as a demonstration of our friendship." Violet responded, a slight tone under her carefully chosen words.\n\n"We have no intention of causing any offence, we simply do not wish to be seen as taking advantage of your generosity." The diplomat replied perhaps a little too forcefully. "We in the Colthaginian Republic believe that openness and trust with our neighbours is the best way forward and as a sign of that trust we insist you accept Zumidia."\n\nThey stared at each other, the mask of diplomacy doing little to hide their attempts to offload the territory to each other."
+
+Option A: "Push for the establishment of a nominal Colthaginian Protectorate after the war."
+  - set_country_flag = TRO_HIP_diplo_5_A
+  - triggers: trotkart_colthage.56
+
+Option B: "Affirm that Hippogriffia can dispose of Zumidia however they please."
+  - set_country_flag = TRO_HIP_diplo_5_B
+  - triggers: trotkart_colthage.56
+
+Option C: "Bluntly tell the Hippogriffs we don't care about Zumidia."
+  - set_country_flag = TRO_HIP_diplo_5_C
+  - triggers: trotkart_colthage.56
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.56 [triggered by trotkart_colthage.55]
+--------------------------------------------------------------------------------
+Title: "The Gerza Papers"
+Description: "Following our diplomatic talks the following terms have been received from The Colthaginian Republic for our approval:\n\n1.[TRO.TRO_HIP_term1]\n2.[TRO.TRO_HIP_term2]\n3.[TRO.TRO_HIP_term3]\n4.[TRO.TRO_HIP_term4]\n5.[TRO.TRO_HIP_term5]"
+
+Option A: "We shall accept this proposal."
+  - add_ideas = HIP_HIP_favoured_treaty
+  - add_ideas = HIP_TRO_favoured_treaty
+  - add_ideas = HIP_neutral_treaty
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+  - triggers: trotkart_colthage.58
+
+Option B: "They can't be serious!"
+  - triggers: trotkart_colthage.57
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.58 [triggered by trotkart_colthage.56]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Accepts"
+Description: "The reply has come from the Hippogriffs. They have considered our requests, taking into account the various points we raised and how they would fit into their designs.\n\nClearly they have understood the gravity of their situation, and realise that to get through the current crisis they will need our support for they have decided to accept our terms. Violet Facade must have done a fine job convincing her nation and the Republic had a lot to offer them in these difficult times."
+
+Option A: "Splendid! Now to wait for them to beat those dastardly Chiropterrans!"
+  - add_ideas = TRO_CTH_HIP_favoured_treaty
+  - add_ideas = TRO_CTH_TRO_favoured_treaty
+  - add_ideas = TRO_CTH_neutral_treaty
+  - set_country_flag = TRO_CTH_decided_upon_north_zebrica
+  - clr_country_flag = TRO_CTH_already_negotiating
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+  - Grants Idea: "The Treaty Of Zapsa"
+    Description: ""
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.57 [triggered by trotkart_colthage.56]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Refuses"
+Description: "The reply has come from the Hippogriffs. They have considered our requests, taking into account the various points we raised and how they would fit into their designs.\n\nClearly they do not understand the gravity of their situation, or perhaps they think themselves better than us, either way, they have decided to reject our terms. Perhaps Violet Facade did not take our position seriously or her nation does not think we have anything to offer. Whatever the case insulted does not begin to describe the mood of the republic but they have made their beds, now they're gonna die in them."
+
+Option A: "Bah, I knew we should have gone with the Chiropterrans..."
+  - clr_country_flag = TRO_CTH_already_negotiating
+

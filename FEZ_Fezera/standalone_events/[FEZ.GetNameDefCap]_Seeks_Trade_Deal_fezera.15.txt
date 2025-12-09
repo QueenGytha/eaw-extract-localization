@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: fezera.15
+
+TRIGGERED BY:
+  [DECISION] FEZ_black_market_category "Black Market Business"
+           from: FEZ_decisions.txt
+  [DECISION] FEZ_black_market_wingbardy "Barter With [WNG.GetName]"
+           from: FEZ_decisions.txt
+  [DECISION] WNG WNG
+           from: FEZ_decisions.txt
+
+Events in chain: fezera.15, fezera.52, fezera.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.15
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Seeks Trade Deal"
+Description: "Following the takeover of Skyfall, we've expected a huge dent in our economy with the loss of our long term trading partner. Their self styled successors, however, [FEZ.GetNameDef] has arrived with full ships of goods at the port of Karthin this morning. They desire to appropriate the old trade deals, claiming that the change of ownership has not diminished the quality of Skyfall wares at all. Can we trust them to provide us the commodities we need?"
+
+Option A: "There is a deal to be made in this."
+  - add_timed_idea
+  - Grants Idea: "Goods From Fezera"
+    Description: "We have accepted a trade deal with the merchants of Fezera, and as a result, money that would have been spent producing the bought goods is going elsewhere. An overall benefit for our nation, despite the shifty nature of those salesgriffs."
+  - triggers: fezera.52
+
+Option B: "Peddlers of scams, begone!"
+  - triggers: fezera.6
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.52 [triggered by fezera.52]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Trading Venture"
+Description: "Success! Our merchants have returned from [From.GetNameDef], carrying good news and written contracts. They've accepted our offers, and desire our goods to arrive as soon as possible! We'll load up the ships and send them their way right away."
+
+Option A: "The Idols shall make a nice stack."
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.6 [triggered by fezera.6]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Offer"
+Description: "Our entrepreneurs have returned with empty claws and nothing of value. [From.GetNameDefCap] has refused our trading offer, making our entire venture a waste of time of money. [FEZ.GetLeader] won't be happy with this, but we'll recover our losses eventually."
+
+Option A: "There's always an another customer."

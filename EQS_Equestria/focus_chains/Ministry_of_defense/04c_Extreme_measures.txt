@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: Extreme_measures
+================================================================================
+Name: "Extreme Measures"
+Description: "Our dark times call for extreme measures - the state we had prior to war will lead us to defeat. Bureaucracy, corruption, laziness, self-interest: this must all be eradicated in every facet of the state. Equestria shall not fall! It will live on!"
+
+Prerequisites: Advisors
+Cost: 6 days
+
+Effects:
+  - remove_ideas = disdain_for_the_digging_spirit
+  - Grants Idea: "Stagnation of Harmony"
+    Description: "The giant of Equestria is starting to wake. However, it will take time for it to fully recover."
+  - triggers: equestria.233
+  - triggers: equestria.13
+  - triggers: equestria.147
+
+[EVENT equestria.233 - not found in index]
+
+--------------------------------------------------------------------------------
+EVENT: equestria.13
+--------------------------------------------------------------------------------
+Title: "Slowly Recovering"
+Description: "With the reforms and renovations of the political system, we are receiving reports that the conversion of the economy to a war-ready footing is making good progress. Wide-ranging changes are taking places in Equestria, with older methods and practices quickly being phased out in favour of the newer, more effective methods of work. The bureaucracy too is changing at a hasty pace, with legions of newly minted clerks delivering an effective and centralized governance from Canterlot. Even then, large amounts of institutional resistance to the reforms and the new systems remain within both the Civil Service as well as amongst private actors.."
+
+Option A: "Now that's good news."
+  - Grants Idea: "Stagnation of Harmony"
+    Description: "The giant of Equestria is starting to wake. However, it will take time for it to fully recover."
+
+--------------------------------------------------------------------------------
+EVENT: equestria.147
+--------------------------------------------------------------------------------
+Title: "Wartime Press Act"
+Description: "Freedom of press is a founding block of Equestrian society - but, as some nobles and politicians have suggested, in desperate times like these, it might be wise to impose limitations on speech that will help the war effort."
+
+Option A: "We cannot deny our citizens a basic freedom, even in war."
+  - add_political_power = 20
+  - set_country_flag = eqs_free_media
+
+Option B: "Slight censorship will get the job done."
+  - set_country_flag = eqs_media_control
+
+Option C: "No more - they will write what I tell them to write."
+  - add_political_power = -30
+  - add_ideas = eqs_media_control
+  - Grants Idea: "Canterlot Approved Propaganda"
+    Description: "From the western shores to the southeastern ports, the media speak with one voice of unity, self-sacrifice and strength. All must lend their full potential if Equestria is to prevail."

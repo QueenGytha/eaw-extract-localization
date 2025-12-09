@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: TRO_CTH_e2
+================================================================================
+Name: "Operation: Steppe Charger"
+Description: "We have not forgotten our time spent under Quaggatai Hooves. Now is the moment to settle that debt and we will be paid in full."
+
+Prerequisites: TRO_CTH_e1
+Cost: 4 days
+
+Effects:
+  - set_country_flag = CTH_limited_CGI_war_flag
+  - declare_war_on
+  - triggers: colthage_other.4
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.4
+--------------------------------------------------------------------------------
+Title: "Colthage Demands Unification"
+Description: "We have just received an ultimatum from Colthage informing us of their desire to see our nation annexed into their territory. Seeking to enhance their power and prestige, the Colthaginian government has devoted itself to pursuing a policy of absorbing their neighbours, and now our country is next on the list. If we refuse, they have made it clear that they are more than prepared to back up this "request" with military action."
+
+Option A: "We have no choice but to accept."
+  - triggers: colthage_other.5
+
+Option B: "We accept, on the condition that our autonomy is preserved."
+  - triggers: colthage_other.6
+
+Option C: "We refuse outright!"
+  - triggers: colthage_other.7
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.5 [triggered by colthage_other.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Annexation"
+Description: "Good news, as the [FROM.GetAdjective] government has wisely decided to accept our request for annexation. This is a glorious day, one where a new group of Zonicians will finally enter into the fold to join their estranged brethren. Units of border police have already begun the process of dismantling border posts, to much rejoicing from onlooking zebras. On this day, two nations have become one."
+
+Option A: "Wonderful!"
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.6 [triggered by colthage_other.5]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap]'s Counter-Offer"
+Description: "In response to our demand for annexation, the [FROM.GetAdjective] government stopped short of complete refusal and proposed a compromise. Although ruling out complete assimilation, they have indicated a willingness to subordinate themselves to our authority as an autonomous subject. This situation puts us in a bit of a bind: despite the fact that we possess the capability to attack them and easily secure their compliance by force, the population would no doubt be upset at such an invasion of their homeland, making them less likely to cooperate with us in the future."
+
+Option A: "We will agree to these terms."
+
+Option B: "We accept nothing less than full annexation!"
+  - add_war_support = -0.25
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.7 [triggered by colthage_other.6]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses Annexation"
+Description: "In a show of stubborn defiance, the [FROM.GetAdjective] government has refused our demand for annexation and made clear their intent to defend their sovereignty to the end. This is an intolerable state of affairs, as [FROM.GetAdjective] leadership insists on keeping countless zebras separated from their rightful brethren. Our reconnaissance of [FROM.GetAdjective] troop movements has revealed a massing of forces on our border as they make preparations for the coming conflict. Unfortunately, force is our only option to rectify the situation."
+
+Option A: "To war!"
+  - declare_war_on

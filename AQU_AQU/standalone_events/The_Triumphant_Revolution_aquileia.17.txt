@@ -1,0 +1,118 @@
+================================================================================
+EVENT CHAIN: aquileia.17
+
+TRIGGERED BY:
+  [DECISION] JER_revolution_category "The Second Revolution"
+           from: JER_decisions.txt
+  [DECISION] JER_revolution_mission "The Fire Rises"
+           from: JER_decisions.txt
+  [DECISION] else_if else_if
+           from: JER_decisions.txt
+  [DECISION] JER "Aquileia"
+           from: JER_decisions.txt
+
+Events in chain: aquileia.17, aquileia_news.3, aquileia.10, aquileia.12, aquileia.45, aquileia.14
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.17
+--------------------------------------------------------------------------------
+Title: "The Triumphant Revolution"
+Description: "It has been a long and bloody road, but today, the monarchists have been overthrown across Aquileia! Thanks to widespread and organized revolutionary fervor and the countless valiant sacrifices of so many griffons, the supporters of the old monarchy have been crushed, and the lineage of the Discrets scattered to the winds. Even the officers that once begrudgingly fought beneath the banners of cruelty and tyranny have been swayed by our cause, and have pledged their undying support to the new republic. They will safeguard Aquileia from the return of the Discrets, as surely the taint of their royal blood lingers in bastards across Griffonia, but for now Aquileia is free, and a new day dawns on us and our new Republic!"
+
+Option A: "Long live the Republic!"
+  - add_political_power = 200
+  - add_stability = 0.35
+  - remove_ideas = JER_memories
+  - set_country_flag = JER_democracy_established
+  - set_country_flag = have_regular_puppets
+  - clr_country_flag = JER_is_monarchist
+  - clr_country_flag = JER_cant_do_war_focuses
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - triggers: aquileia_news.3
+  - triggers: aquileia.10
+  - triggers: aquileia.12
+  - triggers: aquileia.45
+  - triggers: aquileia.14
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.3 [triggered by aquileia.17]
+--------------------------------------------------------------------------------
+Title: "The Successful Revolution"
+Description: "[This.GetNewspaperHeader]With the official capitulation of the last monarchist supporters, The Aquileian Republic celebrates their victorious Revolution once again. The Discrets have either fled or been captured, and the Republic is now firmly established. With the recent passing of Marshal Berthelot, a counter-revolution seems unlikely.
+
+The future of the Republic remains uncertain, however, as the temporary alliance of communists and republicans breaks apart in the light of the upcoming first General Election. The Aquileians and the world around them now ask themselves what the future holds for the Republic."
+
+Option A: "We shall await the results."
+
+Option B: "They will not last long."
+
+Option C: "The revolution has triumphed!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.10 [triggered by aquileia.10]
+--------------------------------------------------------------------------------
+Title: "The Revolution In Rila"
+Description: "Early this morning, the Duke fled Rila after the streets were blocked by revolutionaries and several military units declared for the Republic! Things are still chaotic and the road ahead is long, but with the Jewel of the North in our claws, it is clear that the first great step has been taken!"
+
+Option A: "Long live the Republic!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.12 [triggered by aquileia.12]
+--------------------------------------------------------------------------------
+Title: "The Revolution In Westkeep"
+Description: "The MPA are patriots, but that means they believe in Aquileia, not the Discrets. Westkeep has declared for the revolution. It is time to throw down these old tyrants and free the people of Aquileia."
+
+Option A: "For the Revolution and the Aquileian people!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.45 [triggered by aquileia.17]
+--------------------------------------------------------------------------------
+Title: "The Second Commune Of Pridea"
+Description: "Today we rise up once again! Despite the tyrants who have tried to keep us in chains, we now rise up in defiance of the monarchists. For the Commune and for Liberty!"
+
+Option A: "Long live the Revolution!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.14 [triggered by aquileia.14]
+--------------------------------------------------------------------------------
+Title: "The Revolution In Vinovia"
+Description: "Down with the tyrants! Our forces have secured the Ducal palace and the outlying regions of the capitol. Raise high the banner of Vinovia and march forth! We march for freedom, to victory!"
+
+Option A: "For the Revolution and the Vinovian people!"
+  - add_stability = 0.05
+  - add_war_support = 0.15

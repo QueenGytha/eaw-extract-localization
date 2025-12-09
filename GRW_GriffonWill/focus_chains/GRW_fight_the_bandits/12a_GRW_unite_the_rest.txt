@@ -1,0 +1,98 @@
+================================================================================
+FOCUS: GRW_unite_the_rest
+================================================================================
+Name: "Unite The Rest"
+Description: "With the Griffon Union declared, what liberators would we be if we didn't take the chance to liberate every single griffonian worker there is?"
+
+Prerequisites: GRW_the_griffon_union
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.55
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.55
+--------------------------------------------------------------------------------
+Title: "Griffon Union forever!"
+Description: "Send envoys to every griffon nation on the continent, we are going to unite once and for all."
+
+Option A: "Yes."
+  - triggers: griffonwill.56
+  - triggers: griffonwill.59
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.56 [triggered by griffonwill.55]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] Demands Us to Join Them"
+Description: "A message from [GRW.GetLeader] came early in the morning. Their ultimatum is simple, they demand our surrender and integration into the griffon superstate, [GRW.GetNameDef]. The higher-ups are losing their mind over this. What do we do? Can we fight them?"
+
+Option A: "We fight!"
+  - add_political_power = 30
+  - triggers: griffonwill.57
+
+Option B: "No, no more blood."
+  - triggers: griffonwill.58
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.57 [triggered by griffonwill.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Does Not Submit"
+Description: "A response came from [From.GetNameDef], they are reluctant to accept our demands. We will have to take them by force."
+
+Option A: "Nothing new then."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.58 [triggered by griffonwill.57]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] bends"
+Description: "A response came from [From.GetNameDef], they accept our demands. They've already started disarming their troops and elected a new government for the country, which will soon become a part of our federation."
+
+Option A: "Great news."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.59 [triggered by griffonwill.58]
+--------------------------------------------------------------------------------
+Title: "The Chance to Join [GRW.GetNameDef]"
+Description: "Today our capital was visited by a diplomat from [GRW.GetName]. He was invited for a dinner with [Root.GetLeader] and they discussed the current geopolitical situation. The diplomat said [GRW.GetLeader] would like us to be integrated into [GRW.GetNameDef] and form a united griffon superstate to end all disputes at once."
+
+Option A: "Sounds good."
+  - add_political_power = 30
+  - triggers: griffonwill.60
+
+Option B: "We need at least some autonomy."
+  - add_political_power = 30
+  - triggers: griffonwill.61
+
+Option C: "No, that's not a very good idea."
+  - triggers: griffonwill.62
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.60 [triggered by griffonwill.59]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] for the Griffon Federation"
+Description: "Leaders of [From.GetNameDef] have accepted our proposal of creating a united griffon superstate. They are prepared for integration."
+
+Option A: "Great."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.61 [triggered by griffonwill.60]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] as Autonomous State"
+Description: "Leaders of [From.GetNameDef] have accepted our proposal of creating a united griffon superstate, however they wish for [From.GetName] to have more autonomy than our federal subjects."
+
+Option A: "Alright."
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.62 [triggered by griffonwill.61]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Declines"
+Description: "Leaders of [From.GetNameDef] were not impressed with our idea of a united griffon superstate. They do not wish to be integrated into [GRW.GetNameDef]."
+
+Option A: "There's nothing we can do."
+
+Option B: "And they call themselves allies?"
+  - add_political_power = -100
+  - create_wargoal

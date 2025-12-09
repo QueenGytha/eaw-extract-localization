@@ -1,0 +1,156 @@
+================================================================================
+DECISION: GRF_highhill_planning_something
+================================================================================
+Name: "§RMarshall Highhill is Planning Something§!"
+
+One-time decision
+
+Triggered Events:
+  - griffons.3
+  - newsg.3
+  - griffons.170
+  - griffons.169
+  - griffons.176
+  - newsg.4
+  - griffons.119
+
+--------------------------------------------------------------------------------
+EVENT: griffons.3
+--------------------------------------------------------------------------------
+Title: "Ablaze"
+Description: "It was a sick irony: No one knew who fired the first shot. What everyone did know was that Marshal Highhill had stormed the chambers of the provisional government as the head of his own personal army. Every representative was stuck up at gunpoint before Highhill yelled, "Freeze, you chicklets, and no one will get hurt! Comply and maybe we will grant you some leniency for not using your powers to the fullest extent so Nova Griffonia may be whole again!"\n\n"And what will you have us do?" a gutsy representative shot back, standing up and revealing the derringer he'd hidden from sight. "Slavishly follow every order you give? Bow our heads for every swaggering move you make as a dictator? Shoot us all and have it your way, 'Marshal,' but you will run this country to the ground with your petulant bullying!"\n\n"And what will YOU have me do? Talk and negotiate in a safe room while Nova Griffonians kill each other outside and—?"\n\nThen a bang, then another shot. Both speakers checked themselves to see if they'd been hit. Nothing. They swiftly turned to the source of the sound: a security officer versus a soldier, both crumpled now and bleeding.\n\nFor a second, there was peace, a time to process what had just happened before angry looks devolved into murderous stares amid the din of a gunfight, and like a conflagration, the violence would spread through the tightly packed Old Griffonian-style districts to the more colonial-looking outskirts. Weter would quickly fall to Highhill, shoving the republicans out to fight another day. The skies had been lit ablaze, for any sense of order had collapsed—any order but for two: the forces of republicanism and the forces of the marshal, locked in a battle for the hearts and souls of what had once been a precious colony."
+
+Option A: "For the Marshal!"
+  - add_political_power = -75
+  - add_stability = -0.2
+  - add_war_support = -0.2
+  - add_ideas = GRF_max_auth_army_buff
+  - set_country_flag = GRF_junta
+  - set_country_flag = GRF_civil_war_flag
+  - set_country_flag = GRF_super_army_buff
+  - set_country_flag = GRF_republicans_flag
+  - set_country_flag = GRF_refuse_junta
+  - set_country_flag = GRF_authoritarians_flag
+  - clr_country_flag = GRF_teafeather_dead
+  - clr_country_flag = GRF_have_bop_flag
+  - start_civil_war
+  - kill_country_leader
+  - Grants Idea: "Eased Tensions"
+    Description: "We've managed to convince the citizens to stop lynching people they disagree with, but the lakes are still very much on fire."
+  - Grants Idea: "Pride of the North"
+  - triggers: newsg.3
+  - triggers: griffons.170
+  - triggers: griffons.169
+  - triggers: griffons.176
+
+Option B: "For the Republic!"
+  - add_political_power = 75
+  - add_stability = -0.2
+  - add_war_support = -0.2
+  - add_ideas = GRF_max_auth_army_buff
+  - remove_ideas = GRF_falcons_of_griffinstone
+  - set_country_flag = GRF_refuse_junta
+  - set_country_flag = GRF_civil_war_flag
+  - set_country_flag = GRF_super_army_buff
+  - set_country_flag = GRF_authoritarians_flag
+  - set_country_flag = GRF_junta
+  - set_country_flag = GRF_republicans_flag
+  - clr_country_flag = GRF_have_bop_flag
+  - start_civil_war
+  - kill_country_leader
+  - Grants Idea: "Eased Tensions"
+    Description: "We've managed to convince the citizens to stop lynching people they disagree with, but the lakes are still very much on fire."
+  - Grants Idea: "Pride of the North"
+  - triggers: newsg.3
+  - triggers: griffons.170
+  - triggers: griffons.169
+  - triggers: griffons.176
+  - triggers: newsg.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newsg.3 [triggered by newsg.3]
+--------------------------------------------------------------------------------
+Title: "Civil War Erupts in Nova Griffonia!"
+Description: "[This.GetNewspaperHeader]After a protracted struggle, the socialists and republicans reign victorious after the surrender of Field Marshal Highhill's remaining forces. In the wake of the political disaster that began with Governor Teafeather's assassination, proponents of democracy armed themselves, hoping to not only overturn a dictator but also the entire government with the purpose of uplifting the common griffon. With their victory today, it seems that Nova Griffonia no longer needs masters, whether marshal or emperor, as every citizen is invited to participate in the country's first ever elections."
+
+Option A: "Blood spilled over ideas once more..."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.170 [triggered by griffons.3]
+--------------------------------------------------------------------------------
+Title: "Fleet's betrayal"
+Description: "Asides the normalcy of trade, hardly any griffons gathered on Nouvelle Aquila's docks this day. The changes in government did not bode well for many in Nova Griffonia's navy, and when the Republicans called for all sailors and sea captains, they soon faced a meager clawful crowd of attendees.\n\nThese few griffons were not the target audience; the ship captains and more experienced navy personnel were. What they had were a few sailors who believed in the changes the Republicans wished to bring about, and several more who were just curious or didn't have anything better do to.\n\nUpsetting, perhaps even maddening, yet the Republicans addressing them had to accept these were the only few sailors left willing to work with them."
+
+Option A: "Is a few really better than none?"
+  - add_political_power = 15
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.169 [triggered by griffons.3]
+--------------------------------------------------------------------------------
+Title: "Fleet is supporting us"
+Description: "Weter's docks flocked with activity from the many listening sailors and fleet personnel. All were of Nova Griffonia's navy from before the country's change in governance, yet all chose to stay their stations when news reached them of Ironclaw and Goldfeather's rise to prominence.\n\nOne was a griffon who truly understood how to bear the chains of leadership, and the other was a griffon who knew how to profit and pay.\n\nIt mattered not what Ironclaw boldly proclaimed before them atop his glorified soapbox of a podium nor whatever Goldfeather offered in return for support, the dozens of ship captains silently affirmed the allegiance of their vessels to the future charted by these two griffons."
+
+Option A: "Of command and profit."
+  - add_political_power = -10
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.176 [triggered by griffons.3]
+--------------------------------------------------------------------------------
+Title: "The Revolution in Nova"
+Description (variant 1): "Ulla Redtail's base in the unforgiving cold had given her little comfort. Sunrise to sunset, even at its hottest, the climate would issue blankets after blankets of snow and ice. Though her own fight against the forces of capitalism had been a success, she couldn't quite conquer the unhelpful weather just yet.\n\nThen, a messenger broke in, abandoning all sense of discretion; his ragged uniform was now sagging from his hurried trip back here. "Ulla! It's from Heinrich! The revolution's begun again!"\n\nAt the mention of her brother, the flame in Ulla's heart flickered. The revolution finally restarting amidst a collapsing Nova Griffonia had her rise to near bipedal standing. The news that should've dampened her spirit—the fascists staging their own revolt, for one—only emboldened her. Teafeather's death had given them a golden window of opportunity.\n\nYet, at the head of this red flood was someone she saw as too tender-hearted in the face of ruthless capitalism. Heinrich's love for democracy would doom him the moment griffons in bad faith vote his brand of socialism out. It'd sully the hope of labourers once and for all, and they'd soon turn to surer means. Her means.\n\nStill, her brother was her brother, and they were serving the same purpose. At the very least, a democratic socialism was better than a colony of extraction and abuse..."
+Description (variant 2): "§YBorn§!: 5th of April, 970 in Weter\n\n§YBiography§!: Heinrich Redtail's sister, Ulla remembers her young self enamored by the distant tyrannical Griffonian Empire breaking to Kemerskai's revolution. She sought to learn all she could while maturing, hoping to one day overthrow the chains she believed choked Nova Griffonia's populace.\n\nPrior to Stalliongrad's formation, Ulla joined the growing communist party within Nova Griffonia with her brother and gained a position of high influence. The circumstances that forced Stalliongrad to break from Equestria were the very same afflicting her homeland, and Ulla initiated her life-long plan and brought her own Revolution to Nova Griffonia in 996.\n\nUnlike Stalliongrad's success, Ulla's Revolution would be crushed by Nova Griffonia's forces engaging her widespread revolutionaries in brutal force. Her Revolution was snuffed out, and when faced with defeat and the forgone conclusion of her execution, Ulla took flight.\n\nHiding on the Frontier, Ulla allowed herself time to reflect hard on her failures before plotting again. She was downed, but her leftist ideals for Nova Griffonia were not yet defeated. In those moments, Ulla came to a conclusion—one as cold as it was universal: the only thing that mattered with ideologies... was force."
+
+Option A: "Time to face my brother..."
+  - annex_country
+
+Option B: "The revolution must be to the utmost!"
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newsg.4 [triggered by newsg.4]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonian Republicans Avert Coup!"
+Description: "[This.GetNewspaperHeader]Socialists and republicans reign in Nova Griffonia after forcing Field Marshal Highhill and his forces to surrender after the latter's attempted coup of the provisional government. In the wake of the political disaster that began with Governor Teafeather's assassination, proponents of democracy armed themselves, hoping to not only overturn a dictator but also the entire government with the purpose of uplifting the common griffon. With this counter-coup, it seems that Nova Griffonia no longer needs masters, whether marshal or emperor, as every citizen is invited to participate in the country's first ever elections."
+
+Option A: "They are free of the Old Empire's shackles."
+
+--------------------------------------------------------------------------------
+EVENT: griffons.119
+--------------------------------------------------------------------------------
+Title: "The Highhill Affair"
+Description: ""Alright griffs, if we do everything right, this will all be over before dinner."" Marshal Highhill yelled over his shoulder. He and a column of griffons stood at the doors of the so-called "Provisional Government." He would've liked to have more bodies on the ground with him, but he took what he could get. Besides, he thought, those puppet harmonites wouldn't know what hit them. He smirked at the thought as he cocked his rifle. "Now," he said, signaling two of his griffs forward, "let's get ourselves a country."\n\nThe doors slammed open. Highhill stormed into the council chamber, his soldiers following after, rifles flared. "Freeze, you chicklets, and..." his words stopped short as he took full stock of the room. The provisional government was in session, alright, but there only seemed to be soldiers - his soldiers - present. And they were all pointing their rifles straight at him. "What's the meaning of this?!" he yelled, whirling as his aim landed on troop after troop.\n\n"Is it not obvious? They're here to stop a coup." Wilhelm Silverwing seemed to appear out of nowhere. Soldiers parted as he made his way to the Marshal. Highhill began to sweat. Still, he did not drop his rifle. "Now, you listen to me. I'm in the only griff on this whole continent strong to save Nova Griffonia! Teafeather chose me! I-"\n\nSilverwing gave him a hard look. Without a word, he slid a pistol out of his coat and placed the barrel right against his forehead. "You are under arrest for seditious conspiracy and treason. You will be given a fair trial, afterwards of which you will be found guilty on all charges and hanged. Now," a distinctive click rang out across the room from his pistol, "drop your weapon before this becomes a firing squad."\n\nFor once, Highhill did as he was told. His griffs followed after. The coup was no more."
+
+Option A: "Democracy lives!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_ideas = GRF_max_republican_buff
+  - set_country_flag = GRF_refuse_junta
+  - clr_country_flag = GRF_have_bop_flag
+  - Grants Idea: "Eased Tensions"
+    Description: "We've managed to convince the citizens to stop lynching people they disagree with, but the lakes are still very much on fire."
+  - Grants Idea: "Pride of democracy"
+

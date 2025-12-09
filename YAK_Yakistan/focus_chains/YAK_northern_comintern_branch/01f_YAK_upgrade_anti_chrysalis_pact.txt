@@ -1,0 +1,99 @@
+================================================================================
+FOCUS: YAK_upgrade_anti_chrysalis_pact
+================================================================================
+Name: "Empower Anti-Chrysalis Pact"
+Description: "Anti-Chrysalis Pact good, but needs be better. We get other members upgrade Pact into joint high command planning, so can think up strategy and response faster! Is great idea for great Pact."
+
+Prerequisites: YAK_form_anti_chrysalis_pact
+Cost: 7 days
+
+Effects:
+  - Grants Idea: "Empowered Anti-Chrysalis Pact"
+    Description: "The Anti-Chrysalis Pact mandates all members oppose Changeling aggression diplomatically, and share any Changeling-related military intelligence they acquire."
+  - triggers: newyaks.52
+  - triggers: newyaks.41
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.52
+--------------------------------------------------------------------------------
+Title: "A Missive From Karsakag"
+Description: "Landing into the neat and organised pile of Princess Celestia's correspondence is a petition from Yngvar of [YAK.GetNameDef] to help form a coalition of nations against Chrysalis. Considering the looming threat of the changeling queen, any help will be needed and appreciated, and supporting the yaks through Crystal territory should not be a problem (as much as they can help take off some of the burden from our Crystal ponies).
+
+However, it's undeniable that something dark brews in the land of the yaks. The reports that have come out of Yakyakistan (apart from obvious propaganda) paint Yngvar as less of a shining red star of the workers and more of a bloody black hole of tyranny in the name of public safety. We cannot bow down to the requests of dictators, even if they try to justify it with talk of "greater evils".
+
+Still, there is some gain that can be gotten from their help. Our dear friends Prince Rutherford and School of Friendship student Yona are stuck in [YAK.GetName], and as far as we know, they remain true to the magic of friendship. Yngvar can be pressured to release these two to us as a show of both Equestria's merciful generosity to his undeserving regime and of strength that these "little ponies" can bend even the most determined of autocrats to do a hint of good."
+
+Option A: "Demand their release as a condition."
+  - Grants Idea: "Empowered Anti-Chrysalis Pact"
+    Description: "The Anti-Chrysalis Pact mandates all members oppose Changeling aggression diplomatically, and share any Changeling-related military intelligence they acquire."
+  - triggers: newyaks.53
+
+Option B: "We don't negotiate with communist tyrants."
+  - triggers: newyaks.54
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.53 [triggered by newyaks.52]
+--------------------------------------------------------------------------------
+Title: "A Letter From the Princess"
+Description: "To Yngvar of [YAK.GetNameDef]
+
+Your request for a "great anti-Chrysalis pact" is certainly a noble one. We recognise the dangers that the Queen of the Changelings poses, so despite the differences the nations of Equus have with each other, they pale in comparison to the threat of changeling supremacy.
+
+Now, this alliance, like all other alliances, does require a level of trust. You can rest assured that you and your government can rely on the Principality of Equestria and its subjects to support your battle against the changelings in your lands. As for us, however, we will need you to release to us two important figures from your custody so that they may be of better use in other lands: the former leader of the Kingdom of Yakyakistan, Prince Rutherford, and a prominent student of the School of Friendship, Miss Yona. Once you do send them to us, we can formalise this useful partnership.
+
+We eagerly await your reply.
+
+From Her Majesty,
+Princess Celestia of Equestria"
+
+Option A: "Fine, have the damn troublemakers."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.54 [triggered by newyaks.53]
+--------------------------------------------------------------------------------
+Title: "A Letter From the Princess"
+Description: "Yngvar,
+
+While I personally am not in full agreement with the ideas of Caramel Marks, Steel Stallion, and other visionaries you claim to follow, many of their supporters come from a place of love for, duty to, and solidarity with their fellow creature. Even the most hawkish vanguardists I've met wield a paternalistic devotion to care for the entire working class.
+
+But a danger lies when this greater good becomes a shield you hide behind to justify vile means. You understand—if only at the back of your mind—that your duty as a people's leader is to serve them above all else. So, I ask of you, in the name of the workers you've sworn to protect, if you can name the benefits of hauling out your opposition to be exiled, to be shot, or worse? That is what I hear from a stream of exiles and refugees. Toppling reactionaries does not seem enough to explain the litany of abuses you not only tolerate but praise in the name of defeating Chrysalis. And what will be left when you defeat her, after your systematic torture of your country?
+
+Feel free to retort that great leaders must possess the will to make the toughest of decisions. What you do not understand is that these "tough decisions" will never be easier to make. (I speak from experience.) Thus, any warped version of communism or harmony that tells you otherwise only blinds you to the blood you spill with every decree you sign.
+
+Until you renounce your post and hoof over the reins of Yakyakistan to someone who truly stands up for the downtrodden—instead of violently treading down so many in their wake—[EQS.GetNameDef] will have no relations with you nor your government.
+
+Her Majesty,
+Princess Celestia"
+
+Option A: "The words give much pause, but no change in direction."
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.41
+--------------------------------------------------------------------------------
+Title: "Yaks Propose Deepening Anti-Chrysalis Pact"
+Description: "The Yaks are interested in furthering our anti-Chrysalis cooperation. They have offered joint training missions, as well as sharing files on Changeling military tactics to better prepare ourselves. Of course, should Chrysalis find out, we may be in great danger..."
+
+Option A: "Yes, let's prepare for the worst as a team!"
+  - Grants Idea: "Empowered Anti-Chrysalis Pact"
+    Description: "The Anti-Chrysalis Pact mandates all members oppose Changeling aggression diplomatically, and share any Changeling-related military intelligence they acquire."
+  - triggers: newyaks.42
+
+Option B: "We'd rather not escalate this..."
+  - triggers: newyaks.43
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.42 [triggered by newyaks.41]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Agrees to Upgrade!"
+Description: "[From.GetNameDefCap] has agreed to joint training operations to better prepare ourselves for Chrysalis's invasions! Everyone shall benefit from our collective security."
+
+Option A: "Bugs fear comradeship among nations!"
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.43 [triggered by newyaks.42]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Does Not Upgrade"
+Description: "Sad news. [FROM.GetNameDefCap] is afraid that trading changeling military secrets may make them a target for Chrysalis. They have declined to escalate the alliance."
+
+Option A: "Bugs will come for everyone eventually! We must stick together!"

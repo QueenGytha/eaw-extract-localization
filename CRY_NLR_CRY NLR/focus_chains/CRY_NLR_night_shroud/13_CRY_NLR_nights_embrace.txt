@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: CRY_NLR_nights_embrace
+================================================================================
+Name: "The Night's Embrace"
+Description: "This land has proven itself to be an exemplary tributary of the Empress. The ponies are obedient and devoted, our forces are hardy and numerous, and our industry is strong. [CRY.GetLeader] will commune with the Empress and decide in unison the future of this nation."
+
+Prerequisites: CRY_NLR_crystal_manehattan_railroad
+Cost: 7 days
+
+Effects:
+  - triggers: crynlr.9
+
+--------------------------------------------------------------------------------
+EVENT: crynlr.9
+--------------------------------------------------------------------------------
+Title: "Integration of [CRY.GetNameDef]"
+Description: "Over the past moons, our puppet government in the north has done an admirable effort keeping the country pacified, while following our quotas for resource and firearm production. Now, they have sent us a formal request asking for integration into the Empire proper, as they feel their work is complete. Having more territory under our complete control would be a great benefit, no doubt, but our more cautious advisors suggest to maintain the traditional autonomy Crystal Empire has enjoyed since its return, to avoid angering the crystal ponies.
+
+What is the Empress' decision?"
+
+Option A: "We shall be as one under the Moon."
+  - triggers: crynlr.10
+
+Option B: "[CRY.GetLeader] can keep her job."
+  - triggers: crynlr.11
+
+--------------------------------------------------------------------------------
+EVENT: crynlr.10 [triggered by crynlr.9]
+--------------------------------------------------------------------------------
+Title: "The End of Our Autonomy"
+Description: "The Night Queen has made her decision. Crystal Empire is to be absorbed into [NLR.GetName] entirely, and our citizens will now officially serve Nightmare Moon. She has issued praise to the thestrals, hoping that they will stay in the north afterward, to maintain the changes we have enacted."
+
+Option A: "Our work here is done."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: crynlr.11 [triggered by crynlr.10]
+--------------------------------------------------------------------------------
+Title: "New Moon Rises"
+Description: "Surprisingly, the Empress has chosen to maintain our autonomy. She speaks of our exemplary performance and wishes for us to continue doing the good work, as it is. [CRY.GetNameDef] shall remain a loyal servant of the Moon as we always were."
+
+Option A: "Our service to the Empress continues."
+  - add_political_power = 100

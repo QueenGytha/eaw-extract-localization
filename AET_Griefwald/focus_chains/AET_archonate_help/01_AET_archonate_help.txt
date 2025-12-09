@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: AET_archonate_help
+================================================================================
+Name: "Request the Help of the Prelate"
+Description: "In times of trouble like this griffons turn to their faith for strength. Our government has no opinion on this one way or the other, but the local Prelate, Ludwig Ebonwing, certainly does. He seems to be proposing many interesting economic and political ideas. Perhaps we should take advantage of this."
+
+Prerequisites: AET_start_focus
+Cost: 5 days
+
+Effects:
+  - triggers: greifwald.21
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.21
+--------------------------------------------------------------------------------
+Title: "Godly Austerity"
+Description: "The poverty in Greifwald continues to fall, and unemployment is at an all-time low. Though there is still work to be done, we can be very satisfied with our efforts thus far."
+
+Option A: "We shall drag ourselves out of the gutter yet..."
+  - triggers: greifwald.21
+  - triggers: greifwald.22
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.22 [triggered by greifwald.21]
+--------------------------------------------------------------------------------
+Title: "The Economy Reborn"
+Description: "After years of struggling, we can honestly say that our economy has recovered completely. We are well on our way to becoming one of the most prosperous nations in Griffonia, and we will show the entire world our greatness!"
+
+Option A: "Finally!"
+  - add_political_power = 50

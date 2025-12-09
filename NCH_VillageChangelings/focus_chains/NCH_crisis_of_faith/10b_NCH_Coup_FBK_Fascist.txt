@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: NCH_Coup_FBK_Fascist
+================================================================================
+Name: "Gearr na Crainn Arda"
+Description: "It has been decided: we must cut the tall trees. Soon afterwards, Farbrook shall fall under our influence!"
+
+Prerequisites: NCH_plan_white
+Cost: 10 days
+
+Effects:
+  - triggers: greneclyf.74
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.74
+--------------------------------------------------------------------------------
+Title: "The Farbrook Coup"
+Description: "Our plan is ready. Support for more radical elements in Farbrook is growing. All we need to do is give our final support to the fascist elements in their society, and they will rise up to install a more Greneclyf friendly government."
+
+Option A: "Initiate the attack."
+  - triggers: greneclyf.36
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.36 [triggered by greneclyf.74]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Supported the Radicals"
+Description: "We have discovered that the Greneclyf changelings have been supporting radical elements in our country. They are ready to rise up in a civil war. How should we react?"
+
+Option A: "We surrender!"
+  - set_country_flag = NCH_Our_Coup_Won_Flag
+
+Option B: "We fight!"
+  - set_country_flag = NCH_Farbrook_Civil_War_Flag
+  - start_civil_war

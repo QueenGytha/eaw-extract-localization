@@ -1,0 +1,22 @@
+================================================================================
+FOCUS: BUF_invite_corporations
+================================================================================
+Name: "Invite Corporations"
+Description: "Huge corporations exist in Equestria. If we seek their assistance in our economy, perhaps they'll be able to let us speed up our industrialization."
+
+Prerequisites: BUF_invite_traders
+Cost: 10 days
+
+Effects:
+  - Grants Idea: "Musket Workshops"
+  - triggers: bufstate.10
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.10
+--------------------------------------------------------------------------------
+Title: "Equestrian Corporations"
+Description: "As a continuation of our free market policies, we've opened our borders for Equestrian corporations to come and do business in our land freely."
+
+Option A: "Was that a good idea?"
+  - add_ideas = BUF_equestrian_corporations
+  - Grants Idea: "Equestrian Corporations"

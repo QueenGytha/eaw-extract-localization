@@ -1,0 +1,35 @@
+================================================================================
+DECISION: FEA_call_a_truce
+================================================================================
+Name: "Call for a Truce"
+
+One-time decision
+
+Triggered Events:
+  - feat.75
+  - feat.76
+
+--------------------------------------------------------------------------------
+EVENT: feat.75
+--------------------------------------------------------------------------------
+Title: "The Grand Truce"
+Description: "The Empire strikes us when we are most vulnerable! Although the strife of civil war has divided the country to the heart, we must all set aside our ideological differences in defence of the fatherland we hold so dear. We must beat back the Imperials, but who will keep the hotheads of the PvdA and the FNV from fighting each other?"
+
+Option A: "Boreas preserve us..."
+  - add_political_power = 100
+  - add_stability = 0.10
+  - add_war_support = 0.10
+  - clr_country_flag = FEA_civil_war_flag
+  - triggers: feat.76
+
+--------------------------------------------------------------------------------
+EVENT: feat.76 [triggered by feat.75]
+--------------------------------------------------------------------------------
+Title: "The Unwilling Dictator"
+Description: "After searching the ministries in De Vleugels for days for someone suitable, Kogchel and Moldernik, Heeren and Rozenkamp even, agreed on a griffon. Edgar Pechvogel, a public servant for the ministry of finance has been chosen to lead the new government. He was undisputedly one of the figures that helped limit the effects of the economic crisis and all parties agreed that his approach was so neutral that he could not possibly hold any bias. In a rushed ceremony in what was left of the parliament building, mister Pechvogel was declared dictator of Feathisia and given power to do whatever it takes to win the war."
+
+Option A: "Long live Pechvogel!"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - set_country_flag = FEA_the_great_dictator
+

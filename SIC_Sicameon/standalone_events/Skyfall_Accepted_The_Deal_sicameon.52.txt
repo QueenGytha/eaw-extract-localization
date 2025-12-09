@@ -1,0 +1,35 @@
+================================================================================
+EVENT CHAIN: sicameon.52
+
+TRIGGERED BY:
+  [EVENT] sicameon.52
+  [EVENT] sicameon.54
+  [EVENT] sicameon.55
+  [EVENT] sicameon.56
+  [EVENT] sicameon.57
+  ... and 4 more events
+
+Events in chain: sicameon.52, sicameon.62
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.52
+--------------------------------------------------------------------------------
+Title: "Skyfall Accepted The Deal"
+Description: "Good news everyone! Skyfall has been most helpful in facilitating the right meetings to set up our trade deal. They did take a sizable commission, so while we have the knowledge we came for, the budget is dry for now, not to mention our contacts need a while to get new people in their book to exploit and use."
+
+Option A: "Excellent"
+  - set_country_flag = SIC_TRD_made_purchase
+  - add_timed_idea
+  - Grants Idea: "Making Payments to Skyfall"
+    Description: ""
+  - triggers: sicameon.62
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.62 [triggered by sicameon.52]
+--------------------------------------------------------------------------------
+Title: "The coffers are replenished"
+Description: "The budget for our trade delegation in Skyfall has been replenished, and we should be able to once more make a purchase in Skyfall's market of technology."
+
+Option A: "Excellent news."
+  - clr_country_flag = SIC_TRD_made_purchase

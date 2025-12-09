@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: WIN_renegotiate_concessions
+================================================================================
+Name: "Negotiate With the Hippogriffs"
+Description: "Hippogriffia is still resenting the loss of Winggarden. This resentment will not magically vanish, but maybe we can offer them a deal? Giving them a seat a the table and a share in the profits will alleviate their economic woes, and if they in return acknowledge us... well it's the best deal possible, isn't it?"
+
+Prerequisites: WIN_council_of_corportations AND WIN_allow_political_parties
+Cost: 4 days
+
+Effects:
+  - triggers: legation.24
+
+--------------------------------------------------------------------------------
+EVENT: legation.24
+--------------------------------------------------------------------------------
+Title: "The Proposal"
+Description: "After we lost Winggarden the city transformed immensely, becoming a hub of economic exploitation for our enemies. While we have worked to recover, they have grown fat from the wealth that flows from the city. With this in mind, recent events are shocking to say the least. The city has elected its own leader and has moved to distance itself from its old. The new "president" of Winggarden, a hippogriff named Golden Shore, has contacted us with an offer of rapprochement.
+
+The offer would let us access the Winggardian markets and enjoy the wealth that had built up there - something we sorely lack after recent events, yet in doing so we would not only give up our claim on the city, but we would also need to surrender the surrounding state South Aris to it. The area in question would serve as in part a buffer zone, but also to ensure Winggarden, and thus the wealth it would provide us, can continue to grow.
+
+The city is still under Chiropterran, Wingbardian and Colthaginian control, and our prospects of retaking it by force is slim to say the least. This, at least, would give us something for all the pain, but can we truly give up the city?"
+
+Option A: "I suppose it is acceptable."
+  - Grants Idea: "Winggarden Concordant"
+    Description: "Winggarden may be lost to us, but there's no reason to be resentful about it. The Legation City is ready to share some of the profits with us. This will surely calm the most fiery spirits a bit, at least in the short term."
+  - triggers: legation.25
+
+Option B: "Not a damn chance! Winggarden is Hippogriffia!"
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - triggers: legation.26
+
+--------------------------------------------------------------------------------
+EVENT: legation.25 [triggered by legation.24]
+--------------------------------------------------------------------------------
+Title: "The Winggarden Concordant"
+Description: "Rising up out of his seat, Golden Shore pushed the button on his desk and called for his secretary to bring in his champagne before he walked around the desk and gave the ambassador a hearty hug.
+
+"A fantastic choice, my friend!" he said as he wrapped one arm over the ambassador's shoulders and walked towards the window with him. "You will not regret this, I can assure you of that! Hippogriffia is stepping into the future, to become one more claw holding the ladle that stirs the great melting pot!"
+
+"Yes, it will be reassuring for everyone that we are finally normalizing relations," the Ambassador said evenly, seeming more than a little uncomfortable. "We all hope that this will help us build towards a better future..."
+
+"Oh it will, it most certainly will!" Golden Shore exclaimed with a wide, slick smile. "And if nothing else..." he said, leaning in a bit conspiratorially. "You can not imagine how much this will enrage a certain Chiropterran legate," he whispered, clucking happily as he patted the hippogriff on the shoulder."
+
+Option A: "Our freedom is secured!"
+  - add_ideas = WIN_legation_profits_3
+  - Grants Idea: "Winggarden Concordant"
+    Description: "Our freedom is secured, and both Aris and Winggarden march together towards a bright future. As equal partners, of course."
+
+--------------------------------------------------------------------------------
+EVENT: legation.26 [triggered by legation.25]
+--------------------------------------------------------------------------------
+Title: "The Concordant Rejected"
+Description: ""Well that certainly wasn't a good showing for the new president," Gilippo commented as he leaned back on the chair and read the newspaper, the front page of which was plastered with the news that Hippogriffia had refused the offer of rapprochement.
+
+"Thank the moon for small mercies, at least," Ocean Spray commented with a scoff. "Also, why are you two pestering me at breakfast of all times?"
+
+"Because you have a nice taste in cafés if nothing else," Azizelqart responded from across the table before taking a bite out of the daisy sandwich. He really hadn't known what to think of this Equestrian-style sandwich at first, but he had decided he liked it. "But as much of a shame as it is, it won't matter too much in the long run. Hippogriffia decided to place national pride before cutting their losses and improving their economy. That is their loss."
+
+"At least Golden Shore made the effort," Gilippo commented, "and the locals will remember that. They really do have good food here though," he admitted to Ocean Spray. Instead of responding, Ocean Spray silently downed his coffee, fantasizing about pouring it over them."
+
+Option A: "Winggarden will stand all the same."

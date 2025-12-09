@@ -1,0 +1,28 @@
+================================================================================
+EVENT CHAIN: crysom.49
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: crysom.49, equestria.50
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: crysom.49
+--------------------------------------------------------------------------------
+Title: "Princess Cadance Managed to Escape"
+Description: "Reports have reached us that the forces of Princess Cadance have been forced to surrender, but not before these valiant ponies could screen the escape of the royal family itself. Cadance, Shining Armour and their closest advisors have been granted a place to stay in Canterlot as the alicorns plan the return of the rightful rulers of the Crystal Empire."
+
+Option A: "They are safe here."
+  - triggers: equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: equestria.50 [triggered by crysom.49]
+--------------------------------------------------------------------------------
+Title: "Royal Family Returned!"
+Description: "Today, Princess Cadance and her family arrived in Canterlot. They were still visibly weakened from their time in the dungeons under the Crystal City but they have been recovering in private apartments in Canterlot. Both of Royal Sisters were there to welcome them in person as the train pulled into the station. A heartwarming reunion took place after weeks of fear and uncertainty about their fate and health. Several therapists and friends have paid them visits, both on their journey home, or has been rumoured to be visiting in the near future. It is yet unclear if they'll return to the north to rule over the Crystal Empire. In light of this joyous moment, a national holiday has been declared declared until the end of the week.""
+
+Option A: "Thank the Stars they are alright."
+  - remove_ideas = royal_family_imprisoned
+  - set_country_flag = royal_family_returned

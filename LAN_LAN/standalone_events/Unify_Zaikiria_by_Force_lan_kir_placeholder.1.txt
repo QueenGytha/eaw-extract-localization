@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: lan_kir_placeholder.1
+
+TRIGGERED BY:
+  [EVENT] lan_kir_placeholder.1
+
+Events in chain: lan_kir_placeholder.1, lan_kir_placeholder.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lan_kir_placeholder.1
+--------------------------------------------------------------------------------
+Title: "Unify Zaikiria by Force"
+Description: "The time has come. We are the true successors of the Twenty Banners and the bygone Commandery of Zaikiria, the true legitimate regime of Zaikiria. We will march on the secessionist traitor rebel states, and crush them underhoof with the might of our superior and loyal bannerkirin. May Concord be with us!"
+
+Option A: "Zaikiria will be whole!"
+  - add_manpower = 15000
+  - set_country_flag = I_have_been_very_bad_KIR
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - triggers: lan_kir_placeholder.100
+
+--------------------------------------------------------------------------------
+EVENT: lan_kir_placeholder.100 [triggered by lan_kir_placeholder.1]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Threatens War!"
+Description: "[FROM.GetNameDefCap] is massing troops on our border. We must prepare to defend ourselves against their invasion!"
+
+Option A: "To arms!"
+  - add_war_support = 0.01

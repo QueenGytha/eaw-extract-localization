@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: LUS_lushian_prywhen_king
+================================================================================
+Name: "King of Lushi-Brodfeld"
+Description: "With their legitimacy crushed in the eyes of the world and in the spirit of their own people, the House de Kissau has no reason to exist anymore. We will offer them a chance to join us peacefully. If they refuse, we will have no choice but to put Brodfeld under our protection by force."
+
+Prerequisites: LUS_question_brodfeld_rule
+Cost: 10 days
+
+Effects:
+  - set_country_flag = LUS_lushian_prywhen_king_completed
+  - set_country_flag = LUS_lushian_prywhen_king_completed
+  - triggers: lushi_brodfeld.2
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.2
+--------------------------------------------------------------------------------
+Title: "Lushi Demands Our Kingdom!"
+Description: "[LUS.GetLeader] just sent a letter to us, saying that our rule over Prywhen is illegitimate and we should abdicate in favour of a King from house Whitecrest! The document, carrying the Lushian seal, lists our alleged crimes against good rulership and against our own people. While these are clearly forged, it seems like Lushi has set its sights on our country. Do we bend, or throw Prywhen into another bloody conflict?"
+
+Option A: "We must bend."
+  - triggers: lushi_brodfeld.3
+
+Option B: "This means War!"
+  - triggers: lushi_brodfeld.4
+
+Option C: "Send them a highly cultured letter!"
+  - declare_war_on
+  - create_wargoal
+  - triggers: lushi_brodfeld.5
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.3 [triggered by lushi_brodfeld.2]
+--------------------------------------------------------------------------------
+Title: "Brodfeld bends over!"
+Description: "In a display of their true courage, the King of Brodfeld has decided to bend for us. He has formally given all his titles to [LUS.GetLeader] and reluctantly gave the Prince his blessing. A glorious day for the house of Whitecrest!"
+
+Option A: "His country is wide open!"
+  - add_political_power = 50
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.4 [triggered by lushi_brodfeld.3]
+--------------------------------------------------------------------------------
+Title: "Message from the King of Brodfeld"
+Description: ""Most esteemed ruler of Lushi, I hereby give the following reply to your humble request. May you be sewn up alive into the body of a dead pony, you greedy arrogant bastard son! Tales of your misdeeds are told from Equestria to Zebrica. Boreas have mercy on your wretched soul, for you will certainly meet him when I am done with you!""
+
+Option A: "We won't ask nicely next time!"
+  - add_political_power = -10
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.5 [triggered by lushi_brodfeld.4]
+--------------------------------------------------------------------------------
+Title: "King of Brodfeld declared war on us!"
+Description: "The King of Brodfeld shows his short temper yet again. They simply responded to our request with a declaration of war! Of course we expected this outcome and now history will remember them as the aggressor."
+
+Option A: "To Victory!"

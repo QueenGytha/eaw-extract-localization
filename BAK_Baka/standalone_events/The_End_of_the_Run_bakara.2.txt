@@ -1,0 +1,157 @@
+================================================================================
+EVENT CHAIN: bakara.2
+
+TRIGGERED BY:
+  [DECISION] BAK_elections_category "The Presidential Race"
+           from: BAK_decisions.txt
+  [DECISION] BAK_elections_category "The Presidential Race"
+           from: BAK_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAK_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAK_decisions.txt
+  [DECISION] else_if else_if
+           from: BAK_decisions.txt
+  [DECISION] else_if else_if
+           from: BAK_decisions.txt
+
+Events in chain: bakara.2, bakara.24, bakara.25, bakara.26, bakara.27, bakara.28
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.2
+--------------------------------------------------------------------------------
+Title: "The End of the Run"
+Description: "The long, grueling, and highly contentious campaign of 1007 has at last come to an end, and in a surprising turn of events, the ZDS has emerged victorious. Their plan to restructure the Bakaran economy and liberate the working classes will be difficult to achieve, especially since they must simultaneously address the deep rifts that have been exposed in Bakaran society. Despite their victory, the ZDS platform is still feared and opposed by many, and it remains to be seen if Bray Form will be able to consolidate his party's position."
+
+Option A: "All hail the new President!"
+  - add_ideas = BAK_revolutionary_orthodoxy_idea
+  - remove_ideas = BAK_elections
+  - Grants Idea: "Revolutionary Orthodoxy"
+    Description: "§WStability:§! [?root.BAK_orthodoxy_stab_var|%=+]
+§WDivision Recovery Rate:§! [?root.BAK_orthodoxy_morale_var|%=+]
+§W--------------§!
+§RRevolutionary Orthodoxy§! is at §Y[?BAK.BAK_orthodoxy_var]%§!
+"
+  - triggers: bakara.24
+
+--------------------------------------------------------------------------------
+EVENT: bakara.24 [triggered by bakara.2]
+--------------------------------------------------------------------------------
+Title: "The Admiral's Speech"
+Description: ""Today, Bakara has suffered a terrible loss! By a clearly falsified and rigged electoral ballot, the traitorous communist party has seized control over our proud nation. I make no plans to serve such a government, and I call upon all loyal Bakaran to do the same. We shall never bow to those who lick the hooves of that dung trotter Caramel Haze. Bakara must free itself from the shackles it finds itself in one way or another. Long live Bakara, and thank you."
+
+The Admiral slowly left the stage of the Navy press briefing held in Vetailje, leaving the reporters stunned at what they had just heard. The Navy had always been crucial to the nation's defense, and now its most respected Admiral openly berated the new government.
+
+Stepping into a car outside the Naval port, Cobalt Wind took her seat beside the commander of the Republican Marine, Pearl Diver.
+
+The Marine general took a deep breath and said, "Are we really planning this? All reports say their election victory was legitimate."
+
+"The Other parties will rally to us, we can not let Bakara fall into the clutches of those who would see her ruined and absorbed by a regime lead by that lump of griffon food" Cobalt scuffed
+
+Pearl again sighed, "the Marines will be ready when you give the signal admiral, we either free Bakara from her oppressors or we will die trying.
+
+Have some faith Pearl, the BFZ will never agree with their arch-rivals controlling the nation, the BSP could never stand for any idea of union with the other Coalition nations, and on principle, the SDH will not abide by any threat to democracy. The reds will be completely alone, Bray Foam is probably shaking in his suit while he grovels to his master Caramel Haze to try to save him, what a pathetic sight it must be."
+
+"I'd be careful how you word some of your rhetoric," Pearl remarked profoundly, "I am no more of a politician than you, but I advise that if you are to try and lead this nation, you must try to unify it, not simply berate your opponents with insults"
+
+Cobalt looked out into the cold Bakaran seas, "Perhaps you are right, but a nation is like a ship, all its parts must be well oiled, but right now there is a pile of dung sitting in the captain's chair that I must remove"
+
+"You certainly have more confidence than me" Pearl joked
+
+The Admiral looked the general in his eyes and said..."
+
+Option A: ""We shall not fail.""
+  - add_stability = -0.075
+  - triggers: bakara.25
+
+--------------------------------------------------------------------------------
+EVENT: bakara.25 [triggered by bakara.24]
+--------------------------------------------------------------------------------
+Title: "The Boycott"
+Description: ""Well, it seems the expected has occurred. The capitalists resist the inevitable."
+
+Bray Foam sits in the ZDS party office in Bakara city reading the newspaper. In a joint announcement, the SDH and the BSP had announced a policy of non-cooperation with his new government. Making clear their intention to resist the progress Foam's regime brings for Bakara.
+
+"I knew they would resist us, but I didn't expect them to simply whine like fillies. It seems I almost expected more out of them. We are the new regime, we have a mandate to rule, it almost seemed we have cowed them. Maybe I will actually get some sleep tonight.", he chucked to himself.
+
+"What about the Admiral, sir?", an aid commented.
+
+"Cobalt Wind? She may have influence over the Navy, but we control the government now, and plus, her ships are not enough to remove us alone."
+
+At this, a militiapony burst into the party office dashing towards Bray. "Mr. Foam! This is urgent, the Kovačinaši have gathered in Vetailje overnight. Tea Dip is there with them, and Water Lily hasn't been seen for hours."
+
+Foam's eyes widened, "You know what I am about to ask. Tell me."
+
+The militiapony shook her head, "No contact with the Navy... or the Marines"
+
+Bray Foam cursed, and furrowed his brow. "It seems Bakara will now be at war. Rally the militia, we will not go down easily.""
+
+Option A: "So much for Democracy!"
+  - add_stability = -0.075
+  - Grants Idea: "The End of an Era"
+    Description: "Optimism and faith in Bakaran democracy has given way to widespread fear and cynicism. Trust in the Republic's institutions has reached an all-time low, and many question if the Ancient Republic's time is nearing its end."
+  - triggers: bakara.26
+
+--------------------------------------------------------------------------------
+EVENT: bakara.26 [triggered by bakara.25]
+--------------------------------------------------------------------------------
+Title: "The "Patriotic" Putsch"
+Description: "Cobalt Wind stood by the coast in Vetailje amongst a grove of trees, looking out into the icy sound. The immaterial calm of the ocean waves reinforcing the Admiral's calm demeanor. As the sea spray coated her Navy uniform, she had absolute confidence in the actions she would undertake today. The Admiral heard cursing from the shrubbery behind her as Tea Dip broke through the treeline covered in twigs and pine needles.
+
+"Admiral! Where have you been! I'm most likely putting my life on the line here for your little maneuver, and you are out here sightseeing?! Can I have some explanation?"
+
+The Admiral said nothing for a moment and then replied, "They say some days you can see Greneclyf from these shores. I haven't personally, but I like to take it as a metaphor, if nothing else. We here in the Navy always look forward to bigger things than petty political squabbles. And now it is time to put that philosophy into action."
+
+"Oh in the name of all that is good, stop it with the esoteric nonsense. You are the head of a coup here. You have my financial support, Firm Scow is out somewhere gathering the rest of her militia, and Water Lily isn't going to be an issue. You told us all you have a plan. Now, what is it."
+
+The Admiral turned and smirked, "That's the type of attitude I like. Now it is relatively simple, the Kovačinaši will push up on land, and the commies will engage them, then me and Pearl Diver will sweep into Bakara proper on my capital ship with the Marines, and arrest Bray Foam. Easy."
+
+Tea Dip blinked a few seconds. Before exclaiming sarcastically, "Oh, sure sure! Easy as Pie!" The Admiral snapped back, "I am the Military mare here. Trust me."
+
+Tea Dip sighed, "I can only hope you are right about this."
+
+
+
+"Otherwise we are all suffering for it.""
+
+Option A: "Cobalt Wind is stopped and arrested!"
+  - add_stability = 0.05
+  - add_manpower = -15000
+  - triggers: bakara.27
+
+Option B: "The Government is shattered!"
+  - add_stability = 0.10
+  - remove_ideas = BAK_revolutionary_orthodoxy_idea
+  - Grants Idea: "The Bakaran Nightmare"
+    Description: "For most Bakarans, the promise of democracy is now seen as nothing more than a twisted punchline. The violence and chaos of recent years has resulted in the faith they had in the Republic being utterly shattered."
+
+--------------------------------------------------------------------------------
+EVENT: bakara.27 [triggered by bakara.26]
+--------------------------------------------------------------------------------
+Title: "The Eye of the Storm"
+Description: "We finally have some good news out of the capital, as the brave soldiers of the Bakaran Revolutionary Militia faced down the counterrevolutionary Kovačinaši in fierce street fighting, winning a decisive victory. But that is not all: in the midst of the chaos, the traitor Cobalt Wind herself was apprehended alongside Pearl Diver, leading a small squad of marines intent on striking at the government's leadership. With these twin triumphs, the reactionary coup of Cobalt Wind and her co-conspirators has been utterly thwarted.
+
+Following the mobilisation of the Revolutionary Militia and the defeat of the coup, there has been a rush of admirals pledging their loyalty to the government and supporting the legitimacy of the election. Although their true loyalties may still not lie with us, the situation within the Navy has been quelled for the moment. The capture of Cobalt has dealt a hammerblow to the unified front organised by the opposition parties, who now have little hope of finding another leader popular enough to be acceptable to all three of the BFZ, SDH, and BSP. Active resistance continues, but fortunately the disparate rebel groups lack ordered leadership and coordination, and it is only a matter of time until they are isolated and neutralised.
+
+While the fighting is dying down, there is still no shortage of voices criticizing the government, not all of them residing within Bakara. Prominent members of the River Coalition's leadership have expressed harsh disapproval at the recent instability, refusing to outright back the mandate of the ZDS. This tacit support for Cobalt Wind and the other coup plotters has infuriated Bray Foam, who has released a statement denouncing the Coalition in even stronger language than usual.
+
+ Although the current crisis may be over, there is no doubt we still have a long way to go before fully consolidating the nation."
+
+Option A: "Things will get better soon..."
+  - Grants Idea: "The Bakaran Nightmare"
+    Description: "For most Bakarans, the promise of democracy is now seen as nothing more than a twisted punchline. The violence and chaos of recent years has resulted in the faith they had in the Republic being utterly shattered."
+  - triggers: bakara.28
+
+--------------------------------------------------------------------------------
+EVENT: bakara.28 [triggered by bakara.27]
+--------------------------------------------------------------------------------
+Title: "President Bray Foam"
+Description: "Across the entirety of Bakara, the violence and contention which consumed the nation after Cobalt Wind launched her insurrection has at last died down. The final rebel fighters holding out in Vetailje surrendered to government soldiers, bringing some semblance of peace back to the land. Although the fighting may be over, the societal divisions which led to the conflict remain, and will have to be somehow addressed by the new government if it is to survive. In the meantime, Cobalt Wind remains in custody, awaiting trial and probable execution.
+
+After the conclusion of the fighting, and in front of a rowdy and enthusiastic crowd in the capital, Bray Foam was officially sworn in as President of Bakara. The largely working-class supporters of the ZDS cheered their leader until they grew hoarse, as Bray once again promised to make achieving social equality his foremost priority in office. The completion of the much anticipated ceremony promises to usher in a new revolutionary era for the nation; one which is, for the moment, filled with hope."
+
+Option A: "A victory for the people!"
+  - add_political_power = 30
+  - add_stability = 0.05
+  - set_country_flag = BAK_orthodoxy_flag

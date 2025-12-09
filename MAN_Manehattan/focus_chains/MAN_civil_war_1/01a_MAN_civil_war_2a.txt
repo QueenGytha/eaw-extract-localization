@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: MAN_civil_war_2a
+================================================================================
+Name: "Open the Prisons"
+Description: "During our brief stranglehold on power we managed to nab a lot of pony dissidents and lock them up in jail, where they belong. The way things are set to be going now, we might as well free all the inmates - not only the political prisoners, but everypony from the petty criminals to the maximum-security psychopaths. Who cares? Chaos shall soon reign in Manehattan."
+
+Prerequisites: MAN_civil_war_1
+Cost: 2 days
+
+Effects:
+  - add_political_power = -30
+  - add_stability = -0.025
+  - add_ideas = MAN_breakdown_of_social_order
+  - add_ideas = MAN_breakdown_of_social_order
+  - Grants Idea: "Breakdown of Social Order"
+  - triggers: MAN_ELF.119
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.119
+--------------------------------------------------------------------------------
+Title: "Scraping the Barrel"
+Description: "Under Lady Lilac's orders, the vast majority of Manehattan's prisons have been emptied and all sorts of criminals, from petty thieves to serial killers, now roam the streets. This has understandably caused a certain amount of chaos, in combination with the recent surge in ELF activity, but Lady Lilac has an idea. What if she could recruit some of the hardened thugs of Manehattan to supplement her Garrison?
+The answer to that question lay before the eyes of the exhausted Changeling recruiters - and it was far from pretty. A thousand ex-criminal ponies, all in varying stages of decrepitness, already becoming rowdy well before their first assignment. Training this rabble would be an absolute waste of time. Perhaps they'll be better suited as cannon fodder for our front lines?"
+
+Option A: "...but is this really worth it?"
+  - add_stability = -0.025
+  - add_manpower = 1000

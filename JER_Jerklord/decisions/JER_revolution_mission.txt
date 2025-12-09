@@ -1,0 +1,257 @@
+================================================================================
+DECISION: JER_revolution_mission
+================================================================================
+Name: "The Fire Rises"
+
+One-time decision
+
+Triggered Events:
+  - aquileia.46
+  - aquileia_news.1
+  - aquileia.9
+  - aquileia.16
+  - aquileia.31
+  - aquileia.32
+  - aquileia.10
+  - aquileia.13
+  - aquileia.45
+  - aquileia.14
+  - aquileia.11
+  - aquileia.47
+  - aquileia_news.4
+  - aquileia_news.5
+  - aquileia.12
+  - aquileia.15
+  - aquileia.17
+  - aquileia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.46
+--------------------------------------------------------------------------------
+Title: "The Second Revolution"
+Description: "The worst has come to pass! Despite all our efforts, the revolutionaries have risen up against the crown. Armed militants are in the streets, garrisons have been bombed and the royal palace itself was assaulted by a force of disloyal soldiers.\n\nThe revolutionaries' first attack was beaten back by the valiant Royal Guard, but now the nation is aflame as chaos reigns everywhere. We must rally our forces and strike back at these traitors before they have a chance to achieve their goals."
+
+Option A: "We shall crush them once again!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.15
+  - add_manpower = 30000
+  - clr_country_flag = JER_cant_do_war_focuses
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - triggers: aquileia_news.1
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.1 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Second Aquileian Revolution"
+Description: "[This.GetNewspaperHeader]The Kingdom of Aquileia, for the second time in recent history, is embroiled in revolutionary turmoil, the so called Second Aquileian Revolution. Republican and communist supporters have managed to quickly overwhelm, apprehend or eliminate loyalist forces in several regions, throwing the country into chaos.\n\nThe Republic is fiercely opposed by the monarchist supporters, who have sworn to destroy the revolutionary spirit once and for all. The Republic braces itself for the coming storm, ready to defend their ideals and values to the death."
+
+Option A: "The Republic has returned."
+
+Option B: "Maar, curse the traitors!"
+
+Option C: "Republicanism ruins our traditions."
+
+Option D: "The people of Aquileia are tired of oppression!"
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.9
+--------------------------------------------------------------------------------
+Title: "Rila Holds"
+Description: "The revolutionaries came, and the revolutionaries failed. They thought they could break Rila, but it broke them instead. Raise the royal banner high, Rila Holds!"
+
+Option A: "Hurray!"
+  - add_political_power = 50
+  - add_stability = 0.15
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.16
+--------------------------------------------------------------------------------
+Title: "The Revolution"
+Description (variant 1): "In a stunning display of boldness and élan, former exile Théodore Vérany returned to Aquileia, an army of Aquileian peasantry and formerly hidden supporters at his back, and stormed the Royal Palace, capturing the King and proclaiming the creation of the Second Aquileian Republic, as both the Aquileian Republican Army and Socialists fought the Aquileian military in the streets themselves. Time will tell what this means for the country, as it falls once again into bloodshed."
+Description (variant 2): "Chimère Oncrena was born in the first Aquileian republic to a family of minor nobles who fell from grace during the first revolution. Though her family were nobility, they were bankrupted during the revolution as they bowed their heads and surrendered their lands instead of risking the republicans' wrath. Wise investments kept them from starvation, but it meant that Hímír grew up among commoners during the first years of her life.\n\nAfter the Discret restoration, the Oncrena family regained their old holdings and status, leaving Hímír to rise from running on the streets with her friends playing to the high-society life of the resurgent nobility. Though she learned and adapted to her new surroundings, she never quite forgot her childhood friends and never quite felt at home among the nobility. As she grew up and joined the royal military academy, she outwardly appeared to be the perfect noble daughter of the resurgent Oncrena family. In secret though, she joined the underground republican movement the very day she entered the academy as well."
+
+Option A: "Long live the Republic!"
+  - add_ideas = JER_MER_vivienne_fled
+  - set_country_flag = JER_democracy_established
+  - set_country_flag = have_regular_puppets
+  - clr_country_flag = JER_is_monarchist
+  - clr_country_flag = JER_cant_do_war_focuses
+  - Grants Idea: "Vivienne in Exile"
+    Description: "With the success of the Second Aquileian Revolution, the Discret family has once again been forced into exile, the prospect of which has driven Princess Vivienne to act. Without the wisdom of Marshal Berthelot, she's now forced to formulate her own plans of reconquest. Whether this planned second counter-revolution will be successful or not remains to be seen, but in the meantime, life in Les Meridiennes will scarecly resemble what it once was."
+  - Grants Idea: "The Second Revolution"
+    Description: "Long live the Revolution!"
+  - triggers: aquileia.31
+  - triggers: aquileia.32
+  - triggers: aquileia_news.1
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.31 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Royal Execution"
+Description: "The Republic claimed its grandest prize yet today with the capture and swift execution of the hated King Moriset. A daring raid last night saw the royal palace seized just before the break of day, and King Moriset was captured before he could slip out of a hidden passage in his bedroom. The King was immediately taken to his throne room in irons, where the Council had set up a court to try him from the room where he once condemned thousands of Revolutionaries to their deaths with his words alone. Today, however, the King seemed less interested in defending himself from his crimes, instead spewing insults at Théodore Vérany, the Republic, and the griffons of Aquileia who had brought him to justice. He was swiftly found guilty by unanimous decision of the court, and was dragged to the town square to meet the guillotine that had claimed so many of our comrades. The royal continued to spit forth vile slander against the Republic, threatening his unending wrath were he not released, up until the moment the blade removed his head from his body. He had very little to say after that.\n\nUnfortunately, the King's daughter, Vivienne, did not meet the same fate as her father. It seems there may have been a secret monarchist guarding her cell; either that, or the harlot used her charms to seduce a weak-willed comrade and convinced him to let her go free. Whatever the case may be, the hated Discret dynasty lives on, though with the king dead, Vivienne is likely to see her friends and supporters abandon her in the coming weeks. It is only a matter of time now."
+
+Option A: "Thus unto tyrants."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = JER_king_captured
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.32 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Flight Of The King"
+Description: "Just before the dawn, a team of experienced revolutionaries, veterans from the glorious first revolution, assaulted the royal palace in unison with the uprisings throughout the capital. One team was tasked with breaching the walls with a wagon full of dynamite. A second was to land on the highest spires and fight their way inside, sealing the palace from the top down. A third was to surround the palace and make sure no griffon fled into the night.\n\nOf course, no plans go off without a hitch. The first team struggled to set off the wagon full of powder owing to the morning drizzle, costing valuable time. The second team was discovered circling above the palace waiting for the explosion, and the resulting shootout alerted the soldiers on the grounds to the attempt. By the time the first two teams successfully secured the palace, King Moriset and his family was nowhere to be found, and the third team fell for a diversion meant to draw their attention away from the fleeing king. King Moriset has vanished into the night, and our chance to end the vile Discret line in one fell swoop is gone."
+
+Option A: "Damn it all!"
+  - add_political_power = -50
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.10
+--------------------------------------------------------------------------------
+Title: "The Revolution In Rila"
+Description: "Early this morning, the Duke fled Rila after the streets were blocked by revolutionaries and several military units declared for the Republic! Things are still chaotic and the road ahead is long, but with the Jewel of the North in our claws, it is clear that the first great step has been taken!"
+
+Option A: "Long live the Republic!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.13
+--------------------------------------------------------------------------------
+Title: "Vinovia Holds"
+Description: "It seemed like disaster might strike, but in the end, the Duke's leadership has seen us through, and the revolutionaries have failed in their objectives. Despite the chaos in the streets, all reports say that the loylaist forces are driving them back and the rightful order remains intact."
+
+Option A: "As if there was ever any doubt"
+  - add_political_power = 50
+  - add_stability = 0.15
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.45
+--------------------------------------------------------------------------------
+Title: "The Second Commune Of Pridea"
+Description: "Today we rise up once again! Despite the tyrants who have tried to keep us in chains, we now rise up in defiance of the monarchists. For the Commune and for Liberty!"
+
+Option A: "Long live the Revolution!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.14
+--------------------------------------------------------------------------------
+Title: "The Revolution In Vinovia"
+Description: "Down with the tyrants! Our forces have secured the Ducal palace and the outlying regions of the capitol. Raise high the banner of Vinovia and march forth! We march for freedom, to victory!"
+
+Option A: "For the Revolution and the Vinovian people!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.11
+--------------------------------------------------------------------------------
+Title: "Monarchist MPA Coup"
+Description: "The revolutionaries had sunk their claws deep into Westkeep, but early this morning the loyalist MPA launched a counter-coup, securing the capitol and declaring their intent to stand by the King."
+
+Option A: "Long live the Discrets!"
+  - add_political_power = 50
+  - add_stability = 0.15
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.47
+--------------------------------------------------------------------------------
+Title: "The End Of The Revolution"
+Description: "Despite their plots and schemes, the revolutionary plot failed before it could truly begin. Thanks to the decisive action by our king and our vassals we have managed to nip the revolution in the bud. Aquileia stands firm today as loyalty won out among the people!"
+
+Option A: "Long live the King!"
+  - add_political_power = 200
+  - add_stability = 0.20
+  - clr_country_flag = JER_cant_do_war_focuses
+  - triggers: aquileia_news.4
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.5 [triggered by aquileia_news.4]
+--------------------------------------------------------------------------------
+Title: "The Failed Revolution"
+Description: "[This.GetNewspaperHeader]With the surrender of the last Republican forces, the second unsuccessful revolution in Aquileia comes to an end. Many griffons died in the struggle, but to no avail. The supporters of the Kingdom have disarmed the revolutionary armies and captured many leaders of the Republic. It is expected that, just like with the first Aquileian Republic, a reign of terror will now begin to purge the last remnants of republicanism in Aquileia."
+
+Option A: "It's over then..."
+
+Option B: "Hang the traitors!"
+
+Option C: "They failed again, as expected."
+
+Option D: "Depressing."
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.12
+--------------------------------------------------------------------------------
+Title: "The Revolution In Westkeep"
+Description: "The MPA are patriots, but that means they believe in Aquileia, not the Discrets. Westkeep has declared for the revolution. It is time to throw down these old tyrants and free the people of Aquileia."
+
+Option A: "For the Revolution and the Aquileian people!"
+  - add_stability = 0.05
+  - add_war_support = 0.15
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.15
+--------------------------------------------------------------------------------
+Title: "Pridea Holds"
+Description: "Despite the efforts of the traitors and revolutionaries, Pridea remains loyal to the crown. They tried their best, but it was all for naught, and it seems we are dragging more traitors to the wall again."
+
+Option A: "Magnifique!"
+  - add_political_power = 50
+  - add_stability = 0.15
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.17
+--------------------------------------------------------------------------------
+Title: "The Triumphant Revolution"
+Description: "It has been a long and bloody road, but today, the monarchists have been overthrown across Aquileia! Thanks to widespread and organized revolutionary fervor and the countless valiant sacrifices of so many griffons, the supporters of the old monarchy have been crushed, and the lineage of the Discrets scattered to the winds. Even the officers that once begrudgingly fought beneath the banners of cruelty and tyranny have been swayed by our cause, and have pledged their undying support to the new republic. They will safeguard Aquileia from the return of the Discrets, as surely the taint of their royal blood lingers in bastards across Griffonia, but for now Aquileia is free, and a new day dawns on us and our new Republic!"
+
+Option A: "Long live the Republic!"
+  - add_political_power = 200
+  - add_stability = 0.35
+  - remove_ideas = JER_memories
+  - set_country_flag = JER_democracy_established
+  - set_country_flag = have_regular_puppets
+  - clr_country_flag = JER_is_monarchist
+  - clr_country_flag = JER_cant_do_war_focuses
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - triggers: aquileia_news.3
+  - triggers: aquileia.10
+  - triggers: aquileia.12
+  - triggers: aquileia.45
+  - triggers: aquileia.14
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.3 [triggered by aquileia.17]
+--------------------------------------------------------------------------------
+Title: "The Successful Revolution"
+Description: "[This.GetNewspaperHeader]With the official capitulation of the last monarchist supporters, The Aquileian Republic celebrates their victorious Revolution once again. The Discrets have either fled or been captured, and the Republic is now firmly established. With the recent passing of Marshal Berthelot, a counter-revolution seems unlikely.\n\nThe future of the Republic remains uncertain, however, as the temporary alliance of communists and republicans breaks apart in the light of the upcoming first General Election. The Aquileians and the world around them now ask themselves what the future holds for the Republic."
+
+Option A: "We shall await the results."
+
+Option B: "They will not last long."
+
+Option C: "The revolution has triumphed!"
+

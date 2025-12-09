@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: LUS_what_are_you_unhappy_about
+================================================================================
+Name: "Time is Running Out"
+Description: "We have an opportunity now, at the start of the Prince's reign, to actually implement reforms. First of all, we need to deal with the problems of a couple of stubborn nobles. Lord Drak, Lord Matton and Lord Rosefeather."
+
+Prerequisites: None (root focus)
+Cost: 5 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: lushi.42
+
+--------------------------------------------------------------------------------
+EVENT: lushi.42
+--------------------------------------------------------------------------------
+Title: "A Griffon? A Dragon? Maar Himself?"
+Description: "A rumour spreads across the country. A strange creature appeared in a wheat field in southern Lushi. The local peasants, for whom the story is now the most interesting thing to discuss, told our soldiers the following tale: "First the sky went all gloomy like it's about to rain, then a giant dark orb appeared in the field, flashing with lightning, the wind rose up and the soil underneath the orb was torn apart. A giant monster, looking like a dragon with beak, appeared from the sphere and descended on the ground. It kept getting smaller and smaller until it reached a size of a normal griffon. Then it flew away in an unknown direction". Sir, would you like us to arrange a company to look around the forests? The demon might be anywhere. Maar himself might have come to Lushian lands to punish us for our sins!"
+
+Option A: "Superstitious rumours of peasants do not concern me."
+  - triggers: lushi.43
+
+--------------------------------------------------------------------------------
+EVENT: lushi.43 [triggered by lushi.42]
+--------------------------------------------------------------------------------
+Title: "Your Majesty, He Has Come!"
+Description: "The demon who we thought to be a peasant legend has come to the capital. He had been travelling across our land, learning about our language and society. Now he desires to speak with you, the leader of Lushi. Would you risk it, your majesty?"
+
+Option A: "Let him in!"
+  - triggers: lushi.44
+
+Option B: "I'm not home today!"
+
+--------------------------------------------------------------------------------
+EVENT: lushi.44 [triggered by lushi.43]
+--------------------------------------------------------------------------------
+Title: "The Destroyer of Every World Possible"
+Description: "The monster entered the hall and began to speak. His deep and growling voice, like that of a demon, made goosebumps ran over the skin of all griffons inside. He appeared like a green lizard with a beak, an unholy mix of dragon and griffon, his narrow eyes glowing blood red. 
+
+"I come from far away to the land of Lushi. My name is Destroyer of Every World Possible! I was once capable of wiping whole worlds and universes from existence with my fiery breath. However, over the past millennia I became weak. Yet now I have found love in the lands of Lushi! I search for a shelter and a peaceful life. Would the ruler of this land be so generous to provide a residence for me? In return, I will offer protection to these lands, if they are ever in danger, as they would be my new home."
+
+Trembling, [Root.GetLeader] whispered "I don't think we have a choice...""
+
+Option A: "You are welcome in [Root.GetName]!"
+  - add_political_power = -50
+  - triggers: lushi.45
+
+--------------------------------------------------------------------------------
+EVENT: lushi.45 [triggered by lushi.44]
+--------------------------------------------------------------------------------
+Title: "Resolution"
+Description: "The Destroyer was granted land in one of the villages near Lumium. His new rich residence was promptly built by the finest carpenters and architects of Lushi. Now he lives there with his griffon wife, enjoying a calm and prosperous life in his manor.
+
+"
+
+Option A: "I wish they live happily ever after."

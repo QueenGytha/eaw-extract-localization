@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: CTL_demand_our_homeland
+================================================================================
+Name: "Uusi Hirvimaa or War"
+Description: "The island of Uusi Hirvimaa is sacred to all Hindian deer. It is from here that we first rose and spread across Hindia, whether it be for the original Hindians or the Olenians who came after. That it remains outside our influence is an insult, and such an insult can not stand. No matter what, the island will be part of Hindia again, no matter the cost."
+
+Prerequisites: CTL_deerkind_has_stood_up
+Cost: 5 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: chital.156
+
+--------------------------------------------------------------------------------
+EVENT: chital.156
+--------------------------------------------------------------------------------
+Title: "Hindia Demands Uusi Hirvimaa!"
+Description: "Years ago, our government chose to occupy and create a local protectorate over the island of Uusi Hirvimaa, despite the local population being majority deer, to protect local shipping and our fleet from raids coming from the island. With the mainland so fragmented, there were general objections from the natives, but we were left largely unopposed in administrating the territory. Now, however, it seems that it may have come back to bite us. The Hindians, finally united under a single government, have come to us with a simple demand; claw over the island, or risk war. It carries much historical significance to their race, and denial is not an agreeable option to them. Only direct ownership will suffice.
+
+Many within our nation do not wish for this war. The Protectorate was meant to mainly be a temporary measure, anyway, and the local deer wish to reunite with their mainland brethren much more than they want to remain under our rule. However, international politics are complicated, and it is quite possible that giving over this island may not be the end of their aggression against us. But if we refuse... we can say goodbye to any chance of friendship with the Hindians."
+
+Option A: "That useless island? Let them have it."
+  - add_war_support = -0.05
+  - triggers: chital.157
+
+Option B: "Hindian aggression? Never!"
+  - add_stability = -0.1
+  - triggers: chital.158
+
+--------------------------------------------------------------------------------
+EVENT: chital.157 [triggered by chital.156]
+--------------------------------------------------------------------------------
+Title: "Annexation of Uusi Hirvimaa"
+Description: "The Macawians have conceded to our demands, and have agreed to return to us the island of Uusi Hirvimaa. The local leaders of the Protectorate are already on route back to their homeland, and the local deer cheer as our administrators enter to replace them. This insult to Hindian pride and unity has finally been rectified, and the legacy of our upbringing is safe and secure within the nation again."
+
+Option A: "Excellent!"
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: chital.158 [triggered by chital.157]
+--------------------------------------------------------------------------------
+Title: "Macawia Refuses"
+Description: "The Macawians, the greedy and oppressive harpies they are, have completely refused our demand of Uusi Hirvimaa. Citing our history of raids and the strategic importance of the island, diplomacy has broken down on both sides. There is only one remaining solution to this insult; war. Let it be known that our liberation of our deer brothers and sisters is a righteous war and that we shall stop at nothing to bring honour and glory to Hindia!"
+
+Option A: "War it is, then!"
+  - declare_war_on

@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: BAL_advisors_from_stg
+================================================================================
+Name: "Advisors From Stalliongrad"
+Description: "Our comrades in Stalliongrad have had years of experience from both struggle against the bourgeoisie as well as running a communist country. We would be foolish to not ask for their help. Their sharpest minds and most cunning commanders will be a great boon to our war effort... That is, if they agree to send them here."
+
+Prerequisites: BAL_revolution
+Cost: 2 days
+
+Effects:
+  - triggers: baltimare.5
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.5
+--------------------------------------------------------------------------------
+Title: "A Request From Baltimare"
+Description: "Cricket Chafer, the leader of the communist PON party in Baltimare, has send us a secret telegram asking for our aid. He says their revolutionary struggle could benefit greatly from us sending our finest minds to act as advisors. While there, they could also work to sideline the counter-revolutionary anarchists and syndicalists in the Baltimare Congress.
+
+However, he did not specify what kind of advisors to send, so it is up to the politburo to decide. Should we send political advisors such as Gold Muffin and Spike Spiegel to boost their morale and ensure communist principles are followed closely, or should we send military advisors such as Sofia and Nevsky to whip their soldiers into shape? Should we even send anyone? Baltimare is a dangerous war zone, after all."
+
+Option A: "We shall send Gold Muffin and Spike Spiegel."
+  - add_political_power = 50
+  - triggers: baltimare.6
+
+Option B: "We shall send Sofia and Nevsky."
+  - add_political_power = 50
+  - triggers: baltimare.6
+
+Option C: "It is too risky. Send them thoughts and prayers."
+  - triggers: baltimare.6
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.6 [triggered by baltimare.5]
+--------------------------------------------------------------------------------
+Title: [baltimare.6.t - not found]
+Description (variant 1): "Good news! Escorted by several ships of the Red Navy, two advisors have arrived from Stalliongrad in the harbour of Baltimare: Gold Muffin, a communist changeling who is a refugee from Chrysalis' Queendom and a popular figure among the socialists of Equestria, as well as Spike Spiegel, one of the ponies responsible for the economic planning of Stalliongrad's military production. They have expressed their eagerness to aid us in our struggle."
+Description (variant 2): "Good news! Escorted by several ships of the Red Navy, two advisors have arrived from Stalliongrad in the harbour of Baltimare: Sofia, a high-ranking veteran of the Winter Revolution and an expert on mobile warfare, and Nevsky, an officer known for his skillful management of logistics. They have expressed their eagerness to aid us in our struggle."
+Description (variant 3): "Unfortunately, a telegram from Stalliongrad has been received that states they do not wish to send their advisors to an active warzone. They did say that other avenues for cooperation remained open and would be happy to send advisors after the end of hostilities, but already this has made it harder to trust our supposed comrades up north."
+
+Option A: "Their help is appreciated."
+  - add_political_power = 50
+
+Option B: "Their help is appreciated."
+  - add_political_power = 25
+
+Option C: "Our "comrades" have left us on our own..."
+  - add_political_power = -50

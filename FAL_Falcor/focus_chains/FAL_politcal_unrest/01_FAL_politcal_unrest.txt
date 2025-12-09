@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: FAL_politcal_unrest
+================================================================================
+Name: "The Ongoing Crisis"
+Description: "The pressure from the radicals has reached a boiling point, and they demand change. Otherwise, they will incite further unrest and potentially overthrow the rightful rule! The Princess has chosen the following course of action: Falcor's most important and influential griffons will be invited to the Matton Residence, whereupon they will decide the future of our nation."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - triggers: falcor.1
+
+--------------------------------------------------------------------------------
+EVENT: falcor.1
+--------------------------------------------------------------------------------
+Title: "Nobility Issues a Vote of No Confidence"
+Description: "The reign of [FAL.GetLeader] and Prince-Consort Alberto has not been without issues. Although they work tirelessly to preserve Falcor's borders, a growing number of extremists led by Gabriele d'Artiglio, an old war veteran, has obstructed the government at every opportunity and threaten our peace. Combined with high amounts of poverty, illiteracy and unemployment, many griffons in the nation - both lowborn and highborn - are believing d'Artiglio's rhetoric. This has culminated in the largest organised protest to date, which lasted for a significant part of the previous month. Matton Residence found itself under siege by the highly organised members of the Falcorian Eagles, although they did not attempt to fight the outnumbered Royal Guard.
+
+Thus the high council of nobles, sensing the monarchy's weakness, have formally issued a declaration of no confidence. However, this could not go through without the vote of the full council, which also included notable captains of industry, who were known to be supporters of Maximilliana. The Princess could count on her own vote, alongside her husband's, of course, but the outcome seemed uncertain. Was this a simple power grab, or d'Artiglio's scheme? He was known to court nobles who had estates near the Wingbardian border. In the end, the result was..."
+
+Option A: "Maximilliana has the majority's backing."
+  - set_country_flag = FAL_unrest_solved
+
+Option B: "The council of nobles does not trust the Princess."
+  - add_stability = -0.3
+  - add_war_support = 0.2
+  - set_country_flag = FAL_unrest

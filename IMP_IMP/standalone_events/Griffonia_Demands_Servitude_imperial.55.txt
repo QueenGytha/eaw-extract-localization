@@ -1,0 +1,81 @@
+================================================================================
+EVENT CHAIN: imperial.55
+
+TRIGGERED BY:
+  [EVENT] imperial.55
+
+Events in chain: imperial.55, imperial.56, imperial_news.4, imperial.57, imperial_news.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.55
+--------------------------------------------------------------------------------
+Title: "Griffonia Demands Servitude"
+Description: "The Imperial Regent, perhaps feeling emboldened by his more recent successes has decided to issue us an ultimatum... Serve the Empire or be destroyed. Needless to say this ominous message has caused quite a stir within our entire country, but the question remains: What shall we do?"
+
+Option A: "Let them come!"
+  - add_political_power = 200
+  - triggers: imperial.56
+
+Option B: "We can't hope to stand against them..."
+  - add_political_power = -100
+  - add_stability = -0.20
+  - triggers: imperial.57
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.56 [triggered by imperial.55]
+--------------------------------------------------------------------------------
+Title: "Skyfall Does Not Bend"
+Description: "Perhaps somewhat predictably the misguided government of Skyfall has decided to not bow down before us. How shall we respond to this act of defiance?"
+
+Option A: "How amusing, they think they have a choice."
+  - add_political_power = 50
+  - add_stability = 0.10
+  - create_wargoal
+  - triggers: imperial_news.4
+
+Option B: "But, I like their whiskey..."
+  - add_political_power = -100
+  - add_stability = -0.10
+
+--------------------------------------------------------------------------------
+EVENT: imperial_news.4 [triggered by imperial.56]
+--------------------------------------------------------------------------------
+Title: "Skyfall Makes a Stand"
+Description: "[This.GetNewspaperHeader]Today marks a day of drastic change in the political climate of the Skyfall Trade Federation, as their government has announced to the global stage that they would not be accepting the Imperial terms dictated to them a few days ago. The head of the Federation, spoke aloud over the radio, "We free peoples of the Skyfall Trade Federation shall never give in to this barbaric tyranny that the dying Griffonian Empire is attempting to shackle upon us! We shall stand firm against any and all aggression from the empire, at any cost. And if they truly wish to seize our proud federation, then they may attempt to do so- but we shall bleed them dry, to the point that their mothers will weep both their husbands, sons, and grandsons. We shall never surrender!""
+
+Option A: "But where will I get my smokes from?"
+
+Option B: "Brave words..."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.57 [triggered by imperial.55]
+--------------------------------------------------------------------------------
+Title: "Skyfall Submits"
+Description: "Unexpectedly the government of Skyfall has decided to submit to our demands, bringing the second largest city in Griffonia back under our control with not a drop of blood spilled."
+
+Option A: "Install a friendly government, and watch the money pile up."
+  - add_stability = 0.10
+  - triggers: imperial_news.5
+
+--------------------------------------------------------------------------------
+EVENT: imperial_news.5 [triggered by imperial.57]
+--------------------------------------------------------------------------------
+Title: "Skyfall Bends"
+Description: "[This.GetNewspaperHeader]Today marks a day of change in the political climate of the Skyfall Trade Federation, as a government representative announced to the global stage that they would be accepting the Imperial ultimatum sent to them by the Imperial Regent a few days prior. After intense deliberation amongst their cabinet, they ultimately decided to agree to the Imperial terms. Shortly after the Federation's government was officially dissolved, and the Province of Skyfall established under the watchful gaze of Volker Whitewing, a political activist and writer hailing from Griffton and one of the few Imperial loyalists from the now former Federation, needless to say he now enjoys a lot of hatred from his fellow citizens, but nevertheless message behind the new Governor's appointment is very clear... Skyfall belongs to the Empire."
+
+Option A: "Will I still be able to get my whiskey?"
+
+Option B: "Everything is as it should be."
+
+Option C: "We should have fought them..."

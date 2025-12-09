@@ -1,0 +1,159 @@
+================================================================================
+FOCUS: ANG_a_united_griffonia
+================================================================================
+Name: "The Enabling Act"
+Description: "We have united Griffonia, but preserving this unity will require strong central authority. The President must be empowered to take all necessary actions to maintain peace and order throughout the Republic, including unilaterally enacting laws."
+
+Prerequisites: ANG_core_south AND ANG_core_frontier
+Cost: 5 days
+
+Effects:
+  - triggers: angriver.75
+
+--------------------------------------------------------------------------------
+EVENT: angriver.75
+--------------------------------------------------------------------------------
+Title: "The Leak"
+Description: "A peaceful morning in Griffenheim was shattered as MfÖS agents raided the offices of Der Schrei des Herzens. This newspaper somehow managed to obtain the complete text of the soon-to-be-implemented Enabling Act, and had published the details. Papers containing the leaked material were already in circulation by the time the MfÖS was alerted. In preparation, journalists and other employees barricaded themselves inside the building, forcing the agents to call in a locksmith to gain entry.
+
+As the siege dragged on, angry griffons who had heard news of the Act gathered outside the offices to heckle the agents. Bricks and rocks filled the air as they were pelted by the sweltering agitators. But soon enough, the building was breached, the presses disabled, and the paper's employees all arrested.
+
+It was evening by the time Hertzog delivered his report on the incident to the President. Bluhm remained silent and tapped his beak as a frown spread across his face. He was anxious, obviously uneasy that knowledge of the Act had escaped before they were prepared.
+
+Hertzog held up a claw to assure the President. "We are completely capable of maintaining peace in the city. Aside from this isolated event, the most perfect tranquility continues to reign in all parts of the capital.""
+
+Option A: "I'm sure nothing will come of it..."
+  - add_political_power = -10
+  - triggers: angriver.76
+
+--------------------------------------------------------------------------------
+EVENT: angriver.76 [triggered by angriver.75]
+--------------------------------------------------------------------------------
+Title: "The Protest"
+Description: "Word of the Enabling Act spread through Griffenheim like wildfire. It was the news many had long dreaded: Bluhm's coup was here at last. Organizations that had long since gone underground decided now was their last, best chance to surface. Spontaneous demonstrations broke out across the city; they chanted "Down with Bluhm!" and "Long live the Revolution!"
+
+A large protest of several thousand griffons converged on the Presidential Mansion, met by a police detachment. The crowd demanded that the imprisoned journalists be released and that new elections be called. The police called for the crowd to disperse immediately, but they were not heeded. There would be no negotiations.
+
+In response, the police forces began forced dispersal, but after much pushing and shoving, the crowd refused to budge. Many were armed, either with guns or improvised melee weapons. The police pulled back and re-formed on a skirmish line. Tensions rose to a boiling point as projectiles began flying out of the crowd.
+
+Somewhere, a shot rang out. Then a scream."
+
+Option A: "Open fire!"
+  - add_political_power = -75
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - triggers: angriver.77
+
+--------------------------------------------------------------------------------
+EVENT: angriver.77 [triggered by angriver.76]
+--------------------------------------------------------------------------------
+Title: "An Unexpected Turn of Events"
+Description: "As the smoke cleared, a dozen protesters lay dead, and dozens more wounded. The crowd hastily dissolved and made a frantic retreat away from the mansion, deep into the heart of Griffenheim. The bodies of the dead were paraded through the streets, where they were hailed as martyrs of the Revolution.
+
+This incident enraged the disorganized anti-government forces, who were quickly coalescing under a single leader. Saskia Meckler was in Griffenheim when the unrest began, and was already trusted by the rebels, having been a consistent voice advocating reform for years. When the rebel groups met to plan their next move, Meckler rose to give a fiery exhortation.
+
+"Bluhm's illegal acts have rendered his authority illegitimate. In the face of these acts, obedience means the death of the Revolution and the start of a new reign of tyranny. Resistance is now the duty of all free griffons. This is my call to the city, and to my brothers and sisters across the Republic: resist!"
+
+Meckler's declaration was swiftly disseminated, and motivated waves of griffons to join the insurrection. There was no going back now. Griffenheim was in revolt."
+
+Option A: "This isn't good..."
+  - add_political_power = -75
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: angriver.78
+
+--------------------------------------------------------------------------------
+EVENT: angriver.78 [triggered by angriver.77]
+--------------------------------------------------------------------------------
+Title: "The Escalation"
+Description: "Under the cover of night, rebels got to work constructing barricades. By sunrise the streets of Griffenheim had been turned into a sprawling maze. These barricades disrupted police lines of communication and reinforcement, causing many units to become isolated and pinned down by the street fighting that spread throughout the city.
+
+Disorganized demonstrations had given way to coordinated raids on gun shops, guard outposts, and government buildings, which provided arms and supplies to fuel the growing insurrection. The rebels seemed to draw from every type of griffon: poor students and workers took up arms alongside wealthy entrepreneurs, all united in their hatred for Bluhm.
+
+From their base in central Griffenheim, they quickly overwhelmed the scattered police forces. Soon entire armories were being sacked, and the rebels controlled a significant portion of the city. As Bluhm looked out from the Presidential Mansion, he could see smoke and hear gunshots from the fighting."
+
+Option A: "At this rate they'll start bringing out the guillotines."
+  - add_political_power = -100
+  - add_stability = -0.15
+  - add_war_support = -0.15
+  - triggers: angriver.79
+
+--------------------------------------------------------------------------------
+EVENT: angriver.79 [triggered by angriver.78]
+--------------------------------------------------------------------------------
+Title: "The President's Plan"
+Description: ""The events of the past few days have shown us that local authorities are incapable of suppressing these troublemakers." Hertzog spoke calmly, despite the dire assessment he was giving the President. "It seems public unrest is far greater in scope than we had initially believed."
+
+"Unrest? This is full-blown insurrection!" Bluhm exploded. He came beak to beak with Hertzog. "An insurrection that your organization completely failed to prevent!" Hertzog remained stoic as Bluhm turned away to pace. "What we need now is a strong claw to restore order. Call in the army."
+
+"Yes, sir," said Hertzog, without any hesitation.
+
+"Overwhelming force is the only way to deal with rebels." Bluhm donned his sabre. "I will personally lead a column through the city centre and stamp out this rebellion. Let it be known that no mercy will be shown to subversive agents, or their sympathizers.""
+
+Option A: "This will surely work!"
+  - add_political_power = -100
+  - add_stability = -0.20
+  - add_war_support = -0.20
+  - triggers: angriver.80
+
+--------------------------------------------------------------------------------
+EVENT: angriver.80 [triggered by angriver.79]
+--------------------------------------------------------------------------------
+Title: "A Wrench in the Plan"
+Description (variant 1): "Bluhm's column marched through the streets of Griffenheim, ready to crush the nascent rebellion that had broken out. But as they went from neighbourhood to neighbourhood expecting fierce fighting, they instead found eerie quiet. The streets were peaceful. They encountered no sign of resistance until they came upon a large plaza with a fountain at its centre, surrounded by tall buildings.
+
+As soon as they entered the plaza, rebels converged on the buildings, took up positions in the windows, and opened fire. The soldiers scrambled to take cover behind whatever they could as rebels barricaded the streets out of the plaza. They were trapped; fighting would be their only way out.
+
+Bluhm knew he had to rally his troops. He flew up above them and unsheathed his sabre, pointing it at the barricade that blocked their advance. "Forward, damn it!" he shouted. "Forward!" His blade gleamed in the sun for only a brief moment before he fell out of the sky. Blood spilled onto the cobblestones where he landed. Gerhard Bluhm had been shot.
+
+At the Presidential Mansion, Hertzog received the grim news along with even worse news: mass defections were spreading through all the columns sent into the city. Without Bluhm, and perhaps even with him, the soldiers of the Republican Army were more inclined to fight with the citizens of Griffenheim than against them. Next to Hertzog, Acting President Olbeaking was terrified.
+
+"W-What should we do?" asked Olbeaking."
+Description (variant 2): "Reinhard Olbeaking's unlikely rise to political prominence began in the turbulence following the fall of the Angriverian Barony. An obscure journalist working for a Griffing newspaper, he was inspired by Republican rhetoric and began authoring pro-NRP columns and pamphlets which proved extremely popular. This fame led to him being elected as a delegate representing Griffing in the newly-formed national legislature.
+
+As the Republic rose, he became the leader of the NRP's moderate faction, occasionally butting heads with Bluhm over the government's role in civil society. The two eventually reconciled and Olbeaking was chosen by Bluhm to act as his Vice President, although the office was largely ceremonial and wielded little actual power. Olbeaking served as a figurehead more than anything else, cementing the marginalised status of the moderate NRP.
+
+Rumours swirl that Olbeaking was dissatisfied and complicit in the plot against Bluhm, though few believe he is a griffon capable of such deviousness."
+Description (variant 3): "§YBorn§!: 16th of October, 964 in Griffenheim
+
+§YBiography§!: Outgoing and naturally charismatic, Saskia Meckler was born to a middle class family in central Griffenheim. Exposed to the squalor and poverty of the city from a young age, Meckler became passionate about improving conditions for the poor and promoting equality. Her time in university saw her drawn to socialist ideologies, although she shied away from the more radical positions of some of her peers.
+
+After graduating, she moved to Angriver to get further away from the eye of the Empire. Her magnetic personality quickly gained her a reputation as a respectable and affable philosopher and theoretician. A harsh critic of the Anarchist Union, she opted to join the Social Democrats after the fall of the Barony, eventually rising to become their leader in the chaos following the disgrace of Hera Eichberg.
+
+Meckler escaped persecution under Bluhm's dictatorship due to strong ties to the moderate faction within the NRP. These ties allowed her to become one of the most prominent public advocates for liberalisation in the Republic, a position she leveraged effectively during the overthrow of Bluhm. She continues to publicly praise the "True Principles" of the NRP and asserts that although the party became corrupted by Bluhm's influence, its original mission was a worthy one.
+
+Meckler's vision for a better society is one that conforms to the principles of True Liberty, True Democracy, and True Prosperity for the people, allowing for the creation of a free and just Pan-Griffonian Republic.
+
+§YPortrait By§!: Cofido"
+
+Option A: "Barricade the gates!"
+  - add_political_power = -100
+  - add_stability = -0.25
+  - add_war_support = -0.25
+  - triggers: angriver.81
+
+--------------------------------------------------------------------------------
+EVENT: angriver.81 [triggered by angriver.80]
+--------------------------------------------------------------------------------
+Title: "The Grand Finale"
+Description: "In a dark cellar under central Griffenheim, Meckler looked over a map of the city. Things were going well, and only a few small enclaves of government resistance remained. Unfortunately, one such enclave was the heavily fortified Presidential Mansion; taking it would be no easy task. Suddenly, a griffon rushed in. "Ma'am, we've captured President Olbeaking outside the mansion. He was trying to sneak away," said the messenger.
+
+Meckler found Olbeaking soggy and covered in dirt. It looked as if he had been forced to crawl on his belly during his escape attempt, but that didn't stop her from greeting her old friend with a smile.
+
+"Reinhard, you don't look as good as the last time I saw you," said Meckler. "I seem to remember warning you that sticking with Bluhm would be a mistake." She wrinkled her beak, partly out of disgust for his actions, and partly from his stench.
+
+"Saskia, I'm sorry, you were right! You have to believe me when I say that I never wanted any of this to happen!" pled Olbeaking. He was utterly panicked, and Meckler could tell he was sincere.
+
+"I know you, and I believe you," said Meckler, calmly. "It's not too late for you to fix this and stop the bloodshed: order your forces to stand down. It's time for a change, for a government that puts the people first. And I think you agree."
+
+Olbeaking closed his eyes and steeled himself, then nodded."
+
+Option A: "The Dictator is dead!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - set_country_flag = ANG_bluhm_is_dead
+  - Grants Idea: "Ministerium für Öffentliche Sicherheit"
+    Description: "The MfÖS is a moral abomination. Operating without civil restraints, they spread terror and suppress the free thought of all citizens. We will have to dismantle the agency at our earliest opportunity."
+  - Grants Idea: "Ministerium für Öffentliche Sicherheit"
+    Description: "The MfÖS is a moral abomination. Operating without civil restraints, they spread terror and suppress the free thought of all citizens. We will have to dismantle the agency at our earliest opportunity."

@@ -1,0 +1,51 @@
+================================================================================
+DECISION: ZAR_invite_harmonists
+================================================================================
+Name: "Invite [FROM.GetNameDef]"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - zarantia_federation.100
+  - zarantia_federation.101
+  - zarantia_federation.102
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_federation.100
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] invited us to their faction"
+Description: "In recent years, the Imazeeb of Zarantia have established a tribal democracy in the wake of their founder's passing. The council that presides over this state has extended an offer of alliance to us for the sake of mutual defence and prosperity. If the Imazeeb's intervention to help the Tobuckians some fifty years ago is any indication, they are quite serious about offering to fight alongside us."
+
+Option A: "We would be fools not to take this offer!"
+  - triggers: zarantia_federation.101
+
+Option B: "We have no interest in this arrangement."
+  - triggers: zarantia_federation.102
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_federation.101 [triggered by zarantia_federation.100]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted to Join Our Faction"
+Description: "Good news! Our offer of alliance has been accepted, and our two states now stand together. This is a great commitment, but we are not ones to go back on what we promised."
+
+Option A: "Great!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: zarantia_federation.102 [triggered by zarantia_federation.100]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused to Join our Faction"
+Description: "Sadly, our offer was refused. [From.GetNameDefCap] said that an alliance was not in their interest, and we are left to hope that they will not have to regret this."
+
+Option A: "A shame."
+

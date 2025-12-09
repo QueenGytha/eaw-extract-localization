@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: NCH_approach_the_federation
+================================================================================
+Name: "Approach the Coalition"
+Description: "The River Coalition is the closest major power. Though perhaps not as centralised as a nation like Equestria, we can expect more immediate support from allies in the Riverlands than from those across the ocean."
+
+Prerequisites: (NCH_establish_a_diplomatic_corps OR NCH_beacon_of_harmony OR NCH_stand_with_our_kin) AND NCH_set_up_an_academic_exchange
+Cost: 3 days
+
+Effects:
+  - triggers: greneclyf.103
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.103
+--------------------------------------------------------------------------------
+Title: "Greneclyf in the Coalition"
+Description: "An envoy from Greneclyf has approached us today. They are asking for us to accept Greneclyf into the River Coalition. Do we accept?"
+
+Option A: "They are welcome to join us."
+  - triggers: greneclyf.104
+
+Option B: "No bugs in my Coalition!"
+  - triggers: greneclyf.105
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.104 [triggered by greneclyf.103]
+--------------------------------------------------------------------------------
+Title: "Greneclyf in the Coalition"
+Description: "We have been accepted into the River Coalition!"
+
+Option A: "Huzzah."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.105 [triggered by greneclyf.104]
+--------------------------------------------------------------------------------
+Title: "Denied"
+Description: "We have been denied entry to the river federation"
+
+Option A: "Curses!"

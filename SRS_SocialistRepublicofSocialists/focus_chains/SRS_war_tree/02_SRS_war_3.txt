@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: SRS_war_3
+================================================================================
+Name: "Ending the Conflict"
+Description: "The Northern Tribes are no more. Having freed the tribesponies from their shackles, we must now allow them their freedom to rebuild and remould their society in the socialist image. Of course, we will be there to help them through this difficult transition."
+
+Prerequisites: SRS_war_tree AND SRS_war_1 AND SRS_war_2
+Cost: 10 days
+
+Effects:
+  - set_country_flag = SRS_northern_war_has_been_resolved
+  - triggers: socrep_grif.29
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.29
+--------------------------------------------------------------------------------
+Title: "The Liberation of The North"
+Description: "As the last gunshot rings out and the battle for the north ends, our forces stand triumphant in the war against the Northern Tribes. It was not a war we wanted, but we ended it all the same. The leadership of the tribes are either dead, escaped or our captives, and they will be judged according to their actions. Now, finally, the oppressed ponies of the north will have a chance to live truly free. The road will be long, but we will help them every step of the way."
+
+Option A: "Our pony comrades must be ecstatic."
+  - add_manpower = -99999999
+  - set_country_flag = demilitarized
+  - set_country_flag = demilitarized
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Rapid Demobilisation"

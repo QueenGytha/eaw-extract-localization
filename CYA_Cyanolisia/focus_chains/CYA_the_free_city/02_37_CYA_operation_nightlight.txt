@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: CYA_operation_nightlight
+================================================================================
+Name: "Operation Nachtlicht"
+Description: "Our fair city is not as peaceful and unified as it may seem. There are many acting in opposition to Lady Liváni, whether they are doing so in the open, or as part of secret underground elements. Some house cleaning is in order, to secure the safety of our nation."
+
+Prerequisites: CYA_aerial_defense AND CYA_equine_military_units
+Cost: 3 days
+
+Effects:
+  - triggers: cyan.41
+
+--------------------------------------------------------------------------------
+EVENT: cyan.41
+--------------------------------------------------------------------------------
+Title: "Dealing With Dissent"
+Description: "It is clear to any ruler, no matter how just and fair their policies are, that they will suffer from dissenting opinions. From revolutionaries seeking to cast down the natural order, to ordinary folk complaining about taxes, there is no golden medium, and the burden of leadership is an everlasting chore.
+
+It is no different in the Free City of New Thymíau. The rule of [CYA.GetLeader] has been contested from the very beginning, either by a moderate opposition holding weekly protests in the town squares, or the secret underground insurgents of varying extreme ideologies. Before we can proceed with some of our more grander plans, we must root out the dissenters lest they cause a crisis in the most unfortunate time.
+
+The question remains whom to strike at. The liberal opposition could be easily dealt with trumped up charges and an extended prison sentence, but many of them are affiliated with the Horst Trading Company, and they are one of our most important supporters. It would be certainly migraine inducing to try explaining to them why are we imprisoning their important employees and clients. On the other claw, we have been tracking the underground movements for several months now, and we can confirm with certainty the location of their hideout. The only question is, how far will the violence spread once these radicals find out they're being culled.
+
+The choice of a ruler is never straightforward."
+
+Option A: "Find the extremists and dispose of them."
+  - add_political_power = 70
+  - add_stability = -0.1
+
+Option B: "Deal with the liberals; we can explain to the Horst Company."
+  - add_political_power = -70
+  - add_stability = 0.1

@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: WIT_approach_cossacks
+================================================================================
+Name: "Approach The Cossacks"
+Description: ""The turmoil within the Hetmanate has produced a welcome surprise - griffons which are open to the idea of friendship, and sheathing their sabres. If [GRY.GetLeader] is honest in their intentions and promises, then they can count on the kingdom of Wittenland as their allies and partners, and let the past be forgotten and left to the annals of history.""
+
+Prerequisites: WIT_queens_speech
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.70
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.70
+--------------------------------------------------------------------------------
+Title: "Wittenland Proposes Alliance"
+Description: "A diplomatic envoy from [From.Capital.GetName] has arrived in [Root.Capital.GetName] today, delivering us a message from their leader, [From.GetLeader]. In the letter, the [From.GetName] is formally proposing an alliance to us which would be separate from the River Coalition. If we accept this treaty of friendship, they will guarantee our independence against foreign aggressors as long as we promise to come to their aid in times of war as well. This is primarily a defensive alliance and both sides promise not to attack one another.
+
+This treaty could be greatly beneficial to us, but would make us more dependant on Wittenland and require us to assist them in their wars. We must carefully consider if we truly want to accept this proposal or not."
+
+Option A: "Let there finally be peace between us!"
+  - triggers: wittenland.63
+
+Option B: "We cannot accept this."
+  - triggers: wittenland.64
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.63 [triggered by wittenland.70]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts Alliance"
+Description: "Our diplomatic envoy has arrived from [From.Capital.GetName] after delivering an alliance proposal to the [From.GetAdjective] leader, [From.GetLeader]. They have happily accepted the offer and a formal alliance between our nations was signed, meaning we guarantee each other's independence, promise not to attack each other and agree to cooperate if one of us ends up at war."
+
+Option A: "[From.GetNameDefCap] is now our friend."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.64 [triggered by wittenland.63]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses Alliance"
+Description: "Our diplomatic envoy has arrived from [From.Capital.GetName] after delivering an alliance proposal to the [From.GetAdjective] leader, [From.GetLeader]. They have sadly refused the offer, saying they do not want to become dependant on us or having obligations to come to our aid in times of war. However, they still wish to maintain friendly diplomatic relations with us. They are simply not ready for a full alliance yet."
+
+Option A: "Understandable."
+  - add_political_power = -25

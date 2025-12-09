@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: GFF_Crown_Virgil
+================================================================================
+Name: "Crown Virgil Emperor"
+Description: "Virgil has clawed his way to the top of Nova Griffonia. All those who would oppose him are dead or have fled the country. This is his land now."
+
+Prerequisites: GFF_Virgil_Invasion
+Cost: 2 days
+
+Effects:
+  - triggers: frontier.15
+
+--------------------------------------------------------------------------------
+EVENT: frontier.15
+--------------------------------------------------------------------------------
+Title: "Crime Lord Becomes Emperor!"
+Description: "We've got to admit to ourselves, none of us saw the boss coming this far. First he convinced radically different groups to join forces with him, he fought off Teafeather and his cronies, prevented a rebellion and finally, we made our way to Weter. Teafeather's death threw the country in a lotta trouble, for sure, but that only made it easier for us to cement our rule across the entire Griffonian Colony.
+
+Now I ain't much for ceremonies, but it was a great blast to watch Virgil declare himself Emperor of all Western Griffonian Lands, as we forced the surviving civilians and government officials to spectate this spectacle. Perhaps we shelled Weter a bit too hard, but no problem, some other griffon will fix that. The only thing that would make this better would be if Teafeather was here to witness this! Bastard would have died again just from listening to our boss.
+
+Drunken revelry continued late in the night, but tomorrow morning, the boss had us start doing work again. We shall ensure our gains become permanent. All hail Emperor Virgil!"
+
+Option A: "Victory is ours!"
+  - set_country_flag = GFF_virgil_emperor_set
+  - triggers: frontier.151
+
+--------------------------------------------------------------------------------
+EVENT: frontier.151 [triggered by frontier.15]
+--------------------------------------------------------------------------------
+Title: "The New Emperor"
+Description: "[This.GetNewspaperHeader]Following his recent victory over the Nova Griffonian Government the Bandit-King Virgil has declared himself Emperor of Western Griffonia, the coronation took place inside the bombed out ruins of Weter's parliament building. 
+Those in Weter who survived the Virgilian takeover were forced out at gunpoint to watch the coronation of their new Emperor."
+
+Option A: "The Bandit won?"
+
+Option B: "All hail the Emperor!"

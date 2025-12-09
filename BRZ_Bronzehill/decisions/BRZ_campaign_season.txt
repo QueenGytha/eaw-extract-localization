@@ -1,0 +1,364 @@
+================================================================================
+DECISION: BRZ_campaign_season
+================================================================================
+Name: "Campaign Season"
+Description: "The elections will soon be upon us, and the parties are on the campaign trail to gather as much support as possible."
+
+
+Triggered Events:
+  - bronzehill_barnaby.8
+  - bronzehill_barnaby.27
+  - bronzehill_barnaby.9
+  - bronzehill_barnaby.10
+  - bronzehill_barnaby.11
+  - bronzehill_barnaby.12
+  - bronzehill_barnaby.13
+  - bronzehill_barnaby.14
+  - bronzehill_barnaby.34
+  - bronzehill_barnaby.39
+  - bronzehill_barnaby.28
+  - bronzehill_barnaby.15
+  - bronzehill_barnaby.16
+  - bronzehill_barnaby.19
+  - bronzehill_barnaby.20
+  - bronzehill_barnaby.21
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.8
+--------------------------------------------------------------------------------
+Title: "The Election"
+Description (variant 1): "Election Day had finally arrived. Across the Empire, polling stations had been opened, in schools, public offices and other available places. The anticipation had been high, and already early in the morning, long queues formed before the polling stations. For many griffons, dogs and other subjects of the Emperor, the reality of having the Empire elect a parliament still felt a bit unreal. How many centuries had the Grovers insisted on their absolute rule?\n\nDespite their remaining doubts on the sincerity of the change, the turnout was immense. With the combined effort of police and electoral overseers from the administration, every vote could be casted, and scrambles between supporters of the different parties were kept to a minimum. At 6 pm, the polling stations closed, and counting of the votes begun. The results were telegraphed to Griffenheim in the morning, and early the next day, newspapers all across the Empire published the results.\n\nFinal Seats:\nPan-Griffonian Harmonic Party (conservative): [?THIS.BRZ_national_party_seats^0] seats\nAgrarian Alliance of Griffonia (agrarian-conservative): [?THIS.BRZ_national_party_seats^1] seats\nPeasant and Workers Party of the Griffonian Empire (agrarian-socialist): [?THIS.BRZ_national_party_seats^2] seats\nGriffonian Liberal Species Union (liberal): [?THIS.BRZ_national_party_seats^3] seats\nSocialist Party of the Griffonian Empire (socialist-moderate): [?THIS.BRZ_national_party_seats^4] seats\nWorkers Party of Free Griffonia (socialist-hardliner): [?THIS.BRZ_national_party_seats^5] seats\nRegionalists: [?THIS.BRZ_national_party_seats^6] seats\n\nMeanwhile, the party leaders met in the Imperial palace to discuss the future of the government. After going through the various possibilities and impossibilities, a government was formed, the first democratically elected government in the Empire's history."
+Description (variant 2): "The first elected government of the Griffonian Empire had their time in office. After five years, it was again up to the electorate to determine the future of the country. In contrast to the last election, there was no public scepticism about if the election would go smoothly. The citizens got their letters to remind them to vote, and so, on Election Day the polling stations were filled with griffons, dogs and the occasional pony.\n\nAs the polling stations closed, the counting begun, and early in the morning the newspapers presented the preliminary results.\n\nFinal Seats:\nPan-Griffonian Harmonic Party (conservative): [?THIS.BRZ_national_party_seats^0] seats\nAgrarian Alliance of Griffonia (agrarian-conservative): [?THIS.BRZ_national_party_seats^1] seats\nPeasant and Workers Party of the Griffonian Empire (agrarian-socialist): [?THIS.BRZ_national_party_seats^2] seats\nGriffonian Liberal Species Union (liberal): [?THIS.BRZ_national_party_seats^3] seats\nSocialist Party of the Griffonian Empire (socialist-moderate): [?THIS.BRZ_national_party_seats^4] seats\nWorkers Party of Free Griffonia (socialist-hardliner): [?THIS.BRZ_national_party_seats^5] seats\nRegionalists: [?THIS.BRZ_national_party_seats^6] seats\n\nMeanwhile, the party leaders met in the Imperial palace to discuss the future of the government. After going through the various possibilities and impossibilities, a government was formed."
+Description (variant 3): "Another Election Day in the Empire. After many years, it had become the new normal. The citizens received their letter to vote, and voting they did. As the polling stations closed, the counting begun, and early in the morning the newspapers presented the preliminary results.\n\nFinal Seats:\nPan-Griffonian Harmonic Party (conservative): [?THIS.BRZ_national_party_seats^0] seats\nAgrarian Alliance of Griffonia (agrarian-conservative): [?THIS.BRZ_national_party_seats^1] seats\nPeasant and Workers Party of the Griffonian Empire (agrarian-socialist): [?THIS.BRZ_national_party_seats^2] seats\nGriffonian Liberal Species Union (liberal): [?THIS.BRZ_national_party_seats^3] seats\nSocialist Party of the Griffonian Empire (socialist-moderate): [?THIS.BRZ_national_party_seats^4] seats\nWorkers Party of Free Griffonia (socialist-hardliner): [?THIS.BRZ_national_party_seats^5] seats\nRegionalists: [?THIS.BRZ_national_party_seats^6] seats\n\nMeanwhile, the party leaders met in the Imperial palace to discuss the future of the government. After going through the various possibilities and impossibilities, a government was formed."
+
+Option A: "The PGHP forms a government."
+  - set_country_flag = BRZ_conservative_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_socialist_cabinet
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.15
+
+Option B: "The PGHP and AAG form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - set_country_flag = BRZ_conservative_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_socialist_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.15
+
+Option C: "The PGHP, AAG and GLSU form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_liberals_in_coalition
+  - set_country_flag = BRZ_conservative_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_socialist_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Liberals In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.15
+
+Option D: "The PGHP, AAG and GLSU gather support from some regionalists."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_liberals_in_coalition
+  - add_ideas = BRZ_regionalists_in_coalition
+  - set_country_flag = BRZ_conservative_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_socialist_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Liberals In Coalition"
+  - Grants Idea: "Regionalists In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.15
+
+Option E: "The SPGR forms a government."
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+
+Option F: "The SPGR and PWPG form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+
+Option G: "The SPGR, PWPG and WPFG form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_radicals_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Radical Socialists In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+  - triggers: bronzehill_barnaby.19
+
+Option H: "The SPGR, PWPG and GLSU form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_liberals_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Liberals In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+
+Option I: "The SPGR, PWPG, GLSU and WPFG form a government."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_liberals_in_coalition
+  - add_ideas = BRZ_radicals_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Liberals In Coalition"
+  - Grants Idea: "Radical Socialists In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+
+Option J: "The SPGR, PWPG and GLSU gather support from some regionalists."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_liberals_in_coalition
+  - add_ideas = BRZ_regionalists_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Liberals In Coalition"
+  - Grants Idea: "Regionalists In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+
+Option K: "The SPGR, PWPG and WPFG gather support from some regionalists."
+  - add_ideas = BRZ_agrarians_in_coalition
+  - add_ideas = BRZ_radicals_in_coalition
+  - add_ideas = BRZ_regionalists_in_coalition
+  - set_country_flag = BRZ_socialist_cabinet
+  - set_country_flag = BRZ_second_elections_held
+  - set_country_flag = BRZ_elections_held
+  - clr_country_flag = BRZ_conservative_cabinet
+  - Grants Idea: "Agrarians In Coalition"
+  - Grants Idea: "Radical Socialists In Coalition"
+  - Grants Idea: "Regionalists In Coalition"
+  - triggers: bronzehill_barnaby.28
+  - triggers: bronzehill_barnaby.16
+  - triggers: bronzehill_barnaby.19
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.27 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "The Campaign Season Starts"
+Description: "After almost five years, the current legislative period is coming to an end. 100 days before the next election, the campaign season has officially started, and we will see the parties once more present their ideological platforms to the electorate. What will we see this time? How will the voters decide?"
+
+Option A: "Best of luck to all candidates."
+  - remove_ideas = BRZ_grand_coalition
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.9 [triggered by bronzehill_barnaby.9]
+--------------------------------------------------------------------------------
+Title: "Debate On Economic Policy"
+Description: "During the last days, both major parties have focused on their economic policy. The conservatives and socialists both accuse the other party of having irresponsible economic plans.\n\nThe conservatives focus their arguments around economic stability and trying to get economic growth through increased investments by private enterprises. They argue for a smaller state budget, although they also point to their plans for increased military spending as potential stimulus.\n\nConversely, the socialists argue for a growth model based on increased consumer demand, which they claim would make the growth more spread out across the population. They admit that some tax hikes might be necessary to cover the increased state spending, but say that any potential impact on the growth will be offset by the increased consumer spending.\n\nWith newspapers bringing headline after headline, it remains to be seen which way the voters will be swayed."
+
+Option A: "The conservative plans sounds more trustworthy."
+
+Option B: "The socialists have the more sound economic policy."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.10 [triggered by bronzehill_barnaby.10]
+--------------------------------------------------------------------------------
+Title: "The Rural Debate"
+Description: "While most attention naturally focused on the big cities, they are not the only electorate to be swayed. For both political directions, distinct agrarian parties have been founded. With these agrarian parties expected to ally with their larger counterpart post-election, potential shifts here could bring either side over the finishing line.\n\nThe Peasant and Workers Party has formulated an agricultural policy around pushing for the abolishment of large landownerships in favour of small farm holders or agricultural cooperatives.\n\nIn contrast, the Agrarian Alliance has published a strategy paper on building up farming capacities through increased mechanization efforts of especially these large farms, claiming that this maximizes the potential for an economy of scale.\n\nIt remains to be seen how the rural vote will react to those policy announcements."
+
+Option A: "The Agrarian Alliance makes the strong point."
+
+Option B: "The Peasant and Workers Party makes the better argument."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.11 [triggered by bronzehill_barnaby.11]
+--------------------------------------------------------------------------------
+Title: "The Temple's Voice"
+Description: "In the past, the Archonates were one of the strongest political voices in the Empire. In the new, democratic political landscape of the Empire, not so much. Ever since Barnaby declared his Imperial regency, the temples have struggled to make their weight known. However, now, during this election campaign, there has again been an uptick in political statements coming from the religious institutions. There can be little doubt that the Archons prefer the conservatives over the – as they claim – godless socialists, but the impact of their message remains an open question."
+
+Option A: "The conservative's campaign can profit greatly."
+
+Option B: "Their message fails to sway the voters."
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.12 [triggered by bronzehill_barnaby.12]
+--------------------------------------------------------------------------------
+Title: "The Republican Debate"
+Description: "While the Socialist Party was decently successful in picking up various social harmonist and moderate socialist movements from Herzland and beyond, the main complication in all of that was always the matter of the monarchy. Most socialists and even the plurality of social harmonists were republican minded, and despite the best efforts of known monarcho-communists like Softfur the left-wing vote still favoured republicanism.\n\nUnder pressure from the Imperial regency and some of its members, the Socialist Party has officially endorsed the monarchy. In reaction to that, the Workers Party of Free Griffonia has sprung up as official pro-republican alternative. Under heavy supervision from the Imperial government they cannot hope to truly rival the Socialist party, but they could coax away much needed votes."
+
+Option A: "Republicanism hardly is an issue for voters anymore."
+
+Option B: "The Socialist Party gets some serious competition."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.13 [triggered by bronzehill_barnaby.13]
+--------------------------------------------------------------------------------
+Title: "The Liberal Cause"
+Description: "The vast majority of the Imperial citizens are griffons, but other species are present as well in the Empire. Skyfall is a haven of many races, from ponies to the occasional zebra or minotaur, and of course Bronzehill itself is inhabited by diamond dogs. The various minority species of the Empire have founded the Griffonian Liberal Species Union to promote their common interest in stopping any pro-griffon discrimination. Yet, they have not utilized their full potential so far. Bronzehill's diamond dogs tend to favour the main parties, seeing themselves as honorary griffons anyway. But the liberal cause is on the rise – the question is only if they can get their message out to their votes in time."
+
+Option A: "The liberals' points are important."
+
+Option B: "There are more important issues to worry about."
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.14 [triggered by bronzehill_barnaby.14]
+--------------------------------------------------------------------------------
+Title: "The Home Stretch"
+Description: "The campaigning season is coming to a close, and the election is soon upon us. Now comes the time for the candidates to make their final effort to bring their message out to the votes. Both socialists and conservatives are doing their best effort, and it will soon become clear who did the best."
+
+Option A: "The conservative message sways more people."
+
+Option B: "The socialist message resonates with the undecided."
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.34 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "The Issue Of Public Trust"
+Description: "The elections were over, the parliament assembled and Barnaby could breathe a big sigh of relief. The first step was done. Lounging in the chair in his office, he closed his eyes. For a moment he dreamed of a world where he could sit back and relax now, having passed on the burden of managing an empire. But this was of course just a dream.\n\nIn reality, old problems had simply been replaced by new ones. It seemed like half the population expected unreachable wonders, propped up by the generous campaign promises that he had barely managed to reign in, while the other half seemed unconvinced of democracy altogether and wanted a return to absolute rule. Some bureaucrats that were invited to account for the government's finances to the financial committee of the parliament had been so outraged by this, that they had stormed into Barnaby's office, demanding of him to "restore loyalty to the Emperor in parliament". It had cost him a good hour of silver-tongue diplomacy to get them to agree to this new public oversight. And, by Boreas, he reckoned they wouldn't be the last.\n\nHe grabbed a pen. From now on, public trust in the new institutions would need to be closely monitored, until he could be reasonably sure that democracy had arrived not just on paper, but in the hearts of the citizenry. As he wrote the order to the Imperial bureaucracy to set up weekly polls, a faint smile appeared around his muzzle. There was a certain irony in how he, who could have easily maintained the absolute monarchy if he so desired, was the only one with enough willpower to bring true constitutional rule to the Empire. Unlike the failed republicans from thirty years earlier, he knew very well how much the Empire could endure without collapsing under the internal pressure. Or at least, that was what he needed to tell himself, for now."
+
+Option A: "We are not yet done."
+  - set_country_flag = BRZ_barnaby_public_trust_active
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.39 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "Of Father And Son"
+Description: "After so long at the forefront of politics, it had become rare for Barnaby to feel truly nervous before a meeting. But today, he could not deny a certain anxiety as his father, Ignatius Bronzetail, was to visit the Imperial palace to meet his young ward and himself. Technically speaking, there was no reason for his feelings, as the former count had passed on all rights and privileges to him, and had no influence in the new political scene Barnaby had been building. And yet... a father was a father. Could any pup claim not to care?\n\nSome hours later, the old dog sank into a commodious chair in one of the many chambers of the palace. "You have got your parliament after all that you desired for so long. Has it worked out as you thought it would?" Ignatius said with a smile on his muzzle. "I must admit, I admire you sticking to your plan, even after so much turmoil. When I abdicated to let you deal with old Copperhill, I expected the idea to fall apart rather quickly, either due to the political realities or at the claws of the Reichsarmee. You have persisted."\n\nBarnaby's posture was not nearly as relaxed as his father's. The young Imperial regent weighed his words carefully, mindful to keep his appearance. "I am satisfied with the results. Of course the parties struggle to find their roles at times. But as much as I like the constitution, I never expected politics to be settled just by signing a piece of paper. There are naysayers – yet overall I would claim acceptance to be high." Now showing a smile of his own, he added: "Higher than under noble rule, I would reckon."\n\nIgnatius reacted to the jab with a chuckle. "The advantage of noble rule is that you are not dependent on public approval. But let us not get into this right now... You have grown a lot, politically speaking. As much as I disagree with your vision, I have to praise your skill in making it happen. Only time will tell if your Empire will really be the more stable one compared to autocratic rule. But you have come further than I expected, and I commend you for that.""
+
+Option A: "Young Count no longer."
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.28 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "Cabinet Formed"
+Description: "The new cabinet has been formed, and its members are eager to prove themself for the country."
+
+Option A: "We can use their help."
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.15 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "The Old And New Prime Minister"
+Description: "The old and new prime minister was sitting in his office, thinking about all that led to this moment. The first election was over, and the people had their first real chance of judging his government. Copperhill had given his best during the campaign, pointing to the many reforms and improvements his government had achieved. And it had worked – the people had given him their support. It was a special feeling for sure. During the race, he had seen moments were it looked like Genevieve would give him a run for his money.\n\nSinking into his chair, he thought about this hypothetical for a moment. Seeing her face before his inner eye made him uncomfortable. Yes, he had advocated for democracy for the majority of his life, but it sure wasn't always easy to handle. Governing the Empire was a challenge in on itself, but doing so while every minor decision was questioned by the press and the opposition was another level entirely. How many of his words had been twisted? This was the less lovely part about democracy. And yet, it had to be this way... Without a press, without opposition, there was no democracy to be made...\n\nEnough of that, Copperhill thought. He got up from his chair and made his way onto Barnaby's office. His formal appointment was a formality, but he would get a nice chat with the "young reformer" out of it. He had known the prince-turned-regent since Barnaby had been a little cub. So many things had happened since. And Barnaby had grown, not just as a character, but politically. For how long had Copperhill considered himself his mentor? But nowadays their roles felt all but reversed. With a calm voice, the regent would explain to him the matters of grand Imperial politics, giving insights from every source imaginable. If he didn't know better, he would envy Barnaby. But Copperhill had grown too old to be envious."
+
+Option A: "And life goes on, steady as always."
+
+
+========================================
+  PATH 12
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.16 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "A New Prime Minister"
+Description: "It had been an odd few days. The feeling was still unreal, she thought, sitting in the Imperial palace, in this office that Copperhill had occupied for so long. What now? The old dog had taken his defeat with grace, even had shown her around in the office and the connected rooms. His voice had clung a bit pressed, but she could hardly blame him for that. It had been a hard campaigning season for sure, for him not less than for her.\n\nBut here she was. In the end, the people had trusted her more than him. And to be fair, it did seem like Copperhill could promise little more than he had already done. The people elected change, and now it was time to bring that change to them. She would need to sort out her government first, however... Her socialist party was still a weird bundle of many ideologies and cliques. What was she to do with Rosey Softfur? She could really hardly pass her up when distributing the ministerial posts, but that dog was seriously hard to work with. How could she both be so radical left and yet be an ardent monarchist? These diamond dogs from Bronzehill really were a special breed.\n\nAnd speaking of that, she would need to make her way to Barnaby's office, to officially get appointed. How much had happened since he had approached her first, about the offer to lead a social reformist movement? She still couldn't quite decide if his offer had been genuine or not, but so far he hadn't walked back on anything. After the election, there had been this little rest of doubt in her, if he would maybe deny her the office under some shady justification. But he had kept his word, for reasons she could only speculate about. Has it just been public pressure? The fear of the inevitable backlash? Or had he been fully sincere from the start?\n\nFrom now on, she would speak often with Barnaby, even more often than before. She would need to speak with him about her policy plans, or at least he would expect that. How much influence would he try to take? And how much influence was she willing to give him?"
+
+Option A: "Out with the old, in with the new."
+
+
+========================================
+  PATH 13
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.19 [triggered by bronzehill_barnaby.8]
+--------------------------------------------------------------------------------
+Title: "A Proposal From The Radicals"
+Description: ""It would need to be a fast operation. Announce the vote in parliament, push it through and have loyal police guards in place to isolate the palace. Only Barnaby could really stop us. The conservatives would protest the vote, no doubt, but Copperhill is an old dog. Without the regent behind his back, he cannot carry on. Many among the conservatives are republican as well. They would just replace him."\n\nTheodor Rädelsgreif, leader of the Workers Party of Free Griffonia, was sitting with Genevieve Guildedwing in a little café on the outskirts of Griffenheim. It had not been entirely clear for her why he had insisted to meet her here, but it was quite clear to her now. While he tried to coat his plans in some legal framing, it was still not less than a coup, a coup to remove the monarchy and turn the Empire into a republic.\n\nAnd he had a point. The Imperial regent was always present. He read through every plan of her and gave his comment, not always to her liking. He had held the free election he had promised, but it was likewise clear that with only one word from him the whole charade could be ended and the Empire return to absolute rule. More so, how free could a government be called under these circumstances? And once Grover would be crowned, who would guarantee that the Emperor did not exactly do that and return to tyranny of his forefathers?\n\nThings would of course be much more complicated than the radical Theodor imagined. To have any legitimacy, and thus any chance of success, the vote in parliament would require broad support. To change the constitution, a two-thirds majority was required – while Theodor may have thought that a simple vote would be just accepted as the "will of the people", more sway was needed. Luckily, some conservatives were indeed republicans at heart.\n\nThe two griffons continued to make some plans for another hour. In the end, they came up with a plan. She would bring this up in a leader board of the socialist party, to have the party whip in place. The agrarians would be convinced easily enough. The last step would be to approach selected conservatives and liberals."
+
+Option A: "True freedom needs a republic."
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.20 [triggered by bronzehill_barnaby.19]
+--------------------------------------------------------------------------------
+Title: "Dark Clouds Gather"
+Description: "Softfur panted a little bit as she arrived in Barnaby's office. The meeting of the Socialist Party's leadership had not even ended an hour ago, and she had run all the way to the Imperial palace. But what she had heard was enough to make this effort – Genevieve Guildedwing, the Prime Minister, wanted to declare a republic!\n\nThe Imperial regent granted her an audience, even without arranging it first. While their relationship was not exactly easy, he had a level of trust in her. "Welcome, Rosey. What grave matter brings you to me with such haste?"\n\n"Genevieve! I could not believe my ears – apparently, the radicals have approached her with a proposition to declare a republic. During the party leadership, she was sparse on details, whether that was due to my presence or not I have no clue. But I can only thank the stars that I even went there, as I only decided that this morning. I guess that threw her plans into disarray." Softfur told him about the planned vote.\n\n"How fun to hear the word 'radicals' from your muzzle." Barnaby chuckled. "But what you're saying is indeed of great importance. Maybe it was naïve of me to trust her... We will need to find a solution, and that soon. This vote must not happen." He straightened his back, and looked her into the eyes. "Thank you for this information. I will be open with you, Genevieve's plans never would have succeeded, for that I hold too many strings of power in my paws. She neither could control the army nor the bureaucracy. But what her plans could have accomplished is to destroy our new found democracy, because without prior notice, I would have needed to rely on the army to solve the ensuing crisis. Now, we still have time, and this gives us options. I need you to speak with select party board members from the Socialist party. Genevieve needs to be removed from office. I will secure smooth sailing on the palace side of things, but I would prefer to at least keep up the appearance for the processes within the Socialist Party."\n\nSoftfur nodded slowly. Barnaby took a sheet of paper and wrote down some names. She took the paper from his paw and slowly left his office."
+
+Option A: "Will we get out of this unharmed?"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_barnaby.21 [triggered by bronzehill_barnaby.20]
+--------------------------------------------------------------------------------
+Title: "A Coup Prevented"
+Description: "Reality is often much more mundane than what one would expect. The citizens of the Empire did not notice the attempted coup, not even in Griffenheim. The newspapers brought headlines about Genevieve Guildedwing's removal as head of the Socialist Party and her resignation as Prime Minister. Official statements were left vague, only citing "internal party disagreements". Two days later, the Free Worker's Party of Griffonia announced their withdrawal from the coalition, however, continued support for the ruling coalition was guaranteed by agreements with former opposition parties, most notably the Agrarian Alliance. Two more days later, new headlines announced that Georgina Frederika Schüler was elected new head of the Socialist Party, and subsequently appointed Prime Minister by the Imperial regent.\n\nFar from the public eye, three people had sat in Barnaby's office, Rosey Softfur, Genevieve Guildedwing and the Imperial regent himself. He looked at the former Prime Minister and said: "It's a pity that it had to end like this. I believed in you. But I guess, some convictions don't really change, now do they? Whether you like to hear it or not, this little episode is over, and no damage was done. While what you did was clearly treason – or attempted treason – I don't wish to bring this matter before the courts. Just promise me to refrain from any political action in the future. See it as... early retirement."\n\nGuildedwing looked back at him with pure hatred in her eyes. Barnaby, as if per chance, put his paw on a stack of papers. She followed his movement and squinted, but then slowly nodded. She had lost, utterly, and she knew it. Like in slow motion, she stood up and left his office.\n\nAnd so the two diamond dogs were left alone in the room. Softfur finally broke the silence and sighed. "Well, this was an interesting episode for sure. Do you remember the old days, back in Bronzekreuz, when we met without the knowledge of your father? I cannot help but feel reminded of this." She paused for a moment, to linger in thoughts. "Tell me about Grover. How is he doing? Does he accept your vision for the Empire?""
+
+Option A: "Democracy is saved."
+  - remove_ideas = BRZ_radicals_in_coalition
+  - set_country_flag = BRZ_schuler_replaced_guildedwing
+

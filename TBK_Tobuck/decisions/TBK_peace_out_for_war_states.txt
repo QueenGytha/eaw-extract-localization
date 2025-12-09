@@ -1,0 +1,23 @@
+================================================================================
+DECISION: TBK_peace_out_for_war_states
+================================================================================
+Name: "Sue For Peace In Warzena"
+Description: "We have done enough in Warzena. The time has come to sue for peace for the good of the nation and our new subjects; to welcome them with open hooves, into [TBK.GetNameDef] with the appropriate courtesy in a new era of peace."
+
+Cost: 50 political power
+
+Triggered Events:
+  - tobuck_diplo.1
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_diplo.1
+--------------------------------------------------------------------------------
+Title: "An Offer Of Peace"
+Description: "To observers it was unthinkable that this upstart nation, a successor state to a miniscule sham republic, could possibly have driven [Root.GetNameDef] out of Warzena. Unfortunately, it seems that the universe has a particular knack for making the impossible mind-bogglingly plausible.\n\nJust today the administration received a humiliating and blunt offer from the leadership within [TBK.GetNameDef], signed off by [TBK.GetLeader]. It reads as follows:\n\n'To all those it may concern within the administration,\n\nWith the Warzena now in the right hooves, [TBK.GetNameDef] has achieved its strategic and ideological objectives. Further conflict between our nations and peoples will needlessly create further destruction for both parties, exasperating existing issues and tensions.\n\nTo that end, our administration has seen it fit to propose an offer for peace. The offer is simple; recognise [TBK.GetNameDef] as the rightful owner and protector of the Warzenan territories and immediately forfeit all attempts to reclaim them. Should this proposal be accepted, fighting will immediately cease.'\n\nThough not spelled out, the alternative of total war was clear."
+
+Option A: "Warzena is lost, agree to a peace"
+
+Option B: "We will never abandon our allies!"
+  - add_stability = -0.1
+  - add_war_support = -0.1
+

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: TRD_bow_to_the_empire
+================================================================================
+Name: "The Fate of Skyfall"
+Description: "With the Chancellor and syndicalist yoke both thrown off, the faithful boreasiste have taken the city. Skyfall is in a sad state- the temples have been weakened in the tyrant Chancellor's bid for power, and the people of Skyfall are downtrodden and without morals. It is up to our new government to restore Skyfall to virtuous glory- but first, we must decide whether to go it alone, or return to the empire."
+
+Prerequisites: None (root focus)
+Cost: 6 days
+
+Effects:
+  - triggers: tradefed.86
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.86
+--------------------------------------------------------------------------------
+Title: "The Fate of Skyfall"
+Description: "The fires of revolution have cleared, and our virtuous cause has emerged triumphant. With the will of Boreas behind us and now full control of Skyfall, we have begun to deal with the last major pockets of Syndicalist and Loyalist resistance to our cause, mostly having fled to the countryside. 
+
+With the noble Desramaux now prepared to lead our nation to a bright future, and Skyfall successfully liberated from the treasonous Chancellor and the syndicalists alike, we must decide the fate of our new nation. While in some circles imperialist fervor is high, there is talk that the old guard in Griffenheim have disrespected the faith for too long. With our new position in control of Skyfall, we are at a unique crossroads, either to return to servitude under the empire abandoned during the revolution, or to forge our own path in righteous zeal, and to serve Boreas. Nevertheless, our path much be chosen promptly- if we wait too long, our followers are apt to grow anxious..."
+
+Option A: "We live to serve the Empire!"
+  - add_stability = 0.10
+  - add_war_support = 0.05
+  - triggers: tradefed.87
+
+Option B: "From Skyfall we shall save the Empire!"
+  - add_stability = 0.10
+  - add_war_support = 0.05
+  - set_country_flag = TRD_borean_archonate
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.87 [triggered by tradefed.86]
+--------------------------------------------------------------------------------
+Title: "The Return of Skyfall"
+Description: "Following the revolution, Skyfall's new boreasiste government has taken control, quickly solidifying their power. With the archon as regent of the empire, the decision was almost unanimous to rejoin the empire as a vassal of the recovering state. Envoys from Skyfall have already arrived to pay homage and assure their loyalty, wishing to help in the restoration of our mighty empire."
+
+Option A: "Welcome back, brothers!"
+  - add_political_power = 100
+  - add_stability = 0.10

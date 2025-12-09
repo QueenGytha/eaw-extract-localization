@@ -1,0 +1,71 @@
+================================================================================
+FOCUS: HLQ_trial_for_katerinburg
+================================================================================
+Name: "The von Katerinburg Trial"
+Description: "Wingfried is on trial for multiple major offenses against ponykind, and violating the peace of the land. We have him right where we want him, now we just need to decide what to do with him, exactly..."
+
+Prerequisites: HLQ_dealing_with_the_black_cloaks
+Cost: 6 days
+
+Effects:
+  - triggers: hellquill.9
+  - triggers: hellquill.225
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.9
+--------------------------------------------------------------------------------
+Title: "The Von Katerinburg Trial"
+Description: "The Court had gathered to decide the fate of Wingfried von Katerinburg, leader of the Black Cloaks. Despite the court being packed, there was no sight of many of his supporters. Finally, the Katerinian was called by the judge. He looked twitchy and nervous. When he finally spoke, it was with a consumed anger.
+
+"Hellquillians! I stand here today exposed to lies and slander simply because I dared object to our so-called Grandmaster's grab of power! I know nothing of those whose actions the court tries to pin on me. Anyone who has met me knows that I am incapable of such things. My only crime is that of loving Hellquill and wishing the best on my fellow Griffons! All I ever did in my life was aimed at achieving peace for us, the Hellquillians.
+The only thing that I realised, unlike those who claim to lead us, is that we must fight our enemies, not invite them for dinner. Have you forgotten the past, I ask you!? Is our very nation of Hellquill not built on the very principle of standing against ponykind? Is this not the truth? If ponies are our friend and equals, then why have they willingly attacked and raided our people many times in history? Would you call those things "equals", Your Honour? Would you really? I have tried to warn you all of the danger but you seem to be deaf to reason!
+
+He paused for a moment to collect himself.
+
+I am Wingfried of the house of Von Katerinburg. As such, I am accustomed to being unjustly treated! But despite this, I hope this court can have the slightest modicum of respect and acknowledge that I am a griffon of princely blood. I am not to be treated like a common peasant and I demand to be let go!""
+
+Option A: "Imprison him."
+  - add_political_power = -25
+  - triggers: hellquill.121
+
+Option B: "Exile him."
+  - add_political_power = -50
+  - add_stability = 0.02
+  - triggers: hellquill.107
+
+Option C: "Send him to the gallows."
+  - add_political_power = -125
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.121 [triggered by hellquill.9]
+--------------------------------------------------------------------------------
+Title: "Prison Wars"
+Description: "Reports have come from the prison in Beakstadt where Wingfried von Katerinburg was incarcerated. He has been wounded and put in isolation cell for his own safety.
+
+The prison was hosting many Pony inmates as well as several Black Cloaks who were arrested in recent weeks. Apparently, Wingfried attempted to set up a prison gang of sorts. He seemed successful at first. However, when he tried to make a show of force against the Ponies of the prison, he was abandoned in the heat of the moment by some of his supporters and by Sturmgreife inmates. Having already provoked the Ponies and now severely outnumbered, his show of force turned into him being on the receiving end of a trampling."
+
+Option A: "Let's hope he doesn't get a hoofprint scar from it."
+  - add_political_power = 1
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.107 [triggered by hellquill.121]
+--------------------------------------------------------------------------------
+Title: "An Arrest in Pridea"
+Description: "News has arrived from Pridea regarding the whereabouts of Wingfried von Katerinburg.
+
+Following his exile, he made his way to Aquileia by boat, possibly to try and promote his radical ideals in the troubled region. However, upon disembarking in Pridea and walking the streets, he caused a fight to erupt on the docks and was arrested by the local police. According to the reports, he picked a fight with Pony dockers after insulting them, only to find himself beaten up by the said dockers and their Griffon colleagues. Upon arriving to the local police station, he was interrogated by the local commissioner who, as chance would have it, was a Pony himself. Von Katerinburg went on to antagonize the commissioner, mistaking him for a common police officer, demanding to speak to his commanding officer and insulting him in the process. Apparently, he wasn't aware that Aquileia is home to a large Pony minority and that relations between Ponies and Griffons are not an issue down there.
+
+He has since been prosecuted for disturbance of the peace, hate speech and contempt of law enforcement and sent to prison."
+
+Option A: "He really can't help himself, can he?"
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.225
+--------------------------------------------------------------------------------
+Title: "Sturm Zigaretten Bankruptcy"
+Description: "Today, the Sturm Zigaretten company has filed for bankruptcy, bringing a final blow to civilian allies of the Sturmgreife. Few were surprised at the announcement. The SZ cigarettes were known to be a poor product and without the constant bullying and pressure from the members of the Sturmgreife, many stores were quick to ditch them in favor of more popular brands.
+
+Beyond the value of the product itself, the fall of many members and shareholders of the company had caused chaos in the organization of the company. The disappearance of Edler von Wingenberg who had pushed the product was the final blow to the company."
+
+Option A: "The farce is over."

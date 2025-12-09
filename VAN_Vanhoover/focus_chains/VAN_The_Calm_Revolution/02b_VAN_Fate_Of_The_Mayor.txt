@@ -1,0 +1,65 @@
+================================================================================
+FOCUS: VAN_Fate_Of_The_Mayor
+================================================================================
+Name: "Fate Of The Mayor"
+Description: "Goldwin, the mayor of Vanhoover, stands in the way of Vanhoover's freedom. A fast march upon city hall by Admiral Hoover and those loyal to him should send a message to all who oppose progress!"
+
+Prerequisites: VAN_The_Calm_Revolution
+Cost: 1 days
+
+Effects:
+  - triggers: vanhoover.1
+
+--------------------------------------------------------------------------------
+EVENT: vanhoover.1
+--------------------------------------------------------------------------------
+Title: "Fate of the Mayor"
+Description: "Dust Hoover entered through the Vanhoover city hall main doors, his loyal marines in tow. Now was the time for a revolution. Equestria was torn asunder, Baltimare had seceded from the nation of ponies, Stalliongrad had taken land that they believed to be theirs, and now it was Vanhoover's turn.
+
+"Mayor Goldwin!" the admiral boomed as his pointstallions booted open the door, two taking up positions at the entrance, and waiting as guards. "Vanhoover is breaking free from Equestria, will you join us in the revolution for the workers?"
+
+"Are you mad, Admiral Hoover?" the mare responded with her brows furrowed, eyes flicking from marine to admiral, and back again.
+
+"That's a shame, Mayor, as the revolutionary leader of Vanhoover, I have no choice but to...""
+
+Option A: ""...execute you as a traitor to the revolution.""
+  - triggers: vanhoover.2
+
+Option B: ""...place you under house arrest.""
+  - triggers: vanhoover.3
+
+Option C: ""...humiliate you.""
+  - triggers: vanhoover.4
+
+--------------------------------------------------------------------------------
+EVENT: vanhoover.2 [triggered by vanhoover.1]
+--------------------------------------------------------------------------------
+Title: "Fate of the Mayor - An Execution"
+Description: "The proletariat of Vanhoover surrounded a hastily constructed stage, 6 ponies in a line with rifles ready up on top. All who were gathered knew why they were here, and that was to watch the final moments of former Mayor Goldwin, the Mayor of Vanhoover prior to independence from Equestria being seized by Dust Hoover. Six ponies, five blanks, when the clock strikes the hour they would fire.
+
+Goldwin couldn't say she had a bad life, she'd served her city faithfully and true, they were just misguided is all, right? With time, Celestia and Equestria would bring the ponies back around to the ways of friendship, and harmony, and they'd punish the admiral and his ponies for their crimes.
+
+\"Rifles, ready!\" barked Dust Hoover, the traitor to his navy. The clocktower ticked closer, and closer, all to when Dust and his cronies would take hold in Vanhoover."
+
+Option A: "6 ponies, 5 blanks, 1 death."
+  - add_political_power = 100
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: vanhoover.3 [triggered by vanhoover.2]
+--------------------------------------------------------------------------------
+Title: "Fate of the Mayor - An Arrest"
+Description: ""For failing to assist the legal revolution and secession of the Vanhoover Commune from the grasps of Equestria and the bourgeoisie in control, you're being placed under house arrest. A personal guard will be assigned to you, to ensure that you do not attempt to escape your confinement," Admiral Hoover read off a prepared paper in a dull monotone, eyes flicking up to stare into the - now former - Mayor's own, before motioning to two of his marines, and having her removed from the building. This was his office now, and he'd make full use of it."
+
+Option A: "Admiral Dust Hoover, revolutionary."
+  - add_political_power = 50
+  - add_stability = -0.02
+
+--------------------------------------------------------------------------------
+EVENT: vanhoover.4 [triggered by vanhoover.3]
+--------------------------------------------------------------------------------
+Title: "Fate of the Mayor - A Humiliation"
+Description: ""You will be permitted to stay within Vanhoover, enjoying all privileges as a resident, with one exception," the admiral paused, before readying a pair of clippers. "You will never have a mane or a coat, to forever mark you as the outcast that went against the desires of the worker.""
+
+Option A: "Bzzzzzz. Clip clip clip."
+  - add_stability = 0.05

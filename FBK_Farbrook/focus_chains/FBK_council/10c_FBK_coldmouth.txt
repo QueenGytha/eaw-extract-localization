@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: FBK_coldmouth
+================================================================================
+Name: "The Coldmouth Corridor"
+Description: "It is undeniable that all hillponies should be under one nation - but there are hill ponies living in Coldmouth, under Firtree! This is an outrage - we must be prepared to use every measure up to and including war to right this wrong."
+
+Prerequisites: (FBK_stormtroopers OR FBK_imperial_equipment OR FBK_coop)
+Cost: 8 days
+
+Effects:
+  - triggers: FBK.16
+
+--------------------------------------------------------------------------------
+EVENT: FBK.16
+--------------------------------------------------------------------------------
+Title: "Farbrook Demands Coldmouth Corridor"
+Description: "Hermane Gering's rhetoric has been getting more and more inflammatory as of late. He has been speaking for months about how the land from Coldmouth to the sea is, and always has been, hill pony land, and that all hill ponies should be in one nation. Now, an ultimatum has been delivered to us - cede this territory to Farbrook's regime or face open war."
+
+Option A: "We have no choice. Surrender the land."
+  - triggers: FBK.17
+
+Option B: "Over my dead body!"
+  - triggers: FBK.18
+
+--------------------------------------------------------------------------------
+EVENT: FBK.17 [triggered by FBK.16]
+--------------------------------------------------------------------------------
+Title: "Firtree Folds"
+Description: "Intimidated by our great might, Firtree has willingly ceded the Coldmouth Corridor."
+
+Option A: "As it should be."
+
+--------------------------------------------------------------------------------
+EVENT: FBK.18 [triggered by FBK.17]
+--------------------------------------------------------------------------------
+Title: "Firtree Defiant"
+Description: "Foolishly, the ponies of Firtree have refused our generous offer to unite all hillponies under one nation."
+
+Option A: "Do they think the Federation will protect them? Hah!"
+  - create_wargoal

@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: FAT_integrate_federation
+================================================================================
+Name: "Integrate the Federation"
+Description: "The Federation has existed as a result of pseudo independence and autonomy for a long time. It is now time to establish them fully as an autonomous region of the republic."
+
+Prerequisites: (FAT_the_west OR FAT_integrate_aquilea)
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: griffonRepublic.54
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.54
+--------------------------------------------------------------------------------
+Title: "The Bell Tolls For Us"
+Description: "After [FAT.GetName] had defeated the Griffonian Empire, and now they are demanding for every state in Griffonia to join their republic. If we would do that, we would have to say goodbye to any of our independence, but otherwise... we might be risking war with The Republic, and that could be very dangerous, or very bloody."
+
+Option A: "We have no choice to agree."
+  - triggers: griffonRepublic.55
+
+Option B: "We won't give our independence away to some silly republican pretenders."
+  - triggers: griffonRepublic.56
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.55 [triggered by griffonRepublic.54]
+--------------------------------------------------------------------------------
+Title: "Pretender State Agrees on Integration"
+Description: "One of the many pretender-states that was born out of the ineptness of the old Empire has agreed to join us as a Republican member state, we give them right to limited autonomy, and having their own elected leaders, but they are our allies and stand together with us when it comes to our shared foreign policy, economic, and military goals. "
+
+Option A: "Very good! That's one less potential tyrannical dictatorship..."
+  - add_ideas = FAT_decentralized_republic_puppet
+  - add_ideas = FAT_decentralized_republic_puppet_no_TfV
+  - Grants Idea: "Griffonian Republic Member State"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.56 [triggered by griffonRepublic.55]
+--------------------------------------------------------------------------------
+Title: "Pretender State Refuses Integration"
+Description: "One of the pretender-states that has stood with us refuses to bend their knees to us. If we wish to keep our reputation as a major country, and strong player in the region, we shouldn't let that go unpunished. "
+
+Option A: "They will rue the day they abandoned the Republican dream!"
+  - create_wargoal

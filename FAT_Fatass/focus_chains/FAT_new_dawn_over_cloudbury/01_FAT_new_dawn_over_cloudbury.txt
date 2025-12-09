@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: FAT_new_dawn_over_cloudbury
+================================================================================
+Name: "Consolidating USRF Rule"
+Description: "The forces of the Socialist Republic of Skynavia have taken over the Griffonian Republic. They have liberated our people and freed our peasants and proletariat. We must consolidate our new regime and build a greater Cloudbury, claw-in-claw with the Skynavians."
+
+Prerequisites: None (root focus)
+Cost: 7 days
+
+Effects:
+  - add_political_power = 150
+  - add_ideas = FAT_skynavian_integration_idea
+  - Grants Idea: "The Troubles Of Integration"
+  - triggers: griffonRepublic.230
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.230
+--------------------------------------------------------------------------------
+Title: "A Provisional Leader For Cloudbury?"
+Description: "Our loyal ally in the revolutionary struggle, the Socialist Republic of Cloudbury, has sent a diplomatic envoy asking us to support the claim of one of the two candidates for provisional leader of the Socialist Republic of Cloudbury.
+
+The first candidate, a communalist, is Rikard Astler, who supports a civilian economy and reconciliation with the Republican resistance in Cloudbury, who still support the misguided ideology of Kemerskai. Astler's policies include the development of civilian factories and infrastructure, along with meetings with Republican resistance officials to solve the problems of poor army and civilian integration with the Cloudburian population.
+
+The next candidate, an internationalist, is Moe Sparrowsbane, the general who masterminded the pro-Skynavian revolt against the Republic and supported socialist resistance efforts against Kemerskai's rule. As chairgriffon, he would surely institute policies of militarization and crackdowns on the Republican resistance. Believing the Republicans to be reactionaries after their abolishment of the constitution and distance from their socialist allies, Sparrowsbane is not afraid to get his claws dirty with the Republicans.
+
+Sparrowsbane and Astler have different policies, but both are committed to the Skynavian cause and socialism, and both are a safe choice for our influence in the region."
+
+Option A: "Go with Astler, the communalist."
+  - triggers: griffonRepublic.231
+
+Option B: "Go with Sparrowsbane, the internationalist."
+  - triggers: griffonRepublic.232
+
+Option C: "Choosing provisional leaders for another country? Sounds imperialist to me..."
+  - triggers: griffonRepublic.233
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.231 [triggered by griffonRepublic.230]
+--------------------------------------------------------------------------------
+Title: "Skynavia Chooses Astler"
+Description: "Our envoy has returned from our loyal ally and liberator, Skynavia. He brings an official document from the chairgriffon of the Skynavian Council that states that Rikard Astler is to become the provisional chairgriffon of the Socialist Republic of Cloudbury, instead of internationalist Moe Sparrowsbane, who they view as a power-hungry general with no regard for the stability of the people and state.
+
+Rikard Astler is a more democratic socialist, perhaps even more liberal than those in Skynavia, believing that some capitalists and reactionaries can be reformed, which will make him perfect for dealing with the Republican resistance."
+
+Option A: "Sounds like a good choice to me!"
+  - set_country_flag = FAT_astler_chosen
+
+Option B: "We won't let some power-hungry foreign council decide the wishes of the proletariat!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = FAT_appoint_whoever
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.232 [triggered by griffonRepublic.231]
+--------------------------------------------------------------------------------
+Title: "Skynavia Chooses Sparrowsbane"
+Description: "Our envoy has returned from our loyal ally and liberator, Skynavia. He brings an official document from the chairgriffon of the Skynavian Council that states that Moe Sparrowsbane is to become the provisional chairgriffon of the Socialist Republic of Cloudbury, instead of communalist Rikard Astler, who they view as a capitalist with too many sympathies for the Republican resistance and social-democratic economic models.
+
+Moe Sparrowsbane is a candidate who is driven and dedicated to socialist values. He has no problem with collectivizing industry and farms and establishing industrial democracy for all workers, and especially he has no problem with purging the vile Republican resistance."
+
+Option A: "Sounds like a good choice to me!"
+  - set_country_flag = FAT_sparrowsbane_chosen
+
+Option B: "We won't let some power-hungry foreign council decide the wishes of the proletariat!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = FAT_appoint_whoever
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.233 [triggered by griffonRepublic.232]
+--------------------------------------------------------------------------------
+Title: "Skynavia Allows Us To Choose Our Own Leader"
+Description: "Our envoy has returned from our loyal ally and liberator, Skynavia, but he does not bring an official document designating a successor. Instead, he claims that the Skynavian Council told him to allow the Cloudburian Councils to choose their own leader, and that the Council believed intervening in a foreign country's politics was imperialist. Although, they did invade us, so...
+
+Elections will be held in the next 35 days, and workers councils from all over Cloudbury will be invited to debate and send delegates to the capital. Our first socialist elections are about to begin!"
+
+Option A: "Wait, really?!"
+  - set_country_flag = FAT_appoint_whoever

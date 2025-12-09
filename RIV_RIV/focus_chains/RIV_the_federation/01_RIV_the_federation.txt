@@ -1,0 +1,340 @@
+================================================================================
+FOCUS: RIV_the_federation
+================================================================================
+Name: "The River Federation"
+Description: "After years of gradual integration, the River Union now finds itself ready to take the last step towards Federalisation. By officially declaring the River Government sovereign over the Riverlands, the member states of the Coalition will cease to exist as separate entities on the world stage. A dream for many, the River Federation will rise in their place as a global superpower."
+
+Prerequisites: RIV_river_government AND RIV_river_army
+Cost: 20 days
+
+Effects:
+  - add_ideas = modern_society
+  - add_ideas = proper_science_base
+  - set_country_flag = river_federation_founder
+  - set_country_flag = proper_science_base_unlocked
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+  - Grants Idea: "Developed Science Base"
+    Description: "This nation is part of the global community of intellectuals and scholars. As such, the latest inventions are quick to spread here. Some of them might even originate from the country's prestigious modern universities. The scientific method is proficiently used by local researchers to construct an objective view of the magical world around us."
+  - triggers: riverfed.25
+  - triggers: riverfednews.0
+  - triggers: riverfednews.1
+  - triggers: riverfednews.2
+  - triggers: riverfednews.3
+  - triggers: riverfednews.4
+  - triggers: riverfednews.5
+  - triggers: riverfednews.6
+  - triggers: riverfednews.7
+  - triggers: riverfednews.8
+  - triggers: riverfednews.9
+  - triggers: riverfednews.10
+  - triggers: riverfednews.11
+  - triggers: riverfednews.12
+  - triggers: riverfednews.13
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.25
+--------------------------------------------------------------------------------
+Title: "The River Federation"
+Description: "[From.GetName] has done much to bring the River Union to the place it is today. Many of its institutions are located in [From.Capital.GetName] and it is unsurprising that they are the ones who have been pushing for the River Federation. Informally, surprisingly little would change as most affairs are handled by the Union anyway. Formally, however, we'd renounce our right to leave the Union and give the Federation the prime authority of government and say over our army. If we agree to the Federation, it will be the Federal Government which decides what things our government can do, instead of us controlling the Union Government. Of course, banding together like this will make us a formidable power, and surely no one could ever threaten us again.
+
+Many question, however, if our original dream hasn't turned into a nightmare. Are we not on the verge of losing what made us [Root.GetAdjective] in the first place? We have to make a decision that will decide the future of our children and maybe the future of Griffonia as a whole."
+
+Option A: "We will join the Federation!"
+  - annex_country
+  - triggers: riverfed.26
+
+Option B: "This is a step too far, but we shall stay in the Union."
+  - triggers: riverfed.27
+
+Option C: "[From.GetName] is trying to take us over, we must leave!"
+  - triggers: riverfed.28
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.26 [triggered by riverfed.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Joins the Federation"
+Description: "[From.GetName] has decided to join the Federation! Their country will be integrated into the federation, ensuring a peaceful and stable future."
+
+Option A: "Forward Together!"
+  - set_country_flag = RIV_annexed_
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.27 [triggered by riverfed.26]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Doesn't Want Full Membership"
+Description: "[From.GetName] has decided that they do not want to take part in the Federation. However, they are happy with staying in the Union on the terms we decided on equally, as long as they can keep their independence. This is a setback, but our institutions will still be able to control a lot of their decisions and we will still be able to protect them, and we will effectively be able to direct them around on the stage."
+
+Option A: "We can work with this."
+  - set_country_flag = RIV_fed_puppet
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.28 [triggered by riverfed.27]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Leaves the Union!"
+Description: "[From.GetName] has announced that they are activating the secession protocol made into the original treaty of Coltstream. They will be negotiating their way out of the Union, reverting back to normal relations. They will surely be missed, but it appears that we have no choice but to let our friends go for now."
+
+Option A: "Is there nothing we can do?"
+  - add_political_power = -75
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.0
+--------------------------------------------------------------------------------
+Title: "River Republic forms the River Federation"
+Description: "[This.GetNewspaperHeader]Today in the center of Rijekograd, the heart of the Riverlands, a momentous event took place. For once, every single representative was present at the Sabor as the vote to form the River Federation took place and passed successfully. River Swirl held an emotional speech afterwards, smiling wide and her eyes filled with tears, saying that they had achieved what Equestria had but without the help of god-like alicorns: United all kinds of different nations and races under one banner without resorting to conquest or oppression. They had all thrown their prejudices aside and worked together to create a society of harmony, democracy and friendship. She thanked all the representatives and said without them this miraculous feat would not have been possible, then burst into tears of joy and went down from the podium to embrace the jubilant representatives."
+
+Option A: "Friendship truly is magic!"
+
+Option B: "We shall sing an ode to joy!
+Joy, beautiful magic sparkles..."
+
+Option C: "Absolutely disgusting."
+
+Option D: "All ponykind united under Harmony!"
+
+Option E: "If only our race could be united like that..."
+
+Option F: "Peace in the east, it seems."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.1
+--------------------------------------------------------------------------------
+Title: "River Republic forms the United River Communes"
+Description: "[This.GetNewspaperHeader]Today in the center of Rijekograd, the heart of the Riverlands, a momentous event took place. Despite the Sabor being half empty as HSR representatives abstained in protest, the vote to form the United River Communes took place and passed successfully. Nova Whirl held an emotional speech afterwards, smiling wide and her eyes filled with tears, saying that her life-long dream had become a reality: All kinds of different nations and races united under socialism without any conquest or oppression. They had all thrown their prejudices aside and worked together to create a utopia of socialism, democracy and solidarity. She thanked all the representatives and said without them this miraculous feat would not have been possible, then burst into tears of joy and went down from the podium to embrace the jubilant representatives."
+
+Option A: "Come greet the dawn and stand beside us!"
+
+Option B: "Let no one build walls to divide us!"
+
+Option C: "Simply abhorrent."
+
+Option D: "Let us hope they do not help Stalliongrad..."
+
+Option E: "Socialism continues to spread in our continent."
+
+Option F: "A red sun rises in the east..."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.2
+--------------------------------------------------------------------------------
+Title: "Lake City Leads the River Federation!"
+Description: "[This.GetNewspaperHeader]Today diplomats in East Griffonia officially agreed to the process of federalising the River Union. The movement was championed by [LCT.GetLeader] of Lake City and many Riverlands states are falling in behind their example with Jezeragrad becoming the new Federal Capital, a move that has drawn both scepticism and celebration as the city was once the capital of a Riverlands united by Lakeish conquest.
+
+In a speech, [LCT.GetLeader] promised that this was a dawn of a new era of peace an prosperity for the RIverlands and that it was a federation for all and not just the elite of Lake City. But critics continue to claim that this is just another Lakeish scheme to reclaim their old empire."
+
+Option A: "By Blessed Sword! We have reclaimed his glory!"
+
+Option B: "Once again, Lake City rules the east."
+
+Option C: "They collapsed before, they will do so again."
+
+Option D: "We must congratulate them. Send a fruit basket."
+
+Option E: "They're still just ponies."
+
+Option F: "History repeats itself, it seems."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.3
+--------------------------------------------------------------------------------
+Title: "Nimbusia leads the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. Nimbusia was always wary of losing their sovereignty to the overarching River government, but the new reformist government decided to step over their shadow to protect all riverponies. Their investments in river-wide institutions has seen them taking a leading role in bringing the River Coalition together. With the River Federation now safe under Nimbusia's wing, Metakeros is determined to make sure that the griffons will never be a threat to ponykind again. With Nimbusia's military as the tip of the spear, the River Federation will be a formidable fighting force, indeed."
+
+Option A: "We will protect the Riverlands."
+
+Option B: "I feel safer already."
+
+Option C: "Are they coming for us?"
+
+Option D: "It could have been worse."
+
+Option E: "Worrying..."
+
+Option F: "Another bunch of maps obsolete."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.4
+--------------------------------------------------------------------------------
+Title: "Wittenland forms the River Federation!"
+Description: "[This.GetNewspaperHeader]Flanked by diplomats, officials, heads of state and her faithful bodyguard Honoria, Queen White Star today signed the new super-state of the River Federation into official existence.
+Queen White Star's savvy mix of realpolitik and progressive reform saw Wittenland ascend from eccentric backwater to a dominant position in the River Federation. After internally reforming Wittenland's archaic system of serfdom, she led a charm offensive of diplomats, fine wine, and magitek development specialists, staffing the River Union with skilled magical bureaucrats and ambitious Wittenland nobles (who unhappily learnt the true meaning of meritocracy).
+Her ascension is expected to bring increasing investment in magitech research and investment, with little changes in wider foreign policy."
+
+Option A: "The political game never ends."
+
+Option B: "Wittenland has improved a lot."
+
+Option C: "A united Riverlands? Dark days indeed."
+
+Option D: "A democratic monarchy? Sounds familiar."
+
+Option E: "A united Riverlands? Crisis or opportunity?"
+
+Option F: "Griffonia is forever changed."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.5
+--------------------------------------------------------------------------------
+Title: "Wittenland forms the River Federation!"
+Description: "[This.GetNewspaperHeader]Flanked by diplomats, officials, dignitaries and heads of state, Comrade and President Voliare today signed the new super-state of the River Federation into official existence.
+Voliare, a humble sailor and unlikely Communist revolutionary who toppled the ancient aristocracy of Wittenland, surprised all by guiding Wittenland to become a leading voice of the River Union. His humility and focus on the fundamentals of equality and education, along with continued advocacy for the rights of weaker, poorer nations, won Wittenland wide, if often grudging respect.
+With Communism the official ideology of the River Federation, economic turmoil and ideological aggression is feared, but many hope Volaire's demonstrated decency and pragmatism will help him sheer the ship of state safely."
+
+Option A: "Equality, education, emancipation. Simple ideas that make a great nation."
+
+Option B: "A communist River Federation? Unbelievable."
+
+Option C: "A united Riverlands? Dark days indeed."
+
+Option D: "This is Stalliongrad all over again..."
+
+Option E: "A united Riverlands? Crisis or opportunity?"
+
+Option F: "Griffonia is forever changed. "
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.6
+--------------------------------------------------------------------------------
+Title: "Wittenland forms the River Federation!"
+Description: "[This.GetNewspaperHeader]Flanked by diplomats, officials, dignitaries and heads of state, [WIT.GetLeader] signed the new super-state of the River Federation into official existence.
+Few expected Wittenland, a once conservative and decadent monarchy, to become the leading state of the democratic Federation, but it happened nonetheless. Despite Wittenland being dominated by unicorns, [WIT.GetLeader] has assured member states that the Federation will safeguard the rights of all races.
+Only time will tell what course Wittenland's leadership will take after this momentous occasion."
+
+Option A: "United we are strong!"
+
+Option B: "Nevertheless, we should watch our borders."
+
+Option C: "A united Riverlands? Dark days indeed."
+
+Option D: "It's like if Canterlot was the capital of Equestria. Oh wait..."
+
+Option E: "A united Riverlands? Crisis or opportunity?"
+
+Option F: "Griffonia is forever changed."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.7
+--------------------------------------------------------------------------------
+Title: "The Dogs unite the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. The Diamond Dogs have always been isolationist, but the threat of the griffons forced the dogs to come out of their caves and join the protective River Coalition. Even though King Rover Diamondshield was not on board with much of the idealism of other coalition members, he did bring the might and riches of his country to bear. It were these resources that became a crucial force in bringing the River Coalition together under the sceptre of King Diamondshield. With the River Federation in his paw, many speculate that the King under Mountain is planning to settle any grudges his family still has with the griffons. With the industrial might of Diamond Mountain powering the Federation, it would be wise not to anger the Diamond King."
+
+Option A: "Riches bought us their loyalty."
+
+Option B: "How did we let him in charge?"
+
+Option C: "A dog rules over the ponies?"
+
+Option D: "What an absolute brute."
+
+Option E: "Did we ever anger him?"
+
+Option F: "Unexpected."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.8
+--------------------------------------------------------------------------------
+Title: "The Dogs protect the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. The Diamond Dogs have always been isolationist, but the threat of the griffons forced the dogs to come out of their caves and join the protective River Coalition. With Princess Molly taking now effectively ruling the country, the dogs have shifted more and more towards harmony. Molly's genuine enthusiasm has made her popular far beyond the underground cities of her homeland. The dogs have shown that they are a major power both diplomatically and industrially and their dedication has borne fruit, as they now lead the Riverlands. Although Princess Molly has no real territorial ambitions, she wants to protect harmony both north and south of the federation, if necessary by force."
+
+Option A: "Harmony will prevail!"
+
+Option B: "What a good girl."
+
+Option C: "Nothing to worry about."
+
+Option D: "The magic of friendship at work!"
+
+Option E: "Better her than her father."
+
+Option F: "Another bunch of maps obsolete."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.9
+--------------------------------------------------------------------------------
+Title: "Pònaidhean forms the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. Pònaidhean was always considered backwards and of little importance in the wider Riverlands, but has managed to put itself in the limelight. The ponies of the lounghouse have shown themselves to be masters at juggling the interests of different nations to find their own advantage and now they have managed to be made leader of the River Federation.. Although the Taoiseach of Pònaidhean has expressed how great the honour is for her, she has insisted that all the different customs and peoples of the federation would be respected and listened to. It remains to be seen what the Pònaidheans will do with the power and trust given to them."
+
+Option A: "Spirits preserve us."
+
+Option B: "They seem genuine."
+
+Option C: "Oh. Okay."
+
+Option D: "What a wonderful development."
+
+Option E: "Alright then."
+
+Option F: "Another bunch of maps obsolete."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.10
+--------------------------------------------------------------------------------
+Title: "Hillponies form the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. Though not initially part of the River Coalition, the hillponies eventually joined the alliance and, through masterful political manoeuvring, have become the leading force behind the federalization and unification of the Riverlands. While being seen as outsiders, the hillponies were also not seen as any kind of threat and thus were able to eventually gain the trust of their new allies. Their lack of historical conflicts with the members of the alliance made them quite effective as neutral arbitrators of disputes. As such, the Riverlands now entrust the hillponies to lead them to a brighter future."
+
+Option A: "They doubt us no more."
+
+Option B: "Who could've seen this coming?"
+
+Option C: "...Those backwards savages did it?"
+
+Option D: "Friends can come from unexpected places."
+
+Option E: "What are "hillponies"?"
+
+Option F: "...Who? What? How?"
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.11
+--------------------------------------------------------------------------------
+Title: ""
+Description: "[This.GetNewspaperHeader]"
+
+Option A: ""
+
+Option B: ""
+
+Option C: ""
+
+Option D: ""
+
+Option E: ""
+
+Option F: ""
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.12
+--------------------------------------------------------------------------------
+Title: "Bakara forms the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. What came to many as surprise is that Bakara managed to be crowned leader of the Federation: A country well known for its naval industry and heritage. However in recent years the naval nation has shifted focus inland in developing the Riverlands. This has given them a leading role in bringing the Riverlands together. In a recent speech, [BAK.GetLeader] announced the River Federation would be embarking on a great project to build the biggest boat the world has ever seen. With Bakara at the lead, the River Federation is expected to have one of the biggest and greatest navies in the world. "
+
+Option A: "Our boats will bring prosperity."
+
+Option B: "We love their boats."
+
+Option C: "Boats don't sound too bad."
+
+Option D: "The magic of boats has brought friendship together."
+
+Option E: "Where can we get them boats."
+
+Option F: "Most Unexpected."
+
+--------------------------------------------------------------------------------
+EVENT: riverfednews.13
+--------------------------------------------------------------------------------
+Title: "Deponya forms the River Federation!"
+Description: "[This.GetNewspaperHeader]A new power has risen in Griffonia, as the previously divided Riverlands have undergone a peaceful transition into a federation. What came to many as surprise is that Deponya managed to be crowned leader of the Federation: A country notorious for its backwards and traditional ways. However, through clever diplomacy, the promise of neutrality and the respect of all cultures and traditions, King Grimhoof managed to secure the position for his Country. In his first speech as leader of the new nation, the King announced that the River Federation will be a place for all creatures to live their lives free of fear of outside threats, and he warned the world that they should not view their neutrality as a sign of weakness, as the River Federation will not be slaves to anyone and would fight till the death if it must!"
+
+Option A: "For me, for them, for the River Federation!"
+
+Option B: "Never would have dreamed that."
+
+Option C: "Another rival monarchy it seems."
+
+Option D: "Hopefully he continues to show wisdom."
+
+Option E: "The Pony Empire has arrived"
+
+Option F: "Good for them."

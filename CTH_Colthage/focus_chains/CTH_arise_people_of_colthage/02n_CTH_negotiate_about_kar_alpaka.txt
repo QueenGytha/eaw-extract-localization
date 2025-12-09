@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: CTH_negotiate_about_kar_alpaka
+================================================================================
+Name: "Negotiate For Kar-Alpaka"
+Description: "Llambet unlawfully took control of the Kar-Alpaka region in the aftermath of the Storm King's invasion because they wanted access to the sea. If we agree to provide them what they want, perhaps they will give our lands back. And if not... Well, we do have a big stick."
+
+Prerequisites: CTH_the_popular_army
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.148
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.148
+--------------------------------------------------------------------------------
+Title: "A Proposal From Colthage"
+Description: "Although we currently control Kar-Alpaka, it was once a part of Colthage before being seized in the chaotic aftermath of the Storm King's invasion. Wishing to recover the region while at the same time preserving peace, [FROM.GetLeader] has proposed a treaty to [Root.GetLeader]. The treaty would see [Root.GetName] cede Kar-Alpaka back to Colthage. In return, we will be provided passage through Colthaginian territory and reduced tariffs on Colthaginian trade goods. In addition, they promise guaranteed rights for the region's sizable Alpaca minority.
+
+This proposal essentially gives everything we would want, but is it really worth giving the land back, and can we trust the Colthaginians to keep their word? Although they desire peace, they also appear to be prepared for war. It is likely that refusing their offer will lead to some form of armed conflict with Colthage. A dangerous prospect, especially considering the fact that they seem to have recovered from the destruction wrought by the Storm King. Given all these considerations, how should we respond?"
+
+Option A: "It is a most reasonable proposal."
+  - triggers: colthage_other.149
+
+Option B: "Kar-Alpaka belongs to us!"
+  - triggers: colthage_other.150
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.149 [triggered by colthage_other.148]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts Proposal"
+Description: "Wonderful news—[FROM.GetLeader] and the [FROM.GetAdjective] government, graciously deciding to accept our proposal, have ordered their soldiers and administrators to vacate the territory of Kar-Alpaka, allowing us to retake it freely. In return, we will provide [FROM.GetNameDef] access rights through our territory and reduced trade tariffs. Additionally, we have pledged to guarantee rights for the Alpaca minority in the area. Fortunately, things are proceeding smoothly, as officials begin the process of assimilating the lost territory and reestablishing Colthaginian rule."
+
+Option A: "A diplomatic coup!"
+  - add_ideas = CTC_treaty_with_LMB
+  - Grants Idea: "The Kar-Alpaka Treaty"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.150 [triggered by colthage_other.149]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects Proposal"
+Description: "Our envoys return bearing unfortunate news: despite our best attempts to be reasonable, the [FROM.GetAdjective] government wasted no time deciding to rebuff our generous proposal for the return of Kar-Alpaka. Refusing to negotiate at all, they obstinately remain set on occupying this stolen land. Since diplomacy has failed us, we have no choice but to reclaim the territory by... other means."
+
+Option A: "We tried being civil."
+  - set_country_flag = CTH_kar_alpaka_borderwar_unlocked
+  - set_country_flag = CTH_kar_alpaka_borderwar_unlocked

@@ -1,0 +1,38 @@
+================================================================================
+EVENT CHAIN: solarempire.12
+
+TRIGGERED BY:
+  [DECISION] EQS_bring_back_puppets "Approach Former Subjects"
+           from: EQS_decisions.txt
+  [DECISION] EQS_bring_back_puppet "Demand [From.GetName] Returns to the Fold"
+           from: EQS_decisions.txt
+  [DECISION] FROM FROM
+           from: EQS_decisions.txt
+
+Events in chain: solarempire.12, solarempire.28
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.12
+--------------------------------------------------------------------------------
+Title: "Solar Influence"
+Description: "With the Civil War ending, [SOL.GetLeader] has requested of us to allow [SOL.GetAdjective] advisors back to [Root.GetName], essentially reverting us to the state before the war."
+
+Option A: "Well, that's how it was before..."
+  - triggers: solarempire.28
+
+Option B: "This is our chance to break free!"
+  - create_wargoal
+  - triggers: solarempire.28
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.28 [triggered by solarempire.12]
+--------------------------------------------------------------------------------
+Title: [solarempire.28.t - not found]
+Description (variant 1): "[From.GetName] has wisely chosen to rejoin [Root.GetName], letting our advisors into their government."
+Description (variant 2): "[From.GetName], the fools, refused to rejoin us in their rightful place as our subjects!"
+
+Option A: "Perfect."
+
+Option B: "If that's what they wish..."
+  - create_wargoal

@@ -1,0 +1,50 @@
+================================================================================
+DECISION: HIP_comintern_associate_status
+================================================================================
+Name: "Offer Associate Membership to the Revintern"
+
+Cost: 25 political power
+
+Triggered Events:
+  - hippocommie.57
+  - hippocommie.58
+  - hippocommie.59
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.57
+--------------------------------------------------------------------------------
+Title: "Hippogriffs offer Associate Status in the Revintern"
+Description: "The nation of [HIP.GetName] has formed a "Revolutionary Internationale", or Revintern for short, designed to help organize and synchronize the efforts of comrades around the globe. We have been extended associate membership, which would offer us research cooperation as well as a promise to never attack each other."
+
+Option A: "Of course!"
+  - triggers: hippocommie.58
+
+Option B: "[HIP.GetLeader] is not our comrade."
+  - triggers: hippocommie.59
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.58 [triggered by hippocommie.57]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetName] Agrees to Associate Status"
+Description: "To our delight, [FROM.GetName] has agreed to become an associate in the Revintern! This will surely benefit the aim of global communism and help us move towards an upper-stage communist society together."
+
+Option A: "To internationalism!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.59 [triggered by hippocommie.57]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetName] Declines to Associate Status"
+Description: "It seems our supposed comrades in [FROM.GetName] fear our intentions and do not wish to share their research. Or it could be they seek to conquer us someday. Whatever the case, we will find no ally here."
+
+Option A: "Unfortunate."
+

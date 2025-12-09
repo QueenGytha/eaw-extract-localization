@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LSP_join_NLR
+================================================================================
+Name: "Join the Night"
+Description: "Las Pegasus has invested quite a bit in its relationship with the Lunarites, and their victory means a better world for the bustling city-state. We'll help finish this war and then reap the profit afterward!"
+
+Prerequisites: LSP_guns_for_NLR
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.103
+
+--------------------------------------------------------------------------------
+EVENT: lsp.103
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Seeks Protection"
+Description: "It seems the city of Las Pegasus has been taken over by one of her more infamous citizens. Rockfeller, an oil tycoon has taken over the city, leading the city like he would his business. Of course, the small city cannot hope to stand up to the larger forces in this world, so the shrewd businesspony is offering us a proposal. Our protection, for his help.\n\nIt would be unorthodox for our mighty nation to associate with such a small state, but Las Pegasus is a very strategic point, which could serve us well intact."
+
+Option A: "They can join us."
+  - triggers: lsp.104
+
+Option B: "We have no need for Rockfeller."
+  - triggers: lsp.105
+
+--------------------------------------------------------------------------------
+EVENT: lsp.104 [triggered by lsp.103]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus and the [From.GetFactionName]"
+Description: "We have received news that [From.GetNameDef] has accepted our offer to join their faction. It is an interesting arrangement for sure, but Rockfeller reckons this arrangement will bring prosperity to Las Pegasus."
+
+Option A: "Business cannot be done alone."
+
+--------------------------------------------------------------------------------
+EVENT: lsp.105 [triggered by lsp.104]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus and the [From.GetFactionName]"
+Description: "Unfortunately, [From.GetName] has refused an alliance. We will have to fight our wars alone. Of course an alliance was always a longshot, but the actual rejection means we might have to face some of the most powerful armies in Equus on our own."
+
+Option A: "Uh oh."

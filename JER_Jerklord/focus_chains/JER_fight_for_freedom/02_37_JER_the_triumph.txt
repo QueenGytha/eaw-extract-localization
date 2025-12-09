@@ -1,0 +1,110 @@
+================================================================================
+FOCUS: JER_the_triumph
+================================================================================
+Name: "The Second Republic"
+Description: "Victory at last! Once more, the monarchists of Aquileia lie in shambles, chased from the country or placed six feet deep in its soil. The Second Revolution has won, and in brilliant fashion, and now it is time to formally establish the democracy we have long waited for. The Second Republic rises!"
+
+Prerequisites: JER_stoke_the_fires AND JER_convince_the_officers
+Cost: 7 days
+
+Effects:
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - triggers: aquileia.109
+  - triggers: aquileia.133
+  - triggers: aquileia.113
+  - triggers: aquileia_assembly.2
+  - triggers: aquileia_assembly.3
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.109
+--------------------------------------------------------------------------------
+Title: "A Split In The Party"
+Description: "With the liberty afforded to us through our new Republic comes the unfortunate disagreements over how the nation should be run. With the new election coming for the Second Republic, it seemed all but certain that Théodore Vérany would lead the harmonists in the FJA to victory. Instead, after several days of shockingly bitter and caustic debates, Théodore has decided to leave the FJA entirely, along with many of his supporters. No longer content to let his ideas for the Second Republic be beaten into compromise by the FJA, Théodore has established his own party, which will run in opposition to the FJA in the coming elections. The Parti National d'Aquilée will focus first and foremost on balancing the nation's budget, repaying all the debts the Republic incurred in the fighting, and stabilizing the economy to leave it strong enough to withstand the influence of monarchists beyond our borders. After his departure, the FJA is now struggling to find a griffon to unite them and guide them toward victory at the ballot box. It seems their inevitable victory is no longer so inevitable."
+
+Option A: "Merde!"
+  - triggers: aquileia.110
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.110 [triggered by aquileia.109]
+--------------------------------------------------------------------------------
+Title: "The Champion Of The People"
+Description: "As the various Revolutionary Clubs gear up to send their candidates off to champion their platforms in the upcoming election, the socialist PAT party has nominated Grand Cru to represent them before all of Aquileia. Cru's nomination was expected, as not only is he a more moderate, and thus more palatable, candidate to come from the communists, he is also a hero of the Revolution, having sheltered many revolutionaries during the furious fighting for the capital, providing food and water for families displaced by the war from stockpiles set aside before the revolution, and organizing the downfall of organized monarchist resistance in the capital and the surrounding countryside. Now, with Election Day drawing ever nearer, Grand Cru has promised to continue the work he performed during the Revolution, by expanding his party and bringing regional representation to all the far-flung corners of Aquileia. He even seeks to continue providing homes for families displaced by the war, a move sure to see him attain easy gains at the ballot box. Grand Cru presents an excellent look for the socialists, and is sure to draw the votes of countless griffons throughout Aquileia. But will he lead the PAT along more moderate and sensible paths, or is he merely a face to let the more radical griffons inside his party take control of the nation?"
+
+Option A: "Hopefully they can keep all the loonies on the sideline..."
+  - triggers: aquileia.111
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.111 [triggered by aquileia.110]
+--------------------------------------------------------------------------------
+Title: "The Rose Of Vinovia"
+Description: "While the glorious Second Revolution had the unfortunate side effect of bringing desolation, destruction, and ruination to large swaths of the Kingdom, the former Duchy of Vinovia was spared the worst of the carnage by a well known revolutionary by the name of Cécile Gaudreau. As chaos quickly engulfed the nation and the duchy, Cécile returned to her homeland of Vinovia from exile and took command of the revolutionary cells operating there, urging for the valiant soldiers of the Republic to only fight those that still openly supported the monarchy. Her messages of harmony amongst even enemies had a remarkable affect in the fighting, and Vinovia saw some of the least partisan bloodshed and extrajudicial killing in the entire Republic. Now Cécile, whom the revolutionaries of Vinovia call their rose, has come to Aquila to champion the peaceful reconstruction of the nation. In the power vacuum left by Vérany's departure, she has become the obvious successor as leader of the FJA, having clashed with Vérany on the same issues that caused the party split in their long history. Cécile intends to breathe new life into the party by championing it's founding tenets of the harmony and social democracy. She seeks to foster cooperation between the different parties in Aquileia, not competition, and is committed to restructuring Aquileia's tax code and bringing the nation into the modern era with electrification for the countryside and modernized labor laws. But can such grand and peaceful plans sway the fervent supporters of the Revolution outside of Vinovia? Only time will tell."
+
+Option A: "Gaudreau shall lead Aquileia to prosperity."
+  - triggers: aquileia.112
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.112 [triggered by aquileia.111]
+--------------------------------------------------------------------------------
+Title: "The Maréchal"
+Description: "A last surprising entrant has put his name before the griffons of Aquileia in a bid of becoming their president. Léonard Rodier of the MPA, the Ultranationalists who claimed to have supported the monarchy in the years between the First and Second Revolutions, has stepped forward to champion the platform of his party. Centering around nationalism and Aquileian unity, the Ultranationalist Maréchal has unified griffons far and wide who fear the influence of the nations surrounding our great Republic and are looking for a strong leader to keep them safe. He champions the promotion of Aquileian culture and the expansion of our urban centers, as well as getting the former nobility to fall in line and provide some of their wealth to the Republic through generous pardons. Though the loyalties of the MPA throughout the revolutions are certainly suspect, it is quite clear that they are too large of a force with too much influence to simply label as traitors and be done with it. Perhaps we shall see just where the Ultranationalists' loyalties lie, and if they can truly court the votes of the loyal Republicans who brought us this grand victory."
+
+Option A: "Wait, weren't they Monarchists?"
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.133
+--------------------------------------------------------------------------------
+Title: "A Great Quill Ceases To Write"
+Description: "Jules Fauxvelles has returned to Aquileia today. Many republicans fondly remember him as a daring adventurer who wrote extensively about his dreams of revolution and his struggle in the name of the republican cause. Despite the failure of the first revolutionary era, he kept his commitment to the republican cause, following Kemerskai into Cloudbury and from there to the cold Skynavia where he wrote extensively about the hopes of communism.
+
+Now, the motherland of Fauxvelles welcomes him back, draped in the splendour of the successful second revolution. Sadly, he has declined many invitations to join other of our great thinkers in Aquila. Instead, he has left to his home near Vinovia.
+
+Some journalists and friends travelled to the old Fauxvelles farm and asked about him. He answered that he was ending his literary works, saying that "All that should be written by my claw has been. I dare not venture beyond." The cryptic answer was followed by the announcement he would now focus on painting, to show the rural marvels of his homeland."
+
+Option A: "A shame, but the art has its reasons that reason ignores."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.113
+--------------------------------------------------------------------------------
+Title: "The Aquileian Election"
+Description: "Once again, our Republic has toppled the monarchies of Aquileia, and once again, it is time to choose our new president. With the Revolution more secure than ever before, and the monarchists all but utterly defeated, it is time for Aquileia to come together as one nation and elect our leader. Griffons throughout the Republic are flocking to the ballot boxes, and in a joyous celebration of the Republican spirit, the polls are expected to be all but overwhelmed. Today is a monumentous day in Aquileian history, and though the four different factions all have their own ideas on how to strengthen the nation and move forward, only one can win.
+
+As the polls close that night and the official tallies are flown by wing to the capital, the griffons of Aquileia wake up the following morning and turn on their radios to hear that..."
+
+Option A: "The PAT wins the election!"
+
+Option B: "The FJA takes the ballot box!"
+
+Option C: "The MPA manages to win by a narrow margin!"
+
+Option D: "The PNdA manages to win the election!"
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_assembly.2
+--------------------------------------------------------------------------------
+Title: "The Little Fledgling Dispute"
+Description: "A strange controversy has erupted regarding the figure of Banneriot. The well-liked fledgling, symbol of the revolution, has been enshrined in various places in Aquileia. The ministry of culture sought to use this and launched a contest to design an official design for Banneriot.
+
+Two drawings made the final cut but the jury remains decidedly split over it. The first image is in direct line of the well-known Banneriot as an angry fledgling, yelling for freedom. However, he has been drawn with a very wild attitude and in a way that some feel a bit out of place now that the revolution seeks to transition into normalcy. The second one is drawn in a much different manner. That Banneriot has been made to look much more proud, triumphant and somewhat older. He carries his flag not as a rebel but as a proud defender of his homeland. It has been criticized as at odds with the idea of a righteous anger but he has his supporters as a more mature incarnation of the Republic. They have been nicknamed "Wild Banneriot" and "Proud Banneriot".
+
+The "Proud or Wild" debate has spilled over to the general public. While both incarnations have their supporters in all factions, the wild Banneriot has found a stronger support amongst the Travailleurs and the Mouvement Patriote d' Aquileia while the proud Banneriot is being championed by the Front des Jeunes Aquileia and Parti National d' Aquilée."
+
+Option A: "I prefer the former."
+
+Option B: "I prefer the latter."
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_assembly.3
+--------------------------------------------------------------------------------
+Title: "Lost In Translation"
+Description: "Today, a controversy has rocked the Assemblée Nationale and the session had to be suspended. Foreign journalists were puzzled as Victor Allard, the Travailleurs firebrand, was yelled at for calling the second republic... The second republic. Many correspondents simply poked fun at the controversy. Conservative and communist leaning reporters had a field day ridiculing the event as either a proof of republican incompetence or as an incomprehensible attack on the Travailleurs.
+
+Ice Cream Scoop, the Manehattan Herald correspondent, was the first to make sense of the situation for outside observers. Having attended the session and speaking perfect Aquileian, having been raised in Pridea, she explained in her piece that the controversy was real and not a simple joke. The Aquileian language has two words for second: "Deuxième" and "seconde." While the latter has been used by all politicians to describe the current Republic, Allard used the former. The controversy sparked from a subtle nuance. To say "Seconde République" means that there have been only two republics and it carries the idea that there won't be anymore. "Deuxième" doesn't have any of that meaning and simply states that something is second in a series. Effectively, Allard implied that the current republic had an expiration date, symbolically attacking the legitimacy of the current regime."
+
+Option A: "Maybe we should fund more language lessons..."
+  - add_political_power = 20

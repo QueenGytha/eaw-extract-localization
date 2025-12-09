@@ -1,0 +1,83 @@
+================================================================================
+EVENT CHAIN: MAN_ELF.72
+
+TRIGGERED BY:
+  [DECISION] MAN_the_main_menu "Manehattan State of Affairs"
+           from: MAN&ELF_decisions.txt
+  [DECISION] MAN_decision_secure_the_everfree "Patrol the Everfree"
+           from: MAN&ELF_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: MAN&ELF_decisions.txt
+
+Events in chain: MAN_ELF.72, MAN_ELF_new.720, MAN_ELF.73, MAN_ELF.74, MAN_ELF.99812
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.72
+--------------------------------------------------------------------------------
+Title: "Changeling Dispatches - Patrolling the Everfree"
+Description: "Beyond the outskirts of Ponyville lies the Everfree Forest. Densely packed with ancient, gnarled trees hundreds of years old, in many places the undergrowth is nigh-impenetrable, leaving travellers only with the few paths through the forest that somehow manage to stay clear of foliage. The deeper one plunges into its depths, the more otherworldly the forest seems as civilisation recedes; the sun fails to pierce the opaque canopies, the treeroots on the forest floor grow so contorted it is hard not to trip, and the flora becomes so exotic and wild to be undomesticable even through earth pony magic. The shadows become thick and foreboding, and the pervading gloom makes it hard to see past a few meters. One can easily imagine getting lost in the murk, doomed to wander the forest until the end of time.
+No wonder, then, that Zecora's Everfree Resistance had managed to survive as long as it did within. Not so long ago, their bloody and short-lived insurrection had surged to encompass the surrounding towns, threatening Canterlot before being forced back into the forest from whence they came. But the Everfree Resistance seemed to have an unnatural affinity with the woods of their namesake, and the Changeling divisions bled ten times as heavily clearing the forest as they did its surrounds.
+But with the brute force of sheer firepower, they had managed. They burnt the trees until there were none left for the ponies to hide behind. Artillery barrages cut swathes through the undergrowth. And they had deployed so many tons of defoliant that even the Everfree began to sag under the poisonous onslaught. As the forest burned, Zecora's insurrection withered away until there was nothing left.
+At least, this was the official narrative. But patrols through the forest still went missing from time to time, and already the Everfree was recovering rapidly from the damage wrought by the Changeling invasion. To be sent to this particular frontier was tantamount to a penal assignment, and everypony knew it."
+
+Option A: "Ocellus in the Forest..."
+  - triggers: MAN_ELF_new.720
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.720 [triggered by MAN_ELF.72]
+--------------------------------------------------------------------------------
+Title: "The Unseen Enemy"
+Description: "This did not explain why Ocellus, a fully-fledged corps commander qualified to lead entire divisions into battle, was now trekking through the mud, leading a column of Changelings through the Everfree. It was supposed to raise morale, Lilac had said. Her aunt's apologetic demeanor suggested otherwise, implying, with a thinly-veiled rage, that higher powers in Vesalipolis had a hoof in her newest assignment.
+Was she merely a pawn in Lilac's power plays, then? Perhaps her assignment to such a dangerous posting was designed to punish her aunt for some esoteric transgression against the elites in Vesalipolis.
+For now, it didn't matter. The front of the column has paused at some unseen obstacle. Ocellus glimpses shadowy figures flitting from tree to tree, and the murky depths of the forest begin to shift with the movements of creatures unknown. Behind her, there is an unfolding of blades as her troops affix bayonets. Ocellus pauses, and tries to gauge the nature of their soon-to-be assailants."
+
+Option A: "They only seem to be a pack of timberwolves."
+  - triggers: MAN_ELF.73
+
+Option B: "By the Hatcher, it's the Everfree Resistance!"
+  - triggers: MAN_ELF.74
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.73 [triggered by MAN_ELF.73]
+--------------------------------------------------------------------------------
+Title: "The Timberwolf Attack"
+Description: "From all around the column, timberwolves burst out from the undergrowth, all snarling teeth and swiping claws. There are at least two dozen of them, and the largest of the pack would easily outweigh a Changeling panzer. Ocellus wonders how the Everfree Resistance managed to keep them at bay.
+But fierce as they are, the timberwolves are no match for the heavy machine-guns the column deploy, and in an instant those at the forefront are torn apart by unrelenting volleys of gunfire, shredded into clouds of wood splinters and bad vibes. Ocellus directs her column's fire onto the charging timberwolves with unwavering precision, until the creatures are all dead or routed."
+
+Option A: "That wasn't so bad."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.74 [triggered by MAN_ELF.74]
+--------------------------------------------------------------------------------
+Title: "The Everfree Strikes Back"
+Description: "From the undergrowth erupts a hailstorm of withering gunfire. Caught out in the clearing, the column reels under the murderous volleys of fire, before finally rallying to Ocellus. But by then half their number are already dead or wounded, and the remnants of the column are beset on all sides by the Everfree Resistance, of which Ocellus can only make out faint blurs as the partisans flit from tree to tree.
+She picks out a partisan gunner on a treetop, half-hidden by a curtain of vines, and shoots. Past her smoking pistol she makes out the corpse of her unlucky target, falling to the ground. But there are too many of them, and the forest is the ponies' domain. They make a brave last stand at the base of a great oak tree, and their final remnants are at last cut down where they stand by unseen pony snipers.
+Ocellus, somehow, evades the pony partisans who are butchering her soldiers, and flees into the depths of the Everfree."
+
+Option A: "War is Tartarus."
+  - add_political_power = -50
+  - add_manpower = -40
+  - triggers: MAN_ELF.99812
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.99812 [triggered by MAN_ELF.74]
+--------------------------------------------------------------------------------
+Title: "Ocellus in the Forest"
+Description: "Ocellus, panting and exhausted, sat on top of a jagged outcropping. Below, the timberwolf whined. But it had stopped pacing, stopped trying to attack. They were both too worn out for that.
+She had joined a routine patrol through a safe sector of the Everfree Forest. It was supposed to be just a publicity bit, showing the troops that their leaders understood the view from below. But the partisans of the Everfree Resistance had hit hard them in the woods, and after bullets had sliced through her wings she had tumbled down into this ravine. And then the timberwolves came.
+This one had been unlucky. When she'd killed one of its companions with a few well placed shots, the rest had fallen back, and this lone creature had lost its footing. Now it was hungry, and its presence was keeping her trapped here more surely than her broken wings.
+She tried scaring it, and then ignoring it, and lastly, out of a kind of lonely grace, she offered the creature some of her rations.
+When the reinforcements finally found her two days later, that wolf was already hers."
+
+Option A: "A mere stroke of luck, or something more?"

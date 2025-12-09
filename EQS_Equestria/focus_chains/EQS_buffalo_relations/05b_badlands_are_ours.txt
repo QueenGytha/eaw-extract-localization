@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: badlands_are_ours
+================================================================================
+Name: "Take Back the Badlands"
+Description: "Initial talks have yielded little progress, the dragons are renowned for their stubborn, almost insolent approach to anything they deem to be beneath their notice. Should other options fail, they'll learn that ponies have grown out of the prey role. For now, let us continue in the spirit of friendship and harmony."
+
+Prerequisites: dragon_question
+Cost: 4 days
+
+Effects:
+  - triggers: dragon.2
+
+--------------------------------------------------------------------------------
+EVENT: dragon.2
+--------------------------------------------------------------------------------
+Title: "Equestria Demands the Badlands Again"
+Description: ""
+
+Option A: ""
+  - add_political_power = 50
+  - triggers: equestria.20
+
+Option B: [dragon.2.b]
+  - add_political_power = -50
+  - add_war_support = 0.05
+  - triggers: equestria.21
+
+--------------------------------------------------------------------------------
+EVENT: equestria.20 [triggered by dragon.2]
+--------------------------------------------------------------------------------
+Title: "Dragons Accept on Second Attempt"
+Description: "It seems that sending Spike to deal with this issue wasn't the wrong idea. After a few days of thorough negotiations, he has returned from Dragon Lands with news of success. We don't know how he managed to persuade the Dragon Lord, however, we were right to pick him for this task. Whatever his method of persuasion, he has managed to bring some very convincing arguments to the table. With this issue over, peace can return to the Southeast and maybe this can be a new beginning for us and dragons."
+
+Option A: "Excellent work, Spike."
+
+--------------------------------------------------------------------------------
+EVENT: equestria.21 [triggered by equestria.20]
+--------------------------------------------------------------------------------
+Title: "Dragons Want War?"
+Description: "It seems the dragons felt insulted by our demand to cede Badlands. We have received a message by dragonfire saying that they will never cede Badlands peacefully. Almost immediately after, we received more reports of dragons strafing fields and villages in the Southeast. Of course, we were aware of their often so violent, uncouth and warlike minds, however, we didn't think they would go this far. To risk war over such an issue is simply unreasonable and in fact controversial by traditional morals. Perhaps ponies and dragons are too different after all to coexist peacefully. Yet if they want to do it this way, we will have to put an end to their raids by the only thing they seem to understand."
+
+Option A: "Peace, through war."
+  - create_wargoal

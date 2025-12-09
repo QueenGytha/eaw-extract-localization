@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: ZAR_mayor_of_tobuck
+================================================================================
+Name: "Mayor Of Tobuck"
+Description: "He is a snake, but nocreature can deny that Vasile cel Tradat has been an indispensable asset as we restore our hold over Tobuck. His talents are great, and we can think of no more able candidate for the position of Mayor of Tobuck. We'll just have to make sure to keep an eye on him."
+
+Prerequisites: ZAR_reestablishing_dominance AND ZAR_lessons_from_tobuck
+Cost: 5 days
+
+Effects:
+  - triggers: zarantia.213
+  - triggers: zarantia.2041
+  - triggers: zarantia.204
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.213
+--------------------------------------------------------------------------------
+Title: "The Exile's Hope"
+Description: ""What do you reckon that your mother's state will look like in the end?" Vasile asked Umalez after he was finished giving his report. "I hope you will have patience with my question, but your mother's great work centers on elevating the Imazeeb people. She's doing great things, and she'll go down in history. But where does that leave Tobuck? This city is not Imazeeb. What is their place in this new world? A subject people?"
+
+"Amsisi," Umalez answered him. "Our people have never been one, not really. The fact that she accomplishes as much as she's able to is because she's bartered and dealed with them for years. To most of us, there's no greater difference between a Tobuckian and an Ataghan than between an Ataghan and an Uzzal. In fact most of my tribe would be more comfortable around Tobuckians than the Uzzal."
+
+"I understand, but I worry all the same. To the Tobuckians, you are united. You all are still one people. A varied such to be true, but Imazeeb is still Imazeeb. They don't like to say it though, but in their more vulnerable moments...?" he made a grimace. "It as been on my mind for a long time, take my advice as you see fit, but if one side says 'you're part of us' and the other says 'we are our own group', then you have a recipe for great tensions."
+
+"And what would you suggest?" Umalez had figured him out; how he started by laying out the facts in support of his idea before suggesting it.
+
+"I would establish a mayorship over Tobuck, one with wide-reaching authority to make them feel like they're truly part of Zarantia. When one of those at Mekiouzza's side is one of them, and always will be, then they see that they're more than just subjects."
+
+"And who would you suggest for this title?" Umalez asked, eyes twinkling mischievously. "Come now Vasile, you've got a suggestion lined up. Say it..." Vasile shook his head, refusing to say it, but Umalez could tell precisely who he was thinking of."
+
+Option A: "And yet... would he really be a bad candidate?"
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.2041
+--------------------------------------------------------------------------------
+Title: "The Worst Possible News"
+Description (variant 1): "The shots rang out through the palace, one right after the other, and Umalez startled as she heard it from just down the hallway. What was worse, it came from where her mother had been! Breaking into a sprint, she ran towards it only to find the door to her mother's study wide open and a body of a pony she didn't recognize on the floor right inside. Further inside stood Vasile, a gun in his trembling claw aimed at the figure.
+
+"P-princess," he stuttered, and while Umalez normally would have corrected him on the use of the title, but the sight of the second body inside the room, next to him, made her heart stop. Her mother lay in a pool of her own blood. The wall behind where she had stood covered by blood splatter. Guards came storming into the room, Vasile being disarmed others rushed to Mekiouzza's side.
+
+She was dead, having died instantly when the assassin's bullet hit her, and Umalez could only sit limply by her side, staring down at her mother. She was in a daze, as if she didn't know what to do or say. Someone was screaming, howling like mad, and Umalez, still utterly detached, wished they'd stop."
+Description (variant 2): [ZAR_regency_desc - not found]
+
+Option A: "It took a good while to realize that it was she who screamed."
+  - add_ideas = ZAR_imazeeb_discontent_1
+  - set_country_flag = ZAR_vasile_coup_fired
+  - retire_country_leader
+  - Grants Idea: "Overwhelming Discontent"
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.204
+--------------------------------------------------------------------------------
+Title: "A Useful Griffon's Due"
+Description: ""You've really been most useful, Vasile cel Tradat," Mekiouzza told the bowing griffon that had come into her office. "Indispensable, even, one might say," She pushed herself up to stand, supporting herself on a cane. "Walk with me, and tell me what your angle is."
+
+"As I mentioned to your daughter, madam, I am a griffon with few ways out," Vasile responded deferentially, falling in line with her as she stepped out into the hallway. "And besides, I've grown fond of Tobuck." His smile was not reciprocated. "Ahem, but yes. I merely wish to make the best of my situation, and the Zarantian state building project is an impressive one. Might I ask where we're going?"
+
+"Where you won't bleed on the rugs," Mekiouzza told him before raising the cane, one made out of iron, and bringing it down on his neck in one heavy strike. Vasile crumbled to the floor, only a choked gasp escaping from his lungs as Mekiouzza pulled back the cane. "I know your schemes, rat. My daughter vouched for you, spared your life and gave you an honoured post, and you repaid her gift by trying to turn Tobuck against me." Vasile could only make weak sounds as he tried to crawl away, only for Mekiouzza to raise the cane and bring it down on him again. This time he screamed. 
+
+"You could have become the mayor of Tobuck, spent your twilight years surrounded by luxuries and comforts and had statues of you when you died!" Mekiouzza spat, eyes glowing with rage. "Remember this as I beat your body into a corpse and feed you to the vultures, rat!" With that, she raised her cane and let it fall again, and again, and again. Her age and exhaustion was long forgotten, rage giving her strength enough that when she was finally pulled away, Vasile cel Tradat was long since dead."
+
+Option A: "Dump him in the harbour, and clean up the blood."
+  - add_ideas = ZAR_umalez_idea
+  - clr_country_flag = ZAR_disabled_Umalez_advisor
+  - triggers: zarantia.214
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.214 [triggered by zarantia.204]
+--------------------------------------------------------------------------------
+Title: "The Price of Naiveté"
+Description: ""Well, do you have nothing to say for yourself?" The cane that lay across Mekiouzza's table was covered in dried blood, and Umalez stared mutely down at it. Shame and anger pooled inside her as her mother sat behind the desk, staring her down. After Vasile's death, his hidden correspondence had revealed just what kind of web the griffon had woven, including inflaming tensions in the city, squirrelling away millions of zhekels for his own use and installing his own people across the entire government.
+
+"Nothing," she whispered in response. The last weeks had been a chaotic scramble to clean them out, and Umalez had time and time again been confronted with just how much she had aided him. She had all but served the government to him on a silver platter. "I have let you down, and I'm unworthy of following in your hoofsteps." What could she even say? She was worse than a failure, she was a traitor, unwitting but traitor all the same. Her mother walked around the table and placed a hoof under her cheek to push her face up.
+
+"Look at me," she ordered, and Umalez quietly obeyed. "I have covered up your involvement in this. Nozebra will know of it. But do you finally see the price of kindness? You wanted to help an outsider, and in doing so you poisoned your own nation. This scar of shame will never go away. Warriors learn from their scars, have you learned what you need to?
+
+"Yes mother..." Umalez didn't want to start crying, and she bit back her tears even though she could barely talk. That was when her mother leaned in to embrace her, making her breath hitch before she realised what was happening.
+
+"My daughter, you are too kind for this world," Mekiouzza whispered, making Umalez lose what composure she still had, returning the embrace as she shook uncontrollably against her mother's shoulder."
+
+Option A: "This lesson was paid in blood for you to learn. You won't forget it."

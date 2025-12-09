@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: GRU_power_of_traders
+================================================================================
+Name: "The Power of the Company"
+Description: "The Gryphusische Südkontinent-Gesellschaft has been a force in the region ever since it first arrived. Enormous wealth has flown through its claws and will continue to do so. There are those, however, who argue that the company is too powerful and should be checked, pointing out that the company doesn't have a history of settling for what it has."
+
+Prerequisites: GRU_the_riaporto_congress
+Cost: 3 days
+
+Effects:
+  - triggers: gryps.4
+  - triggers: gryps.8
+
+--------------------------------------------------------------------------------
+EVENT: gryps.4
+--------------------------------------------------------------------------------
+Title: "Debate: The Power of the Trading Houses"
+Description: "The Gryps-Süd GmbH is by far the most powerful company in the region, but it is not alone. Taken together, these many trading houses are immensely powerful, to the point that many have viewed them as the true rulers of the region. Until now, we have been too divided to do anything about it, but now we have a chance to address this.
+
+A Balisemont representative has raised the possibility of limiting the influence private enterprises can have on the region, but several others have objected, pointing out that these companies are the reason the Free Towns even exist."
+
+Option A: "They are too powerful, and must be checked!"
+  - Grants Idea: "The Gryphus Southern Continent Company"
+    Description: "The Gryphusische Südkontinent-Gesellschaft/Gryps-Süd GmbH, otherwise known as "La Compañía Continental del sur de Gryphus" is a trade company founded centuries ago in Queruscos by local merchants. Emperor Grover III granted them an Imperial charter in 874 that gave them full rights to all commerce in the Gryphus sea. While they have retained their Griffish title as an homage to their Herzlander patron, they no longer have any overlord to keep them in check and have exploited southern markets without anyone to stop them. They profited greatly from exporting Prywhenian rice and were blamed by some to have caused the famine that followed. This only served to add to their reputation as greedy and ruthless merchants who placed profit above all else."
+
+Option B: "We must respect the Free Market."
+  - add_political_power = -175
+
+--------------------------------------------------------------------------------
+EVENT: gryps.8
+--------------------------------------------------------------------------------
+Title: "The Free Towns' Appeal"
+Description: "The Gryps-Süd GmbH representatives have brought up several proposals during the meeting, many of them concerning further abolishment of the few legal restrictions still placed on them. The Company maintains this will be for the benefit of everyone, but concerns have been raised whether this will cut away the few restrictions still placed on them."
+
+Option A: "Free Trade and Progress For All!"
+  - add_political_power = -50
+  - set_country_flag = GRU_cvt_finished
+
+Option B: "We Must Curb the Company's Excesses!"
+  - add_stability = 0.05
+  - set_country_flag = GRU_cvt_finished

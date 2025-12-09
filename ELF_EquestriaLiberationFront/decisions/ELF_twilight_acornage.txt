@@ -1,0 +1,97 @@
+================================================================================
+DECISION: ELF_twilight_acornage
+================================================================================
+Name: "The §YRace§! to §YAcornage§!"
+Description: "We have found Twilight Sparkle! She is in Acornage, close to the Changeling borders, but our intel suggests she is about to be moved deeper into the Changeling heartlands. Time is of the essence, if we are to save her!"
+
+One-time decision
+
+Triggered Events:
+  - MAN_ELF_new.182
+  - MAN_ELF_new.183
+  - MAN_ELF_new.184
+  - MAN_ELF_new.1840
+  - MAN_ELF_new.181
+  - MAN_ELF_new.185
+  - MAN_ELF_new.1850
+  - MAN_ELF_new.1851
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.182
+--------------------------------------------------------------------------------
+Title: "Operation Morning Glory"
+Description: "The bridge vanished in a cloud of smoke, the deafening roar only providing further music to the symphony of chaos and destruction that raged around the train. Iron wheels started screeching, throwing up showers of sparks as the train ground to a halt and sending a lot of the changelings inside it tumbling. At this, ponies sprang out of hiding all around it. Snipers and partisan sharpshooters took aim at the train from further away, blowing out every window they could see as the Timberwolves charged it, leaping up between the carts and breaking down the doors.\nStarlight Glimmer had refused to stay behind, instead joining the attack. She ripped down one of the walls of the train cart with her magic, too enraged to give a damn about finesse. Catching every last changeling in the cart, she smashed them into the ceiling with the force of a wrecking ball. The walls and ceiling of the train were peeled away under the raw force of her magic as she advanced from cart to cart, a seething energy field around her and bolts of blinding energy turning the changelings that tried to stop her to ashes. "WHERE, IS, SHE!?" she roared, her voice thundering across the train as she peeled the next cart open like it was paper. "YOU WON'T WIN! YOU WON'T ESCAPE! ANSWER OR YOU WILL ALL DIE!"\nThe terrified and surrounded changelings soon surrendered, and as Starlight tore down the last doorway their prize was revealed. A thick, semi-translucent cocoon stood in the middle of the cart, inside of which the lost Princess of Friendship, Princess Twilight Sparkle, laid silent and unmoving. Duty Price walked silently up to the cocoon, taking his knife, slicing the container open and gently catching her as she came tumbling out of it. A slow groan came from her lips and her eyes, for the first time in Celestia knew how long, fluttered open."
+
+Option A: "Welcome back, your highness."
+  - add_political_power = 150
+  - triggers: MAN_ELF_new.183
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.183 [triggered by MAN_ELF_new.182]
+--------------------------------------------------------------------------------
+Title: "The Return of Twilight Sparkle"
+Description: "[This.GetNewspaperHeader]As the Equestrian War of Liberation rages on, the Ponies have just achieved a stunning victory. In a daring series of raids against Changeling targets, they have managed to not only locate but also liberate the Princess of Friendship, Twilight Sparkle, from their enemies. While still disoriented from her time in the clutches of the Changelings, the princess is nevertheless reported to be determined to get back in the fight, however she can be of aid to Equestria. In a public statement, she wishes to let all of Equestria know that: "What I saw when I awoke was beyond my wildest dreams. I did not dare to hope for something like this, but as I see how Equestria has risen, I am more convinced than I have ever ever been that we will win.""
+
+Option A: "The Princess Is Back!"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: MAN_ELF_new.184
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.184 [triggered by MAN_ELF_new.183]
+--------------------------------------------------------------------------------
+Title: "The Return of Twilight"
+Description: "It was like a dream for Twilight Sparkle. Despite all the chaos and fighting and death she was free again. She was back in [Root.Capital.GetName], the fight against the changelings was still ongoing, and what more...\n"I understand the ELF, I understand how you came to lead it, Starlight, I even understand how you managed to find me... but how did THIS happen?" she asked, pointing to Trixie, who raised an eyebrow.\n"What, you are saying you don't believe that the Great and Powerful Trixie would rise to fight for her homeland? That she wouldn't become Equestria's greatest champion?\n"No," Twilight answered plainly, leaving Trixie to twitch with annoyance right before Twilight continued, smiling. "But, if you're pulling something you have the entire resistance fooled, as well as the changelings, so I might as well play along. Nopony likes that one pony who doesn't play along with the show, right?"\n"Exactly," Trixie grinned before giving Twilight a hug. "It actually is good to see you again Twilight."\n"Are you ready to address Equestria?" Starlight asked Twilight, who shook her head.\n"No," she said plainly, walking out onto the balcony in front of her, watching the crowds that were gathered to listen to what, as of right now, was the last Princess of Equestria."
+
+Option A: "Greetings, Ponies of Equestria..."
+  - triggers: MAN_ELF_new.1840
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.1840 [triggered by MAN_ELF_new.184]
+--------------------------------------------------------------------------------
+Title: "The Princess Speaks"
+Description: ""When I was rescued from my captivity, I was greeted by a world that was nothing like the one I knew. When I was taken from you, the world seemed to offer nothing but reasons to despair. Equestria was crumbling, and despite the role entrusted to me I had failed everypony. We all despaired in those days, and we handled it in different ways. Some did so in ways they are not proud of, and yet some others having nothing but reason to be proud.\nNow that I have returned, I am stunned by what I have come to witness; stunned and humbled. I saw an Equestria that was standing up for itself, even after years of occupation. That has fought on no matter how dark the night was, and which has been determined to never forget who she is. I saw an Equestria that would be fine: princesses or no princesses. I saw an Equestria that might very well not need me.\nI want you all to know this fact well: you have come this far not on my merits, but your own, and nopony can ever take that away from you. I have heard many speak of my return and my ascension to the throne, but I want you to know that it is in no way something I take for granted. I cannot just presume that I will rule with absolute authority from the Canterlot throne, not when those I would call subjects have stood so tall on their own. If you will have me, then I shall be honoured to be your princess again. But ultimately, the rule of the nation will be yours.""
+
+Option A: "Equestria deserves to choose its fate."
+  - add_ideas = ELF_princess_twilight_sparkle
+  - set_country_flag = ELF_has_freed_twilight_sparkle
+  - Grants Idea: "Princess §YTwilight Sparkle§!"
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.181
+--------------------------------------------------------------------------------
+Title: "Failure, and a Desperate Gamble"
+Description: ""No, no, no, no!" Starlight screamed, pounding her hooves into the table as the grim fact became evident: they would not reach Acornage in time. Despite all of their efforts, the train holding Twilight Sparkle was slipping out of their reach. "Why, why?! Why aren't they pushing? Why?!"\n"They are doing all they can, Starlight," Trixie tried to calm her to no avail."What of the northern front?" she turned to the staff officers around them. "Any breakthroughs? How about the airships?"\n"Nothing ma'am," one of the aides said rapidly. "The situation is unchanged and we won't achieve our objectives on time."\n"What about the Timberwolves? Can we contact partisan groups in the area? Anything?!"\n"The Timberwolves went dark two hours ago, partisan units in the area are spent... I'm sorry ma'am."\nGiving up a choked scream, Starlight vanished in a blaze of light and Trixie lowered her head, taking a deep breath before looking back to the officers. "Straighten up the front lines, bring up reserves, prepare to push again. We will have to win this war the normal way..."
+
+Option A: "I'm sorry Twilight... we failed you."
+  - add_political_power = -150
+  - triggers: MAN_ELF_new.185
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.185 [triggered by MAN_ELF_new.181]
+--------------------------------------------------------------------------------
+Title: "The Timberwolf is a Relentless Creature"
+Description: "Duty Price was exhausted enough that despite flying at top speed he could well have fallen asleep mid-air, yet the sight of the train in the distance left adrenaline pumping through him, rousing him and his soldiers. The pegasi around him began to push the clouds they were riding even harder as Price roared at the top of his lungs. "Storm Cloud! Go!"\nRolling her neck and stretching her wings, Storm Cloud rose from her prone position on the cloud and grabbed the satchels by her side before launching herself off the cloud and accelerating explosively enough that she left a trail in the air and catching up to the train in less than a minute. Blazing past it, she caught up with the locomotive and went into a spin. The momentum let her launch the satchels like from a slingshot onto the locomotive, in between the wheels and even through the window of the locomotive, and with a sharp turn outwards she slammed down the button on her remote to blow it all up. The shockwave struck her and she was sent crashing helplessly into the ground as the now burning locomotive tumbled off the rail, dragging several of the rail carts with it.\n"Shimmerswirl, juice us up!" Price yelled and the unicorn on his cloud nodded, her horn lighting up. A wave of light washed outwards, hitting the ponies around him and leaving magic to crackle over their skins as their exhaustion was wiped away, however temporarily. "Let's go everypony, time to save a princess!" he roared as they reached the now derailed train, leaping off it mid-air and crashing through the windows, guns already blazing."
+
+Option A: "Knock knock, insects!"
+  - triggers: MAN_ELF_new.1850
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.1850 [triggered by MAN_ELF_new.185]
+--------------------------------------------------------------------------------
+Title: "Come Tartarus or Tornadoes"
+Description: "Bullets came ripping through the doorway, and if it hadn't been for Shimmerswirl, the few remaining Timberwolves would have been killed there and then. Her barrier flashed to life and she gasped at the exertion as she took the full brunt of the machine gun further down the hallway.\n"Who puts machineguns inside a train?!" Red Anjou swore, trying to get an angle on the machinegun.\n"The desperate," Price spat. "Push, that's our goal!" he roared and they charged forth into the gunfire. Shimmerswirl kept the barrier up, screaming from exertion as she covered them. Yet in the end a bullet hit the mark, going straight through the barrier and into her skull. Her corpse crashed limply into the floor right in front of the machine gun. Yet, in her death she had brought her friends close enough that Price and Red Anjou could extract their revenge at once.\nBreaking down the next door, they came into a large cargo cart packed with magical artefacts and a single cocoon in which their goal was sleeping. It would usually have been a time for reverence, but right now there was no time. Storming the room and securing it, Anjou blocked the door as Price unceremoniously cut open the cocoon.\n"Rise and Shine, Your Highness!" he yelled as the princess rose from her stasis, blinking in confusion. She was about to say something but Red Anjou cut her off. "Incoming!" he yelled right before an explosion destroyed the door they just had blocked, killing him and sending the door flying inside. Then, caught by a purple shimmer, it froze in mid-air and the entire cart was surrounded in an impenetrable forcefield as Twilight shielded them both."
+
+Option A: "Element of Magic indeed."
+  - triggers: MAN_ELF_new.1851
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.1851 [triggered by MAN_ELF_new.1850]
+--------------------------------------------------------------------------------
+Title: "What Truly Matters"
+Description: "Twilight's horn was glowing as she protected them both, looking around. "Who are you? Where am I? What's going on?" she asked, her barrier being pounded from outside with all manner of small arms.\n"Colonel Duty Price, Equestria Liberation Front. You're in Changeling lands on a train bound for Vesalipolis. There's plenty of time to get your bearings when you're out of here." Price responded with clipped tones, looking around himself to prepare for when the barrier went down. "Can you teleport out of here?"\n"Yes, but only myself. We... we're far enough away from Equestria that I need to drop the barrier and take a couple of minutes to set up a portal for us both to..."\n"Not going to happen! Teleport on your own! There's half an army outside there. You're not wasting this chance to get out!"\n"Wait... you think I'm leaving you behind?" Twilight asked incredulously. For all the courage she'd come across, she'd never met someone so eager to die. Duty Price, who had been pushing a box to a better position to take cover behind, looked back to her.\n"You have to," he said, forcing himself to be calmer. "I lost over a hundred good ponies to come here. Thousands have died as we tried to find you. You're what matters here, for all of us, so please don't waste that on us! We knew what we signed up for!"\n"But..."\n"Please your highness..." Price pleaded with her. "Don't let my friends have died for nothing."\n"I... I understand..." Twilight said quietly. "Thank you... I won't forget you." With that, the barrier dropped and she vanished in a burst of light. In an instant, the enemy fire from outside ripped through the cart and Price began firing back for the few seconds he had left. He really wasn't Celestia's best pony... but he turned out okay."
+
+Option A: "Peace wouldn't have suited me anyway..."
+  - set_country_flag = MAN_duty_price_is_dead
+  - triggers: MAN_ELF_new.183
+

@@ -1,0 +1,76 @@
+================================================================================
+DECISION: HIP_white_peace_WNG
+================================================================================
+Name: "Finish the Wingbardian War"
+Description: "We must defeat Wingbardy's allies in Colthage and Chiropterra in order to convince them to abandon the North Zebrican War."
+
+
+Triggered Events:
+  - hippogriff.64
+  - north_war.30
+  - hippogriff.641
+  - north_war.35
+  - north_war.36
+  - north_war.34
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.64
+--------------------------------------------------------------------------------
+Title: "Peace With [WNG.GetNameDef]?"
+Description: "With the war on the mainland turning decisively in our favor, [WNG.GetLeader] has approached us with a peace offer. He obviously expected to secure a quick and easy victory while we were distracted by our other foes. Now that [WNG.GetNameDef] is facing the prospect of a protracted conflict with us, [WNG.GetLeader] is proposing a return to the status quo antebellum.\n\nThere are many reasons to accept this offer. The war has taken a heavy toll on our nation, and refusing to make peace now could prolong it indefinitely. However, some in our government say we should not let [WNG.GetLeader] off with a white peace. This foreign tyrant has already attacked us without provocation, so it is clear that he cannot be trusted. Perhaps we could make dismantling [WNG.GetNameDef]'s colonial empire a new war aim?"
+
+Option A: "We shall accept his offer."
+  - add_political_power = 50
+  - set_country_flag = HIP_won_north_zebrican_war
+  - triggers: north_war.30
+
+Option B: "[WNG.GetLeader] needs to be taught a lesson."
+  - set_country_flag = HIP_dismantling_WNG
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.641 [triggered by hippogriff.641]
+--------------------------------------------------------------------------------
+Title: "Status Quo Ante Bellum"
+Description (variant 1): "With the defeat of our incompetent allies in North Zebrica, continuing the war is pointless. The best possible outcome would be an occupation so costly and difficult that it would leave us vulnerable here on Griffonia. More likely, it would be an endless stalemate which again, would leave our backs turned to our continental rivals.\n\nTherefore, Il Duce has concluded a peace with [HIP.GetNameDef] which will see both nations' ships allowed free passage through each other's waters, but otherwise involves no territorial annexations or reparations. This largely-symbolic concession was necessary to avoid the humiliation of so many Wingbardians having died for nothing.\n\nWith this, the North Zebrican War is finally concluded, and we can return our attention to the Griffonian mainland. We must hope that the occupations of Chiropterra and Colthage will keep the Hippogriffs too busy to try and exact revenge on us while we are embroiled in continental conflicts."
+Description (variant 2): "With the defeat of Chiropterra and Colthage, [WNG.GetLeader] sued for peace, and we have accepted. Curiously, the conditions included, alongside a return to pre-war borders, a clause stipulating that neither nation would block the other's shipping through the Middle Sea.\n\nOver the next days, celebrations broke out across Aris at the return of peace. Meanwhile in Wingbardy, Beakolini spun the entire war to have been about protecting Wingbardian trade all along. This has caused an outpouring of derision in our own press, as the simple truth is that Il Duce invaded us unprovoked and retreated with his tail between their legs: we had never once menaced Wingbardian shipping, but [WNG.GetAdjective] state media is now framing the entire war as having been a limited victory rather than a defeat.\n\nSadly, [WNG.GetAdjective] media is heavily censored, so their citizens may never get to hear our side of the story. They may never know the truth that their beloved leader threw their lives away for nothing and failed despite attacking us at our most vulnerable. Still, while the Wingbardians console themselves with lies, we can celebrate the truth: that [HIP.GetAdjective] sailors and soldiers defended our home despite great odds, defeating not only our local rivals but also humbling a great power. Once again, the light of peace and victory shine upon Aris."
+Description (variant 3): "Crack Lightning laughed when he saw the treaty. "Giulio, Giulio, Giulio!" he exclaimed at the momentarily-stunned Duce, "You old vulture, I knew you'd pull something like this!"\n\nAs Beakolini blinked, Crack turned to the rest of his delegation. "Nothing I say leaves this room."\nThen he turned back to Beakolini, a smug grin on his beak. "This treaty includes a provision that neither of us are going to harass the other's shipping. You sly bird, you. When you get back to Karthin, you are going to spin this entire war as being about trade, and tell your people you actually won! Of course, you and I know we've never threatened your shipping and that you're only signing this because I beat you."\n\n"You have achieved nothing," Beakolini began, but Crack cut him off.\n\n"I have achieved everything! My soldiers occupy your allies. This war which you thought would be an easy victory has resulted in Aris becoming the dominant power in North Zebrica. Go, tell your people you won, do your little Griffonian conquests, take Griffenheim for all I care! But know this, Giulio. When I first met you I admired you and your system: fascism is beautiful, and I wished I could be half the leader you were. But this piece of paper we're about to sign? It proves that I've surpassed you. Mount Aris has surpassed Karthin. And you will never forget that your former disciple defeated you.""
+
+Option A: "Could have been worse."
+
+Option B: "Peace at last!"
+  - set_country_flag = HIP_won_north_zebrican_war
+
+Option C: "Lightning got off his pedestal and signed the treaty."
+  - set_country_flag = HIP_won_north_zebrican_war
+
+--------------------------------------------------------------------------------
+EVENT: north_war.35
+--------------------------------------------------------------------------------
+Title: "The Second Year of War"
+Description (variant 1): "Today marks two full years since [WNG.GetNameDef] declared war on us. Despite the odds, Aris has endured, and [HIP.GetLeader] gave a speech commemorating the dead and calling on all [HIP.GetAdjective] citizens to contribute whatever they can to the war effort.\n\nOur general staff reports that any hope of anti-war sentiment causing [WNG.GetNameDef] to finally accept a ceasefire have been dashed, as Blackwings have successfully silenced any "treasonous" voices against the war and even now, two years in, Beakolini promises victory just around the corner. We will have to knock Wingbardy's allies out of the North Zebrican War to have any hope of peace in the foreseeable future."
+Description (variant 2): "Today marks two full years since the declaration of war against [HIP.GetNameDef]. This year has seen even more lives lost to Hippogriff resistance, and [WNG.GetLeader] has privately confided in his advisors that he has gained a grudging admiration for their tenacity, and expressed disappointment with our allies' lack of resolve.\n\nFor a brief moment it looked like the public might turn against the war, given that they have been embroiled for two full years in what was supposed to be an easy victory, but the Blackwings did their job and silenced such unpatriotic voices.\n\nIl Duce has given another speech, this time to the Blackwings, promising that victory will come soon so long as we have the will to see it through."
+
+Option A: "And so the third year begins."
+  - add_war_support = -0.025
+  - set_country_flag = HIP_WNG_year_two_of_war
+
+--------------------------------------------------------------------------------
+EVENT: north_war.36
+--------------------------------------------------------------------------------
+Title: "Another Year of War"
+Description (variant 1): "Today marks another anniversary of the war. In what has become almost ritualistic by this point, [HIP.GetLeader] gave a speech commemorating the "victorious dead" and urging the people to stay strong. The public is demoralised, and any optimism that once existed has been replaced with a grim, bloody-minded determination to simply outlast the enemy.\n\nPundits in the press have expressed their opinions speculating on what the next year of war will bring, and whether [WNG.GetNameDef] will ever abandon their foolish endeavour. Only time will tell."
+Description (variant 2): "Today marks another anniversary of the war. Unlike in earlier years, even Il Duce no longer promises swift victory. What began as an opportunistic strike at an enemy we thought easily bested has turned into an interminable slog, and rumours have it that Beakolini remarked that he never would have joined this war if he knew his allies would be so "unfathomably incompetent."\n\nBefore his speech commemorating the anniversary of the war, graffiti had to be washed from the Altar of the Fatherland depicting Il Duce as a stubborn donkey. Despite this, organised opposition to the war continues to be suppressed, and it remains far enough away that the average civilian has not been affected, so we will be able to press on until the end."
+
+Option A: "I guess this is just our lives now..."
+  - add_war_support = -0.025
+
+--------------------------------------------------------------------------------
+EVENT: north_war.34
+--------------------------------------------------------------------------------
+Title: "The First Year of War"
+Description (variant 1): "Today marks one full year since the Wingbardians declared war on us. It has been a long and difficult year, with thousands of lives lost at sea over the opportunistic aggression of one griffon. Despite all the enemies arrayed against us, Aris has held firm, and [HIP.GetLeader] gave a speech commemorating the dead and promising that victory will come.\n\nNo message has reached us from [WNG.GetNameDef]. It seems Il Duce's pride is too invested in this war for him to contemplate peace now, despite the war not being the quick little adventure he promised his troops."
+Description (variant 2): "Today marks one full year since the declaration of war against [HIP.GetNameDef]. It has been a long and difficult year, with thousands of lives lost at sea over Hippogriff stubbornness in the face of certain defeat. While a year is quite a long time for what was supposed to be a quick land grab, the duration of the war thus far is not entirely beyond [WNG.GetLeader]'s expectations, and he has categorically denounced calls by some remaining liberals and peace-lovers to negotiate a ceasefire as insults to the [WNG.GetAdjective] military.\n\nIl Duce has given a speech to the navy congratulating them for their service, and promising that victory is just around the corner. Only time will tell if he is right."
+
+Option A: "And so the second year begins."
+  - set_country_flag = HIP_WNG_year_one_of_war
+

@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: HIP_you_will_succeed
+================================================================================
+Name: "You Will Succeed Where They Failed"
+Description: "The present generation failed Crack Lightning, failed their country, and consigned Aris to humiliation and defeat. We must ensure the young know that shame, and know that their purpose is to redeem their families and triumph where their parents failed."
+
+Prerequisites: HIP_prioritize_youth_groups
+Cost: 6 days
+
+Effects:
+  - remove_ideas = HIP_crisis_1
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Everygriff A Hippogriff"
+    Description: "We have rejected seapony weakness. No more shall the sea call to us, promising safety: we shall defend our island, or perish."
+  - triggers: commander.10
+
+--------------------------------------------------------------------------------
+EVENT: commander.10
+--------------------------------------------------------------------------------
+Title: "The Youth Migration"
+Description: "Heartening news is reaching us from Seaquestria. It seems our messaging against the weakness and decadence of the previous generation is catching on with youth, who are reporting high rates of truancy, delinquency, and strife within families. While these youngsters will of course have to be straightened out via mandatory military service, the basic cultural move is that the youth, particularly in Seaquestria, have lost all patience for their parents' fin-wringing pacifism.
+
+In particular, out of a combination of patriotism and a desire to spite their parents, many young seaponies have made the courageous decision to reject the seapony way of life entirely and abandon the underwater hubs of weakness in favour of breathing the heady air of Mount Aris.
+
+Young Warriors League leaders have taken it on themselves to teach these intrepid youngsters flying lessons, and more than a few aspire to become pilots like The Ace to truly learn what it means to be a Hippogriff."
+
+Option A: "Such laudable initiative!"
+  - set_country_flag = HIP_seapony_migration_enabled
+
+Option B: "If it's worth doing, it's worth forcing."
+  - add_political_power = -50
+  - add_ideas = HIP_seapony_resentment_1
+  - set_country_flag = HIP_seapony_migration_enabled
+  - set_country_flag = HIP_forced_resettlment
+  - Grants Idea: "Seapony Resentment - Worrying"
+  - Grants Idea: "Seapony Resentment - Serious"
+  - Grants Idea: "Seapony Resentment - Dangerous"
+  - Grants Idea: "Seapony Resentment - Catastrophic"

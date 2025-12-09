@@ -1,0 +1,62 @@
+================================================================================
+DECISION: WNG_puppet_fascist_neighbours
+================================================================================
+Name: "Integrate the [From.GetAdjective] Government"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - wingbardy.141
+  - wingbardy.142
+  - wingbardy.143
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.141
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap]'s Influence"
+Description (variant 1): "With the communist ideology which has taken root in Wingbardy close by, we should have known that it would have eventually creeped across our borders. That slow spread has culminated today into an attempt to undermine our independence, as Wingbardian "representatives" have arrived to "guide" our nation through the revolution. The opportunity to assert ourselves and our national sovereignty is rapidly fading, and if we wish to act against this we must do it now, even if the Wingbardians may act with force against our defiance."
+Description (variant 2): "Our status in standing with Wingbardy has long granted us their protection in the tumultuous times of Griffonia. However with recent events, they have slowly been pushing for more control over our own government, eroding away at our own national sovereignty. This has culminated with their latest request, in practicality taking over our government by giving their "advisors" almost complete control over our internal affairs. While we do still have the chance to deny them and save our independence, it may not go well with the Wingbardians themselves..."
+
+Option A: "We have no means to object."
+  - add_ideas = WNG_intergration
+  - Grants Idea: "Integration"
+    Description: "We are nothing but puppets to Wingbardy. Soon, we shall have every ounce of independence we want."
+  - triggers: wingbardy.142
+
+Option B: "If they want our land, they'll have to pay with it with blood!"
+  - triggers: wingbardy.143
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.142 [triggered by wingbardy.141]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Submits To Us!"
+Description: "Under our continued pressure, the [From.GetAdjective] government has agreed to allow our advisors greater control over their nation. With this, their government is now firmly under out control, and we have direct say in all their internal matters. Though they may still be autonomous for now, their loyalty is guaranteed and are part of our country in all but name."
+
+Option A: "Excellent!"
+  - add_ideas = WNG_intergration
+  - Grants Idea: "Integration"
+    Description: "We are nothing but puppets to Wingbardy. Soon, we shall have every ounce of independence we want."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.143 [triggered by wingbardy.141]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Expels Our Representatives"
+Description: "In a surprising move, [From.GetName] has expelled the advisors we had sent. It seems that they value their independence enough to openly reject our influence over them. If we want to assert our control over their land and nation, we will have to do so by force."
+
+Option A: "We shall crush them."
+  - create_wargoal
+
+Option B: "Perhaps we should let them go, for now."
+  - add_political_power = -50
+

@@ -1,0 +1,47 @@
+================================================================================
+EVENT CHAIN: colthage_other.95
+
+TRIGGERED BY:
+  [DECISION] debug_decisions debug_decisions
+           from: CTH_decisions.txt
+  [DECISION] CTH_debug_harmonite_tree CTH_debug_harmonite_tree
+           from: CTH_decisions.txt
+  [DECISION] CTH_internal_factions "Faction Support"
+           from: CTH_decisions.txt
+  [DECISION] CTH_harmonite_coup "Imminent Harmonite Coup!"
+           from: CTH_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: CTH_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.95
+--------------------------------------------------------------------------------
+Title: "Harmonite Revolution!"
+Description: "The masses of the common zebras of Colthage never had much opportunity in influencing their own fates. The senators sat in their ivory towers in the capital, the landowners robbed the people while the soldiers shot anyone who stood up against them. This was how Colthaginian society had traditionally worked. But with the new modern age, this was about to change drastically. At last, the commoners would become masters of their own fates.
+
+Unrest spread in the countryside as the zebras protested against their poor living conditions. This anger was channeled by the harmonite movement, who organized the dissatisfied people into a single, united movement, while also providing armaments. [Root.GetLeader] was aware of this, but failed to take decisive action against the harmonites before it was too late.
+
+Soon, peasants and citizens from across the country began flooding the capital, marching in protest of the ruling government. They filled streets to the brim with their numbers. It was an alarming situation for [Root.GetLeader], so an order was sent to the garrison to restore order in the city. However, many soldiers were disillusioned by the popular discontent and refused to act against their fellow Colthaginians. Some loyalists to the Sufrit obeyed and tried to crack down on the protesters, but this only resulted in a massive riot. Soon enough, the Citadel of Byrza was stormed by armed commoners who freed many political prisoners.
+
+The senate gathered in an emergency meeting and voted to push [Root.GetLeader] out of office, blaming them for both causing the unrest and failing to stop it. Seeing how the wind blew, the Sufrit decided to resign before the voting was over. With overwhelming popular support, the leader of the harmonites inevitably became the new Sufrit, and promised sweeping changes to improve the lives of the common zebra."
+
+Option A: "Land and bread for all!"
+  - add_political_power = -100
+  - add_stability = -0.15
+  - add_ideas = CTH_political_instability
+  - add_ideas = CTH_no_co_sufrit
+  - set_country_flag = CTH_colthage_harmonite
+  - set_country_flag = CTH_no_co_sufrit_flag
+  - clr_country_flag = CTH_colthage_zarcaid
+  - clr_country_flag = CTH_colthage_militarists
+  - clr_country_flag = CTH_colthage_scientifids
+  - clr_country_flag = CTH_colthage_constitutionalist
+  - clr_country_flag = CTH_baltazar_zakbar_flag
+  - clr_country_flag = CTH_zaron_zorrel_flag
+  - clr_country_flag = CTH_batrun_zaryes_flag
+  - Grants Idea: "No Co-Sufrit"
+    Description: "The Colthaginian Constitution demands that the First Sufrit, elected by the people, chooses a Co-Sufrit. Since ancient times, this dual executive has stabilised the government and not adhering to this tradition is frowned upon."
+  - Grants Idea: "Political Instability"
+    Description: "The Colthaginian Republic has been plagued by political instability since its establishment. A civil war was fought between Centralists and Federalists and Zamilcar Zarca practically abolished the constitution, making Colthage into an oligarchic dictatorship. Yet successful economic reforms managed to calm the populace and the situation finally seemed stable.\n\nThen the Storm King arrived.\n\nNow Zamilcar is dead and [Root.GetLeader]'s hold over the country is tenuous at best. Something must be done about the dissenting voices within the elite of Colthage so order can be restored."

@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: FAL_wingbardy_friend
+================================================================================
+Name: "Forgive and Forget"
+Description: "Our nation bled and suffered eighteen years ago. Thousands died and the humiliation has burned in us ever since. Yet, in holding onto this, our nation has poisoned itself, becoming determined to cause more pain and more death as if that would bring the dead back to life. We cannot ever bring the dead back, but we can seek to avoid causing even more pain."
+
+Prerequisites: FAL_return_of_queen
+Cost: 5 days
+
+Effects:
+  - triggers: falcor.12
+
+--------------------------------------------------------------------------------
+EVENT: falcor.12
+--------------------------------------------------------------------------------
+Title: "To Forgive and Forget"
+Description: "Falcorian envoys have arrived in Karthin bearing gifts and expressing Falcor's desire to put our rivalry behind us and make amends. In line with the policy of Queen Maximilliana, they wish to see our nations enter a new era of peaceful coexistence and cooperation. In fact, they have even expressed an interest in joining the Karthinian Pact!
+
+It goes without saying that a prerequisite for any serious agreement with the Falcorian Queendom would be our eventual ceding of the city of Falcor. Many Falcorians still resent us for taking the jewel of their nation, and an alliance between our nations would be fatally undermined as long as this source of resentment remained.
+
+Their offer sounds tempting. If we work with them we could peacefully resolve the tensions between us and be rewarded with a beneficial new alliance."
+
+Option A: "Let us forge a lasting friendship!"
+  - set_country_flag = FAL_wingbardy_friend_flag
+  - triggers: falcor.20
+
+Option B: "This seems suspicious..."
+  - triggers: falcor.21
+
+--------------------------------------------------------------------------------
+EVENT: falcor.20 [triggered by falcor.12]
+--------------------------------------------------------------------------------
+Title: "Positive Responses From Wingbardy"
+Description: "Good news out of Karthin! Our envoys were graciously received by state officials upon their arrival in the city and [WNG.GetNameDef] seems receptive to our overtures. [WNG.GetLeader] met with our representatives personally and has publicly stated that he is committed to peacefully resolving the tensions between our nations. We still have a long way to go until things are fully righted between us, but these are undeniably encouraging signs."
+
+Option A: "The first step towards friendship."
+
+--------------------------------------------------------------------------------
+EVENT: falcor.21 [triggered by falcor.20]
+--------------------------------------------------------------------------------
+Title: "[WNG.GetNameDefCap] Humiliates Our Envoys"
+Description: "We thought [WNG.GetLeader] was a reasonable griffon, but apparently we misjudged him. Our envoys got a chilly reception from state officials in Karthin, and rather than hear us out personally, he sent one of his minions to stonewall our representatives. These signs are highly discouraging, it seems [WNG.GetNameDef] has no interest in peaceful reconciliation."
+
+Option A: "This insult cannot be tolerated!"
+  - create_wargoal

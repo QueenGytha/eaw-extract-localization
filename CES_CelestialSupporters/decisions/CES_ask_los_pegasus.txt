@@ -1,0 +1,52 @@
+================================================================================
+DECISION: CES_ask_los_pegasus
+================================================================================
+Name: "Send an Alliance Offer to Las Pegasus"
+Description: ""
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - daring_resistance.12
+  - daring_resistance.13
+  - daring_resistance.14
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.12
+--------------------------------------------------------------------------------
+Title: "Friends In The South"
+Description: "Just recently, a telegram has arrived from [CES.GetNameDef] inviting us to join them in their crusade to reunite Equestria under a harmonic banner. What is especially interesting is that Daring Do, once thought to be a fictional character, has written a message specifically for [ROOT.GetLeader] imploring [ROOT.GetLeader.GetHerHim] to "do the right thing" and help prevent the shadow of tyranny from consuming Equestria. Her words here seemed to be just as flowery as the way she was depicted in A.K. Yearling's novels.\n\nWhile we did have our own plans for our future after the Equestrian Civil War boils over, this alliance offer might prove to be just what we need to survive. Or perhaps it might lead us to our doom if we are too hasty.\n\nStill, we must send them a reply."
+
+Option A: "We will accept their offer for an alliance."
+  - triggers: daring_resistance.13
+
+Option B: "Their cause is admirable, but we must decline."
+  - triggers: daring_resistance.14
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.13 [triggered by daring_resistance.12]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Joins Our Alliance"
+Description: "Just today, we've received word that [FROM.GetLeader] in [FROM.GetNameDef] has accepted our offer and will join us in our crusade to reunite Equestria under a harmonic banner!"
+
+Option A: "Together for Equestria! Together for Harmony!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.14 [triggered by daring_resistance.12]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Declines Our Alliance Offer"
+Description: "Unfortunately, one of our potential allies has opted to decline our offer and will not be joining us in our crusade to reunite Equestria under a harmonic banner."
+
+Option A: "We'll have to do this without them."
+

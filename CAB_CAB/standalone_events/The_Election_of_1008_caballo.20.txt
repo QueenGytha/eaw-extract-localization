@@ -1,0 +1,150 @@
+================================================================================
+EVENT CHAIN: caballo.20
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: caballo.20, caballo.10, caballo.11, caballo.80014, caballo.80015, caballo.80017, caballo.80016, caballo.12
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.20
+--------------------------------------------------------------------------------
+Title: "The Election of 1008"
+Description: "#TODO "
+
+Option A: "Buckista!"
+  - remove_ideas = PCB_buckista_idea
+  - set_country_flag = PCB_buckista_elected
+  - set_country_flag = PCB_election_of_1008
+
+Option B: "Cocktail!"
+  - set_country_flag = PCB_cocktail_elected
+  - set_country_flag = PCB_election_of_1008
+
+Option C: "Roja!"
+  - add_political_power = -50
+  - set_country_flag = PCB_roca_elected
+  - set_country_flag = PCB_election_of_1008
+  - triggers: caballo.10
+
+Option D: "Coltstro!"
+  - add_political_power = -100
+  - set_country_flag = PCB_coltstro_elected
+  - set_country_flag = PCB_election_of_1008
+  - triggers: caballo.10
+
+--------------------------------------------------------------------------------
+EVENT: caballo.10 [triggered by caballo.10]
+--------------------------------------------------------------------------------
+Title: "Military Coup!"
+Description: "#TODO Buckista has launched a militery coup with support of the wealthy, police and army."
+
+Option A: "He wins!"
+  - add_stability = -0.20
+  - remove_ideas = PCB_buckista_idea
+  - set_country_flag = PCB_Buckista_coupe
+  - triggers: caballo.11
+  - triggers: caballo.80014
+
+Option B: "He fails."
+  - add_political_power = -40
+  - add_stability = -0.05
+  - remove_ideas = PCB_buckista_idea
+  - set_country_flag = PCB_buckista_arrested
+  - triggers: caballo.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.11 [triggered by caballo.10]
+--------------------------------------------------------------------------------
+Title: "Political Opponents Protest"
+Description: "#TODO Buckista's political rivals are protesting the coup, claiming that their cause is unfounded and illegitimate'."
+
+Option A: "Let them shout. They can't do anything."
+  - add_political_power = -50
+  - add_stability = -0.1
+
+Option B: "Arrest them!"
+  - add_stability = -0.15
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.80014 [triggered by caballo.10]
+--------------------------------------------------------------------------------
+Title: "Military Coup in Puerto Caballo"
+Description: "#TODO Recent events in Puerto Caballo have shaken the country. The dust has finally settled and it would seem that the loyalist, albeit rather... undemocratic Buckista has emerged on top. What should we do? On one hand, he has been known to emphasize his loyalty to us, but on the other hand, if we endorse this unlawful coup, it might inspire other ponies to try the same@."
+
+Option A: "Demand he steps down!"
+  - triggers: caballo.80015
+
+Option B: "Offer support for Buckista."
+  - triggers: caballo.80016
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.80015 [triggered by caballo.80014]
+--------------------------------------------------------------------------------
+Title: "Equestria Demands Buckista Steps Down"
+Description: "#TODO A missive from Equestria arrived today. In it was a politely worded letter from [EQS.GetLeader] requesting that he kindly 'step down from office and allow normal democratic elections to take place'. "
+
+Option A: "Never!"
+  - triggers: caballo.80017
+
+--------------------------------------------------------------------------------
+EVENT: caballo.80017 [triggered by caballo.80015]
+--------------------------------------------------------------------------------
+Title: "Buckista Refuses to Stand Down"
+Description: "#TODO Buckista has responded in defiance, refusing to step down. Unfortunately, many wealthy business-ponies have ties to him, and if we were to take direct action, then they would most likely be very upset. What should we do?."
+
+Option A: "Leave him be."
+  - add_political_power = -10
+
+Option B: "Cut off contact."
+  - add_political_power = -50
+
+Option C: "If he won't go, we'll make him go."
+  - add_political_power = -150
+  - add_stability = -0.1
+  - declare_war_on
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.80016 [triggered by caballo.80014]
+--------------------------------------------------------------------------------
+Title: "Equestria Supports the New Government"
+Description: "#TODO A missive from Equestria arrived today. In it was a politely worded letter from [EQS.GetLeader], stating that, as of right now, Equestria was in full approval of the government, provided that Buckistra did not get ideas about seccession."
+
+Option A: "Oh? Okay then."
+  - add_political_power = 50
+  - add_stability = 0.1
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.12 [triggered by caballo.10]
+--------------------------------------------------------------------------------
+Title: "Buckista's Trial"
+Description: "#TODO The Captain of the Royal Guard was tried in court today. Despite the best lawyers money could buy, Buckista was convicted of rigging elections and corruption thanks to irrefutable evidence. He has been sentenced to jail, and is not expected to get out for a long time."
+
+Option A: "At least he can't cause trouble now."

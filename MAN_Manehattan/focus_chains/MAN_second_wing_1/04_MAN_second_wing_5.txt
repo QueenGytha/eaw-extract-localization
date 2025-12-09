@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: MAN_second_wing_5
+================================================================================
+Name: "The City Culturefest"
+Description: "At the Manehattan Concert Hall, newly renovated to suit Changeling architectural tastes, the Manehattan Sinfonietta shall perform alongside guest musicians from the Soryth Philharmonic Orchestra in a display of cross-species unity and cooperation, with the legendary Trimmel himself being on the official guest list. Reports of supposed pony mischief aimed at disrupting the concert are unsubstantiated."
+
+Prerequisites: MAN_second_wing_6a AND MAN_second_wing_4
+Cost: 4 days
+
+Effects:
+  - add_political_power = 70
+  - add_stability = 0.025
+  - triggers: MAN_ELF.14
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.14
+--------------------------------------------------------------------------------
+Title: "Concert Night in Manehattan"
+Description: "Changeling arts have not been widely embraced or celebrated away from the hives. So it was with some surprise that the ponies of Manehattan discover that Changelings actually have a long and varied tradition of art music. Selections from Georg Fredric Chitindel and Amadeus Chrysalidus fill the city's music halls and for the first time warble out from old turntable speakers. And it's good!
+Lilac invites some of the Hegemony's finest musicians to Manehattan, and some of the best of Manehattan's music scene to collaborate together in a concert at Carneighie Hall for the city's edification. Ticket sales are through the roof, and for the first time in a long time ponies and changelings alike are genuinely excited about something despite themselves."
+
+Option A: "If music be the food of love, play on!"
+  - add_political_power = 50
+  - triggers: MAN_ELF.15
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.15 [triggered by MAN_ELF.14]
+--------------------------------------------------------------------------------
+Title: "Carneighie Hall Bombed!"
+Description: "Tragedy strikes!
+
+As the joint Changeling-Pony Orchestra takes a well-deserved bow amidst thunderous applause, explosions rock the theatre. Loose masonry and dust kicked up by the explosion peppers the terrified crowd as Lilac and her staff are swiftly evacuated. Changeling sentries in elaborate dress uniform shield the musicians as they flee back behind the stage, and there is gunfire that later no one can place.
+The whole city is thrown into chaos, with rumors flying that the Protectress was killed or that the shadowy leaders of Manehattan's fledgling rebel faction were caught in their own blast. Stories that ELF partisans have taken several neighborhoods threatens to become reality as panicked and emotional ponies rush to secure their homes and the safety of their loved ones. Soldiers are paralyzed as their commanders find their lines of communication cut. A mob of ponies trample down a Changeling officer in the theatre and a half dozen civilians are gunned down as they try to force their way into the streets.
+Lilac, her chitin cracked from a stray piece of shrapnel, brushes the blood from her eyes and tells her guards to find her a phone. Someone is going to pay for this."
+
+Option A: "Secure Lilac and the other dignitaries."
+  - add_political_power = -100
+  - add_stability = -0.015
+  - triggers: MAN_ELF.16
+
+Option B: "Put the whole city into lockdown, we'll root the criminals out eventually."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: MAN_ELF.16
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.16 [triggered by MAN_ELF.15]
+--------------------------------------------------------------------------------
+Title: "Changeling Dispatches - the Concert Bombing"
+Description: "The Protectorate is later unable to produce any hard evidence regarding the wild rumors of ELF uprisings in the city, but who is there to hold them to account? Furious soldiers find troublemakers, ponies who sometimes just look a bit rough, the neighborhood tousled-headed youth who needs to learn when to shut his mouth, and begin shooting. Only a few dozen die, but the effect is immediate. The shooting of one or two silences whole blocks as the riotous rabble realizes that, no, they aren't ready to face the changelings outside.
+Lilac acts in anger, but also out of a strange sort of heartbreak. She regrets the reports. She knows that they didn't catch those responsible. But it doesn't matter. She does what she needs to do. Isn't she a better sort of ruler, really the ally of these poor, stupid ponies? Or something? What was the point of all of this? What was she going to do?"
+
+Option A: "Lilac places logic over emotion, and allocates resources for the intelligence apparatus."
+  - add_political_power = -50
+  - set_country_flag = MAN_event_16_forsook_resistance_pp
+
+Option B: "The ponies must be taught a harsh lesson - mete out reprisals in the neighborhood."
+  - add_stability = -0.05
+  - set_country_flag = MAN_event_16_forsook_changeling_pp

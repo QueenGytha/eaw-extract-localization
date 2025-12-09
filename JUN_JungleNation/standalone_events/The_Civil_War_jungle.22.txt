@@ -1,0 +1,70 @@
+================================================================================
+EVENT CHAIN: jungle.22
+
+TRIGGERED BY:
+  [EVENT] jungle.22
+
+Events in chain: jungle.22, jungle.23, jungle.24, jungle.25
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: jungle.22
+--------------------------------------------------------------------------------
+Title: "The Civil War"
+Description: "We've come a long way since we were but a small bunch of adventurers and natives determined not to be crushed by the Civil War. And here I am, at the helm of a whole nation, but I was not born a leader. I made so many mistakes along the way, broken so many promises, fought battles I had no desire to be in. My old self is screaming at me to pack my gold and bolt. But this was the old Caballeron, the one that deserved to be the villain of Daring Do's bloody books... I do not know if I can guide my ponies in the right direction for long but I won't betray them.
+
+I'm considering joining hooves with those who used to oppress this region: Equestria. There is no glory in this but the Civil War continues to rage on and should Equestria fall, I fear whatever will have broken it. The loyalists back in Stableside are assuring me that a plea can be done: help in exchange for forgiveness and autonomy.
+
+Maybe I'm galloping toward disaster but I have no time to ponder anymore. Time is of the essence. Does the Aztlan I've build with my allies enough to stand on its own, or do I bend the knee?"
+
+Option A: "Send the offer."
+  - triggers: jungle.23
+
+Option B: "No, this is not our fight."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: jungle.23 [triggered by jungle.22]
+--------------------------------------------------------------------------------
+Title: "The Offer"
+Description: "We have received a message from Caballeron, Aztlan's dictator. Despite him taking advantage of the civil war to establish his private little rogue state, he has offered us help and support in the civil war. This has taken us by surprise. Many call the offer an obvious and preposterous attempt at bribery so that we let him off the hook for his secessionist activities when the dust settles.
+
+Yet we can hardly afford to discard help, even if it is coming from a scoundrel like Caballeron. The choice is difficult: to offer a welcoming hoof to those who have realized their mistakes or to punish traitors, all of them?"
+
+Option A: "Tell Caballeron he has a deal."
+  - triggers: jungle.24
+
+Option B: "No, this is not our fight."
+  - triggers: jungle.25
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: jungle.24 [triggered by jungle.23]
+--------------------------------------------------------------------------------
+Title: "Equestria Accepts"
+Description: "The Equestrian government has agreed to our plea... While I am happy to know that the future of my ponies should now be safe from Equestria's wrath, I am sad to admit my failure. Aztlan won't truly be free anymore but at least, it will be safe and that is enough for me.
+
+Alas, we are saved, but now to the war we must go. Let's hope our situation doesn't get worse than it already is."
+
+Option A: "Pour me a drink. No ice."
+  - declare_war_on
+  - create_wargoal
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: jungle.25 [triggered by jungle.23]
+--------------------------------------------------------------------------------
+Title: "Equestria Declines"
+Description: "Alas, the Equestrians has send my emissaries packing. I guess I'm still on my own here, for better or for worse. I've got to find other allies and cherish the ones I have, to keep us safe.
+
+It is time I return to the matters at hoof, if I want to secure the best possible future for my ponies, I must work harder."
+
+Option A: "Oh bollocks!"

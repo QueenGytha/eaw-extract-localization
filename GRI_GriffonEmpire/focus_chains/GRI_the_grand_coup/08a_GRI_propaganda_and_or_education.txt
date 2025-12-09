@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: GRI_propaganda_and_or_education
+================================================================================
+Name: "Educate The People"
+Description: "The Empire cannot hope to reclaim its former glory if its population, and more importantly its army, cannot read. The people will be educated in the correct manner, with an emphasis on how our glorious Lord Protector will save us from oblivion."
+
+Prerequisites: GRI_the_anarchy_ends
+Cost: 7 days
+
+Effects:
+  - triggers: imperial.89
+
+--------------------------------------------------------------------------------
+EVENT: imperial.89
+--------------------------------------------------------------------------------
+Title: "The War Against Illiteracy Begins"
+Description: "An illiterate soldier is a useless soldier. It remains a sad fact that many griffons within the Empire, especially among the lower classes where most recruits come from, are barely educated beyond the most basic schooling imaginable. If the Empire is to reclaim its glory, and more importantly its territory, then this issue must be rectified at once. A comprehensive course aimed at getting every able-bodied griffon up to basic literacy in the shortest amount of time possible has already been drafted, and teachers across the nation are being rounded up to enforce this new curriculum. Attendance is strongly encouraged, and refusal to attend the classes without a very good reason is rarely met with a great amount of understanding from the police. "
+
+Option A: "Good."
+  - add_political_power = 20
+  - add_war_support = 0.02
+  - triggers: imperial.90
+
+--------------------------------------------------------------------------------
+EVENT: imperial.90 [triggered by imperial.89]
+--------------------------------------------------------------------------------
+Title: "Victory!"
+Description: "Thanks to the wise policies of the Lord Protector, as well as the incredible dedication of his subjects, the curse of illiteracy no longer lies upon the Griffonian Empire. The educational campaign has been a truly astounding success, and the benefits of it are being felt at every level of Imperial society. The great war against illiteracy is over at long last, and we can now focus our attention on more pressing matters."
+
+Option A: "At long last!"
+  - add_political_power = 20
+  - add_war_support = 0.02

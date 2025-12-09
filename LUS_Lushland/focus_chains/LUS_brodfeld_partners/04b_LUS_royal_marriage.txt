@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: LUS_royal_marriage
+================================================================================
+Name: "Whitecrest-Kissau Unity"
+Description: "Prince Tomado and Princess Mira have been seeing each other for a while now. With Brodfeld and Lushi as allies, we should endorse their marriage and unite the houses of Whitecrest and Kissau. Let the people celebrate this joyful union!"
+
+Prerequisites: LUS_help_brodfeld
+Cost: 10 days
+
+Effects:
+  - triggers: lushi_brodfeld.33
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.33
+--------------------------------------------------------------------------------
+Title: "Royal Marriage"
+Description: "[LUS.GetLeader] offers to arrange a royal marriage between their Princess Mira Whitecrest and our Prince Tomado de Kissau. The two have already been getting closer for a while now and the court says they would make a lovely couple. However, this might bind us too close to the Lushians."
+
+Option A: "Love conquers all!"
+  - add_political_power = 25
+  - set_country_flag = lus_marriage_prep
+  - triggers: lushi_brodfeld.11
+
+Option B: "I see through your tricks, Whitecrest."
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.11 [triggered by lushi_brodfeld.33]
+--------------------------------------------------------------------------------
+Title: "Marriage Proposal Accepted!"
+Description: "The King of Prywhen has decided to accept our proposals. He has allowed Prince Tomado to propose to Princess Mira! At a balcony on the castle of Lumium, the gallant prince fell to one knee and revealed a silver ring to Princess Mira, to who the consent of both houses was kept silent. When Tomado explained that their families gave their blessings, Mira took the ring, exclaiming her love for the Prince! The news of the betrothal has spread quickly through the two realms, where the commoners celebrated and toasted on the future of the Prince and the Princess!"
+
+Option A: "Hurray."

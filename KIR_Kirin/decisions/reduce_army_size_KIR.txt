@@ -1,0 +1,30 @@
+================================================================================
+DECISION: reduce_army_size_KIR
+================================================================================
+Name: "Comply with Kirian Disarmament"
+Description: "Tough negotiations with Kirian diplomats have resulted in a tight three month schedule for the partial disarmament and demobilisation of our military forces. Failure to comply will result in escalation; we must either commit to fulfilling our duties under the schedule, or use what time we have left to prepare for war with Kiria."
+
+
+Triggered Events:
+  - kirin.84
+  - kirin.83
+
+--------------------------------------------------------------------------------
+EVENT: kirin.84
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Fails to Disarm"
+Description: "[FROM.GetName] has failed to disarm according to the timeline determined by our ultimatum. Perhaps they were just buying time with their initial agreement to our demands.\n\nNevertheless. We have thereby gained a mandate to militarily intervene against [FROM.GetNameDef], in order to proactively maintain peace and harmony in Zebrica - as is our duty as a harmonic power and a regional hegemon. We threaten war against [FROM.GetNameDef] not out of greed or bloodlust as they do, but to prevent further [FROM.GetAdjective] aggression against their neighbors - and ours - that will further destabilise our corner of Zebrica."
+
+Option A: "Harmony is non-negotiable."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: kirin.83
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Completes Disarmament"
+Description: "[FROM.GetName] has disarmed according to the timeline determined by our ultimatum. Peace and harmony in the region has been guaranteed, at least for the time being.\n\nIt is our hope that [FROM.GetNameDef] will cease their military expansionism and warmongering as a result of the cuts to their military. As promised, the non-aggression pact between our nation and theirs has been signed and ratified, effective immediately."
+
+Option A: "Harmony in our time."
+  - add_political_power = 50
+  - add_war_support = -0.025
+

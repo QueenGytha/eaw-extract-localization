@@ -1,0 +1,27 @@
+================================================================================
+FOCUS: LNS_black_market_contacts
+================================================================================
+Name: "Arms Shipment Diversion"
+Description: "We've convinced sympathetic griffons from the Heartlands to deliver the next weapon transport to Zeltstadt. Containing many of the newest weapons, it will be a boon to us, what we can take at least."
+
+Prerequisites: LNS_ensure_loyalty AND LNS_requisition_weapons
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.50
+
+--------------------------------------------------------------------------------
+EVENT: longsword.50
+--------------------------------------------------------------------------------
+Title: "Our Friends Abroad"
+Description: "Through Silvertalon's contacts in the Imperial Heartlands, we've convinced an arms shipment headed for Swordsson to make a stop at Zeltstadt. It contains the latest firearm models and towed artillery pieces, all packed down in neat boxes and ready to use off out-of-the-box! Unfortunately, if we were to take everything, this would undoubtedly alarm the Reformisten to a conspiracy and that someone would is moving against them in places unseen. 
+
+After deliberations within the order, it has been decided that the loss of half of the shipment would be attributed to a partisan raid on one of the few rail lines - but which half shall we take for ourselves?"
+
+Option A: "More rifles for the soldiers!"
+  - add_political_power = -75
+  - set_country_flag = LNS_more_guns_flag
+
+Option B: "Artillery is the queen of the battlefield."
+  - add_political_power = -75
+  - set_country_flag = LNS_more_artillery_flag

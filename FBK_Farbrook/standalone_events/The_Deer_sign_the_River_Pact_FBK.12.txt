@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: FBK.12
+
+TRIGGERED BY:
+  [EVENT] FBK.12
+
+Events in chain: FBK.12, FBK.13, FBK.14
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.12
+--------------------------------------------------------------------------------
+Title: [FBK.12.t - not found]
+Description: "A messenger came from the frigid North today. He claimed to speak on behalf of Hermane Gering, Chieftain of the hillponies of Farbrook. Chieftain Gering is offering us a simple deal: agree to go to war with the Federation alongside Gering, and we will be granted a large chunk of the spoils, gaining access to the rich floodplains and farmlands of the River Valleys. What will our response be?"
+
+Option A: "The lands are fertile...tell him we accept."
+  - set_country_flag = accepted_river_pact
+  - triggers: FBK.13
+
+Option B: "This isn't in our best interest."
+  - triggers: FBK.14
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.13 [triggered by FBK.12]
+--------------------------------------------------------------------------------
+Title: "The Deer sign the River Pact"
+Description: "We received word from the South today that the Deer are willing and eager to support us in our war with the River Federation."
+
+Option A: "The Federation's days are numbered!"
+  - set_country_flag = deer_yes
+  - clr_country_flag = FBK_waiting
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.14 [triggered by FBK.12]
+--------------------------------------------------------------------------------
+Title: "The Deer ignore our proposal"
+Description: "Bad news arrived today - the Deer are not interested in joining with us against the River Ponies."
+
+Option A: "Damn their eyes!"
+  - set_country_flag = deer_no
+  - clr_country_flag = FBK_waiting

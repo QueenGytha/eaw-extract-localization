@@ -1,0 +1,71 @@
+================================================================================
+EVENT CHAIN: sicameon.59
+
+TRIGGERED BY:
+  [DECISION] SIC_TRD_trade_decisions_category "The Skyfall Technology Market"
+           from: SIC_decisions.txt
+  [DECISION] SIC_TRD_light_naval_purchase "Hire Out Light Naval Specialists"
+           from: SIC_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: SIC_decisions.txt
+  [DECISION] TRD "Skyfall"
+           from: SIC_decisions.txt
+
+Events in chain: sicameon.59, sicameon.52, sicameon.62, sicameon.53
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.59
+--------------------------------------------------------------------------------
+Title: "Sicameon Wishes To Purchase Light Ships"
+Description: "The naval yards have today gotten quite an unusual order. The Sicameonese have ordered not one, but a copy of all the destroyer and light cruiser hulls that they got near. However, with the original contract limiting them to their army, of which their navy is not a part, this runs awry of the agreement. Should we stop this sale?"
+
+Option A: "Let them have their ships."
+  - add_timed_idea
+  - Grants Idea: "Hired Out Light Naval Engineers to Sicameon"
+    Description: ""
+  - triggers: sicameon.52
+
+Option B: "Stop them."
+  - triggers: sicameon.53
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.52 [triggered by sicameon.52]
+--------------------------------------------------------------------------------
+Title: "Skyfall Accepted The Deal"
+Description: "Good news everyone! Skyfall has been most helpful in facilitating the right meetings to set up our trade deal. They did take a sizable commission, so while we have the knowledge we came for, the budget is dry for now, not to mention our contacts need a while to get new people in their book to exploit and use."
+
+Option A: "Excellent"
+  - set_country_flag = SIC_TRD_made_purchase
+  - add_timed_idea
+  - Grants Idea: "Making Payments to Skyfall"
+    Description: ""
+  - triggers: sicameon.62
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.62 [triggered by sicameon.52]
+--------------------------------------------------------------------------------
+Title: "The coffers are replenished"
+Description: "The budget for our trade delegation in Skyfall has been replenished, and we should be able to once more make a purchase in Skyfall's market of technology."
+
+Option A: "Excellent news."
+  - clr_country_flag = SIC_TRD_made_purchase
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.53 [triggered by sicameon.53]
+--------------------------------------------------------------------------------
+Title: "Skyfall Refused The Deal"
+Description: "Terrible news! Our contacts in Skyfall, despite the active aid of the government have not been able to obtain the necessary deals. Rumours are swirling already that powers within the Skyfall government were behind this."
+
+Option A: "Damn and blast!"
+  - add_political_power = -25

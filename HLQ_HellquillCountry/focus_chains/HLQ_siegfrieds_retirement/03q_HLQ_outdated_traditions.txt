@@ -1,0 +1,101 @@
+================================================================================
+FOCUS: HLQ_outdated_traditions
+================================================================================
+Name: "Dispose Of Urlach"
+Description: "Urlach and his clique are our main opposition in revolutionising Hellquill. They cling to their precious traditions, and the duty of protecting the Empire, but they do not see the larger picture that is the pony threat. We'll find a suitable method of eliminating Urlach."
+
+Prerequisites: (HLQ_a_bullet_for_the_traitors OR HLQ_remove_the_old_guard)
+Cost: 6 days
+
+Effects:
+  - triggers: hellquill.49
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.49
+--------------------------------------------------------------------------------
+Title: "A Mysterious Disapearance"
+Description: "The nomination of Wingfried von Katerinburg at the head of the Order of Hellquill has been a contentious affair. Chief among his opponents had been Urlach ap Cyrod, the Rumarean knight. Deeply traditionalist, he proved himself to also be a sore loser and openly complained about the decision of the Inner Circle. Many sensed that a confrontation would soon erupt between him and the new grandmaster. Until a fateful day.
+
+At [GetDateText], Urlach left his quarters for his monthly trip to an inn on the banks of the Griffking River. The knight enjoyed to fish and relax there. However, he never came back from his trip. The owner and staff of the inn were questioned and confirmed that he did indeed visit but that they never saw him leave and his car was still there. Upon inspection of the area, no traces of him were found, nor any sign of a struggle. The knight had simply vanished.
+
+An investigation was opened into the matter but the current lead is that partisans or criminals griffnapped him."
+
+Option A: "How mysterious!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: hellquill.211
+  - triggers: hellquill.215
+  - triggers: hellquill.210
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.211 [triggered by hellquill.49]
+--------------------------------------------------------------------------------
+Title: "Conspiracy Theories"
+Description: "Wilhelm von Stackelberg was enjoying a night out at the Goldener Flügel Beer Hall, a favorite meeting place of the Order's knights and officers. The atmosphere was good but the table was slightly agitated by Friedrich, an old friend of his. The poor griff had drunk more than was reasonable and had begun to ramble. Wilhelm had already sent for a soldier to bring him back to his quarters when Friedrich suddenly slammed the table, causing several beer glass to tip over.
+
+"You are all so bloody naive! Like chicks out of their cribs! Why can't you see it?!"
+
+Wilhelm didn't respond. He hated drunks and their antics, even from a friend of his. A friend of Friedrich approached to calm him down.
+
+"Don't touch me! They've done it! They killed Urlach! They killed him because he was an inconvenience! It goes all the way from the top! From von Katerinburg! From him!"
+
+Friedrich raised himself, pointing to Edler von Wingenberg sitting at a near table. The officer noticed and glared in his direction. Wilhelm once again tried to calm Friedrich down but to no avail. He kept ranting, grabbed a bottle which he tried to empty and began to slur his words. Soon, the military police approached and took him away as they would for any drunk. He didn't try to stop it but Wilhelm sensed that there would be more.
+
+The next day, the news arrived that the knight had been demoted and arrested for sedition and slander against the Grandmaster."
+
+Option A: "We cannot allow such slander of our Grandmaster!"
+  - add_political_power = -10
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.215 [triggered by hellquill.211]
+--------------------------------------------------------------------------------
+Title: "August's Retirement"
+Description: "August von Ortelsberg had been called to the office of the Grandmaster. He was surprised. Wingfried had never shown much interest in the day to day life of the archives or even the need for historical records. When he entered, Wingfried smiled at him and stood up to come and embrace him.
+
+"Mein freund! I'm so pleased to see you. I hope you've had a good day."
+
+August was taken aback by the sudden familiarity of the Grandmaster and it took him a moment to try and answer in kind but he was interrupted nonetheless.
+
+"I have been so touched by your decision to retire. You have served us for so long and so well. It is for sure a great loss for our Order to lose a griff such as yourself, almost like one loses a memory."
+
+August froze and stared, wide-eyed.
+
+"But... My Grandmaster, I'm afraid you have been ill-informed... I'm not retiring."
+
+"Are you saying I have made a mistake, August? It pains me but no matter. Old age makes anygriff forget things. Perhaps this may refresh your memory?"
+
+The Grandmaster went to his desk and picked up a letter. He showed it to him and there it was: a letter of resignation signed by him. Forged of course but that was that. He understood the implication and meekly thanked the Grandmaster as Wingfried explained to him that he would be given a "guard" assigned to his residence so that "what happened to our dear brother Urlach never happens again".
+
+Later during the evening, August was desperately looking in his law books to find some kind of imperial recourse. Suddenly, he heard pawsteps from the corridor and jumped from his seat. He decided to hide but as the door of the archives was opening, his wing caused a book to fall. Panicking, he let out a small whimper and froze in direction of the door. It was Carl von Soldau. The soldier approached, not menacingly but with an expression of concern on his face. He extended his claw to give him a sealed letter.
+
+"You're going to the Temple of Eyr in Soldau. The prelate is a friend of mine and will protect you as best as he can. It's all I can do. Please go and don't make a fuss. For your own sake."
+
+August took the letter and sighed: "Thank you, Carl...""
+
+Option A: "He'll go, quiet or not."
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.210 [triggered by hellquill.215]
+--------------------------------------------------------------------------------
+Title: "The Arcturian Priest"
+Description: "The Temple of Arcturius in the center of Hellquill was resonating with the sound of prayers. Griffons from all corners of the city as well as knight were in attendance for this ceremony of the Entschlossenheitnacht. They would pray for a whole night before attending a community breakfast while the warriors among them would spar with traditional swords and lances. Or so they were supposed to.
+
+During the early evening, the doors of the Temple were slammed open by armed soldiers who loudly entered without a care for the faithfuls. They were lead by the recognizably large and scarred Demetrius Kamphaus who marched towards the altar of the Temple with a document in his claw. One griff left the prayer banks to stand in his way, Wilhelm von Stackelberg, knight of the Inner Circle and visibly offended by the intrusion.
+
+"What is the meaning of this, Kamphaus. This is a house of prayer!"
+
+Kamphaus stopped in front of his brother in arms, saluted and showed him the document. Stackelberg took it and began to read as Kamphaus began to explain himself.
+
+"I have no desire to perturb this ceremony but I have orders. I am to place the priest Kupferschere under arrest for subversive activities and sedition."
+
+Stackelberg raised his head towards Kamphaus, stupefied. Kamphaus tapped the sigil and signature on the document.
+
+"Order of the Grandmaster."
+
+Stackelberg acquiesced and, his face somber, stepped aside.
+
+"Proceed.""
+
+Option A: "Traitors in every corner!"
+  - add_political_power = -10

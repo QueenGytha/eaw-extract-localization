@@ -1,0 +1,226 @@
+================================================================================
+FOCUS: SIC_jojo_bizarre_adventure
+================================================================================
+Name: "Jojo's Bizarre Situation"
+Description: "During the Wingbardy-Falcor War, there was a great deal of worry over the security of Sicameonese waters which came to a head over the tiny islands of Jo and Jo, which we occupied to protect the large Sicameonese population there and limit Wingbardian intrusion. If we want to successfully attempt to negotiate with the highly revanchist Falcor, we may need to take them into consideration."
+
+Prerequisites: SIC_looking_outward
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.16
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.16
+--------------------------------------------------------------------------------
+Title: "The Jojo Question"
+Description: "During the brutal Wingbardy-Falcor War of 985-989, there was major concern over the security of our waters due to the prompt sinking of the Falcor Navy in the opening stages of the conflict, allowing Wingbardy to freely approach Falcorian waters which are shared with us. This came to a head over the tiny islands of Jo and Jo, which are home to a considerable population of Sicameonese descent and have been contested between us and Falcor over the years. At the behest of a local outcry for our intervention and the approaching threat of the Wingbardian Navy, the nearby Scarlet and Keowen militias occupied the Armada Nacional was positioned strategically to deter any attempt at a bombardment or a landing on Jojo, and after the war a local referendum was held to determine whether they would secede and join our federation, or rejoin the Falcor Principality. The vote weighed heavily in our favor and we annexed the small island chain by the will of the people there, and the devastated Falcorian military could do little to oppose the motion.
+While we maintain the claim to be legitimately sovereign over the territory, the Falcorian monarchy clearly does not recognize this claim even if they have not done much to contest it, and our relations with the Principality have been strained ever since.
+
+Some of our diplomats are now proposing something rather radical, if we ever wish to earn Falcor's trust and friendship. We could cede them the islands as a gift. While many protested this idea, many others saw that it might be the only option if we wish to mend our fences."
+
+Option A: "We shall grant them Jojo as a gift."
+  - triggers: sicameon.17
+  - triggers: sicameon.18
+
+Option B: "Jojo is ours, let us prepare the dignitaries."
+  - triggers: sicameon.18
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.17 [triggered by sicameon.16]
+--------------------------------------------------------------------------------
+Title: "An Unexpected Gift"
+Description: "During the Wingbardy-Falcor War, the Parishes occupied the Jojo Islands for what they claimed "for their own sovereign protection". Since then, those same islands have been a continuous and never-ending source of dispute between Matton and Midoria, with thinly-veiled threats and requests being exchanged near-daily. However, it seems that this dispute has suddenly come to a happy end as a delegation arrived today in [Root.capital.GetName] with a decree from [From.GetNameDef] that they have chosen to relinquish all claims on the Jojo Islands, and that they will be ceded to us as soon as the last few decrees to officially letting go of the islands have been completed
+
+Needless to say, this is a most pleasant surprise."
+
+Option A: "Oh... thank you!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.18 [triggered by sicameon.17]
+--------------------------------------------------------------------------------
+Title: "Preparing A Delegation To Falcor"
+Description: "If we are choosing to let the Jojo Question lie, the delegation has already been prepared, and they are still looking for instructions for their goals in Matton. This time, the Foreign Service has put a number of options on the table that seems realistic enough for us to pursue.
+
+The first option, favoured by some of the Tribunes is pursuing an alliance with the Principality. While this would bind us towards them in some ways, one of our largest, indeed the largest border we have is with the Principality and securing an alliance would secure us from attack from the western border, as well as on the Jojo Islands and Scarlet
+
+The second option is a bit less restrictive and is the non-aggression pact. This would not drag us into any wars that the Principality could be involved in whatsoever, but if the Principality was to fall, we could risk a large aggressive presence on our western border. On the other talon, this might be a good idea if we are going to war to the east
+
+The third option is arguably the most aggressive and involves a direct demand. Namely, that the Principality relinquish their claim on the Jojo Islands. This could, however backfire, and lead to a total breakdown in relations between our two nations. But, if accepted would bring an end to the disputes that the Jojo Islands are in, and in a favorable way to us. 
+
+Lastly, we don't have to present them with anything substantial. Rather, the delegation can be ordered to schmooze them and present with wines and other gifts to get them to offer something. Of course, they can just take it for generosity at its face value and leave it there. However, as the Jojo Islands are bound to come up in discussion, the plan calls for the delegation to lightly pressure the court in Falcor to recognize our rule over the islands."
+
+Option A: "We should seek an alliance!"
+  - triggers: sicameon.19
+  - triggers: sicameon.42
+
+Option B: "We must promise to never attack each other."
+  - triggers: sicameon.22
+
+Option C: "Demand them to recognize Jojo as part of Sicameon!"
+  - triggers: sicameon.24
+
+Option D: "We just wanted to give them a gift. Nothing else."
+  - add_political_power = 25
+  - triggers: sicameon.27
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.19 [triggered by sicameon.18]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Desires An Alliance"
+Description: "We have today received a delegation from Sicameon. The decree they are bearing with them asks for an alliance, in which we would pledge to follow them into any wars, while they would do the same. This is arguably a very tricky question, as it will mean that if they were to be involved in a war, against, say the Kingdom of Wingbardy, we would be required to follow them. On the other talon, if we were to be involved in the same, we could count on their aid. 
+
+The delegation is waiting, what shall be our answer?"
+
+Option A: "We are stronger together!"
+  - triggers: sicameon.20
+
+Option B: "Begone, peasant filth!"
+  - triggers: sicameon.21
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.20 [triggered by sicameon.19]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "Good news everyone! Our delegation has returned with a signed decree from [From.GetNameDef] stating that they will join us in any further military conflict, aggressive or defensive. This marks a significant step forward in our relations"
+
+Option A: "We are stronger together!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.20]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.42 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Sicameon Proposes A Mutual Guarantee"
+Description: "A petition arrived from the Parishes of Sicameon today, with an offer. A mutual guarantee of our independence from outside powers. While it would prevent us, like in an non-aggression pact from using our full range of tools outside of our borders, it could shore up our flanks against an invasion, if one such should happen.\n\nWe should note, however that we can probably find a way later to get out of this...just don't take too much care of our reputation abroad."
+
+Option A: "We accept."
+  - triggers: sicameon.43
+
+Option B: "We have other plans for them."
+  - triggers: sicameon.21
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.43 [triggered by sicameon.42]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Mutual Guarantee"
+Description: "We have today signed a historic treaty. A treaty that will provide for our common defence, wherever it may be needed, against whomever may attack us or out new allies. Whenever, wherever, whomever."
+
+Option A: "We shall defend each other!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.43]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.24 [triggered by sicameon.35]
+--------------------------------------------------------------------------------
+Title: "A Demand From Midoria"
+Description: "Today, something came out of Sicameon other than the usual news about tomatoes flying around or political deadlock, rather, they have arrived demanding that we relinquish our claim on the Jojo Islands! This is arguably an overt threat, but with the current balance of power in South Griffonia, they might be able, damnable as it is, to get away with doing this. What should we answer?"
+
+Option A: "Very well, the islands wanted it anyways..."
+  - triggers: sicameon.25
+
+Option B: "Jojo islands belong to us!"
+  - triggers: sicameon.26
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.25 [triggered by sicameon.24]
+--------------------------------------------------------------------------------
+Title: "Jojo Claim Recognized As Legitimate"
+Description: "For a long time, we have possessed the Jojo Islands, which have been the center of a somewhat bizarre adventure in diplomacy. Not too long ago, we demanded that Falcor relinquish their claim on those same islands as per the wishes of the inhabitants. And they have agreed to our demands, signing the Treaty of Queruscos, relinquishing their claim to the islands in perpetuity
+
+Needless to say, our diplomatic corps are partying."
+
+Option A: "Excellent."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.26 [triggered by sicameon.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Reasserts Their Claims"
+Description: "For a long time, we have possessed the Jojo Islands, which have been the center of a somewhat bizarre adventure in diplomacy. Not too long ago, we demanded that Falcor relinquish their claim on those same islands as per the wishes of the inhabitants. This has run into difficulties in Falcor, as they have chosen to reassert their own claim on them as per 984 borders. This has caused negotiations as a whole to break down as our delegation have with this demand insulted Falcorians so much that they have been kicked out."
+
+Option A: "Seems like Jojo's Bizarre Situation will go on."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.27 [triggered by sicameon.26]
+--------------------------------------------------------------------------------
+Title: "Sicameon's Generosity"
+Description: "The Sicameonese Delegation arrived today, with the whole diplomatic corps bracing for another demand for Jojo to be recognized as part of Sicameon. Instead, they came bearing gifts. The gifts have been most appreciated, both for being gifts, but also as a break from the previous barrage of requests. The whole of the bureaucratic apparatus is opening a cold one to not being forced to deal with another demand. This does still leave the question of what the road forward with this delegation should be. This need not to be a especially substantial reply. Not taking any action is still an action, after all."
+
+Option A: "They seem like good friends."
+  - triggers: sicameon.42
+
+Option B: "We no longer have a reason to attack them."
+  - triggers: sicameon.22
+
+Option C: "They can keep the islands. They deserve them."
+  - triggers: sicameon.17
+
+Option D: "Guess we'll keep them, then."
+  - add_political_power = 25

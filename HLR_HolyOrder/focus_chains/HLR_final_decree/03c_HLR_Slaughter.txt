@@ -1,0 +1,109 @@
+================================================================================
+FOCUS: HLR_Slaughter
+================================================================================
+Name: "The Shield of Hope"
+Description: "The Shield of Hope is an ancient artefact which is said to have the power to purify all evil. Even that which lingers in the most villainous hearts. To have such a weapon would greatly benefit our cause.
+
+The only problem is that the shield is said to reside within Magehold, in the very heart of the Dread League's spire."
+
+Prerequisites: (HLR_Story_Again OR HLR_New_Story)
+Cost: 10 days
+
+Effects:
+  - triggers: arcturian.71
+  - triggers: arcturian.66
+  - triggers: arcturian.72
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.71
+--------------------------------------------------------------------------------
+Title: "The Shield of Hope"
+Description: "In the depths of Magehold lies an artifact of tremendous power, a weapon rumoured to have the ability to purge all traces of necromantic or vampiric influence from an individual. Obviously, this weapon does little good against our foes in the Order. However, if it were to fall into the wrong hooves, it could be disastrous for our cause.
+
+Sadly, we have no means to properly dispose of this weapon, and as such, we can only safeguard it within our keep. Even worse, there have been rumours that the Arcturian Order is planning a raid against Magehold. We fear that this operation may be in search of this weapon. However, Rosa assures her council, claiming that Magehold's walls are impenetrable, and our armies will sweep away any desperate raids."
+
+Option A: "Let them try and take it!"
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.66
+--------------------------------------------------------------------------------
+Title: "Operation: Purifying Light"
+Description: "The Shield of Hope is a weapon of mythos, dating back to the very founding of our order. It is said to have the power to purify all evil from individuals, even those who seem beyond redemption. However, the weapon was lost early in our order's history and taken beyond our reach, to the spire in Magehold.
+
+As our war continues to drag on and defeat looks ever present, Headmaster [HLR.GetLeader] has planned a desperate raid in order to rescue this artefact and return it to Tarpian Rock.
+
+The 100 knights selected for this mission are the best of the best. Veterans who have distinguished themselves repeatedly in the field of battle.
+
+The task before them is classified as near suicidal, but they are willing to make the sacrifice if it means defeating the Dread League once and for all."
+
+Option A: "A hundred souls set out at dawn."
+  - triggers: arcturian.67
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.67 [triggered by arcturian.66]
+--------------------------------------------------------------------------------
+Title: "Our Final Victory"
+Description: "Reports came in at dawn, stating that there was absolute anarchy at the frontline. However, it was not an attack upon our forces but rather a riot amongst the enemy. It would appear that within a matter of minutes their army fragmented into hundreds of petty squabbling factions, each vying violently for control.
+
+Our army was actually caught off guard by this and when they finally organised an attack, they were confronted by little resistance. The Dread League's front collapsed and our army chased them until the sun set and exhaustion set in.
+
+When the next day broke, there was nothing. Not even a single ghoul who stood in opposition as our army marched towards Magehold.
+
+Along the way, they encountered 20 knights and a single prisoner. One of the knights held a battered shield, the Shield of Hope.
+
+According to them, they fought violently through Magehold, leading a desperate sally against the spire. They took heavy causalities but managed to breach to structure and press through its ghoul-filled corridors.
+
+Eventually, they came upon the relic room and found the weapon in question. This is when they were confronted by Rosa herself. She attempted to smite our knights but they used the shield in self defence, activating its effect upon her.
+
+She was purified and her link to the Dread League shattered, breaking apart what little unity our foe possessed.
+
+Now, the Dread League is finished and she is our prisoner."
+
+Option A: "May these knights go down in legend."
+  - annex_country
+  - triggers: deadempire.29
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.29 [triggered by arcturian.67]
+--------------------------------------------------------------------------------
+Title: "Victory Over Undeath, the End of the Dread League"
+Description (variant 1): "Through blood, sweat, and tears we have finally conquered the tide of undeath. [DED.GetLeader] and her lackeys were executed on sight when Magehold was stormed.
+
+In the ashes of the war against the dead, the living must come together to rebuild from them. The dark magic of the Dread League still taint the land, and the Arcturian Order has suffered from the Dread Blight. Only a few options are clear for us now.
+
+We must decide if the Arcturian Order should be restored, or if we must handle this cursed land ourselves."
+Description (variant 2): "Our weary eyes sweep over the ruins of what was once Magehold, the towering spires and dark walls collapsed and burning as the city was reduced to ash.
+
+Countless generations saw the undead hordes of the Dread Peninsula assault us in an attempt to expand their foul influence, with little aid we persevered through those years. Now everything has changed, now we are free from having a vampire of necromancer breath down our necks at any moment in time.
+
+The era of the Dread League is over.
+The golden era of [HLR.GetName] has only just begun."
+
+Option A: "With the Dread Legions defeated, we will now seek to purify the Dread Peninsula."
+
+Option B: "We must re-establish the Arcturian Order
+The world cannot risk another Dread March."
+
+Option C: "These lands reek of foul dark magic, the undead vermin must be purged from this world!"
+  - set_country_flag = DED_is_being_removed
+
+Option D: "The Arcturian Order will be re-established under our guidance."
+  - add_ideas = agrarian_society
+  - Grants Idea: "Agrarian Society"
+    Description: "An agrarian society is where a substantial portion of the populace, around 90%, is engaged in agriculture. The countryside is divided into countless small villages and towns, with only a few larger urban settlements. Almost all work is done manually, with minimal automation and a reliance on beasts of burden. Life is slow and unchanging, with the same traditional institutions continuing to remain in place. Only a few metropolitan individuals ever visit abroad and foreigners are a rare sight. However, these few outside connections could potentially spark an industrial revolution."
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.72
+--------------------------------------------------------------------------------
+Title: "Hope Returns"
+Description: "A small entourage of knights shambled into Tarpian Rock this morning. They numbered 20 individuals. These are the remains of the task force sent into the jaws of Magehold.
+
+While they seem exhausted, battered, and bruised, their collective spirits are high. The reason for this is a well-worn shield in their possession. It doesn't seem like much. Yet, this is the fabled Shield of Hope.
+
+By the time they reach the city's central citadel, the streets are clogged in celebration. These heroes have returned with the weapon which promises to turn the tides of this war in our favour. For now, the weapon lies in our care, being studied to try and discover its latent effects. However, word of this daring raid has gone across the front, emboldening the will of our soldiers to carry on their struggle."
+
+Option A: "May these knights go down in legend."
+  - add_ideas = HLR_shield_idea
+  - Grants Idea: "Shield of Hope"
+    Description: "Our sages are currently looking into unlocking the full potential of the Shield of Hope. However, the mere presence of this artifact has bolstered the moral of our armies across the entirety of the Arcturian Order."

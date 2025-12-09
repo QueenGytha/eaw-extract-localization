@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: GRW_GRU_fate
+================================================================================
+Name: "Fate Of Gryphus"
+Description: "It is time to decide the fate of Gryphus. Will they come about to our way of thinking, or must we bring the revolution to their doorstep by force of arms?"
+
+Prerequisites: GRW_GRU_infiltration
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.9
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.9
+--------------------------------------------------------------------------------
+Title: "[GRU.GetNameDefCap] to join us"
+Description: "It would be in the best interest of both our nations if [GRU.GetNameDef] would join us in one big Union. Shall we send representatives with an offer?"
+
+Option A: "Send the offer."
+  - triggers: gryphus.100
+
+--------------------------------------------------------------------------------
+EVENT: gryphus.100 [triggered by griffonwill.9]
+--------------------------------------------------------------------------------
+Title: "Join Prywhen?"
+Description: "Prywhen has offered to unite our nations into one big union, shall we accept?"
+
+Option A: "Yes."
+  - triggers: griffonwill.103
+
+Option B: "No."
+  - triggers: griffonwill.1012
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.103 [triggered by gryphus.100]
+--------------------------------------------------------------------------------
+Title: "Our Proposal Was Accepted By The [GRU.GetAdjective] Leadership"
+Description: "[GRU.GetNameDefCap] have agreed to join us in our glorious struggle to build one big communist union in Griffonia!"
+
+Option A: "Great."
+  - add_political_power = 10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.1012 [triggered by griffonwill.103]
+--------------------------------------------------------------------------------
+Title: "Lushi Rejects"
+Description: "The Government of Lushi has sent back our envoy, declining our request for integration. Unwilling to even discuss the matter, our envoy has been told that "The very suggestion of such a thing is a grave insult to the Lushi Nation"."
+
+Option A: "Very well, then."
+  - add_political_power = -10

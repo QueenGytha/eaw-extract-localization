@@ -1,0 +1,42 @@
+================================================================================
+DECISION: BRF_request_cores
+================================================================================
+Name: "Request Our Lands Back"
+Description: "Allied soldiers have occupied some former PLA territory, demanding payment for their contribution to our victory in the Civil War. It seems that we have to pay them if we want them to leave our rightful lands."
+
+
+Triggered Events:
+  - brodfeld_rework.112
+  - brodfeld_rework.115
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.112
+--------------------------------------------------------------------------------
+Title: "A Reward From The King"
+Description: "After the capitulation of PLA, we ordered our forces to occupy some territory previously held by communists. This land was, of course, owned by the Kingdom of Brodfeld before the Civil War began, but clearly we deserve a reward for aiding the King.\n\nHowever, he was not pleased with us holding his own lands and thus sent us an offer: We will receive a handsome amount of gold if our soldiers go back home. The lands we occupied are war-torn and poverty-stricken, so perhaps we should take the monetary reward."
+
+Option A: "So long, and thanks for all the gold!"
+  - add_political_power = -75
+  - add_political_power = 150
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Compensation For Aid"
+    Description: "We are thankful for assistance in the Civil War and have rewarded our allies with a considerably large amount of gold from the Royal Treasury."
+  - Grants Idea: "Compensation For Aid"
+    Description: "Brodfeld is thankful for our help in the Civil War and have rewarded us with a large amount of gold from the Royal Treasury."
+
+Option B: "No! These lands are rightfully ours!"
+  - triggers: brodfeld_rework.115
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.115 [triggered by brodfeld_rework.112]
+--------------------------------------------------------------------------------
+Title: "Our Lands Remain Occupied"
+Description: "[From.GetNameDefCap] has refused to accept our generous offer and have ordered their troops to garrison the lands they have occupied. They are not interested in giving us our lands back and instead wish to oppress and enslave our poor citizens."
+
+Option A: "Outrageous! Prepare for war!"
+  - add_political_power = -50
+  - add_stability = -0.1
+  - add_war_support = 0.3
+  - create_wargoal
+

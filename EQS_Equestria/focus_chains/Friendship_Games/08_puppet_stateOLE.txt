@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: puppet_stateOLE
+================================================================================
+Name: "Protect Olenia"
+Description: "With Velvet on the Olenian throne, Equestria has gained an important ally and friend. We must guarantee the safety and independence of our deer partners."
+
+Prerequisites: (stage_coup OR intervene_in_civil_war OR material_support)
+Cost: 3 days
+
+Effects:
+  - triggers: olenia.512
+
+--------------------------------------------------------------------------------
+EVENT: olenia.512
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] demands fealty"
+Description: "The ponies have requested that we become their vassals, as per the agreement for their support."
+
+Option A: "Such was our agreement."
+  - triggers: olenia.513
+
+Option B: "Perhaps we could join them as equals?"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.513 [triggered by olenia.512]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] swears fealty"
+Description: "Olenia has accepted our offer of vassalisation, and are now a subject of us."
+
+Option A: "Perfect."

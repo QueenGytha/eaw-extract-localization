@@ -1,0 +1,76 @@
+================================================================================
+FOCUS: NCH_oversee_farbrook
+================================================================================
+Name: "Oversee Farbrook"
+Description: "Even though the rightful government has taken power, Farbrook is in shambles. We will step in and take over in our ally's name."
+
+Prerequisites: (NCH_Coup_FBK_Fascist OR NCH_Ally_With_Fascist_FBK)
+Cost: 5 days
+
+Effects:
+  - triggers: greneclyf.37
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.37
+--------------------------------------------------------------------------------
+Title: "A new Farbrook"
+Description: "Farbrook has been changed by our clandestine efforts. Now we can exploit this change and ask for their annexation or their vassalisation. How should we proceed?"
+
+Option A: "Vassalisation."
+  - triggers: greneclyf.39
+
+Option B: "Annexation."
+  - triggers: greneclyf.35
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.39 [triggered by greneclyf.37]
+--------------------------------------------------------------------------------
+Title: "Greneclyf asks for Vassalisation"
+Description: "Greneclyf has approached us and asked for us to sign an offer of vassalisation. This will mean we will be their subject nation and will integrate into their empire. Should we accept?"
+
+Option A: "We accept."
+  - triggers: greneclyf.40
+
+Option B: "We refuse."
+  - create_wargoal
+  - triggers: greneclyf.42
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.40 [triggered by greneclyf.39]
+--------------------------------------------------------------------------------
+Title: "Acceptance"
+Description: "Farbrook has accepted our offer of vassalisation"
+
+Option A: "Excellent."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.42 [triggered by greneclyf.40]
+--------------------------------------------------------------------------------
+Title: "Refusal"
+Description: "Farbrook has refused our generous offer"
+
+Option A: "Drat."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.35 [triggered by greneclyf.42]
+--------------------------------------------------------------------------------
+Title: "Greneclyf Asks Us to Submit"
+Description: "We have received a formal request from Greneclyf. They ask us to integrate into their empire. Should we accept, we will cease to exist as an independent nation."
+
+Option A: "We accept."
+  - annex_country
+  - triggers: greneclyf.41
+
+Option B: "We refuse."
+  - create_wargoal
+  - triggers: greneclyf.42
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.41 [triggered by greneclyf.35]
+--------------------------------------------------------------------------------
+Title: "Acceptance"
+Description: "Farbrook has accepted our offer of annexation."
+
+Option A: "The best possible outcome."
+  - annex_country

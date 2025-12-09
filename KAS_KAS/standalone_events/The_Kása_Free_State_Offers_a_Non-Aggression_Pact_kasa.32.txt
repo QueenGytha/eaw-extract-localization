@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: kasa.32
+
+TRIGGERED BY:
+  [DECISION] ZES_generic_diplomacy "Diplomacy Actions"
+           from: ZES_decisions.txt
+  [DECISION] ZES_diplomacy_wit "Negotiate with Wittenland"
+           from: ZES_decisions.txt
+  [DECISION] FROM FROM
+           from: ZES_decisions.txt
+
+Events in chain: kasa.32, kasa.33, kasa.34
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.32
+--------------------------------------------------------------------------------
+Title: "The Kása Free State Offers a Non-Aggression Pact"
+Description: "The Kása Free State has recently approached us about signing a mutual non-aggression pact. In an increasingly violent world, they say, it would benefit us both to know that at least the border between us is safe and secure."
+
+Option A: "Yes."
+  - triggers: kasa.33
+
+Option B: "No."
+  - triggers: kasa.34
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.33 [triggered by kasa.32]
+--------------------------------------------------------------------------------
+Title: "Wittenland Signs the Treaty"
+Description: "Good news! Our overtures to Wittenland have born fruit, and they have agreed to sign the non-aggression pact between us. After Barrad, neither of us care for more conflict."
+
+Option A: "Good news indeed!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.34 [triggered by kasa.32]
+--------------------------------------------------------------------------------
+Title: "Wittenland Refuses the Pact"
+Description: "Sadly, it seems that Wittenland has no interest in the non-aggression treaty we offered. Whether that is due to their own ambitions or just distrust is hard to know, but we would do well to mind the border all the same."
+
+Option A: "What a shame..."
+  - add_political_power = 10

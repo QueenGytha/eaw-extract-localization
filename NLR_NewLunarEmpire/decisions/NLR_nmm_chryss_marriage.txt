@@ -1,0 +1,81 @@
+================================================================================
+DECISION: NLR_nmm_chryss_marriage
+================================================================================
+Name: "[Root.MarryNMMorChrys]
+
+"
+
+One-time decision
+
+Triggered Events:
+  - lunas.36
+  - lunas.37
+  - lunas.39
+  - lunas.38
+
+--------------------------------------------------------------------------------
+EVENT: lunas.36
+--------------------------------------------------------------------------------
+Title: [lunas.36.t - not found]
+Description (variant 1): "A... strange letter recently came to the palace of Her Majesty. The letter was addressed to her personally from none other than the Queen of the Changelings. This in and of itself is extraordinary, but the contents of the letter has left the entire palace in an uproar when the contents were revealed. Apparently, the Changeling Queen has extended an offer of marriage to Nightmare Moon. The Empress has ordered her agents to investigate the issue as well as for the army to be on standby for what must be some kind of ruse, surely, but even after investigating the issue, there's nothing found in this. It appears, absurd as it sounds, that the offer is legitimate. It is not a meritless offer, the Changeling Hives are powerful, but all the same, surely Her Majesty cannot be indulging this idea... surely?"
+Description (variant 2): "A... strange letter recently came to Vesalipolis. The letter was addressed to Queen Chrysalis personally from none other than Nightmare Moon, the new ruler of Equestria. This in and of itself is extraordinary, but the contents of the letter has left the entire hive in an uproar when the contents were revealed. Apparently, Nightmare Moon has extended an offer of marriage to Queen Chrysalis. The Queen has ordered her agents to investigate the issue as well as for the army to be on standby for what must be some kind of ruse, surely, but even after investigating the issue, there's nothing found in this. It appears, absurd as it sounds, that the offer is legitimate. It is not a meritless offer, under Nightmare Moon, Equestria seems to rapidly be growing more and more powerful, but all the same, surely Her Majesty cannot be indulging this idea... surely?"
+
+Option A: "I shall no longer be alone in the night!"
+  - triggers: lunas.37
+
+Option B: "What absolute drivel."
+  - triggers: lunas.37
+
+Option C: "Well, that is also a way of acquiring love."
+  - triggers: lunas.38
+
+Option D: "Have the nights made her brain rot?"
+  - triggers: lunas.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lunas.37 [triggered by lunas.36]
+--------------------------------------------------------------------------------
+Title: [lunas.37.t - not found]
+Description (variant 1): "The reply had arrived speedily, letting Queen Chrysalis know that Nightmare Moon, delighted by the audacity of the offer, has chosen to indulge it. Queen Chrysalis and Nightmare Moon are thus set to marry, uniting the Changeling Hives and the Lunar Empire. Though they will remain the rulers of their respective nations, they are all the same bound together, and will approach the future not as potential enemy, but as two halves of one whole."
+Description (variant 2): "The generous offer extended by the Queen to Nightmare Moon has been rejected. Queen Chrysalis, however, has paid it little heed. It was a daring attempt, but its failure will not stop the Hives' rise to supremacy."
+
+Option A: "That's sad."
+  - add_political_power = -20
+
+Option B: "Hurray!"
+  - add_political_power = 20
+  - add_political_power = 50
+  - triggers: lunas.39
+
+--------------------------------------------------------------------------------
+EVENT: lunas.39 [triggered by lunas.37]
+--------------------------------------------------------------------------------
+Title: "Marriage of Nightmare Moon and Queen Chrysalis"
+Description: "[This.GetNewspaperHeader] In a shocking turn of events, the leaders of the Changeling Hives - Queen Chrysalis - and of the ascendant Lunar Empire - Nightmare Moon - have been wed to each other. This political marriage has twisted the entire power balance of not just Equus, but arguably the world. Though it remains to be seen just how deep this union will run, the fact that these two revered queens and powerful entities now are united is enough to provoke deep concern across Equus, as it is unlikely that any nation will have the might to stand against both these two despots."
+
+Option A: "The world has been shaken to its core."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lunas.38 [triggered by lunas.36]
+--------------------------------------------------------------------------------
+Title: [lunas.38.t - not found]
+Description (variant 1): "The reply had arrived speedily, letting Nightmare Moon know that Queen Chrysalis, delighted by the audacity of the offer, has chosen to indulge it. Queen Chrysalis and Nightmare Moon are thus set to marry, uniting the Changeling Hives and the Lunar Empire. Though they will remain the rulers of their respective nations, they are all the same bound together, and will approach the future not as potential enemy, but as two halves of one whole."
+Description (variant 2): "Queen Chrysalis has replied, informing Nightmare Moon that she needs neither friends nor spouses, and whatever scheme Nightmare Moon is concocting will not work. Nightmare Moon has taken the news with equanimity, stating that if the Changeling Queen wish to ensure a future war, she will have it."
+
+Option A: "Night will come for you."
+  - add_political_power = -20
+
+Option B: "Hurray!"
+  - add_political_power = 50
+  - triggers: lunas.39
+

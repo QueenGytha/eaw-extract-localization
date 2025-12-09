@@ -1,0 +1,56 @@
+================================================================================
+DECISION: PLB_twin_republics
+================================================================================
+Name: "Brotherly Unification"
+Description: "The penguin flesh is weak and feeble. Yet their spirits are frozen and they are proud and noble creatures of Winter. It is thus that many within our Confederation would find it acceptable if our states were to be united in friendship and brotherhood. And so we shall extend our paws to the penguins and ask them to peacefully join our state. If they agree, we shall rise stronger together! If not, we shall respect their wishes. Though siblings do fight sometimes..."
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - scyflingb.46
+  - scyflingb.47
+  - scyflingb.48
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.46
+--------------------------------------------------------------------------------
+Title: "A Penguin-Bear Union?"
+Description: "We have received a proposal from Paw Wellington, President of [PLB.GetNameDef]. He claims that penguins and polar bears, two species which have shared the arctic for centuries, both possess "polar spirits." Since we are "natural brothers," he argues that we are destined to stand together, flipper in paw, as one united confederal nation.\n\nDespite Wellington's obvious enthusiasm, his claims are a little far-fetched. Polar bears are ferocious creatures much bigger than us, and some find it hard to believe they are acting in good faith. However, a confederation with the ursines would bring us undeniable economic and military benefits. Given how weak we both are compared to our larger neighbors, uniting with the bears may be the only way to ensure our survival."
+
+Option A: "We accept."
+  - triggers: scyflingb.47
+
+Option B: "They cannot be trusted."
+  - triggers: scyflingb.48
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.47 [triggered by scyflingb.46]
+--------------------------------------------------------------------------------
+Title: "The Penguins Accept!"
+Description: "The penguins have accepted our invitation to unite! [PNG.GetLeader] arrived today for a face-to-face meeting with Paw Wellington during which the new confederation was officialized. Ursines and penguins alike are celebrating this historic achievement and the peace and prosperity it will surely bring. After centuries of separation, the creatures of the north finally stand together as one!"
+
+Option A: "We shall never be divided again!"
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scyflingb.48 [triggered by scyflingb.46]
+--------------------------------------------------------------------------------
+Title: "The Penguins Refuse"
+Description: "We thought that [PNG.GetLeader] was a reasonable creature, but today he has shown his true colors. The penguins have rejected our invitation to unite, calling it "impossible" and "one of Paw Wellington's schemes." We know that such dishonorable behavior is commonplace outside of the polar bear clans, but we expected better from the penguins, our brothers in the land of ice and snow."
+
+Option A: "Brothers like this make you want to be an only child."
+  - add_political_power = 100
+  - add_war_support = 0.05
+  - create_wargoal
+

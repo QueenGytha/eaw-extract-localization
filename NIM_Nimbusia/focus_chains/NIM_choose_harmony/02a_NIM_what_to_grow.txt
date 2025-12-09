@@ -1,0 +1,65 @@
+================================================================================
+FOCUS: NIM_what_to_grow
+================================================================================
+Name: "What to Grow?"
+Description: "The mountainous terrain of Nimbusia is ill-suited to farm grain and other foods. Olives and wine would be better candidates, but that would make Nimbusia reliant on foreign trade. This small question has erupted into a matter of principle about the direction of the country, with reformists favouring wine, traditionalists being pro-olive and purists insiting on grain."
+
+Prerequisites: NIM_boule_deliberates
+Cost: 3 days
+
+Effects:
+  - triggers: nimbusia.7
+  - triggers: nimbusia.1
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.7
+--------------------------------------------------------------------------------
+Title: [nimbusia.7.t - not found]
+Description (variant 1): "Strategos Pegicles received some foreign dignitaries tonight and of course, the Xenoi were shown the full extent of Nimbusian hospitality. Thusly, a feast was thrown in honour of their arrival. With the food debate raging, however, many citizens had their eyes on the esteemed Strategos, wondering whether he would use his food choice to show favouritism to one of the factions in the Boule.
+
+As the night continued, the Strategos showed his fortitude to the guests, almost drinking an entire amphora of wine without problem! When this news spread the next day, many citizens interpreted this as the Strategos advising the Ecclesia to side with the reformists."
+Description (variant 2): "Strategos Pegicles received some foreign dignitaries tonight and of course, the Xenoi were shown the full extent of Nimbusian hospitality. Thusly, a feast was thrown in honour of their arrival. With the food debate raging, however, many citizens had their eyes on the esteemed Strategos, wondering whether he would use his food choice to show favouritism to one of the factions in the Boule.
+
+As the night continued, the Strategos showed particular interest in Nimbusian olives, eating plates full of the bitter food. When this news spread the next day, many citizens interpreted this as the Strategos advising the Ecclesia to side with the traditionalists."
+Description (variant 3): "Strategos Pegicles received some foreign dignitaries tonight and of course, the Xenoi were shown the full extent of Nimbusian hospitality. Thusly, a feast was thrown in honour of their arrival. With the food debate raging, however, many citizens had their eyes on the esteemed Strategos, wondering whether he would use his food choice to show favouritism to one of the factions in the Boule.
+
+As the night continued, the Strategos' guests noted that he drank almost no wine nor did he eat much of the delicacies served to him. While the guests returned to their homeland praising Nimbusian temperance, many citizens interpreted this as the Strategos advising the Ecclesia to side with the purists."
+
+Option A: "The Strategos is on our side!"
+  - add_political_power = 20
+
+Option B: "It was just a coincidence..."
+  - add_political_power = -35
+
+Option C: "The Strategos is a stallion of culture."
+  - add_political_power = 20
+
+Option D: "This can't be true!"
+  - add_political_power = -35
+
+Option E: "Cheers to our Strategos!"
+  - add_political_power = 20
+
+Option F: "He just couldn't resist, could he?"
+  - add_political_power = -35
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.1
+--------------------------------------------------------------------------------
+Title: "Planting The Seeds"
+Description: "The debate is over and the deliberations and recommendations of the Boule have been sent to the Ecclesia, the citizens' assembly. No matter the strength of the arguments, the mood of the crowd is fickle and the vote could still go either way. Both the faction leaders and the farmers of Nimbusia nervously await the outcome of the vote. The livelihood of the farmers of Nimbusia was at stake, but more importantly, the importance of trade for the emerging economy..."
+
+Option A: "Wine will make us rich!"
+  - add_timed_idea
+  - Grants Idea: "Grow Grapes!"
+    Description: "Grapes, both for consumption and the production of wine, are one of the most popular crops to grow in our nation. We have decided to promote them further, for wealth and luxury."
+
+Option B: "Olives, the fruit of wisdom!"
+  - add_timed_idea
+  - Grants Idea: "Grow Olives!"
+    Description: "Olives are grown throughout our nation, and are a popular ingredient for many dishes. Olives are also often cured and eaten alone. These "fruit of wisdom", a traditional food of our culture, are being further promoted."
+
+Option C: "Grain, to feed us in dire times."
+  - add_timed_idea
+  - Grants Idea: "Grow Grain!"
+    Description: "Grain is a staple crop of our nation and much of the world. Simple and efficient, it is a perfect crop for us to promote, allowing our people and soldiers to get through times tough and good."

@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: YAL_the_march_of_vedina
+================================================================================
+Name: "Form the March of Vedina"
+Description: "During the height of the old Empire, Vedina was independent, but trade and cultural influences kept them aligned with Griffenheim. The furthest northern extent of griffonkind should be brought more in line with the empire. They can accept my offer, or be destroyed."
+
+Prerequisites: YAL_the_northern_duchy
+Cost: 7 days
+
+Effects:
+  - triggers: yale.60
+
+--------------------------------------------------------------------------------
+EVENT: yale.60
+--------------------------------------------------------------------------------
+Title: "An Imperial Offer"
+Description: "The Griffonian Empire has arisen once more and now the Imperial troops push northwards, determined to reclaim their ancient borders. Emperor Grover II has awoken again to subjugate all of the continent under his claw and it seems he has the same intention for Vedina. In a letter the undead emperor talks at length about his admiration for [VED.GetLeader]. All pointless flattery from the conqueror, and the Queen quickly read on to his inevitable requests. Indeed, Grover II reminded Sköldsvärd of treaties made in ages past which firmly bound Vedina to the Griffonian Empire.
+Despite all legal experts claiming the contrary, he still considers these treaties valid and requests the full annexation of Vedina as compensation for our supposed treachery. However, the Emperor recognises that this might be a harsh punishment for Sköldsvärd so in his 'generosity' the Kaiser offers to instead renew the status of march for Vedina, in exchange for Oövervinnlighet, the god sword. As a symbol of Vedina, the ancient magical weapon is to be stored by the imperials, undoubtedly to humiliate us.
+The Kingdom is in a tricky position, as the Reich is turning out to be one of the most powerful countries on the planet. Are we in a position to deny Grover II's demands?"
+
+Option A: "Oövervinnlighet belongs to Vedina!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "A piece of metal is a small price to pay for autonomy."
+  - triggers: yale.61
+
+Option C: "Vedina will prosper under Imperial rule."
+  - triggers: yale.62
+
+--------------------------------------------------------------------------------
+EVENT: yale.61 [triggered by yale.60]
+--------------------------------------------------------------------------------
+Title: "The March of Vedina"
+Description: "The Queen has accepted one of my proposals and has sent me the sword of her ancestors, Oövervinnlighet or the Godsword of Broturius, as it is known in the Herzland. This artefact is worth more than her small kingdom is. The young Queen's powers are impressive, sure. The way she fought her way to power in her realm is admirable, but she has made a crucial mistake. What energy sustains me, neither scientist, priest nor enchanter can exactly tell me, but it is certain that I am more powerful than a mere griffon. This weapon, might be one of the easiest ways to subdue me, in the claws of a skilled fighter. No griffon may threaten me, or the Empire will just fall into chaos again. So this slayer of monsters must be kept safe. It is a masterpiece of craftsmanship, perhaps Arcturius the Smith forged it himself? It is a worthy sidearm for an Emperor, isn't it?"
+
+Option A: "Enjoy your autonomy, Sköldsvärd."
+
+--------------------------------------------------------------------------------
+EVENT: yale.62 [triggered by yale.61]
+--------------------------------------------------------------------------------
+Title: "The Province of Vedina"
+Description: "The Queen has, surprisingly, decided to give up her power and integrate Vedina into the Reich. You might expect me to be happy, but Sköldsvärd and her sword are now outside of my reach, protected by my own word. Vedina itself is but a small consolation for a Godsword like Oövervinnlighet. Now the north is all but secured. On paper, this was the easiest conquest, with the north lacking the industry that is so important in modern war. Vedina even succumbed without the loss of blood. Now, it is time to test the mettle of my army against our ancient enemies to secure the core lands of my empire. They will undoubtedly lack the foresight of Vedina's queen and will seek to fight me. No matter, they will not succeed."
+
+Option A: "One small step."
+  - annex_country

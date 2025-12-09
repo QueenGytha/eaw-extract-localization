@@ -1,0 +1,59 @@
+================================================================================
+EVENT CHAIN: lushi.24
+
+TRIGGERED BY:
+  [DECISION] LUS_foreign_trade "Foreign Trade"
+           from: LUS_decisions.txt
+  [DECISION] LUS_buy_grain "Buy Grain in [From.GetName]"
+           from: LUS_decisions.txt
+  [DECISION] FROM FROM
+           from: LUS_decisions.txt
+
+Events in chain: lushi.24, lushi.25, lushi.26
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.24
+--------------------------------------------------------------------------------
+Title: "Grain Deal from Lushi"
+Description: "[LUS.GetName] wants to buy quality grain in our country. It seems that their country is running the risk of a famine. We currently have a food surplus and can afford to be generous. Should we oblige and help Lushi?"
+
+Option A: "Yes, they can buy it."
+  - add_political_power = -50
+  - add_timed_idea
+  - Grants Idea: "Selling Grain to Lushi"
+  - triggers: lushi.25
+
+Option B: "No, we should not."
+  - triggers: lushi.26
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.25 [triggered by lushi.24]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] sells us grain"
+Description: "We have been saved! [From.GetName] has decided to generously allow us to buy up some of their grain reserves. The food is already on its way to the most affected areas. Soon no griffon will have to go hungry again."
+
+Option A: "Thank Eyr."
+  - remove_ideas = LUS_risk_of_famine
+  - set_country_flag = grain_deal_signed
+  - add_timed_idea
+  - Grants Idea: "Paying for Grain Imports"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.26 [triggered by lushi.24]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] rejects deal."
+Description: "We are still in dire straits, as [From.GetName] has sadly refused to sell us grain. They say that they need the food themselves and that even though they are sympathetic to our plight, that they cannot provide any assistance at this time. Let us hope that our luck improves."
+
+Option A: "Let us pray."
+  - clr_country_flag = grain_deal_in_progress

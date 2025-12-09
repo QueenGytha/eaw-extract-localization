@@ -1,0 +1,63 @@
+================================================================================
+FOCUS: OLE_storm_the_government_offices
+================================================================================
+Name: "Storm Government Offices"
+Description: "The strike has reached boiling point. It's time to take the fight to the government. We will storm and occupy offices, factories, police stations and surround the homes of the elite. We will not stop until the King is gone."
+
+Prerequisites: OLE_the_great_strike
+Cost: 10 days
+
+Effects:
+  - add_political_power = -100
+  - set_country_flag = OLE_waiting_on_johan
+  - triggers: olenia.600
+
+--------------------------------------------------------------------------------
+EVENT: olenia.600
+--------------------------------------------------------------------------------
+Title: "Communist revolution"
+Description: "The workers have taken up arms against the King, the nobles and the factory owners. Many government offices have already been overrun by common deer meanwhile the police and army stand aside, in some cases they even assist the workers. King Johan remains locked up in his palace, but the crowds around the gate are growing."
+
+Option A: "Wonderful!"
+  - triggers: olenia.601
+  - triggers: olenia.602
+
+--------------------------------------------------------------------------------
+EVENT: olenia.601 [triggered by olenia.600]
+--------------------------------------------------------------------------------
+Title: "King Johan abdicates!"
+Description: "King Johan has done the unexpected and voluntarily given up his crown! The gates of the palace were opened and the works seized it for themselves. Meanwhile, the Johan travelled to the Riksdag and as his last act, formally abdicated and passed all authority in the hooves of the Riksdag."
+
+Option A: "Long live the revolution!"
+  - add_political_power = 100
+  - remove_ideas = OLE_the_great_strike_idea
+  - set_country_flag = OLE_civil_war_avoided
+  - clr_country_flag = OLE_waiting_on_johan
+
+--------------------------------------------------------------------------------
+EVENT: olenia.602 [triggered by olenia.601]
+--------------------------------------------------------------------------------
+Title: "King Johan Flees!"
+Description: "During the night, King Johan snuck out of the Palace to an awaiting airplane to be flown to safety. He has since appeared on national radio and issued a call for all deer to take up arms against communism."
+
+Option A: "Forwards!"
+  - add_ideas = OLE_civil_war_idea
+  - clr_country_flag = OLE_waiting_on_johan
+  - start_civil_war
+  - Grants Idea: "Civil War"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.104 [triggered by olenia.602]
+--------------------------------------------------------------------------------
+Title: "Civil War in Olenia"
+Description: "[This.GetNewspaperHeader]After weeks of civil unrest in the capital, King Johan and other nobles have fled the capital, leaving it in the hooves of the citizens. Hjortland Palace has reportedly been looted, meanwhile, in the Riksdag, formerly elated officials of the banned Deer's Party have returned and are preparing to form a new government.
+
+The rebellion has spread to other cities where deer are starting to arm themselves, while military officials have voiced their support for the new government. King Johan, meanwhile, has spoken out on national radio and rallied his supporters against the communist threat.
+
+With no other options left, a state of civil war now exists in Olenia."
+
+Option A: "Interesting."
+
+Option B: "We shall win!"
+
+Option C: "We wish luck to our deer comrades."

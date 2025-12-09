@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: YAK_finalize_anti_chrysalis_pact
+================================================================================
+Name: "Anti-Chrysalis Coalition"
+Description: "Is time. We upgrade from Pact to Coalition. Attack on any member becomes attack on all members. Chrysalis become very afraid when hears this news!"
+
+Prerequisites: YAK_continent_wide_embargo AND YAK_upgrade_anti_chrysalis_pact
+Cost: 7 days
+
+Effects:
+  - Grants Idea: "Anti-Chrysalis Coalition"
+    Description: "The Anti-Chrysalis Coalition mandates all members oppose Changeling aggression militarily. An attack against one will be an attack against all."
+  - triggers: newyaks.47
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.47
+--------------------------------------------------------------------------------
+Title: "Yaks Propose Defensive Pact Against Changelings"
+Description: "The Yaks are interested in finalizing our anti-Chrysalis cooperation. They have requested that should any signatory to this Pact be attacked, all members will retaliate militarily. While this does protect us quite well, we might not want to get dragged into this..."
+
+Option A: "Of course! We'll be unbeatable!"
+  - Grants Idea: "Anti-Chrysalis Coalition"
+    Description: "The Anti-Chrysalis Coalition mandates all members oppose Changeling aggression militarily. An attack against one will be an attack against all."
+  - triggers: newyaks.48
+
+Option B: "Not our fight."
+  - triggers: newyaks.49
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.48 [triggered by newyaks.47]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Agrees to Defensive Pact!"
+Description: "[From.GetNameDefCap] has agreed to attack the Changelings should they attack any of us. Imperialist ambition shall break upon us!"
+
+Option A: "We will never be chained!"
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.49 [triggered by newyaks.48]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Refuses Defensive Pact"
+Description: "To our great concern, [FROM.GetNameDef] is not interested in joining the defensive pact. They are clearly afraid that they might get dragged into an unwinnable war."
+
+Option A: "What idiots!"

@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: solarempire.31
+
+TRIGGERED BY:
+  [DECISION] EQC_EQS_relations_category "Relations with the Metropole"
+           from: EQC_decisions.txt
+  [DECISION] EQC_break_free "Declare Independence from the Solar Empire"
+           from: EQC_decisions.txt
+  [DECISION] FROM FROM
+           from: EQC_decisions.txt
+
+Events in chain: solarempire.31, solarempire.32, solarempire.33
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.31
+--------------------------------------------------------------------------------
+Title: "Resistance in [From.GetName]!"
+Description: "It appears that after our resounding victory over the forces hostile to Harmony, the Government of our Griffonian Colony has declared their independence from us, wishing to sever all diplomatic ties to the Empire and, specifically, the Empress. The griffon lands are far away, and may not be worth chasing after - though this may be seen as a sign of weakness by the world and our enemies."
+
+Option A: "Let them go, the Empress has no interest in the Griffon Continent."
+  - add_political_power = -200
+  - clr_country_flag = EQC_considering_breakaway
+  - triggers: solarempire.32
+
+Option B: "Their punishment will be swift and merciless!"
+  - set_country_flag = EQC_destined_to_be_an_RK
+  - clr_country_flag = EQC_considering_breakaway
+  - create_wargoal
+  - triggers: solarempire.33
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.32 [triggered by solarempire.31]
+--------------------------------------------------------------------------------
+Title: "[From.Capital.GetName] Remains Silent"
+Description: "Our bold move to secure independence has paid off, as the new [From.GetAdjective] government has not shown any sign of resistance or protest to our actions. They remain a threat, but at least we are free from their rule."
+
+Option A: "Hooray!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: solarempire.33 [triggered by solarempire.31]
+--------------------------------------------------------------------------------
+Title: "[From.Capital.GetName] Mobilises"
+Description: "A Telegram from [From.Capital.GetName] has just reached [Root.Capital.GetName], stating that our Declaration of Independence is equal to a Declaration of War. We must ready ourselves for yet another war - this time against our old friends at home."
+
+Option A: "We must prepare for the worst."

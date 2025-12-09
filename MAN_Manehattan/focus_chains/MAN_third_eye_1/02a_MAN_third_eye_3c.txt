@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: MAN_third_eye_3c
+================================================================================
+Name: "Lady Lilac's Court"
+Description: "Perhaps Celestia's open courts were amongst her more ridiculous ideas. Or, perhaps she was onto something. Lady Lilac seems to think the latter. After all, it would make currying favor with Manehattan's elite and prominent awfully easy. As such, beginning quite shortly, the Protectress will hear her collaborators in a weekly court at the Crystaller building."
+
+Prerequisites: (MAN_third_eye_3a OR MAN_third_eye_3b) AND MAN_third_eye_1
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.90
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.90
+--------------------------------------------------------------------------------
+Title: "Holding Court at the Crystaller Building"
+Description: "Tonight is a very special night. At the sinfully luxurious penthouse on the very top floor of the Crystaller Building, Lady Lilac is holding court.
+The event begins with a group of ponies, all members of Manehattanite high society that have devoted themselves (or at least cautiously agreed) to aid the Protectorate's regime in exchange for favourable treatment from the changelings. Although the group is made up of renowned industrialists, owners of private banks and otherwise unbelievably rich ponies, they all seem dazzled by the luxury on display. Crystal chandeliers dot the finely painted ceiling, exquisite furniture decorates every corner, and a large display case full of meticulously crafted and very fragile glasses and various alcoholic beverages dominates the room. From the penthouse's numerous windows and balconies, one can see the entirety of Manehattan, its lights providing an awe-inspiring view - this is the highest spot in the entire city.
+The changeling general staff is already seated when the guests arrive and Lady Lilac rises in welcome to shake hooves with the ponies. The servants are hard at work, and soon enough, dinner is ready, washed down by the finest wine. Lady Lilac thoroughly entertains her guests throughout the evening by utilising her transformation magic to startle and impress. Mixed in is talk of business dealings - Lady Lilac has secured at least one major contract by the end of the night - as well as the gathering of... sensitive information, should it be required down the line. Overall, it was all in all a successful and profitable evening.
+When all is said and done, Lilac's general staff advises her to institutionalise the "court" as a sort of formal advisory council to increase her regime's legitimacy and control over Manehattan society through keeping its elites on her side.
+However, Lady Lilac is now pondering another idea. In her ambition, she wants to take inspiration from the open court sessions from Celestia's rule, open to everypony who had an issue to take up with her. A similar weekly salon, albeit more limited in scope, might further increase her control over the Protectorate, but it would be significantly more difficult to listen to so many petitioners in such a short amount of time.
+Having weighed her options, Lady Lilac finally comes to a conclusion."
+
+Option A: "Let it remain a quiescent rubber-stamp assembly of sycophants."
+
+Option B: "A salon open to the masses, in the style of Celestia's Day Court!"
+  - add_political_power = 50
+  - triggers: MAN_ELF.91
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.91 [triggered by MAN_ELF.90]
+--------------------------------------------------------------------------------
+Title: "The First Session of the Protectress' Court"
+Description: "Tick, tock, tick, tock. The grandfather clock that was brought into the penthouse to liven up the space ticked away. The noise was grating on Lilac's nerves at this point.
+When Lilac first began the endeavour of hosting a weekly salon, where the residents of Manehattan could visit her and present their carefully-vetted petitions, she had imagined that she had what it took to deal efficiently with the demands of the proles, and that at least half of the requests would be of some significance. She couldn't have been more wrong.
+The grandfather clock struck twelve. Noon. She had been there since eight in the morning, and by Chrysalis, she could swear she hadn't heard a single reasonable request the entire time. It was baffling! Just how many ponies had the free time to bother her with the most unbelievably mundane issues one could imagine? Leaky pipes, troublesome neighbours... lost keys! At this point Lilac felt very sorry for Celestia who had to put up with this madness daily for more than a thousand years.
+The next petitioner approaches her, but instead of belting out another 20-minute long tirade about \"noise pollution\" and \"clean water\", she pulls out a pistol from some hidden pocket in her gown. Lilac's heart lurches, and for a moment, she thinks it's all over, but her personal guard beats the aspiring assassin to the draw and volleys a cascade of bullets into her would-be killer. The pony is dead before she even hits the floor.
+As is natural, the incident cuts the session short as guards escort the panicked ponies outside. Lilac stares out a window into the city outside, still trembling lightly. Had the guards been just one second late to react...
+But strangely, she also felt relieved to be free of her boredom. The botched assassination attempt had been an episode of much-needed excitement in an otherwise tedious day, and the nonchalance with which she took it in stride concerned herself. The whole salon idea might have been a mistake after all. The sessions were grating on her mental health to the point where nearly getting killed seemed like an improvement. Maybe it's best to cut her losses and dissolve the court for good?"
+
+Option A: "This was a bad idea."
+  - add_stability = -0.025
+
+Option B: "If Celestia managed it for a millennia, so can I!"
+  - add_political_power = 50
+  - triggers: MAN_ELF.92
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.92 [triggered by MAN_ELF.91]
+--------------------------------------------------------------------------------
+Title: "The Protectress Dissolves her Court!"
+Description: "[This.GetNewspaperHeader]Intriguing news are making the rounds in Manehattan's gossip circles this morning. The Lady Protectress has reportedly dissolved her court during its seventh session! Everything seemed under control until an elderly pony petitioner approached her and kept mishearing Lady Lilac's replies. Two minutes into the petition, Lady Lilac flew into a rage, wailing loudly as she unleashed a magical assault on the penthouse's grandfather clock which left it reduced to ashes. She then declared, in tears, that every pony in the room was insane, that she was \"done with all these vapid, whiny petitions\" and that the court was hereby permanently dissolved. She then ordered the arrest of everypony who had contributed to her stress throughout the sessions - which she apparently had made a list for."
+
+Option A: "A somewhat understandable reaction."
+  - add_political_power = -50
+  - add_stability = -0.025

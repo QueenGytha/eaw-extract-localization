@@ -1,0 +1,40 @@
+================================================================================
+DECISION: BUF_strongheart_braeburn_friends
+================================================================================
+Name: "Meet with Braeburn"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - bufstate.72
+  - scs.97
+  - bufstate.73
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.72
+--------------------------------------------------------------------------------
+Title: "Strongheart's Best Friend"
+Description: "For many years, Chieftess Strongheart has been a good friend of the Appleloosan pony Braeburn. Now that he leads the [SCS.GetName] and she leads [BUF.GetName], peace and harmony has proven viable between ponies and buffalo. Since the integration, she has grown still closer to him, and now they're best friends.\n\n Still, some, chiefly the Elder but also her father, are uneasy about being an autonomous region of another state. To placate them, she has sent a letter to Braeburn, asking to join them as an equal ally, not a subregion. Now, we must wait for his reply."
+
+Option A: "Let us hope friendship prevails."
+  - triggers: scs.97
+
+--------------------------------------------------------------------------------
+EVENT: scs.97 [triggered by bufstate.72]
+--------------------------------------------------------------------------------
+Title: "Chieftess Strongheart's Offer"
+Description: "The leader of [BUF.GetName] has reached out to our leader Braeburn. Some buffalo are discontented with being a subregion of the [SCS.GetName], even if it enjoys autonomy. She has no intention of cutting ties, but she thinks the best course of action to ensure peace is to make the buffalo region fully autonomous."
+
+Option A: "Of course! We made them a protectorate for reparations, not to control them."
+  - triggers: bufstate.73
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.73 [triggered by bufstate.73]
+--------------------------------------------------------------------------------
+Title: "Braeburn Answers"
+Description: "Today, [SCS.GetLeader] arrived at Strongheart's Tribe tent to give his answer. He said that from now on, the buffalo and pony will be equals in alliance with Celestia, standing against Nightmare Moon, Chrysalis, and any other threats to harmony. Buffalo cheered at his words, Thunderhooves thanked him profusely, and even the Elder, for the first time in many years, smiled sincerely at a pony's offer."
+
+Option A: "Friendship really IS magic!"
+  - add_political_power = 50
+

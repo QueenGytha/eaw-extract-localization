@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: KIR_republic_postwar_focus_20b
+================================================================================
+Name: "Campaign Against Foreign Infiltration"
+Description: "Kiria will not be turned into a puppet, a mere parody of nations across the world. It is our task, and ours alone, to carry out the divine will of Concord. The Rising Fire has no need for the heresies of the rest of the world, and if it finds itself as the sole light surrounded by eternal darkness, our solution is not to change to fit in, but to burn ever brighter."
+
+Prerequisites: KIR_republic_postwar_focus_19a AND KIR_republic_postwar_focus_19b
+Cost: 3 days
+
+Effects:
+  - triggers: kirin_utility.31
+  - triggers: kirin_republic.56
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.32
+--------------------------------------------------------------------------------
+Title: "Riots in Fragrance!"
+Description: "[This.GetNewspaperHeader]Ferocious riots have erupted in Fragrance, forcing the withdrawal of the local Rising Fire garrison. The unrest began with First Priestess Rising Sun's decree ordering the dissolution of all extant independent political factions and their assimilation into the All-Communion Path of the Rising Fire. Some activists of the Marksist-Stallionist Workers' Party of Kiria, acting—according to our informants—outside of party discipline, gave a speech about maintaining democratic pluralism in the nascent Fraternal Republic and declared their intention to disobey the First Priestess's decree, in the presence of hundreds in Chrysanthemum Plaza. An attempt by Incarnadine Soldiery to arrest the dissenters was thwarted by the infuriated crowd, on whose swelling numbers the Soldiery ultimately opened fire. Soon, all of Fragrance was up in arms against the Rising Fire."
+
+Option A: "They insult Kiria!"
+  - triggers: kirin_republic.80
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.80 [triggered by kirin_news.32]
+--------------------------------------------------------------------------------
+Title: "In Theory, Theory And Practice Are The Same..."
+Description: "For all the rioting, the shouts of revolution outside, the interior of the Marksist-Stallionist Workers Party of Kiria headquarters were strangely peaceful. The communists spoke in hushed tones, struggling to decide what they ought to do. Just outside the front door, kirin were dying with paving-stones in their hooves as their only weapons against the Rising Fire's outnumbered but reasonably well-equipped soldiers. In the tea room, the debate was heating up tremendously. The young party member Cramoisy burst into the middle of a discussion between party activist Summer Spice and her aging mentor, Silver Thatch. They seemed about to come to blows.\n\n"Rising Sun is a socialist," Thatch said, almost growling, and narrowed his eyes. "Rebellion against a successful socialist revolution - even an admittedly highly agrarian and religiously-inspired one - is still reactionary. You are proposing that we stride onto the street and give our precious stocks of supplies and weapons over to reactionaries."\n\nSummer Spice seemed furious. "You said it yourself, Thatch, these are hardly socialists, they're thugs worshipping a charismatic priest. The kirin of this city are achieving revolutionary consciousness on our doorstep and you are trying to talk us into backing their oppressors? If Rising Sun's thugs are building 'socialism' - then I am a reactionary! What do you think, Cramoisy?"\n\nWithout much warning, both kirin turned to the poor mare, who stammered and looked back and forth between them. The activist who had first brought her to the MSWPK, the mentor who had taught her everything she knew of theory and praxis... but she had no time to stare. Outside the party headquarters, somekirin let out a horrible wail of agony. A Rising Fire soldier? A revolutionary? A bystander? Cramoisy gulped and tried and failed to put the sound out of her mind."
+
+Option A: "Rising Sun built socialism in Kiria. The mobs are resisting the workers' revolution!"
+  - add_political_power = 852
+  - add_stability = -0.05
+  - add_manpower = 8520
+  - set_country_flag = KIC_FRV_crisis_happened_flag
+
+Option B: "Fragrance's kirin achieved revolutionary consciousness. It's our duty to help them!"
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.33 [triggered by kirin_republic.80]
+--------------------------------------------------------------------------------
+Title: "Fragrance Revolts!"
+Description: "[This.GetNewspaperHeader]The Fragrancese have overthrown the Rising Fire, convened a Revolutionary Council and denounced Rising Sun's government in Vermilion. Forces loyal to the [KIC.GetName] have withdrawn from Fragrance and have regrouped outside the city to prepare a counterattack. Fragrance's city gates have been shut, and fighters on both sides oil their rifles and sharpen their bayonets for the upcoming battle. Barricades have been erected all around Fragrance, patching up breaches in the city walls accumulated during the city's first siege—and capitulation to the Rising Fire—and forming secondary and tertiary defence lines. The Fragrancese kirin have formed neighborhood and district councils, which begin to carry out the social revolution while the first shells from Vermilian siege artillery fall on the city. Whether the Fragrancese revolution survives will depend on the tenacity of its defenders."
+
+Option A: "Crush the revisionist vermin."
+  - add_political_power = -25
+  - add_war_support = -0.01
+  - add_ideas = KIC_FRV_revolt_hidden
+  - set_country_flag = KIC_FRV_crisis_happened_flag
+  - declare_war_on
+  - add_timed_idea
+
+Option B: "Kirin of Fragrance, to arms!"
+  - add_ideas = KIC_FRV_revolt
+  - Grants Idea: "The Fragrancese Threat"
+    Description: "Revolutionary Fragrance, a uprising not of the right or by exiled elites of the old regime but from the left and the grassroots, poses a more significant and existential threat to Rising Fire rule over Kiria than any NAKP or Autumnal resurgence."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.34 [triggered by kirin_news.33]
+--------------------------------------------------------------------------------
+Title: "Resistance in North Kiria!"
+Description: "[This.GetNewspaperHeader]As the Fragrance riots blossom into revolution, North Kiria and Greater Providence convulse in sympathy riots, strikes and protests. Old and new enemies of the Rising Fire, including remnants of the NAKP, ex-Sycee mercenaries-turned-bandits, surviving local landlords, disgruntled urban artisans and guildsmares, enraged peasantry, Way of Fire ultratraditionalist guerrillas, harmonist-liberal militias and MSWPK cells, have seized the opportunity to resolve their own grievances against the Rising Fire and each other. Rapid prophylactic crackdowns by local Rising Fire garrisons have prevented the myriad insurrectionaries from seizing power and proclaiming revolutionary governments in the other cities and settlements of the north, but the continuing unrest and insurgency will be another thorn in Vermilion's side as they hasten to suppress the Fragrancese revolt."
+
+Option A: "They will be put down, and their Fragrancese brethren shall soon follow."
+
+Option B: "Kirin of the North, rise up!"
+  - add_political_power = 100
+  - add_war_support = 0.1
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.56
+--------------------------------------------------------------------------------
+Title: "Shedding Antlers of Lies"
+Description: "Rising Sun leaned against a wall at the train station in [ROOT.Capital.GetName] and watched from the shadows, feeling a sense of deja vu overcome her as she watched members of the Incarnadine Soldiery lead an antlered figure through a crowd of kirin and to a waiting train. She remembered the day when she first laid eyes on Cherith Kattumaram, the thrall who had escaped Chital and found a new home in Kiria, and found it amusing that in a year from now, few kirin would remember that day, let alone this one, or the deer behind such commotion.
+
+A pamphlet produced by the MSWPK had recently been found circulating throughout the Realm, and it didn't take long to pin Cherith as the author behind it. The pamphlet made many proclamations espousing the strength of the ideals of Marksist-Stallionism, but most damning had been the suggestion to enshrine freedom of religious belief in the Republic's constitution. There were many things Rising Sun could point to in the pamphlet that had led to Cherith's arrest, but the suggestion that the Rising Fire should no longer play a central component in life in the Realm was unforgivable. Kiria needed the Rising Fire if it wanted to stay free and prosperous, and to suggest otherwise was not only treason, but blasphemy. It took no time at all to arrange a tribunal and find Cherith guilty of treason and blasphemy, and the punishment that awaited him was ten years' exile in Labour Settlement 07 at the base of Atramentous Rock in the Peaks of Peril. Sun thought it doubtful that Cherith would be a problem again in ten years' time.
+
+The tribunal had also been a convenient opportunity to crack down on the Marksist-Stallionist Workers' Party of Kiria; Cherith was only their most popular face in the Realm, and Sun knew somecreature else would replace him in time. At the very least, Cherith wouldn't go to the labour settlement alone, and the jeering crowd that sent him off would give him and any other subversive elements a reminder of what happens when you try to take Concord out of Kiria. Though Rising Sun knew other parties and movements both overseas and at home would denounce the move, she knew the truly pious and patriotic in the Realm would support her. If the Realm let down its guard, groups like the MSWPK would try their hardest to lead the Realm afoul of Concord's will. As Her first priestess, Rising Sun would not let that happen."
+
+Option A: ""There is no Kiria without the Rising Fire!""
+  - remove_ideas = KIC_deer_comrade
+  - clr_country_flag = KIC_deer_comrade_available

@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: BAR_repurpose_temple
+================================================================================
+Name: "Repurpose Temple"
+Description: "The temple has style but it has been used for poor purposes. It's time to repurpose the temple for even grander 'projects' for our slaves and demon containers."
+
+Prerequisites: BAR_weapon_mastery AND BAR_rock_crushers
+Cost: 7 days
+
+Effects:
+  - triggers: barrad_asinti.5
+
+--------------------------------------------------------------------------------
+EVENT: barrad_asinti.5
+--------------------------------------------------------------------------------
+Title: "Salvation"
+Description: "In the midst of a raging thunderstorm, Osvananga walked through the grandiose halls of the temple that Asinti had erected to please him. Although, finally seeing up close, Osvananga had to admit that he was not at all enthusiastic about the design. That zebra certainly had ambition, if not good taste, which meant that there would be no shortage of materials to repurpose. But when objectively evaluating the construction of the temple, Osvananga could come to only one conclusion."
+
+Option A: "Is this some kind of joke?"
+  - add_political_power = 150
+
+Option B: "There might be something here worth salvaging."
+
+Option C: "It's nice... but no."
+  - remove_ideas = BAR_temple_construct_z_f
+  - remove_ideas = BAR_temple_construct_z_l
+  - remove_ideas = BAR_temple_construct_d_f
+  - remove_ideas = BAR_temple_construct_d_l
+
+Option D: "It might have some potential..."
+  - set_country_flag = BAR_asinti_ded_count
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+
+Option E: "Great! Now tear it apart."
+  - remove_ideas = BAR_temple_construct_z_f_p
+  - remove_ideas = BAR_temple_construct_z_l_p
+  - remove_ideas = BAR_temple_construct_z_f_g
+  - remove_ideas = BAR_temple_construct_z_l_g
+  - remove_ideas = BAR_temple_construct_d_f_p
+  - remove_ideas = BAR_temple_construct_d_l_p
+  - remove_ideas = BAR_temple_construct_d_f_g
+  - remove_ideas = BAR_temple_construct_d_l_g
+
+Option F: "Now we're talking!"
+  - set_country_flag = BAR_asinti_ded_count
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"
+  - Grants Idea: "Grand Temple"

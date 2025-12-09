@@ -1,0 +1,216 @@
+================================================================================
+FOCUS: LSC_constitutional_convention
+================================================================================
+Name: "Visaginas Constitutional Convention"
+Description: "The Longsword Liberation Army has won our struggle for freedom. Now, finally at peace, we may decide the future of Longsword. And what better way to do it than with a constitutional convention?"
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - triggers: longsword.102
+
+--------------------------------------------------------------------------------
+EVENT: longsword.102
+--------------------------------------------------------------------------------
+Title: "The Visaginas Constitutional Convention"
+Description: "Now that dust across Longsword has settled, representatives from ponies and sympathetic griffons across the country have gathered in Visaginas, the ancient capital of the ponies of Longsword. The organization of the convention is haphazard and has no determined method of election, therefore Pony communities, villages, and partisan units have sent representatives picked in the way they see fit. 
+
+As expected, the Convention is divided between the two main factions which composed the Longsword Liberation Army. The Raudonieji, or the Red Faction, led by Starry Night, are composed of the Longswordian peasantry and lower classes, who joined the Partisan movement not just to liberate Longsword, but to create a society free of want as well. They call for an agrarian socialist system, a communal society where every person works to their ability and receives according to their need, and the ordinary village, not the industrial city, is glorified.
+
+The Baltieji, or the White Faction, are composed of intellectuals and descendants of the Longswordian tribal nobility called the Longswordian Kings. They wish to see Longsword restored to what it once was - a harmonious, peaceful, democratic society carrying respect to the faith of Varėnė and towards each other, and they are led by a descendant of Duke Žemaitukas, Flawless Justice.
+
+Finally, coalesced around the partisan fighter Golden Morning and Longsword's first political party, "Naujoji Grifonija", is the New Griffonia movement, a clique with rather... esoteric views of forced Pony and Griffon integration. Though their presence in the Convention is miniscule, many of the Army's griffons and ponies subscribe to their ideas and could certainly play a part."
+
+Option A: "Let the convention begin!"
+  - triggers: longsword.103
+
+--------------------------------------------------------------------------------
+EVENT: longsword.103 [triggered by longsword.102]
+--------------------------------------------------------------------------------
+Title: "Starry Night's Speech"
+Description: "For the first time in a long time, Starry Night felt nervous before a speech. For this was more than a rallying cry to fight back against the tyranny of the Black Cloaks, an appeal to rage and emotion of all those suffering under the knightly yoke. Rather, this speech was one about ideals and dreams, of how she imagined the newborn republic of Longsword. And the idea of speaking about it made her terrified to her very core. After all, the movement has gone a great way from a minor insurgency around Visaginas, integrating countless resistance groups and movements which had a single united ideal of resistance. And now representatives of them all were here, listening intently on what their current leader has to say.
+
+"Comrades..." Starry Night began, her eyes darting across the room as she tried to understand the mood, "After years of struggle and pain, we have finally become free from the bloody chains of the Reformisten and now the time has come to forge a new dream for Longsword, and with you, my faithful comrades, I will share my own."
+
+As the speech went on, any fear of being misunderstood and perhaps even mocked by former allies and helpers, who now stood as part of the ideological opposition, vanished as the mare put her heart into describing the utopia that Longsword would become under her command. A socialist country, yes, but one which respects and preserves the faiths and cultures of Longswordians, be they pony or griffon. A socialist country which doesn't blindly copy other experiments and their focus on workers, but understands that Longsword is unique and its revolution is one of the farmers and peasants. A realm of the free, where one can follow their dreams and ideals in an even and fair playing field, without being forced to conform or perish under crimson chains!
+
+The room was silent for a few moments as Starry Night finished her fiery speech, her eyes nervously darting across the room again. And..."
+
+Option A: "The Convention cheers for Longsword's hero!"
+  - set_country_flag = LSC_communist_path
+  - triggers: longsword.104
+
+Option B: "The Convention does not seem sympathetic..."
+  - set_country_flag = LSC_harmonic_path
+  - triggers: longsword.104
+
+--------------------------------------------------------------------------------
+EVENT: longsword.104 [triggered by longsword.103]
+--------------------------------------------------------------------------------
+Title: "Suspicions"
+Description: "Strange rumors have caught the attention of Starry Night and the Longswordian Vanguard. These claims concern the so-called "Naujoji Grifonija" - New Griffonia party. According to some sources which are not fully trusted by the vanguard, Golden Morning is gathering his quite numerous supporters among the armed forces for nothing less than an outright takeover of the Longswordian government. This goes completely against his previously expressed support for the idea of allowing the populace to choose their path by the movement. And while it has been noted that there has been a growing increase of military units near Visaginas, this by itself cannot be considered an act of treason as both Raudonieji and Baltieji have similarly marshaled somewhat notable forces near the capital due to fears of potential Reformisten remnants or even foreign agents.
+
+Of course, even if the sources were trustworthy and Golden Morning and his movement were preparing a military coup, Starry Night and the vanguard are simply hesitant to strike at former comrades and allies. But rumors like this do not appear randomly and thus a choice has been made of how to treat such accusations and what actions, if any should be taken against the movement."
+
+Option A: "That's nonsense."
+  - set_country_flag = LSC_fascist_path
+  - clr_country_flag = LSC_communist_path
+  - clr_country_flag = LSC_harmonic_path
+  - triggers: longsword.105
+
+Option B: "Start purging Naujoji Grifonija, just to be sure."
+  - add_stability = -0.1
+  - triggers: longsword.105
+  - triggers: longsword.182
+
+--------------------------------------------------------------------------------
+EVENT: longsword.105 [triggered by longsword.104]
+--------------------------------------------------------------------------------
+Title: "The Convention Closes"
+Description: "After many days of speeches, arguments and debates, the Visaginas Constitutional Convention is ending, with the vote on what plans for the constitution to support being the very last part of the gathering. For many it was a rather strange event, as for the first time in years the sides and allegiances in Longsword were not defined purely by one's relations with the Reformisten. For some ponies it was even more difficult due to the fact that while griffons and even some posniaks could have developed complex political views during the reign of Pallas before its final days, most equines were only given the choice of death or resistance, which for quite a few resulted in a somewhat simplistic view of politics and law. This meant that before today loyalties and ideas seemed to shift quite a bit as numerous representatives seemed to keep switching the idea of Longsword they supported after almost any event. With such circumstances it was a bit difficult to understand just what exactly constitution and type of government would be agreed upon, but now the final vote has come and..."
+
+Option A: "The Raudonieji pass an agrarian constitution!"
+  - triggers: longsword.183
+
+Option B: "The Baltieji pass a confederal constitution!"
+
+Option C: "Naujoji Grifonija seizes the day!"
+  - add_stability = -0.1
+  - triggers: longsword.110
+
+--------------------------------------------------------------------------------
+EVENT: longsword.183 [triggered by longsword.105]
+--------------------------------------------------------------------------------
+Title: "The Red and the White"
+Description: "The results of the Constitutional Convention hardly surprised Flawless Justice and the remaining Longswordian Kings - by raw numbers, they were in the minority, and they had to face off against the heroine of Longsword herself. As many arguments as they could provide in favor of their constitution proposal, her greater-than-life persona alone swayed many in her favor. As the voting and the formalities concluded, representatives of the Raudonieji and Baltieji factions have gathered in the halls of the merchant guilds in Swordsson to determine the role of the opposition from then on out.
+
+"I'm sure there is something we can figure out," Starry Night continued, earning a few raised eyebrows from the other side and getting Flawless Justice to immediately reply:
+
+"You've already gotten what you want, haven't you, Marshal Night? The Reds I've had the displeasure of talking to made it very clear that they see us merely as old geezers clinging onto a world that is supposedly never to return. If not evil landlords who should be sent to the gallows... So what is this about "working together" and "coalitions"?"
+
+"That's... simply not true," Starry defended herself. "You and your peers are Longswordian patriots too, and even under socialism, I have no qualms with listening to your advice. After all, you can provide skills which the rest of us severely lack. You, Flawless, studied in Herzland, other Baltieji did so in Swordsson - when I barely finished a few years of temple school..."
+
+The room went silent for a second, before Flawless continued again:
+
+"When the Severyanians waged their revolution, they hanged people like me off lamp posts. And here you are, offering us jobs instead."
+
+"I never tried to be like Steel Stallion, you know.""
+
+Option A: "We can work for Longsword, together."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.110 [triggered by longsword.183]
+--------------------------------------------------------------------------------
+Title: "Milžinės paunksmė"
+Description: "When the hammer fell and hope for freedom in Longsword died, Abba Povner and Ludwig von Pliater were in the North, overseeing preparations for a defense against a possible attack over the Griffking River. Neither of them were particularly interested in the politics taking place in Visaginas - they were soldiers above all else, so as long as whatever came out from the halls of the Convention guaranteed freedom for all, they were willing to serve. When news arrived of the chaos in the city, of soldiers with purple ribbons storming the Convention, of indiscriminate murder and purges of their own brothers and sisters... it left them paralyzed.
+
+Golden Morning was a difficult pony to work with. Like all of his peers, he fought not just for freedom, but a greater ideal - his ideal, however, was always far more esoteric. A vision of Longsword being a piece in the puzzle which will solve the future of creaturekind, a nation with a divine bestowed purpose to bring forth a monstrosity of a civilization. And he never shied from the fact that he would destroy as many as he needs to in order to achieve his ideal. Povner could not argue against divinity - not when their blessing guides his hoof - but this couldn't be what the Gods wanted.
+
+"And he had to kill her, too." Ludwig added bluntly. News from Visaginas were scarce, but none mentioned Starry Night's fate. Only that she was there, in the Convention, speaking on the podium when the bullets fired.
+
+"She's stronger than that, I'm sure. And I'll save her.""
+
+Option A: "Hope never dies."
+  - triggers: longsword.111
+
+--------------------------------------------------------------------------------
+EVENT: longsword.111 [triggered by longsword.110]
+--------------------------------------------------------------------------------
+Title: "Along the Paths of Destiny"
+Description: ""You've murdered your hero."
+
+The voices in his head can get contradictory sometimes. They may mutter that the end will justify the means and he needs to look past the suffering he causes because the utopia he shall construct will make it all worth it... but as soon as he raises his weapon against someone personal, they start to shut him down. Only when Golden Morning pulled out a cigarette from what was once Starry Night's pack did he realize that the gushed out voice was not inside his head, however, but instead very, very corporeal. One of the ponies in the Convention was still alive, lying battered by the Vadeiva's feet.
+
+"I did. And I don't want to make it seem I am happy about it. If it weren't for her, I wouldn't be here, after all."
+
+"Then why did you kill her, you monster?!"
+
+Slowly pulling out his revolver, Golden Morning turned towards the victim wounding his conscience, doing his best to hide a scowl.
+
+"Heroes matter only as far as what they represent - and the hero which she became certainly represented an ideal. What she represented was sweet, but it would leave Ilgakardija merely a shell of the self it could become. A future never realized, a story never told, a path never taken, one which would have led to a righteous utopia. But this utopia needs a prophet, and as long as I live, I will fight to claim it."
+
+Cocking his revolver and aiming it at the wounded pony, Golden Morning released a faint chuckle. 
+
+"Starry once told me that she believes in destiny. That part of her will always stay with me.""
+
+Option A: "Arcturius will protect me."
+  - add_manpower = -600
+  - triggers: longsword.112
+
+--------------------------------------------------------------------------------
+EVENT: longsword.112 [triggered by longsword.111]
+--------------------------------------------------------------------------------
+Title: "The Showdown"
+Description: "Not long after the Naujoji Grifonija coup, the streets of Visaginas run red once again. Elements of the Liberation Army loyal to Abba Povner and Ludwig von Pliater have begun making their way south, Golden Morning's scalp being their goal. Though the situation remains full of uncertainty, communications are practically nonexistent, and most of the nation has yet to be fully informed about what's happening in the capital, Naujoji Grifonija does have an advantage. The Kariauna under Golden Morning's hoof was loyal, better armed, and better organized than the partisan units which Povner and von Pliater commandeered. They were also aware that Starry Night's allies would try to topple them, and so could fortify in Visaginas in advance.
+
+This has gotten Golden Morning confident in their success. Clearly, the Gods favor him, not the splitter Abba and his bandits! And when the Gods manifest this victory upon his persona, their bullets will not even scratch him...
+
+The Posniak rode out of the former Constitutional Convention building, armed only with a pistol and a small party of loyal guards, leaving his subordinate officers puzzled by his recklessness. As Povner's forces descend upon Visaginas, the first of their snipers taking their shots, thousands of voices in Morning's head converge into one - challenge your old friend face to face, and show him that your gods are superior to his!"
+
+Option A: "Try and take the shot, Abba!"
+  - triggers: longsword.113
+
+Option B: "Or I'd rather not..."
+  - triggers: longsword.114
+
+--------------------------------------------------------------------------------
+EVENT: longsword.113 [triggered by longsword.112]
+--------------------------------------------------------------------------------
+Title: "Order Restored"
+Description: "Marching forth with confidence, Golden Morning expected Abba Povner to halt, realize that his former ally and the new ruler of Longsword wants to let his heart out - all of those illusions were doomed to shatter. Povner did not waste an instant as soon as he saw Morning's familiar mane, and seconds later, a sniper shot took the Posniak out, his body littering the street.
+
+Having lost their leader, the Naujoji Grifonija soon fell to disarray, many of the rank and file fled or defected, and the city was stormed by Povner's partisan forces. The entire nation is now under his hoof - unfortunately. He would have returned it to Starry Night, but all hopes of finding her alive were dashed when her corpse was found... The remnants of the Constitutional Convention have confirmed Povner's regime and granted him emergency powers under extraordinary circumstances - it falls to his shoulders to keep the revolutionary dream alive, and maybe, just maybe, find a way to take revenge against the Griffons who have made such a travesty of their country."
+
+Option A: "We will never surrender."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.114 [triggered by longsword.113]
+--------------------------------------------------------------------------------
+Title: "Order Restored"
+Description (variant 1): "Abba Povner and Ludwig von Pliater's forces, advancing upon Visaginas, found themselves unable to crack the city defenses. After several waves of battle, Golden Morning finally commanded a victorious counterattack, breaking the IIA partisans and shattering their ranks. In the ensuing chaos, both Povner and von Pliater were caught, and were given no quarter. In the following days, the Naujoji Grifonija have swept across the rest of the country, restoring order to the parishes which swore loyalty to the Red Faction.
+
+Golden Morning, the Vadeiva, now holds near total control over Longsword, which, in his broken, merciless mind, shall be the stepping stone for a utopia stretching from Rottendedam to Nimbusia. A unique specimen in world history, a perfect fusion of Pony and Griffon culture and therefore superior to both, only it can usher in a new era in history, and unite these two species under a single banner - no matter how much blood will have to be shed."
+Description (variant 2): "§YBorn§!:
+March 11th, 971
+Hellquill, Ordenstaat Hellquill
+§YBiography§!: Compared to her fellow commanders, Gimbalnas is an aberration, as she does not have experience commanding troops in the partisan war against the tyrannical Count. She first came to contact with the Liberation Army during their journeys to Hellquill to recruit support and tagged along as a resistance contact and auxiliary. Later, she dedicated herself to ideological work, pamphlets and logistics for the cause. It was in her labor in the Partisan movement that she first met Golden Morning - and his words struck a chord with her instantly. Timid, yet devout, she surrendered to his word.
+
+Now that her dear leader has become the Vadeiva of Longsword, she accepted a military commission while working with determination to transform the frontier state into a laboratory for their integrationist ideology. It was her who composed the first edition of the Quotations of Golden Morning, the small purple book carried by the Vadeiva's devout, fanatical followers. In any speech and conversation, she makes sure to cite a quote she deems meaningful. Her devotion sometimes even leads to conflict with her peers if she believes that their pragmatism or cynicism conflicts with their ideals - but, of course, Morning himself could never be wrong. He could only be misled.
+
+§YPortrait By§!: Fly"
+Description (variant 3): "§YBorn§!:
+February 16th, 962
+Swordsson, County of Longsword
+§YBiography§!: The Longsword Liberation Army knew Antanas Gogas as a loyal griffon ally and the Naujoji Grifonija movement knows him as an exemplary griff, a war veteran entrusted with the command of the integrated pony-griffon special ops units and Violet Knights. However, it is not his real name, and to the trusted few, he has quite a story to tell.
+
+His real name was Heinrich Steelclaw, and he had a comfortable life before joining the Rosewood Order as a volunteer auxiliary. Steelclaw had talent, gumption and guile, but what he lacked was morals befitting of a Rosewood Knight. From an early age, he was enraptured by card games, secretly building himself up a fortune by winning massive bets from Longswordian nobles under various aliases. Grandmistress Konrada Wavewing found out his double life when he won a high-ranking knight's weapons and suit of armor, and so he was forced to flee.
+
+Assuming one of his former aliases as his new name, Gogas wandered Longsword for years, before being drawn to the Longsword Liberation Army both due to lack of options and because of his growing contempt towards Pallas' Reformisten rule. There, he saw Golden Morning - and was drawn to his ideology by the charismatic commander's first heartfelt speech. Now a top lieutenant within Naujoji Grifonija, Gogas dedicates himself to spreading their esoteric ideals within the army and loyally commands his regiment - though, even today, he never misses a chance to play a game of poker.
+
+§YPortrait By§!: Fly"
+
+Option A: "Back to the scheduled programming..."
+  - set_country_flag = LSC_defeated_povner
+
+--------------------------------------------------------------------------------
+EVENT: longsword.182 [triggered by longsword.114]
+--------------------------------------------------------------------------------
+Title: "Darkened Morning"
+Description: "A year has passed since the Convention, and the cleansing which happened in the midst of it. Starry Night's visits to the prisons of Visaginas, once almost daily, have turned more and more infrequent - the mare's new responsibilities weighed on her and she's had less and less time to herself. Especially since these visits were not officially condoned.
+
+"Here, have this." Past the bars of the cell, she slipped through a lit cigarette, giving it to the prisoner - who accepted it after a bit of hesitation. With a faint smile on her face, Starry sat down on the other side.
+
+Golden Morning was still his attractive self - at least on the outside. According to Visaginas prison reports, ever since his imprisonment and the destruction of the Naujoji Grifonija organization, he has grown increasingly hard to get a bead on. Moody and unpredictable, speaking of betrayal and apocalyptic visions, speaking in graphic detail of just how doomed Longsword and the entire continent are, as if he's had a religious awakening.
+
+Starry didn't get a chance to experience it personally, however. Whenever she arrived to visit, he was always silent and stoic, only occasionally speaking his heart out. Mysterious, yet charming. Just the way she always remembered him, and the way she liked him.
+
+"I'm fine, thanks."
+
+"I haven't asked you how you're doing yet."
+
+"So now you won't have to. Aren't I helpful?"
+
+It got her to giggle, faintly."
+
+Option A: "Don't worry. One day, he will feel better."

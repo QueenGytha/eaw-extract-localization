@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: FRE_welth_of_the_mountains
+================================================================================
+Name: "The Wealth of the Mountains"
+Description: "The towering peaks of our beautiful country have laid untouched for so long. Many monks make these places their residence and many legends abound about our mountains. However, legends and monasteries won't help us. We must blow open these ancient vaults and seize the wealth that is stored there for ourselves!"
+
+Prerequisites: (FRE_tartan_mass_production OR FRE_develop_arms_industry)
+Cost: 8 days
+
+Effects:
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: freeponies.8
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.8
+--------------------------------------------------------------------------------
+Title: "Breezies Protest"
+Description: "It seems the cautionary tales we tell our foals actually came true. Our industrialisation efforts meant that we had to disturb some ancient homes of the little creatures. Despite monks warning us and workers sometimes laying down their tools and refusing to cut down Breezie trees, we pushed through.
+
+Now the Breezies have emerged from their homes and have been causing havoc at our new mines. They have been teasing and interrupting the miners, sabotaging our machinery and being a big nuisance overall. One of the creatures delivered a message straight to the Taoiseach. The Breezies want us to stop destroying the land in the search for crystals and other minerals. They warn that they cannot abide by us continuing to disturb their living space and that they can do much worse if we don't comply. Ignoring their demands may be disastrous, but giving concessions might show the weakness of the government."
+
+Option A: "We can make some concessions."
+  - add_political_power = -100
+  - add_timed_idea
+  - Grants Idea: "Breezies Appeased"
+
+Option B: "Who cares what those bugs say?!"
+  - set_country_flag = FRE_breezies_are_angry
+  - triggers: freeponies.9
+
+--------------------------------------------------------------------------------
+EVENT: freeponies.9 [triggered by freeponies.8]
+--------------------------------------------------------------------------------
+Title: "The Breezie Famine"
+Description: "Grim tidings, Taoiseach! It's the same story all over the country. The Breezies have enacted terrible vengeance upon us. Although their spells usually helps us, the magical creatures from the Otherworld have destroyed all crops in the entirety of Pònaidhean. There is nothing we can do, as their magic worked as if salting the earth. All our fields are barren and the ponies are beyond reproach. Without hope and without reason, we must rely on foreign imports. Millions might starve because of our arrogance. Because of your arrogance! But at least we still have our natural resources, although we probably have to trade most of them away just to stay alive."
+
+Option A: "We should have listened..."
+  - add_political_power = -100
+  - add_timed_idea
+  - Grants Idea: "The Breezie Famine"

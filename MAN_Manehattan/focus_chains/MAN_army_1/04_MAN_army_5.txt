@@ -1,0 +1,73 @@
+================================================================================
+FOCUS: MAN_army_5
+================================================================================
+Name: "The Military Ball"
+Description: "In order to show off the strength of the Manehattan garrison, we should hold a highly publicised event in the capital where we can show off our new equipment we received from the queen. What we show off... well, that's yet to be determined. Dignitaries from the Changeling Lands, Trimmel himself amongst them, will be present. Lilac will be happy to see her friends."
+
+Prerequisites: MAN_army_4 AND MAN_army_6b
+Cost: 4 days
+
+Effects:
+  - add_political_power = 70
+  - triggers: MAN_ELF.19
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.19
+--------------------------------------------------------------------------------
+Title: "A Gas-Mask Masquerade"
+Description: "The military ball is all set. It will surely send a powerful message to the entirity of the world, and especially the resistance members that still plague our lands. With this we should make a show out of this as much as possible. Lilac has arranged for grenade fireworks and rocket barrages! Just a lot of explosives, really.
+Come twilight a few hours later, and the Crystaller Building is all aglow with a gathering of Manehattan's finest and most important Changelings. Manehattan has seen hundreds and hundreds of balls over the years, but perhaps none like this: a Masque of, well, Gas-Masks. Every Changeling attending the festivities sports some kind of gas mask, spruced up in gaudy and often macabre ways. After all, it is under the aegis of the Lady Protectress that the frontier of chemical warfare is ever being pushed forwards within Manehattan's laboratories, and everypony in attendance knows it. So novel is the night that Trimmel himself is in attendance!
+This carnivalesque spectacle is a great entertainment for Lilac's generals, who take the opportunity to indulge in drunkenness and shocking the few pony guests and workers. The night is a success as far as its hosts are concerned, but stories from the pony waitstaff filter down into the city.
+Trimmel, highly drunk, makes a promise to a similarly-intoxicated Lilac. She may make one request of him of anything to help her govern the Protectorate, and he will grant it."
+
+Option A: "Some new recruits, fresh from the hives!"
+  - add_manpower = 25000
+  - triggers: MAN_ELF.20
+
+Option B: "New weapons from the forges of Vraks!"
+  - triggers: MAN_ELF.20
+
+Option C: "Panzers for days!"
+  - triggers: MAN_ELF.20
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.20 [triggered by MAN_ELF.19]
+--------------------------------------------------------------------------------
+Title: "A Night on the Town!"
+Description: "The party spills out of Crystaller Tower as Lilac, Trimmel, and a few others evade their collectively-panicking bodyguards and roam the streets. Laughing, and in Trimmel's case, still drinking, the conspiratorial bugs galavant through the city, their gas masks hiding their identities surprisingly well.
+Sometime after liberating a food cart from a poor earth pony and then crashing it into a buggy on Fourth Street, Lilac and Trimmel run out of ideas. When there are no consequences and no one can stop you, petty vandalism loses its appeal fast.
+The distant sounds of police sirens catches both of their attention. Lilac curses soddenly in their direction, vowing to personally trash the collaborator Constabulary for daring to do something about her reign of terror. Do they call it a night, or go out with a bang? Because Trimmel does have one last idea..."
+
+Option A: "Have the coastal batteries arrange a 12-gun salute in the honour of Queen Chrysalis!"
+  - add_stability = -0.005
+  - triggers: MAN_ELF.21
+
+Option B: "Let's pay a midnight visit to our favourite collaborators."
+  - add_stability = -0.005
+  - triggers: MAN_ELF.22
+
+Option C: "We'll call it quits for the night."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.21 [triggered by MAN_ELF.20]
+--------------------------------------------------------------------------------
+Title: "Here's To You, Herr Trimmel!"
+Description: "Trimmel explains his idea on the way as Lilac leads him in evading her own police. The Manehattan harbor defenses include several wide-bore gun batteries meant for repelling capital ships and any amphibious landings. But they've not been fired in so long! Surely its best to make sure, for the sake of defense, that they are still in top shape?
+The 12-gun salute that wakes the still slightly-drunk Changeling high command has no explanation. No one ordered it, and there are no targets. Middle-level officers start organizing their commands into defensive positions, and Lilac's generals lock the city down. Search parties are dispatched in every borough looking for terrorists fleeing the scene of some hitherto-unlocated bombing. Jaeger fliers flit from neighborhood to neighborhood looking for evidence of the attack.
+Trimmel and Lilac, now friends for life, are found that morning passed out next to the harbor guns."
+
+Option A: "It was worth it!"
+  - add_political_power = -50
+  - add_stability = -0.025
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.22 [triggered by MAN_ELF.21]
+--------------------------------------------------------------------------------
+Title: "Straight Out of Vraks"
+Description: "Lilac, before Trimmel can explain his plan, declares loudly and firmly that the Constabulary can go to Tartarus, and to prove this, she's going to send them there. The more she screams, the more eyes are on her, until the newly minted Collaborationist Constabulary do arrive.
+Lilac tears off her mask and taunts them, and before they can ascertain whether or not she is actually the Protectress, she punts two of them into next week.
+The next hour is a blur as Lilac and Trimmel avoid the confused cops and somehow collect a few disaffected equine youths on their way to breaking the windows of the local police station and trashing the offices while Lilac's personal guard pushes its way in to take her into protective custody. The Constabulary spread stories about just how wanton Lilac can be."
+
+Option A: "We probably shouldn't have done that..."
+  - add_political_power = -50

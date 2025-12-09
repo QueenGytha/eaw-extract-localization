@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: MNC_journey_to_the_center_of_the_mind
+================================================================================
+Name: "Journey to the Centre of the Mind"
+Description: "Our King, Eriviar, has suddenly fallen into a deep coma! Could this be the end of the King, or simply be the beginning of something new? We can only wait and pray."
+
+Prerequisites: MNC_help_people AND MNC_armouries
+Cost: 5 days
+
+Effects:
+  - triggers: mountain.2
+
+--------------------------------------------------------------------------------
+EVENT: mountain.2
+--------------------------------------------------------------------------------
+Title: "Eriviar's Coma"
+Description: "It was a calm night as you entered your chambers. You approached the window, a light breeze stroking your beaks as you approach it. You look outside and see the clear night sky above; the bright Moon and its surrounding stars. Your vision suddenly becomes fussy. You want to lift a claw and wipe your eyes but don't have the strength to move a muscle. Your body becomes numb, and you fall to the ground as everything around you becomes a blur."
+
+Option A: "..."
+  - add_political_power = -50
+  - triggers: mountain.3
+
+--------------------------------------------------------------------------------
+EVENT: mountain.3 [triggered by mountain.2]
+--------------------------------------------------------------------------------
+Title: "Whispers in the Dark"
+Description: "I know your pain, child. I know how it feels to rule but not feel adored. I, he who rules over life and death both, am not beloved. But you, my dear friend, you must understand. Your people lie to you, steal from you, would betray you at a moment's notice. Is this what you call Loyalty?
+
+I can show you true Greatness, young one. Your people must know the price of disobedience and disloyalty. They will either bow before you or crawl in the mud. They will praise my name or choke on their own words. We are allies, you and I. Lead your people to me, to Greatness. Serve me well and you shall reap the rewards of your hard work."
+
+Option A: "I shall serve."
+  - add_political_power = -50
+  - triggers: mountain.4
+
+Option B: "Get out of my head!"
+  - add_political_power = -50
+  - triggers: mountain.5
+
+--------------------------------------------------------------------------------
+EVENT: mountain.4 [triggered by mountain.3]
+--------------------------------------------------------------------------------
+Title: "The Father's Blessing"
+Description: "You feel a stinging pain in your head. You try and rub your forehead but your limbs won't quite move. Then you manage to open your eyes. Suddenly, as you look around the room with blurred vision, everything becomes clear to you.
+
+"I've been chosen. I am Maar's Chosen One!"
+
+You hear the Door open as people come running into the room, screaming your name. A lot will change, a lot MUST Change. In the name of Maar, you will lead your people to greatness."
+
+Option A: "I heed the Father's call!"
+  - set_country_flag = MNC_completely_insane
+
+--------------------------------------------------------------------------------
+EVENT: mountain.5 [triggered by mountain.4]
+--------------------------------------------------------------------------------
+Title: "A Moment of Clarity"
+Description: "You let out a weak sigh of relief. You can't quite remember what has happened. You open your eyes and everything suddenly becomes clear. With newfound energy, you sit up in your bed and think about all your mistakes in the past.
+
+"Hah, no more of that!" you say to yourself. "My griffons need a real leader, not a crazed King!"
+
+You hear the door to your room open and jump out of your bed to greet the several doctors entering your room. They are visibly surprised by your sudden surplus of energy. You dismiss them and proudly leave the room."
+
+Option A: "Time to get to work!"
+  - add_political_power = 50
+  - set_country_flag = MNC_a_moment_of_clarity

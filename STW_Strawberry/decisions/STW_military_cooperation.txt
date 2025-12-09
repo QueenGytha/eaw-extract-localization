@@ -1,0 +1,52 @@
+================================================================================
+DECISION: STW_military_cooperation
+================================================================================
+Name: "Military Cooperation with [From.GetName]"
+Description: "A single griffon knight on their own is an imposing threat, but a line of many standing together are undefeatable. This truth is all the more applicable to nations."
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - strawberry.37
+  - strawberry.38
+  - strawberry.39
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.37
+--------------------------------------------------------------------------------
+Title: "[STW.GetNameDefCap] Proposes Joint Military Training!"
+Description: "A message arrived from Strawberry today. Duchess Gabriela has extended an offer for our militaries to partake in joint exercises together, as both a show of solidarity and an exchange of ideas. Should we accept?"
+
+Option A: "They mustn't learn our military secrets."
+  - triggers: strawberry.38
+
+Option B: "What a great idea!"
+  - triggers: strawberry.39
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.38 [triggered by strawberry.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Training Proposal!"
+Description: "Unfortunately, [From.GetNameDef] were not interested in our proposal. Their response was cordial, but curt; it seems that we cannot rely on our fellow griffons as much as we had hoped."
+
+Option A: "Blast!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.39 [triggered by strawberry.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Our Training Proposal!"
+Description: "The weather was clear all week in the fields of Winterbell as our troops drilled and marched alongside visiting soldiers from [From.GetNameDef]. Both sides worked themselves hard, each aiming to prove their worth to the other, and the week was brought to a close by a three-day-long joint exercise in Osnabeak. Both sides walked away with many lessons learned and new friendships forged. If it comes to war, our troops can rest assured that any allies from [From.GetNameDef] will have their backs."
+
+Option A: "This was a valuable lesson for the both of us!"
+

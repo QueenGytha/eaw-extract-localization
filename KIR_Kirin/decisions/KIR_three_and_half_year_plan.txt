@@ -1,0 +1,46 @@
+================================================================================
+DECISION: KIR_three_and_half_year_plan
+================================================================================
+Name: "Completion of the 3½ Year Plan"
+Description: "We have succeeded what many once thought impossible. Matriarch Superior Rain Shine's ambitious plan has become a reality thanks to Premier Autumn Blaze's endless dedication to the Grand Gallop Onward. Because of their efforts, the 11th century will be a truly wonderful century for the Realm of Kiria."
+
+One-time decision
+
+Triggered Events:
+  - kirin.99
+  - kirin_news.1
+
+--------------------------------------------------------------------------------
+EVENT: kirin.99
+--------------------------------------------------------------------------------
+Title: "The Conclusion of the 3½ Year Plan"
+Description: "When the news reached Massicot that Premier Autumn Blaze was scheduled to give a speech on the radio that evening, word quickly spread to the small community of farmers on the city's borders that the Imperial Premier called her home. But the farmers were poor, even if the modernisation of the Grand Gallop Onward had already begun improving their lives, and many, her parents especially, feared that they would not be able to hear it. But thanks to a friend of a friend of a friend, Autumn's parents managed to find a radio, and the entire community gathered around the staticky device as it strained to pick up Autumn's voice from Vermilion, many kilometers away.\n\n"Citizens of Kiria!" Autumn proclaimed over the radio as soon as the broadcast began. "Today is a great day. A monumentous day! The Three and a Half Year Plan, the first phase of the Grand Gallop Onward, has been a resounding success! When I first began working with her Divinity, Matriarch Superior Rain Shine, as her Imperial Premier, I was admittedly intimidated by the sheer scale of the undertaking before us as a nation. But our success should not have been surprising. It took a group effort to make this work: Matriarch Rain Shine, who believed in the Grand Gallop Onward; the All-Kiria Plenum for National Revival, which put aside their differences to come together and create a new, modern future for the Realm; our friends overseas, who lent us money and their expertise to catch up on a century of missed innovations; and most importantly, you, the average kirin, the backbone and soul of our nation, who responded to our rallying cries of modernisation and helped in any and every little way you could. We could not be here tonight without you, and Concord, I am sure, is smiling upon her favored species. What we have accomplished would make her proud, and her favor will bless Kiria for generations!\n\n"Today is a day to rejoice, kirin of the Realm! Be together with your friends and family. Invite your neighbors over to drink and feast. Celebrate! And don't worry about getting a little carried away with your celebrations, as the Matriarch has declared that tomorrow shall be a national holiday in celebration! So to you, kirin of Kiria: good night, and may Concord bless you!"\n\nMusic signaled the end of the broadcast, but the farmers of Massicot had only just begun to cheer and stomp their hooves. In the center of it all, Autumn's mother cried tears of joy and pride, held close against her husband's chest.\n\nIt would be a lively night in Massicot, and all throughout the Realm as a whole."
+
+Option A: "We did it! We did it! Concord bless us all!"
+  - add_political_power = 150
+  - add_stability = 0.05
+  - remove_ideas = KIR_modernisation_exclamation_mark
+  - remove_ideas = KIR_modernisation_exclamation_mark1
+  - remove_ideas = KIR_modernisation_exclamation_mark2
+  - remove_ideas = KIR_modernisation_exclamation_mark3
+  - set_country_flag = KIR_national_focus_title_3_flag
+  - set_country_flag = KIR_circuit_board_company_available
+  - clr_country_flag = KIR_national_focus_title_1_flag
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Modernisation!"
+    Description: "We have embarked on one of the most ambitious projects any nation or race of people has ever endeavored to complete: the complete modernisation of our backwards and isolated country within a few short years. We will have to take care that we sever the traditional ties that hold us back with a surgical scalpel and not a bonesaw if we don't want to destroy our culture in the process."
+  - triggers: kirin_news.1
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.1 [triggered by kirin.99]
+--------------------------------------------------------------------------------
+Title: "A Grand Gallop Onward!"
+Description: "[This.GetNewspaperHeader]On the steps of the Vermilion Palace with the Matriarch Superior of Kiria by her side, Premier Autumn Blaze proudly proclaimed to the world that the Realm of Kiria had concluded its ambitious Grand Gallop Onward and was ready to rejoin the international community. Many thought that cramming a century's worth of technological and societal advancements into three and a half years of modernisation would be an impossible feat, but the kirin have managed to achieve it nevertheless. With a new major power entering the stage in Eastern Zebrica, many neighbors of the kirin are now left to wonder just what a resurgent Kiria means for them, and how they will tip the global balance of power."
+
+Option A: "With Concord's blessings, we have succeeded!"
+
+Option B: "The world welcomes Kiria to the international community."
+

@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: CYA_new_economic_minister2
+================================================================================
+Name: "Farmland Expropriations"
+Description: "The new proposed development plan requires us to obtain several plots of farmland situated outside of the cities. Although the land could be easily taken, it would invite unrest from the disenfranchised farmers. This predicament must be resolved in order to further our goals."
+
+Prerequisites: (CYA_new_economic_minister OR CYA_new_industrial_minister)
+Cost: 8 days
+
+Effects:
+  - triggers: cyan.34
+
+--------------------------------------------------------------------------------
+EVENT: cyan.34
+--------------------------------------------------------------------------------
+Title: "The Debate On Eminent Domain"
+Description: "The new cabinet has proposed a development plan of previously unmatched size and opportunity, which will certainly bring us to an industrial golden age. However, the project requires more land than the government currently owns. A solution has been proposed to simply deprive farmers of their property, specifically the ones who are not producing sufficient amount of grain. A debate has been on how much should the farmers be compensated for their land, if at all, but [CYA.GetLeader] has suggested that the proposal can be scaled down, to avoid any disturbance of the common folk. What is our decision on this dispute?"
+
+Option A: "Give them a pittance, to quell their dissatisfaction."
+  - add_political_power = -100
+
+Option B: "We have every right to take what we need!"
+  - add_stability = -0.15
+
+Option C: "On second thought, we don't need the land."
+  - add_political_power = -250

@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: equestria.139
+
+TRIGGERED BY:
+  [DECISION] EQS_celestia_evil_meter_category "Princess's Burden"
+           from: EQS_decisions.txt
+  [DECISION] EQS_conscription_decision "Consider Introducing Conscription"
+           from: EQS_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.139
+--------------------------------------------------------------------------------
+Title: "Issue of Conscription"
+Description: "Since Equestria has not been touched by war in centuries, drafting ponies into military was never necessary. However, with growing threat on horizon, some politicians have proposed to institute a draft to better prepare our country for the coming storm."
+
+Option A: "Nonsense, peace will prevail."
+  - add_political_power = 20
+  - clr_country_flag = manpower_laws_blocked
+
+Option B: "A limited draft shall suffice."
+  - add_political_power = -150
+  - add_ideas = limited_conscription
+  - clr_country_flag = manpower_laws_blocked
+  - add_timed_idea
+
+Option C: "We have to be prepared for anything - institute extensive conscription."
+  - add_political_power = -300
+  - add_war_support = 0.1
+  - add_ideas = extensive_conscription
+  - clr_country_flag = manpower_laws_blocked
+  - add_timed_idea

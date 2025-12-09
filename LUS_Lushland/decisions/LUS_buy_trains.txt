@@ -1,0 +1,36 @@
+================================================================================
+DECISION: LUS_buy_trains
+================================================================================
+Name: "Purchase Trains in [From.GetName]"
+
+Grants Ideas:
+  - Grants Idea: "Paying for Trains"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - lushi.19
+  - lushi.20
+
+--------------------------------------------------------------------------------
+EVENT: lushi.19
+--------------------------------------------------------------------------------
+Title: "[From.GetName] signs the deal."
+Description: "The government of Lushi signed the deal and the trains we have prepared for them are now on the way to Lushian lands. We should expect their payment shortly. Let us hope this only strengthens the friendship between us!"
+
+Option A: "A good deal."
+  - clr_country_flag = had_train_deal_with_lushi
+  - clr_country_flag = LUS_delayed_the_deal
+  - add_timed_idea
+  - add_timed_idea
+  - triggers: lushi.20
+
+--------------------------------------------------------------------------------
+EVENT: lushi.20 [triggered by lushi.19]
+--------------------------------------------------------------------------------
+Title: "Lushi signs deal with [From.GetName]"
+Description: "The government of [LUS.GetNameDef] has purchased trains in [From.GetNameDef]. They have sent us a polite letter explaining that [From.GetNameDef] had a better deal at this time. It seems we can't win them all."
+
+Option A: "That's a shame."
+

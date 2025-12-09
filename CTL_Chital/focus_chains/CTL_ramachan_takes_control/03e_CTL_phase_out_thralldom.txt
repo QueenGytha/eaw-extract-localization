@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: CTL_phase_out_thralldom
+================================================================================
+Name: "Decide Davirtannen's Fate"
+Description: "Benjen Davirtannen is a good industrialist but he is also a shrewd politician in his own right having served on the council for many years. He is a survivor above everything else and with an offer of peace and some mild threats, I'm sure he can be made to willing step out of the way of progress."
+
+Prerequisites: CTL_begin_the_land_reform AND (CTL_control_economy OR CTL_subsidize_waterfront_industries)
+Cost: 8 days
+
+Effects:
+  - remove_ideas = CTL_the_rmec
+  - set_country_flag = CTL_davirt_is_marginalized_smh
+  - clr_country_flag = CTL_davirt_is_neutral_smh
+  - triggers: chital.52
+
+--------------------------------------------------------------------------------
+EVENT: chital.52
+--------------------------------------------------------------------------------
+Title: "The Other Benjen"
+Description: "His front hooves were shaking when Benjen Davirtannen wandered into the den of Hira Ramachan for the very first time - the seat of the spy mistress and now Diwan's iron hold over the Yarildom of Chital.
+
+Hira had summoned him to a meeting after months of uncertainty, where Benjen continued to pace around the old factory, instructing his workers and drafting up policies for reform that would all end up in the wastebasket. Hira was no Benjen, and Davirtannen did not want to risk his reputation and livelihood by pushing for reform too much. Hoversholm may be tolerated, but him? No doubt Davirtannen was a symbol of the old regime to Hira, a decadent industrialist with no interest in sharing any of his power with poor Olenian nor any Southern native.
+
+Now, however, that fragile peace between them had been shattered, and Davirtannen found himself before Hira, crowned in the finest regalia fit only for a Princess of Chital, let alone a humble spymistress, and Bhushan and Marsha Gurat, her willing puppets in the grand quest for power that had taken the young deer to rulership.
+
+"Madame Hira," Davirtannen bowed, "I had not expected that you would call upon me now, some months after you had first taken power, not of course that I had any reservations about such a coup. My only duty is to serve Chital, of course, and accomplish the great goals of the Benjen IV Industrial Bureau."
+
+He forced a smile while Hira entertained a whisper from Bhushan. The delicate little noble who had first been appointed to the position of councildeer so many years ago now seemed a giant, and Davirtannen knew the fate of his operations was all in her hooves - Hira's. The famously fickle and jovial lady who spent most of her time in public laughing with others, reading and listening to cheap Equestrian entertainment, and if the rumours about deviancy were true, certain... other things, was the sole arbiter of the position of the old and weathered industrialist, but Davirtannen wondered if all that fanfare was just an act, a disguise. It didn't matter now. What mattered was her response.
+
+"I have called you here for many reasons Davirtannen, but hearing your old spiel about service to the crown was unfortunately not one of them," Hira smiled to herself and Marsha Gurat snickered next to her, "The fact is that I have missed exacting the judgement of the Axis upon you, as one of the Council, but I had been pondering your place in Chital for many months."
+
+A pause took the room as Hira chose her next words with careful deliberation:"
+
+Option A: "Mr Davirtannen, We would be honoured to have you."
+
+Option B: "Mr Davirtannen, We cannot tolerate traitors."
+  - add_political_power = 50

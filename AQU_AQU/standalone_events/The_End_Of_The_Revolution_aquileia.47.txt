@@ -1,0 +1,39 @@
+================================================================================
+EVENT CHAIN: aquileia.47
+
+TRIGGERED BY:
+  [DECISION] JER_revolution_category "The Second Revolution"
+           from: JER_decisions.txt
+  [DECISION] JER_revolution_mission "The Fire Rises"
+           from: JER_decisions.txt
+  [DECISION] JER "Aquileia"
+           from: JER_decisions.txt
+
+Events in chain: aquileia.47, aquileia_news.4, aquileia_news.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.47
+--------------------------------------------------------------------------------
+Title: "The End Of The Revolution"
+Description: "Despite their plots and schemes, the revolutionary plot failed before it could truly begin. Thanks to the decisive action by our king and our vassals we have managed to nip the revolution in the bud. Aquileia stands firm today as loyalty won out among the people!"
+
+Option A: "Long live the King!"
+  - add_political_power = 200
+  - add_stability = 0.20
+  - clr_country_flag = JER_cant_do_war_focuses
+  - triggers: aquileia_news.4
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.5 [triggered by aquileia_news.4]
+--------------------------------------------------------------------------------
+Title: "The Failed Revolution"
+Description: "[This.GetNewspaperHeader]With the surrender of the last Republican forces, the second unsuccessful revolution in Aquileia comes to an end. Many griffons died in the struggle, but to no avail. The supporters of the Kingdom have disarmed the revolutionary armies and captured many leaders of the Republic. It is expected that, just like with the first Aquileian Republic, a reign of terror will now begin to purge the last remnants of republicanism in Aquileia."
+
+Option A: "It's over then..."
+
+Option B: "Hang the traitors!"
+
+Option C: "They failed again, as expected."
+
+Option D: "Depressing."

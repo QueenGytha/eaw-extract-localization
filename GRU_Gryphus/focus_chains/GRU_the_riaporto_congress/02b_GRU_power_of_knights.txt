@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: GRU_power_of_knights
+================================================================================
+Name: "The Power of the Order"
+Description: "During the Congress, grandmaster Weissfisch of the Order of Opinicus has been fervently arguing on the order's behalf. As it is, they are a mighty force, but the Grandmaster argues the order could become unrivalled if given the backing to do so."
+
+Prerequisites: GRU_the_riaporto_congress
+Cost: 3 days
+
+Effects:
+  - triggers: gryps.2
+  - triggers: gryps.7
+  - triggers: gryps.34
+
+--------------------------------------------------------------------------------
+EVENT: gryps.2
+--------------------------------------------------------------------------------
+Title: "Debate: The Power of the Knightly Orders"
+Description: "During the afternoon, Grandmaster Weissfisch requested the word to speak and pushed his way onto the stage, ignoring the concerns raised about scheduling conflicts as he spoke up, speaking of how his order for centuries had guarded the southern flank of Griffonia and how they had asked for nothing but the ability to carry out this duty. Yet, he said, in these times they had been left a withering husk, ill equipped for the challenges ahead. He requests that the Congress moves to strengthen the position of the knights so that they may carry out their duty even in this new age."
+
+Option A: "Strengthen their powers."
+  - Grants Idea: "The Military Order of Opinicus"
+    Description: "The Militärorden der Brüder vom Herzlandisch Haus der Heiligen Opinicus, simply called the Order of Opinicus by most, is a brotherhood of knights established by Emperor Grover II during his military campaigns in the Riverlands. They were given the sacrosanct task of guarding the southern border of the Empire against pony scum, and have loyally fulfilled their duty ever since. However, the leaders of the order have grown increasingly tired of merely sitting in place and think they should go on the offensive. Unfortunately for them, the Gryphussian government would never allow them to do such a thing.
+
+Unless they get rid of the government and assume direct control over the nation, that is..."
+
+Option B: "The Knights are an anachronism!"
+  - add_political_power = -75
+
+--------------------------------------------------------------------------------
+EVENT: gryps.7
+--------------------------------------------------------------------------------
+Title: "The Indigenes' Appeal"
+Description: "Representatives from the indigenous Gryphussians have made an appeal at the congress for the Free Towns to rein in the Order of Opininicus.
+
+The knights have been recently expanding their holdings into land the Gryphussians have evidence is their by ancient law and custom. The knights, meanwhile, point to their need to secure the area to contain eventual threats from Barrad and their ancient mandate to protect the region."
+
+Option A: "The Knights are our allies."
+  - add_political_power = -50
+  - set_country_flag = GRU_kvp_finished
+
+Option B: "We must respect the rights of the locals."
+  - add_stability = 0.05
+  - set_country_flag = GRU_kvp_finished
+
+--------------------------------------------------------------------------------
+EVENT: gryps.34
+--------------------------------------------------------------------------------
+Title: "The Two Houses of Camafeu"
+Description: "The town of Camafeu has for a long time been controlled by two Trading Houses, La Gallo Rojo and La Pavo Azul, and these two have for almost a century been locked in a constant power struggle that has gone so far as to lead to fighting in the streets. Both sides have come to the Congress and have by now taken up weeks of time to get a judgement in their favor.
+
+Unless we want this congress to continue for months on end while these two arch-enemies bicker, we have to make a snap judgement on who is in the right. Right now, it does not even matter who is right, just that we need to get these idiots out of the chambers so we can get anywhere."
+
+Option A: "Let La Gallo Rojo have the victory..."
+  - add_political_power = -50
+
+Option B: "I don't know, go with La Pavo Azul..."
+  - add_political_power = -50

@@ -1,0 +1,30 @@
+================================================================================
+DECISION: hold_the_fascist_national_referendum
+================================================================================
+Name: [hold_the_fascist_national_referendum]
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - political.18
+
+--------------------------------------------------------------------------------
+EVENT: political.18
+--------------------------------------------------------------------------------
+Title: "Fascists Demand Referendum"
+Description: "The rapidly growing [Root.GetAdjective] fascist movement has never claimed that they need majority support before they seize power, counting on uniting the nation under their leadership once their rule is established. However, it seems their public support has grown rapidly. Many fascists are now calling [Root.GetLeader] a hypocrite, claiming to represent the wishes of the people while in reality turning a deaf ear to the masses.\n\nThe call for a referendum has been dismissed as typical attempts at disrupting the system by [Root.GetRulingParty] members so far, but at least it's a political measure. If we do not act now, the fascists may choose the violent struggle as a better path to power."
+
+Option A: "Suppress this hateful movement!"
+  - add_political_power = -100
+  - add_stability = -0.05
+  - add_timed_idea
+  - add_timed_idea
+
+Option B: "Don't pay any attention to them."
+  - add_stability = -0.05
+  - add_timed_idea
+
+Option C: "If the people want it, we'll hold the referendum."
+  - add_stability = -0.05
+

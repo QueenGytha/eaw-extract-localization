@@ -1,0 +1,29 @@
+================================================================================
+EVENT CHAIN: MAN_ELF_new.300
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF_new.300
+
+Events in chain: MAN_ELF_new.300, MAN_ELF_new.301
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.300
+--------------------------------------------------------------------------------
+Title: "A Missed Payment"
+Description: "Strange news from Manehattan. The recent shipment of love, according to the post-war agreements has not crossed the border on time. Diplomatic communications have given no reply, only a vague reply of 'Future promises and renegotiations'. Perhaps, with the recent developments in Manehattan, it is time to 'renegotiate' the treaty in another way."
+
+Option A: "Yes. A renegotiation."
+  - triggers: MAN_ELF_new.301
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.301 [triggered by MAN_ELF_new.300]
+--------------------------------------------------------------------------------
+Title: "Another Communiqué from Vesalipolis"
+Description: "We, the Queen's Court of Vesalipolis hereby state our greatest disappointment in the lack of the Federation of Eastern Equestria to fulfill their part of the Treaty of Manehattan as the lack of a shipment of love has been noted by the Revenue Service. The Queen's Court, reminds the Federation of Eastern Equestria that the Treaty obligates the Federation to provide love to the Queen's Court of Vesalipolis and failure will prompt the Court to activate Article 2 of the Treaty, known commonly as the 'Intervention Clause'"
+
+Option A: "Throw it in the bin."
+  - add_political_power = -20
+  - set_country_flag = MAN_has_received_warning_from_CHN_for_failing_love_tax
+  - add_timed_idea
+  - Grants Idea: "§RLove Tax Probation§!"

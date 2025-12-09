@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: FRN_integration_or_self_reliance
+================================================================================
+Name: "Integration Or Self-Reliance?"
+Description: "While cooperation with Wingbardy has indeed proven to be very beneficial for us, there have undeniably been some disadvantages from it as well. However, this does not mean we need to abandon Wingbardy. Instead, we can either integrate our nation into the Wingbardian sphere, or open negotiations and, with the aid of Wingbardy, become able to fend for ourselves."
+
+Prerequisites: FRN_embrace_wingbard_culture AND FRN_end_personality_cult
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.61
+
+--------------------------------------------------------------------------------
+EVENT: francistria.61
+--------------------------------------------------------------------------------
+Title: "Question Of Sovereignty"
+Description: "There was already debate before about [FRN.GetNameDef] cutting its ties to Wingbardy due to excessive Wingbardian influence, and now similar talks have resurfaced, albeit in a different form. Griffons in the lower chamber of the parliament began to demand something to be done about the issues caused by our ally's meddling in our affairs, which motivated Lady Bianca and Baron Dante to once again bring up anti-Wingbardy arguments. However, no one was proposing cutting ties anymore, but rather certain restructing and renegotiation, so [FRN.GetNameDef]'s reliance on Wingbardy would not be so problematic. Because of this, even Governor-General Vittorio stood on the side of the anti-Wingbardian faction, leaving Viscountess Ippolita by herself.
+
+After many discussions and meetings in both lower and upper chambers of parliament, possible solutions were narrowed down to two. First option would be to formally transfer responsibility of many economic and military matters to Wingbardy while clearly defining which aspects would remain under [FRN.GetAdjective] control, thus protecting parts of the nation's sovereignty. However, this would basically mean turning [FRN.GetNameDef] into a vassal state of Wingbardy, albeit with extensive autonomy. Vittorio and a majority of the lower chamber supported this proposal. The second option would require more effort, negotiations and political balancing acts, but would gradually deal with the issues of Wingbardian dependence, hopefully keeping [FRN.GetNameDef]'s sovereignty fully intact. This solution was favoured by Lady Bianca and Baron Dante.
+
+After these proposals were drafted into proper form, a democratic vote would be held, deciding which solution to implement, with the Arengo having a final say in the matter."
+
+Option A: "Becoming a nominal vassal is not so bad."
+  - remove_ideas = FRN_wingbardian_dependance
+  - triggers: francistria.62
+
+Option B: "One way or another, we will be less dependent on them!"
+  - add_political_power = -75
+  - Grants Idea: "Reduced Dependence"
+    Description: "Wingbardy's excessive influence over Francistria has been sharply reduced, with reforms and policy changes aimed at preserving the country's eroded sovereignty. However, Wingbardy retains much of its control and we still have not fully relearned how to fly with our own wings. More work needs to be done to fix the situation."
+  - triggers: francistria.63
+
+--------------------------------------------------------------------------------
+EVENT: francistria.62 [triggered by francistria.61]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Seeks Closer Ties"
+Description: "The bicameral parliament of [FRN.GetNameDef] has contacted our government, wishing for us to formally take responsibility for many economic and military matters in the nation. Wingbardian influence in the country had long been informal and far-reaching, causing many issues with the locals. This new proposed treaty would resolve these issues, albeit it technically means [FRN.GetNameDef] will become a vassal state of ours.
+
+Of course, this proposal is mutually beneficial, so [WNG.GetLeader] and the rest of the government are happy with accepting it. All that remains is signing the treaty, and we will have a loyal, autonomous vassal state, who will no longer suffer from our representatives in their country overstepping their boundaries. [FRN.GetNameDef] has long been a friend of ours, so if anything this simply reassures our close relations."
+
+Option A: "Let us face the future together!"
+
+--------------------------------------------------------------------------------
+EVENT: francistria.63 [triggered by francistria.62]
+--------------------------------------------------------------------------------
+Title: "Amending Issues With Our Relationship"
+Description: "It took over a year, but tenacity has paid off and the issues with over-reliance on Wingbardy have for the most part been taken care of. Wingbardian companies can no longer exploit the [FRN.GetAdjective] economy and have to fairly compete with local businesses, tariffs on several goods have been imposed while they have been lowered on others, the Wingbardian army has trained enough [FRN.GetAdjective] officers so we no longer need our ally to manage our own army, and so on.
+
+The changes are numerous, and have successfully saved [FRN.GetAdjective] sovereignty while maintaining good relations with Wingbardy. It required a great amount of time and effort, but the matter is now dealt with."
+
+Option A: "We no longer have to worry about that."
+  - add_political_power = -75
+  - remove_ideas = FRN_reduced_dependance

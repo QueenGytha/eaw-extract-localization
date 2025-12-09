@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: war_justification.3
+
+TRIGGERED BY:
+  [EVENT] war_justification.3
+
+Events in chain: war_justification.3, war_justification.203
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.3
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Warns Against [From.GetAdjective] Communism"
+Description: "'Is there a bigger threat to our way of life, or indeed the way of life itself, than communism? This plague that threatens to make the slaves, not the masters, rule every nation, to abolish the nation itself, to abolish people and their history. We will take [From.GetName] and abolish the communist plague.'
+
+[Root.GetLeader]'s hatred of communists has been well known since before [Root.GetRulingParty]'s rise to power, but it appears to have intensified recently in the specific case of the [From.GetAdjective] government. Our quest to purge Marxism off the face of the Earth may start there."
+
+Option A: "Those who reject nations will see their own perish."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.203
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.203 [triggered by war_justification.3]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Warns Against [Root.GetAdjective] Communism"
+Description: "'Is there a bigger threat to our way of life, or indeed the way of life itself, than communism? This plague that threatens to make the slaves, not the masters, rule every nation, to abolish the nation itself, to abolish people and their history. We will take [From.GetName] and abolish the communist plague.'\n\n[From.GetLeader]'s hatred of communists has been well known since before [From.GetRulingParty]'s rise to power, but it appears to have intensified recently in the specific case of the [Root.GetAdjective] government. Our quest to purge Marxism off the face of the Earth may start there."
+
+Option A: "If they fear our cause, they fear their own people."

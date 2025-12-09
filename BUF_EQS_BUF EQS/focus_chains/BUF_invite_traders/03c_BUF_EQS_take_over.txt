@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: BUF_EQS_take_over
+================================================================================
+Name: "Equestrian Takeover"
+Description: "Now that we've become so close with Equestria, it's only logical to talk to them about making our relationship official. As part of Equestria, we'll enjoy all the luxuries of modern civilization."
+
+Prerequisites: BUF_invite_corporations
+Cost: 10 days
+
+Effects:
+  - triggers: bufstate.12
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.12
+--------------------------------------------------------------------------------
+Title: "Buffalo Region?"
+Description: "The chiefs have decided: For the betterment of the buffalo society, [BUF.GetNameDef] needs to become a part of Equestria, to open its borders and accept pony friendship. Let their princess guide us now.
+
+ To what extent will we integrate?"
+
+Option A: "Full integration."
+  - set_country_flag = BUF_annex
+  - annex_country
+  - triggers: equestria.68
+
+Option B: "Buffalo Autonomous Region."
+  - set_country_flag = BUF_puppet
+  - triggers: equestria.68
+
+Option C: "Allies, not subjects."
+  - set_country_flag = BUF_faction
+  - triggers: equestria.68
+
+--------------------------------------------------------------------------------
+EVENT: equestria.68 [triggered by bufstate.12]
+--------------------------------------------------------------------------------
+Title: "The Buffalo integration"
+Description (variant 1): "A word came from [BUF.GetLeader], the chief council has decided that the buffaloes are ready to live peacefully among ponies and become a part of Equestria. The new age has begun."
+Description (variant 2): "A word came from [BUF.GetLeader], despite their previous refusals, the chief council has finally decided that the buffaloes are ready to live peacefully among ponies and become a part of Equestria. The new age has begun."
+
+Option A: "Good."
+  - triggers: news.12
+
+Option B: "Good."
+  - annex_country
+  - triggers: news.12
+
+Option C: [equestria.68.c]
+
+--------------------------------------------------------------------------------
+EVENT: news.12 [triggered by equestria.68]
+--------------------------------------------------------------------------------
+Title: "[FIN.GetNameDefCap] Rejects Soviet Demands"
+Description: "[This.GetNewspaperHeader]Soviet diplomats have presented an ultimatum to the government of [FIN.GetNameDef], demanding border adjustments in the region of Karelia. 
+
+Despite a significant build-up of Soviet forces on the border, Helsinki has rejected these demands, stating that "not a single foot of Finnish soil will be given willingly to the Russian aggressors." 
+
+International observers fear that a Soviet invasion may be imminent."
+
+Option A: "This will not end well."
+
+Option B: "They should not have rejected our demands."
+
+Option C: "We must see to our defenses."

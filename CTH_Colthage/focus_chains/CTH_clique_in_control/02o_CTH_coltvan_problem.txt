@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: CTH_coltvan_problem
+================================================================================
+Name: "The Coltvan Problem"
+Description: "While our attention has been focused elsewhere, the situation in Coltva continues to further deteriorate. Ambitious bandits are inciting peasants to revolt left and right, causing massive disruptions to the region's economy. The army is demanding that we do something about this backwater province before it slips from our grasp completely."
+
+Prerequisites: CTH_gain_army_loyalty
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.76
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.76
+--------------------------------------------------------------------------------
+Title: "Finding A Solution"
+Description: "With each passing day, the situation in Coltva is becoming more and more dire. Landlords are reporting countless instances of bandits attacking their properties and wreaking havoc, as well as increased unrest among their workers. In response to these developments, the military is pressuring the government to take decisive action to stamp out the fires of revolution and reassert control over Coltva. What army leadership clearly has in mind by "decisive action" is giving them permission to wage full war against the guerrillas. They promise that, if given the go-ahead, they could pacify the entire region in under two weeks.
+
+Some Scientifids are sceptical of the feasibility of a military solution and are proposing another way forward. They claim that Coltva is nothing more than a backwater province full of uneducated peasants, therefore it is not worth the cost in blood and treasure of continuing to enforce direct rule. They claim that instead of throwing ever-more resources into the Coltvan quagmire, it would be best to just give them what they want and permit them a degree of self-government. Although such a solution would still leave Coltva firmly within the Colthaginian sphere of influence, many zebras in the army would no doubt see it as a humiliating defeat."
+
+Option A: "If the Coltvans want autonomy, let's just give it to them."
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+Option B: "You know, I'm something of a Coltvan myself."
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+Option C: "The military can handle it, it'll be fine."
+  - triggers: colthage_other.77
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.77 [triggered by colthage_other.76]
+--------------------------------------------------------------------------------
+Title: "Escalation"
+Description: "Unfortunately, the military's mobilisation to destroy Coltvan resistance has failed utterly at pacifying the region. Instead of crushing their nascent rebellion, our show of force has inflamed tensions further among the populace and only made things worse. For every one bandit killed, two more rise up and take up arms, and with each passing day more and more Coltvans are rallying to the banner of revolt. The situation is spiralling out of control, as the fierce fighting quickly escalates into a full scale war."
+
+Option A: "Not ideal."
+  - set_country_flag = CTH_coltva_cored
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.1 [triggered by colthage_other.77]
+--------------------------------------------------------------------------------
+Title: "The Coltvan Revolution"
+Description: "The cries came slowly at first. From creature to creature the message was passed, and they became louder and louder. A ripple into a splash, into a wave, and finally into a storm. The call of revolution has arrived in Coltva, and [CVA.GetLeader] has emerged from hiding to answer it.
+
+Revealing themselves in the center of Kizil-Zeb along with their top general Ozid, the LAE members among the city's population joined them and quickly drove the Colthaginian garrison out of the city. When the fort at the top of the great hill was taken, a new banner was raised. The red horseshoe of the farmer over a yellow banner of hope.
+
+Coltva has stood up, and they will not kneel again without bloodshed."
+
+Option A: "Damn Zeirutid and his lackeys!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+Option B: "Long live the Revolution! Long live Coltva!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"

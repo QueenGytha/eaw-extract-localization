@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: NMS_end_of_war
+================================================================================
+Name: "Our Fate"
+Description: "Our enemies now lie in the dirt, relics of the past. It is now time to determine the future of the Equestrian south-east region."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: supporters.11
+  - triggers: supporters.12
+
+--------------------------------------------------------------------------------
+EVENT: supporters.11
+--------------------------------------------------------------------------------
+Title: "The South-Eastern Military Command"
+Description: "A new telegram has arrived from the south-east from the Marshal in command there, Stars Whirl. She has written to us declaring that the situation in the Aztlan region is secure and that it is ready for full integration into the Empire at large if we so wish. Though she states that she believes the region could be better governed autonomously under either a military government remaining under her hoof, or a more autonomous civilian state to better serve the unique conditions found in the area. How do we wish to go about our policy in the region?"
+
+Option A: "Give the region autonomy."
+  - triggers: supporters.12
+
+Option B: "They have served their purpose."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: supporters.12 [triggered by supporters.11]
+--------------------------------------------------------------------------------
+Title: "Autonomy"
+Description: "We have received contact back from Nightmare Moon herself declaring us worthy to have autonomy for our services to the Lunar Empire at large. We should be thankful for this gift... and then begin to ponder how we shall use it. The simpler option would be to have the military directly control the state like in many other reconstruction provinces of the empire, or since there is a considerable loyal population here, we could move directly to a civilian state. How shall we proceed?"
+
+Option A: "Organise a civilian government."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = NMS_civilian_government_flag
+  - set_country_flag = NMS_lunar_puppet
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Continue the military government."
+  - add_stability = 0.10
+  - set_country_flag = NMS_army_government_flag
+  - set_country_flag = NMS_lunar_puppet
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: supporters.12
+--------------------------------------------------------------------------------
+Title: "Autonomy"
+Description: "We have received contact back from Nightmare Moon herself declaring us worthy to have autonomy for our services to the Lunar Empire at large. We should be thankful for this gift... and then begin to ponder how we shall use it. The simpler option would be to have the military directly control the state like in many other reconstruction provinces of the empire, or since there is a considerable loyal population here, we could move directly to a civilian state. How shall we proceed?"
+
+Option A: "Organise a civilian government."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = NMS_civilian_government_flag
+  - set_country_flag = NMS_lunar_puppet
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Continue the military government."
+  - add_stability = 0.10
+  - set_country_flag = NMS_army_government_flag
+  - set_country_flag = NMS_lunar_puppet
+  - declare_war_on
+  - create_wargoal

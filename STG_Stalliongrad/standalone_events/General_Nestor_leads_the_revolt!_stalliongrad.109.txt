@@ -1,0 +1,132 @@
+================================================================================
+EVENT CHAIN: stalliongrad.109
+
+TRIGGERED BY:
+  [EVENT] stalliongrad.109
+
+Events in chain: stalliongrad.109, stalliongrad.110, stalliongrad_news.106, stalliongrad.113, stalliongrad.111, stalliongrad_news.107, stalliongrad.112, stalliongrad_news.108
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.109
+--------------------------------------------------------------------------------
+Title: "General Nestor leads the revolt!"
+Description: "A close friend of both Vasily and Sinister, General Nestor Lunin has made it known to the public that Dark Wing has attempted to assassinate both other contenders for the general secretary status. The news about it stirred the public image of the winner of the last elections. The same day the ponies of Stalliongrad came to the streets, demanding the government to give Dark Wing away. The movement has large support of the military. What shall the government do?"
+
+Option A: "The ponies know what's best."
+  - triggers: stalliongrad.110
+  - triggers: stalliongrad.111
+  - triggers: stalliongrad.112
+
+Option B: "Hold back until further investigation."
+  - add_political_power = -350
+  - add_manpower = -500
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.110 [triggered by stalliongrad.109]
+--------------------------------------------------------------------------------
+Title: "Funeral and a New Gensec"
+Description: "Murderous Dark Wing has been tried and he confessed, he will be executed in several days. The photos of the dead party members were printed in the newspapers for everyone to see. A large-scale ceremonial funeral was organised to conduct them for their last trip in Stalliongrad. At the same time, the new general secretary was appointed by Politburo, Nestor Lunin will now lead the nation."
+
+Option A: "Rest in peace."
+  - add_political_power = -30
+  - add_ideas = STG_Nestor_Administration
+  - set_country_flag = nestor_coup
+  - retire_country_leader
+  - Grants Idea: "Nestor's Administration"
+    Description: "A close friend of Vasily and Sinister and a former general, Nestor Lunin is a staunch defender of the revolution. He and his administration will hold the country in a hard grip to prevent any possible attempts of counter-revolution from within and without."
+  - triggers: stalliongrad_news.106
+  - triggers: stalliongrad.113
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.106 [triggered by stalliongrad_news.106]
+--------------------------------------------------------------------------------
+Title: "General Secretary Nestor Lunin steps up"
+Description: "[This.GetNewspaperHeader]Following the events in Stalliongrad, as Gensec Dark Wing has assassinated his fellow party members and contenders in the last elections, Sinister Serov and Vasiliy Wheatin, on public demand Dark Wing will be judged by higher court. General Nestor Lunin, a friend of both Vasiliy and Sinister, has been appointed as the new Gensec of Stalliongrad."
+
+Option A: "Oh my."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.113 [triggered by stalliongrad.110]
+--------------------------------------------------------------------------------
+Title: "The New Beginning"
+Description: "Our comrades have been buried. And our enemies are dealt with. We shall not fret about past defeats. Let us raise our heads and look into the future. What path should Nestor go?"
+
+Option A: "Follow Sinister's plan."
+
+Option B: "Follow Vasily's plan."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.111 [triggered by stalliongrad.109]
+--------------------------------------------------------------------------------
+Title: "Funeral and a New Gensec"
+Description: "Murderous Dark Wing has been tried and he confessed, he will be executed in several days. The photos of the dead party member, Sinister, were printed in the newspapers for everyone to see. A large-scale ceremonial funeral was organised to conduct him for his last trip in Stalliongrad. At the same time, the new general secretary was appointed by Politburo, Vasiliy Wheatin will now lead the nation into the future."
+
+Option A: "Rest in peace."
+  - add_political_power = -30
+  - set_country_flag = vasya_coup
+  - set_country_flag = vasya_elected
+  - clr_country_flag = darkwing_elected
+  - add_timed_idea
+  - retire_country_leader
+  - Grants Idea: "Nestor's Administration"
+    Description: "A close friend of Vasily and Sinister and a former general, Nestor Lunin is a staunch defender of the revolution. He and his administration will hold the country in a hard grip to prevent any possible attempts of counter-revolution from within and without."
+  - triggers: stalliongrad_news.107
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.107 [triggered by stalliongrad_news.107]
+--------------------------------------------------------------------------------
+Title: "General Secretary Vasiliy Wheatin steps up"
+Description: "[This.GetNewspaperHeader]Following the events in Stalliongrad, as Gensec Dark Wing has assassinated of his fellow party member and contender in the last elections, Sinister Serov, on public demand Dark Wing will be judged by higher court. Supported by general Nestor Lunin, Vasiliy Wheatin has been appointed as the new Gensec of Stalliongrad."
+
+Option A: "Oh my."
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.112 [triggered by stalliongrad.109]
+--------------------------------------------------------------------------------
+Title: "Funeral and a New Gensec"
+Description: "Murderous Dark Wing has been tried and he confessed, he will be executed in several days. The photos of the dead party member, Vasiliy, were printed in the newspapers for everyone to see. A large-scale ceremonial funeral was organised to conduct him for his last trip in Stalliongrad. At the same time, the new general secretary was appointed by Politburo, Sinister Serov will now lead the nation into the future."
+
+Option A: "Rest in peace."
+  - add_political_power = -30
+  - set_country_flag = sinister_coup
+  - set_country_flag = sinister_elected
+  - clr_country_flag = darkwing_elected
+  - add_timed_idea
+  - retire_country_leader
+  - Grants Idea: "Nestor's Administration"
+    Description: "A close friend of Vasily and Sinister and a former general, Nestor Lunin is a staunch defender of the revolution. He and his administration will hold the country in a hard grip to prevent any possible attempts of counter-revolution from within and without."
+  - triggers: stalliongrad_news.108
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.108 [triggered by stalliongrad_news.108]
+--------------------------------------------------------------------------------
+Title: "General Secretary Sinister steps up"
+Description: "[This.GetNewspaperHeader]Following the events in Stalliongrad, as Gensec Dark Wing has assassinated of his fellow party member and contender in the last elections, Vasiliy Wheatin, on public demand Dark Wing will be judged by higher court. Supported by general Nestor Lunin, Vasiliy Wheatin has been appointed as the new Gensec of Stalliongrad."
+
+Option A: "Oh my."

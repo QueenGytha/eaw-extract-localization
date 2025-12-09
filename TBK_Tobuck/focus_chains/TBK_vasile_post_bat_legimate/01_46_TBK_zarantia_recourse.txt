@@ -1,0 +1,82 @@
+================================================================================
+FOCUS: TBK_zarantia_recourse
+================================================================================
+Name: "No Hard Feelings Zarantia?"
+Description: "So what if we offered you a deal you couldn't refuse and then asked you to shove it where the sun don't shine? That was all Pea Shooter and now we're brand new. All good and above board. We swear. Also you may want to pay attention to the fact that we have a lot more guns now. So let's all consider our options here."
+
+Prerequisites: TBK_entry_world_stage
+Cost: 7 days
+
+Effects:
+  - triggers: tobuck_vasile.21
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.21
+--------------------------------------------------------------------------------
+Title: "Plans For Zarantia"
+Description: "It seemed there was always another question to answer. Most creatures would have considered the choice between declaring war or aligning economic interests to be an easy one, but Vasile was not most creatures. He had to decide on Zarantia's future in relation to Tobuck and he was going to make the right call.
+
+There was a lot to gain from kickstarting a war economy, or refreshing whatever they had established in the struggle against Chiropterra. Needless to say that Vasile was interested in enriching the state and himself where he could, as well as substantiating the growth of a new Tobuckian nationalism that was still emerging. After all, there was nothing better for the stability of any government and its leaders than winning an obviously justified war.
+
+On the other claw, economic cooperation with Zarantia would provide the best long-term growth for the national industries and subsequently the people. The army too, whilst fairly large, was not overwhelmingly stronger than that which the tribes fielded and the likelihood of victory was not particularly high. War would be a significantly worse gamble to lose than the proposal of an agreement that Tobuck was flourishing without. Economic cooperation was usually safe and certainly profitable.
+
+The old bird kicked up his talons and uncorked a bottle of whiskey, relaxing as he mulled over his options. Both were viable for the republic, but neither was objectively better than the other. After all, ponies and zebras would die in the event of a war; but economic unions did nothing for the national identity of a people.
+
+Luckily, all questions are eventually answered."
+
+Option A: "Bah, just attack them."
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The tribes are an invaluable asset."
+  - triggers: tobuck_vasile.22
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.22 [triggered by tobuck_vasile.21]
+--------------------------------------------------------------------------------
+Title: "Tobuck Proposes An Alliance"
+Description: "Just this morning Vasile cel Tradat approached the Aguellid with a rather curious proposal for a creature of his vile disposition. Despite himself, he asks us for an alliance both militarily and economically; something that has come as somewhat of a surprise.
+
+Needless to say that an alliance would be immensely beneficial for our people, especially regarding our economic interests and the promise of mutual defence. [TBK.GetNameDef] would be an invaluable asset, despite its less-than-savoury administration and it would thus be somewhat foolish to deny them outright.
+
+However, it is also true that Vasile's regime is almost entirely artificial; a state marred by considerable state corruption and profit motives at various levels. Many have expressed concerns that such practices would slowly seep into our own lands, either incidentally or deliberately on the part of their government.
+
+As an additional consideration, the offer was phrased in a way that made refusing sound particularly dangerous. It would be difficult to call the griffon's admittedly well written overture a demand for cooperation, but denying the offer may very well entail war with [TBK.GetNameDef].
+
+How should the state respond to such a notice?"
+
+Option A: "We shall, tentatively, accept."
+  - triggers: tobuck_vasile.23
+
+Option B: "Reject the ridiculous proposal and prepare for the worst."
+  - triggers: tobuck_vasile.24
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.23 [triggered by tobuck_vasile.22]
+--------------------------------------------------------------------------------
+Title: "Zarantia Accepts"
+Description: "Marvellous news has reached the President today! It seems that despite our incredibly frosty relations, the Zarantians have accepted our proposal and have already prepared the necessary paperwork to join our alliance in full.
+
+The response came as a surprise to many, given that [TBK.GetNameDef] hasn't the best of international prestiges; but what matters is that we've done it. Needless to say, Vasile has made an address to the nation in an effort to make the transition to full cooperation with our neighbours a little easier. Whatever the public may think of this friendship, the average creature is overjoyed at the security that the alliance will provide.
+
+Upon returning to the capitol building, Vasile additionally decided that he would host a small dinner party for the administration which is understood to have been a pleasant affair. With any luck, he'll be hosting another with [ZAR.GetLeader] some time soon."
+
+Option A: "Just think of all the money we'll make!"
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.24 [triggered by tobuck_vasile.23]
+--------------------------------------------------------------------------------
+Title: "Zarantia Rejects"
+Description: "He had been sitting at his desk, twirling a cigar around his digits incessantly for the last two hours now. His previous choice, despite his careful deliberations, had not come to fruition in quite the way he had anticipated; in fact it had now presented Vasile with another question that needed answering.
+
+How would he respond to [ZAR.GetNameDef]?
+
+Of course he had successfully avoided saying explicitly that they would declare war if they declined the cooperation proposal, but the President of the republic had certainly implied that he would. After all, threats masked by pleasantries were typically more than enough to get along with most folks; unfortunately, he had clearly underestimated either the potential for idiocy and bravery on the part of [ZAR.GetLeader].
+
+It was certainly possible to launch a successful invasion, but victory wasn't guaranteed. In turn, he would have gained nothing from this whole debacle if they didn't do something with this opportunity. It was certainly a conundrum, one that he needed to answer quickly in order to save face before the public."
+
+Option A: "Well, let's ready the troops!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Leave them to rot in the desert."

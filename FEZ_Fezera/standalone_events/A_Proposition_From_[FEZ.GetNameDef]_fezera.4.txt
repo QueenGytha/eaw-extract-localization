@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: fezera.4
+
+TRIGGERED BY:
+  [DECISION] FEZ_black_market_category "Black Market Business"
+           from: FEZ_decisions.txt
+  [DECISION] FEZ_black_market_avian "Negotiate With [AVI.GetName]"
+           from: FEZ_decisions.txt
+  [DECISION] AVI "Avian"
+           from: FEZ_decisions.txt
+
+Events in chain: fezera.4, fezera.51, fezera.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.4
+--------------------------------------------------------------------------------
+Title: "A Proposition From [FEZ.GetNameDef]"
+Description: "Not many come to these lands, but today, travelling merchants from [FEZ.GetNameDef] have arrived in our capital, on a mission from their rulers. They offer various commodities for a relatively fair price. Our financial advisors are in agreement that it would be cheaper to buy their wares instead of producing them ourselves, but question their claims of quality. The choice will have to be made before these merchants depart, however."
+
+Option A: "It is a fair bargain, alright."
+  - add_timed_idea
+  - Grants Idea: "Goods From Fezera"
+    Description: "We have accepted a trade deal with the merchants of Fezera, and as a result, money that would have been spent producing the bought goods is going elsewhere. An overall benefit for our nation, despite the shifty nature of those salesgriffs."
+  - triggers: fezera.51
+
+Option B: "We refuse, there is no benefit in this."
+  - triggers: fezera.6
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.51 [triggered by fezera.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Trading Venture"
+Description: "Success! Our merchants have returned from [From.GetNameDef], carrying good news and written contracts. They've accepted our offers, and desire our goods to arrive as soon as possible! We'll load up the trucks and send them their way right away."
+
+Option A: "The Idols shall make a nice stack."
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.6 [triggered by fezera.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Offer"
+Description: "Our entrepreneurs have returned with empty claws and nothing of value. [From.GetNameDefCap] has refused our trading offer, making our entire venture a waste of time of money. [FEZ.GetLeader] won't be happy with this, but we'll recover our losses eventually."
+
+Option A: "There's always an another customer."

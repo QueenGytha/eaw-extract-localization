@@ -1,0 +1,25 @@
+================================================================================
+EVENT CHAIN: talouse.1017
+
+TRIGGERED BY:
+  [DECISION] TAL_combat_flt_as_pl "Combating the FLT"
+           from: TAL_decisions.txt
+  [DECISION] TAL_pl_fight_flt_mission "The FLT Problem"
+           from: TAL_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: TAL_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1017
+--------------------------------------------------------------------------------
+Title: "The FLT Revolt"
+Description: "Unfortunately, our efforts to permanently break the power of the FLT have not gone according to plan. Although we thought we were making progress, our enemies were in fact merely laying low and biding their time, waiting for the right moment to strike. That moment is now upon us, and traitors across the country are rising up in revolt. The situation is indeed dire, these rebels intend to topple the government and destroy Talouse, but we will not allow this to happen! We shall defend the new order, and preserve our glorious future. In the name of Harmony!"
+
+Option A: "Some griffons just don't know when to quit..."
+  - set_country_flag = TAL_civilwar_with_flt
+  - set_country_flag = TAL_civilwar
+  - start_civil_war
+  - add_timed_idea
+  - Grants Idea: "PL Support"

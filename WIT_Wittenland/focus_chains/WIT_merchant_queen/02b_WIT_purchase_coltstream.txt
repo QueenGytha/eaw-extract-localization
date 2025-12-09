@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: WIT_purchase_coltstream
+================================================================================
+Name: "Purchase Coltstream"
+Description: ""It is simple to talk about war and victory when you have the guns and gold on your side, but in this matter, I must be more cautious. Coltstream is obviously an integral part of Wittenland, but force is not the immediate choice now. Later, perhaps, but we should attempt to gain back our rightful land with a small purchase. For a fair price, how could they say no? Better than good unicorns dying.""
+
+Prerequisites: WIT_renegotiate_relations
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.16
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.16
+--------------------------------------------------------------------------------
+Title: "Wittenland Offers To Buy Coltstream"
+Description: "[WIT.GetLeader], the new leader of Wittenland, has presented us an intriguing offer: She wishes to pay a substantial amount of gold if we return the disputed region of Wild-Vodina to them.
+
+The area had been taken from Wittenland by Princess Wild Water, the second last ruler of the Principality of Rijekograd, during a brutal war where most of the heirs to the throne perished in the Siege of High Mane. In the end, Coltstream was little more than a consolation prize, though it did allow Rijekans to control the river trade and create a buffer zone for Rijekograd itself.
+
+Now the question is if we want to accept the offer. While the amount of wealth we will receive is substantial, it might still not be worth it, for Coltstream is an important city strategically and economically. Not to mention that simply abandoning our claims to the area will hurt our prestige. However, if we refuse, it is likely Wittenland will be willing to break any treaties of peace between our nations.
+
+[Root.GetLeader] must now decide how to respond."
+
+Option A: "We accept the payment."
+  - add_political_power = -25
+  - add_timed_idea
+  - Grants Idea: "Payment For Land"
+    Description: "In the interest of avoiding further tension, [WIT.GetNameDef] has agreed to provide us a monetary concession in exchange for the territory they have claimed."
+  - triggers: wittenland.17
+
+Option B: "Wild-Vodina is priceless to us."
+  - triggers: wittenland.18
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.17 [triggered by wittenland.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted Our Offer"
+Description: "[From.GetLeader] has wisely accepted our offer to pay a substantial amount of gold in return for Coltstream and the region of Wildwisa, otherwise known as Wild-Vodina. Thus any hostilities between our nations have subsided for now, as they have also abandoned their claims on the area. Without spilling any blood whatsoever, we have achieved a truly great victory!"
+
+Option A: "Peace and justice prevail."
+  - add_timed_idea
+  - Grants Idea: "Paying For Land"
+    Description: "Diplomatic successes have given us our lands, but the cost is high, giving Wittenland much less breathing room with its budget. Nonetheless, everypony can agree that it is a joyous moment for Wittenland's history to have its rightful territory once more."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.18 [triggered by wittenland.17]
+--------------------------------------------------------------------------------
+Title: "Our Offer is Rejected"
+Description: "Though many hoped otherwise, the response is as expected - Coltstream will not be returned, despite our generous and reasonable offer of payment. [From.GetAdjective] troops will continue to unlawfully occupy the region which is strategically and economically vital. If we wish to regain it, our only option is to use force. Queen Honoria is determined to do just that and display our superiority on the battlefield."
+
+Option A: "If they don't want our gold, they can have our steel!"
+  - add_political_power = -25
+  - add_war_support = 0.05
+  - set_country_flag = WIT_coltstream_borderwar_unlocked

@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: SIC_not_never_do_well
+================================================================================
+Name: "Not All Ne'er Do Wells"
+Description: "But not all scoundrels are, despite what everyone might think, card-carrying villains. We do know that the people could topple us if we push them too far. So as was once said; 'Bread and Circuses' for all."
+
+Prerequisites: SIC_the_scoundrel
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.139
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.139
+--------------------------------------------------------------------------------
+Title: "Appeasing The People"
+Description: "We may have cheated our way into power, but if we're gonna pull this off, we need to drum up more genuine support. It's time to turn up the charm and get the people on our side. Don is nothing if not relatable, and he definitely knows how to get things done. Once the common griffons get to know him, they're sure to eat up his authenticity.
+
+Don will hold some rallies to get the message out. All he's gotta do is give some speeches, shake some claws, make a few impossible promises, and we'll be sitting pretty!"
+
+Option A: "How hard could it be?"
+  - triggers: sicameon.140
+  - triggers: sicameon.141
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.140 [triggered by sicameon.139]
+--------------------------------------------------------------------------------
+Title: "The People Are Swayed"
+Description: "It's worked better than we could have hoped! Raucous crowds follow Don wherever he speaks, and cheer at his forceful denunciations of the status quo. Don's natural charisma is shining through, and his popularity is soaring!"
+
+Option A: "Too easy..."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_ideas = SIC_appeasement2
+  - Grants Idea: "Appease the Populace"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.141 [triggered by sicameon.140]
+--------------------------------------------------------------------------------
+Title: "The People Reject Don"
+Description: "Things haven't gone as well as we hoped. Don isn't exactly a trained public speaker, and his filter is sometimes questionable. Add that all together and you get Don's recent speech where a tangent about Sycaecia went from bizarre to downright offensive, leaving the crowd outraged. He's really put his paw in his beak this time."
+
+Option A: "What was he thinking?"
+  - add_political_power = -25
+  - add_ideas = SIC_appeasement1
+  - Grants Idea: "Appease the Populace"
+    Description: ""

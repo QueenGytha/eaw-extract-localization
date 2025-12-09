@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: LNS_steal_equipment
+================================================================================
+Name: "Steal Their Guns"
+Description: "To have a reasonable chance at victory, we must secure enough firearms for our troops. We've found two locations from which we can seize weapons, both of which will weaken the Refomisten in achieving their wicked goals."
+
+Prerequisites: LNS_spread_pamphlets AND LNS_organize_cells
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.24
+
+--------------------------------------------------------------------------------
+EVENT: longsword.24
+--------------------------------------------------------------------------------
+Title: "Acquiring the Guns"
+Description: ""Comrade Starry.", Zhmud greeted the revolutionary leader who had just entered the underground complex. 
+
+"This is unusual of you Zhmud, usually you don't need my approval for raids." 
+
+"You are indeed correct, Comrade. However, with the numbers of weapons we have been ordered to provide this time, I don't think I have the necessary experience to choose the target myself." 
+
+"Two possible locations have been chosen, am I correct?" Starry Night asked the unicorn, satisfied with the explanation. 
+
+"Indeed. There are only two possible ways how we can acquire all the equipment that the movement needs in one swift move. We can attempt to use the substantial amount of supporters and fighters of our movement in Haarsingen to steal the necessary equipment from the main weapons storage of the city. The other option is to try attacking the vehicles that are transporting weaponry to Zeltstadt. Either of these would require massive concentrations of resources, and thus I believe that you should be the one choosing which action we should take. Comrade Starry, from where we should get our equipment?""
+
+Option A: "Our agents in Haarsingen shall secure the weapons."
+  - add_political_power = -75
+  - add_war_support = 0.05
+
+Option B: "We shall intercept the arms shipment heading towards Zeltstadt."
+  - set_country_flag = LNS_stole_from_military_goverment

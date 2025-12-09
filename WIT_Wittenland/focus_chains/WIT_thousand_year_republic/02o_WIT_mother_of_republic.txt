@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: WIT_mother_of_republic
+================================================================================
+Name: "Mother Of The Republic"
+Description: "Violet Plough is a mare filled with fiery determination. She is the one who led the proletariat in their rise to power. Without her, it is unlikely GAB would even exist as a political force. We have her to thank for saving Wittenland from the burghers. Therefore, does she not deserve to be rewarded most generously for her hard work?"
+
+Prerequisites: WIT_crush_bourgeois
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.132
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.132
+--------------------------------------------------------------------------------
+Title: "A Tempting Offer"
+Description: "Violet Plough was working in her office in the presidential palace when unexpectedly a delegation of party members entered. They presented her with a proposition: An extension of presidential powers, which would make her rule for life, the ability to veto legislation and even the possibility to rule by decree. All of which would make her a dictator, no doubt. But the party members said Wittenland needed strong leadership in these uncertain times, so she could secure the communists' grasp on power.
+
+Violet felt like this is not at all what Caramel Marks had meant by "dictatorship of the proletariat". It was clear to her that the party members themselves sought to gain her favour and have her serve their own interests in return for this "gift". But was she so easily corruptible? Would she truly become what she had always opposed?
+
+She couldn't help but admit it was all very tempting. Never had she tasted what it was like to be the master, only what it was like to be the beaten servile serf. But here she was being given the key to ultimate power over the nation. All she had to do was take it.
+
+Would she?"
+
+Option A: "I have earned this."
+  - remove_ideas = WIT_republican_constitution
+  - triggers: wittenland.133
+
+Option B: "My allegiance is to the Republic, to democracy!"
+  - add_stability = 0.1
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.133 [triggered by wittenland.132]
+--------------------------------------------------------------------------------
+Title: "The Hero's Return"
+Description: "Violet Plough could not believe it was true. In fact, she rushed out of the presidential palace to the docks as soon as she heard the news, so she could see him with her own eyes.
+
+Voliare had returned from his journeys.
+
+A huge crowd had already gathered at the river harbour of Wittenburgh, cheering as Voliare Gingerbeard, the hero of the Republic, disembarked from his ship. He seemed older yet wiser than before, having travelled far and wide. As soon as Violet arrived, he turned to look at her, and the warm smile on his lips faded. With determined steps, he started marching towards her, and the ponies parted to make way for him. Violet suddenly felt chills go down her spine.
+
+"What have you done?" Voliare simply asked.
+"What do you mean, comrade?" Violet said in return, though she felt like she knew exactly what he meant.
+"I leave, and you go ahead and become a dictator. I trusted you to uphold the ideals of liberty and equality, and here you are, clad in your fancy uniform, adorned in medals."
+Violet went on the defensive. "But I've set up democratic councils! I've given land and freedom to the peasants!"
+"And you've abolished the constitution and have authority over all councils and citizens, from what I've read. You could order your guards to shoot me dead without trial and it would not be considered criminal."
+Violet's voice began to crack. "I-It wasn't my idea! I was offered this power! How could've I refused? I've known nothing but servitude for my entire life, and now I had a chance to know what it was like to be above others."
+"Listen to yourself! You sound like a unicorn noble, not the earth pony peasant I once knew!"
+Violet said nothing, and swallowed her pride.
+Voliare sighed deeply, but his gaze remained stern. "Violet, you do realize that you can no longer be trusted with power. As such, you should reinstate the constitution and step down. Or you can shoot me, if you want. Do what your heart tells you to do."
+Violet looked down, at the medals in her chests. She grimaced and ripped them off, tossing them onto the ground. "You are right," she muttered, and faced the crowd that had surrounded them. "Ponies of Wittenland! Let it be known that I shall resign, and appoint Voliare as my successor. He will be a better President than I'll ever be." The crowd celebrated and hailed Voliare, the true champion of the workers."
+
+Option A: "It had to be done."
+  - add_political_power = -50
+  - add_ideas = WIT_republican_constitution
+  - Grants Idea: "The Constitution Of The Republic"
+    Description: "With the turmoil of the change of government settled, the fundamental rights and freedoms of ponies and other creatures inhabitating Wittenland has been enshrined in a newly written constitution, guaranteeing the abolition of serfdom and feudalism, therefore granting personal freedom for everycreature."

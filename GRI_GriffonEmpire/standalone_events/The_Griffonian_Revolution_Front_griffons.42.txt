@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: griffons.42
+
+TRIGGERED BY:
+  [EVENT] griffons.42
+
+Events in chain: griffons.42, griffons.43, griffons.44
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.42
+--------------------------------------------------------------------------------
+Title: "The Griffonian Revolution Front"
+Description: "Diplomats from our Northern Neighbour, [GRF.GetName] have approached us speaking of a great revolution. They wish to unite us under the banner of a united people, for the people.
+
+They claim us to be brothers and sisters under the same cause, do we accept them as such?"
+
+Option A: "We accept them as comrades!"
+  - add_political_power = 20
+  - triggers: griffons.43
+
+Option B: "These ambitions do not align with what is best for us."
+  - add_political_power = -20
+  - triggers: griffons.44
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.43 [triggered by griffons.42]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Agrees"
+Description: "Stalliongrad has agreed to join us! Our union will bring our people together closer than ever! The proletariat will celebrate this decision for days to come!"
+
+Option A: "Brothers and Sisters Rejoice!"
+  - add_political_power = 40
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.44 [triggered by griffons.42]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Refuses"
+Description: "The people are saddened by this news, but we must carry on. Stalliongrad will see this as a mistake in due time, as our interests involve bringing the will of the people to our northern neighbours."
+
+Option A: "A terrible shame."
+  - add_political_power = -40

@@ -1,0 +1,27 @@
+================================================================================
+EVENT CHAIN: equestria.49
+
+TRIGGERED BY:
+  [EVENT] equestria.49
+
+Events in chain: equestria.49, equestria.50
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.49
+--------------------------------------------------------------------------------
+Title: "Princess Found!"
+Description: "After our occupation of the Crystal Empire, the Royal Guard has found Princess Cadance and her family in the deepest dungeon underneath the Royal Palace. They were in a terrible state, malnourished, unkept and barely hanging on life with whatever they had left when our troops broke through the last door into the cell where they were held. When the Diarchs heard the news, they have been said to be immensely relieved that their niece and her family was alive after so long without any contact. Perhaps this is cause for celebration?"
+
+Option A: "Huzzah!"
+  - triggers: equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: equestria.50 [triggered by equestria.49]
+--------------------------------------------------------------------------------
+Title: "Royal Family Returned!"
+Description: "Today, Princess Cadance and her family arrived in Canterlot. They were still visibly weakened from their time in the dungeons under the Crystal City but they have been recovering in private apartments in Canterlot. Both of Royal Sisters were there to welcome them in person as the train pulled into the station. A heartwarming reunion took place after weeks of fear and uncertainty about their fate and health. Several therapists and friends have paid them visits, both on their journey home, or has been rumoured to be visiting in the near future. It is yet unclear if they'll return to the north to rule over the Crystal Empire. In light of this joyous moment, a national holiday has been declared declared until the end of the week.""
+
+Option A: "Thank the Stars they are alright."
+  - remove_ideas = royal_family_imprisoned
+  - set_country_flag = royal_family_returned

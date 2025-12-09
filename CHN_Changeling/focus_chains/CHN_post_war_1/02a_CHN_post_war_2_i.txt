@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: CHN_post_war_2_i
+================================================================================
+Name: "Seize Equestrian Assets"
+Description: "The total dissolution of the Equestrian state meant that swathes of industry, previously having been nationalised to contribute to the pony war effort, can now be considered Bona Vacantia and thus up for grabs. The Hives' industrialists and capitalists will have to make some difficult choices, to prioritise what assets to seize and what to leave behind."
+
+Prerequisites: CHN_post_war_2_a
+Cost: 4 days
+
+Effects:
+  - triggers: changelings_paxchrysalia.19
+  - triggers: changelings_paxchrysalia.700
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.19
+--------------------------------------------------------------------------------
+Title: "Equestrian Industry for Changeling Science"
+Description: ""Easy, easy! Don't break the thing, that machine is worth more than you, your wife, and all the grubs she made last spring!"
+
+Finicus Vesali slapped a hoof against his forehead and grumbled as the idiot drones he'd brought out of Main Hive Industries' factories in Soryth tried to drop a crystal enchanter into the back of a waiting flatbed truck with a crane. The delicate piece of industrial machinery, designed to enchant the crystal receivers of Equestrian magical weaponry, slammed hard against the bed of the truck as the crane operator let it down too quickly. A few bolts popped out of the base, rattling down the asphalt, and Finicus considered how lucky those drones were that he didn't have a pistol on his person at the moment. If he did, he'd shoot them all and then probably himself. Hopefully the afterlife was managed by someling more competent than these louts.
+
+Turning around, Finicus went back to the tent he'd set up outside the magical weapons factory in occupied Whinnyapolis, stepping out of the sun for a bit. As CEO and president of Main Hive Industries, it was his duty (and privilege) to disassemble the Equestrian factories that had been used against them during the Great War and haul their expensive machinery back to Vesalipolis for study. Though changeling science was, quite obviously, the best in the world, the Equestrians had gone down several different paths of their own research and industry, and if there was anything that the ponies had learned from their bumbling buffoonery that could benefit the Hives, then he had to find out. One such thing that they were particularly adept in was the mass-production of enchanted weaponry and supplies, both of which had been used to great effect against the Heer during the war. Hopefully, bringing the heavy machinery of this factory back to Vesalipolis would help unlock a few of their production secrets.
+
+"How much longer, Finicus?" another changeling in a suit asked him. "An hour or two more, and we should be finished," Finicus said, waving his hoof. "Then we can get this packed up and brought back to Vesalipolis for study."
+
+"But Bales is nearby," another bug on his industrial advisory committee said. "We have the trucks, too. We could just rip out whatever they have there and bring it back with us. We should take it as reparations from the ponies."
+
+Finicus sighed and glared at the bug. "Are you stupid or something? What can we possibly learn from a munitions factory? The only thing those factories produced in Bales were bullets, bombs, and shells."
+
+He glared at the changeling that had dared to speak up and leaned in over the table. "We aren't pirates. We aren't lazy. We are the greatest innovators this planet has ever seen. Nothing is better than changeling science. That spirit of innovation led us to victory in the Great War. We are only bringing these factories back to Vesalipolis because the ponies figured out something we don't know, and I want to learn from it rather than just steal it and pretend it's mine. Do you understand that?""
+
+Option A: "Finicus gets his way."
+  - set_country_flag = CHN_event_19_research_seized_country_flag
+  - set_country_flag = CHN_event_19_happened_flag
+
+Option B: "The advisory committee votes him down."
+  - set_country_flag = CHN_event_19_happened_flag
+  - triggers: changelings_paxchrysalia.701
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.701 [triggered by changelings_paxchrysalia.19]
+--------------------------------------------------------------------------------
+Title: "Decree for the Formation of the KuKC Erforschung- und Extraktion Konzern Posthaste"
+Description: "EXECUTIVE ORDER 696.9
+
+WHEREAS: The Hegemony has reached a greater need than ever before for the importation and consumption of natural resources; 
+
+WHEREAS: Those lands under the indirect jurisdiction of the Changeling Hegemony, through mediator local governments, are noted to be in direct control of their resource deposits;
+
+WHEREAS: It is the current belief that the junior lands under the Hegemony have as of yet not paid the Hegemony their proper dues in terms of resources and materiel;
+
+NOW, THEREFORE: I, Queen Chrysalis and sole ruler of the united Changeling Hives and the sole ruler of both Olenia and Equestria, order by my absolute authority that a new entity shall be created which shall oversee the direct collection and extraction of resources and materiel from the junior nations of the Hegemony. This entity shall be named Das Königin und Kaiserin Chrysalis Erforschung und Extraktion Konzern in official purview, and shall have the authority to unilaterally manage resource and materiel collection throughout the Hegemony. This new entity shall answer only to myself and those whom I invest administrative authority in. The KuKC Konzern shall be recognized as authoritatively binding, effective immediately.
+
+Signed into authority by the Great Queen Chrysalis "
+
+Option A: "Direct control over our subjects' resources shall ensure our strength."
+  - set_country_flag = CHN_has_unlocked_vraks_looting_concern_focus_flag

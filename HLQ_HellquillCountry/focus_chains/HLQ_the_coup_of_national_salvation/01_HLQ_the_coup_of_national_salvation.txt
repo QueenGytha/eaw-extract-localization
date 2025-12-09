@@ -1,0 +1,172 @@
+================================================================================
+FOCUS: HLQ_the_coup_of_national_salvation
+================================================================================
+Name: "The Junta Of National Salvation"
+Description: "Wingfried's crazed ambitions would have been the death of Hellquill. Thankfully, we were able to intervene before he could drag us all down with him, and though Hellquill is now reeling on the brink, the Kamphaus Junta stands prepared to safeguard the nation, and it has come up with an audacious plan to ensure this."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: hellquill.60
+  - triggers: hellquill.64
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.60
+--------------------------------------------------------------------------------
+Title: "A New Course"
+Description: "Demitrius Kamphaus walked into the meeting room, being greeted by his fellow generals with terse, but respectful nods. Nogriff liked what just had happened, but they all knew that it had been the only sane thing to do, even if it had left them in this precarious position.
+
+"The peasantry is on the verge of revolution," General von Soldau greeted him as he took his seat around the table. "The remaining Sturmgreife have spread through the nation, and are agitating against us. Hellquill's creditors are reluctant to say the least to honour their obligations to us. In brief, we are teetering on the brink of collapse, and we will have to act swiftly."
+
+"Our problems stem from a lack of legitimacy," Kamphaus concluded. "The solution is to gain some, and we can only gain it through a recognized authority."
+
+"Are we meant to submit directly to the Empire? I doubt they would be willing to accept us after recent events."
+
+"Not the Empire," Kamphaus smirked. "Lushi. Our nation has longstanding bonds with that realm, and the Whitecrests are as close to a possible claimant as we can hope for. They are respected, they are close, and they are available. What more, the current prince is young, but he is a vigorous figure. I have already sent a message to the south. telling the prince not that we will become part of Lushi, but that we are willing to offer him the crown of Hellquill as well. He will shore up our legitimacy, and we will be right next to the new prince, who will owe us. You are free to have reservations about it, but as was just stated we are on the brink. This is the only realistic way that we can save Hellquill.""
+
+Option A: "We just have to hope he accepts."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: hellquill.61
+
+Option B: "We are sure that he will accept."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = HLQ_crown_accept
+  - triggers: hellquill.61
+
+Option C: "We are fairly certain that he will not accept, but we need to try."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = HLQ_crown_decline
+  - triggers: hellquill.61
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.61 [triggered by hellquill.60]
+--------------------------------------------------------------------------------
+Title: "A Crown For A Prince"
+Description: "A quite exceptional letter has arrived at the capitol, addressed to [LUS.getleader]. It bears the signature of one of the generals that recently seized power in Hellquill, and in it this Demetrius Kamphaus has straight up offered our head of state the throne of Hellquill.
+
+There is an important caveat to all this however. Lushi will not claim the lands of Hellquill, but rather [LUS.getleader] will be made ruler of Hellquill as well as Lushi, and the lands unite under him in what would be a Dual Principality, with Lushi and Hellquill as co-equal realms under one ruler. This is an offer of a kind rarely before seen historically, and it seems too good to be true. The question is just whether it is."
+
+Option A: "Of course we accept!"
+  - set_country_flag = HLQ_dual_monarchy_flag
+  - annex_country
+  - triggers: hellquill.62
+  - triggers: hellquill.63
+
+Option B: "I don't like Hellquill all that much..."
+  - triggers: hellquill.64
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.62 [triggered by hellquill.61]
+--------------------------------------------------------------------------------
+Title: "The New Prince"
+Description (variant 1): "[LUS.getleader] agreed to our proposal, and arrived in Hellquill today to be officially offered the throne. A slight panic broke out when the realization hit that due to there never having been a Hellquillian monarchy, there is no such thing as a crown to offer him. Thankfully, the matter was gracefully handled by General Kamphaus, who had retrieved the sword of the last Grandmaster of the Order of Hellquill and presented it to Prince Elias upon his arrival.
+
+"Our nation has no hereditary throne, nor any opulent crown to offer you, your majesty, but we are a people strong in our convictions and fierce in our loyalty. Let this sword, the Sword of Hellquill, which for centuries was the symbol of the Hellquillian knights, serve as the symbol of your authority over these lands."
+
+"Thank you, general," Elias responded as he took the sword. "Creatures of Hellquill. As in Lushi, these last years have provided no shortage of challenges for you. Still, you have weathered it with grim determination and offered me an honour I am humbled to accept. The road ahead will be long, but I swear upon the Sceptre of Lushi and the Sword of Hellquill that the dark times are past, and that from this day on Lushi and Hellquill shall meet the future together, as two nations equal in honour and respect. Creatures of Hellquill... my people... I salute you." Placing the sword to his chest, Elias bowed to the crowd, the applause starting slowly but growing to a thunderous roar."
+Description (variant 2): "Prince Elias Whitecrest took power in the Principality of Lushi in January of 1006. He is still young and ambitious, with grand plans for his nation. The Prince knows that Lushi has the potential to modernise in the shortest terms and catch up to the rest of Griffonia. He has elected to pursue peaceful foreign policy and to focus primarily on improving the quality of life of the citizens. Many believe that Prince Elias is the leader Lushi needed long ago.
+
+Fortunes would lead to Elias accepting the Kamphaus Junta's offer to accept the integration of Hellquill in a dual monarchy. He feels confident that the makeshift confederacy can find a golden mean and bring back peace to the wartorn lands of the frontier."
+
+Option A: "Long live Prince Elias! Long live the Dual Principality!"
+  - set_country_flag = HLQ_dual_monarchy_flag
+  - annex_country
+  - Grants Idea: "The New Regime"
+    Description: "Since its formation in the crusades of Grover II, Hellquill has always stood as a firm rock against the pony tide, even as their wealth and griffonpower waned over the years. There could be no hope for a violent revolt against the established order, for the militant knights controlled most aspects of the state's apparatus.\n\nThe worst of the unrest has passed, but there are still issues the new administration must tackle before defining their own national policy."
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.63 [triggered by hellquill.62]
+--------------------------------------------------------------------------------
+Title: "The New Prince"
+Description (variant 1): "[LUS.getleader] agreed to our proposal, and arrived in Hellquill today to be officially offered the throne. A slight panic broke out when the realization hit that due to there never having been a Hellquillian monarchy, there is no such thing as a crown to offer him. Thankfully, the matter was gracefully handled by General Kamphaus, who had retrieved the sword of the last Grandmaster of the Order of Hellquill and presented it to Prince Gerar upon his arrival.
+
+"Our nation has no hereditary throne, nor any opulent crown to offer you, your majesty, but we are a people strong in our convictions and fierce in our loyalty. Let this sword, the Sword of Hellquill, which for centuries was the symbol of the Hellquillian knights, serve as the symbol of your authority over these lands."
+
+"I accept your pledge, general Kamphaus!" Gerar responded as he took the sword and drew it. "And as Grand Prince of Hellquill, I want you all to know that I will not offer you sedate peace to quietly waste away in. No, the path that I have for you will involve sweat, toil and blood, but also strength and pride! Our lands are considered petty backwaters worthy of little consideration, but I offer you a chance to show the world that we are more than they think, and that we will reforge these lands into a force to be reckoned with. You stand as the descendants of the knights of Hellquill, and I hope time has not made you soft, for the path before us all will hold glory without compare for those willing to take it! Soldiers of Hellquill! Are you with me?!" he asked, raising his sword high to the sky and provoking a deafening response from the crowd."
+Description (variant 2): "Prince Gerar Whitecrest, younger brother of Elias, sees Lushi as a strong nation that could occupy the whole basin of the Evi river. Inspired by the writings of notorious Wingbardian fascist Beakolini, he aims to create a corporate nationalist state, rooted in religion and military. He dreams of getting rid of the monarchy and proclaiming himself the Leader of the nation.
+
+Gerar was quick to seize the offer to adding Hellquill to his crown, crushing any idea of a popular uprising once the Reformisten extremists were dealt with. With the combined resources and army of Hellquill-Lushi, Gerar seeks to expand his ambitions tenfold."
+
+Option A: "Long live Prince Gerar! Long live the Dual Principality!"
+  - set_country_flag = HLQ_dual_monarchy_flag
+  - annex_country
+  - Grants Idea: "The New Regime"
+    Description: "Since its formation in the crusades of Grover II, Hellquill has always stood as a firm rock against the pony tide, even as their wealth and griffonpower waned over the years. There could be no hope for a violent revolt against the established order, for the militant knights controlled most aspects of the state's apparatus.\n\nThe worst of the unrest has passed, but there are still issues the new administration must tackle before defining their own national policy."
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.64 [triggered by hellquill.63]
+--------------------------------------------------------------------------------
+Title: "An Unfortunate Turn Of Events"
+Description: "The news from Lushi were the worst possible we could have hoped for. [LUS.getleader] thanked us for our offer... but he could not accept it. This means that the desperate gamble to ensure some kind of legitimacy for the Kamphaus Junta has failed, and though Hellquill is bracing itself for what is coming next, it does so alone, without allies, support or even a shred of legitimacy for its rule."
+
+Option A: "Oh no..."
+  - add_political_power = -75
+  - add_stability = -0.10
+  - triggers: hellquill.65
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.65 [triggered by hellquill.64]
+--------------------------------------------------------------------------------
+Title: "Mounting Unrest"
+Description: "Demetrius Kamphaus was resting in his room in the Order's castle. The news from Lushi had shaken him. His gambit had failed and now, nothing stood anymore. They could seek for another claimant westards or negotiate some more with the Lushians but would they have time for it?
+
+He stood up and walked towards the window overlooking the city. Even from the distance, he could feel it. The anger. The disappointment. The exasperation. The reports were mounting about officers getting attacked in the streets. Partisans attack were starting all over, just like those from the Longswordian reports. The industrial reports were dire with sabotages and strikes. Even within the ranks of the Heer itself, there were desertions. Something that would have been laughable just a few years ago! They had sent troops in the streets to maintain order. They were arresting creatures left and right and shut down the borders. But for what? Were they to kill every creature in Hellquill for it to find peace at last? Wingfried and his lackeys had tried with only parts of it and look at where it had gotten them...
+
+They had failed. Wingfried. Edler. Urlach. Wilhelm. Grover. And now him. They were all dead and he was next. He could feel it. It was just a matter of time.
+
+Everything was coming apart and he had no answers. Not anymore. And so, Demetrius went to his desk and poured himself a glass of schnapps. What else was he to do?"
+
+Option A: "Prost."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: hellquill.66
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.66 [triggered by hellquill.65]
+--------------------------------------------------------------------------------
+Title: "The Glorious Revolution"
+Description: "For centuries, the peoples of Hellquill were bound in oppression and serfdom, forced to fight wars against one another. So much blood has been spilled in these lands... And for what but the pride of kings and emperors? Did they care for even one moment that perhaps Hellquillians - be them Ponies, Griffons or even Dogs or others - wished for something else than endless struggle and toil? Perhaps, they did. We all have a conscience after all but in the end, all of their power, their splendour rested upon the shoulders of the masses and for us to not revolt, we were required to kill and maim each other, to uphold a promise made to a Griffon who still died at the spear of a single Pony.
+
+We, creatures of the KpH, comrades of struggle and toil, have rejected all of this. We have watched as the last scrapes we had were stolen from us in the name of Von Katerinburg's murderous ideology. We watched as Longsword was burned down. We were forced into service or massacred in his name but we prepared all as they began to murder each other in futile attempt. And finally, it took one last general, one last attempt at selling our lands and lives to the whims of a foreign crown, to wake up the people.
+
+But now, as the soldiers of the Revolution emerge from the ruins of our nation, they will know that Hellquill is not theirs to give away anymore!"
+
+Option A: "Peoples of Hellquill! Unite!"
+  - Grants Idea: "The New Regime"
+    Description: "Since its formation in the crusades of Grover II, Hellquill has always stood as a firm rock against the pony tide, even as their wealth and griffonpower waned over the years. There could be no hope for a violent revolt against the established order, for the militant knights controlled most aspects of the state's apparatus.\n\nThe worst of the unrest has passed, but there are still issues the new administration must tackle before defining their own national policy."
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.64
+--------------------------------------------------------------------------------
+Title: "An Unfortunate Turn Of Events"
+Description: "The news from Lushi were the worst possible we could have hoped for. [LUS.getleader] thanked us for our offer... but he could not accept it. This means that the desperate gamble to ensure some kind of legitimacy for the Kamphaus Junta has failed, and though Hellquill is bracing itself for what is coming next, it does so alone, without allies, support or even a shred of legitimacy for its rule."
+
+Option A: "Oh no..."
+  - add_political_power = -75
+  - add_stability = -0.10
+  - triggers: hellquill.65
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.65 [triggered by hellquill.64]
+--------------------------------------------------------------------------------
+Title: "Mounting Unrest"
+Description: "Demetrius Kamphaus was resting in his room in the Order's castle. The news from Lushi had shaken him. His gambit had failed and now, nothing stood anymore. They could seek for another claimant westards or negotiate some more with the Lushians but would they have time for it?\n\nHe stood up and walked towards the window overlooking the city. Even from the distance, he could feel it. The anger. The disappointment. The exasperation. The reports were mounting about officers getting attacked in the streets. Partisans attack were starting all over, just like those from the Longswordian reports. The industrial reports were dire with sabotages and strikes. Even within the ranks of the Heer itself, there were desertions. Something that would have been laughable just a few years ago! They had sent troops in the streets to maintain order. They were arresting creatures left and right and shut down the borders. But for what? Were they to kill every creature in Hellquill for it to find peace at last? Wingfried and his lackeys had tried with only parts of it and look at where it had gotten them...\n\nThey had failed. Wingfried. Edler. Urlach. Wilhelm. Grover. And now him. They were all dead and he was next. He could feel it. It was just a matter of time.\n\nEverything was coming apart and he had no answers. Not anymore. And so, Demetrius went to his desk and poured himself a glass of schnapps. What else was he to do?"
+
+Option A: "Prost."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: hellquill.66
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.66 [triggered by hellquill.65]
+--------------------------------------------------------------------------------
+Title: "The Glorious Revolution"
+Description: "For centuries, the peoples of Hellquill were bound in oppression and serfdom, forced to fight wars against one another. So much blood has been spilled in these lands... And for what but the pride of kings and emperors? Did they care for even one moment that perhaps Hellquillians - be them Ponies, Griffons or even Dogs or others - wished for something else than endless struggle and toil? Perhaps, they did. We all have a conscience after all but in the end, all of their power, their splendour rested upon the shoulders of the masses and for us to not revolt, we were required to kill and maim each other, to uphold a promise made to a Griffon who still died at the spear of a single Pony.\n\nWe, creatures of the KpH, comrades of struggle and toil, have rejected all of this. We have watched as the last scrapes we had were stolen from us in the name of Von Katerinburg's murderous ideology. We watched as Longsword was burned down. We were forced into service or massacred in his name but we prepared all as they began to murder each other in futile attempt. And finally, it took one last general, one last attempt at selling our lands and lives to the whims of a foreign crown, to wake up the people.\n\nBut now, as the soldiers of the Revolution emerge from the ruins of our nation, they will know that Hellquill is not theirs to give away anymore!"
+
+Option A: "Peoples of Hellquill! Unite!"
+  - Grants Idea: "The New Regime"
+    Description: "Since its formation in the crusades of Grover II, Hellquill has always stood as a firm rock against the pony tide, even as their wealth and griffonpower waned over the years. There could be no hope for a violent revolt against the established order, for the militant knights controlled most aspects of the state's apparatus.\n\nThe worst of the unrest has passed, but there are still issues the new administration must tackle before defining their own national policy."

@@ -1,0 +1,76 @@
+================================================================================
+DECISION: EQS_bring_back_SCS
+================================================================================
+Name: "Approach the South"
+Description: "The ponies of the south-west are rugged, stubborn, and independent by nature. But they are still ponies, and fundamentally Equestrian ideals rest in their hearts. With the right approach, there is a good chance that their "Confederation" may be passed into history without bloodshed."
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - equestria.117
+  - civwar.16
+  - equestria.121
+  - equestria.123
+
+--------------------------------------------------------------------------------
+EVENT: equestria.117
+--------------------------------------------------------------------------------
+Title: "The Confederate States"
+Description: "We can send envoy to the Confederate States and try to peacefully talk about reunion, or send an army."
+
+Option A: "Get rid of them."
+  - create_wargoal
+
+Option B: "Let's see what they'll say."
+  - triggers: civwar.16
+
+--------------------------------------------------------------------------------
+EVENT: civwar.16 [triggered by civwar.16]
+--------------------------------------------------------------------------------
+Title: [civwar.16.t - not found]
+Description: [civwar.16.d - not found]
+
+Option A: [civwar.16.a]
+  - add_political_power = 500
+  - create_wargoal
+  - triggers: equestria.121
+
+Option B: [civwar.16.b]
+  - triggers: equestria.123
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.121 [triggered by civwar.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] doesn't agree on terms"
+Description: "The talks took several hours, but the delegates from [From.GetNameDef] refused to give up their new home and become part of Equestria once again."
+
+Option A: "This means war!"
+  - create_wargoal
+
+Option B: "Let them be."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.123 [triggered by civwar.16]
+--------------------------------------------------------------------------------
+Title: "The Confederation yields"
+Description: "Message came from [SCS.GetLeader]. They agree on our terms and are willing to become part of Equestrian state. We can partly integrate their state or fully annex it."
+
+Option A: "Puppet them."
+  - add_political_power = 100
+
+Option B: "Annex them."
+  - add_political_power = 100
+  - annex_country
+

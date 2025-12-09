@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: KAT_legalize_banditry
+================================================================================
+Name: "Legalize Banditry"
+Description: "None can call Diellza von Katerinburg an idle princess, and yet many a griffon has, at times, wished that maybe she was. If she had been, maybe schemes such as her last one would not rise up. There is, of course, something to be said for unorthodox solutions... but maybe this one goes a bit too far?"
+
+Prerequisites: KAT_do_own_work
+Cost: 2 days
+
+Effects:
+  - add_manpower = 4000
+  - triggers: katerin.52
+
+--------------------------------------------------------------------------------
+EVENT: katerin.52
+--------------------------------------------------------------------------------
+Title: "The Solution to the Bandit Issue"
+Description: "Diellza von Katerinburg had summoned the council before her. The tone of the message and the rapidiness with which it happened implied she was having a lucid moment, which could bode both well and ill, something the councilmembers all knew too well.
+
+As they entered Diellza met them seated in her throne, that skull of hers resting in her lap and with a look of schooled calm on her face, which only made them even more nervous. 
+
+"I have called you here to speak on the matter of the banditry that is plaguing our nation." She said regally. "Our armed forces are spread thin, and the longer we struggle with this, the weaker our grip becomes on the nation. I have therefore issued a decree, effective from this day, to solve this issue. As of today, the bandits plaguing our nation are drafted into the service of Katerin as tax collectors and soldiers. As long as they pay their dues to the crown, their activities can continue as they are, and our soldiers can be freed for other, more pressing matters."
+
+The chambers fell silent, with no one speaking up before the Minister of Justice, whose eyes had been bulging out of his head, slowly keeled to the side, landing on the floor with his eyes rolled into the back of his head."
+
+Option A: "Boreas... Arcturius... anyone... help..."
+  - add_political_power = -25
+  - Grants Idea: "True Madness"
+  - triggers: katerin.53
+
+--------------------------------------------------------------------------------
+EVENT: katerin.53 [triggered by katerin.52]
+--------------------------------------------------------------------------------
+Title: "An all too Expected Outcome"
+Description: "The news of the princess' "brilliant" solution spread across Katerin like wildfire. Maybe apologists could have said that it was an attempt at diplomacy and to build unity, or that she was the princess so surely she knew best, but the bandits disproved the notion rapidly. As the soldiers, by royal decree, retreated from their bandit hunting missions, the various bandit groups used the opportunity well, launching a campaign of terror and theft across most of Katerin. Villages now burn in the night and hundreds, if not thousands, have seen the open invitation in the princess' declaration and taken to banditry as well. Whatever headway done thus far is gone, and the bandit issue is worse than ever before."
+
+Option A: "Months of efforts wasted..."
+  - add_manpower = -4000

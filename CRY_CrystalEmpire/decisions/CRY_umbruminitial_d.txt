@@ -1,0 +1,95 @@
+================================================================================
+DECISION: CRY_umbruminitial_d
+================================================================================
+Name: "Tea Parties"
+Description: "The road to greatness begins with a single step."
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - cryscr.15
+  - cryscr.16
+  - cryscr.17
+  - cryscr.18
+  - cryscr.19
+  - cryscr.20
+  - cryscr.21
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.15
+--------------------------------------------------------------------------------
+Title: "It's about time"
+Description: "It's been a while since you met the mare near the souvenir shop. However, you kept the card and today you finally had the time to follow the instructions that supposedly should lead you to the location of the club. There was something alluring in that card, that mare, and what she said that day. You took a walk through the streets and found yourself at the end of the suggested route. An ordinary, newly built apartment building stands in front of you."
+
+Option A: "Right into the 37th."
+  - triggers: cryscr.16
+
+Option B: "What am I doing?"
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.16 [triggered by cryscr.15]
+--------------------------------------------------------------------------------
+Title: "First Meeting"
+Description: "You climb all the way to the top floor of the apartment building. Anticipation slowly fills you as you climb the stairs. After knocking on the wooden door, you are greeted by a stallion garbed in an old, dusty magicians robe. "Is this some kind of cosplay meeting?" You think silently. The stallion motions you to come in and closes the door behind you. The apartment is illuminated only by pony magic, candles, luminous plants, and crystals. Despite this terrible lighting system, you can distinguish a bunch of ponies on the couch, at the table and on the floor. Suddenly the mare you met at the store trots out of a dark doorway, which you suppose leads to the kitchen. "I was waiting!" she exclaims with excitement."
+
+Option A: "Oh, huh?"
+  - triggers: cryscr.17
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.17 [triggered by cryscr.16]
+--------------------------------------------------------------------------------
+Title: "The Club"
+Description: ""Welcome to the History Club! Hurray!" She cries joyfully. The other ponies support her with weary hurrahs of their own. "We study magic, literature, history, politics and evolutionary science here, but most importantly, we are united by one idea: the belief that the Crystal Empire needs Sombra back!"\n"And what makes you think this is such a good thing?" you ask after contemplating for a few seconds. "Apparently this guy has never read a history book before!" Quips one colt from his poorly illuminated perch. A wave of quiet giggling fills the room. "What do you know that I don't?" You say, irritated. "Sit down" Says an old stallion, who, like the door guard, is also wearing an antique magicians mantle."
+
+Option A: "Sure thing, gramps."
+  - triggers: cryscr.18
+
+Option B: "Why, though?"
+  - triggers: cryscr.18
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.18 [triggered by cryscr.17]
+--------------------------------------------------------------------------------
+Title: "The Stories of the Frost"
+Description: "You sit down at a coffee table at his request. A peculiar crystalline flower bathes both of you in an eerie turquoise glow as the wizened old stallion begins his story.\n"I remember the King. I remember a time when the Crystal Empire was great and powerful, was really an Empire. The lands of the Yaks were under our control, the Western Shores were our second home, and our flag was even planted in the soil of the savage Griffons. The Crystal Ponies were true masters of Equestria and beyond. The soil was rich, the grass was green, the empire thrived and the ponies were free. It was then that the Alicorn sisters of Equestria started to become jealous of our greatness and power. Using the dark magic of the so-called Elements of Harmony, they imprisoned the king and all of the Crystal ponies in a place outside time and space for more than a thousand years. And now, the Crystal Empire is shamelessly trod upon by the sisters of Equestria and their unlawfully installed puppet, "Princess" Mi Amore Cadenza. Their greedy hooves take away all the treasures of the Crystal Empire, giving nothing in return. Thus, the only hope for the Crystal Ponies, the only way for them to gain the future they deserve, is through the return of King Sombra. With our help and his magic, we will restore the old glory of the Crystal Empire!".\nThe stallion ends on a triumphant note, but the effect is somewhat ruined as he starts coughing furiously a second later."
+
+Option A: "I... see."
+  - triggers: cryscr.19
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.19 [triggered by cryscr.18]
+--------------------------------------------------------------------------------
+Title: "An Offer of the Lifetime"
+Description: "For more than two hours the ponies narrated to you the history of the Crystal Empire, told you of the time when King Sombra ruled over the land. That he was wise, just and caring to the ponies. That the sisters envied his glory and majesty. All of this greatly differed from the Equestrian narrative, but sounded so convincing and motivational.\n"We've been watching you for many moons," says the old pony suddenly. "We know you want to help. We know you want to aid King Sombra's escape from his shameful prison. The crystal ponies must rise against decay and oppression. The time is perfect, frankly, as the stars align in the correct position only once every five hundred years. It is the best time for the incredibly powerful reincarnation spells that will be called for. There is a way to bring King Sombra back, but we need your help! Together we will change the history of the Crystal Empire, and maybe the whole world, for the better!""
+
+Option A: "Me? Change the world?"
+  - triggers: cryscr.20
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.20 [triggered by cryscr.19]
+--------------------------------------------------------------------------------
+Title: "The Decision"
+Description: "You exit the apartment and walk home, reconsidering your life choices. You were offered a chance to change history. Are you really that powerful? Do you really have the right to decide the fate of millions of ponies? "The group believes that I'm one of them, but what if they really succeed?" You whisper. "Maybe I should report this all to the police while I still have the chance?" The churning thoughts in your head cause you to lose your bearings, leaving you endlessly wandering through the streets of the Crystal City. You get home late in the evening and sit down at the kitchen table, head clasped in your hooves. Suddenly, you realise what must be done."
+
+Option A: "I have to join!"
+  - set_country_flag = joined_the_club
+
+Option B: "This organisation is a threat to peace and harmony!"
+  - triggers: cryscr.21
+
+Option C: "I'm not the one they're looking for."
+  - Grants Idea: "Sombra Scare"
+    Description: "The return of King Sombra scares many of the ponies living in the Crystal Empire today. Rumours go that the return of Sombra is near and he is gathering quite a crowd of supporters, who want to overthrow the current 'unlawfully' installed royal family."
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.21 [triggered by cryscr.20]
+--------------------------------------------------------------------------------
+Title: "Reported"
+Description: "The next morning you immediately go to the nearest police station and report everything that you've been told. Police and Royal Guard squads are immediately scrambled to the apartment. As the assault team smashes the door off it's hinges, the screams of the shocked conspirators fill the air. A huge stallion emerges from a side-room and tries to resist, but the policeponies are well-trained. In short order, every member of the "Club" is seized or gunned down. As they are taken down the steps and towards the waiting police van, you notice the cream-pink mare amongst them. She is tightly bound with hoofcuffs, and clearly terrified of what awaits her. She notices you in the crowd, and her eyes widen in shock. You suddenly realise that you never even asked for her name... As you contemplate the strange feeling curling around your heart, the last of the conspirators are bundled into the van. The doors are slammed shut, and within seconds they have been taken away."
+
+Option A: "I did the right thing... didn't I?"
+  - add_political_power = 20
+  - Grants Idea: "Sombra Scare"
+    Description: "Even today, the idea of their old tyrant returning is a common fear for most citizens of the Crystal Empire. Rumours of a growing following of Sombra supporters are abound, and a coup against the 'unlawful' royal family may be imminent."
+

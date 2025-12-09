@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: equestriadem.8
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 60 days)
+           from: eaw_on_actions.txt
+  [ON_ACTION] on_actions (after 60 days)
+           from: eaw_peaceconference_end_on_actions.txt
+  [ON_ACTION] on_actions (after 60 days)
+           from: eaw_peaceconference_end_on_actions.txt
+  [ON_ACTION] on_actions (after 60 days)
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: equestriadem.8, equestriadem.2, equestriadem.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.8
+--------------------------------------------------------------------------------
+Title: "The Moderates' Discontent"
+Description (variant 1): "The Lunar Civil War has ended but even with victory, many ponies are restless and frustrated with [Root.GetLeader]'s rule. The Night Supporters have been silenced, leaving only these "Moderates", and they are demanding democracy, control of their own lives and destinies, seeing as the sisters' second squabble a horribly petty reason for the deaths of thousands."
+Description (variant 2): "The Civil War has ended but even with victory, many ponies are restless and frustrated whether under the Princesses or the Starlight Communists. Unsatisfied with either group, these "Moderates" demand peace, harmony, and personal freedoms under a democratic system in which they can direct their own destinies as they see fit, rather than lean towards either extreme."
+Description (variant 3): "The Civil War has ended, with Princess Luna fulfilling her grim and terrible task of putting down her mad sister. Thousands are dead, and the nation has been damaged - some say, beyond repair. Those so called "Moderates" claim that it was the Monarchy and the centralisation of power in the hooves of one pony - no matter how wise and powerful - which lead to this. They are now demanding change, and a reevaluation of the role of the Princess of Equestria."
+Description (variant 4): "The war has ended but even with victory, many ponies are restless and frustrated with [Root.GetLeader]'s rule. These "Moderates" are demanding control of their own lives and destinies through democracy, seeing as the sisters could not prevent the deaths of thousands."
+
+Option A: "They have a point, but what about the prior thousand years...?"
+  - add_ideas = popular_discontent
+  - Grants Idea: "Popular Discontent"
+    Description: "The faith of ponies in the Alicorn Rule is broken after the war."
+  - triggers: equestriadem.2
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.2 [triggered by equestriadem.8]
+--------------------------------------------------------------------------------
+Title: "A Growing, Organised Movement"
+Description: "The Moderates have grown in number and have pulled other groups into their demands for democratic reform, they are an organised opposition now."
+
+Option A: "Change is coming..."
+  - triggers: equestriadem.6
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.6 [triggered by equestriadem.2]
+--------------------------------------------------------------------------------
+Title: "Protests for the Vote and Democracy Begin"
+Description: "The Moderates and their allies have launched mass strikes and protests against the rule of their Princess."
+
+Option A: "Wasn't the war enough turmoil for a millennium?"
+  - add_political_power = -50
+  - add_ideas = democratic_protest
+  - set_country_flag = demands_democracy
+  - Grants Idea: "Democratic Protests and Strikes"
+    Description: "Dissatisfied with the current form of government, the ponies have been organising large protests and strikes, and will continue doing so until their demands for a referendum are met."

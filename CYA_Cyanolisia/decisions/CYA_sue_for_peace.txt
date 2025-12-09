@@ -1,0 +1,87 @@
+================================================================================
+DECISION: CYA_sue_for_peace
+================================================================================
+Name: "Sue for Peace"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - cyan.25
+  - cyan.26
+  - cyan.28
+  - cyanews.1
+  - cyan.27
+
+--------------------------------------------------------------------------------
+EVENT: cyan.25
+--------------------------------------------------------------------------------
+Title: "[CYA.GetName] Sues For Peace!"
+Description: "The war for the reclamation of our rightful land has been proceeding at a steady pace. We have taken several coastal cities, which are acting as our forward bases for further deployment of more minotaur soldiers. We are at the cusp of complete victory.\n\nSuch would be the case, if it were not for emissaries arriving in our main command centre on the occupied mainland. For all their training and determination, the Cyanolisians do not have enough griffons to contest our onslaught, and as a result have been reduced to grovelling for peace. They are prepared to withdraw all claims and soldiers from our rightful territory, except their heavily fortified capital of Thymíaustadt.\n\nThe generals have relayed this peace offer to [MIT.GetLeader], who will deliberate with his cabinet on the matter."
+
+Option A: "Let them have peace, for now. We'll come for the remainder later."
+  - triggers: cyan.26
+
+Option B: "No peace, no surrender, until every minotaur is liberated!"
+  - triggers: cyan.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cyan.26 [triggered by cyan.25]
+--------------------------------------------------------------------------------
+Title: "The Treaty Of Salmarkt"
+Description: "Our diplomats have returned with positive news, for a change. The minotaurs have agreed to the stipulations of our peace treaty, and a ceasefire has been established. As agreed upon, all territory outside of the 200 kilometer radius from Thymíaustadt will be surrendered to the minotaurs, a minor indemnity will be paid, and minotaurs will be allowed to freely travel within our remaining land. It is our hope that from now on, peace will prevail. The Countess will travel tomorrow to Salmarkt to sign the peace treaty with an official representative of the Asterionese government."
+
+Option A: "We may yet see an another dawn."
+  - triggers: cyan.28
+  - triggers: cyanews.1
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cyan.28 [triggered by cyan.26]
+--------------------------------------------------------------------------------
+Title: "A Change In Course"
+Description: "Immediately after returning from signing the peace treaty, the now former Countess Sumpfkiel has made a grand proclamation to the remaining citizens of Cyanolisia. All newspapers were required to print her word, and distribute them for free across the cities of Thymíaustadt, De Aguilar, Tarmuth, Espelho Mar and others. Taillow Sumpfkiel has elaborated in great detail how the Cyanolisian remnants would be extensively reformed to a new style of governance, without the old issues curtailing progress. Mentions of the military's performance or whether the minotaurs would keep their word on the peace treaty were sparse and few, yet the griffons remained curious how would Taillow's plan proceed, and whether her visions had a standing in reality."
+
+Option A: "A new nation arises, free of the old burdens."
+  - add_political_power = 30
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cyanews.1 [triggered by cyan.26]
+--------------------------------------------------------------------------------
+Title: "The Free City Declared"
+Description: "[This.GetNewspaperHeader]On [GetMonth] [GetYear], the minotaurs of Asterion have reclaimed their ancient homeland on the shores of southern Griffonia. The beleagured remnants of the Imperial garrison could not hold against the onslaught, and the former County's minotaur population celebrates their liberation.\n\nThe war has come to an end as a result of Cyanolisian diplomats negotiating a peace treaty with [MIT.GetName]. They have renounced all claims on their former territory, except the area around Thymíaustadt. [CYA.GetLeader] has proclaimed a maritime free city over the remnants of Cyanolisia's territory."
+
+Option A: "Cyanolisians never die!"
+
+Option B: "We will be watching."
+
+Option C: "The minotaurs were merciful."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cyan.27 [triggered by cyan.25]
+--------------------------------------------------------------------------------
+Title: "Minotaurs Refuse Peace Treaty!"
+Description: "Grim news has arrived today. Despite our diplomats' silvers tongues and promises of generous reparations, [MIT.GetLeader] has laughed at our offer of peace, saying that the war will continue until every last minotaur has been liberated from our rule. We are forced to fight until the bitter end."
+
+Option A: "Harden the fortifications. We are going down with honour."
+  - add_political_power = -250
+

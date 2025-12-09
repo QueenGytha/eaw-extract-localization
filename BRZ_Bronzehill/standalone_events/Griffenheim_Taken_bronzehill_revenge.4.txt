@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: bronzehill_revenge.4
+
+TRIGGERED BY:
+  [EVENT] bronzehill_revenge.4
+
+Events in chain: bronzehill_revenge.4, bronzehill_revenge.5, bronzehill_revenge.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_revenge.4
+--------------------------------------------------------------------------------
+Title: "Griffenheim Taken"
+Description: "When the dogs took Griffenheim, news quickly spread that the traitor Dawnclaw (cursed be his name) had killed himself, likely in fear of what the dogs would do to him. A fear that was exceptionally well founded.
+
+As the army units of Bronzehill fought street by street, their primary target was the Imperial Palace. Dawnclaw had turned it into a fortress, but the dogs were not to be stopped by anything, bringing heavy artillery to shell anything in their path. The morale of the soldiers defending the city broke before the dogs had reached the Imperial Palace, likely in part due to the dogs having a policy of no quarter towards the followers of the "Lord Protector".
+
+As the armies of the dogs stormed into the palace they were disappointed to find only the dead body of Ferdinand Dawnclaw, but this did not stop them from taking revenge. The dead body was shredded into mincemeat, before being brought out of the city into the woods and fed to the wild animals therein. Nothing of the body would remain, not even the blood stained into the clothes he died in.
+
+Even as the fighting had stopped, units of dogs patrolled through the streets to search for former supporters of the traitor. Anygriff suspected of having supported the previous government was executed, often in gruesome ways, as the dogs indulged their thirst for revenge."
+
+Option A: "The maarspawn is no more."
+  - remove_ideas = BRZ_death_to_the_traitors
+  - remove_ideas = BRZ_country_concentrated_upgrade
+  - remove_ideas = BRZ_every_dog_counts_idea_upgrade
+  - set_country_flag = BRZ_revenge_satisfied
+  - triggers: bronzehill_revenge.5
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_revenge.5 [triggered by bronzehill_revenge.4]
+--------------------------------------------------------------------------------
+Title: "The Empire's Fate"
+Description: "The loyal armies of Bronzehill have liberated Griffenheim. Though the traitor general Dawnclaw (cursed be his name) escaped justice in life, his carcass has been fed to wild beasts for his unspeakable crime.
+
+When victory against the usurper was declared, control of the imperial capital was given to a military governor while the Council of Six debated the future of the Griffonian Empire. Many believe Duchess Gabriela, the closest relative to the deceased Grover VI to be the rightful heir of the throne, and observers believe this to be the likeliest ruling. Yet despite her secure claim to the title of Empress, numerous soldiers among Griffenheim's liberators also resent the griffon majority for their failure to protect the Emperor and advocate installing a regency by the council; a possibility also rumoured to be under discussion.
+
+The speculation cleared up this morning when a representative of the Council appeared from the Imperial Residential Palace to announce their final decision:"
+
+Option A: "The Council shall proclaim a regency."
+  - add_ideas = BRZ_overstretched_bureaucracy
+  - add_ideas = BRZ_resentment_against_dogs
+  - set_country_flag = BRZ_has_declared_the_empire
+  - Grants Idea: "Overstretched Bureaucracy"
+  - Grants Idea: "Resentment Against Dogs"
+    Description: "The brutal policies enacted by us against all traitors against the emperor are taking a toll. Plenty of Griffons seem to have no concept of loyalty towards their own empire!"
+
+Option B: "The Imperial Crown is Gabriela's by right."
+  - triggers: bronzehill_revenge.100
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_revenge.100 [triggered by bronzehill_revenge.5]
+--------------------------------------------------------------------------------
+Title: "The Dogs Grant Us Griffenheim"
+Description: "We have received word from Bronzehill. As the Grover dynasty is dead in the main branch, the dogs have informed us that they consider our dear ruler Gabriela Eagleclaw as the candidate with the most legitimate claim to the throne. As such, they have transferred the territory of Griffenheim and its surroundings to us and have sworn loyalty to the Duchess - now Empress."
+
+Option A: "Their loyalty will live forever in our heart."

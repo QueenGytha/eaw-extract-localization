@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: ZAR_the_buckharan_supplicants
+================================================================================
+Name: "The Buckharan Supplicants"
+Description: "The Buckharans are a strange people, and for the longest time, we've been content to mind our affairs while they mind theirs. Still, they are distant kin of the Imazeeb all the same, and they've come before Umalez with their heads bowed."
+
+Prerequisites: ZAR_honoring_the_greatest_queen AND ZAR_amsisi_laws
+Cost: 5 days
+
+Effects:
+  - triggers: zarantia.124
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.124
+--------------------------------------------------------------------------------
+Title: "The Buckharan Supplicants"
+Description: "Umalez held out the bowl of Igennet tea to the distant guest in front of her, smiling as he took it and drank carefully before giving it back to her. She could tell the zebras around her were surprised by her actions. Though he was a chieftain of high honour and status, he was still a Buckharan, and the Imazeeb's relation to their very distant cousins in the east had always been a wary one.
+
+"Your hospitality is peerless, noble Aguellid, and I'm honoured to sit in your house - a house equal in honour and dignity to your nation." He gave the bowl back to her with his head bowed. The Buckharans had not weathered the last years much better than the Imazeeb had, but unlike the Imazeeb, the Buckharans had not managed to reassert themselves and instead were trapped under the iron hoof of foreign overlords. Mekiouzza had made overtures to them many years ago, but they had politely rebuffed her back then. Of course, desperate times had a way of making old familial ties bubble to the surface.
+
+"It is a long overdue meeting, cousin, but I am happy to welcome you." Umalez smiled as she accepted the bowl from him and drank as well. It was a careful dance, one that likely would take days if customs would be observed. It would be, that was why the Buckharans were here. The fetters placed on them by their overlords chafed, and they had decided to take their chances with the Zarantians in the hopes that the Amsisi would give them their honour and independence back.
+
+"As am I, and if the gods will it, I hope we may see many future meetings like these. Of course, I would not expect a gift like this every time." He smiled slightly at her and Umalez returned it. As for her... the Buckharans were their distant relations, and controlling it would further strengthen their hold on the trans-zebrican trade. It would shield their eastern flank, and diminish the power of her eastern neighbor. As her mother had taught her, sometimes the good and the profitable aligned quite well."
+
+Option A: "Buckhara calls, and Zarantia will come to their aid."
+  - set_country_flag = ZAR_requested_buckhara_cores
+  - triggers: zarantia.125
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.125 [triggered by zarantia.124]
+--------------------------------------------------------------------------------
+Title: "Zarantian Ultimatum"
+Description: "The Zarantians in the west seem to be up to their usual meddling. They've sent us an official message asking us to cede the Buckharan regions, citing something about self-determination and ancient kinship. It's a stunningly polite letter, but it's also making it very clear that they are more than prepared to seize it by force if we don't give them what they want."
+
+Option A: "Let Buckhara go."
+  - triggers: zarantia.126
+
+Option B: "Come and claim it, desert rats."
+  - triggers: zarantia.127
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.126 [triggered by zarantia.125]
+--------------------------------------------------------------------------------
+Title: "The State Of Buckhara"
+Description: "The Quaggatai hooves had been wrestled away from Buckhara, and the lands were finally free, all thanks to the Zarantian force of arms that made it all possible. Yet, for Umalez was the question of what would happen now. She had one chance to finish it, and let Buckhara be her answer to her mother's Tobuck, another jewel in the Zarantian crown. Yet, it would not be an uncomplicated matter. The Buckharans were thirsty for independence, and though she could exert some influence, the question was whether it was the right thing to do, whether she would change Zarantia irrevocably and take the final step away from the idea of the Imazeeb state. She had the luxury of choice, but that did not make it an easy one."
+
+Option A: "They are not Imazeeb, and we shouldn't treat them as such."
+
+Option B: "Zarantia is not one people, but many. They are welcome with us."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.127 [triggered by zarantia.126]
+--------------------------------------------------------------------------------
+Title: "The Refusal"
+Description: "The response to her demands was all too predictable, and Umalez looked down at the document in silence. They refused to even entertain the notion of letting Buckhara go, and mocked her for giving them ample warning of her impending invasion. After all, they wrote, surprise was her only real advantage. A low sigh rose from her. Was she going to do this? Send thousands to their death?
+
+Yes, she was. For the oaths given to those she had referred to as cousins, for the honour of her people, to not lose face in front of the entire world, and to strengthen Zarantia. A hundred reasons were all lined up, and she realised now more than ever the kind of forces that had driven her mother. So be it then."
+
+Option A: "My people, we go to war."
+  - add_political_power = 50
+  - add_war_support = 0.05

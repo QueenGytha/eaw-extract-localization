@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.18
+
+TRIGGERED BY:
+  [EVENT] war_justification.18
+
+Events in chain: war_justification.18, war_justification.218
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.18
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Questions the Motives of [From.GetName]"
+Description: "'There is no doubt that [From.GetName] is preparing for war. The changes in economic policy make it plain to see that the [From.GetAdjective] are not a people of peace, but rather waiting for the right opportunity to strike against us. Will we stand idly by and watch them arm themselves while [Root.GetName] is undefended? Or will we disarm this threat before it grows beyond our power?'
+
+The hawks in the [Root.GetRulingParty] have turned their eyes towards [From.GetName], arguing that attack is the best defense. Their viewpoint is gaining traction and [Root.GetName] is preparing for war."
+
+Option A: "At least through war, there will be an end to this conflict."
+  - set_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.218
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.218 [triggered by war_justification.18]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Questions the Motives of [Root.GetName]"
+Description: "'There is no doubt that [Root.GetName] is preparing for war. The changes in economic policy make it plain to see that the [Root.GetAdjective] are not a people of peace, but rather waiting for the right opportunity to strike against us. Will we stand idly by and watch them arm themselves while [From.GetName] is undefended? Or will we disarm this threat before it grows beyond our power?'
+
+The hawks in the [From.GetRulingParty] have turned their eyes towards [Root.GetName], arguing that attack is the best defense. Their viewpoint is gaining traction and [From.GetName] is preparing for war."
+
+Option A: "This is exactly why we need to be ready."

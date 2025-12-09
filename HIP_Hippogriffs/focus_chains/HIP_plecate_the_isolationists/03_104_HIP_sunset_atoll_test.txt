@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: HIP_sunset_atoll_test
+================================================================================
+Name: "The Sunset Atoll Test"
+Description: "At long last, a prototype thermonuclear bomb has been developed, and a suitably remote, secret, and uninhabited island has been selected. All that remains is to finish construction. It would be unwise to invite anyone abroad to come and see the test--what if the device doesn't work?"
+
+Prerequisites: HIP_tritium_amassment AND HIP_power_of_the_sun AND HIP_multistage_detonations AND (HIP_cult_of_the_atom OR HIP_reason_and_logic)
+Cost: 6 days
+
+Effects:
+  - triggers: hippocommie.33
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.33
+--------------------------------------------------------------------------------
+Title: "The Sunset Atoll Test"
+Description: "Until it went off, nopony there could quite bring themselves to believe it would work. Even when the countdown reached zero, they still privately wondered if their great work had been a pipe dream, or if the gods would somehow stop them from wielding such power. Then, the fireball.
+
+A hemisphere of impossibly-bright light, expanding outward into the sky and dwarfing the sun itself. It engulfed Sunset Atoll, the ocean around it, and kept expanding until it finally faded in on itself, distortions on its surface becoming visible as darker spots as it reached its maximum size. The mushroom cloud which came next broke through the clouds, the gas and debris flying up high into the atmosphere.
+
+The yield was exactly as predicted: 10.06 megatons. Over 300 times the yield of a conventional implosion bomb. The scientists, watching from many miles away in a rad-shielded bunker, shared their drinks in silence."
+
+Option A: "By the stars..."
+  - add_ideas = HIP_sunset_atoll_terror
+  - Grants Idea: "Sunset Atoll Terror"
+    Description: "§WResearching the§! §YThermonuclear Experiments§! §Wtech will remove this National Spirit.§!
+
+The Sunset Atoll test looms large in our leaders' minds. We are at war with an enemy who wields previously unimaginable destructive power, and we are years behind even understanding their technology. There is no telling when they could unleash it, and many within our high command are whispering that an early surrender might be our only hope of survival."
+  - triggers: hippogriff_news.1
+  - triggers: hippocommie.112
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.1 [triggered by hippocommie.33]
+--------------------------------------------------------------------------------
+Title: "Thermonuclear Detonation On Sunset Atoll"
+Description: "[This.GetNewspaperHeader]Shocking news from the nation of [HIP.GetName], as [HIP.GetLeader] has proclaimed the successful test of a weapon thought years away. This has been corroborated by spy plane flights that recorded high levels of radiation near the uninhabited isles of Sunset Atoll.
+
+While technical details are classified, it appears the weapon used a fission reaction to kick-start a fusion reaction in a shell of tritium and deuterium outside it, creating a blast in the megaton range. What this may mean for the world is unclear, but one thing is certain: the power of the sun is now in mortal fins."
+
+Option A: "Surely they won't ever use it in battle."
+
+Option B: "The hammer of the people, forged in atomic fire."
+
+Option C: "The Storm Kings of the world will tremble!"
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.112 [triggered by hippogriff_news.1]
+--------------------------------------------------------------------------------
+Title: "Discovery of Elements 99 and 100"
+Description: "In the aftermath of the Sunset Atoll nuclear test, our scientists have discovered evidence of the formation of two elements previously unknown. Our H-bomb designers are especially excited at the potential of this, as it means they are now immortal heroes in the legacy of science! One question, however, remains: what do we call these elements? Starry Eyes and Hard Line have proposed "proletarium" and "revolutium", to pay homage to the work we still have to do. Meanwhile, the scientists themselves have requested "terrafinium" and "clawtonium" after the greatest nuclear scientist in our nation and the research complex where the weapon was designed. In either case, once names are chosen, it will be read to the press and declared to the international scientific community.
+
+The decision rests with the General Secretary--what will we call these two new elements?"
+
+Option A: "Proletarium and revolutium, for our immortal goals!"
+  - add_political_power = 25
+
+Option B: "Terrafinium and clawtonium, to honor our scientists!"
+  - add_political_power = 25

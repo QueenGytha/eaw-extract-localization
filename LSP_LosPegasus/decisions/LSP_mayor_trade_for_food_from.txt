@@ -1,0 +1,54 @@
+================================================================================
+DECISION: LSP_mayor_trade_for_food_from
+================================================================================
+Name: "Trade For Food"
+
+Cost: 40 political power
+
+Triggered Events:
+  - lsp.33
+  - lsp.34
+  - lsp.32
+
+--------------------------------------------------------------------------------
+EVENT: lsp.33
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Offers To Trade For Food"
+Description: "Matters in the nation of Las Pegasus don't seem to be improving. From the looks of it, their food situation grows more and more precarious by the day. Bad harvests, poor food logistics, and a lack of arable land seem to be the main culprits of their current famine. \n\nBut, what it lacks in food, the Republic of Las Pegasus makes up for in industrial power. A large industrial center pre-civil war, their economy has only grown larger and larger, and their leaders appear more than willing to trade some of that production might in turn for some of our food. Shall we trade?"
+
+Option A: "Accept the offer."
+  - add_political_power = -30
+  - add_stability = 0.01
+  - add_timed_idea
+  - Grants Idea: "Food Trade Profits"
+  - triggers: lsp.34
+
+Option B: "Decline, politely."
+  - triggers: lsp.32
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lsp.34 [triggered by lsp.33]
+--------------------------------------------------------------------------------
+Title: "Food, Food and Debts!"
+Description: "Sacks of grain; crates of warm, ripe peaches and apples; baskets of bread, pastries and cake; a whole container full of eggs, for these trying times; a bucketful of dirt, for some reason. And... a giant stack of papers to clutter up the Town Hall, intricately detailing and keeping track of every single gram and kilo of sustenance sent our way, and how much we'll have to pay for it. \n\nAt least we won't starve - but at one point or another, we'll have to pay these debts back."
+
+Option A: "Yay...?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lsp.32 [triggered by lsp.32]
+--------------------------------------------------------------------------------
+Title: "A Big Bag Of Nothing"
+Description: "Well... that was all somewhat expected. It's still disappointing, though. \n\nApparently, a bag of rice, or a sack of grain, or a single sardine was simply too much to ask from our neighbours. Curse them, and their lack of charity - once we drag ourselves out of this, we'll be just as generous to them as they were to us. Not at all!"
+
+Option A: "A thousand stomachs growl in rhythm."
+

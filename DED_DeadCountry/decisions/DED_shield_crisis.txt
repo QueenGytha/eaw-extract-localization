@@ -1,0 +1,50 @@
+================================================================================
+DECISION: DED_shield_crisis
+================================================================================
+Name: "The Return of Hope"
+Description: "If the Shield of Hope was to fall into the talons of the Arcturian Order, it could spell disaster for our forces. We must assure that the Arcturians are dealt with before they launch their potential raid."
+
+
+Triggered Events:
+  - arcturian.66
+  - arcturian.67
+  - deadempire.29
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.66
+--------------------------------------------------------------------------------
+Title: "Operation: Purifying Light"
+Description: "The Shield of Hope is a weapon of mythos, dating back to the very founding of our order. It is said to have the power to purify all evil from individuals, even those who seem beyond redemption. However, the weapon was lost early in our order's history and taken beyond our reach, to the spire in Magehold.\n\nAs our war continues to drag on and defeat looks ever present, Headmaster [HLR.GetLeader] has planned a desperate raid in order to rescue this artefact and return it to Tarpian Rock.\n\nThe 100 knights selected for this mission are the best of the best. Veterans who have distinguished themselves repeatedly in the field of battle.\n\nThe task before them is classified as near suicidal, but they are willing to make the sacrifice if it means defeating the Dread League once and for all."
+
+Option A: "A hundred souls set out at dawn."
+  - triggers: arcturian.67
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.67 [triggered by arcturian.66]
+--------------------------------------------------------------------------------
+Title: "Our Final Victory"
+Description: "Reports came in at dawn, stating that there was absolute anarchy at the frontline. However, it was not an attack upon our forces but rather a riot amongst the enemy. It would appear that within a matter of minutes their army fragmented into hundreds of petty squabbling factions, each vying violently for control.\n\nOur army was actually caught off guard by this and when they finally organised an attack, they were confronted by little resistance. The Dread League's front collapsed and our army chased them until the sun set and exhaustion set in.\n\nWhen the next day broke, there was nothing. Not even a single ghoul who stood in opposition as our army marched towards Magehold.\n\nAlong the way, they encountered 20 knights and a single prisoner. One of the knights held a battered shield, the Shield of Hope.\n\nAccording to them, they fought violently through Magehold, leading a desperate sally against the spire. They took heavy causalities but managed to breach to structure and press through its ghoul-filled corridors.\n\nEventually, they came upon the relic room and found the weapon in question. This is when they were confronted by Rosa herself. She attempted to smite our knights but they used the shield in self defence, activating its effect upon her.\n\nShe was purified and her link to the Dread League shattered, breaking apart what little unity our foe possessed.\n\nNow, the Dread League is finished and she is our prisoner."
+
+Option A: "May these knights go down in legend."
+  - annex_country
+  - triggers: deadempire.29
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.29 [triggered by arcturian.67]
+--------------------------------------------------------------------------------
+Title: "Victory Over Undeath, the End of the Dread League"
+Description (variant 1): "Through blood, sweat, and tears we have finally conquered the tide of undeath. [DED.GetLeader] and her lackeys were executed on sight when Magehold was stormed.\n\nIn the ashes of the war against the dead, the living must come together to rebuild from them. The dark magic of the Dread League still taint the land, and the Arcturian Order has suffered from the Dread Blight. Only a few options are clear for us now.\n\nWe must decide if the Arcturian Order should be restored, or if we must handle this cursed land ourselves."
+Description (variant 2): "Our weary eyes sweep over the ruins of what was once Magehold, the towering spires and dark walls collapsed and burning as the city was reduced to ash.\n\nCountless generations saw the undead hordes of the Dread Peninsula assault us in an attempt to expand their foul influence, with little aid we persevered through those years. Now everything has changed, now we are free from having a vampire of necromancer breath down our necks at any moment in time.\n\nThe era of the Dread League is over.\nThe golden era of [HLR.GetName] has only just begun."
+
+Option A: "With the Dread Legions defeated, we will now seek to purify the Dread Peninsula."
+
+Option B: "We must re-establish the Arcturian Order\nThe world cannot risk another Dread March."
+
+Option C: "These lands reek of foul dark magic, the undead vermin must be purged from this world!"
+  - set_country_flag = DED_is_being_removed
+
+Option D: "The Arcturian Order will be re-established under our guidance."
+  - add_ideas = agrarian_society
+  - Grants Idea: "Agrarian Society"
+    Description: "An agrarian society is where a substantial portion of the populace, around 90%, is engaged in agriculture. The countryside is divided into countless small villages and towns, with only a few larger urban settlements. Almost all work is done manually, with minimal automation and a reliance on beasts of burden. Life is slow and unchanging, with the same traditional institutions continuing to remain in place. Only a few metropolitan individuals ever visit abroad and foreigners are a rare sight. However, these few outside connections could potentially spark an industrial revolution."
+

@@ -1,0 +1,66 @@
+================================================================================
+EVENT CHAIN: MAN_ELF_new.33727
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF_new.33727
+
+Events in chain: MAN_ELF_new.33727, MAN_ELF_new.33728, MAN_ELF.133, MAN_ELF_new.33766, MAN_ELF_new.143, MAN_ELF_new.33731
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.33727
+--------------------------------------------------------------------------------
+Title: "Unrest in the East"
+Description: "Our conquest of Equestria, though wildly successful, remains incomplete. Our armies, though experienced, are yet inadequate for the task of pacifying the occupied territories. The consequences of our overstretched garrisons are set to be the most dire in the territories of the East Coast of Equestria, far away from the influence of Vesalipolis. A semi-autonomous Protectorate, centered on the metropolis of Manehattan, must be formed as quickly as possible in order to pacify the unrest brewing in the East.
+Our divisions, experienced and battle-hardened as they are, will still be able to maintain some control over the East Coast, but time is running short. Already, we are receiving reports that the rebel organisation known as the Equestrian Liberation Front is mobilising huge swathes of the local population against our rule. If we don't want a full-blown revolution on our hooves, so soon after our hard-earned victory during the Great War, action must be taken soon, and fast."
+
+Option A: "Understood."
+  - set_country_flag = CHN_has_not_formed_manehattan_yet
+  - triggers: MAN_ELF_new.33728
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.33728 [triggered by MAN_ELF_new.33727]
+--------------------------------------------------------------------------------
+Title: "Consequences of Inaction"
+Description: "Things have come to a head. The divisions stationed on the East Coast of Equestria made commendable efforts to consolidate our control, but in a land so far away from the watchful eye of Vesalipolis, unrest was always bound to brew over. A semi-autonomous military Protectorate, free to make their own decisions near-instantaneously and without bureaucratic red tape, might have had the versatility to contain the unrest before it became unmanageable. But the Manehattan Protectorate had not been formed, and now, it is too late.
+Starlight Glimmer and Trixie Lulamoon, leaders of the Equestrian Liberation Front, are rallying armies of pony resistance fighters, in which the remnants of regular Royal Equestrian Army units form a formidable backbone. Barely months after our great victory over Equestria in the Great War, we now face yet another costly, bloody war."
+
+Option A: "This is a disaster!"
+  - declare_war_on
+  - declare_war_on
+
+Option B: "Ponies of Equestria, Rise Up!"
+  - declare_war_on
+  - declare_war_on
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.133 [triggered by MAN_ELF.133]
+--------------------------------------------------------------------------------
+Title: "The Equestrian War of Liberation!"
+Description: "[This.GetNewspaperHeader]Violent fighting has erupted across the Changeling Protectorate of Manehattan. Rallying under the banner of the Equestrian Liberation Front, tens of thousands of ponies have armed and organized themselves into revolutionary armies, which now viciously contest the Changeling Garrison in the streets and countryside. The unicorns Starlight Glimmer and Trixie Lulamoon are the figureheads at the forefront of the uprising, embodying a tenuous continuity with the old Equestrian regime - long ago, Starlight Glimmer was the personal student of the Princess of Friendship herself, Twilight Sparkle.\nDespite the carnage and trauma of the Great War, Equestria is not yet down for the count, and if the Changelings hope to maintain control over the East Coast, they will have to do so by force."
+
+Option A: "Rise up, Equestria!"
+
+Option B: "This is a disaster!"
+  - add_timed_idea
+  - Grants Idea: "The Great Equestrian Uprising"
+    Description: "Disaster! An uprising from the conquered ponies of Equestria was always a distinct possibility, but we hadn't expected a revolution on such a massive scale as that of the Equestrian Liberation Front's. All throughout the occupied territories of Equestria, we find our supply lines sabotaged, communications cut, and the activities of the Harmonic Resistance, as well as those of regional partisan groups, intensified tenfold. Our armies, still reeling from the shock of the eastern uprising, will take some time to fully recover and reorganise.\n§WThe duration of this §Rdebuff§!, in number of days, corresponds to the amount of [CHN.GetAdjective] military ground forces in number of divisions immediately prior to the §RGreat Uprising§! multiplied by a factor of §Y150%§!, for a duration of §Y[?ELF_CHN_debuff_duration]§! days.§!\n"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.143 [triggered by MAN_ELF_new.33728]
+--------------------------------------------------------------------------------
+Title: "The Sun, Moon, and Swords"
+Description: "All over Equestria, from Appleloosa to Vanhoover, a revolutionary calling beckons to those ponies who still stand defiant against the Changeling oppressor. Under the banner of the Equestrian Liberation Front, dissidents and ideologues of all stripes stand together, paying no heed to the doctrinal quibbles and internecine infighting that once plagued the subversive left and right alike, united in their common dream of a free Equestria.\nFrom Stalliongrad to New Mareland to the Riverlands, be they of the Three Tribes, or bat ponies, griffons, or hippogriffs, the brave fighters of the ELF have converged, from all over the world, to gather on the plains of the Equestrian East Coast. Alongside the Harmonic Resistance - now risen from the shadows - they take up arms to participate in this Liberatory Endeavour. The thirst for freedom had always burned within the hearts of the ponies living under the Changeling jackboot, and from those embers, a veritable firestorm has now erupted to scour the Queendom's black taint from Equestria's fair lands.\nAt the forefront stands the Duumvirate, Starlight Glimmer and Trixie Lulamoon - the matriarchs of revolution, heirs to the fallen Diarchy. But the uprising was borne not out of their visionary imaginings alone, but from the sacrifices of ponies bled and killed in the collective struggle against the invader; it is the blood, tears, and sweat of these unsung heroes that serve as the glue binding together the constituent parts of this nascent revolution.\nAt the dawn of what may well be Equestria's penultimate struggle, the ponies rally under a flag of the Sun and Moon combined - two symbols of Equestria united, flanked by swords drawn in their defense - in what may be the rebirth - or the last hurrah - of the Cradle of Ponykind."
+
+Option A: "Equestria stands at the precipice."
+  - add_war_support = 0.10

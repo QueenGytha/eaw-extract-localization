@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: haukland.15
+
+TRIGGERED BY:
+  [DECISION] HAU_naval_raiding "Naval Raiding"
+           from: HAU_decisions.txt
+  [DECISION] HAU_naval_raid "Raid [From.GetName]"
+           from: HAU_decisions.txt
+  [DECISION] random_list random_list
+           from: HAU_decisions.txt
+  [DECISION] FROM FROM
+           from: HAU_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: haukland.15
+--------------------------------------------------------------------------------
+Title: "Naval Raid From Haukland!"
+Description: "Our shores have been hit by a raiding party from Haukland. Our forces were unable to stop the air-supported naval group sent by Meyer. Coastal towns have been damaged and looted. There are several deaths reported and many more wounded.
+
+In light of this defeat, there have been many calls to restructure and bolster our naval capabilities. Only superior strength will keep the Hauklandish pirates at bay."
+
+Option A: "Damn you, Meyer!"
+  - add_political_power = -10
+  - add_stability = -0.01
+  - add_war_support = 0.03
+  - add_manpower = -500
+  - add_timed_idea
+  - Grants Idea: "Raided By Haukland"
+    Description: "The Hauklanders have raided our shores. It will take some time before we can repair the damages."

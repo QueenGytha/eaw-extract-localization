@@ -1,0 +1,242 @@
+================================================================================
+FOCUS: HIP_handle_bats
+================================================================================
+Name: "Handle Chiropterra"
+Description: "We defeated the Chiropterrans in the field and occupied their cities, but the legions never actually surrendered. We will send Violet Facade and the counterintelligence units of the AHAC to root out these terrorists once and for all."
+
+Prerequisites: HIP_pay_the_piper
+Cost: 6 days
+
+Effects:
+  - set_country_flag = HIP_moonfeather_crisis
+  - triggers: arisfirst.51
+  - triggers: arisfirst.80
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.51
+--------------------------------------------------------------------------------
+Title: "The Chiropterran Nightmare"
+Description: "The occupation of Chiropterra was never going to be easy, but Raft Wood never thought it would be this bad. Violet Facade had compiled a list of no less than six separate insurgent groups, comprising remnants of the Nightmare's Hoof, the old legions, and civilian militias who had taken up arms against the occupiers.
+
+They used diverse methods, ranging from well-coordinated raids from the hills to wildcat shootings or bombings to unleashing strange weapons and artifacts the LMRD had sealed away over the years.
+
+Every village seemed to be sheltering them, every hillside seemed to contain a hideout or a weapon stash. For every cell the Hippogriff garrison rooted out, another three would spring into action.
+
+"We can't go on like this," said Violet, "Our citizens thought the war was over, but every day the death toll gets higher, and there's no end in sight."
+"If they'd just left us well enough alone..." Raft Wood trailed off. "We can't just leave, you know that? They're fanatics. If we withdraw, they'll come back for round two within a few years. How about this: the Chiropterrans had that whole labourer class, right? What if we arm them? They'll keep their old masters down for us."
+"I'd advise against that," said Violet, "The last thing we need is more armed guerrillas, and I'd hardly call those labourers a reliable ally. Some of them are Lunarist converts, and plenty of labourers fought against us in the Chiropterran auxiliaries."
+
+"So what's your suggestion?"
+"Send in my agents. Use the AHAC and our intelligence agencies to collect as much information on the insurgent leadership as possible. We'll have to be thorough and methodical, and it'll take quite a while, but I think we can find the exiled legion commanders."
+"And then what?"
+"We capture them, we extract as much intel as we can from them, and then we uproot the whole terrorist network. Then we'll have peace."
+
+Option A: "We will rely on our own forces, not armed rabble."
+  - add_political_power = -50
+  - annex_country
+  - triggers: arisfirst.55
+
+Option B: "Why should more hippogriffs die over this?"
+  - annex_country
+  - triggers: arisfirst.54
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.55 [triggered by arisfirst.51]
+--------------------------------------------------------------------------------
+Title: "A Botched Raid"
+Description: "Violet Facade laid down the report in disgust. Her subordinates had actually tried to spin their botched attempt to capture Lady Commander Lightning Charm as a success, just because she had been killed in the raid. They went on and on about how important Lightning Charm was to the Chiropterran resistance, how she was a lynchpin between the different resistance groups.
+
+That, of course, was the very reason Violet had specifically ordered them to take her alive. With Lightning Charm died the biggest trove of intelligence they could possibly acquire, and though the resistance would be temporarily decapitated, Violet was back to square one.
+
+And of course, Lightning Charm had gone down fighting. Of course she had. A martyr for the Chiropterran Resistance to rally around: just what Violet needed right now! No, she decided. From here on, she would direct her agents' efforts personally, from a secure compound within Chiropterra itself. And the fools who had screwed up the raid would be reassigned, or demoted. She'd decide when she got to Chiropterra."
+
+Option A: "There will be no more mistakes."
+  - triggers: arisfirst.52
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.52 [triggered by arisfirst.55]
+--------------------------------------------------------------------------------
+Title: "War In the Shadows"
+Description: "Violet Facade sighed as she walked out of the police headquarters in New Ayacachtli. The AHAC was working day and night to sort through all the paperwork and intelligence reports from the frontiers to try and bring down the resistance. Governing Chiropterra was a dirty business, covered in blood and dust. But here, things were a bit calmer. The army had control, the police were, on the surface at least, loyal, and she could go about her business as usual.
+
+Seeing her driver parked on the street corner, she began walking towards the vehicle. She needed to get home and get some rest. It'd been a long week. But before she even got close, the car went up in flames, an explosion rocking through the chassis.
+
+Running back inside the AHAC office, Violet nearly collapsed at her desk. An assassination attempt. Thank the Queen that it had gone off too early. The resistance was getting bolder. How long could Raft keep up this stunt before it all went wrong?"
+
+Option A: "Close. Too close."
+  - triggers: arisfirst.53
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.53 [triggered by arisfirst.52]
+--------------------------------------------------------------------------------
+Title: "The Shadows Have Faces"
+Description: "Stepping out onto the balcony of her house in Chiropterra, Violet allowed herself to breathe a sigh of relief. It'd nearly been a week since the assassination attempt, and things had calmed down a bit. Fewer deaths on the frontier, only a few attacks by resistance groups. Things may finally be getting better.
+
+Looking down, she saw a stallion approaching her residence, at first she didn't recognize him, but then she noticed he had the uniform of a mailpony on. That was... odd? She didn't receive any civilian mail.
+
+Heading downstairs, she saw a letter had been passed through the slit in her door. Throwing the door open, there was no sign of the mailpony anywhere. No car he could have come in and no trace of where he had gone.
+
+The letter looked incredibly mundane. Picking it up in a towel, she ran it under the blacklight she kept in her personal office, and ran tests for poisons like arsenic. It was clean. Violet nearly shook while she opened the letter, but she knew she had to read it.
+
+"Dear Ms. Facade, I hope you have enjoyed the last week of relaxation since your "incident." Such a shame, you almost ended up like Lightning Charm. Though you better have recovered from the shock by now, since this'll be the calmest you'll be for a long time until you and your forces finally leave Chiropterra. Starting in roughly five days, you'll begin receiving reports of attacks all across Chiropterra. Your soldiers will die, your agents will be murdered, and your occupation will fail. That bomb you saw wasn't a mistake. It was your second to last warning. This is your final one. You, and any other hippogriff in this land, are only alive because we have decided to give you one last chance for mercy. I hope you make the right choice for your own sake.
+-Stirling Silver and Gorge Z. Batton, Provisional Commanders of the Chiropterran Republican Army.""
+
+Option A: "We're in over our heads."
+  - triggers: bat.1001
+
+--------------------------------------------------------------------------------
+EVENT: bat.1001 [triggered by arisfirst.53]
+--------------------------------------------------------------------------------
+Title: "The Occupation's Collapse"
+Description (variant 1): "Stirling Silver made good on his threat. While Violet Facade was back on Aris trying to persuade Raft to withdraw from Chiropterra, Stirling's deadline passed. With staggering coordination, insurgents struck at the garrison's barracks, mess halls, checkpoints and armouries all across Chiropterra. Weapons were stolen, vehicles sabotaged, and hundreds of hippogriffs killed or taken hostage.
+
+Local informants considered reliable had led units into ambushes; civilian populations thought pacified had turned out to be hiding more insurgents. The AHAC agents Violet had sent to Chiropterra had all been found dead, killed with bombs, knives, or poison. The records Violet had been keeping in her safehouse were taken: if there was anything the resistance didn't know before, they knew it now.
+
+In a single day, the Chiropterrans had killed all hope that the occupation could succeed: the resistance had gotten bolder after Lightning Charm's death, rather than fragmenting. Raft Wood needed no persuasion. The occupation was over. Over four days of tense negotiations, Raft Wood and a negotiator speaking for Stirling Silver and for his colleague Gorge Z. Batton worked out a peace treaty.
+
+Hippogriffia would fully withdraw its forces from Chiropterra, and pledge to respect the sovereignty of the Chiropterran nation. In exchange, the resistance would release his hostages, one unit at a time to preserve leverage, and allow the remaining garrison to be extracted from Chiropterra without further harassment from the insurgents.
+
+Finally, in a move which made Raft Wood nearly lose his composure, the negotiator promised that Stirling would prevent Ocean Spray's Crescent Moon Society from launching a chemical attack on Hippogriffia itself, which had been planned for next month. After signing the treaty, Raft Wood couldn't shake the feeling that he had condemned the next generation of Hippogriffs to another Chiropterran war, perhaps more terrible than the last."
+Description (variant 2): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+Description (variant 3): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+
+Option A: "Goodbye, Chiropterra."
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = cant_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_neutrality_victory
+  - set_country_flag = BAT_aris_first_pullout
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+
+Option B: "Goodbye, Hippogriffs."
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = cant_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_neutrality_victory
+  - set_country_flag = BAT_aris_first_pullout
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.54 [triggered by bat.1001]
+--------------------------------------------------------------------------------
+Title: "The Howling Mountains Riots"
+Description: "The decision to send more guns into Chiropterra had backfired, just as Violet Facade had predicted. While some of the now-armed labourers tried to maintain the peace, others exacted revenge on former legionnaires, Moonspeakers, officials, and random Chiropterran civilians.
+
+Violet Facade hadn't expected anything different. Of course they'd want revenge for what the LMRD had done to their fellow labourers, even if the exact details were kept secret from them. Of course they'd want revenge for years of hard labour, forced conversions, for being snatched away from their families and made into slaves. Those who hadn't participated in the riots had been ill-equipped to contain them, having no real training, and had quickly abandoned their posts or died. A few had even returned to Zarantia or Warzena, taking their weapons with them and becoming small-time arms dealers or hired guns.
+
+And then there were the true Lunarist converts, who had taken their Hippogriff guns and Hippogriff ammunition and went straight to the hills to join the insurgents. When the insurgents heard of the riots in Howling Mountains, they'd gotten there before Hippogriff security forces and killed most of the armed labourers, earning the appreciation of the civilian population and taking the Hippogriff guns with them.
+
+Overall, a complete disaster, although there was a silver lining: in the bloodbath, one of the bodies identified belonged to none other than Lady Commander Lightning Charm, one of the lynchpins of the Chiropterran resistance. If Violet and her agents could act fast, they might just be able to salvage the situation while the resistance was leaderless. But that required her utmost attention, and no meddling from Raft Wood."
+
+Option A: "Violet Facade will see to this personally."
+  - triggers: arisfirst.52
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.80
+--------------------------------------------------------------------------------
+Title: "The Prodigal Businessgriff"
+Description: ""The idiot..." Raft Wood muttered to himself as he glared at the message on his desk. A message imploring him to send the military to Zarantia in order to protect the oil wells and deal with the locals harassing Moonfeather's operations. The desperation was obvious in the tone of the message. Clearly Moonfeather bit off more than he could chew, thinking his mercenaries could face a determined enemy. If it was up to Wood he would have left the continent to its own devices a long time ago, but with the discovery of oil that notion died thanks to Moonfeather's greed.
+
+Now he was obliged to help his conniving "partner" who had been a thorn in his side since the end of the war, forcing Wood to appease him with pro-business policies and giving Moonfeather precedence in any economic developments he wanted his claws in. Doing so allowed the business community's compliance in reaching Wood's dream of autarky in the nation, but to their advantage. It was proving to be stifling for Wood who wanted to reach his goal with no strings attached.
+
+But what if Moonfeather was no longer a problem?
+
+The thought stopped Wood's pacing in his office. Moonfeather's removal would open many doors. He would be free to enact any economic policies, allowing him to craft Hippogriffia's economy as he deemed fit, without the conflicting, ulterior dictations of the various self-serving corporations. The economy would finally serve the nation alone. But at the same time if Moonfeather survived he would definitely make life difficult for Wood. Removing Moonfeather's influence from the business community would also be difficult and they would resist any policies that weren't "pro-business", it might be easier to just keep Moonfeather, seeing as he had the ear of the businesses and knew the intricacies of the economy better than anyone. A handy, if irritating, ally to have when rebuilding a nation.
+
+Raft went back to his desk, formulating his response..."
+
+Option A: "Moonfeather is too valuable to lose."
+  - add_stability = -0.05
+  - add_manpower = -3000
+
+Option B: "Moonfeather is on his own."
+  - triggers: arisfirst.811
+  - triggers: arisfirst.812
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.811 [triggered by arisfirst.80]
+--------------------------------------------------------------------------------
+Title: "Moonfeather Plucked"
+Description (variant 1): "Plumage Moonfeather had liked the desert. The dry wind ruffling through his feathers, the sand beneath his hooves and claws, the horizon which extended out as far as the eye could see. He liked it a lot less when the Imazeeb he'd recruited to work for him got wind of just how little of the oil profits they would ever see, and had sent him flying back to Aris as fast as the desert wind could take him.
+
+That's when things really got bad. The collapse of his little venture had meant his associates jumping ship, and what do you know, they'd come to Raft Wood with ample evidence of Moonfeather's various misdeeds. The attempt to turn things around had produced even more of it. He'd gotten sloppy, tried to bribe government officials into derailing the investigations, which had only produced more charges when they'd refused.
+
+Then Raft started riling up the masses. He'd called Moonfeather unpatriotic, and said that everygriff who did business with him was doing business with a criminal and an enemy of Aris. Moonfeather couldn't believe it. For a moment, Raft sounded like Crack Lightning.
+
+Within a couple weeks, the Moonfeather clique had broken up. His wealth evaporated in lawsuits, legal fees, fines, and investors pulling their funds. His victory bonds were annulled with barely a protest from the business community.
+
+Moonfeather's court date was months away, but Raft's masterstroke came immediately. With the businessgriffs scattered and the public infuriated, he reinstated anti-trust laws, and actually made them stronger than they'd ever been under Novo."
+Description (variant 2): "Plumage Moonfeather had hated the jungle. He only went there when his presence was personally required to check on the Colthaginian rubber plantations, it was so unpleasant. He liked it even less when the Colthaginians he'd recruited to work for him got wind of just how little of the profits they would ever see, and had sent him flying back to Aris.
+
+That's when things really got bad. The collapse of his little venture had meant his associates jumping ship, and what do you know, they'd come to Raft Wood with ample evidence of Moonfeather's various misdeeds. The attempt to turn things around had produced even more of it. He'd gotten sloppy, tried to bribe government officials into derailing the investigations, which had only produced more charges when they'd refused.
+
+Then Raft started riling up the masses. He'd called Moonfeather unpatriotic, and said that everygriff who did business with him was doing business with a criminal and an enemy of Aris. Moonfeather couldn't believe it. For a moment, Raft sounded like Crack Lightning.
+
+Within a couple weeks, the Moonfeather clique had broken up. His wealth evaporated in lawsuits, legal fees, fines, and investors pulling their funds. His victory bonds were annulled with barely a protest from the business community.
+
+Moonfeather's court date was months away, but Raft's masterstroke came immediately. With the businessgriffs scattered and the public infuriated, he reinstated anti-trust laws, and actually made them stronger than they'd ever been under Novo."
+
+Option A: "The schemes are over."
+  - remove_ideas = HIP_monopolised_economy_1
+  - remove_ideas = HIP_monopolised_economy_2
+  - remove_ideas = HIP_monopolised_economy_3
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.812 [triggered by arisfirst.811]
+--------------------------------------------------------------------------------
+Title: "His Reach Exceeded His Grasp"
+Description: "Raft gave the order to cut Moonfeather loose. He was sure he did. But somewhere along the line, "Cut him loose" turned into "Give him everything he wants." Somegriff between him and the troops on the ground had sent fully equipped army units to put down the revolt. As Raft tried to investigate the situation, he got reports from Violet Facade that her agents had been compromised.
+
+He seethed and cursed. Was there no loyalty left on Aris? Had this griff bought off absolutely everycreature? Raft wracked his brain. He didn't know who he could trust. He tried to summon Moonfeather, but he wouldn't respond. He tried the NIA, the royal guard, the army... He wasn't the Queen, he couldn't just decree: in order to get his orders out he had to pass through proper channels of secretaries, bureaucrats, officials, and none of them seemed to care what he said.
+
+After hours of trying, Raft Wood slumped down. This had been coming a long time. He'd gradually cut out everypony who really admired him, everypony with guts and fire. Replaced them all with toadies who'd do what they were told. Mercenaries, essentially. Creatures loyal to their own careers and their own wallets.
+
+And Moonfeather's wallet was deeper than Raft's. That's what it came down to. He'd created this juggernaut, he'd removed his means of opposing it, and now he was about to be crushed by it."
+
+Option A: "Raft was so, so tired."
+  - add_stability = -0.10
+  - triggers: arisfirst.813
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.813 [triggered by arisfirst.812]
+--------------------------------------------------------------------------------
+Title: "Doing things my way"
+Description (variant 1): "So there I was, running for my life because Raft Wood couldn't spare a few soldiers to safeguard a lynchpin of Aris' economy. Namely, me. I had to call in a few favours and pay out some bribes, but I managed to get some battalions out there to sort them out.
+
+After that, it was time to get down to business. Raft Wood had reneged on his end of the bargain, so he had to go. It was a damn shame, I thought he was smarter than that. So, he tries to investigate me, but he's surrounded by stooges and they know what's up. A lot of rich griffs got made in the last couple weeks, that's for sure.
+
+And then what do you know, while I'm trying to figure out how to get rid of the guy, a blessing falls into my claws. Queen Novo announces that she'll give a speech. Well, we all know what that's gonna be about. Raft is unable to govern and army units are gunning down natives without orders. So she's gonna fire him.
+
+Confession time. Yeah, it was me. The bullets which ripped through Novo, the assassin's "accidental" killing at the hooves of that Royal Guardspony, yeah they were both working for me through a couple of shell companies. Damn fool didn't even know he was gonna die when we planted Aris First paraphernalia on him.
+
+Anyways, the speech was given underwater and Novo's a tough one, so I was reasonably sure she'd survive. After that it was a pretty simple matter. Raft was disgraced, and while Novo was barely conscious she had to appoint a provisional government. I had a fright for a moment when it looked like she'd appoint Skystar as Princess-Regent, but no. With most of the 'respectable' high officials already working for me and Novo in such a state, it was surprisingly easy to convince her to appoint me. Easily the most expensive operation I've ever done, and we haven't even gotten to cleaning up, but now... the sky really is the limit."
+Description (variant 2): "§YBorn§!: 31st of August, 966 in Mount Aris.
+
+§YBiography§!: Plumage Moonfeather was born to an affluent family steeped in the values of a harmonic society. The only child of a judge and a captain of the Royal Guard, his loving parents catered to his every need. He received a world class education at some of the country's premier institutions. After graduating from university he entered the private sector...
+
+...and became one of the world's most ruthless businessgriffs. With one claw he cut down the competition, using corporate espionage and market manipulation to destroy rival companies. With the other claw he brutally oppressed the workers, hiring thugs to break up strikes and blackmailing union organizers. These tactics earned him riches but also made him a social pariah, something he never seemed to mind. While the Storm King's arrival was a traumatic event for most hippogriffs, Plumage took it very differently. In private conversations he would later deny, he admired how much wealth the yeti had acquired through conquest and wondered aloud if a hippogriff could emulate his "success."
+
+Despite his massive economic influence, Plumage has always been politically isolated. Leftists and harmonists alike are disgusted by his cruel business practices, while conservatives bemoan his lack of patriotism. Now that he's attained a position of power the future of Hippogriffia, and all of North Zebrica, looks very bleak.
+
+§YPortrait By§!: Tofkov"
+
+Option A: "Chief Advisor Moonfeather. I like the sound of that."
+  - add_ideas = free_trade
+  - Grants Idea: "Queen Novo"
+    Description: "Surrounded by guards clawpicked by [HIP.GetLeader], only allowed to see her subjects on ceremonial occasions, Queen Novo has become a prisoner in her own palace. Though she may wish to see her captors overthrown, she must mouth words of praise to them, knowing that they can and will dispose of her if she ceases to be useful."
+  - Grants Idea: "Totally Monopolised Economy"
+    Description: "With Plumage Moonfeather as the new Chief Advisor, all pretense of fair competition has evaporated. The state and the Moonfeather Consortium have become synonymous, and squeeze as much profit out of Arisians as possible both at the workplace and at the store."

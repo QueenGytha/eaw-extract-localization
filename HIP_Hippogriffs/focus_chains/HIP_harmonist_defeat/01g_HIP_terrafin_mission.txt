@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: HIP_terrafin_mission
+================================================================================
+Name: "The Terrafin Mission"
+Description: "A military scientist by the name of Terrafin has proposed a joint research project in magic and advanced military equipment between us and our allies. We should fund this project, as combining our knowledge will surely yield discoveries we never would have made on our own."
+
+Prerequisites: HIP_rejoin_friends
+Cost: 5 days
+
+Effects:
+  - triggers: hippogriff.11
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.11
+--------------------------------------------------------------------------------
+Title: "Terrafin's Proposal"
+Description: "Terrafin has departed, sailing to meet with our allies' military science department and set up a joint research fund. He will write back to us as soon as he receives an answer from our allies, although we have no reason to expect them to refuse. If Terrafin's project succeeds, it could give us a major edge for years to come."
+
+Option A: "We trust that your research is fruitful."
+  - triggers: hippogriff.12
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.12 [triggered by hippogriff.11]
+--------------------------------------------------------------------------------
+Title: "The Terrafin Mission"
+Description: "A military science division from [From.GetNameDef] led by a hippogriff named Terrafin has arrived in our country today, looking to set up a joint research enterprise. Terrafin has the blessing of the Hippogriff government, and has impressed our own scientists with the scope of his ambition for this research. Some more cautious elements within our military have cautioned that this would necessitate sharing classified information with the Hippogriffs and could end up costing a significant amount of money. Still, our scientists have pointed to the benefits we could gain from cooperation, and the hippogriff ambassador has emphasized the value of Terrafin's proposal in promoting trust and friendship between us and our allies."
+
+Option A: "This sounds like a good idea."
+  - add_political_power = -25
+  - triggers: hippogriff.13
+
+Option B: "We're sorry, but we'd rather not."
+  - triggers: hippogriff.14
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.13 [triggered by hippogriff.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To The Terrafin Mission"
+Description: "The high command of the [From.GetNameDef] have signed off on the Terrafin mission, giving us access to previously-classified files and pooling together a significant amount of their own research funding to supplement our own. Terrafin has already thrown himself into the research, writing to us that the data our allies have shared with us is already leading him to new breakthroughs in military science. By combining our research efforts, we and our allies will both grow stronger."
+
+Option A: "Excellent!"
+  - add_political_power = -25
+  - triggers: hippogriff.15
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.15 [triggered by hippogriff.13]
+--------------------------------------------------------------------------------
+Title: "Terrafin's Breakthrough"
+Description: "A report was provided this morning by the Terrafin Mission, signed by Terrafin himself. It seems that they have had a major breakthrough in several areas of research, including rocketry, computing, magical studies, and even nuclear physics. While we will still need to invest into further development in these areas, the breakthroughs will no doubt put us ahead of our enemies."
+
+Option A: "A toast to science!"
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.14 [triggered by hippogriff.15]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Terrafin's Offer"
+Description: "Terrafin returned to Mount Aris dejected. Despite his best proposal and intense negotiation with the [From.GetAdjective] government, they have decided not to accept his proposal of a joint-advanced research mission. He has no idea how this happened, and quickly returned to his home in despair. We will have to continue researching on our own."
+
+Option A: "What is the point of an alliance if we don't share?"

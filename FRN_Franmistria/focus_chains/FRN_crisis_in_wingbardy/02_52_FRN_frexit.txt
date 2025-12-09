@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: FRN_frexit
+================================================================================
+Name: "Frexit?"
+Description: "Despite our best attempts at diplomacy, Wingbardy continues to attempt to exert its influence over us. While we have been allies for centuries, perhaps it is finally time to end it, to safeguard our precious sovereignty. We can still retain cordial relations as long as [WNG.GetLeader] is reasonable. However, it is dangerous to go alone, so Count Francis IX must consider carefully."
+
+Prerequisites: FRN_restore_count_authority AND FRN_a_proposal
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.26
+
+--------------------------------------------------------------------------------
+EVENT: francistria.26
+--------------------------------------------------------------------------------
+Title: "Leaving The Pact?"
+Description: "Count Francis IX has relied less and less on his advisors lately, but now he decided to convene the Arengo. Everygriff except Baron Dante attended the meeting in Martlewing Castle. An important decision needed to be made about Francistria's future, and whether it would remain as a member of the Karthinian Pact.
+
+Francis began by listing various reasons for the secession, such as the difficulty of limiting Wingbardy's political and economical influence, as well as the military obligations of the alliance. He also said that secession may be a dangerous move if Wingbardy is enraged by it and they cannot find any other allies. Francistria cannot possibly survive alone, that much is certain.
+
+A debate began between the three council members and Francis listened closely. His wife Bianca said Wingbardy could easily justify military action or an economic embargo if they were to end the alliance. Viscountess Ippolita agreed, but also said that eventually Wingbardy would once again demand their aid in war and perhaps another Francis would fall needlessly in battle for Wingbardy's cause. Governor-General Vittorio warned that without Wingbardy to defend them, Aquileia would likely try to dominate them, but did like the idea of saving Francistrian sovereignty from Wingbardian claws.
+
+Francis thanked them for advice, asked them to be quiet and pondered deeply what they had said. Eventually, he finally decided what to do."
+
+Option A: ""We s-shall remain in the pact for now.""
+  - add_political_power = 50
+  - add_stability = 0.05
+
+Option B: ""It is t-time for us to leave the pact.""
+  - add_stability = -0.05
+  - set_country_flag = FRN_left_pact
+  - triggers: francistria.27
+
+--------------------------------------------------------------------------------
+EVENT: francistria.27 [triggered by francistria.26]
+--------------------------------------------------------------------------------
+Title: "Francistria Leaves The Pact"
+Description: "Shocking news arrived in Karthin today: Count Francis IX of Francistria has decided to leave the Karthinian Pact. While he wishes to maintain friendly relations between our nations, he said that Wingbardian influence continued to threaten their sovereignty.
+
+[WNG.GetLeader] has received the news with mixed feelings. On one claw, Francistria is a long-time ally and their wishes should be respected, but on the other, this will endanger Wingbardy's northern border and threaten the interests of Wingbardian companies. If Francistria allies with a hostile power, they will likely be our future enemies. Some members of government already speak of a military occupation of Francistria to keep it firmly in the Wingbardian sphere, but in the end it is up to [WNG.GetLeader] to decide."
+
+Option A: "Prepare the tanks!"
+  - create_wargoal
+
+Option B: "If that is what they want, so be it."
+  - add_political_power = -50

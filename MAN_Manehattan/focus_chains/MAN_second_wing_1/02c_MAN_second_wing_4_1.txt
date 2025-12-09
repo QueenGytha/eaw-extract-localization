@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: MAN_second_wing_4_1
+================================================================================
+Name: "Retool the Maneway"
+Description: "The iconic Maneway network is the vital infrastructure that knits Manehattan together, and under the pretense of repairing its battle-damaged lines, we will retool it to be an efficient means of dispatching our security forces all across the city - artillery, panzers, and all. Reports of pony resistance cells operating from within the Maneway's sprawling subterranean tunnels are unsubstantiated."
+
+Prerequisites: MAN_second_wing_2a
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.6
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.6
+--------------------------------------------------------------------------------
+Title: "Scouring the Maneway"
+Description: "Lilac and the Ost-Kommando were at an impasse. The Maneway was an important piece of infrastructure, large portions of which had been bombed to rubble by our aces during the war, leaving it in a state of disrepair and an inconvenience for those within the city. The Collaborationist establishment, and most normal ponies in general, were beginning to wonder when it'd be restored, and thus such discussions were had by Lilac and her administration.
+Reports indicate that the subway system is infested with the fighters of the Harmonic Resistance. The officers of the Ost-Kommando dreaded sending their forces down there - half of them were already trying to quell uprisings in other parts of the Protectorate, and had no soldiers to spare. The Maneway was only useful for the soldiers in Manehattan proper, anyways.
+On the other hoof: the subway would help everyone, at least those within Manehattan. To the Manehattanites, the subway was integral to their daily commute, and it would help stabilise the metropolis and its surrounds if ponies could actually traverse their city with relative ease.
+In the event that the Maneway is chosen to be slated for repairs, the Ost-Kommando faces a daunting task: the only way to feasibly clear out such infrastructure is a form of scorched earth warfare, sending in jaegers with flamethrowers to scour out any squatters or resistance fighters using it as a hub, with the collateral damage this approach entails.
+This really was an impasse, literally and figuratively. We could forgo the Maneway and divert our resources to what some would perceive as more pressing concerns. Or: we could act pre-emptively, sending in the Manehattan garrison to exterminate an infestation before it became unmanageable."
+
+Option A: "Report to headquarters that all is well, there is no need to worry."
+  - add_political_power = -50
+  - triggers: MAN_ELF.8
+
+Option B: "Send in the jaegers to flush the rats out from the tunnels."
+  - add_stability = -0.025
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.8 [triggered by MAN_ELF.6]
+--------------------------------------------------------------------------------
+Title: "[GetDateText] - Maneway Bombed!"
+Description: "[This.GetNewspaperHeader]Terror and chaos rule as ponies and changelings alike are caught in massive explosions along the Maneway. In the midst of repairs, Manehattan's revitalized and rebuilt main drag has been torn to shreds. Lilac is furious, and more than that completely baffled. What was the point? Why do this? She had rebuilt it for them! She had done these ungrateful ponies a favor and they had repaid her with bombs.
+On the streets, her officers struggle to restore order and keep ponies off the street. In their gilded offices and boardrooms, the pony collaborators discuss how they will respond. And in the middle of it all, the Protectress of Manehattan decides what is to be done."
+
+Option A: "We will have an emergency meeting."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: MAN_ELF.30
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.30 [triggered by MAN_ELF.8]
+--------------------------------------------------------------------------------
+Title: "Lilac's Emergency Meeting"
+Description: "The penthouse suite that occupies the top floor of the Crystaller Building is filled to bursting with changelings - officers from the Ost-Kommando, the commanders from the local Queen's Guard contingent, and even some pony stooges in Changeling uniform. In the centre of it all is the Protectress Lilac, more resplendent than any of them in an elegant evening gown, hoof-stitched by Suri Polomare herself.
+There was supposed to be a party tonight - a rare chance for Manehattan's rulers, both the changelings and ponies, to unwind for a bit, looking down upon their realm from on high. Whatever plans Lilac and her friends had had in mind for the evening, though, were quickly disrailed as news came in of explosions deep within the subterranean tunnels of the Maneway.
+Lilac feels a sinking feeling in the pit of her stomach as the messenger delivers his report. Around her, the party is breaking up - the frenetic sound of hushed, hurried conversations are occasionally punctuated by distant explosions, as the bombs of the Harmonic Resistance continue to go off somewhere in the city below. A clutch of officers, uniforms in disarray, rush through the crowd towards the elevators, no doubt in a hurry to return to their commands.
+Tensions run high, as Lilac's subordinates break out into arguments over who should bear responsibility for the attack, their anger now directed towards their own fellows. Eventually, they look to her for judgement."
+
+Option A: "Punish the collaborators! Most of them are in cahoots with the Resistance anyways, probably."
+  - add_political_power = -50
+  - add_stability = -0.005
+  - add_manpower = -100
+
+Option B: "Recall the Changeling commanders responsible for disciplinary action for their incompetence."
+  - add_political_power = -50
+  - add_stability = -0.005
+  - add_manpower = -100
+
+Option C: "Well, these things happen."
+  - add_political_power = -50
+  - add_stability = -0.005
+  - add_manpower = -100

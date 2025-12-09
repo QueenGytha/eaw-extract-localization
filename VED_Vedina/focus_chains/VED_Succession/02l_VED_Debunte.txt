@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: VED_Debunte
+================================================================================
+Name: "Debutante"
+Description: "We have made preparations, and it is time that the event commence - we have gathered the nobles of our nation together to introduce the Princess, and to find prospective suitors for her. There shall be great festivities, and surely we can find a few good options..."
+
+Prerequisites: VED_Matters_Love
+Cost: 5 days
+
+Effects:
+  - add_stability = 0.10
+  - set_country_flag = VED_Princess_Is_Dating
+  - triggers: vedina.3
+
+--------------------------------------------------------------------------------
+EVENT: vedina.3
+--------------------------------------------------------------------------------
+Title: "Sköldsvärd's First Day at Court"
+Description: "During the first day at court, Sköldsvärd meets what seems like hundreds of suitors. They all seem to blur together into a mix of griffon faces. Three stand out, though.
+
+Prince Stridande, a proud aristocrat dressed in a striking military uniform. Prince Ondska, a dark-feathered griffon in a red cape. It's his almost... leering smirk that Sköldsvärd recalls the most.
+
+And of course, Prince Lycklig. Or... Princess Lycklig. The only griffoness to approach her.
+
+Sköldsvärd suspects that these three will be the ones that will ask for her claw in matrimony."
+
+Option A: "Let's see if Sköldsvärd is right."
+  - triggers: vedina.4
+
+--------------------------------------------------------------------------------
+EVENT: vedina.4 [triggered by vedina.3]
+--------------------------------------------------------------------------------
+Title: "Prince Stridande Wishes To Court Sköldsvärd"
+Description: "Dedicated to Princess Sköldsvärd, Stridande's letter is flowery, courteous and quite long. It is honestly a bit of a chore to read. On the other claw, towards the end of the letter, she notices that Stridande underlines a number of concerns about Vedina's military and some rather good ideas about how to improve it. It's a rather odd shift of tone for some griffon that seems to be a pure toff."
+
+Option A: "Maybe he has hidden depths?"
+  - triggers: vedina.5
+
+--------------------------------------------------------------------------------
+EVENT: vedina.5 [triggered by vedina.4]
+--------------------------------------------------------------------------------
+Title: "Prince Ondska Wishes To Court Sköldsvärd"
+Description: "Ondska's letter compliments Sköldsvärd's beauty, intellect and strength, which is flattering, but rather straightforward. He also included a picture in his letter, which shows a dark-feathered griffon in a dashing blue-red jacket. He remarks that "together, we, the strong, can achieve anything". He also mentions though, that "those who oppose us, will simply have to fall in line" and that "change is coming to Vedina." "
+
+Option A: "What kind of change? And what does he mean by "fall in line?""
+  - triggers: vedina.6
+
+--------------------------------------------------------------------------------
+EVENT: vedina.6 [triggered by vedina.5]
+--------------------------------------------------------------------------------
+Title: "Princess Lycklig Wishes To Court Sköldsvärd"
+Description: "Sköldsvärd finds Lycklig's letter the strangest to read, and not simply because it's a griffonness asking for her claw in courtship. On one claw, Lycklig seems to understand the weight on Sköldsvärd's shoulders, saying that if she becomes her consort, she'll do her best to "shoulder her responsibilities, and make you happy". But there's very little about why she would be the best consort, especially given that she is well, a she."
+
+Option A: "A bit of a mystery."
+  - triggers: vedina.7
+
+--------------------------------------------------------------------------------
+EVENT: vedina.7 [triggered by vedina.6]
+--------------------------------------------------------------------------------
+Title: "First Day at Court: A Summary"
+Description: "Today, not one, but three princes (or well, two princes and a princess) have announced that they wish to court Sköldsvärd. Somehow she must now choose between the three of them. Luckily, as is the custom the princess must participate in some group event with her courtiers. She can get to know her suitors better during that time."
+
+Option A: "Who shall Sköldsvärd choose?"
+  - set_country_flag = VED_Introductions_Done_Flag

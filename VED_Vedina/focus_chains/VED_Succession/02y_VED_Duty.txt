@@ -1,0 +1,121 @@
+================================================================================
+FOCUS: VED_Duty
+================================================================================
+Name: "The Knight's Code"
+Description: "The princess has taken a keen interest into the knights' code of honour, being tutored by the finest knights in the Kingdom. Soon she might be one of the finest herself!"
+
+Prerequisites: VED_Prep_War
+Cost: 5 days
+
+Effects:
+  - triggers: vedina_quest.47
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.47
+--------------------------------------------------------------------------------
+Title: "The Knight's Code"
+Description (variant 1): "In order to become a fully fledged knight of Vedina, the Princess must learn the Knight's Code and know it by heart. While it is a dull task, it is a very necessary one as there is much wisdom in its words."
+Description (variant 2): "No, that was wrong. I need to start over again.
+
+In order to become a fully fledged knight of Vedina, the Princess must learn the Knight's Code and know it by heart. While it is a dull task, it is a very necessary one as there is much wisdom in its words."
+
+Option A: "Sköldsvärd will do her best."
+  - clr_country_flag = VED_47_try_again
+  - triggers: vedina_quest.48
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.48 [triggered by vedina_quest.47]
+--------------------------------------------------------------------------------
+Title: "The First Tenet"
+Description: "Combat is inevitable for a defender of Vedina. Yet, combat should only be sought for the right reasons and it should be conducted in a certain way. Therefore, a knight of Vedina should..."
+
+Option A: "Never use missile weapons, for they are dishonourable."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+Option B: "Only fight in defence of the weak."
+  - triggers: vedina_quest.49
+
+Option C: "Use any advantage they can get for the greater good."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.49 [triggered by vedina_quest.48]
+--------------------------------------------------------------------------------
+Title: "The Second Tenet"
+Description: "Yes, Vedinan knights should only fight to defend the weak and protect those under their charge.
+
+Vedinan nobility are expected to behave with nobility and grace. They are bastions of truth and justice in an era of strife and mistrust. Therefore, a knight of Vedina should..."
+
+Option A: "Always fight for the glory of Vedina."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+Option B: "Be fair and just."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+Option C: "Never break a promise or a vow."
+  - triggers: vedina_quest.50
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.50 [triggered by vedina_quest.49]
+--------------------------------------------------------------------------------
+Title: "The Third Tenet"
+Description: "Yes, Vedinan knights are expected to uphold their word in all matters and to be trusted to tell the truth in everything.
+
+Vedinan knights will face many challenges in their quests and in their duties. To maintain their honour and integrity a knight of Vedina must..."
+
+Option A: "Not allow themselves to be captured."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+Option B: "Always accept an invite to a challenge."
+  - triggers: vedina_quest.51
+
+Option C: "Serve the gods with enthusiasm."
+  - set_country_flag = VED_47_try_again
+  - triggers: vedina_quest.47
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.51 [triggered by vedina_quest.50]
+--------------------------------------------------------------------------------
+Title: "The Knight's Code"
+Description: "A knight of Vedina must defend and protect the weak.
+A knight of Vedina must never break their vows.
+A knight of Vedina must always accept a challenge.
+Three great tenants out of the many which make up the knightly code of Vedina. But what are these words to the Princess. What do they mean?"
+
+Option A: "They're just words."
+  - triggers: vedina_quest.52
+
+Option B: "It means Vedina is awe inspiring."
+  - triggers: vedina_quest.53
+
+Option C: "It teaches one to better oneself."
+  - triggers: vedina_quest.54
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.52 [triggered by vedina_quest.51]
+--------------------------------------------------------------------------------
+Title: "Just Words"
+Description: "Yes, perhaps they are just that. Words. Sköldsvärd halfheartedly learns the knightly code for ceremonial purposes, but doesn't give it much thought other than that..."
+
+Option A: "Oh well..."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.53 [triggered by vedina_quest.52]
+--------------------------------------------------------------------------------
+Title: "Hurrah for Vedina!"
+Description: "Indeed, this just shows how much better Vedina is than everywhere else. It shows that Vedinan knights truly are noble in purpose and in spirit. Sköldsvärd seeks to be just like them, though is it right that she is just doing that for her country?"
+
+Option A: "Perhaps."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.54 [triggered by vedina_quest.53]
+--------------------------------------------------------------------------------
+Title: "It Teaches To Better Oneself"
+Description: "Perhaps Sköldsvärd has understood the meaning behind those words. She seeks to better herself that she might inspire others and spread harmony and good through the world. Perhaps that is the true lesson to be learned here..."
+
+Option A: "Something to think about."

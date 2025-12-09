@@ -1,0 +1,65 @@
+================================================================================
+EVENT CHAIN: fantasyflavor.14
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 400 days)
+           from: eaw_on_startup_general_on_actions.txt
+
+Events in chain: fantasyflavor.14, fantasyflavor.15, fantasyflavor.16
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.14
+--------------------------------------------------------------------------------
+Title: "A Strange Discovery"
+Description: "We have been informed of an unusual item found by a group of curious younglings, who were exploring a cavern in a small garden near their home. It was shown to local officials, who gave the little ones some sweets as a reward and then sent it to us.
+
+It is a strange, golden artifact, resembling a crown and adorned with glowing stones. It emanates with magical energy that can clearly be felt in its vicinity. The headgear was inspected by a professional mage, who concluded it was ancient and powerful, though further study would be required to truly unveil its secrets.
+
+Some are proposing we simply display the gorgeous item publicly, so the commoners can admire it. Others say that is too risky and say we should give the "crown" for mages to examine. Perhaps the artifact could prove useful for fulfilling our goals?"
+
+Option A: "It belongs in a museum!"
+  - triggers: fantasyflavor.15
+
+Option B: "Perhaps it'd be wiser to study it first..."
+  - triggers: fantasyflavor.16
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.15 [triggered by fantasyflavor.14]
+--------------------------------------------------------------------------------
+Title: "A Popular Attraction"
+Description: "After we placed the golden magical artifact on public display in our capital, with proper security measures of course, it initially only attracted a few curious visitors. However, as word spread, more and more citizens arrived to admire the object and experience the tingly feeling emanating from its magical aura. Soon enough, even individuals from abroad started appearing, travelling to our nation just so they could see the famed item for themselves.
+
+So far, admission to see the item has been free of charge, but with how many visitors are coming, it might be needed to impose some fees or limitations. Thankfully, no harmful side effects from the artifact have been spotted yet, so it seems to be harmless to admire from a safe distance."
+
+Option A: "We can profit from this!"
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.16 [triggered by fantasyflavor.14]
+--------------------------------------------------------------------------------
+Title: "Unforeseen Consequences"
+Description: "For a while now, a group of magical scholars have been studying the golden artifact, trying to avoid breaking it down. They have conducted various experiments on it, starting carefully but getting more daring as time went on.
+
+At one point, a test subject was asked to wear the crown, as the scholars wished to see what would happen. This, however, proved to be a mistake. The person who wore the crown seemed to have gained powers of mind control, and their personality shifted too. Soon, they had magically enslaved the scholars, and then went out of the laboratory to dominate the minds of anyone they could find. Thankfully, it seemed the crown had limited range and could only control so many individuals, but the crown-wearer then approached the residence of [Root.GetLeader], apparently wishing to take control of our nation's leader. A guard on duty, seeing the approaching strange group of shambling, brainwashed individuals, was equipped with an expensive foreign rifle. She aimed at the crown-wearer and pulled the trigger, killing him. In an instant, the spell was broken and the mind-controlled persons snapped out of it.
+
+The guard has been awarded a medal and promoted, while the crown has been sealed in a secure underground cavern. Hopefully, it won't be found by a group of younglings a thousand years from now."
+
+Option A: "Let's not meddle with artifacts from now on."
+  - add_political_power = -25
+  - add_stability = -0.025
+  - add_manpower = -1
+
+Option B: "[Root.GetLeader] could make use of this artifact..."
+  - add_political_power = 50
+  - add_manpower = -1

@@ -1,0 +1,70 @@
+================================================================================
+FOCUS: MAN_beginning_1
+================================================================================
+Name: "84 Crystal Avenue"
+Description: "An Art Deco–style skyscraper on No. 84 Crystal Avenue, the Crystaller Building stands as the tallest structure in all of Equestria, its iconic horse's head dominating the Manehattan skyline. The Changeling administration of the [MAN.GetName] shall commandeer the entirety of its 77 floors as its headquarters that will house the Protectorate's military, intelligence, and administrative operations."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - set_country_flag = MAN_has_settled_the_crystaller_building
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Retrofitting the Crystaller Building Headquarters"
+  - triggers: MAN_ELF.2
+  - triggers: MAN_ELF.3
+  - triggers: MAN_ELF.1205
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.2
+--------------------------------------------------------------------------------
+Title: "The Manehattan Nucleus"
+Description: "The time has come to begin entrenching our control over our Protectorate, and we have much to do. A first step is to acquire a base of operations that can support the undertaking of control over the great city of Manehattan. To that end, we have enlisted 84 Crystal Avenue to serve as our "nexus". Built during an economic boom during the recent era of prosperity in Equestria before our great war of conquest, it will serve us well in the times to come.
+Once a proud symbol of Equestrian achievement, the tower now bustles with busy changelings. Orderlies carry stacks of paper past bored guards, their guns firmly in their grasp. Dignitaries visiting from Vesalipolis and engineers from Vraks on tours pass pony workers with downcast eyes and careful steps.
+Equestria is over. The Protectorate of Manehattan is now.
+The city's new ruling Protectress is one Lilac, newly minted from the hive military academies. While universally acknowledged as intelligent and capable, she is extremely displeased with her assignment and anyone who has seen her knows it.
+A small party of well-dressed ponies arrive asking for an audience with the new Protectress, and she is about to pass them off to an orderly when they offer something naive yet interesting. Leading citizens, businessponies, and former civil servants have banded together to offer their services to the new regime. Her advisors scoff at the idea of pony collaborators, but Lilac treats them with a touch less derision, wondering if they might not be useful in the short term.
+There is but one issue...
+And it is, of course, the ponies. The few allies we have made since our occupation began are all clamoring to work in this building, and some are even asking to live here!? Some in Lilac's staff are clamoring for the administration of the Protectorate to be a solely Changeling venture. Of course, everything in the building will be highly classified, and so it would be a severe risk to allow them to live there. But it could allow us to make nice with a few more locals."
+
+Option A: "Who do those equinoids think they are!?"
+  - set_country_flag = MAN_event_2_forsook_collaborator_pp
+
+Option B: "Alright, we'll help them move in."
+  - set_country_flag = MAN_event_2_forsook_changeling_pp
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.3
+--------------------------------------------------------------------------------
+Title: "The Bridleway Parade"
+Description: "The Changeling Administration has organised a parade, as much as a show of force as a morale booster for the Garrison's personnel. Changelings march row on row down the world-famous Manehattan Bridleway, their impeccable lock-step a reminder of just how fragmentary and defeated the ponies are.
+It's an impressive sight, to be sure, and your average pony is impressed. But there are a few weaknesses obvious to any more experienced observers. The garrison is lighter-equipped than it should be, and supply lines are over-burdened with the task of establishing control over such a vast prize as Equestria. The fearsome Changeling panzers are scarce, and the soldiers are not the brightly polished grenadiers of years past.
+Still, for all of that, the parade has its desired effect. The ponies of Manehattan know who their new masters are."
+
+Option A: "Our Victory Resonating for a Thousand Years!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.1205
+--------------------------------------------------------------------------------
+Title: "Civil Unrest!"
+Description: "[This.GetNewspaperHeader]Early this morning citizens of the [MAN.GetName] awoke to the sounds of screams and gunfire as pony resistance elements took to the streets in running battles with Changeling and Collaborationist forces in what is now considered to be mass spontaneous civil unrest in regions across the Protectorate. This eruption of seditious activity on such a large scale is alleged to be the first coordinated effort by the so-called "Harmonic Resistance" active on the eastern Equestrian seaboard. Hitherto unsubstantiated reports coming from sources in the Changeling administration allege that the "Harmonic Resistance" is in fact led by none other than the ponies known as "Starlight Glimmer" and "Trixie Lulamoon" - the former the progenitor of the failed ideology dubbed "Equalism", and the latter a washed-out street magician. Additional reporting to follow as further details emerge."
+
+Option A: "Dispatch troops to the affect areas immediately."
+  - add_stability = -0.05
+  - triggers: MAN_ELF.1206
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.1206 [triggered by MAN_ELF.1205]
+--------------------------------------------------------------------------------
+Title: "After Action Report - the [MAN_uprising_in_state_event_target.GetName] Unrest"
+Description (variant 1): "The inability of our commanders to prepare for the inevitability of what happened in [MAN_uprising_in_state_event_target.GetName] was just disgraceful, but at least we had managed to cling on to power in the state. Most importantly, the fact that we were still able, unprepared as we had been, to put down the unrest meant that the legitimacy of our governance over the Protectorate was still uncontested thus far.
+We may have weathered the storm today, but the reports of our infiltrator agents in the field point towards a rising trend in anti-Changeling, pro-Harmonic, and secessionist thought amongst the general population of the Protectorate. Similar waves of unrest akin to what happened in the [MAN_uprising_in_state_event_target.GetName] region are certainties that we are sure to experience in the coming months.
+We must stand against the tide and protect the Motherland from the pony rabble that would seek to destroy the hard-earned fruits of our conquest."
+Description (variant 2): "The inability of our commanders to prepare for the inevitability of what happened in [MAN_uprising_in_state_event_target.GetName] was just disgraceful. The assessment of the extent of the damage caused to our administration is still in process, but it is undeniable that on a local level, the legitimacy of the Changeling mandate over the [MAN.GetName] has been dealt a severe blow by our failure to put down the unrest.
+In post-unrest [MAN_uprising_in_state_event_target.GetName], it is being reported that civilian ponies are flaunting the 9p.m. curfew with impunity, the local Collaborationists are facing regular harassment and intimidation, petty offenses against the Changeling garrison has increased dozenfold, and, most terrifyingly, from the reports of our infiltrator agents in the field, anti-Changeling, pro-Harmonic, and secessionist sentiments have experienced exponential, uninhibited growth.
+In essence, Changeling authority over the [MAN_uprising_in_state_event_target.GetName] region has been crippled. The prospect of more unrest to come is extremely alarming, to say the least."
+
+Option A: "We will be prepared next time."
+  - set_country_flag = MAN_the_first_revolt_has_happened

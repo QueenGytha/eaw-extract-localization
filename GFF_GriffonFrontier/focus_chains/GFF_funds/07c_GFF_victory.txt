@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: GFF_victory
+================================================================================
+Name: "Victory!"
+Description: "Huzzah! The corrupt, oppressive government in Weter shall chain us no longer! Let us celebrate this great victory!"
+
+Prerequisites: GFF_v_roads AND GFF_bandit_arsenal AND GFF_smugglers
+Cost: 2 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: frontier.9
+
+--------------------------------------------------------------------------------
+EVENT: frontier.9
+--------------------------------------------------------------------------------
+Title: "The Boiling Point"
+Description: "Anyone with two eyes could have seen it coming, after months of debating, mutual contempt and conflict of interests the situation between Redtail and Virgil has reached a boiling point. To make matters worse Redtail has already mobilised her Red Guard with the intent to march on Frosthill and seize control of our new Nation."
+
+Option A: "The Red Guard is beaten back and Redtail flees into the mountains."
+  - add_political_power = 100
+  - set_country_flag = GFF_virgil_rules
+  - Grants Idea: "Redtail's Rebels"
+    Description: "The last remnants of Ulla Redtail's attempted revolution in Nova Griffonia. These poor sods still wage war against Griffonian authorities from their mountain strongholds."
+
+Option B: "Redtail and her Red Guard seize Frosthill and drive Virgil into the mountains."
+  - add_political_power = -75
+  - set_country_flag = GFF_redtail_rules
+  - retire_country_leader
+  - Grants Idea: "Virgil's Raiders"
+    Description: "The worst of the worst when it comes to the local bandit population."
+  - Grants Idea: "Cannibal Clans"
+    Description: "There is no shortage of cannibal clans in the mountains, oh joy."

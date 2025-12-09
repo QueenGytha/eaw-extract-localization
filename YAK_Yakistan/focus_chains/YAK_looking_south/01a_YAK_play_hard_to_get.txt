@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: YAK_play_hard_to_get
+================================================================================
+Name: "Negotiate Carefully"
+Description: "While we want enter [EQS.GetFactionName] someday, maybe we able to ask for favor first. Something like eastern Yakyakistan old claims, maybe?"
+
+Prerequisites: YAK_looking_south
+Cost: 7 days
+
+Effects:
+  - triggers: newyaks.87
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.87
+--------------------------------------------------------------------------------
+Title: "Yaks Request Backing in their Claims"
+Description (variant 1): "We have received a series of secret messages from the government of Yakyakistan outlining their plan and tacitly asking assistance to pressure Nova Griffonia into returning their contested historical territories. These lands were forcefully occupied by the latter centuries ago in the colonization drive and have remained an unresolved issue for the two regimes in the modern era.
+
+It comes as no surprise that after dealing with their internal problems our allies are seeking diplomatic support in the endeavor, but the ongoing war makes it hard to divert political or economical resources to this project of historical revisionism in the less-than-stable north and brings about a risk of aligning griffons closer to the cause of our enemies. Moreover, it is worth considering that our endorsement might make Yakyakistan foolhardy enough to use their armed forces, while the lack of it might cause the tensions to reach a similar breaking point by themselves."
+Description (variant 2): "We have received a series of secret messages from the government of Yakyakistan outlining their plan and tacitly asking assistance to pressure Nova Griffonia into returning their contested historical territories. These lands were forcefully occupied by the latter centuries ago in the colonization drive and have remained an unresolved issue for the two regimes in the modern era.
+
+It comes as no surprise that after dealing with their internal problems our allies are seeking diplomatic support in the endeavor, but Equestria publicly approving of their intentions could start a dangerous trend of revising the historical borders and further upset the balance of powers in the north. Another important consideration is the risk of an active conflict, as our endorsement might make Yakyakistan foolhardy enough to use their armed forces, while the lack of it might cause the tensions to reach a similar breaking point by themselves."
+
+Option A: "We will issue a statement in favor of the yaks."
+  - triggers: yak_news.1
+
+Option B: "The matter will be raised after the war concludes."
+  - triggers: yak_news.2
+
+Option C: "This idea is not conducive for our partnership."
+
+--------------------------------------------------------------------------------
+EVENT: yak_news.1 [triggered by newyaks.87]
+--------------------------------------------------------------------------------
+Title: "Equestria Supports Yakyakistan's Old Claims!"
+Description (variant 1): "[This.GetNewspaperHeader]Yakyakistan has received the formal support of Equestria in retaking their eastern claims, though Equestria urges a peaceful solution. [243.Owner.GetNameDefCap] has requested compensation for the lost lands, and while tensions are running high, [YAK.GetLeader] has not escalated rhetoric to imminent war. As the people of North Equus hope for diplomacy to prevail, the border has seen large troop movements in case it should fail."
+Description (variant 2): "[This.GetNewspaperHeader]Yakyakistan has received the formal support of Equestria in retaking their eastern claims, including through military force if necessary. [243.Owner.GetNameDefCap] has refused to give over "even a single inch of Griffonian land", and [YAK.GetLeader] has threatened military action should this obstinance continue. Troops are already massing on both sides in preparation of further escalation. Princess Celestia has spoken of the necessity of "toppling the [243.Owner.GetAdjective] tyranny" and stated that Equestria stands entirely behind Yakyakistan."
+
+Option A: "That's our land they're claiming!"
+
+Option B: "Rightful Yak land must be ours again!"
+
+Option C: "Let's hope it doesn't escalate."
+
+--------------------------------------------------------------------------------
+EVENT: yak_news.2 [triggered by yak_news.1]
+--------------------------------------------------------------------------------
+Title: "Equestria Backs Yakyakistan!"
+Description (variant 1): "[This.GetNewspaperHeader]Yakyakistan has received the formal support of Equestria in eventually retaking their eastern claims, though any further negotiation is likely to wait until Equestria is at peace. [243.Owner.GetNameDefCap] has requested compensation for the lost lands, and [YAK.GetLeader] has not ruled it out. For now, the issue lies dormant, but it remains to be seen who will call these lands their own."
+Description (variant 2): "[This.GetNewspaperHeader]Yakyakistan has received the formal support of Equestria in eventually retaking their eastern claims, including through military action if necessary, though any further conflict is likely to wait until Equestria is at peace. [243.Owner.GetNameDefCap] has refused to give over "even a single inch of Griffonian land", and [YAK.GetLeader] has threatened military action should this obstinance continue. Princess Celestia has spoken of the necessity of "toppling the [243.Owner.GetAdjective] tyranny" and stated that Equestria stands entirely behind Yakyakistan, but the real circumstances of Equus make immediate conflict unlikely."
+
+Option A: "That's our land they're claiming!"
+
+Option B: "Rightful Yak land must be ours again!"
+
+Option C: "Let's hope it doesn't escalate."

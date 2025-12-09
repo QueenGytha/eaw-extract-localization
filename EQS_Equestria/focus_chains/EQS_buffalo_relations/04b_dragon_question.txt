@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: dragon_question
+================================================================================
+Name: "The Dragon Question"
+Description: "The mighty dragon has always been a feared creature, but their claws and flames do not seem so terrifying anymore when firearms and warships exist. There is no need to employ threats on them; such prideful beings only laugh at them. A more shrewd approach would make an end to dragon attacks, and acquire the Badlands for Equestria."
+
+Prerequisites: eqs_southern_roads
+Cost: 4 days
+
+Effects:
+  - triggers: news.10
+  - triggers: dragon.1
+
+--------------------------------------------------------------------------------
+EVENT: news.10
+--------------------------------------------------------------------------------
+Title: "Soviet Union Claims Bessarabia"
+Description: "[This.GetNewspaperHeader]After massing forces along the Romanian border, [SOV.GetNameDef] has issued an ultimatum to the government in Bucharest for the immediate transfer of Bessarabia, to their control. The region once belonged to the Russian Empire, which [SOV.GetNameDef] sees as sufficient legal basis for their demands.
+
+Romania has declared that it has no choice but to accede, and its forces have been withdrawn from Bessarabia."
+
+Option A: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: dragon.1
+--------------------------------------------------------------------------------
+Title: "Equestria Demands the Badlands"
+Description: "A letter arrived by dragonfire today. Bearing the seal of Equestria, its contents are unusual, but not too strange considering that these are non-dragon creatures that we are talking about. It embellishes the fact that the Badlands are landlocked and the damage done by the dragons when they travel between the Badlands and the Dragon Lands proper and the price paid by the dragons and Equestria every year. The letter concludes with a request for the Badlands to be turned over to what they call 'Equestrian suzerainty'  in effect giving the territory to them. While they are sparsely populated with dragons, even considering the small population, this has made for a relatively easy request to fulfill for us. However, it would still mean giving away a piece of the sparse territory we have. What should we do?"
+
+Option A: "They can have that piece of wasteland"
+  - triggers: equestria.19
+
+Option B: "It is ours by right and will always be."
+  - add_political_power = 150
+  - add_war_support = 0.02
+  - triggers: equestria.18
+
+--------------------------------------------------------------------------------
+EVENT: equestria.19 [triggered by dragon.1]
+--------------------------------------------------------------------------------
+Title: "Dragons Accept"
+Description: "Most excellent news arrived at [Root.capital.GetName] today. It seems Dragon Lord Ember has wisely chosen to cede the Badlands to us. This will be beneficial to our southern territories (and for the mapmakers). Our little ponies will no longer have to live in worry over dragons migrating to and from the Badlands and scorching the land in the process. Perhaps excavation missions wouldn't be a bad idea either, after all, the volcanic ground and rock often can be rich in minerals."
+
+Option A: "We are very grateful."
+
+--------------------------------------------------------------------------------
+EVENT: equestria.18 [triggered by equestria.19]
+--------------------------------------------------------------------------------
+Title: "Dragons Decline Ceding of Badlands"
+Description: "Dragons declined to cede Badlands, despite the land being too isolated to be of any effective use to them. Dragon Lord Ember decided to listen to her people pressuring her to decline our demand. It seems we have underestimated the length to which the Harmonic sympathies of Dragon Lord Ember run. We should rethink our options on how to deal with the issue, even if they will end up being controversial on the home front."
+
+Option A: "We'll see."

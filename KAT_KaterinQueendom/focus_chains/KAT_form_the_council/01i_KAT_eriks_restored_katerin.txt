@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: KAT_eriks_restored_katerin
+================================================================================
+Name: "Restore The Principality"
+Description: "Erik Grimclaw, the rightful heir to the throne of Katerin, has officially declared himself prince, and preparations for his coronation are already underway. The Grimclaw dynasty has at last reclaimed complete control over their homelands, and the griffons of Katerin are relieved to have a griffon of honor and dignity lead them to the future. "
+
+Prerequisites: KAT_grandmaster_and_prince AND KAT_clense_deadlands
+Cost: 2 days
+
+Effects:
+  - remove_ideas = KAT_katerintreue_shortcomings
+  - remove_ideas = KAT_katerintreue_propaganda
+  - clr_country_flag = KAT_katerintreue_regency_flag
+  - triggers: katerin.83
+
+--------------------------------------------------------------------------------
+EVENT: katerin.83
+--------------------------------------------------------------------------------
+Title: "Restore the Principality"
+Description: "Today it was made official: Erik Grimclaw has crowned himself prince of Katerin and rightful sovereign of all its territories. Those who would dare to protest have been silenced by threat of arms and all can now raise their weapons to salute the true prince of Katerin as he reforges this bleeding nation back into the old steel that made Griffonia tremble under its claws!"
+
+Option A: "For Katerin and the Prince!"
+  - set_country_flag = KAT_restored_katerin_flag
+  - clr_country_flag = herzland_diplomacy_blocked
+  - clr_country_flag = katerintreue_reforms
+  - clr_country_flag = KAT_katerintreue_regency_flag

@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: SOL_Imperial_Investigative_Service
+================================================================================
+Name: "Imperial Investigative Service"
+Description: "Establishing a proper intelligence agency will allow the Empire to keep tabs on its enemies - away and at home. Dissidents cannot be allowed to prosper and disturb our Harmony, they shall be rooted out."
+
+Prerequisites: SOL_Maternal_Guidiance
+Cost: 10 days
+
+Effects:
+  - add_ideas = SOL_Imperial_Investigative_Service_idea_lar
+  - add_ideas = SOL_Imperial_Investigative_Service_idea
+  - Grants Idea: "Imperial Investigative Service"
+    Description: "Eyes and ears of the Empress, the IIS roots out corruption and troublemakers before they can spread their foul taint across Equestria."
+  - Grants Idea: "Imperial Investigative Service"
+    Description: "Eyes and ears of the Empress, the IIS roots out corruption and troublemakers before they can spread their foul taint across Equestria."
+  - triggers: equestriachn.2
+
+--------------------------------------------------------------------------------
+EVENT: equestriachn.2
+--------------------------------------------------------------------------------
+Title: "Spy network destroyed!"
+Description: "Finally, after many moons of arrests and paranoia, the changeling spy network has been destroyed."
+
+Option A: "We can relax, for now."
+  - add_political_power = 20
+  - remove_ideas = changeling_spies
+  - remove_ideas = covert_agents
+  - triggers: changelings.17
+
+Option B: "We can relax, for now."
+  - add_political_power = 20
+  - remove_ideas = changeling_spies
+
+--------------------------------------------------------------------------------
+EVENT: changelings.17 [triggered by equestriachn.2]
+--------------------------------------------------------------------------------
+Title: "[EQS.GetName] Has Destroyed Our Spy Network!"
+Description: "The Great Imperial Nobody sat at his desk, reviewing the reports coming in from his spies, or at least, the ones that could send reports. The infiltration had worked for a time, and it had worked wonderfully. Noling could deny that. But eventually, the Equestrians developed their own means of detecting changelings, and ever since then, Vaspier had watched as his spy network began to disintegrate. He'd lost two score infiltrators to Equestrian counterespionage, and it wasn't long after that that he had to give the order to stand down and cease operations. Infiltrators were expensive to train, and it took months to complete their training; they were too valuable a resource to squander fruitlessly. Those that could, he'd instructed to continue small-scale espionage and report back any findings he came across, while others he instructed to go to ground or return to changeling lines. Maybe in the future, VOPS would be able to mount another massive infiltration operation, but for now, the Hives would have to be satisfied with what VOPS had managed to accomplish. He only hoped those brutes in the Heer hadn't squandered all the hard work that had gone into gathering intel and exploiting Equestrian weaknesses."
+
+Option A: "Many infiltrators died to bring us this information."
+  - add_political_power = -50

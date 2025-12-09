@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: brodfeld_rework.164
+
+TRIGGERED BY:
+  [DECISION] BRF_masonic_decisions "Will Of The Gods"
+           from: BRF_decisions.txt
+  [DECISION] BRF_integrate "Embrace Our Brothers"
+           from: BRF_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: BRF_decisions.txt
+  [DECISION] FROM FROM
+           from: BRF_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.164
+--------------------------------------------------------------------------------
+Title: "Join With Our Brothers"
+Description: "Prominent political figures within our nation have met with [Root.GetLeader], requesting that we let Prywhen annex us. They say our relationship has only brought us good things, including wealth and scientific advancement, and that even closer cooperation can greatly increase these benefits. Mason of [Root.Capital.GetName] says that Prywhen will bring liberty, democracy and prosperity to all of us."
+
+Option A: "A wonderful idea, fellow Masons!"
+  - annex_country
+
+Option B: "Wait, what? No! Arrest these traitors and leave the League!"
+  - add_political_power = -200
+  - add_stability = -0.15
+  - remove_ideas = BRF_found_isco_idea
+  - remove_ideas = BRF_found_iho_idea
+  - remove_ideas = BRF_found_ito_idea
+  - remove_ideas = BRF_found_iff_idea
+  - set_country_flag = BRF_masons_discovered
+  - clr_country_flag = BRF_lon_member
+  - create_wargoal

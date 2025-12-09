@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: FAT_reach_out_to_equestria
+================================================================================
+Name: "Recognition From The Princess"
+Description: "Princess Celestia and Equestria are long time supporters of freedom and liberty. With our new political system in place, they might consider supporting us directly."
+
+Prerequisites: FAT_the_task_ahead
+Cost: 4 days
+
+Effects:
+  - triggers: griffonRepublic.90
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.90
+--------------------------------------------------------------------------------
+Title: "The Griffonian Republic"
+Description: "Before its collapse to inner debauchery and corruption, the Griffonian Empire was a warmongering, despotic state which oppressed its many minorities, one of which were ponies. During one of many revolts, the Griffonian Republic was born under the ideals of Prosperity, Democracy and Liberty. The Republic has sent us a note asking for support in order to fend off any enemy of Republicanism. What should we do?"
+
+Option A: "Send them equipment and acknowledge them as the rightful government of Griffonia."
+  - triggers: griffonRepublic.91
+  - triggers: griffonRepublicNews.1
+
+Option B: "Send them a secret shipment of guns."
+  - triggers: griffonRepublic.92
+
+Option C: "Recognise them as the rightful government of Griffonia."
+  - triggers: griffonRepublic.93
+  - triggers: griffonRepublicNews.1
+
+Option D: "They are outside of our sphere of influence."
+  - triggers: griffonRepublic.94
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.91 [triggered by griffonRepublic.90]
+--------------------------------------------------------------------------------
+Title: "Equestrian Help"
+Description: "Equestrian Diplomats have arrived, giving us a note by the Princess that they hereby officially recognise us to be the rightful owner of all of Griffonia. Additionally, to support our struggle, they have sent us a stockpile of equipment, mostly guns."
+
+Option A: "Not all monarchs are bad, after all."
+  - add_political_power = 150
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublicNews.1 [triggered by griffonRepublic.91]
+--------------------------------------------------------------------------------
+Title: "Equestria Recognises [FAT.GetName]"
+Description (variant 1): "[This.GetNewspaperHeader]Today, after several meetings between envoys of Equestria and the Griffonian Republic, [equestria.GetLeader] has officially recognised the Republic as the rightful Griffonian government. In addition, an official statement was made, saying that the Republicans only wish to bring Liberty, Democracy and Prosperity, and that the success of the Republic would spell an end to oppression on the continent. The Griffonian Empire has followed suit by denouncing the "rotten country" of Equestria."
+Description (variant 2): "[This.GetNewspaperHeader]Today, after several meetings between envoys of Equestria and the Griffonian Republic, [equestria.GetLeader] has officially recognised the Republic as the rightful Griffonian government. In addition, an official statement was made, saying that the Republicans only wish to bring Liberty, Democracy and Prosperity, and that the success of the Republic would spell an end to oppression on the continent."
+
+Option A: "We thank our friends in Equestria."
+
+Option B: "Despicable fools!"
+
+Option C: "This is the beginning of a great friendship!"
+
+Option D: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.92 [triggered by griffonRepublicNews.1]
+--------------------------------------------------------------------------------
+Title: "Equestrian Equipment"
+Description: "Equestrian Agents have contacted us with a secret note and shipment from Equestria. The note came from the Princess and specifies that this deal must be kept a secret, so as to not ruin Equestrian reputation. Inside the shipment we found a large pile of Equestrian guns."
+
+Option A: "We appreciate their support nonetheless."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.93 [triggered by griffonRepublic.92]
+--------------------------------------------------------------------------------
+Title: "Equestrian Approval"
+Description: "Equestria has sent us a note in which they officially announce us to be the believed rightful owner over all of Griffonia. Unfortunately, it appears they were unable to support our struggle with material support."
+
+Option A: "Guns would have helped, but I guess this will do."
+  - add_political_power = 150
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.94 [triggered by griffonRepublic.93]
+--------------------------------------------------------------------------------
+Title: "Equestrian Silence"
+Description: "Equestria has remained silent on the matter of whether or not to support us in our struggle. Additionally, all Equestrian diplomats previously flown in were now withdrawn. Our own diplomats are furious."
+
+Option A: "We should have known that Monarchs are all and the same!"
+  - add_political_power = -20

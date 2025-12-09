@@ -1,0 +1,40 @@
+================================================================================
+EVENT CHAIN: fezera.40
+
+TRIGGERED BY:
+  [DECISION] FEZ_black_market_category "Black Market Business"
+           from: FEZ_decisions.txt
+  [DECISION] FEZ_take_money_and_run "Abscond With Fezzerian Wealth"
+           from: FEZ_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: FEZ_decisions.txt
+
+Events in chain: fezera.40, fezera.42
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.40
+--------------------------------------------------------------------------------
+Title: "Fezera Gazette - 
+Entire Treasury Missing!"
+Description: "An armed robbery occurred last night at multiple locations. The targets struck were the First Fezzerian National Bank, the City Hall and the Fezera University. The complete lack of a police response has led our reporters to believe that the committed crimes were part of a large scale inside job. The state's entire gold reserves were stolen, alongside other precious artifacts.
+
+We've attempted to reach Mayor Godard for a comment and a plan on finding the perpetrators, but he and the entire City Council could not be found anywhere. It was later discovered after ransacking the City Hall that the Mayor and his associates were behind the theft, who also stole several warships of the Fezzerian navy and disappeared to location currently unknown.
+
+Without the gold to back up the state's currency, an economic depression has emerged and many labourers have lost their jobs, or otherwise left themselves in the knowledge that their money is worthless. Despair has once again sunk into Fezera as both civilians and soldiers are emigrating en masse to escape the unfortunate conditions. We regret to inform our readers that the Fezera Gazette will be shutting down its printing presses due to a lack of funds to continue our publications."
+
+Option A: "When I get my claws on them, they are dead!"
+  - add_political_power = -100
+  - triggers: fezera.42
+
+--------------------------------------------------------------------------------
+EVENT: fezera.42 [triggered by fezera.40]
+--------------------------------------------------------------------------------
+Title: "A Life Of Luxury"
+Description: "As he relaxed on a sunny beach with a cigar in his mouth and a glass of rum in his claw, Gwenaël Godard contemplated what he had accomplished. Finally, he was far from it all... The rain, the penose, the police and all those idiots who he had to put up with. Pasvogel, Holveder, Guichard and Meyer... They were all either far or dead. And what about him? He was rich and safe, enjoying all the best that the Meridiennes isles had to offer and with almost all the treasury of the whole trade federation to pay for it.
+
+For a passing moment, he remembered his dear old mother telling him that crime never pays. He chuckled.
+
+"Well, who's laughing now, you damn crone?""
+
+Option A: "It was all worth it."

@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: TRD_hunt_syndie_cells
+================================================================================
+Name: "Hunt the Syndicalists"
+Description: "The Vakbonden threat has for a long time been a thorn in the side of Skyfall, and when you have a thorn stuck to your thigh you do not let it fester and get infected. You pull it out no matter the momentary pain, let the syndies run for the hills as we hunt them down."
+
+Prerequisites: TRD_the_chancellors_authority
+Cost: 5 days
+
+Effects:
+  - triggers: tradefed.39
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.39
+--------------------------------------------------------------------------------
+Title: "Mass Arrests"
+Description: "As dawn strikes Skyfall, the city stirs as the Veiligheid deploys in the streets and begins breaking doors down. Today, they are not out for criminals but for communists. But really, where is the difference? This is what Guichard's show of force was meant to demonstrate. He would let the people know that communism in all its disgusting forms, from syndicalist to anarchist, has no place in Skyfall, nor has it in any civilized society. We shall not let them speak, protest nor thrive. Whatever hiding spots the Vakbonden may think they will have, they will be found. 
+
+We will let the Veiligheid arrest them all, big and small, young and old. The prisons shall turn red from them all, then once they are all in prison, we will let the Vakbonden form their trade unions without difficulty, as they will be now safely behind bars far away from our great society."
+
+Option A: "Let the fools learn that we do not treat syndies kindly here!"
+  - add_political_power = 30
+  - add_stability = -0.025
+  - triggers: tradefed.40
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.40 [triggered by tradefed.39]
+--------------------------------------------------------------------------------
+Title: "Wildcat Strike"
+Description: "Infuriated by the recent arrests, many socialists and syndicalists throughout the city have began a strike- refusing to work until "justice is returned to Skyfall". No doubt spurred on by their corrupt unions, the strikes have marked a rise in syndicalist activity. Yet, Guichard had little calm about it all. There had been spikes of syndicalist activities before and he knew exactly how to deal with the rabble."
+
+Option A: "Send in the Army!"
+  - add_stability = -0.025
+  - add_manpower = -1000

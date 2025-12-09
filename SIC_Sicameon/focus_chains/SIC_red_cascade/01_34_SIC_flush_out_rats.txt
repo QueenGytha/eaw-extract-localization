@@ -1,0 +1,110 @@
+================================================================================
+FOCUS: SIC_flush_out_rats
+================================================================================
+Name: "Flushing Out the Wharf Rats"
+Description: "For far too long we have been too soft and too disorganized on rooting out organized crime within our borders, it tarnishes our fierce reputation towards villainous pirates and raider scum. It's time to flush out those so called 'Freeholders' like the sewage rats they are, and cage up those most responsible."
+
+Prerequisites: SIC_red_cascade
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.98
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.98
+--------------------------------------------------------------------------------
+Title: "The Villainous Scum"
+Description: "While the Moderates wanted to see the Freeholders reformed, we know better. Those crooks have terrorized the Federation for years, and will, unless we stop them. We are drawing up plans for how to proceed. The police are already on their way out to investigate every possible link between every single crime and the Freeholders. They may think themselves invulnerable, but we will show them that every tree can be felled, that every fish can be caught."
+
+Option A: "It's not enough to cut the branches, we must uproot it."
+  - set_country_flag = SIC_hunting_don
+  - triggers: sicameon.99
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.99 [triggered by sicameon.98]
+--------------------------------------------------------------------------------
+Title: "The Grunts"
+Description: "Our decision to target the Freeholders is already paying dividends with several henchgriffs already being arrested and enjoying the cool prison cells. However, a split has come up in the party. The Penal Code does make provisions for giving them all a nice long cool time in the shade. The benefit to this would be getting most of the stench of the Freeholders off the streets, however, there are concerns that this may weaken the rule of law in the Federation and create unrest. 
+
+The second option is to water down the punishments and inflict them in accordance with precedent. This would be the safest option, not stepping on any feet
+
+Lastly, we can show them mercy and give them light sentences in exchange for them informing on our own "
+
+Option A: "We care not for rank. They deserve to be punished like their leaders."
+  - add_political_power = -25
+  - add_stability = -0.075
+  - triggers: sicameon.100
+
+Option B: "We will only do what the law allows us to do."
+  - triggers: sicameon.100
+
+Option C: "Let us be merciful this time."
+  - add_political_power = 10
+  - triggers: sicameon.100
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.100 [triggered by sicameon.99]
+--------------------------------------------------------------------------------
+Title: "The Bosses"
+Description: "However, we must also take a decision on the bosses, the managers, the chiefs. Those that were the link between the Swordfish and the horde of henchgriffs that he once controlled. As before, we can give them all a longer time with striped sun, or we can water down the punishment to inflict them to harmonize with the other punishments given down before. Lastly, there's also the option to try and get them to flip sides in exchange for a light sentence. 
+
+Of course, all these have their own consequences and some may be worse than others. "
+
+Option A: "No mercy."
+  - add_political_power = -25
+  - add_stability = -0.075
+  - triggers: sicameon.101
+
+Option B: "We will treat them with justice."
+  - triggers: sicameon.101
+
+Option C: "We prove our moral superiority with kindness."
+  - add_political_power = 10
+  - triggers: sicameon.101
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.101 [triggered by sicameon.100]
+--------------------------------------------------------------------------------
+Title: "Fishing For Villains"
+Description: "The bosses in the Freeholders are considered slippery to many, but there are ways for reprieve. It has just been decided that the military are going to join the police in hunting for them. However, pulling in too many military reserves to hunt for the middle managers will hurt our later griffonpower pool that we could be able to draw from on a later date. However, if we draw too few reserves, there's a high chance that one or more of them will slip through the net, and they will flee to Blackrock or to the sea, never to be found. The Cabinet have come to a decision, and that is..."
+
+Option A: "We must do all we can."
+  - add_political_power = -75
+  - add_manpower = -450
+  - triggers: sicameon.102
+  - triggers: sicameon.103
+
+Option B: "Cast a wide net."
+  - add_political_power = -50
+  - add_manpower = -200
+  - triggers: sicameon.102
+  - triggers: sicameon.103
+
+Option C: "It's not worth the effort..."
+  - add_manpower = -150
+  - triggers: sicameon.102
+  - triggers: sicameon.103
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.102 [triggered by sicameon.101]
+--------------------------------------------------------------------------------
+Title: "The Rats Caught"
+Description: "After many sleepless nights, and coffee by the bucket, our investigation has paid off. After the Swordfish imposed a radio silence, we managed to reveal that they were meeting in Eritrocefalia to figure out a new strategy. But, they didn't expect what we had waiting for them. The police put a total blockade around the meeting place, and then stormed the place. We got them all, the Shark, the Orca, everyone. They are currently enjoying a nice shady prison cell before they are set to go on trial soon. "
+
+Option A: "Great work."
+  - add_stability = 0.05
+  - set_country_flag = dealt_with_the_rats
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.103 [triggered by sicameon.102]
+--------------------------------------------------------------------------------
+Title: "A Trap"
+Description: "Catastrophe! We had found out where Don Espadarte's commanders were meeting to put together a cohesive strategy now that we're taking the gloves off and going against them in full force. The police stormed the building at which point we thought we would have them one and all. But instead, they waited along with a large contingent of heavily armed bodyguards. They gunned down each and everyone of the 18-griffon strong team that first went in. To make matters worse, they also managed to flee the scene, giving the Swordfish information as to how far we are, and leaving the bodies in their wake.
+
+Damn!"
+
+Option A: "'Tis just a flesh wound!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_manpower = -18
+  - set_country_flag = dealt_with_the_rats

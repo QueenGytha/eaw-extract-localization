@@ -1,0 +1,63 @@
+================================================================================
+DECISION: HAU_naval_raid
+================================================================================
+Name: "Raid [From.GetName]"
+
+Cost: 25 political power
+
+Triggered Events:
+  - haukland.17
+  - haukland.16
+  - haukland.14
+  - haukland.15
+
+--------------------------------------------------------------------------------
+EVENT: haukland.17
+--------------------------------------------------------------------------------
+Title: "Raiders From Haukland Repulsed"
+Description: "Reports have come from our shores. A force of Hauklandish pirates have attempted a raid but were repulsed by our brave navy. The sailors were officially congratulated for their bravery.\n\nDespite this victory, several voices in our administration have called to strengthen our naval forces in order to deter Herman Meyer from again attempting to attack us."
+
+Option A: "Not today, Meyer."
+  - add_political_power = 20
+  - add_manpower = -250
+
+--------------------------------------------------------------------------------
+EVENT: haukland.16
+--------------------------------------------------------------------------------
+Title: "Failed Naval Raid"
+Description: "The raiding party we sent out returned bare clawed. Despite our superior tactics, the local forces managed to keep us from landing. Combat was brutal and cost us dearly. In the end, our pirates were repulsed. Pushing any further would have cost us more than the loot could pay back for and so the attack was called off.\n\nMemorial parties were held in the port's bars in the honour of those who died out there and couldn't be brought back. They drank in their name. At least, the bartenders made a profit from all this."
+
+Option A: "Can't win them all."
+  - add_political_power = -10
+  - add_stability = -0.03
+  - add_war_support = -0.03
+  - add_manpower = -500
+
+--------------------------------------------------------------------------------
+EVENT: haukland.14
+--------------------------------------------------------------------------------
+Title: "Successful Naval Raid"
+Description: "The raiding party we sent out returned with a full cargo of loot. Their mediocre navy and police forces were incapable to stop the Hauklandish tactic. Our lads plundered the coastal towns out of everything of value not nailed down to the floor while our planes patrolled over the town. They made it out of there before the land forces could arrive.\n\nAs always, the loot has been sold in Haukland's black market and the benefits shared between the pirates, the support crew and of course, Meyer himself."
+
+Option A: "Sucks to be them... Drinks are on me!"
+  - add_political_power = 50
+  - add_manpower = -100
+  - add_timed_idea
+  - Grants Idea: "Successful Raid"
+    Description: "The pirate crews are still hungover from our last raid. We'll have to have them sober up, refuel the ships and planes and do some repairs before we can launch another one."
+
+--------------------------------------------------------------------------------
+EVENT: haukland.15
+--------------------------------------------------------------------------------
+Title: "Naval Raid From Haukland!"
+Description: "Our shores have been hit by a raiding party from Haukland. Our forces were unable to stop the air-supported naval group sent by Meyer. Coastal towns have been damaged and looted. There are several deaths reported and many more wounded.\n\nIn light of this defeat, there have been many calls to restructure and bolster our naval capabilities. Only superior strength will keep the Hauklandish pirates at bay."
+
+Option A: "Damn you, Meyer!"
+  - add_political_power = -10
+  - add_stability = -0.01
+  - add_war_support = 0.03
+  - add_manpower = -500
+  - add_timed_idea
+  - Grants Idea: "Raided By Haukland"
+    Description: "The Hauklanders have raided our shores. It will take some time before we can repair the damages."
+

@@ -1,0 +1,35 @@
+================================================================================
+EVENT CHAIN: griffons.32
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: GRF_decisions.txt
+  [DECISION] GRF_send_help_to_EQS_CW "Supporting Loyalists in the Equestrian Civil War"
+           from: GRF_decisions.txt
+
+Events in chain: griffons.32, griffons.33
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.32
+--------------------------------------------------------------------------------
+Title: "Supporting Loyalists in the Equestrian Civil War"
+Description: "We've received horrible news from Equestria. It seems that Princess Luna has yet again turned into Nightmare Moon. How the Equestrians didn't see this happening is anyone's guess, but most of our citizens and more importantly our advisors seem to be of the belief that should Nightmare Moon win the Civil War she will eventually set her sights on us. What shall we do?"
+
+Option A: "Send the Equestrians some guns and call it a day."
+
+Option B: "Arm some volunteers and send them to Equestria."
+  - add_manpower = -10000
+  - triggers: griffons.33
+
+Option C: "This really does not concern us."
+  - add_political_power = -20
+
+--------------------------------------------------------------------------------
+EVENT: griffons.33 [triggered by griffons.32]
+--------------------------------------------------------------------------------
+Title: "Griffon Volunteers Arrive"
+Description: "It seems that the griffons perhaps realising the threat that Nightmare Moon poses to the entire world have sent some volunteers to help us fight her forces."
+
+Option A: "At least it's something."
+  - add_manpower = 10000

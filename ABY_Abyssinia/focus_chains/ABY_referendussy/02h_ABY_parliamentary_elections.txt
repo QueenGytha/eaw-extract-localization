@@ -1,0 +1,183 @@
+================================================================================
+FOCUS: ABY_parliamentary_elections
+================================================================================
+Name: "Hold Parliamentary Elections"
+Description: "The transitional governent's mandate is about to end. While cats may be exhausted to vote again so soon after the referendum, it is absolutely necessary for the formation of a democratic legislative body. As agreed, the Patriot Front will participate in the elections. I truly hope these representatives will embody the will of the Abyssinian people."
+
+Prerequisites: ABY_referendussy
+Cost: 4 days
+
+Effects:
+  - triggers: abyssinia.195
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.195
+--------------------------------------------------------------------------------
+Title: "The First Abyssinian Elections"
+Description: ""Have I come to the right place?" a peasant cat in rags asked from a zebra in uniform.
+He frowned. "If you came to get food, then yes, the distribution point is here," he said, speaking Abyssinian language in a thick accent.
+The poor cat nodded and smiled. "Thank you."
+"Hold on a moment," the zebra said. "This building is also functioning as a polling station. Would you like to vote in the parliamentary elections?"
+The cat's smile wavered slightly. "Elections? Hm, I did hear talk about it, though I don't really understand what they're for. You four-legged folks put up some poster back in my village, but I can't read."
+"It's alright. Illiterate cats have voting rights too. Do you have identification papers?"
+"...The what now?"
+"That's alright, you'll just have to tell me your name, age, place of residence and swear an oath that you speak the truth."
+Confused, the cat shook his head. "I came here to get food for my hungry family..."
+"I should mention that due to lack of supplies, there's a quota of one salted fish per person. However, by voting you can get two additional fishes."
+The peasant remained quiet for a while. Then, he said: "Alright, fine. How do I vote?"
+"The voting station staff will assist you as you're illiterate. But simply, you pick the candidate you would like to become your representative."
+"Representative... so a person who represents me? Very well. But what if I'm not familiar with any of them?"
+"You can simply choose based on party membership."
+"Party..." the peasant's brow furrowed. "This is all very confusing. Can't the Baast's blessed King or Queen simply decide everything instead?"
+The zebra appeared uncomfortable. "Look, how about you get one more fish if you vote? I'll ask them to give it to you. Just ask the staff for help when you vote, okay?""
+
+Option A: ""Four fishes?! By Baast, I'll do it!""
+  - set_country_flag = ABY_unlock_parliament_cat
+  - triggers: abyssinia.196
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.196 [triggered by abyssinia.195]
+--------------------------------------------------------------------------------
+Title: "The [GetYear] Parliamentary Elections"
+Description: "It was once again time for Abyssinian citizens to vote for their parliamentary representatives. Cats, ponies, zebras, horses and donkey across the nation headed for their nearest voting stations to cast their votes. Every party campaigned actively, trying to get as many votes as possible. However, voters would make their decisions based on events of the previous three years, and very few were willing to change their minds at the last minute.
+
+Once the voting stations closed, everyone headed home, except those who had the unenviable task of staying up all night counting ballots. On the following day, they would announce the results to the public."
+
+Option A: "Let's see the results, then..."
+  - set_country_flag = ABY_minority_event_triggered
+  - set_country_flag = ABY_majority_event_triggered
+  - clr_country_flag = ABY_asp_alliance
+  - clr_country_flag = ABY_pla_alliance
+  - triggers: abyssinia.197
+  - triggers: abyssinia.213
+  - triggers: abyssinia.214
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.213 [triggered by abyssinia.196]
+--------------------------------------------------------------------------------
+Title: "Anti-Government Protests"
+Description (variant 1): "A large crowd of Abyssinian cats had gathered in the square in front of the former royal palace. "RLM OUT! RLM OUT! RLM OUT!" they chanted repeatedly, waving their signs and banners. Various slogans were written of them, such as "YOU LOST, GET OUT", "KICK HER BACK TO MAREGYPT!" and "THE GOVERNMENT BELONGS TO THE PEOPLE". Up above, Fahd Al-Kasaar peeked out of the balcony, then turned back to Sharp Spear, who stood behind him. "Did I read those right? Are they angry even though your party lost the elections?"
+She nodded. "Yes. They want some of the ministers in government to be replaced with ones who come from the parties they support."
+Fahd frowned thoughtfully. "You mean... fewer RLM ministers, and more ASP, PL or APF ministers?"
+She nodded. "Yes that's what I just said."
+He shrugged. "Just do what they ask, then. I don't see why not."
+"You don't get it. They want RLM to be a minority, like in the parliament. It'd mean I would lose control of the government."
+"Huh. So... you think they'd just oppose any of your policies? Or even revert them?"
+"They'd throw socialism out of the window. Probably talk about reintroducing slavery while they're at it." She sneered.
+"Mhm. Didn't you tell everyone you'd resign once you're done with your reforms and plans?"
+"Yes, but they don't want to wait. I don't think they trust my promise, and believe I want to be a dictator for life."
+"What'll you do to calm them down in the meantime?"
+She sighed. "I guess I should do something, yeah... maybe appoint a minister or two from the parties that won the elections. Not sure if that'll be enough, though..."
+"So send out the army and run the protesters over with tanks!" Fahd suggested enthusiastically.
+Sharp burst into laughter. "Fahd, you're awful! Hahahaha..."
+He snickered. "Yeah yeah. How about you step onto the balcony and tell them your plans right now?"
+Her smile faded. "...Alright. Just... stay here for emotional support, please."
+He nodded. "Of course I will. Why'd I leave you?""
+Description (variant 2): "A large crowd of Abyssinian cats had gathered in the square in front of the former royal palace. "URF OUT! URF OUT! URF OUT!" they chanted repeatedly, waving their signs and banners. Various slogans were written of them, such as "YOU LOST, GET OUT", "KICK HER BACK TO MAREGYPT!" and "THE GOVERNMENT BELONGS TO THE PEOPLE". Up above, Fahd Al-Kasaar peeked out of the balcony, then turned back to Sharp Spear, who stood behind him. "Did I read those right? Are they angry even though your party lost the elections?"
+She nodded. "Yes. They want some of the ministers in government to be replaced with ones who come from the parties they support."
+Fahd frowned thoughtfully. "You mean... fewer URF ministers, and more APF ministers?"
+She nodded. "Yes that's what I just said."
+He shrugged. "Just do what they ask, then. I don't see why not."
+"You don't get it. They want URF to be a minority, like in the parliament. It'd mean I would lose control of the government."
+"Huh. So... you think they'd just oppose any of your policies? Or even revert them?"
+"They'd throw socialism out of the window. Probably talk about reintroducing slavery while they're at it." She sneered.
+"Mhm. Didn't you tell everyone you'd resign once you're done with your reforms and plans?"
+"Yes, but they don't want to wait. I don't think they trust my promise, and believe I want to be a dictator for life."
+"What'll you do to calm them down in the meantime?"
+She sighed. "I guess I should do something, yeah... maybe appoint a minister or two from the parties that won the elections. Not sure if that'll be enough, though..."
+"So send out the army and run the protesters over with tanks!" Fahd suggested enthusiastically.
+Sharp burst into laughter. "Fahd, you're awful! Hahahaha..."
+He snickered. "Yeah yeah. How about you step onto the balcony and tell them your plans right now?"
+Her smile faded. "...Alright. Just... stay here for emotional support, please."
+He nodded. "Of course I will. Why'd I leave you?""
+
+Option A: "They'll calm down eventually."
+  - add_political_power = -50
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.214 [triggered by abyssinia.213]
+--------------------------------------------------------------------------------
+Title: [abyssinia.214.t - not found]
+Description (variant 1): ""You know, Sharpie," Fahd said, "Opposing this legislation will make you seem like a tyrant."
+"I do know!" she replied with exasperation, the quick clopping of her hooves echoing in the hallway. "And I don't care what they believe about me. I told them I'll resign in the future, and so I will."
+"But do you really need to be both head of government and state? Maybe they do believe you, but they just want to separate those two positions."
+"You read the proposal right? If they do separate them, both will get enough power to block each other. A semi-presidential system like that means I can't fulfill my plans in a reasonable amount of time."
+"Huh. So that's what it said. Sorry, I don't speak legalese very well..."
+Sharp snorted from frustration and opened the door to the parliament chambers. "Wish me luck, Fahd," she asked quietly.
+The stallion smiled. "You don't need luck. I know you'll be fine."
+She smiled back, took a deep breath, and entered.
+
+The representatives sat quietly as they listened to Sharp's speech, some appearing to be angry, others bored, and a few seemed to be asleep. "...The purpose of separation of powers is to distribute political power between multiple individuals, but in this delicate time it is the last thing our nation needs. Besides, there is already separation of powers between the executive and legislature-"
+The silence of the crowd was rudely broken. "There's nothing stopping you from passing laws without our approval!" a donkey from the audience shouted.
+"Silence, please!" the feline speaker of the parliament stated.
+Sharp appeared uncomfortable and cleared her throat. "As I was saying... I ask you to reconsider passing this law. It will do nothing but introduce chaos to politics by splintering leadership-"
+"Your revolution already splintered leadership!" a cat shouted.
+"I said silence!" the speaker demanded. "The First Citizen is speaking."
+Sharp gulped nervously. "I... I..." She then sighed. "I will be honest. I must remain as both head of state and government to complete my reforms. That's all I ask for. After they're done, I will resign as promised and you may introduce whatever separation of powers you wish."
+A pony representative stood up on her hind legs. "DICTATOR!" she shouted loudly and pointed her hoof at Sharp.
+"I DEMAND THE PROTOCOLS TO BE FOLLOWED AND OUR FIRST CITIZEN TO BE RESPECTED!" the speaker shouted back.
+"No, no, it's fine," Sharp said, her voice wavering. "I have said all I can. You may continue." She stepped down from her podium and left the hall."
+Description (variant 2): ""You know, Sharpie," Fahd said, "Opposing this legislation will make you seem like a tyrant."
+"I do know!" she replied with exasperation, the quick clopping of her hooves echoing in the hallway. "And I don't care what they believe about me. I told them I'll resign in the future, and so I will."
+"But how long will it take for you to do everything you want? Maybe they do believe you, but they just want to set a time limit."
+"You read the proposal right? If it passes, it means I'm already over my term limit, meaning I'll be kicked out."
+"Huh. So that's what it said. Sorry, I don't speak legalese very well..."
+Sharp snorted from frustration and opened the door to the parliament chambers. "Wish me luck, Fahd," she asked quietly.
+The stallion smiled. "You don't need luck. I know you'll be fine."
+She smiled back, took a deep breath, and entered.
+
+The representatives sat quietly as they listened to Sharp's speech, some appearing to be angry, others bored, and a few seemed to be asleep. "...The purpose of a term limit is to avoid a dictatorship, but that is not what our nation is. The parliament actively participates in the legislative process-"
+The silence of the crowd was rudely broken. "There's nothing stopping you from passing laws without our approval!" a donkey from the audience shouted.
+"Silence, please!" the feline speaker of the parliament stated.
+Sharp appeared uncomfortable and cleared her throat. "As I was saying... I ask you to reconsider passing this law. It will do nothing but introduce chaos to politics by forcing the change of leadership-"
+"Your revolution was a forced change of leadership!" a cat shouted.
+"I said silence!" the speaker demanded. "The chief minister is speaking."
+Sharp gulped nervously. "I... I..." She then sighed. "I will be honest. I need more time to complete my reforms. That's all I ask for. After they're done, I will resign as promised and you may introduce whatever term limits you wish."
+A pony representative stood up on her hind legs. "DICTATOR!" she shouted loudly and pointed her hoof at Sharp.
+"I DEMAND THE PROTOCOLS TO BE FOLLOWED AND OUR CHIEF MINISTER TO BE RESPECTED!" the speaker shouted back.
+"No, no, it's fine," Sharp said, her voice wavering. "I have said all I can. You may continue." She stepped down from her podium and left the hall."
+Description (variant 3): ""You know, Sharpie," Fahd said, "Opposing this legislation will make you seem like a tyrant."
+"I do know!" she replied with exasperation, the quick clopping of her hooves echoing in the hallway. "And I don't care what they believe about me. I told them I'll abdicate in the future, and so I will."
+"But do you really need to be both head of government and state? Maybe they do believe you, but they just want to separate those two positions."
+"You read the proposal right? If they do separate them, both will get enough power to block each other. A semi-constitutional monarchy like that means I can't fulfill my plans in a reasonable amount of time."
+"Huh. So that's what it said. Sorry, I don't speak legalese very well..."
+Sharp snorted from frustration and opened the door to the parliament chambers. "Wish me luck, Fahd," she asked quietly.
+The stallion smiled. "You don't need luck. I know you'll be fine."
+She smiled back, took a deep breath, and entered.
+
+The representatives sat quietly as they listened to Sharp's speech, some appearing to be angry, others bored, and a few seemed to be asleep. "...The purpose of separation of powers is to distribute political power between multiple individuals, but in this delicate time it is the last thing our nation needs. Besides, there is already separation of powers between the executive and legislature-"
+The silence of the crowd was rudely broken. "There's nothing stopping you from passing laws without our approval!" a donkey from the audience shouted.
+"Silence, please!" the feline speaker of the parliament stated.
+Sharp appeared uncomfortable and cleared her throat. "As I was saying... I ask you to reconsider passing this law. It will do nothing but introduce chaos to politics by splintering leadership-"
+"Your revolution already splintered leadership!" a cat shouted.
+"I said silence!" the speaker demanded. "The Empress is speaking."
+Sharp gulped nervously. "I... I..." She then sighed. "I will be honest. I must remain as both head of state and government to complete my reforms. That's all I ask for. After they're done, I will abdicate as promised and you may introduce whatever separation of powers you wish."
+A pony representative stood up on her hind legs. "TYRANT!" she shouted loudly and pointed her hoof at Sharp.
+"I DEMAND THE PROTOCOLS TO BE FOLLOWED AND OUR EMPRESS TO BE RESPECTED!" the speaker shouted back.
+"No, no, it's fine," Sharp said, her voice wavering. "I have said all I can. You may continue." She stepped down from her podium and left the hall."
+
+Option A: "The parliament proceeded to vote."
+  - add_political_power = -50
+  - triggers: abyssinia.215
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.215 [triggered by abyssinia.214]
+--------------------------------------------------------------------------------
+Title: "Veto"
+Description: ""You really vetoed that law?" Fahd asked, shaking his head. "I'm not sure that was a good idea..."
+"What other choice do I have? The parliament didn't listen to what I said and most of the representatives voted for it. If it had gone into effect, my plans would be ruined."
+"Hm, you and your big plans..." He tapped his chiseled chin. "You ever thought about just... forgetting about your plans? And going back home?"
+Sharp deflated like a balloon. "Yeah, trust me. I have. Many times. But that's basically same as giving up, no?"
+He shrugged. "At this rate you'll get assassinated or something."
+"Fahd, if I left, and then... Abyssinia went back to Tartarus, with another civil war, or gods forbid, bring back slavery... I would never forgive myself for the rest of my life."
+The stallion nodded in understanding. "So you do what you gotta do. I guess we all do, huh. Doing political shenanigans is still better than killing enemies, at least..."
+"Exactly."
+"...But if you go too far protecting your plans, maybe you'll have a self-fulfilled prophecy. You know, like trying to avoid civil war you end up causing it."
+Sharp winced like she had just been stabbed. "Y-yeah, you're right... I'll just have to keep balancing on a knife's edge, I suppose. Try to keep my plans intact while also keeping the Abyssinians happy." She rubbed her head. "Ugh, what a headache..."
+Fahd placed a comforting hoof on her shoulder. "It won't last forever. One day you can just leave. Until then, I'll do my best to support you."
+Sharp smiled and placed her smaller hoof on top of his. "Where would I be without you...""
+
+Option A: "She's still a dictator, no matter her intentions."
+  - add_political_power = -50
+  - add_stability = -0.05

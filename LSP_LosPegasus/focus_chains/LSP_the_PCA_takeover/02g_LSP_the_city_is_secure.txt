@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: LSP_the_city_is_secure
+================================================================================
+Name: "The City is Secure"
+Description: "It's over! Las Pegasus is finally secure. We were able to drive all the communists out for good. With our victory finally assured, we can finally rest our hooves and establish new elections for a new mayor that can bring our city into a brighter future."
+
+Prerequisites: LSP_unite_with_national_guard AND LSP_declare_martial_law
+Cost: 2 days
+
+Effects:
+  - Grants Idea: "Political Chaos"
+    Description: "Thanks to the tireless efforts of the Patriotic Citizen Army, Las Pegasus has been saved from Communism. Despite this, however, the situation is still far from stable, and much work remains to be done."
+  - triggers: lsp.40
+
+--------------------------------------------------------------------------------
+EVENT: lsp.40
+--------------------------------------------------------------------------------
+Title: "The New Order"
+Description (variant 1): "At 10:07 AM this morning, General Pine Chest of the Patriotic Citizen Army appeared on official radio stations, after intimations that he had an "important message" to deliver to the people. Anxious Las Pegasusites crowded around their radios - or, as was more common, around the radio of the one pony in the neighborhood who'd managed to protect their home from looters.
+
+ "My fellow Citizens" he began, "today begins a glorious new era for our great city. The treasonous supporters of Stalliongrad and their stooges, the Royalists, have endeavoured to plunge Las Pegasus into chaos. Well, I have put a stop to that. This morning, my loyal forces took possession of the primary headquarters of the Communists and that of the Royalists. Most of their leaders have been arrested, and these traitors will face justice this very day, before the sun has set. Their movements are scattered and powerless. The city is safe, but one problem still remains." 
+
+Ponies strain their ears, desperate not to miss any crucial information. 
+
+"Mayor Rokenhar has proven himself unable to govern this city, and incapable of protecting it from the forces of Celesto-Marksism. Because of this, he has volunteered to step down, effective immediately. Normally, this would call for an election, but these are not normal times. Democracy in a time such as this would be akin to national suicide. A new Mayor must be appointed, and after much deliberation, the dignitaries of this great city have chosen...""
+Description (variant 2): "A powerful business magnate from the South States, Rockfeller made his fortune from oil money as a young stallion, and established a wide network of patronage and clients throughout the whole south. His company, General Petroleum, is the primary supplier of crude oil and oil-based products to Las Pegasus, and his vast wealth has bought him massive influence in the workings of the city. Now that Pine Chest has been "persuaded" to appoint him as the new Mayor, he looks forward to expanding his influence even further. Nopony will stand in the way of this self-made stallion!"
+Description (variant 3): "A reclusive and mysterious figure, Trotbert Horse never appears in public, preferring to make statements through mouthpieces and newspapers. Even when he does need to speak in person, he does so through a computer screen, refusing ever to show even the possibility of a hint of weakness. Chairpony and founder of the prestigious HorseCo. computer, machine tools, and radio company, as well as the owner of a chain of successful casinos, most would not have though of Horse as a capable leader. And yet, here he is, chosen to lead the city in its hour of darkness. Behind his screen, he grins slightly. Everything is proceeding exactly as planned."
+
+Option A: "Me!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = LSP_pine_chest_in_power
+
+Option B: "Rockfeller, the Southern Oil Baron!"
+  - set_country_flag = LSP_rockhoof_in_power
+
+Option C: "CEO of HorseCo, Trotbert Horse!"
+  - set_country_flag = LSP_house_in_power

@@ -1,0 +1,60 @@
+================================================================================
+DECISION: STW_sabotage_imperial_factories
+================================================================================
+Name: "Sabotage Imperial Factories"
+Description: "Strawberry is far behind the Empire with regards to industrial capacity, and it would be best to close that gap as much as possible before any potential hostilities. A team of saboteurs may be able to do this without drawing any suspicion on us."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - strawberry.27
+  - strawberry.46
+  - strawberry.28
+  - strawberry.26
+  - strawberry.45
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.27
+--------------------------------------------------------------------------------
+Title: "Successful Sabotage"
+Description: "A team of highly trained saboteurs slipped undetected into the Griffonian Empire last month. After weeks without contact, we have finally received word: the factory is critically damaged, but one of our infiltrators was caught. The team managed to rescue him before escaping, but it was too late; we've been found out. The papers across Griffenheim all call for the same thing: vengeance against the Strawberry Duchy."
+
+Option A: "Could be better."
+  - triggers: strawberry.46
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.46 [triggered by strawberry.27]
+--------------------------------------------------------------------------------
+Title: "Sabotage!"
+Description: "A deafening explosion woke many of the sleeping citizens of the Empire last night, sending out a shockwave that shattered windows for miles around. Our patrols did manage to apprehend one of the culprits as they fled the site, but his fellow saboteurs were able to break him free before we completed our interrogation. Even still, we had enough time to get an employer out of the saboteur: the attack was organized by the Strawberry Duchy! \n\nMiraculously, there were no deaths, but one of our factories has suffered heavy damage. Nonetheless, we cannot allow this trespass against our authority to go unpunished!"
+
+Option A: "Strawberry Duchy will pay for this!"
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.28
+--------------------------------------------------------------------------------
+Title: "Failed Sabotage"
+Description: "A team of highly trained saboteurs slipped undetected into the Griffonian Empire last month. After weeks without contact, the newspapers in Griffenheim have all begun circulating a story of foreign spies being caught attempting to destroy a factory. We have received no word from our team. We can only assume that they were all caught in the act, and it's only a matter of time before our involvement is discovered."
+
+Option A: "We knew the risks."
+  - add_political_power = -25
+  - add_manpower = -5
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.26
+--------------------------------------------------------------------------------
+Title: "Successful Sabotage"
+Description: "A team of highly trained saboteurs slipped undetected into the Griffonian Empire last month. After weeks without contact, we have finally received word: the mission was a resounding success! They were able to plant a trio of timed bombs in the sewers beneath the factory, stealing away in the dead of night hours before the blast. The papers in Griffenheim are all shouting for the perpetrators to be found and brought to justice; even if anygriff suspects us, there's no proof of our involvement."
+
+Option A: "Good work."
+  - triggers: strawberry.45
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.45 [triggered by strawberry.26]
+--------------------------------------------------------------------------------
+Title: "Sabotage!"
+Description: "A deafening explosion woke many of the sleeping citizens of the Empire last night, sending out a shockwave that shattered windows for miles around. Miraculously, there were no deaths, but one of our factories has suffered heavy damage. \n\nWhoever the saboteurs were, they've slipped away without a trace."
+
+Option A: "We must be more watchful!"
+

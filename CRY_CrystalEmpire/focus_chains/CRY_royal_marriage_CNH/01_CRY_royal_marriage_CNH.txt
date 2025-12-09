@@ -1,0 +1,102 @@
+================================================================================
+FOCUS: CRY_royal_marriage_CNH
+================================================================================
+Name: "Chrysalis Marriage"
+Description: ""[CHN.GetLeader] is truly a despicable creature. Devious, arrogant, vindictive, and completely untrustworthy. But above all, powerful. Yes, this is the mare for me.""
+
+Prerequisites: CRY_chgalliance
+Cost: 10 days
+
+Effects:
+  - triggers: crysom.37
+
+--------------------------------------------------------------------------------
+EVENT: crysom.37
+--------------------------------------------------------------------------------
+Title: "Marriage with [CHN.GetLeader]"
+Description: "Today King Sombra publicly announced that he wishes to marry [CHN.GetLeader] of the Changeling Queendom. This will of course significantly strengthen the relationship between [CRY.GetName] and [CHN.GetName]. However, we are yet to hear [CHN.GetLeader]' reply."
+
+Option A: "Good, I suppose."
+  - triggers: changelings.21
+  - triggers: news.46
+
+--------------------------------------------------------------------------------
+EVENT: changelings.21 [triggered by crysom.37]
+--------------------------------------------------------------------------------
+Title: "Lovely Shadows"
+Description: "Queen Chrysalis sighed as she sifted through the stack of papers requiring her attention. This was the part of monarchy she hated: paperwork. No matter what she did, no matter how she tried to escape it, it always found a way to torment her. Perhaps the grunts in her armies had it the best; she much rather would have been fighting in the trenches than scribbling her signature over and over again behind a desk.
+
+As she shifted a stack of papers, however, a simple envelope fell out. Quirking a brow, Chrysalis picked up the letter and deftly ripped it open with her magic. Inside was a hoofwritten note from King Sombra, and Chrysalis blinked in surprise as she read it over:
+
+"Fairest Queen of the Changeling Hives, I have long had my eye on you. As you surely know, the continuation of a monarchy requires the production of an heir, and only a king is fit to marry a queen of your stature. And you, Chrysalis, are finer than the finest of crystals. Let us bind our two nations together in more ways than one; let us bind them together just as we bind ourselves together as husband and wife. I eagerly await your response.
+Sombra"
+
+Chrysalis blinked, a fluster beginning to build in her cheeks. Her eyes darted between the letter, the wastebasket, and the pen sitting on her desk. What did she do? Did she toss his letter away and ignore it... or should she instead write a reply?"
+
+Option A: "I never thought I'd settle down and get married, but there's a first for everything."
+  - triggers: crysom.38
+
+Option B: "I'm going to pretend I never got this letter and hope that's the end of it."
+  - triggers: crysom.38
+  - triggers: news.47
+
+--------------------------------------------------------------------------------
+EVENT: crysom.38 [triggered by changelings.21]
+--------------------------------------------------------------------------------
+Title: "Chrysalis responds"
+Description (variant 1): "Today, a letter from [CHN.GetLeader] finally arrived at King Sombra's Palace. Less than an hour after it arrived, he publicly informed his subjects of the "great news". [CHN.GetLeader] accepted his offer and will become his spouse. Organisation for the wedding has already begun, and it will take place in several weeks."
+Description (variant 2): "Today, a letter from [CHN.GetLeader] finally arrived at King Sombra's Palace. Several hours after it arrived, a generic government spokesmare informed the public of the "disappointing turn of events". [CHN.GetLeader] has rejected Sombra's offer of marriage. Will King Sombra be lonely after all?"
+
+Option A: "Great news indeed!"
+  - add_political_power = 50
+  - set_country_flag = sombra_is_married
+  - triggers: news.44
+
+Option B: "She would have been a bad influence on him, anyway."
+  - add_political_power = -150
+  - triggers: news.47
+
+--------------------------------------------------------------------------------
+EVENT: news.44 [triggered by crysom.38]
+--------------------------------------------------------------------------------
+Title: "The Flight of Rudolf Hess"
+Description (variant 1): [news.44.d_eqs_exists - not found]
+Description (variant 2): [news.44.d_eqs_not_exists - not found]
+
+Option A: "Interesting."
+
+Option B: "Wahnsinn!"
+
+Option C: "Off to the Tower of London with him!"
+
+Option D: [news.44.e]
+
+--------------------------------------------------------------------------------
+EVENT: news.47 [triggered by news.44]
+--------------------------------------------------------------------------------
+Title: [news.47.t - not found]
+Description (variant 1): [news.47.d_eqs_exists - not found]
+Description (variant 2): [news.47.d_eqs_not_exists - not found]
+
+Option A: [news.47.a]
+
+Option B: "That madman..."
+
+Option C: "What did he hope to accomplish?"
+
+Option D: [news.47.e]
+
+--------------------------------------------------------------------------------
+EVENT: news.46 [triggered by news.47]
+--------------------------------------------------------------------------------
+Title: [news.46.t - not found]
+Description (variant 1): [news.46.d_eqs_exists - not found]
+Description (variant 2): [news.46.d_eqs_not_exists - not found]
+
+Option A: [news.46.a]
+
+Option B: [news.46.b]
+
+Option C: [news.46.c]
+
+Option D: [news.46.e]

@@ -1,0 +1,52 @@
+================================================================================
+DECISION: RCT_NIM_trade
+================================================================================
+Name: "The Hoplite's Spear"
+Description: "Though haughty, the Pegasi of Nimbusia are without doubt the paramount warriors of the Riverlands. Nopony knows weapons like they know weapons. If we put our heads together, we're sure to find some way to improve our arms to even deadlier heights."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - rivercity.34
+  - rivercity.39
+  - rivercity.38
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.34
+--------------------------------------------------------------------------------
+Title: "Military Research With [From.GetName]?"
+Description: "[From.GetName] has approached us with a proposal of technological cooperation, focussing on weaponry development that would make use of our famed expertise in the art of combat."
+
+Option A: "We should build on our strengths."
+  - triggers: rivercity.39
+
+Option B: "We're already experts, why share?"
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."
+

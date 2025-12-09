@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: FAT_restoreorder
+================================================================================
+Name: "Order In The Party, Order In The Republic"
+Description: "The political turmoil following the impeachment of Kemerskai has left our nation and especially our party in chaos. We must remedy this and restore order in the North, where banditry and warlordism have only risen since the creation of a socialist government. We must also decide the fate of the traitorous NRP-Right."
+
+Prerequisites: FAT_twomarshalsonerepublic
+Cost: 8 days
+
+Effects:
+  - triggers: griffonRepublic.201
+  - triggers: griffonRepublic.20
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.201
+--------------------------------------------------------------------------------
+Title: "The Fate of the Right-Wing NRP"
+Description: "After our vote of no confidence against Kemerskai's government and continued action from generals loyal to the Right-Wing NRP, the issue has arisen on what to do about the remaining members of the right-wing, authoritarian wing of the party, which generally supports pragmatic policies and is keen on staying in Cloudbury and not risking themselves abroad in hostile unification wars. Led by Heinrich Kingfeather, who supported Kemerskai's suspension of the constitution and despotic government.
+
+ If not purged from our government, the party could pose a threat to our new democratic socialist government. However, it would be useful to ally with them to secure the NRP as the sole political party in the nation and to unify our people in these troubled times."
+
+Option A: "Purge these traitors from our party!"
+  - add_political_power = 50
+  - add_stability = -0.05
+  - add_war_support = 0.075
+
+Option B: "We must obey the democratic process."
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.20
+--------------------------------------------------------------------------------
+Title: "The Bandit Problem"
+Description: "Ever since the establishment of [Root.GetNameDef], bandits, marauders, and other criminals were a true problem for everyone not living in the middle of a big city, many years had passed since, but they had stayed a strong thorn against our government. But that has recently changed, as we now put more of our attention on bringing them down, and we can at least guarantee that major roads and communication paths are safe from them. Yet we cannot stop now, there are still smaller and bigger villages and cities being terrorised by them, and many of smaller roads are still infested with that pest."
+
+Option A: "Intensify our efforts - every road, and every city in the Republic must be safe."
+  - Grants Idea: "Banditry"
+    Description: "We have begun pacifying the countryside and bringing our land back to the ways of law and order, without which there can be no justice. We have a long way to go, but we shall persevere and carry on the torch of Republicanism."
+  - triggers: griffonRepublic.21
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.21 [triggered by griffonRepublic.20]
+--------------------------------------------------------------------------------
+Title: "Banditry Dealt With"
+Description: "Today marks the first day when no city in our Republic, nor a road, is taken over by bandits. Our campaign to eradicate them was hard and bloody, but it has paid off in the end, and most of our citizens can now sleep soundly, as we made sure that remnants of once great gangs, bands, and groups had been driven into hiding. But we cannot make a mistake here, even though they hide in forests, and in less scrupulous parts of our cities, they could still return to their old ways if we won't push them even harder."
+
+Option A: "Make sure that army scouts every single forest or hiding hole in the countryside."
+  - Grants Idea: "Banditry"
+    Description: "The worst seems to be over now that we have curtailed the worst cases of lawlessness. Griffons can now safely walk the streets in the evening and know that crimes will not go unpunished. Some holdouts of banditry still remain however, but they shall not threaten the Republic for much longer."
+  - triggers: griffonRepublic.22
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.22 [triggered by griffonRepublic.21]
+--------------------------------------------------------------------------------
+Title: "Criminals Purged"
+Description: "We just got report in, our armed forces have managed to find and swiftly deliver justice to the last band of 'Priesthood' gang. It's quite an interesting end to our campaign, seeing how 'Priesthood' was the first criminal organisation in the Republic. With their end, an age in the history of our country ends. Where once was lawlessness, now there is order, where once every well meaning griff was afraid to go out at night, now you can meet all kinds of merry griffons celebrating whatever occasion, or just having fun together, where once most of the roads had to be travelled together with armed escort, now you can see lone mothers with children going on about their day, more than sure about their safety."
+
+Option A: "This will make the lives of every one of our citizens better."
+  - remove_ideas = FAT_Chaos_idea2

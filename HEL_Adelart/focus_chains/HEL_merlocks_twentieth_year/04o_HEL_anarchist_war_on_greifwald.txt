@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: HEL_anarchist_war_on_greifwald
+================================================================================
+Name: "A Revenge Five Hundred Years in the Making"
+Description: "In a curious twist of irony, it is the sheriffs we have to thank for their merciless commitment to antiquated styles of government. It is they we point to when outsiders ask why things are the way they are and it is they who created the conditions necessary for our ideas to take root. The many sheriffs of yore are now long gone, yet their masters remain; for now at least."
+
+Prerequisites: HEL_the_remaining_sheriff_supporters AND HEL_recruit_the_berniers
+Cost: 2 days
+
+Effects:
+  - create_wargoal
+  - triggers: adelart.681
+
+--------------------------------------------------------------------------------
+EVENT: adelart.681
+--------------------------------------------------------------------------------
+Title: "An Offer from Adelart"
+Description: "Our insurrectionary army has received an offer from our anarchist brothers in Adelart. They offer full military and political unification with our movement, and have promised to keep the Berniers in key military command positions within their revolutionary army.
+
+If we refuse the offer, they will no doubt condemn us as would-be despots under a military autocracy. Merlock Wood's desire to unify Greifwald under his own name is clear, but we may have no other choice than to place our anarchist movement under his own."
+
+Option A: "In fraternity, we are united!"
+  - triggers: adelart.691
+
+Option B: "Bernier needs no bandit overlord!"
+  - triggers: adelart.701
+
+--------------------------------------------------------------------------------
+EVENT: adelart.691 [triggered by adelart.681]
+--------------------------------------------------------------------------------
+Title: "Greifwald Accepts Unification"
+Description: "The Berniers have accepted our offer for unification! The conditions for their admittance into Adelart have been agreed, and Nestor Bernier has already arrived in Eagleton to rally his own troops behind the Adelartian banner."
+
+Option A: "To unity!"
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: adelart.701 [triggered by adelart.691]
+--------------------------------------------------------------------------------
+Title: "Greifwald Rejects Unification"
+Description: "The Berniers have rejected our offer for unification. Despite the generous terms for unification we have offered, Bernier has decided to safeguard his despotic military regime and its false principles of anarchy. Wood has already begun planning a military assault into the country to liberate its people from this traitor's fiefdom and place a true revolutionary at its head."
+
+Option A: "Death to reactionaries!"
+  - create_wargoal

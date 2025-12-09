@@ -1,0 +1,27 @@
+================================================================================
+DECISION: WNG_send_agents
+================================================================================
+Name: "Do Some Digging"
+Description: "It was the Empire who denied us the ability to find the culprit, halting any attempt to look into who could have committed the act. Well, if they don't want to let us find our information, then we will just have to take it using more... subversive measures."
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - wingbardy_investigation.6
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.6
+--------------------------------------------------------------------------------
+Title: "Midnight Discoveries"
+Description: "It was exactly midnight when the team of four griffons made their way into the Imperial Records Center. All of them were dressed in complete black, and they remained deathly silent as they made their way cross the abandoned halls. There were a few guards here and there, but they were all sleeping; after all, thirty year old records are not something considered by most to require the utmost security.\n\nThe intruders stopped at an intersection of passageways, leading left and right. A convenient sign was on the wall in front, labeling which direction led where. A few seconds passed, the only sounds being the faint ticking of a grandfather clock somewhere inside the building.\n\n"We should head to the weapon seizure records," the first masked griffon said, pointing to the left. "The King said he knows his father was stabbed, so we just need to look at whoever had a knife taken and given back during the event and we'll have our claws on the murderer."\n\nThe second griffon shook their head. "We should head left, but to the mail records. There has to be something sent that could give us a trail. The best, most solid evidence we can get is from a letter somegriff wrote."\n\n"We need to stick to the mission!" the third argued, hissing out in a low tone. "We were sent to get the Imperial files on King Gumberto, and that is what we should do! We need to head right!"\n\n"Well we only can bring back one set of files." All three griffons turned to their leader, Gavino Garritano. "Which one should we grab, sir?""
+
+Option A: ""The weapon records, we can catch the murderer by his knife.""
+  - set_country_flag = WNG_weapon_seizure_records_flag
+
+Option B: ""The mail offices, there has to be something of value in there.""
+  - set_country_flag = WNG_mail_records_flag
+
+Option C: ""Let's just grab the Imperial file and get out.""
+  - set_country_flag = WNG_history_records_flag
+

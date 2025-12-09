@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: LCT_demand_DEP
+================================================================================
+Name: "Demand Deponyan Loyalty"
+Description: "Deponya has always been close to Lake City. They may be backwards in their ways, but they are close friends and trading partners. With a little political pressure, we can secure them under our watchful eyes."
+
+Prerequisites: (LCT_long_live_the_prince OR LCT_regency_council)
+Cost: 10 days
+
+Effects:
+  - triggers: lakecity.10
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.10
+--------------------------------------------------------------------------------
+Title: "Lake City Demands We Swear Fealty to the Prince"
+Description: "At dawn, an envory from the court of Grand Prince Heavenly Snow approached King Grimhoof. They showed little acceptance of our customs and strutted up to his lordship with an air of pompous superiority.
+
+With them they brought a copy of a treaty signed nearly 150 years ago between the last monarch of Lake City and our King of the time. It was a marriage certificate which would see the unification of our two realms into a single kingdom. However, this had been aborted after revolution struck Lake City, casting away their monarch into exile.
+
+However, with the return of Lake City's rightful rulers, Heavenly Snow has asked us to honour this treaty, demanding that King Grimhoof bend his knee to Lake City's dominance."
+
+Option A: "We must bend our knees."
+  - triggers: lakecity.11
+
+Option B: "They shall not take our freedom!"
+  - triggers: lakecity.12
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.11 [triggered by lakecity.10]
+--------------------------------------------------------------------------------
+Title: "Deponya Folds"
+Description: "At dawn, an envoy entered the court of King Grimhoof on behalf of Grand Prince Heavenly Snow. These diplomats showed little restraint in their dialog and claimed to have only a single demand for the King. Their request was that King Grimhoof pledge allegiance to Grand Prince Heavenly Snow, as set out in a treaty signed nearly 150 years ago by their predecessors.
+
+The King, seeing his hopelessness in the face of Lake City's superior army, folded at the request and formally submitted, promising us troops, tribute, and loyalty in future endeavours."
+
+Option A: "Excellent!"
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.12 [triggered by lakecity.11]
+--------------------------------------------------------------------------------
+Title: "Deponya Banishes our Emissary"
+Description: "At dawn, an envoy entered the court of King Grimhoof on behalf of Grand Prince Heavenly Snow. These diplomats showed little restraint in their dialog, claiming to have only a single demand for the King. They demanded that King Grimhoof pledge allegiance to Grand Prince Heavenly Snow, as set out in a treaty signed 150 years ago by their ancestors.
+
+The King, displeased by the supposed arrogance of our diplomats, foolishly dismissed their claims and ejected them from his court. Our representatives and nation were then humiliated before the assembled diplomats and ministers.
+
+We must strike swiftly and remind Grimhoof of our dominance over his domain. Our armies will cross the Griffking, our tanks will smash his formations, and our planes will bloat out the sky."
+
+Option A: "Then we shall take what is ours."
+  - create_wargoal
+
+Option B: [lakecity.12.b]

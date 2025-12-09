@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LUS_befriend_prywhen
+================================================================================
+Name: "Befriend Prywhen"
+Description: "It looks like the communist griffons of Prywhen are here to stay. This is a workable situation for us. By reaching out our claw in friendship, we might not only gain a powerful friend, but also get them to stop some of their operations in our country."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - add_political_power = 50
+  - Grants Idea: "Communist Sentiments"
+    Description: "With most of Prywhen under the PLA, several communists elements in Lushi have come out of hiding and are growing in numbers, but with recent governmental reforms we have been able to counter their growing influence."
+  - triggers: lushi_prywhen.1
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.1
+--------------------------------------------------------------------------------
+Title: "[LUS.GetNameDefCap] offers friendship"
+Description: "[LUS.GetNameDefCap] wants to establish an embassy in our land. They cite sympathies for the suffering of the peasants of Prywhen and list reforms in their own country which would prevent the peasants in Lushi to suffer the same fate. Furthermore, they list common interests such as trade and defence as good reasons to cooperate. However, their country is ruled by a prince and nobles and we still have contact with supporters trying to rally communism in Lushi too. Do we accept this offer?"
+
+Option A: "Let's show our open mindedness."
+  - set_country_flag = prywhen_accepted_friendship
+  - triggers: lushi_prywhen.2
+
+Option B: "Your head would look good on the end of a stick!"
+  - set_country_flag = prywhen_not_accepted_friendship
+  - triggers: lushi_prywhen.2
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.2 [triggered by lushi_prywhen.1]
+--------------------------------------------------------------------------------
+Title: [lushi_prywhen.2.t - not found]
+Description (variant 1): "It seems these peasants are more reasonable than we give them credit for. They have accepted our offer and we established formal diplomatic contact with Prywhen. The old Kissau's might not like this, but it is better to bet on the winning side."
+Description (variant 2): "These peasants are as stupid as their ideology! They have refused our claw in friendship merely because of ideological reasons. Their response was an insult and almost enough of a reason for war in its own right. It seems we overestimated the pragmatism of the Prywhenian Liberation Army"
+
+Option A: "Great."
+
+Option B: "Prepare for a possible attack."

@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: BUF_proclaim_the_new_empire
+================================================================================
+Name: "Proclaim the New Empire"
+Description: "We have gathered a great army, and we stand poised to take back all the South. Strongheart pleads with us not to spill blood, and Thunderhooves is also hesitant about this plan. In light of their concerns, the Elder has reached a compromise He will send a message to [EQS.GetLeader], demanding our land back. Should they refuse, we will have no choice but to go to war."
+
+Prerequisites: BUF_warrior_path
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: bufstate.56
+  - triggers: bufstate.59
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.56
+--------------------------------------------------------------------------------
+Title: "We Demand Our Homeland"
+Description: "Ponies have pushed us out of our ancestral lands time and time again. It is time to take back the land they stole. [EQS.GetName] will yield back our homeland, or we will seize it by force!"
+
+Option A: "The buffalo will not lie down and surrender!"
+  - triggers: equestria.73
+
+--------------------------------------------------------------------------------
+EVENT: equestria.73 [triggered by bufstate.56]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] Demands Land"
+Description: "Long ago, the buffalo lived and roamed across a vast stretch of land. As ponies arrived and farmed and built, the buffalo were slowly pushed out. Under the leadership of [BUF.GetLeader], the buffalo have become determined to regain those ancestral lands. Now we face an ultimatum from [BUF.GetLeader]. Either we sign over all the land the buffalo once roamed upon, or they will go to war."
+
+Option A: "We can't spill blood over a border dispute."
+  - add_political_power = -50
+  - triggers: bufstate.57
+
+Option B: "If we agree to the insane terms of a local warlord, soon all of Equestria may be split apart!"
+  - triggers: bufstate.58
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.57 [triggered by equestria.73]
+--------------------------------------------------------------------------------
+Title: "Ponies Return Land"
+Description: "[EQS.GetName] has agreed to our demands. All the old buffalo lands are ours once more. The Elder is pleased at this turn of events, as not a single buffalo life was lost, and now the buffalo will be able to roam free throughout the entire South."
+
+Option A: "Peace through strength."
+  - add_political_power = 100
+  - add_war_support = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.58 [triggered by bufstate.57]
+--------------------------------------------------------------------------------
+Title: "Ponies Refuse to Return Land"
+Description: "[EQS.GetName] called the Elder's demands "absurd" and "ridiculous." We cannot let this stand. We did not want war, but [EQS.GetName] has forced our hoof."
+
+Option A: "Let us hope this war is not too costly."
+  - add_war_support = 0.1
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.59
+--------------------------------------------------------------------------------
+Title: "We Demand Our Homeland"
+Description: "Ponies have pushed us out of our ancestral lands time and time again. It is time to take back the land they stole. [NLR.GetName] will yield back our homeland, or we will seize it by force!"
+
+Option A: "The buffalo will not lie down and surrender!"
+  - triggers: lunas.57
+
+--------------------------------------------------------------------------------
+EVENT: lunas.57 [triggered by bufstate.59]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] Demands Land"
+Description: "The Buffalo of southwestern Equestria once controlled large swathes of the region, and it seems their current leader, [BUF.GetLeader], has gotten the idea to attempt to reclaim these lands and put them back under buffalo rule. Amusingly, an ultimatum has been sent to Nightmare Moon herself from [BUF.GetLeader], where the buffalo ask to be given back the lands they view as "theirs" by right, lest they will be forced to declare war on us."
+
+Option A: "They have spirit! Let them have the wasteland they ask for."
+  - add_political_power = -100
+  - triggers: bufstate.60
+
+Option B: "Pfffft... Bahahahahahahaha!"
+  - triggers: bufstate.61
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.60 [triggered by lunas.57]
+--------------------------------------------------------------------------------
+Title: "Ponies Return Land"
+Description: "[NLR.GetName] has agreed to our demands. All the old buffalo lands are ours once more. The Elder is pleased at this turn of events, as not a single buffalo life was lost, and now the buffalo will be able to roam free throughout all our lands."
+
+Option A: "Peace through strength."
+  - add_political_power = 100
+  - add_war_support = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.61 [triggered by bufstate.60]
+--------------------------------------------------------------------------------
+Title: "Ponies Refuse to Return Land"
+Description: "[NLR.GetName] laughed at the Elder's demands. We cannot ignore such a grievous insult. We did not want war, but [NLR.GetName] has forced our hoof."
+
+Option A: "Let us hope this war is not too costly."
+  - add_war_support = 0.1
+  - create_wargoal

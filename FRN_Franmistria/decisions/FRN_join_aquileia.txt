@@ -1,0 +1,289 @@
+================================================================================
+DECISION: FRN_join_aquileia
+================================================================================
+Name: "Make Amends With Aquileia"
+Description: "Now that we are no longer in the Karthinian Pact, we are in dire need of allies. Aquileia could be one such ally, but they will likely demand something in return, especially considering our past relations which have been anything but friendly."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - generic.2
+  - generic.3
+  - news.289
+  - generic.4
+  - francistria.28
+  - francistria.29
+  - francistria.30
+  - francistria.31
+  - generic.5
+  - generic.6
+  - generic.7
+
+--------------------------------------------------------------------------------
+EVENT: generic.2
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] seeks to join the [Root.GetFactionName]"
+Description (variant 1): "In the face of increasing threats to liberty and democratic values, the [alliance_applicant.GetAdjective] look to us as the defenders of freedom. They now wish to be admitted into our alliance, both to enjoy our protection and to stand with us against the forces that would threaten democracy."
+Description (variant 2): "Our plight to overturn the current world order has not escaped the notice of like-minded nations. The [alliance_applicant.GetAdjective] recognize that their best chance to carve out a prosperous future for themselves is to align with us in the coming conflict, and they have therefore offered to formally join us against our enemies."
+Description (variant 3): "[alliance_applicant.GetNameDefCap] has recognized that she must band together with fellow socialist republics to strengthen the place of Communism in the world. Accepting our leading role in the international plight of the worker, the [alliance_applicant.GetAdjective] now request to formally enter into an alliance with us."
+Description (variant 4): "As the current upheavals in international politics continue to reverberate through the world, the [alliance_applicant.GetAdjective] have deemed us to be their greatest chance of surviving these tumultuous times. They therefore request to be admitted into our alliance, so that we may weather the coming storm together."
+
+Option A: "All who stand for liberty and democracy may stand with us."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option B: "The world belongs to all who are strong!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option C: "If we stand together, the revolution cannot but prevail."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option D: "And weather it, we shall!"
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: generic.3
+  - triggers: news.289
+
+Option E: "We are better off without them."
+  - triggers: generic.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: generic.3 [triggered by generic.2]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] welcomes us to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "The next day, Sköldsvärd returns to the conference room to meet a smiling but bleary-eyed President. "Congratulations," he says, extending a claw. "For better or worse, I am here to offer our decision."\n\nThe baffled monarch looks down at it. "What do you mean, my good griffon?" she asks.\n\n"While you were sleeping, Highness, my cabinet spent the whole night in debate. I will be honest with you and say that Vedina is not a partner that we looked for, but perhaps it is one that we needed. The finer points of our cooperation need to be ironed out, but the Entente and the Republic welcomes you into our fold."\n\nAn elated Sköldsvärd takes his claw and shakes it happily, startling the more formal among her retinue. She may be royal, but she is after everything still a griffon, and a young one at that. All of her hard work, her worries, and the future of her nature hanging over her, and for the first time in ages she feels like she can breathe."
+Description (variant 3): "[FAT.GetLeader] and Sköldsvärd converse long into the night, and even more the next day. He is a pragmatic griffon, and she finds him charming in a gruff sort of way. He's a veteran of both war and political disaster, and while he has sympathy for her harmonist outlook, he refuses to be tied down to it.\n\nEventually, they reach an accord. Vedina and the republicans will stand together against the Empire. It's high time that these warmongering conquerors meet their end!"
+Description (variant 4): "Vedina has always prized itself on honour. We have talked chivalry and courage into the ground, and take great pride in our traditions. But wisdom is also a virtue, and part of being a good knight is making the most of your strengths for a good cause. Few love the Empire, but they can see the wisdom in picking the devil you know. It might not be the bravest, but it is probably the safest course of action to hitch our star to the rising star of the Regent. Especially now that we have assurances that the Imperials will keep their claws off our culture and our society, perhaps we can help push them towards a better and more honorable course. Who knows? At best Vedina can help stabilize the continent. At worse, we'll be safe from our neighbors and a rapidly changing world. Long live the Empire! For better or worse."
+
+Option A: "Together we shall defend democracy."
+
+Option B: "None can stand against us!"
+
+Option C: "The workers' plight could not ask for finer champions!"
+
+Option D: "We shall set our differences aside, for now."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: news.289 [triggered by news.289]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] joins the [alliance_inviter.GetFactionName]"
+Description: "[This.GetNewspaperHeader]\nEarlier today, [alliance_inviter.GetNameDef] and [alliance_applicant.GetNameDef] issued a joint statement that the latter has now been formally granted member status of the [alliance_inviter.GetFactionName]. Whether this partnership will be used for offensive or defensive purposes remains to be seen, but undoubtedly extensive joint military planning is already under way."
+
+Option A: "We are stronger together."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option B: "They seek strength in numbers."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option C: "It will not avail them!"
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option D: "The war escalates..."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+Option E: "Our alliance grows stronger."
+  - clr_country_flag = alliance_inviter
+  - clr_country_flag = alliance_applicant
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: generic.4 [triggered by francistria.28]
+--------------------------------------------------------------------------------
+Title: "[alliance_inviter.GetNameDefCap] denies request to join the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_inviter.GetNameDefCap] has decided to accept our request to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "President [JER.GetLeader] had been distant for her whole visit, but today he just seemed grim. Sköldsvärd sat down as she had several times, and noticed that he did not speak at all right away.\n\n"I have unfortunate news," he said suddenly, startling her. "Your Highness, I confess that I had hoped that the Republic could aid you. I am sworn enemy of royalty, but griffon to griffon, I like you. But the Republic cannot afford to tie itself to a backwards nation, especially one under a royal yoke. The Empire's threat is too great, and the world is too dangerous for such sentimentality. I am sorry. The cabinet and the people's assemblies have spoken, and with a heavy heart, I must ask you to and your retinue to leave." He rose stiffly, and bowed before leaving a stunned royal behind him."
+Description (variant 3): "[FAT.GetLeader] is a hard griffon. He's seen too many dewy-eyed idealists die, and had to order the deaths of at least some of them. His life has become a quest to restore the republic, and he will stop at nothing. He is cordial to Vedina's lady, but as talks go on he seems more and more unimpressed with our military capability. Our lack of modern technology, our reliance on knights, and the state of our economy at last prompt him to quip that we've asked him to tie himself to a country with all of the problems he has, but worse.\n\nEventually, Sköldsvärd must concede defeat. The Republic is too embittered, too fragile, too desperate, and too stubborn to see the error of their ways. [FAT.GetLeader] and his government cannot be reasoned with. We can only hope that they aren't destroyed by the Empire."
+Description (variant 4): "There are moments that leave entire countries temporarily paralyzed, and this is one of them. Nobles in Turhamn sit in stunned silence, struggling to understand how everything could have fallen apart. The merchants have closed their shops. The peasants, even, have begun to worry about what the future holds.\n\nThe Imperial response to our petition is an open letter posted through Vedina which advises our benighted land to "look to your own defenses" and wishes us luck, but also officially cuts all ties between us. Not only will they spare no resources to preserve their protectorate, but in fact if they win out from the host of dangers assailing them then we may one day have an imperial army at our door. Times are bleak, and if even the Empire won't take us back, can we find friends elsewhere?"
+
+Option A: "They call themselves defenders of liberty?"
+
+Option B: "Then we will crush them, too!"
+
+Option C: "Their revolution is corrupt!"
+
+Option D: "Our differences were too great."
+
+--------------------------------------------------------------------------------
+EVENT: francistria.28
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Wishes To Join [Root.GetFactionName]"
+Description: "Recently [From.GetName] has left the Karthinian Pact, leaving them stranded and without allies. Now they have contacted our envoys and expressed their desire to form an alliance with us. Of course, they acknowledged that in the past our relations have not been... ideal, but ask us to put the past behind us. The griffon who seized Tarrin from us during the revolution was Francis VIII, and he is long dead. [From.GetLeader] is nothing like him, they say.\n\nWhile another ally could prove to be useful in these dire times, it could end up dragging us into conflicts we should not be participating in. Besides, can the [From.GetAdjective]s truly be trusted? At the very least, we should demand them to cede Tarrin back to us as a sign of goodwill."
+
+Option A: "We accept only if they return Tarrin to us."
+  - triggers: francistria.29
+
+Option B: "Let us formally invite them, then!"
+  - add_political_power = -50
+  - triggers: generic.5
+
+Option C: "We have no interest in this."
+  - triggers: generic.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.29 [triggered by francistria.28]
+--------------------------------------------------------------------------------
+Title: "Aquileia Demands Tarrin"
+Description: "[JER.GetLeader] has received our message about a potential alliance and has responded. They say that if we wish to ally them, we must cede Tarrin back to them first. Only then can they truly trust us and consider us a potential friend. Accepting this demand would anger the LPF, there is no doubt, and would mean all investments in the region have gone to waste, but it might be necessary if we wish to find a powerful ally to protect us."
+
+Option A: "A heavy price to pay, but worth it."
+  - add_political_power = -50
+  - Grants Idea: "§WPatriotic League:§! §gSuspicious§!"
+    Description: "Lega Patriottica di Fransistria, usually simply known as the LPF, is a far-right nationalist party comprised primarily of veterans of the Falcor War. The league is divided into [FRN.GetAdjective] nationalists and Wingbardian nationalists, with the latter wanting the country to unite with its "homeland". Despite these differences, members of the league cooperate well. They respect the rule of the Count, but advocate for policies that are in line with their ideology and might intervene if they grow displeased with his rule.\n\nAt the present, LPF has grown suspicious of the Count and his decisions, disagreeing with some of them. However, for the most part they are content with the situation in the country."
+  - Grants Idea: "§WPatriotic League:§! §RFurious§!"
+    Description: "Lega Patriottica di Fransistria, usually simply known as the LPF, is a far-right nationalist party comprised primarily of veterans of the Falcor War. The league is divided into [FRN.GetAdjective] nationalists and Wingbardian nationalists, with the latter wanting the country to unite with its "homeland". Despite these differences, members of the league cooperate well. They respect the rule of the Count, but advocate for policies that are in line with their ideology and might intervene if they grow displeased with his rule.\n\nAt the present, LPF has had enough. Its members in the military are disobeying orders and are openly preparing to overthrow the government. LPF is too strong and influential to be stopped by our police force or loyalist soldiers. If we do not swiftly do something to please them, we are in trouble."
+  - triggers: francistria.30
+
+Option B: "Nevermind then. [Root.GetNameDef] stands alone."
+  - add_political_power = 10
+  - triggers: francistria.31
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.30 [triggered by francistria.29]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Returns Tarrin"
+Description: "[From.GetLeader] has wisely decided to cede Tarrin back to us. The [From.GetAdjective] garrison is already vacating the region and locals are celebrating. With this act, the [From.GetAdjective]s have proven that they indeed can be trusted. Preparations are therefore now being made to form an alliance between our two nations."
+
+Option A: "Perhaps they're not so bad after all."
+  - set_country_flag = alliance_inviter
+  - set_country_flag = alliance_applicant
+  - triggers: news.289
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.31 [triggered by francistria.29]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Cede Tarrin"
+Description: "After hearing our demand, [From.GetLeader] seems to have changed his mind about allying us. Tarrin remains in their claws and therefore they have proven that they indeed are not worth our trust. We will have to take Tarrin from them by force, if we want it back. Without any allies, they are unlikely to provide any meaningful resistance."
+
+Option A: "They're just as bad as we thought."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: generic.5 [triggered by francistria.28]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] invites [Root.GetNameDef] to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "With a suspicious eye on recent developments in world politics, [alliance_inviter.GetNameDef] extends us their hand of friendship, offering us their protection and urging us to stand with them in defence of the principles of liberty and democracy. As a member of the [alliance_inviter.GetFactionName], our people's freedom may well be safeguarded."
+Description (variant 2): "Recognizing that sometimes even the strong need allies, the [alliance_inviter.GetAdjective] have invited us to join the [alliance_inviter.GetFactionName]. If we choose to accept, this may well provide ample opportunity for us to find our place in the sun."
+Description (variant 3): "Our ideological allies in [alliance_inviter.GetNameDef] have made note of our valuable contributions to the workers' cause, and this morning we received an invitation us to join the [alliance_inviter.GetFactionName]. Standing together with other socialist republics, we could spread the revolution with renewed strength."
+Description (variant 4): "It appears the [alliance_inviter.GetAdjective] consider us to be of strategic interest to them, and that they deem it more profitable that we work together than that we should let ourselves be divided by our ideological differences. This morning, the [alliance_inviter.GetAdjective] Ambassador delivered an invitation for us to become a member state of the [alliance_inviter.GetFactionName]."
+
+Option A: "We will make our stand with them."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option B: "We only need a few thousand dead..."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option C: "We will fight alongside our comrades!"
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option D: "It is the profitable choice."
+  - set_country_flag = was_in_STG_faction
+  - set_country_flag = alliance_applicant
+  - set_country_flag = alliance_inviter
+  - triggers: generic.6
+  - triggers: news.289
+
+Option E: "We are better off without them."
+  - triggers: generic.7
+
+Option F: "We already have the allies we need."
+  - triggers: generic.7
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: generic.6 [triggered by generic.5]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] accepts invitation to the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_applicant.GetNameDefCap] has decided to accept our offer to join the [alliance_inviter.GetFactionName]. Henceforth we shall stand or fall together."
+Description (variant 2): "Good news from Equus! Word comes from our mission to Weter that the colonists have heard the cry of their cousins in Griffonia, and have decided to side with us. What exactly that looks like is yet to be determined, but unless talking out the specifics completely breaks down, we have a sure friend in Nova Griffonia. In such troubled times, any friend is a good friend."
+
+Option A: "Together we shall defend democracy."
+
+Option B: "None can stand against us!"
+
+Option C: "The workers' plight could not ask for finer champions!"
+
+Option D: "We shall set our differences aside, for now."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: generic.7 [triggered by generic.5]
+--------------------------------------------------------------------------------
+Title: "[alliance_applicant.GetNameDefCap] rejects offer to join the [alliance_inviter.GetFactionName]"
+Description (variant 1): "[alliance_applicant.GetNameDefCap] has decided to reject our offer to join the [alliance_inviter.GetFactionName]. We will have to make do without their help."
+Description (variant 2): "Our dignitaries have come home with hats in claws and ill news. Nova Griffonia simply does not have what we seek. Not only that, but those rubes turned our party away after only a few days! Apparently they have "bigger problems" on Equus, which is frankly ridiculous. Changelings or yaks or whatever else, are they not griffons? Nova Griffonia was a mistake, really, creating griffons with no idea about real griffon problems and concerns! By the gods, they're hardly even griffons anymore!"
+
+Option A: "Our help is not wanted."
+
+Option B: "Then we will crush them, too!"
+
+Option C: "Their revolution is corrupt!"
+
+Option D: "Our differences were too great."
+

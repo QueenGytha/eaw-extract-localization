@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: FEA_stappenbeld_communists
+================================================================================
+Name: "Stappenbeld's Feathisian Stallionism"
+Description: "Stappenbeld's Clique promotes an ideal of Communism similar to that of Stalliongrad. Stappenbeld himself is a journalist who saw communism develop firstclaw in Stalliongrad and has been a passionate advocate for the pony state ever since. He promises security, prosperity and the power of the workers."
+
+Prerequisites: FEA_party_convention
+Cost: 4 days
+
+Effects:
+  - triggers: feat.47
+
+--------------------------------------------------------------------------------
+EVENT: feat.47
+--------------------------------------------------------------------------------
+Title: "The General Secretary"
+Description: "After being voted into power by the PvdA convention, Bernhardt Stappenbeld became the General Secretary of the PvdA. He moved swiftly to appoint supporters to important positions and has ensured the loyalty of the socialist soldiers, unions and the party.
+
+To explain the new direction of the country, Stappenbeld has penned a lengthy article for 'Rood!' the communist newspaper he helped create himself. The general secretary plans to reorganise the capitalist system into a hybrid model that he calls 'instructions from the top, control from the bottom.' Industry will be centrally planned, but individual factories will be managed by workers themselves, with a similar system for agriculture.
+
+It would take Feathisians some time to get used to the centralised party hierarchy of Stappenbeld's Stallionism, but for now, the system seemed to promise greater wealth for the common griffon. To symbolise the change in regime, the PvdA has been renamed the Communist Party of Feathisia, or the CPvF. The country itself will now be called the United Communes of Feathisia, leaving behind the ducal past."
+
+Option A: "Long live the United Communes!"
+  - add_stability = 0.05
+  - set_country_flag = FEA_c_takeover_tag
+  - set_country_flag = have_regular_puppets
+  - triggers: feat_news.1
+
+--------------------------------------------------------------------------------
+EVENT: feat_news.1 [triggered by feat.47]
+--------------------------------------------------------------------------------
+Title: "The United Communes of Feathisia"
+Description: "[This.GetNewspaperHeader]It appears that in the aftermath of the Feathisian civil war, a griffon called Stappenbeld has been chosen as a leader by the PvdA party. He advocates strong centralisation policies and is a very straightforward communist. He has replaced Gerben Kogchel, the more moderate social-democratic ex-leader of the Labour Party. Time will tell if Stappenbeld's policies will truly herald in a classless society as he promises."
+
+Option A: "Interesting."
+
+Option B: "The Revolution spreads!"
+
+Option C: "They're still traitors!"

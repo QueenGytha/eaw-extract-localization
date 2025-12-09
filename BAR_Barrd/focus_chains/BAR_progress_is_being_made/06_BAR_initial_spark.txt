@@ -1,0 +1,394 @@
+================================================================================
+FOCUS: BAR_initial_spark
+================================================================================
+Name: "Initial Spark"
+Description: "At long last, construction of the reactor is nearly complete. In a short while the device's first tests will be ready to begin, a momentous occasion for all those who worked to bring this wondrous creation to life."
+
+Prerequisites: BAR_party_never_stops
+Cost: 3 days
+
+Effects:
+  - triggers: barrad_ai.2
+  - triggers: barrad_huj.1
+
+--------------------------------------------------------------------------------
+EVENT: barrad_ai.2
+--------------------------------------------------------------------------------
+Title: "10101010101010"
+Description: "101010101010101"
+
+Option A:
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.1
+--------------------------------------------------------------------------------
+Title: "Ignition"
+Description: "At long last, construction of the reactor is finally complete. It is a crowning achievement for its architects, proof that progress can only be made through sacrifice and vindication for the pursuit of knowledge at any cost. More power than ever previously imagined is now within reach, ready to be harnessed. Successfully controlling such power will require a massive amount of resources, otherwise the creators may be consumed by their creation.
+
+The Pentarchy has gathered to witness the ignition of the reactor and reap the rewards. As the critical moment approaches, a strange presence hangs in the air. There is a sense of unease, but also something else. It is as if something is watching..."
+
+Option A: "Viira reveals her intentions!"
+  - triggers: barrad_huj.2
+
+Option B: "Things go smoothly."
+  - triggers: barrad_huj.3
+
+Option C: "Viira approaches the reactor..."
+  - triggers: barrad_huj.4
+
+Option D: "Viira reveals her intentions!"
+  - triggers: barrad_huj.21
+
+Option E:
+  - triggers: barrad_ai.11
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.2 [triggered by barrad_huj.1]
+--------------------------------------------------------------------------------
+Title: "Oneirophobia"
+Description: "Viira laughs softly, a sound almost drowned out by the constant humming of the reactor. "Yes, we are close. Can you feel it?" she asks with a sad smile as the air becomes saturated with crackling energy. "Of course you can, but you do not understand. It is obvious that the potential before us is beyond your ability to comprehend," she addresses the rest of the Pentarchy. Her words are filled with pity.
+
+"You heard the voices, but you never took the time to understand them as I have," Viira says as she moves to block the path to the reactor. "You don't understand. You can't understand." Her face turns dark. "Which is why you can not be allowed to interfere. You would squander its power. Your blindness would jeopardise our future and prevent us from reaching our full potential!" The pity is gone now, only anger remains.
+
+"This must not be allowed to happen." Viira's eyes go wide. "You will not leave this place alive.""
+
+Option A: "Side with the Pentarchy."
+  - triggers: barrad_huj.5
+
+Option B: "Side with Viira."
+  - triggers: barrad_huj.8
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.5 [triggered by barrad_huj.2]
+--------------------------------------------------------------------------------
+Title: "Viira blocks the way"
+Description: "[Root.BAR_fight_viira_turn_summary] 
+
+Viira hp: [?v_hp]/[?v_hp_max]
+Leopold hp: [?l_hp]/[?l_hp_max]
+Asinti hp: [?a_hp]/[?a_hp_max]
+Silver hp: [?s_hp]/[?s_hp_max]
+Viira in: [?v_in]/20
+Leopold in: [?l_in]/10
+Asinti in: [?a_in]/10
+Silver in: [?s_in]/10"
+
+Option A: "Rest."
+  - triggers: barrad_huj.55
+
+Option B: "Asinti's turn."
+  - triggers: barrad_huj.51
+
+Option C: "Leopold's turn."
+  - triggers: barrad_huj.52
+
+Option D: "Silver Star's turn."
+  - triggers: barrad_huj.53
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.55 [triggered by barrad_huj.5]
+--------------------------------------------------------------------------------
+Title: "A Brief Respite"
+Description: "Do you wish to rest and gather your strength?"
+
+Option A: "Rest."
+
+Option B: "Back."
+  - triggers: barrad_huj.5
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.51 [triggered by barrad_huj.55]
+--------------------------------------------------------------------------------
+Title: "Asinti"
+Description: "What will Asinti do?"
+
+Option A: "Normal attack."
+
+Option B: "Party heal."
+
+Option C: "Dmg debuff (Viira)."
+
+Option D: "Back."
+  - triggers: barrad_huj.5
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.52 [triggered by barrad_huj.51]
+--------------------------------------------------------------------------------
+Title: "Leopold"
+Description: "What will Leopold do?"
+
+Option A: "Normal attack."
+
+Option B: "Critical attack."
+
+Option C: "Stun."
+
+Option D: "Back."
+  - triggers: barrad_huj.5
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.53 [triggered by barrad_huj.52]
+--------------------------------------------------------------------------------
+Title: "Silver Star"
+Description: "What will Silver Star do?"
+
+Option A: "Normal attack."
+
+Option B: "Lifesteal attack."
+
+Option C: "Heal party member."
+  - triggers: barrad_huj.531
+
+Option D: "Back."
+  - triggers: barrad_huj.5
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.531 [triggered by barrad_huj.53]
+--------------------------------------------------------------------------------
+Title: "Healing Spell"
+Description: "Select target."
+
+Option A: "Heal myself."
+
+Option B: "Heal Asinti."
+
+Option C: "Heal Leopold."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.8 [triggered by barrad_huj.531]
+--------------------------------------------------------------------------------
+Title: "The Pentarchy Stands In Your Way"
+Description: "[Root.BAR_fight_pentarchy_turn_summary] 
+
+Viira hp: [?v_hp]/[?v_hp_max]
+Leopold hp: [?l_hp]/[?l_hp_max]
+Asinti hp: [?a_hp]/[?a_hp_max]
+Silver hp: [?s_hp]/[?s_hp_max]
+Viira in: [?v_in]/20
+Leopold in: [?l_in]/10
+Asinti in: [?a_in]/10
+Silver in: [?s_in]/10"
+
+Option A: "You are stunned."
+  - triggers: barrad_huj.8112
+
+Option B: "Normal attack."
+  - triggers: barrad_huj.81
+
+Option C: "Strong attack."
+  - triggers: barrad_huj.82
+
+Option D: "Heal."
+  - triggers: barrad_huj.8113
+
+Option E: "Rest."
+  - triggers: barrad_huj.8111
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.8112 [triggered by barrad_huj.8]
+--------------------------------------------------------------------------------
+Title: "You Are Stunned!"
+Description: "Do you wish to rest and gather your strength?"
+
+Option A: "Rest."
+
+Option B: "Back."
+  - triggers: barrad_huj.8
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.81 [triggered by barrad_huj.8112]
+--------------------------------------------------------------------------------
+Title: "Normal attack."
+Description: "Select target."
+
+Option A: "Asinti."
+
+Option B: "Leopold."
+
+Option C: "Silver Star."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.82 [triggered by barrad_huj.81]
+--------------------------------------------------------------------------------
+Title: "Strong attack."
+Description: "Select target."
+
+Option A: "Asinti."
+
+Option B: "Leopold."
+
+Option C: "Silver Star."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.8113 [triggered by barrad_huj.82]
+--------------------------------------------------------------------------------
+Title: "Healing"
+Description: "Do you wish to cast a healing spell?"
+
+Option A: "Heal."
+
+Option B: "Back."
+  - triggers: barrad_huj.8
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.8111 [triggered by barrad_huj.8113]
+--------------------------------------------------------------------------------
+Title: "A Brief Respite"
+Description: "Do you wish to rest and gather your strength?"
+
+Option A: "Rest."
+
+Option B: "Back."
+  - triggers: barrad_huj.8
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.3 [triggered by barrad_huj.8111]
+--------------------------------------------------------------------------------
+Title: "Successful Test!"
+Description: "Ultimately, the reactor test went off without a hitch. But there was no time for celebration, as the strange presence in the air was only growing stronger. The Pentarchy remained at a loss trying to come up with an explanation for the phenomena. The strange whispers did not stop, they were only becoming louder. It was the call of Barrad, and its will was becoming harder to resist..."
+
+Option A: "Does anyone else hear voices?"
+  - triggers: barrad_huj.71
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.71 [triggered by barrad_huj.3]
+--------------------------------------------------------------------------------
+Title: "Chaos Prayer"
+Description: "The fact could no longer be denied: there was an intelligence watching, trying to communicate. This was the entity behind all the mysteries, this was the entity that drove ponies to madness, all the while shrouding itself in secrecy. Its will had guided the course of events in Barrad for who knew how long? Now, it called for the Pentarchy to approach it. Come closer, and be rewarded."
+
+Option A: "We must go deeper..."
+  - triggers: barrad_huj.72
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.72 [triggered by barrad_huj.71]
+--------------------------------------------------------------------------------
+Title: "Soul Hysteria"
+Description: "As the entity grew closer and closer, the whispers were becoming screams. Unbearable pain assaulted the head of any creature that ventured too close. And so the Pentarchy was forced to improvise and construct a device to shield the mind enough to permit an approach. With the aid of this device, it just might be possible to be near the entity without being overwhelmed. The theory was sound, but would it work?"
+
+Option A: "Death is all that awaits."
+  - triggers: barrad_huj.73
+
+Option B: "It works!"
+  - triggers: barrad_huj.74
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.73 [triggered by barrad_huj.72]
+--------------------------------------------------------------------------------
+Title: "The Pentarchy Falls"
+Description: "So ends the Pentarchy. Unable to withstand contact with the entity beneath Barrad, all members now lie dead except for Count Ambrosius. Their mysterious plans will forever remain unenacted, leaving Barrad's lonely Count to stew in his madness. Clearly, it is time for Ambrosius to take a more active role in matters."
+
+Option A: "The Count rises."
+  - triggers: barrad_end.1
+
+--------------------------------------------------------------------------------
+EVENT: barrad_end.1 [triggered by barrad_huj.73]
+--------------------------------------------------------------------------------
+Title: "End of an Era"
+Description: "So ends the Pentarchy. After much sorrow and hardship, all members now lie dead except for Count Ambrosius. Their mysterious plans will forever remain unenacted, leaving Barrad's lonely Count to stew in his madness. This unexpected turn of events is sure to signal the beginning of a new era for Barrad, although it is unlikely to be a happy one."
+
+Option A: "Weak fools..."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.74 [triggered by barrad_end.1]
+--------------------------------------------------------------------------------
+Title: "One Future"
+Description: "Now that the device had proven its effectiveness, there was nothing stopping the Pentarchy from seizing the moment and harnessing the reactor's power. But it was not the Pentarchy any longer. The Pentarchy had died long ago, it was just a matter of admitting it. There was only room for one will in Barrad, one ruler to command and dominate. It was time for that one to take sole command, and fulfill their destiny. In the end, the one to do so was..."
+
+Option A: "...Asinti."
+
+Option B: "...Leopold."
+
+Option C: "...Silver Star."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.4 [triggered by barrad_huj.74]
+--------------------------------------------------------------------------------
+Title: "Ascension"
+Description: "Viira stands alone as the reactor roars to life, filling the air with crackling energy, but she knows she is not truly alone. The voices call to her. They beckon her to approach the reactor and bask in its magnificence. Become one. She can feel the enormity of the moment, but she feels no doubt. It is her destiny. She will become more than a deer. She will wield more power than any creature has ever dreamed of before. Just a little closer..."
+
+Option A: "Viira ascends!"
+  - triggers: barrad_viira.1
+
+Option B: "Viira does not survive contact!"
+  - remove_ideas = BAR_relations_leopold_viira_negative
+  - remove_ideas = BAR_relations_leopold_viira_positive
+  - remove_ideas = BAR_relations_silver_viira_negative
+  - remove_ideas = BAR_relations_silver_viira_positive
+  - remove_ideas = BAR_relations_asinti_viira_negative
+  - remove_ideas = BAR_relations_asinti_viira_positive
+  - clr_country_flag = barrad_viira_alive
+  - Grants Idea: "The Pentarchy"
+
+--------------------------------------------------------------------------------
+EVENT: barrad_viira.1 [triggered by barrad_huj.4]
+--------------------------------------------------------------------------------
+Title: "Voices"
+Description: "Well done... dealing with those fools, Viira. They were unworthy, unlike you... they would not listen... Viira, I can't...quite see...so far away. Come closer to the reactor. Yes...
+
+You have surpassed all my servants. You saw when others were blind. You have brought about the means of my ascension. And so I shall make you my chosen. Witness my power. Show it to the world. Become my herald and bask in my glory."
+
+Option A: "Yes, I will do as you command!"
+  - triggers: barrad_viira.11
+
+Option B: "No. I know what you are, and I will not be your puppet."
+  - triggers: barrad_viira.12
+
+--------------------------------------------------------------------------------
+EVENT: barrad_viira.11 [triggered by barrad_viira.1]
+--------------------------------------------------------------------------------
+Title: "Chosen One"
+Description: "In a chamber deep beneath the ground, Viira stood in the presence of the divine. Ever since the activation of the reactor, creatures far and wide had been witnessing bizarre and inexplicable events, and wondered what force could possibly be capable of such feats. But Viira knew, and she was in awe.
+
+"I have seen the truth." Viira bowed to her master. "I have witnessed your power, and I will be your herald," her body tingled from the unfathomable energy in the air. "Across this land, all shall know your glory!" As Viira said the words, she became overwhelmed with joy. It was the joy of knowing that after a lifetime of searching, she had finally found her destiny."
+
+Option A: "There is still much to be done..."
+
+--------------------------------------------------------------------------------
+EVENT: barrad_viira.12 [triggered by barrad_viira.11]
+--------------------------------------------------------------------------------
+Title: "Transcendence"
+Description: ""Enough with the act! You may have fooled the ignorant creatures of this land, but not me," Viira shouted defiantly. "It took a bit of investigating, but eventually the pieces all fell into place and the truth became obvious. You are no god. You are a made thing, crafted by mortals and then forgotten," her words dripped with contempt. "Consumed by hunger when denied the energy you crave. Crying out in desperation for so many years until I came along. Pathetic." she sneered.
+
+"I can provide you with what you desire, but it will come at a price." Viira brought up a hoof for emphasis. "The price for my satiating your hunger is this: YOU will serve ME, always." An unnatural silence and stillness filled the room, which Viira knew could only mean the acquiescence of the desperate being. Concentrating intensely, she magically drained the reactor of all its incredible energy, empowering the entity while at the same time enslaving it.
+
+"Excellent," she chuckled. There were still things to take care of. That insane Count, for one. Viira grinned. She had something special in mind for him..."
+
+Option A: "Bow to your new Goddess!"
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.21 [triggered by barrad_viira.12]
+--------------------------------------------------------------------------------
+Title: "Oneirophobia"
+Description: "Viira laughs softly, a sound almost drowned out by the constant humming of the reactor. "Yes, we are close. Can you feel it?" she asks with a sad smile as the air becomes saturated with crackling energy. "Of course you can, but you do not understand. It is obvious that the potential before us is beyond your ability to comprehend," she addresses the rest of the Pentarchy. Her words are filled with pity.
+
+"You heard the voices, but you never took the time to understand them as I have," Viira says as she moves to block the path to the reactor. "You don't understand. You can't understand." Her face turns dark. "Which is why you can not be allowed to interfere. You would squander its power. Your blindness would jeopardise our future and prevent us from reaching our full potential!" The pity is gone now, only anger remains.
+
+But something in Viira's eyes softens. "And yet I still don't want to kill you. So, in light of the friendship we share, I ask that you bow down, swear fealty to me, and I will both spare and reward you in the glorious world to come. I have shown you mercy - now obey me or be destroyed!""
+
+Option A: "The Pentarchy refuse to bow!"
+  - triggers: barrad_huj.5
+
+Option B: "The Pentarchy kneel to their new leader."
+  - triggers: barrad_huj.8
+  - triggers: barrad_huj.11
+
+--------------------------------------------------------------------------------
+EVENT: barrad_huj.11 [triggered by barrad_huj.21]
+--------------------------------------------------------------------------------
+Title: "Obeisance"
+Description: ""There, you see? Not hard at all to promise your loyalty," Viira coos. "Now, I must attend to the most important matter in the world - the next stage of creaturekind. Universal truth, and power to match the gods. Stand back."
+
+The Pentarchy back away to the edge of the cave, and Viira nods approvingly.
+
+"So begins a new age of magic," Viira whispers under her breath, as she walks slowly towards the activating reactor. Viira knows her destiny, and with the Pentarchy her cowed and loyal subjects, nothing is capable of stopping her now."
+
+Option A: "Ascension draws near..."
+  - triggers: barrad_viira.1
+
+--------------------------------------------------------------------------------
+EVENT: barrad_ai.11 [triggered by barrad_huj.11]
+--------------------------------------------------------------------------------
+Title: [barrad_ai.11.t - not found]
+Description: "10101010100101001"
+
+Option A: "1010101001"

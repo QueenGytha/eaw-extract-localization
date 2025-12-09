@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: OLE_accept_servitude
+================================================================================
+Name: "Accept Servitude"
+Description: "For the safety of our own nation, and the King himself, we must offer Chrysalis everything she wants. Our total loyalty."
+
+Prerequisites: OLE_approach_chrysalis
+Cost: 6 days
+
+Effects:
+  - triggers: olenia.703
+  - triggers: olenia.702
+
+--------------------------------------------------------------------------------
+EVENT: olenia.703
+--------------------------------------------------------------------------------
+Title: "[From.GetName] wants to become our vassal in exchange for help"
+Description: "Who the hell is this event even supposed to be referring to"
+
+Option A: "Very well, we shall help them, for a price."
+  - triggers: olenia.7061
+
+Option B: "No matter, we will crush them in due time regardless."
+  - set_country_flag = CHN_refused_OLE_puppet
+  - triggers: olenia.719
+
+--------------------------------------------------------------------------------
+EVENT: olenia.7061 [triggered by olenia.703]
+--------------------------------------------------------------------------------
+Title: "Olenia Accepts Changeling Demands"
+Description: "[This.GetNewspaperHeader]In an unexpected recent development, the Kingdom of Olenia has accepted the demands of the Changeling Lands, becoming little more than an puppet province. War has been avoided, but at the cost of freedom and control of the nation. The outcome of this "diplomacy" is a great concern for their southern neighbours, who are concerned as the changelings look at their next target."
+
+Option A: "What coward yields so easily?"
+
+Option B: "This is a concern for our future..."
+
+Option C: "They made the right choice, little deers."
+
+--------------------------------------------------------------------------------
+EVENT: olenia.719 [triggered by olenia.7061]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses to help us!"
+Description: "Our requests for help have been denied."
+
+Option A: "Who will help us now?"
+
+--------------------------------------------------------------------------------
+EVENT: olenia.702
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Offers Their Subjugation"
+Description: "Due to the ever increasing pressure we've been putting on [From.GetName], the cowardly [From.GetLeader] has offered complete loyalty and subjugation in return for keeping their crown. While they will continue to rule over their pitiful nation in name only, changelings will take over the higher levels of government turning the nation into nothing more than an amounts province."
+
+Option A: "We welcome [From.GetLeader]'s offer."
+  - triggers: olenia.7061
+
+Option B: "We shall crush them in due time regardless."
+  - set_country_flag = CHN_refused_OLE_puppet
+  - triggers: olenia.719
+
+--------------------------------------------------------------------------------
+EVENT: olenia.7061 [triggered by olenia.702]
+--------------------------------------------------------------------------------
+Title: "Olenia Accepts Changeling Demands"
+Description: "[This.GetNewspaperHeader]In an unexpected recent development, the Kingdom of Olenia has accepted the demands of the Changeling Lands, becoming little more than an puppet province. War has been avoided, but at the cost of freedom and control of the nation. The outcome of this "diplomacy" is a great concern for their southern neighbours, who are concerned as the changelings look at their next target."
+
+Option A: "What coward yields so easily?"
+
+Option B: "This is a concern for our future..."
+
+Option C: "They made the right choice, little deers."
+
+--------------------------------------------------------------------------------
+EVENT: olenia.719 [triggered by olenia.7061]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses to help us!"
+Description: "Our requests for help have been denied."
+
+Option A: "Who will help us now?"

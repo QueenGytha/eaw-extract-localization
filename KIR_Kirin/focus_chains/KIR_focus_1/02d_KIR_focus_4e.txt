@@ -1,0 +1,256 @@
+================================================================================
+FOCUS: KIR_focus_4e
+================================================================================
+Name: "In the Vermilion Court"
+Description: "The delegates at the Plenum have begun to coalesce into different factions with their own ideas for how the modernization of Kiria should look, far from the heterogenous mixture of ideas and experiences that our Matriarch originally hoped for. But even still, the three parties that have formed at the Plenum do not represent the voices of all of her subjects..."
+
+Prerequisites: KIR_focus_3b AND KIR_focus_3d
+Cost: 2 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: kirin.10
+
+--------------------------------------------------------------------------------
+EVENT: kirin.10
+--------------------------------------------------------------------------------
+Title: "In the Hall of the Matriarch Superior"
+Description: "Matriarch Superior Rain Shine watched the delegates assemble in their seats for the day's session of the Plenum with a note of concern. What had started out as a heterogenous mixture of kirin and their ideas at the beginning of the plenum had differentiated itself into three homogenous groups as time went on, with kirin attaching themselves to cliques of like-minded individuals and all sitting grouped together. Discussion and mingling between the delegates had all but ceased, and now the delegates had firmly attached themselves to their preferred leader and ideals: Premier Autumn Blaze and her liberal reformists, Priestess Winter Frost and her traditionalist sect, and the businesskirin Fickle Current and his cabal of capitalists. Those three factions had turned the free-flowing exchange of ideas into hard-fought political debates, most of which were only resolved when two cliques ganged up on the third to enforce their compromise over the other party. Her presence as Matriarch Superior forced her delegates to take a step back and calm down when they began to get angry, lest one transform into a nirik in the presence of their Matriarch, yet even still, tempers readily flared.
+
+But even her powerful and respected presence nearly failed in controlling the assembly when the doors opened and a large procession of priests and mystics in vibrant red and gold robes entered the hall, followed by a score of poor farmers. They had barely begun to fill out a bank of empty seats before Winter Frost jumped to her hooves and spat in their direction. "Heretic!" the priestess raged, pointing a hoof directly at the fiery mare who led the procession in. "Your twisted mockery of the Way of Fire is not welcome before the sacred presence of our Matriarch Superior! Leave now, or I will drag you down the palace steps and toss you out of Vermilion myself!"
+
+Winter Frost's fellow mystics joined their voices to hers, and even some of Fickle Current's clique and Autumn Blaze's allies began to boo and hiss as the Premier struggled for control. Yet none of that seemed to disturb the newcomers' leader, who simply turned about to face Rain Shine directly and bowed low. "Divine Matriarch, my name is Rising Sun, and my followers have traveled a long way to meet you," she said. Her voice was shrewd and sweet, and when Rain Shine looked into the mare's eyes, she saw a cunning cleverness hiding in their fiery depths. "You have called, and the kirin of the west have answered. The Path of the Rising Fire is here to participate in this renewal of our great nation... so long as you will have us.""
+
+Option A: "The kirin of the west shall be allowed to stay."
+  - set_country_flag = KIR_pol_4_available
+  - set_country_flag = KIR_pol_1_removable
+  - set_country_flag = KIR_pol_2_removable
+  - set_country_flag = KIR_pol_3_removable
+  - set_country_flag = KIR_pol_4_removable
+  - set_country_flag = KIR_did_not_expel_communists
+  - triggers: kirin_utility.48
+
+Option B: "We cannot give heretics a voice in Vermilion."
+  - add_stability = 0.05
+  - set_country_flag = KIR_expelled_communists
+  - triggers: kirin_utility.48
+
+--------------------------------------------------------------------------------
+EVENT: kirin.101 [triggered by kirin.10]
+--------------------------------------------------------------------------------
+Title: "From Silence to Cacophony"
+Description (variant 1): "The first sign of bad news was the piece of paper nailed to the door of the Morning Secretariat proclaiming that Concord has abandoned the Vermilion Realm. Below it, the signatures of two dozen reputable priests and mystics put a foreboding weight to the proclamation.
+
+The second was the imperial courier that collapsed on the steps to the Vermilion palace, beaten and bloody. In her satchel were reports of violence between the returning diaspora, who saw themselves as superior to the local commoners, and the farmers and fisherkirin of the realm, who saw the returning émigrés as foreign colonizers trying to crush their way of life. The courier had to flee Fragrance as riots started, and had been accosted by both sides for merely trying to do her job. It was a wonder she made it back alive.
+
+After that, bad news flowed like a monsoon, drowning the Morning Secretariat in dismay and grinding the Plenum to a halt. Rain Shine could only listen hopelessly as her premier read out the latest chaos happening across the Realm. Cultural upheaval was everywhere and clashes between tradition and modernization were commonplace. The northern coast, particularly the cities of Fragrance and Rhapsody, had practically turned into warzones between locals and the diaspora, with reports that nationalist paramilitaries had organized and orchestrated coups against the Matriarch's appointed governors, installing their leaders in their steads. But despite the chaos in the east, the populace there still paid lip service to Rain Shine as her subjects, unlike the west. There, in the rural and underdeveloped stretches of Kiria, the heretical sect of The Rising Fire had engaged in open rebellion against Rain Shine's rule. Clashes between Imperial Banners and local militias had put a dark mood over the Secretariat, and the situation only seemed to be growing more dire. And throughout it all, reports of nirik transformations and raging fires had come in from all across the nation. Kiria was dying.
+
+Rain Shine excused herself from the Secretariat, having heard enough bad news for the day, and wandered the halls of her grand palace alone. She had done this to Kiria; she was the one responsible for this failure. She had tried to cram a century's worth of lost progress into three years of reform, and it had blown up in her face. She had created a dilemma worse than the one her mother faced, and now she finally understood why The Silence had been enacted at all. The kirin were simply not ready for the modern world.
+
+But there was nothing she could do now. She had staked her authority on the success of the Plenum, and it had failed. Her decrees begging for the violence to end would fall on deaf ears. She had dug this grave for Kiria, and now it looked like she was about to lie in it with her Realm."
+Description (variant 2): "The first sign of bad news was the piece of paper nailed to the door of the Morning Secretariat proclaiming that Concord has abandoned the Vermilion Realm. Below it, the signatures of two dozen reputable priests and mystics put a foreboding weight to the proclamation.
+
+The second was the imperial courier that collapsed on the steps to the Vermilion palace, beaten and bloody. In her satchel were reports of violence between the returning diaspora, who saw themselves as superior to the local commoners, and the farmers and fisherkirin of the realm, who saw the returning émigrés as foreign colonizers trying to crush their way of life. The courier had to flee Fragrance as riots started, and had been accosted by both sides for merely trying to do her job. It was a wonder she made it back alive.
+
+After that, bad news flowed like a monsoon, drowning the Morning Secretariat in dismay and grinding the Plenum to a halt. Rain Shine could only listen hopelessly as her premier read out the latest chaos happening across the Realm. Cultural upheaval was everywhere and clashes between tradition and modernization were commonplace. The northern coast, particularly the cities of Fragrance and Rhapsody, had practically turned into warzones between locals and the diaspora, with reports that nationalist paramilitaries had organized and orchestrated coups against the Matriarch's appointed governors, installing their leaders in their steads.
+
+But there was still a spark of hope in the Secretariat, one last spark that had yet to be snuffed out. That spark was Rising Sun as she took the podium before her peers. "The east may have forgotten who they are, but the west stands firm," she proclaimed. "The Rising Fire supports our Matriarch, and so long as I have a seat on this Secretariat, we will support Kiria. But time is of the essence if we want to do this right. The Realm is fracturing, and nirik transformations are becoming more commonplace. If we don't right the ship now, even I won't be able to satisfy the demands for reform coming from the west. Kiria will be broken within a month if we don't do something to fix it, so we must. For the good of the realm."
+
+Rain Shine silently nodded along as Rising Sun's words stirred up one last bit of resolve in the Secretariat. There was still a chance to save Kiria. They couldn't afford to waste it."
+
+Option A: ""I have failed, and I have destroyed Kiria with me.""
+
+Option B: "The world is always at its darkest before the dawn..."
+
+--------------------------------------------------------------------------------
+EVENT: kirin.103 [triggered by kirin.101]
+--------------------------------------------------------------------------------
+Title: "The Growing Strength of the Rising Fire"
+Description: "Rising Sun trotted the streets of Chrysanthemum, her birthplace and home. Fires still raged around her, the pink and blue flames of nirik fire still consuming the wooden buildings lining the street. Flakes of ash and hot cinders rained down around her, sizzling along her coat and leaving tiny scorch marks on her crimson robes. Chaos reigned, but she was serene.
+
+The Rising Fire had made its move that morning. All throughout the west, organized militias of peasants, farmers, and oppressed workers rose up in unison to throw off the shackles of the east. Chrysanthemum's garrison had been ambushed all throughout the city and forced into a corner, and though they slaughtered countless hundreds of patriots and believers, they were overwhelmed and forced to flee or surrender. Though Verdant, the birthplace of The Rising Fire, remained under Vermilion's control, it wouldn't be held hostage for long. Soon, the growing strength of The Rising Fire would scorch its way east and seize Vermilion, and the corrupt and hedonistic mystics of The Way of Fire would be ousted from the country. Only Rising Sun could save Kiria, and save it she would.
+
+A building behind her let out a gush of fire as it collapsed, momentarily silhouetting the mare in harsh pink light. She was the leader of The Rising Fire, and she was the leader of the movement that would save the poor and oppressed kirin of Kiria from the reformers in Vermilion and the enslavers of Fragrance. She would march to Vermilion, and the imperial city would soon fall beneath the unstoppable tide of patriotism and righteous fury. And then, once she had Matriarch Rain Shine under her control, it would all be over.
+
+The fire dance had begun."
+
+Option A: "The west has betrayed us!"
+  - add_political_power = 500
+  - add_manpower = 50000
+
+Option B: "We stand with Rising Sun!"
+  - triggers: kirin_utility.28
+  - triggers: kirin_utility.18
+
+--------------------------------------------------------------------------------
+EVENT: kirin.104 [triggered by kirin.103]
+--------------------------------------------------------------------------------
+Title: "The North Declares Independence!"
+Description: "Fickle Current watched from Fragrance's docks as the government officials from Vermilion were forced onto the steamer ship in its harbor, an assembled guard of NAKP kirin keeping a watchful eye on the captured officials. The northern coup had gone off without a hitch thanks to the organisation and resources of the returnees that formed the backbone of the NAKP. Overnight, the governors of the north met in Fragrance to declare the Emergency Council for the Protection of North Kiria in response to the secession of the Fraternal Republic in the west. Once the council was called, NAKP paramilitaries moved quickly to round up and arrest all the government officials throughout the north, quickly installing their own figures loyal to the party in their places. The coordinated strike had even managed to seize all the important infrastructure in the north: arms depots, railway stations, telegraph offices, and more. A few dozen kirin had been injured in the scuffle, but the takeover had been so well planned and operated so smoothly that nokirin had died. Which was good, because then it was easier to claim self-defence to the court in Vermilion and the outside world, and move closer to officially establishing the north's independence.
+
+Truth be told, Fickle Current had been planning this move for a long time, well before the secession of the Fraternal Republic; it had just been a convenient excuse to organize the coup. And now, after issuing a radio statement the night before damning the Reform Bureau for degeneracy, corruption, and bringing the Realm to the brink of ruin, and promising that Fragrance and the NAKP would lead Kiria into a truly modern state, the north found its position slowly gaining strength and preparing to defend its independence. He would create a state for the diaspora returnees, one without the crippling decrees and hesitancy of the Vermilion court and the Reform Bureau, one that was willing to do whatever it took to bring the glories of capitalism to this long-forgotten realm. And maybe, once they were strong enough, they would be able to turn their focus to the rest of Kiria, and bring them into the future, kicking and screaming, whether they wanted to or not.
+
+For now, though, time was his friend. And the more time he had to plan, the greater his chances were."
+
+Option A: "I knew the diaspora could not be trusted!"
+  - add_political_power = 350
+  - add_manpower = 35000
+
+Option B: "Fickle Current will save Kiria from itself!"
+  - triggers: kirin_utility.18
+
+--------------------------------------------------------------------------------
+EVENT: kirin.106 [triggered by kirin.104]
+--------------------------------------------------------------------------------
+Title: "The Fire Dance"
+Description: "For the first time in over five hundred years, Kiria is at war with itself.
+
+The first shots of the war were fired outside of Chrysanthemum, where a Banner regiment from Vermilion approached the city and demanded the surrender of the rebel forces that had seized it, claiming that their actions were backed by a divine mandate from Matriarch Superior Rain Shine. The Rising Fire forces stationed within the city, however, claimed that Rain Shine was being held against her will by the radical reformers in Vermilion, and that it was The Rising Fire that fought in hers and Concord's names, not the banners of Vermilion, and any true believers in the banner should defect and fight to free their Matriarch. It was at that point that field guns stationed on the banks of the Great Mellifluve opened fire on the banner regiment, killing scores instantly and scattering the soldiers as they fled for cover.
+
+Immediately, both sides blamed the other for being at fault. In Vermilion, Premier Autumn Blaze declared, with tears brimming her eyelashes, that The Rising Fire and all who professed its beliefs were rebels and traitors to The Realm of Kiria and Matriarch Superior Rain Shine, and demanded their surrender and peaceful reintegration for the good of the Realm. Priestess Rising Sun, however, proclaimed that the Republic of Kiria was now at war with the Realm of Kiria to rescue the Matriarch from her corrupted and heretical captors in Vermilion, and called upon all kirin of the land to join The Rising Fire and save Concord's chosen avatar from the radical reformers who brought pain and ruin to Kiria. Kirin from both sides have now answered the call to arms, and divisions of hastily assembled troops are moving toward the west branch of the Great Mellifluve, with both sides ready to fight in the name of their Matriarch in Vermilion.
+
+Both sides are determined to fight to the bitter end. Only time will tell how many kirin will die as The Way of Fire, which once unified the kirin species and ended the era of warlords, has failed in a way nokirin could ever have predicted."
+
+Option A: "For Concord, the Matriarch, and Kiria!"
+  - add_war_support = 0.05
+  - declare_war_on
+  - triggers: kirin_republic.2
+  - triggers: kirin_republic.55
+  - triggers: kirin_republic.555
+
+Option B: "For Concord, the Matriarch, and Kiria!"
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: kirin.107 [triggered by kirin.106]
+--------------------------------------------------------------------------------
+Title: "Front Lines Stabilize"
+Description: "The revolution of the downtrodden and oppressed commonkirin of the Realm – or, in Vermilion's eyes, the unlawful secession of the Western Territories – under the leadership of the Rising Fire has resulted in widespread warfare and bloodshed on an unprecedented scale. The past few weeks have seen frenzied and frantic combat up and down the western tributaries of the Great Mellifluve, as hastily organised Vermilion-loyal bannerkirin militias attempt to hold dozens of river crossings spanning the length of the Realm against the peasant armies that have rallied to First Priestess Rising Sun's cause.
+
+As the chaos of the war's first weeks subside, both sides consolidate their forces and dig in at their current positions. Vermilion, left reeling by the revolutionary onslaught, must take the time to recover, while the Republic's eager but overextended soldiers regroup to continue their advance eastwards."
+
+Option A: "A short rest before the final push!"
+
+Option B: "A brief respite to gather our strength, and find our resolve."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.2 [triggered by kirin.107]
+--------------------------------------------------------------------------------
+Title: "A Massacre Uncovered"
+Description: "[This.GetNewspaperHeader]Radios all across Kiria lit up today with the voice of Rising Sun, the leader of the Rising Fire movement in the seceded western region of Kiria. Vowing to reveal the truth of Matriarch Rain Shine's corrupt and villainous advisors, Rising Sun broke the news to all of Kiria that it was Vermilion's own agents, the Banner of the Covered Cage, that was responsible for the complete annihilation of the prospering town of Sunrise several decades ago. Whether Matriarch Rain Shine did not have the chance to break this news to her subjects herself or was complicit in its secrecy, none can say for certain. Rising Sun turned the news of the massacre into a rallying cry for kirin all across the Realm to join the Rising Fire in saving Kiria by freeing Rain Shine from the corrupt advisors in the capital. Her words have already begun to stir up support from commonkirin throughout the fractured realm, threatening the stability of her competitors."
+
+Option A: "We must avenge Sunrise and save the Matriarch!"
+  - add_war_support = 0.03
+  - add_timed_idea
+  - Grants Idea: "Memory of the Sunrise Massacre"
+
+Option B: "Kirin still care about a massacre sixty years ago?"
+  - triggers: kirin_council.6
+
+Option C: "How did this happen? How did she find out?"
+  - add_political_power = -50
+  - add_war_support = -0.03
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.6 [triggered by kirin_republic.2]
+--------------------------------------------------------------------------------
+Title: "Forecasting the Weather"
+Description: "Fickle Current tapped his hooves together as the intelligence briefing wound to a close. "The Banner of the Covered Cage then slaughtered the inhabitants of the town down to the last, justifying their actions as mandated by the decrees of the Silence, and in line with the wishes of Concord and Matriarch Noctilucent Charm," the intelligence officer concluded, sitting back down in his chair. "It's been covered up ever since, at least to the best of Vermilion's ability. Of course, we quickly figured out the truth once The Silence ended and we could establish a functioning intelligence network in Fragrance, and now Rising Sun has made the rest of the country aware of it too. The question now is: what do we do about it?"
+
+"The anger of the common masses is a potent tool," Cypress Snow said, scratching at his beard. "Used right, it could be a great boon to our cause. But it could also backfire dramatically. I doubt many of the farmers in the north see us as any better than the kirin who massacred Sunrise decades ago. Perhaps there is merit in issuing no statement about this whole affair, and letting the anger of the commoners dissipate with time. After all, we'd just be playing into Rising Sun's hooves to rile us all up."
+
+He turned to Current, who still sat deep in thought. "Well, Current? You're the chairkirin of the NAKP. Your stance is the Council's stance.""
+
+Option A: "The anger of the commoners could be useful to us, though Vermilion will be displeased."
+  - add_timed_idea
+  - Grants Idea: "Memory of the Sunrise Massacre"
+
+Option B: "No comment. We maintain our neutrality."
+  - add_political_power = -10
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.55 [triggered by kirin_council.6]
+--------------------------------------------------------------------------------
+Title: "A Deer in the Revolution"
+Description: "Rising Sun watched from the shadowy balcony of the nearby Rising Fire temple as a crowd gathered around a curious figure on the ground below. He was neither a pony nor a zebra, but a deer, and a deer spotted in [ROOT.Capital.GetName], so far away from the yarildoms of Hindia to the north, had drawn a lot of attention. But even more fascinating than his race was his story, and he certainly had quite the story to tell.
+
+The deer, scarred and lame from injuries sustained long ago, bore the name Cherith, and had once been a thrall at a Chitali shipyard that built longboats renowned for elegance, speed, and a firm adherence to the traditional techniques of his people. It was a lucrative business—for the deer that owned it. Cherith, being a thrall, never saw any reward for his hard work except the ever-growing demand to make more. So, banding together other thralls at the shipyards, Cherith led a strike against the poor working conditions that quickly grew into a revolt. Though the revolt was crushed, Cherith had escaped with several others to Barasingha, acquiring some infamy as the leader of the strike along the way. After becoming acquainted with members of the Marksist-Stallionist Workers' Party of Kiria in Barasingha, Cherith traveled from that country to Fragrance and then to the Great Mellifluve, where he constructed a canoe and sailed to [ROOT.Capital.GetName].
+
+Rising Sun had to admit, the former thrall's story was an exciting and inspiring one, and there was little doubt as to why he had drawn such a crowd in the capital. Having him fight for the revolution would be a fantastic and inspiring boon for the cause; he was the model of injustice beyond the Realm's borders and could inspire the kirin of the Realm to not let it fall to the same twisted vices of its neighbors. But if he was associated with the MSWPK, then he was a threat to be monitored. The Workers' Party had little in common with the Rising Fire, and any support the former lent the latter was only a friendship of convenience. Rising Sun wouldn't put it past the Party to try and plant a spy in her midst to steer the Rising Fire toward ideals more in line with their beliefs."
+
+Option A: "He's a deer to keep an eye on, for sure."
+  - set_country_flag = KIC_deer_comrade_available
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.555 [triggered by kirin_republic.55]
+--------------------------------------------------------------------------------
+Title: "In Verdant Fields"
+Description: ""Are we all set, Dill? That last barge come in?"
+
+Dill Weed cast a glance back over her shoulder toward the river, where several kirin clambered about a large wooden raft and used their telekinesis to lift wooden crates and drop them on the muddy shore. "Yeah, but I'd hardly call that raft a barge, Parsnip." Dill shook her head as Parsnip trotted up to her, and together the two kirin watched the laborers work. "But that's everything we got from our friends in Chrysanthemum. Everything they could spare, at least. They're taking a huge gamble on us, so we gotta make sure that we make it pay off."
+
+"The Incendiaries have carried our spark and sheltered it from the winds for this moment," Parsnip said, and he adjusted the old rifle slung across his back with a brief pulse of magic. "When Rising Sun declared her revolution against the hedonists in Vermilion, I knew that we had to leave Verdant and prepare. Now, everything is ready. Two days isn't much time, but the faster we act, the better. We have to take back our home before the Way of Fire can fortify it. If we can take Verdant, then we give the Rising Fire access to the sea while denying it to our enemies. Outside of Vermilion, Verdant might be the most important city in all the Realm."
+
+"Glad we're fighting on home turf, then," Dill said, and a smile stretched across her muzzle. "Island by island, we'll take back Verdant until our friends and families are free!""
+
+Option A: "By Concord's Divine Flame, the Rising Fire shall have Verdant!"
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.180 [triggered by kirin_republic.555]
+--------------------------------------------------------------------------------
+Title: "Mellifluve Rebels!"
+Description: "Honey Dew galloped through the undergrowth, pushing aside branches and stumbling over roots as she fled from the battle raging behind her. Her standard of militia had been ordered to defend one of the few stone bridges over the Great Mellifluve. Beyond the left bank lay Verdant, the metropolis at the mouth of the Mellifluve. Along with Sorghum, Verdant was one of the first major cities directly in the path of the Rising Fire's offensive eastwards.
+
+Her unit of bannerkirin militia were to delay the first heretical thrusts across the Mellifluve until the bridge could be properly demolished with explosives. So they took up positions on the right bank along the road leading to the bridge, ready to ambush the Rising Fire when they came. What they hadn't expected, though, was for the enemy to attack from the wrong side of the river. The Rising Fire had stormed across the bridge from the direction of Verdant, overrunning their camp in minutes and sending the militia into disarray.
+
+Now Honey Dew was galloping as fast as she could. She had to get back to Verdant! Her unit had had no radio, and the army assembling at Verdant had to be warned that the Rising Fire had broken through their lines and were galloping amok in their rear area.
+
+The sound of thundering water steadily grew as she approached the riverbank. Bursting through the last tangle of bush, she nearly fell into the water. Before her stretched the mouth of the Great Mellifluve, the widest point in the river's many hundreds of miles. With some hesitation, Honey Dew set down her rifle against a tree trunk. It was a Spark Pattern lever-action rifle that her standard had been newly issued with, and abandoning it here seemed like a waste of a perfectly serviceable rifle. But it would only weigh her down as she swam across the roaring rapids to the far shore.
+
+There was nothing left to do but to take the plunge. The war had just begun, and although the Matriarch's loyal troops had been dealt a defeat today, Honey Dew knew that she'd be able to get assigned to a new unit and be sent back to the front once she reached friendly lines. She only hoped that the heretics hadn't yet reached the gates of Verdant by the time she got there. Concord willing, the day would soon come when she'd ford the Mellifluve in the other direction — once the tide of the war turned, and the Matriarch's banners began their westwards march of reconquest."
+
+Option A: "The road ahead may be long and hard, but the faithful shall prevail!"
+
+--------------------------------------------------------------------------------
+EVENT: kirin.105 [triggered by kirin_republic.180]
+--------------------------------------------------------------------------------
+Title: "The North Declares Independence!"
+Description: "Fickle Current watched as the government officials from Vermilion were forced onto waiting trucks, an assembled guard of NAKP kirin keeping a watchful eye on the captured officials. After months of secret meetings, amassing resources, and training kirin the NAKP could trust, the northern coup had gone off without a hitch thanks to the careful collaboration between the NAKP in Fragrance and the Procurate of Rhapsody. At the NAKP's urging, and offered legitimacy by the Procurate's concerns over the acceptance of the Rising Fire heretics into the Plenum, kirin and local officials all throughout the Greater Providence region of the north ousted the government officials appointed by Vermilion in their towns and cities and proclaimed loyalty to the Kirian National Front for Patriotic Salvation, stating their belief that only the guidance and protection of Fragrance and Rhapsody could save the Realm from the complete and imminent collapse of the disastrous Grand Gallop Onward campaign. The proclamation was issued in conjunction with a coordinated strike to seize the north's infrastructure: arms depots, railway stations, telegraph offices, and more, and was executed brilliantly, with no kirin killed in the scuffle. Which was good, because then it was easier to claim self-defence to the court in Vermilion and the outside world, and move one step closer to guaranteeing and protecting Greater Providence's right to rule.
+
+Now, after Current issued a radio statement the night before damning the Reform Bureau for degeneracy and corruption, bringing the Realm to the brink of ruin, and promising that Fragrance, Rhapsody, and the NAKP would lead Kiria into a truly modern state, the north found its position slowly gaining the strength it needed to defend itself. Fickle knew he would create a state for the diaspora returnees, one without the crippling decrees and hesitancy of the Vermilion court and the Reform Bureau, one that was willing to do whatever it took to bring the glories of capitalism and modernity to this long-forgotten realm. Once they were strong enough, they would be able to turn their focus to the rest of Kiria, marching south into Vermilion to drive out the mystics of the Way of Fire and the heretics of the Rising Fire and bring the Realm into the future, kicking and screaming, whether they wanted to or not.
+
+For now, though, time was his friend, and he had made good use of what he had. Ever since Autumn Blaze had welcomed the Rising Fire into the Verdigris Rotunda months ago, he had carefully bided his time and organized affairs to Fragrance's advantage, waiting for this moment. Now, the hour of opportunity had arrived, and he knew he would not squander it."
+
+Option A: "I knew the diaspora could not be trusted!"
+  - add_political_power = 350
+  - add_manpower = 35000
+
+Option B: "Fickle Current will save Kiria from itself!"
+  - triggers: kirin_utility.18
+
+--------------------------------------------------------------------------------
+EVENT: kirin_news.18 [triggered by kirin.105]
+--------------------------------------------------------------------------------
+Title: "The National Front for Patriotic Salvation"
+Description: "[This.GetNewspaperHeader]Chairkirin Fickle Current of the NAKP and leader of North Kiria today declared the formation of a Kirian National Front for Patriotic Salvation. Decrying the weakness of the Vermilion government which resulted in the total and dismal failure of the Grand Gallop Onward and the unconstrained growth of the heretical Rising Fire in the west, he claimed that the NAKP, as the vanguard of Kirian civilisation and progress, has taken on the mantle of saving the nation from the vestigial forces of superstition, pusillanimity, and ineptitude long entrenched by the Silence. He then declared that Greater Providence shall liberate the rest of the Realm, and called on all true patriots of Kiria to join with the NAKP and topple the ineffective mystics who have brought the nation to the brink of ruin. At press time, reports of NAKP-sponsored troops have crossed the borders of Greater Providence and are spilling into the Great Mellifluve watershed."
+
+Option A: "Stand firm! For the Matriarch!"
+  - triggers: kirin.108
+
+Option B: "We are the future of Kiria!"
+  - add_war_support = 0.03
+  - triggers: kirin.108
+
+Option C: "Those foreigners will never control our land!"
+
+Option D: "I guess they also learned about warmongering from the griffons..."
+
+--------------------------------------------------------------------------------
+EVENT: kirin.108 [triggered by kirin_news.18]
+--------------------------------------------------------------------------------
+Title: "Front Lines Stabilize"
+Description: "The NAKP's launch of its Southern Expedition against Autumn Blaze's government – and the Rising Fire – has dealt a grave blow to the loyalist regime. Greater Providence – proud, aloof, and defiant – will no longer suffer the (so-called) injustices wrought by the central government, and has resolved to stake not only their own path, but a claim to rulership over all of Kiria.\n\nOver the past weeks, the Party's fresh and well-equipped forces have marched southwards, fighting against, and in many places, besting, the meager and disorganized loyalist forces.\n\nAs the momentum of the NAKP's offensive falters, and as the Triumvirs rally their followers to take up arms in defence of Realm, Dynasty, and harmony, the amorphous front lines begin to solidify and stabilize. Both sides are consolidating their forces, and dig in at their current positions.\n\nThe Triumvirate in Vermilion, left reeling by the northern onslaught, must take the time to recover, while the NAKP's eager but overextended soldiers regroup to continue their long march to the westernmost reaches of Kiria."
+
+Option A: "A short rest before the final push!"
+
+Option B: "A brief respite to gather our strength, and find our resolve."

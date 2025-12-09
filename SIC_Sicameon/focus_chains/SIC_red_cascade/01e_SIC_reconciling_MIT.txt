@@ -1,0 +1,98 @@
+================================================================================
+FOCUS: SIC_reconciling_MIT
+================================================================================
+Name: "Reconciling with the Bull"
+Description: "Despite the extensive changes we have enacted within our federation, we still greatly value the companionship of the Asterionese, who so many hundreds of years ago bestowed the teachings of democracy to us. However, many of them view our rapid transformation as a danger and have taken a more defensive posture Can we repair our ancient friendship, or are we doomed to do battle with our friend and mentor?"
+
+Prerequisites: SIC_cyan_issue
+Cost: 8 days
+
+Effects:
+  - create_wargoal
+  - triggers: sicameon.120
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.120
+--------------------------------------------------------------------------------
+Title: "Reconciling With Asterion"
+Description: "While both we and the minotaurs have embraced the radical left, the Asterionese have adopted a wholly different model of society and economy. Their leader, [MIT.GetLeader], spent many years in Stalliongrad and was thus influenced by their ideology of council communism. While democratic, it is far more hierarchical than our own model, and has more central economic planning.
+
+These differences mean that we don't have as much in common as we could hope. Nevertheless, the minotaurs are our traditional allies, and we should seek closer relations with them despite our differences."
+
+Option A: "Send the emissaries!"
+  - triggers: sicameon.121
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.121 [triggered by sicameon.120]
+--------------------------------------------------------------------------------
+Title: "A Plead From Midoria"
+Description: "Emissaries have arrived in [Root.Capital.GetName] from Sicameon, representing its syndicates. They recently gained power in their home country via elections, similarly to us, but follow a very different ideology of Sicameonese syndicalism. They have no central economic planning, and have a very horizontal structure of government in contrast to ours. Their foreign policy is aggressive and much of the country is preparing for conflict, which is a stark contrast to the peaceful Sicameon of old whose militia was content in guarding their border.
+
+Despite our differences, they now seek to re-establish close relations between our two countries. Should we accept the griffon peasants as friends? Or is their radical ideology too different and alien to ours?"
+
+Option A: "Very well."
+  - triggers: sicameon.122
+
+Option B: "We cannot trust those militants!"
+  - triggers: sicameon.123
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.122 [triggered by sicameon.121]
+--------------------------------------------------------------------------------
+Title: "Asterion Is Willing To Negotiate"
+Description: "Our emissaries have returned from [From.Capital.GetName]. The minotaurs were happy to restore diplomatic relations between our two nations and it didn't take long for the negotiations to end and a non-aggression pact being signed between our two nations. We have changed from friends into comrades. May Sycaecia ensure this peace lasts a thousand years!"
+
+Option A: "Thank Sycaecia!"
+  - add_political_power = 25
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.123 [triggered by sicameon.122]
+--------------------------------------------------------------------------------
+Title: "Asterion Refuses Reconciliation"
+Description: "Our emissaries have returned from [From.Capital.GetName]. The minotaurs were unable to trust us and refused to listen to reason despite hours of desperate negotiations. They do not see us as comrades, but as potential enemies.
+
+Now the question remains: Should we continue to try and mend our relationship, or should we give up and teach them a lesson? With force, of course."
+
+Option A: "Let's keep trying."
+  - add_political_power = -50
+  - triggers: sicameon.125
+
+Option B: "Prepare for war."
+  - add_stability = -0.05
+  - create_wargoal
+  - triggers: sicameon.124
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.125 [triggered by sicameon.123]
+--------------------------------------------------------------------------------
+Title: "Sicameon Presses On"
+Description: "Despite our refusal to continue negotiations with the Sicameonese emissaries, they have now returned, more desperate and pleading than before. They tried to find common ground between us, of our dedication to democracy and reform, of our willingness to spread the revolution to reactionary countries, of our workers being equally diligent and faithful to leftist ideals. Their arguments were reasonable, and they assured they had no interest in conflict with us as long as we didn't interfere in each other's affairs."
+
+Option A: "Fine, let us be friends once again."
+  - add_political_power = -10
+  - triggers: sicameon.122
+
+Option B: "Since when did they become such adept liars?"
+  - add_stability = -0.05
+  - triggers: sicameon.126
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.126 [triggered by sicameon.125]
+--------------------------------------------------------------------------------
+Title: "Asterion Refuses To Negotiate!"
+Description: "Despite our emissaries doing everything they could to be humble and reasonable, the minotaurs still do not want to trust us, even after we assured them we had no interest in attacking them despite our militancy. Those paranoid bovines are fools! If they want war between us so badly, then so be it!"
+
+Option A: "To war!"
+  - add_stability = -0.05
+  - create_wargoal
+  - triggers: sicameon.124
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.124 [triggered by sicameon.126]
+--------------------------------------------------------------------------------
+Title: "Sicameon Prepares For War!"
+Description: "It seems the Sicameonese do not take rejection lightly. Our intelligence reports of a military buildup, with troops moving to the coast and their navy patrolling the gulf, sometimes taking provocative actions near our own ships. It seems we were right to not trust these militant, fanatical catbirds. They will regret their hotheadedness."
+
+Option A: "Griffons will never oppress us, leftist or not!"
+  - add_stability = -0.05

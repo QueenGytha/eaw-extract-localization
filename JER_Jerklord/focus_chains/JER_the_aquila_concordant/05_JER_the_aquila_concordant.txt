@@ -1,0 +1,213 @@
+================================================================================
+FOCUS: JER_the_aquila_concordant
+================================================================================
+Name: "The Rila Conference"
+Description: "Victory! The Empire has been defeated, and the Herzland has been liberated into a new, shining republic! But, while we have defeated our enemy, the question still remains of our relationship with our fellow republic. We must meet in Rila with the other republican leaders to decide how to move forward."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: aquileia.171
+  - triggers: aquileia.172
+  - triggers: aquileia.173
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.171
+--------------------------------------------------------------------------------
+Title: "The Aquila Concordat"
+Description: ""The delegation is waiting in the Seaside Suite, Monsieur Baron," said the concierge.
+
+"Not a Baron, just a Citizen now," said the citizen known as Vingt-Fois. He was dressed well, but not ostentatiously, the dark colour of his coat compliments his cobalt-blue feathers. "My compliments to the valet for the speedy transport."
+
+Of course, Monsieur," and with a reverent bow the concierge did as he was told.
+
+Vingt-Fois strode quietly into the room, a wide space painted with a pleasant ocean-blue and patterns resembling sea-shells. Around the edges were pieces of furniture hastily covered with cloth, and embedded at the far end, he could see, was a lone nail from which a portrait of the king once hung. In the middle of the room was the meeting table, upon which was a map of the Herzland. Herzland, the land of emperors: it was wondrous to behold it now, a new bastion of democracy in the very heart of griffon civilization. As he drew further in, he could hear the conversations in progress, and the words spoken evinced excitement and anticipation.
+
+"I think we can work with the Cloudburians," said one delegate, a tall and reedy fellow whose jacket was a little too short. "Their reforms clearly show their commitment to democracy."
+
+"Indeed, and they fought well in the war against the imperialists," said another, a grizzled griffon with a broad beak, the buttons of his waistcoat straining against his girth. "But this 'Pan-Griffonia' idea concerns me. Do they mean to absorb us into their sphere as well?"
+
+"We've done a lot to expand our own sphere," said yet another, the sole female, her left arm subtly concealing the patch on her dress. "I am sure they'll understand the need to maintain- oh!" She noticed Vingt-Fois, and soon the others did, as well. "Monsieur, a pleasure." Her legs dipped down instinctively to curtsy, but she quickly stopped herself, as did all the other griffons who had begun to bow.
+
+"Gentlegriffs, Ma'am," Vingt-Fois greeted, reaching into the pocket of his perfectly-tailored coat and producing a small booklet. "I have considered the situation, and I believe I have some idea of the position we must take.""
+
+Option A: "We shall negotiate with Cloudbury"
+  - triggers: aquileia.174
+
+Option B: "Cloudbury is just another den of tyrants, down with Pan-Griffonianism!"
+  - triggers: aquileia.178
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.174 [triggered by aquileia.171]
+--------------------------------------------------------------------------------
+Title: "The Aquila Concordat"
+Description: "Great news has come to us from Griffenheim: the Aquileian delegation has agreed to recognize our claim to the Herzland, in exchange for confirming our close political ties to them, as well as recognizing their own independence.
+
+While it is certainly excellent that Aquileia is so willing to allow us control over our rightful territory, it is evident that their maneuvers are aimed at keeping themselves politically distinct from us. Accepting their offer would be a blow to the ideal of Pan-Griffonism, but compromises will likely have to be made given our position, if republicanism in general is to be upheld. On the other claw, what might we gain from the riskier option?"
+
+Option A: "Pan-Griffonianism does not bend for pragmatism!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: aquileia.175
+
+Option B: "We agree to their terms"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - triggers: aquileia.176
+
+Option C: "We agree to their terms"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - triggers: aquileia.177
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.175 [triggered by aquileia.174]
+--------------------------------------------------------------------------------
+Title: "The Betrayal"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Unfortunately, the Cloudburians have rejected our generous offer. Truly, their Pan-Griffonist ideology is more dangerous than we expected, and our scouts have already reported aggressive movements by their forces still in the old Empire. All diplomatic and trade relations have come to a halt; Aquileian businessgriffons are expelled from their country while their trade ships refuse to dock at our ports. Aquileia groans as one before this sudden development: our officials struggle to execute a flood of directives from the president's office, and anti-Cloudbury rallies by the wrathful citizenry roil the streets. The achievements of our nation are threatened by the duplicitous northerners. We cannot permit them to destroy our Republic!"
+
+Option A: "They have shown their true colours!"
+  - add_war_support = 0.10
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.176 [triggered by aquileia.175]
+--------------------------------------------------------------------------------
+Title: "A Victory For Democracy"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Happily, the Cloudburians have accepted our wise offer. Even now, their delegates and ours hammer out the final details, and Vingt-Fois further assures us that this will include an affirmation of our alliance with them. Perhaps they might even be open to a more decentralized vision of Pan-Griffonism.
+
+A bright future awaits both our nations as we stand together, in true Fraternity, as defenders of democracy. Let monarchs and dictators beware!"
+
+Option A: "Forwards to victory!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.177 [triggered by aquileia.176]
+--------------------------------------------------------------------------------
+Title: "A Victory For Democracy"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Happily, the Cloudburians have accepted our wise offer. Even now, their delegates and ours hammer out the final details, and Vingt-Fois confirms that the conference is also drafting a treaty to formally establish an alliance between us. Perhaps they might even be open to a more decentralized vision of Pan-Griffonism.
+
+A bright future awaits both our nations as we stand together, in true Fraternity, as defenders of democracy. Let monarchs and dictators beware!"
+
+Option A: "Forwards to victory!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.178 [triggered by aquileia.177]
+--------------------------------------------------------------------------------
+Title: "The Aquileian Betrayal"
+Description: "Terrible news has come to us from Griffenheim: the Aquileian delegation has insisted upon the independence of the Herzland! Diplomatic and trade relations have completely broken down in the face of this announcement; Aquileian traders depart from our country in haste, while our own commercial shipping is barred from their ports. Our troops at their borders grow restless from anticipation, with several units reporting Aquileian infiltrators menacing our areas of operation. Our government is reeling from this treachery - our administrative apparatus is backlogged with orders from above - and our citizens protest in the streets, full of dismay and anger towards the Aquileians. The cause of Pan-Griffonism appears gravely wounded as our achievements are snatched from our claws by the insidious southerners. We cannot allow them to get away with this betrayal!"
+
+Option A: "Those damn cheese eating surrender pigeons!"
+  - add_war_support = 0.10
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.172
+--------------------------------------------------------------------------------
+Title: "The Aquila Concordat"
+Description: ""The delegation is waiting in the Seaside Suite, Monsieur Baron," said the concierge.
+
+"Not a Baron, just a Citizen now," said the citizen known as Vingt-Fois. He was dressed well, but not ostentatiously, the dark colour of his coat compliments his cobalt-blue feathers. "My compliments to the valet for the speedy transport."
+
+"Of course, Monsieur," and with a reverent bow the concierge did as he was told.
+
+Vingt-Fois strode quietly into the room, a wide space painted with a pleasant ocean-blue and patterns resembling sea-shells. Around the edges were pieces of furniture hastily covered with cloth, and embedded at the far end, he could see, was a lone nail from which a portrait of the king once hung. In the middle of the room was the meeting table, upon which was a map of the Herzland. Herzland, the land of emperors: it was wondrous to behold it now, a new bastion of democracy in the very heart of griffon civilization. As he drew further in, he could hear the conversations in progress, and the words spoken evinced cautious optimism.
+
+"The Cloudburians seem to be reasonable," said one delegate, a tall and reedy fellow whose jacket was a little too short. "They appear to be as committed to republicanism as we are."
+
+"We can't deny that they're ambitious, however," said another, a grizzled griffon with a broad beak, the buttons of his waistcoat straining against his girth. "'Pan-Griffonism' means all griffons, including those in Aquileia. What if they try to make a move against us?"
+
+"They would not endanger the republican experiment," said yet another, the sole female, her left arm subtly concealing the patch on her dress. "Prudence will win out, I am sure of- oh!" She noticed Vingt-Fois, and soon the others did, as well. "Monsieur, a pleasure." Her legs dipped down instinctively to curtsy, but she quickly stopped herself, as did all the other griffons who had begun to bow.
+
+"Gentlegriffs, Ma'am," Vingt-Fois greeted, reaching into the pocket of his perfectly-tailored coat and producing a small booklet. "I have considered the situation, and I believe I have some idea of the position we must take.""
+
+Option A: "We shall negotiate with Cloudbury"
+  - triggers: aquileia.174
+
+Option B: "Cloudbury is filled with cowards and tyrants, down with Pan-Griffonianism!"
+  - triggers: aquileia.178
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.174 [triggered by aquileia.172]
+--------------------------------------------------------------------------------
+Title: "The Aquila Concordat"
+Description: "Great news has come to us from Griffenheim: the Aquileian delegation has agreed to recognize our claim to the Herzland, in exchange for confirming our close political ties to them, as well as recognizing their own independence.\n\nWhile it is certainly excellent that Aquileia is so willing to allow us control over our rightful territory, it is evident that their maneuvers are aimed at keeping themselves politically distinct from us. Accepting their offer would be a blow to the ideal of Pan-Griffonism, but compromises will likely have to be made given our position, if republicanism in general is to be upheld. On the other claw, what might we gain from the riskier option?"
+
+Option A: "Pan-Griffonianism does not bend for pragmatism!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: aquileia.175
+
+Option B: "We agree to their terms"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - triggers: aquileia.176
+
+Option C: "We agree to their terms"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - triggers: aquileia.177
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.175 [triggered by aquileia.174]
+--------------------------------------------------------------------------------
+Title: "The Betrayal"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Unfortunately, the Cloudburians have rejected our generous offer. Truly, their Pan-Griffonist ideology is more dangerous than we expected, and our scouts have already reported aggressive movements by their forces still in the old Empire. All diplomatic and trade relations have come to a halt; Aquileian businessgriffons are expelled from their country while their trade ships refuse to dock at our ports. Aquileia groans as one before this sudden development: our officials struggle to execute a flood of directives from the president's office, and anti-Cloudbury rallies by the wrathful citizenry roil the streets. The achievements of our nation are threatened by the duplicitous northerners. We cannot permit them to destroy our Republic!"
+
+Option A: "They have shown their true colours!"
+  - add_war_support = 0.10
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.176 [triggered by aquileia.175]
+--------------------------------------------------------------------------------
+Title: "A Victory For Democracy"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Happily, the Cloudburians have accepted our wise offer. Even now, their delegates and ours hammer out the final details, and Vingt-Fois further assures us that this will include an affirmation of our alliance with them. Perhaps they might even be open to a more decentralized vision of Pan-Griffonism.\n\nA bright future awaits both our nations as we stand together, in true Fraternity, as defenders of democracy. Let monarchs and dictators beware!"
+
+Option A: "Forwards to victory!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.177 [triggered by aquileia.176]
+--------------------------------------------------------------------------------
+Title: "A Victory For Democracy"
+Description: "A telegram from Citizen Vingt-Fois arrived early this morning to update us on the status of his negotiations. Happily, the Cloudburians have accepted our wise offer. Even now, their delegates and ours hammer out the final details, and Vingt-Fois confirms that the conference is also drafting a treaty to formally establish an alliance between us. Perhaps they might even be open to a more decentralized vision of Pan-Griffonism.\n\nA bright future awaits both our nations as we stand together, in true Fraternity, as defenders of democracy. Let monarchs and dictators beware!"
+
+Option A: "Forwards to victory!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.178 [triggered by aquileia.177]
+--------------------------------------------------------------------------------
+Title: "The Aquileian Betrayal"
+Description: "Terrible news has come to us from Griffenheim: the Aquileian delegation has insisted upon the independence of the Herzland! Diplomatic and trade relations have completely broken down in the face of this announcement; Aquileian traders depart from our country in haste, while our own commercial shipping is barred from their ports. Our troops at their borders grow restless from anticipation, with several units reporting Aquileian infiltrators menacing our areas of operation. Our government is reeling from this treachery - our administrative apparatus is backlogged with orders from above - and our citizens protest in the streets, full of dismay and anger towards the Aquileians. The cause of Pan-Griffonism appears gravely wounded as our achievements are snatched from our claws by the insidious southerners. We cannot allow them to get away with this betrayal!"
+
+Option A: "Those damn cheese eating surrender pigeons!"
+  - add_war_support = 0.10
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.173
+--------------------------------------------------------------------------------
+Title: "The Entente Triumphant"
+Description: "It was a sunny day in Griffenheim, and the flag of the young republic wafted gently in the breeze from its perch atop the Reichstag, a magnificent domed building that had once been a royal residence. On the ground below, frenetic activity had erupted as griffons gathered right outside, in the newly renamed Platz der Republik. A couple of large speakers, hooked up to a public announcement system, had been erected, ready to receive input from the gathering within, and as the minutes passed the crowd pressed closer to them, eager and impatient.
+
+Inside the Reichstag, the representatives of the people of the Herzland were in the special session. The Aquileians, the guarantors of their new liberty, had requested this meeting to inform them of an important political development, but what exactly this could be was subject to much speculation. The Herzlanders whispered to each other and gazed at the Aquileians at the far end, by the speaker's podium. There was a tall and reedy fellow whose jacket was a little too short. Next to him was a grizzled griffon with a broad beak, the buttons of his waistcoat straining against his girth. Nearby was the sole female, her left arm subtly concealing the patch on her dress.
+
+One among them stood out from all the rest by his noble demeanour, his distinct cobalt-blue feathers, his perfectly tailored suit. The Herzlanders knew him as Vingt-Fois, the leader of the delegation. Some even knew that he had once been a baron. He stepped forward to the podium and, reaching into his coat pocket, produced the notes of his speech, which stated thus, among other things:
+
+"My dearest friends, today we make a stand against monarchy and dictatorship. Today, Aquileia stands with their fellow democrats, and declares that the Herzland will remain free and independent forevermore!"
+
+The applause within the Reichstag was deafening, and the hearty cheers from the crowd outside echoed into the halls. Herzland, the land of emperors: it was wondrous to behold it now, a bastion of democracy in the very heart of griffon civilization, the dreams of an entire people at last made a reality."
+
+Option A: "Towards a brighter future!"
+  - add_political_power = 100
+  - add_stability = 0.10

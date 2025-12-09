@@ -1,0 +1,110 @@
+================================================================================
+DECISION: GRF_send_mercs_dec
+================================================================================
+Name: "Offer a Contract to [From.GetName]"
+Description: "[This.GetGRF_send_mercs_dec_desc]"
+
+
+Triggered Events:
+  - griffons.62
+  - griffons.65
+  - griffons.67
+  - griffons.68
+  - griffons.69
+  - griffons.66
+
+--------------------------------------------------------------------------------
+EVENT: griffons.62
+--------------------------------------------------------------------------------
+Title: "[From.GetName] offers us Mercenearies"
+Description: "To bolster our forces, a few shady figures from [From.GetName] have approached us, offering us to rent some of their soldiers as mercenaries for our cause. Needless to say, strengthening our numbers and fighting force would be a great opportunity at this time, though we should reconsider whether or not we can afford to rent these foreign troops. A delayed payment might be needed, if at all possible, in case we do decide to accept this opportunity."
+
+Option A: "We need their guns and soldiers."
+  - set_country_flag = agreed_to_mercs_
+  - clr_country_flag = mercs_considered
+  - clr_country_flag = mercs_considered_
+  - triggers: griffons.65
+
+Option B: "Ask for a delayed payment."
+  - triggers: griffons.67
+
+Option C: "We don't need foreign mercenaries!"
+  - clr_country_flag = mercs_considered
+  - clr_country_flag = mercs_considered_
+  - triggers: griffons.66
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.65 [triggered by griffons.62]
+--------------------------------------------------------------------------------
+Title: "Mercenaries for [From.GetName]"
+Description: "As agreed with our partners over in [From.GetName], a shipment of mercenaries has been delivered to them and arrived earlier today in their capital. These skilled troops shall support [From.GetName] in their efforts...so long as we're being paid, obviously."
+
+Option A: "All is as planned, then."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.67 [triggered by griffons.62]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] wants to delay their payment"
+Description: "Although our initial agreement with [From.GetName] was that we would send them mercenary troops to fight for their cause in exchange for immediate payment, diplomats from [From.GetName] have now approached us and made it clear that their government wishes to delay the payment for these troops until a later date, stating that they couldn't risk diverting any of their industrial base for the payment currently.\n\nThis COULD be a genuine request, though on the other side they might simply be trying to trick us..."
+
+Option A: "We can wait."
+  - set_country_flag = mercs_delayed_payment_
+  - set_country_flag = agreed_to_mercs_
+  - clr_country_flag = mercs_considered
+  - clr_country_flag = mercs_considered_
+  - triggers: griffons.68
+
+Option B: "No money, no mercenaries."
+  - clr_country_flag = mercs_considered
+  - clr_country_flag = mercs_considered_
+  - triggers: griffons.69
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.68 [triggered by griffons.67]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] agrees to delayed payment"
+Description: "[From.GetName] has agreed to our request for a delayed payment for their mercenary troops. We can focus on what is really important for now, and think about paying those greedy griffons later."
+
+Option A: "Very good."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.69 [triggered by griffons.67]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] refuses delayed payment"
+Description: "Despite the best of efforts from our diplomats, the greedy and shady businessbirds over in [From.GetName] have denied our request for a delayed payment for their mercenaries, saying that it was nothing but an attempted scam, and that no payment would mean no mercenaries, as well."
+
+Option A: "Greedy bastards!"
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.66 [triggered by griffons.62]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses our Offer"
+Description: "[From.GetAdjective] officials have contacted us, stating that they are not interested in our offer of private military support in their ongoing war."
+
+Option A: "But... the money!"
+

@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: BRF_new_beginings
+================================================================================
+Name: "A New Beginning"
+Description: "Rumours are spreading amongst our subjects that something is wrong with the King. He has not been seen in public for weeks now and has not left his palace once. Clearly, something strange is taking place..."
+
+Prerequisites: BRF_humble_opinion AND BRF_finance_economic
+Cost: 8 days
+
+Effects:
+  - add_political_power = -100
+  - add_stability = -0.05
+  - triggers: brodfeld_rework.11
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.11
+--------------------------------------------------------------------------------
+Title: "A New Beginning"
+Description: "The King finally appeared in public today and declared he had an announcement to make. A large, curious crowd gathered in front of his palace to hear what he had to say. When he finally came to the balcony and greeted his subjects, he was accompanied by his son Tomado.
+
+"Griffons of Prywhen! Long have you suffered under my rule, and at last I am willing to admit it. I am no God and am thus flawed just like any griffon, and have made many mistakes in my life. Now it is time for this to change! It is time for you to control your own fate. I hereby announce that the state of emergency has been lifted and a new liberal constitution has been ratified. Brodfeld will from now on be a constitutional monarchy, like that of distant Feathisia. I will not abdicate, but my responsibilities and powers have been greatly reduced. The senate will be expanded and its members will not be appointed by me, but elected by you. My dear griffons, after everything that has happened, you deserve to be free!"
+
+The crowd stared at the King in silent shock for a moment, before some griffons cheered in jubilation and praised the King. The joy soon spread and everyone chanted "Long live the King! Eviliana bless you!"
+
+Kloseu smiled and turned to his son, who was watching the celebrating crowd with teary eyes.
+
+"Thank you, son," Kloseu said and embraced him tightly."
+
+Option A: "Prywhen is truly free at last!"
+  - triggers: brodfeld_news.1
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_news.1 [triggered by brodfeld_rework.11]
+--------------------------------------------------------------------------------
+Title: "The Brodfeldian Thaw"
+Description: "[This.GetNewspaperHeader]The King's rule in Brodfeld is not what it used to be. Increased pluralism, combined with extended political reforms, have led to the monarchy taking more and more the trappings of a democracy. While this doesn't necessarily mean that the King has given up his reign on power, it does mean that the commoners now have some chance of making their voice heard."
+
+Option A: "Will he apologize for the purges as well?"
+
+Option B: "Has [From.GetLeader] gone insane?!"
+
+Option C: "A welcome development!"

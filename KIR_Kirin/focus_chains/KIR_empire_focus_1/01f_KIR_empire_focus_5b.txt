@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: KIR_empire_focus_5b
+================================================================================
+Name: "The New Realm Party"
+Description: "It is time to reinstall at least the dressings of a functional democracy; namely, the right to vote. But we would be foolish to give that right freely back to the uneducated kirin of the Realm; rather, we will focus on finding a system to make sure that the majority of votes are controlled by party loyalists."
+
+Prerequisites: KIR_empire_focus_4a AND KIR_empire_focus_4b
+Cost: 4 days
+
+Effects:
+  - set_country_flag = KIR_empire_focus_5b_effect_flag
+  - triggers: kirin_council.56
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.56
+--------------------------------------------------------------------------------
+Title: "Voting for the Vote"
+Description: "Silver Silks yawned and idly twirled her cigarette holder in her magic, watching the smoke trail from the end as some NAKP peon named Simple Survey or something like that prattled off on something about voting rights. Silver genuinely wished she was anywhere but here; the stallion speaking had a terribly grating voice, and this meeting was the type of thing she would usually delegate somekirin else to attend in her place. But when the NAKP had summoned representatives from all the corporations to attend to discuss the matter, Silver's advisor had suggested that she attend the meeting in person in case it was important. But all Simple Survey had done was make some kind of half-baked lesson in the values of democracy and suffrage in the Empire, and Silver was bored. She'd need to find a new advisor after she got home and fired the old one for suggesting she attend this boring meeting.
+
+"And now, to the meat of the matter," Survey said, and Silver sighed in relief and pointed her ears up to at least take in the crux of the matter that she'd wasted her day on. "The NAKP values democracy, of course. When done correctly, and under the guidance of a benevolent state apparatus, the private sector, and the mature leadership of the national Party, democracy facilitates and enshrines the principles conductive to commercial-esque competition in a free marketplace of ideas, engendering an incentive for political organizations to provide the best value service to stakeholder-electors. Thusly, the Party, in its wisdom, and to achieve this vision of a harmonic and stable democratic system of governance, will implement limited electoral reforms to allow stakeholders from all sections of society to determine Kiria's political direction.
+
+"How will we accomplish this?" Survey continued, and a slide projector clicked over to a set of bullet points. "The executive council has come up with two proposals, which we will vote on. The first is an electoral system wherein propertied individuals and entities will be able to cast votes proportional to the total value of their assets. This will encompass corporations, landowners, and those other propertied stakeholders in society. There is also an alternative: the so-called "suffragette lottery" model, wherein kirin purchase "franchise shares". There is a lottery that determines which 30% of the shares will become actual votes. Don't be put off by the utter radicalness of this proposal, good friends; of course, corporations can purchase franchise shares en masse, but the marginal element of randomness is supposed to act as an equalizer."
+
+"Good, good, can we get on with it, though?" Silver asked, finally exhausted enough by the meeting to raise her voice and force a vote. The entire ordeal mattered little to her; as the wealthiest kirin in the Realm, she knew her voice was the loudest no matter how the NAKP pitched its sham democracy."
+
+Option A: "Let everykirin's voice be weighted by the size of her assets."
+  - add_stability = 0.05
+
+Option B: "Let everykirin's voice be weighted by the number of tickets she holds."
+  - add_political_power = 150

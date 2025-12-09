@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: CTH_remove_term_limit
+================================================================================
+Name: "Remove The Term Limit"
+Description: "According to the constitution, the Sufrit of Colthage cannot be re-elected infinitely. However, it is clear to all that without Orzagid's visionary leadership, the Republic is doomed to descend once more into chaos and civil war. An emergency amendment must be made to remedy this problem and save Colthage!"
+
+Prerequisites: CTH_power_to_the_party AND CTH_finest_army_on_the_equator
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.167
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.167
+--------------------------------------------------------------------------------
+Title: "Sufrit Forevermore"
+Description (variant 1): "The day that Zarvad Orzagid signed a controversial amendment to the constitution removing the term limit for Sufrit, making it possible for him to be re-elected indefinitely, seemed to signal the beginning of a new era for Colthage. However, that era came to an end shockingly fast. Not long after signing the amendment, he was shot dead while visiting a cafe by a zebra who professed to be a member of the Cult of the Dark One.
+
+The government's investigation into the killing found a trail leading to the leader of the shadowy organisation, Ziempsal Zannid, but she has thus far evaded capture. It is suspected the assassin shot Orzagid because of his anti-religious reforms, but some have speculated that he may have been hired by an unknown third party.
+
+Whatever the case, the CRP chose to nominate Azruzaal Azarago—a widely respected general—as Orzagid's successor. Promising to restore true democracy to Colthage, Azarago wasted no time nullifying the term limit extension. In an interview with the Hippone Herald, he was quoted as saying: "I have seen many successful zebras fail after they start fearing they might lose what they have built.""
+Description (variant 2): "Ambition comes in many forms, most of them selfish. But selfless ambition exists, and it is a rare blessing to have.
+
+Azruzaal Azarago was born in the Colthaginian city of Zur to an upper-middle-class family of intellectuals, seemingly destined for a life of going to university, sitting back and discussing philosophy, and doing nearly nothing else. But then, one day, he announced to his parents he wanted to join the military, and they wished him farewell without much fuss. Enrolling in an officer school, Azruzaal quickly noticed flaws with the Colthaginian military. Its reliance on mercenaries, corrupt command structure, and far more all caused fatal problems in the system. But Azruzaal kept his mouth shut. He would have opportunities to fix it all someday.
+
+Azruzaal's first assignment was the management of roads and dikes in the Karamane region. He remained there for years until the arrival of the Storm King. Leading his unit underground, Azruzaal calmly guided the soldiers under his command towards survival and freedom upon the eventual liberation of Colthage, but without much of the publicity of Zalathel Zarca's own resistance effort. Returning to his post as a military engineer, Azruzaal soon was contacted by officers and politicians affiliated with Zanno Mzelqatid and signed on to their program resisting Zarca's rule.
+
+What can be learned from Azruzaal's story is that sometimes the simplest people are the most reliable. Azruzaal has performed no great acts of heroism or political bravado in his life. He has simply done his service to the Colthaginian people at every opportunity. And one day, that responsibility will be to wage war, and by Za'al above, he shall do it."
+
+Option A: "The Revolution lives on!"
+  - add_stability = -0.1
+  - remove_ideas = CTH_spymaster
+  - set_country_flag = CTH_orzagid_dead
+  - set_country_flag = CTH_spymaster_blocked
+  - clr_country_flag = CTH_peak_democracy

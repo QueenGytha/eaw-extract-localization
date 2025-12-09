@@ -1,0 +1,117 @@
+================================================================================
+FOCUS: SIC_wingbardy_detente
+================================================================================
+Name: "Wingbardian Detente"
+Description: "Despite long being fellows under the ancient Karthin Empire, these past thousand years have put us at odds with Wingbardy, first as economic rivals during the confederation period, and then as military enemies when they were under the claw of the Grovers. With the Empire's collapse, perhaps now could be the time to start anew with the Jewel of the South."
+
+Prerequisites: SIC_jojo_bizarre_adventure AND (SIC_appeasing_blackrock OR SIC_invade_blackhallow)
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.41
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.41
+--------------------------------------------------------------------------------
+Title: "Preparing A Delegation To Wingbardy"
+Description: "As we look outside of our own borders for protection, one of the names mentioned in passing was the Kingdom of Wingbardy. Not far from our own lands, in fact, close enough that you can spot it from Jojo, it is a formidable power in its own right and leads the Karthinian Pact. In fact, Wingbardy has turned out to be a so popular name amongst the government that a delegation is being prepped for a visit to the Kingdom. While there is no certainty about an acceptance of our petitions to them, we still need to determine exactly what we should write in it.
+
+Option #1, a mutual guarantee of independence. This is arguably the option to take if anyone but Wingbardy are looking to attack us in the future, which will bring in the Karthinian Pact on our side in a future war with, for example, the Prywhenian Liberation Army or Falcor. However, on the other talon, if Wingbardy is attacked, we would be forced to join or look like backstabbing opportunists.
+
+Of course, there's another option available, a non-aggression pact. If Wingbardy is looking to expand towards us, we should seek a non-aggression pact with them, to protect ourselves, if nothing else. But, can a Wingbardy that is already on an expansionist route really be stopped by a treaty? 
+
+In any case, the final decision has been left to the government instead of the bureaucracy. A decision must be taken."
+
+Option A: "Ask for a mutual guarantee."
+  - triggers: sicameon.42
+
+Option B: "Ask for a mutual pact of peace."
+  - triggers: sicameon.22
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.42 [triggered by sicameon.41]
+--------------------------------------------------------------------------------
+Title: "Sicameon Proposes A Mutual Guarantee"
+Description: "A petition arrived from the Parishes of Sicameon today, with an offer. A mutual guarantee of our independence from outside powers. While it would prevent us, like in an non-aggression pact from using our full range of tools outside of our borders, it could shore up our flanks against an invasion, if one such should happen.\n\nWe should note, however that we can probably find a way later to get out of this...just don't take too much care of our reputation abroad."
+
+Option A: "We accept."
+  - triggers: sicameon.43
+
+Option B: "We have other plans for them."
+  - triggers: sicameon.21
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.43 [triggered by sicameon.42]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Mutual Guarantee"
+Description: "We have today signed a historic treaty. A treaty that will provide for our common defence, wherever it may be needed, against whomever may attack us or out new allies. Whenever, wherever, whomever."
+
+Option A: "We shall defend each other!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.43]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"

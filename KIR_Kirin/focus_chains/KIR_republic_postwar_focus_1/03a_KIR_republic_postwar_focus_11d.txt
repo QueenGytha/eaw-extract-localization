@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: KIR_republic_postwar_focus_11d
+================================================================================
+Name: "Science Serves the Faith"
+Description: "We cannot let up upon our vigilance just as we begin to enjoy the fruits of our labor. Always lurking in the shadows are heretical ways of thinking, opponents to The Rising Fire which fester in all sorts of institutions and aspects of life. The new Technical University is not immune, and thus must be closely monitored."
+
+Prerequisites: KIR_republic_postwar_focus_7a AND KIR_republic_postwar_focus_14b
+Cost: 3 days
+
+Effects:
+  - set_country_flag = KIC_small_arms_inventor_available
+  - set_country_flag = KIC_aerospace_engineer_available
+  - triggers: kirin_republic.43
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.43
+--------------------------------------------------------------------------------
+Title: "Corralling the Collegium"
+Description: "Lasting Luminance leafed through the papers her aide brought to her and sipped on rice wine as the day wound down and the sun set over Chrysanthemum. She thought that being a Standard-Commander of the Cleansing Fire would have been a more rewarding post now that the Realm was saved, but truth be told, she spent most of her days running what felt like a daycare for potential dissidents. First Priestess Rising Sun had rewarded her services during the war by putting her standard in charge of keeping tabs on what kirin from the All-Kirin Collegium remained in the Realm to ensure that they didn't attempt to spread ideas that could undermine the authority of the Rising Fire and tempt the people to heresy. It was hardly a glorious post, and Luminance wondered why they didn't just kick them all out of the country, but so long as they had sworn to serve the new Republic, they had been allowed to keep their posts.
+
+One of the papers that crossed her desk involved one such member of the intelligentsia, an aerospace engineer by the name of Foehn Torrent. After the war, he had sworn his oath of loyalty and been appointed director of the Republic Army's air force development programme, and after establishing a record of quality and patriotic work, his Rising Fire supervisor had submitted a letter on his behalf requesting the loosening of the restrictions on Foehn's movement, curfew, and mandatory monthly reports to the headquarters in Chrysanthemum. It was the last point that warranted the petition; Luminance knew that all the kirin the Cleansing Fire kept an eye on had to make the journey to Chrysanthemum in person to report on their activities, and the journey was lengthy and tiring. The lost time could better be spent on furthering their work instead of traveling across the Realm.
+
+Luminance blew a strand of her mane out of her eyes and took another sip of her wine. She still didn't trust any of the kirin who served in the Collegium, and she regularly rejected petitions like this one. But Foehn at least had kirin to vouch for him and a track record of success and loyalty. Besides, maybe if she accepted, then that would be one fewer report that crossed her desk in the future."
+
+Option A: "We have to keep a close eye on these kirin. If you give an inch they'll take a mile."
+  - add_stability = 0.03
+  - add_ideas = KIC_science_serves_the_state_idea
+
+Option B: "Foehn Torrent, like many others, have proven their loyalty to the Realm."
+  - add_political_power = -75

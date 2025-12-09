@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: CHN_post_war_2_c
+================================================================================
+Name: "No Rest for the Wicked"
+Description: "Sizeable swathes of the Equestrian population languish in prison camps; POWs, dissidents, prominent pony leaders, and other undesirables. The amount of resources and personnel dedicated to their incarceration is quite extortionate. The formation of a penal service corps comprised of such criminals will allow them to work for their rehabilitation by contributing to the economy as unskilled labour."
+
+Prerequisites: (CHN_post_war_2_b OR CHN_post_war_3_b)
+Cost: 2 days
+
+Effects:
+  - add_ideas = CHN_equestrian_penal_service_corps
+  - Grants Idea: "Equestrian Penal Service"
+  - triggers: changelings_paxchrysalia.32
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.32
+--------------------------------------------------------------------------------
+Title: "The Equestrian Penal Service Corps"
+Description: "The knock on his door took [CHN_GetJachsRank] Jachs' attention away from the reports on his desk. "Come in," he said, taking the opportunity to stretch and work some of the stiffness out of his joints. [CHN_GetAlcippeRank] Alcippe stepped through the opening door, quickly saluting the [CHN_GetJachsRank]. "The representatives from the EPSC are here, [CHN_GetJachsRank]," she said. "Shall I send them in?"
+
+Jachs sighed and rubbed a hoof to his temple. How he'd been dreading this meeting all day. "I'd rather you didn't, but I don't have much choice in the matter," he said, eventually dismissing her with a wave of his hoof. As Alcippe slipped away to fetch the representatives, Jachs sifted through the papers on his desk until he pulled out the Equestrian Penal Service Corps' recommendations for how to use Equestrian prisoners of war, dissidents, and conscripted civilians in furthering the economic interest of the hives. Once again, even briefly glancing through the callous proposal made his blood boil, but he tried not to let that emotion show as Alcippe knocked on the door again and opened it for the representatives to enter. He was an officer of the Heer first and a person second, and it was best to maintain that decorum.
+
+But that didn't stop him from chastising the changelings in front of him before they could even sit down. "I've read through your proposal, representatives," he said, tapping the piece of paper on his desk, "and I have to say I'm disappointed in your behavior towards these ponies. Harsh quotas for labour camps enforced with physical violence and torture? No guarantees for necessities like food, water, and shelter? The seizure of any accused's property without trial or due process? If I didn't know any better, representatives, I'd be led to believe that you intend to make slaves out of our prisoners."
+
+The harsh confrontation stopped the two representatives in their tracks, until the shorter, fatter bug, who Jachs felt looked remarkably like a maggot stuffed full with rotting flesh, put on a disarming smile and rubbed his hooves together. "Is it not what ponies deserve, [CHN_GetJachsRank]?" the changeling said. "They dared to stand up to us during the war. Their soldiers killed thousands upon thousands of loyal changeling infantry. They had the audacity to cling to their useless princesses instead of accepting the right of our rule. Why should they deserve anything other than labour and servitude for their defiance? After all, it is what our Queen wants out of them... though I suppose she left the final decision up to you, didn't she, [CHN_GetJachsRank]?""
+
+Option A: "The ponies deserve at least some rights."
+  - add_political_power = -70
+  - set_country_flag = CHN_event_32_lets_be_kind_flag
+
+Option B: "They shall earn their redemption through work."
+  - Grants Idea: "Equestrian Penal Service"

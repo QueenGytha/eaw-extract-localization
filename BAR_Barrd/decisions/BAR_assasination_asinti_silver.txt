@@ -1,0 +1,52 @@
+================================================================================
+DECISION: BAR_assasination_asinti_silver
+================================================================================
+Name: "Silver Star and Asinti"
+Description: "It seems like they have things to §Rsettle§!."
+
+
+Triggered Events:
+  - barrad_death.1
+  - barrad_death.711
+  - barrad_death.721
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.1
+--------------------------------------------------------------------------------
+Title: "Silver Star-Asinti Disagreements"
+Description: "Relations between Asinti and Silver Star, while never particularly cordial, have disintegrated to the point where the two are now actively plotting assassination attempts against each other. At this point, there is no going back. The only question now is which one will orchestrate an attack on the other first."
+
+Option A: "Silver Star attempts to kill Asinti first."
+  - triggers: barrad_death.711
+  - triggers: barrad_death.721
+
+Option B: "Asinti attempts to kill Silver Star first."
+  - triggers: barrad_death.721
+  - triggers: barrad_death.711
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.711 [triggered by barrad_death.1]
+--------------------------------------------------------------------------------
+Title: "Asinti is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Asinti. This development marks the end of the long simmering feud between Asinti and Silver Star. Although Asinti made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Silver Star has salvaged all that he could from Asinti's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "Are we still calling it the Pentarchy?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.721 [triggered by barrad_death.1]
+--------------------------------------------------------------------------------
+Title: "Silver Star is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Silver Star. This development marks the end of the long simmering feud between Asinti and Silver Star. Although Silver Star made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Asinti has salvaged all that he could from Silver Star's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "How ironic."
+

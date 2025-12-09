@@ -1,0 +1,325 @@
+================================================================================
+FOCUS: SRS_war_2
+================================================================================
+Name: "Galvanise Our Enemies"
+Description: "The ponies we are fighting against are members of an oppressed social group, misled into dying for their tribal leaders. We should send a delegation to try and negotiate an end to the conflict with the Northern Tribes, or failing that, instigate the commoner ponies into rebellion."
+
+Prerequisites: SRS_war_tree
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: socrep_grif.17
+  - triggers: socrep_grif.102
+  - triggers: socrep_grif.17
+  - triggers: socrep_grif.102
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.17
+--------------------------------------------------------------------------------
+Title: "Mission to the Northern Tribes"
+Description: "When we arrived in these lands we took them by force from the locals. We were desperate back then but that doesn't make it right, and the warriors who have died trying to dislodge us are as much a victim of the chieftains that rule over them. They are deceived by fairy tales of honor and duty to their false gods, and war would only kill thousands more of them. We must try for peace before we do anything else. They would be our comrades, if we only could reach them.
+
+A delegation has been assembled in Skynavia to journey into their lands, meet with the locals and attempt to find a peaceful solution. There has been enough bloodshed already."
+
+Option A: "Godspeed and good luck!"
+  - triggers: socrep_grif.18
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.18 [triggered by socrep_grif.17]
+--------------------------------------------------------------------------------
+Title: "Spreading the Word"
+Description: "Our delegation has crossed the border and slipped past the first line of armed and hostile tribesponies. While the rest of the north is hardly charitably disposed towards us, they still value hospitality too highly to attack us without good cause. We have managed to visit several smaller towns and while we must apply a light touch, the delegation has still managed to begin to disseminate our message among the locals."
+
+Option A: "Please let this work."
+  - triggers: socrep_grif.20
+  - triggers: socrep_grif.19
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.20 [triggered by socrep_grif.18]
+--------------------------------------------------------------------------------
+Title: "Frolicking in the Snow"
+Description: "Today our delegation faced an unusual challenge while passing close to Sleetfell. A group of foals were lying in wait for them and as they passed by them, they began to bombard the delegation with snowballs. This could have ended terribly, but the quick thinking of the guards stopped any violence from breaking out as they began to throw snowballs back at the foals, starting a fierce snowball fight that dragged on for the better part of the hour. 
+
+When the battle ended in a victory for the young ponies, they were reluctant to let the delegation go and instead demanded the delegation help them repair their snow fort. Our delegation chose to play along with the request. This worked out splendidly for everyone involved. Their parents, while initially shocked and afraid for their foals as they found out, became much more positive towards them when finding out the delegation had not only left them without a single bruise, but also played along with them. The delegation was invited to stay the night and found the parents much more receptive listeners for their words after the joy the delegation gave their offspring."
+
+Option A: "We both know our children are the future."
+  - triggers: socrep_grif.21
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.21 [triggered by socrep_grif.20]
+--------------------------------------------------------------------------------
+Title: "Skynavian Meddling"
+Description: "The Skynavians are continuing to spread their propaganda through the lands. More and more, smaller clans have begun to listen to them and the rumblings of discontent are starting to grow. We have to find these agitators now, or they may cause untold grief for our people!"
+
+Option A: "Tell the reavers to hurry!"
+  - add_stability = -0.05
+  - triggers: socrep_grif.22
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.22 [triggered by socrep_grif.21]
+--------------------------------------------------------------------------------
+Title: "The Battle on Ice"
+Description: "While crossing a frozen river, our delegation was ambushed by reaver warriors, the tribes' elite. Coming seemingly out of the snow all around the delegation, the warriors struck without pity and mercy and while our delegation fought beak and claw even retreating to a small frozen island for a last stand, they didn't stand a chance. After a pair of hours, it was obvious there was no hope and as a reaver came up to them, demanding their surrender, there was no other realistic option available. Our delegation is now either dead or prisoners of the tribal elite."
+
+Option A: "We have to do something!"
+  - add_political_power = -20
+  - add_war_support = -0.05
+  - triggers: socrep_grif.23
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.23 [triggered by socrep_grif.22]
+--------------------------------------------------------------------------------
+Title: "The Fate of our Delegates"
+Description: "New Skynavia has been aflame with news of the delegates' capture. Some are still speaking of trying diplomacy but most are convinced that there can only be war now. Still, the communalists have managed to argue for one last chance for peace, if nothing else to save the lives of those who are stuck in captivity. We shall send an ultimatum to the tribesponies' leaders. 
+
+Either they release our comrades, or we will be forced to free them with whatever means necessary, even war."
+
+Option A: "There can still be peace!"
+  - triggers: socrep_grif.24
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.24 [triggered by socrep_grif.23]
+--------------------------------------------------------------------------------
+Title: "The Skynavian Ultimatum"
+Description: "We have received a message from the Skynavians. They demand that we let their infiltrators go, or there will be war. Many argue we should take a stand and not let these southerners push us around, but they have many soldiers. Can we take the risk?"
+
+Option A: "We are not afraid of them!"
+  - triggers: socrep_grif.26
+
+Option B: "Free the catbirds and warn them to never come back."
+  - triggers: socrep_grif.25
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.26 [triggered by socrep_grif.24]
+--------------------------------------------------------------------------------
+Title: "The Ultimatum Refused!"
+Description: "Just as the Congress was about to disperse for the day, a messenger came barreling into the meeting hall, bearing news of the Northern Tribes' response to our ultimatum - it had been refused. Despite our efforts to break the news gently, the leaders of the Internationalists have found out through their own channels of the Northern Tribes' refusal to release our delegates. Their subsequent denunciations of tribal tyranny and calls for immediate military action to rescue our delegates were deafening to all in attendance. Even if we wanted peace, the amount of popular hatred directed towards the Northern Tribes means that if we don't take immediate action, the uproar from the general populace would be furiously antagonistic.
+
+Unbeknownst to the rest of the General Congress, the Internationalists have apparently sent out orders mobilising our troops for war, and several Skynavian units have already begun small-scale skirmishes along the border with the tribal lands, and the relationship with the Tribes is becoming increasingly hostile and warlike.
+
+The Internationalists' rash actions will undoubtly cost them dearly in the upcoming Congressional elections - four of their delegates have been recalled already - but the die has been cast. We must now commit to winning the upcoming military conflict with the Northern Tribes; defeat might very well spell an end to the Skynavian socialist dream."
+
+Option A: "So it is war."
+  - add_political_power = -150
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.25 [triggered by socrep_grif.26]
+--------------------------------------------------------------------------------
+Title: "The Ultimatum Accepted"
+Description: "As our messengers appeared before the tribesponies' leaders and gave the ultimatum, they were slow to give their answer. In the end though, after some deliberation, they thankfully chose to give in and let them go on the condition that they leave these lands and never return. The surviving members of our delegation were roughed up, but still in good spirits, and all of the republic can breathe a sigh of relief at the survival of our brave comrades. Peace has won out once more."
+
+Option A: "They are coming home!"
+  - add_political_power = 25
+  - triggers: socrep_grif.27
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.27 [triggered by socrep_grif.25]
+--------------------------------------------------------------------------------
+Title: "Dogged Perseverance"
+Description: "We have received word from Everfrost's growing communist population that our delegates, despite having been freed by their tribespony captors, have remained in the lands of the Northern Tribes, spreading word of the socialist ideal. We are told that more and more, our delegates are greeted with curiosity rather than hostility, and now they cannot abandon those ponies of the Northern Tribes that they have come to view as comrades."
+
+Option A: "We gave our word though... this may be a problem."
+  - add_stability = -0.05
+  - triggers: socrep_grif.28
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.28 [triggered by socrep_grif.27]
+--------------------------------------------------------------------------------
+Title: "The Skynavian Delegates"
+Description (variant 1): "Should we even be surprised? We got the Skynavians to give their words and yet they break it immediately! No sooner had the damned delegates been freed before they scurry back into the wilds to continue to spread their poison. It's clear what must be done now: there can be no reasoning or peace with the socialists.
+
+To quell the increasing dissent in our lands, we must make an example out of the Skynavians' insolence by marching to their capital and burning it to the ground!
+
+Rally the tribes, we go to war!"
+Description (variant 2): "One of our long-range patrols heading deep into Northern Tribe territory have intercepted a tribal messenger-pony. The contents of the message were of such paramount importance that it was immediately rushed to be read to the General Congress in New Skynavia.
+
+"Should we even be surprised? We got the Skynavians to give their words and yet they break it immediately! No sooner had the damned delegates been freed before they scurry back into the wilds to continue to spread their poison. It's clear what must be done now: there can be no reasoning or peace with the socialists. Rally the tribes, we go to war!"
+
+Having intercepted the plans of the Northern Tribes to begin open warfare with us, we can thus prepare for the conflict to come. Hopefully, our survival will mean that the ponies radicalised by our delegates get the breathing space they need to organise and rise up en masse against their tribal overlords."
+
+Option A: "Crack down on the socialists. Now."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We must prepare well before we go to war."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - create_wargoal
+
+Option C: "I guess this is an understandable reaction..."
+  - add_war_support = 0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.19 [triggered by socrep_grif.28]
+--------------------------------------------------------------------------------
+Title: "The Foreigners"
+Description: "Reports from the east tell of a band of Skynavians who are sneaking through our lands and spreading their poisonous ideology among our people. The southern thieves really are relentless in their pursuit to tear down our way of living. Fiana has ordered the matter to be dealt with, immediately. We are not going to give them any leeway again, not after last time."
+
+Option A: "Send out the raiding parties."
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.102
+--------------------------------------------------------------------------------
+Title: "Sickleclaw's Speech"
+Description: ""I speak to you today reluctantly, my fellow socialists, but fate has deemed it necessary to push us all to this point. What I am about to say and do will not be popular, but it will be necessary all the same. For decades, we have been locked in war with the tribes to the east as they seek to destroy us and have from the very start. This war has bled us for too long, and every year more brave revolutionaries die, with no hope of an ending anywhere."
+
+"This state of affairs cannot, must not, stand any longer! If we are to hope for anything beyond an eternity of slowly bleeding out on the tundras, we must act now, and act decisively! We shall strike fast and we shall strike hard, and all the fury and dedication that carried us through the First Revolution shall once again make the mountains tremble. We will march east, sweeping aside these tribal warriors and their barbarian chieftans, breaking their hold over their subjects and shattering the chains that bind these slaves to primitivism."
+
+"People of Skynavia! We march to war! A war of liberation and socialist triumph!""
+
+Option A: "Sickleclaw's got what it takes!"
+  - add_political_power = -30
+  - add_war_support = 0.05
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.17
+--------------------------------------------------------------------------------
+Title: "Mission to the Northern Tribes"
+Description: "When we arrived in these lands we took them by force from the locals. We were desperate back then but that doesn't make it right, and the warriors who have died trying to dislodge us are as much a victim of the chieftains that rule over them. They are deceived by fairy tales of honor and duty to their false gods, and war would only kill thousands more of them. We must try for peace before we do anything else. They would be our comrades, if we only could reach them.\n\nA delegation has been assembled in Skynavia to journey into their lands, meet with the locals and attempt to find a peaceful solution. There has been enough bloodshed already."
+
+Option A: "Godspeed and good luck!"
+  - triggers: socrep_grif.18
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.18 [triggered by socrep_grif.17]
+--------------------------------------------------------------------------------
+Title: "Spreading the Word"
+Description: "Our delegation has crossed the border and slipped past the first line of armed and hostile tribesponies. While the rest of the north is hardly charitably disposed towards us, they still value hospitality too highly to attack us without good cause. We have managed to visit several smaller towns and while we must apply a light touch, the delegation has still managed to begin to disseminate our message among the locals."
+
+Option A: "Please let this work."
+  - triggers: socrep_grif.20
+  - triggers: socrep_grif.19
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.20 [triggered by socrep_grif.18]
+--------------------------------------------------------------------------------
+Title: "Frolicking in the Snow"
+Description: "Today our delegation faced an unusual challenge while passing close to Sleetfell. A group of foals were lying in wait for them and as they passed by them, they began to bombard the delegation with snowballs. This could have ended terribly, but the quick thinking of the guards stopped any violence from breaking out as they began to throw snowballs back at the foals, starting a fierce snowball fight that dragged on for the better part of the hour. \n\nWhen the battle ended in a victory for the young ponies, they were reluctant to let the delegation go and instead demanded the delegation help them repair their snow fort. Our delegation chose to play along with the request. This worked out splendidly for everyone involved. Their parents, while initially shocked and afraid for their foals as they found out, became much more positive towards them when finding out the delegation had not only left them without a single bruise, but also played along with them. The delegation was invited to stay the night and found the parents much more receptive listeners for their words after the joy the delegation gave their offspring."
+
+Option A: "We both know our children are the future."
+  - triggers: socrep_grif.21
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.21 [triggered by socrep_grif.20]
+--------------------------------------------------------------------------------
+Title: "Skynavian Meddling"
+Description: "The Skynavians are continuing to spread their propaganda through the lands. More and more, smaller clans have begun to listen to them and the rumblings of discontent are starting to grow. We have to find these agitators now, or they may cause untold grief for our people!"
+
+Option A: "Tell the reavers to hurry!"
+  - add_stability = -0.05
+  - triggers: socrep_grif.22
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.22 [triggered by socrep_grif.21]
+--------------------------------------------------------------------------------
+Title: "The Battle on Ice"
+Description: "While crossing a frozen river, our delegation was ambushed by reaver warriors, the tribes' elite. Coming seemingly out of the snow all around the delegation, the warriors struck without pity and mercy and while our delegation fought beak and claw even retreating to a small frozen island for a last stand, they didn't stand a chance. After a pair of hours, it was obvious there was no hope and as a reaver came up to them, demanding their surrender, there was no other realistic option available. Our delegation is now either dead or prisoners of the tribal elite."
+
+Option A: "We have to do something!"
+  - add_political_power = -20
+  - add_war_support = -0.05
+  - triggers: socrep_grif.23
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.23 [triggered by socrep_grif.22]
+--------------------------------------------------------------------------------
+Title: "The Fate of our Delegates"
+Description: "New Skynavia has been aflame with news of the delegates' capture. Some are still speaking of trying diplomacy but most are convinced that there can only be war now. Still, the communalists have managed to argue for one last chance for peace, if nothing else to save the lives of those who are stuck in captivity. We shall send an ultimatum to the tribesponies' leaders. \n\nEither they release our comrades, or we will be forced to free them with whatever means necessary, even war."
+
+Option A: "There can still be peace!"
+  - triggers: socrep_grif.24
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.24 [triggered by socrep_grif.23]
+--------------------------------------------------------------------------------
+Title: "The Skynavian Ultimatum"
+Description: "We have received a message from the Skynavians. They demand that we let their infiltrators go, or there will be war. Many argue we should take a stand and not let these southerners push us around, but they have many soldiers. Can we take the risk?"
+
+Option A: "We are not afraid of them!"
+  - triggers: socrep_grif.26
+
+Option B: "Free the catbirds and warn them to never come back."
+  - triggers: socrep_grif.25
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.26 [triggered by socrep_grif.24]
+--------------------------------------------------------------------------------
+Title: "The Ultimatum Refused!"
+Description: "Just as the Congress was about to disperse for the day, a messenger came barreling into the meeting hall, bearing news of the Northern Tribes' response to our ultimatum - it had been refused. Despite our efforts to break the news gently, the leaders of the Internationalists have found out through their own channels of the Northern Tribes' refusal to release our delegates. Their subsequent denunciations of tribal tyranny and calls for immediate military action to rescue our delegates were deafening to all in attendance. Even if we wanted peace, the amount of popular hatred directed towards the Northern Tribes means that if we don't take immediate action, the uproar from the general populace would be furiously antagonistic.\n\nUnbeknownst to the rest of the General Congress, the Internationalists have apparently sent out orders mobilising our troops for war, and several Skynavian units have already begun small-scale skirmishes along the border with the tribal lands, and the relationship with the Tribes is becoming increasingly hostile and warlike.\n\nThe Internationalists' rash actions will undoubtly cost them dearly in the upcoming Congressional elections - four of their delegates have been recalled already - but the die has been cast. We must now commit to winning the upcoming military conflict with the Northern Tribes; defeat might very well spell an end to the Skynavian socialist dream."
+
+Option A: "So it is war."
+  - add_political_power = -150
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.25 [triggered by socrep_grif.26]
+--------------------------------------------------------------------------------
+Title: "The Ultimatum Accepted"
+Description: "As our messengers appeared before the tribesponies' leaders and gave the ultimatum, they were slow to give their answer. In the end though, after some deliberation, they thankfully chose to give in and let them go on the condition that they leave these lands and never return. The surviving members of our delegation were roughed up, but still in good spirits, and all of the republic can breathe a sigh of relief at the survival of our brave comrades. Peace has won out once more."
+
+Option A: "They are coming home!"
+  - add_political_power = 25
+  - triggers: socrep_grif.27
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.27 [triggered by socrep_grif.25]
+--------------------------------------------------------------------------------
+Title: "Dogged Perseverance"
+Description: "We have received word from Everfrost's growing communist population that our delegates, despite having been freed by their tribespony captors, have remained in the lands of the Northern Tribes, spreading word of the socialist ideal. We are told that more and more, our delegates are greeted with curiosity rather than hostility, and now they cannot abandon those ponies of the Northern Tribes that they have come to view as comrades."
+
+Option A: "We gave our word though... this may be a problem."
+  - add_stability = -0.05
+  - triggers: socrep_grif.28
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.28 [triggered by socrep_grif.27]
+--------------------------------------------------------------------------------
+Title: "The Skynavian Delegates"
+Description (variant 1): "Should we even be surprised? We got the Skynavians to give their words and yet they break it immediately! No sooner had the damned delegates been freed before they scurry back into the wilds to continue to spread their poison. It's clear what must be done now: there can be no reasoning or peace with the socialists.\n\nTo quell the increasing dissent in our lands, we must make an example out of the Skynavians' insolence by marching to their capital and burning it to the ground!\n\nRally the tribes, we go to war!"
+Description (variant 2): "One of our long-range patrols heading deep into Northern Tribe territory have intercepted a tribal messenger-pony. The contents of the message were of such paramount importance that it was immediately rushed to be read to the General Congress in New Skynavia.\n\n"Should we even be surprised? We got the Skynavians to give their words and yet they break it immediately! No sooner had the damned delegates been freed before they scurry back into the wilds to continue to spread their poison. It's clear what must be done now: there can be no reasoning or peace with the socialists. Rally the tribes, we go to war!"\n\nHaving intercepted the plans of the Northern Tribes to begin open warfare with us, we can thus prepare for the conflict to come. Hopefully, our survival will mean that the ponies radicalised by our delegates get the breathing space they need to organise and rise up en masse against their tribal overlords."
+
+Option A: "Crack down on the socialists. Now."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We must prepare well before we go to war."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - create_wargoal
+
+Option C: "I guess this is an understandable reaction..."
+  - add_war_support = 0.05
+  - set_country_flag = SRS_has_instigated_the_rebellion
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.19 [triggered by socrep_grif.28]
+--------------------------------------------------------------------------------
+Title: "The Foreigners"
+Description: "Reports from the east tell of a band of Skynavians who are sneaking through our lands and spreading their poisonous ideology among our people. The southern thieves really are relentless in their pursuit to tear down our way of living. Fiana has ordered the matter to be dealt with, immediately. We are not going to give them any leeway again, not after last time."
+
+Option A: "Send out the raiding parties."
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.102
+--------------------------------------------------------------------------------
+Title: "Sickleclaw's Speech"
+Description: ""I speak to you today reluctantly, my fellow socialists, but fate has deemed it necessary to push us all to this point. What I am about to say and do will not be popular, but it will be necessary all the same. For decades, we have been locked in war with the tribes to the east as they seek to destroy us and have from the very start. This war has bled us for too long, and every year more brave revolutionaries die, with no hope of an ending anywhere."\n\n"This state of affairs cannot, must not, stand any longer! If we are to hope for anything beyond an eternity of slowly bleeding out on the tundras, we must act now, and act decisively! We shall strike fast and we shall strike hard, and all the fury and dedication that carried us through the First Revolution shall once again make the mountains tremble. We will march east, sweeping aside these tribal warriors and their barbarian chieftans, breaking their hold over their subjects and shattering the chains that bind these slaves to primitivism."\n\n"People of Skynavia! We march to war! A war of liberation and socialist triumph!""
+
+Option A: "Sickleclaw's got what it takes!"
+  - add_political_power = -30
+  - add_war_support = 0.05
+  - create_wargoal

@@ -1,0 +1,99 @@
+================================================================================
+EVENT CHAIN: wittenland.97
+
+TRIGGERED BY:
+  [DECISION] WIT_insurgency_cat "The Insurgency"
+           from: WIT_decisions.txt
+  [DECISION] WIT_crush_northern_insurgents "Crush The Northern Rebels"
+           from: WIT_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: WIT_decisions.txt
+  [DECISION] else_if else_if
+           from: WIT_decisions.txt
+
+Events in chain: wittenland.97, wittenland.102, wittenland.101, wittenland.40
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.97
+--------------------------------------------------------------------------------
+Title: "The Second Expedition"
+Description: "Gilded Gale's initial excursion into northern rebel territory had been a failure. This only made her more determined to succeed. She gathered more ponies and more weaponry. This time the expedition would not be a simple pacification mission, but a full-scale military campaign. The north had to be liberated from the hooves of the rebels before they could grow too strong. As soon as her forces were ready, she ordered a rapid march north into the Darnish Highlands and Cemricia.
+
+As they went, they met surprisingly little resistance. Villages and towns which had been occupied by the rebels were deserted. They soon discovered that the granaries and food storages had been emptied as well. Nevertheless, Gilded Gale told the soldiers to continue the march towards the main strongholds of the enemy in Calcrond and High Mane. But when they arrived, those too were completely empty.
+
+Gilded Gale figured that the rebels had retreated all the way to Buckthorn, so they could have a single place to defend. It was a wise move, but would not save them from the justice of the King. And so the forces kept marching to Hengestdelu. However, by now their supplies were running low, and there was nowhere to resupply. Gilded realized what the rebels were plotting. They wanted to force her to turn around and go all the way to Wittenburgh, exposing her flank and possibly run out of supplies entirely before reaching the city. But she had a different idea, though her officers condemned it as foolishly dangerous. She could attack Buckthorn anyways and destroy the rebellion in a single savage blow with the little supplies she had left. Either way, the fate of Wittenland would be determined by her actions."
+
+Option A: "Gilded Gale's daring plan surprises the rebels!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - add_manpower = -2500
+  - set_country_flag = WIT_insurgency_north_over
+  - triggers: wittenland.102
+
+Option B: "Gilded Gale's forces are surrounded and destroyed!"
+  - add_stability = -0.05
+  - add_manpower = -5000
+  - triggers: wittenland.101
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.102 [triggered by wittenland.97]
+--------------------------------------------------------------------------------
+Title: "The Insurgency Is Crushed"
+Description: "Monarchist forces have successfully defeated the rebels of the United Republican Front who rose up in various regions. Thousands upon thousands of merchants, peasants and soldiers have been taken prisoner, among them some of the leaders of the revolt. Most shockingly, Sigeweard Spellshield had betrayed his king and country, and would now face justice along with his comrades. It remained unclear if the suspected leader of the resistance, Voliare Gingerbeard, was among the prisoners.\n\nThose ponies who were the likely candidates to be Voliare were gathered before the Royal Palace, to face the King himself. A crowd of loyalists had gathered there to mock the prisoners, with some of them throwing rotten vegetables at them. Without the Excubitors, it is likely the crowd would've beaten the prisoners to death, such was their fury. They went silent when the King appeared on a balcony above.\n\n"Rebel fools," he said. "You thought you could overthrow a monarchy that has lasted for centuries? That you could bring an end to ancient magocratic rule so easily? What imbecile convinced you that your pitiful rebellion would've been able to accomplish such a miraculous feat?"\n\nThe prisoners remained silent.\n\n"All of you deserve punishment, that much is certain. But death will teach you nothing. No, the punishment of death is reserved to the head of the snake, the treacherous and vile plotter who organized this entire ordeal. If you do not admit to me which one of you is this 'Voliare', then I will have no choice but to impose his punishment on somepony else. More specifically, on Sigeweard Spellshield, the arch-traitor." The marshal was dragged onto the balcony by a hooded executioner. "Reveal yourself, Voliare, and your friend here will not perish needlessly!"\n\nThe prisoners remained silent. Then, one of them stepped forth. "I am Voliare!" they shouted. Wulfric seemed pleased at first, but then another one rose up. "I am Voliare," they repeated. More and more rebels stood up and claimed to be Voliare. Even Sigeweard grinned and said "I am Voliare."\nWulfric's lips twisted into an angry grimace. "You dare mock me, your King? Fine then. If all of you are Voliare, then all of you will die."\n"Death is preferable to life under your reign, Wulfric," Sigeweard spat out. The executioner's horn shone brightly and the marshal turned to dust."
+
+Option A: "Such a waste."
+  - add_political_power = 100
+  - add_stability = 0.1
+  - clr_country_flag = WIT_insurgency_active
+  - clr_country_flag = WIT_insurgency_north_lose
+  - clr_country_flag = WIT_insurgency_north_over
+  - clr_country_flag = WIT_insurgency_north_win
+  - clr_country_flag = WIT_insurgency_south_over
+  - clr_country_flag = WIT_insurgency_south_lose
+  - clr_country_flag = WIT_insurgency_south_win
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.101 [triggered by wittenland.97]
+--------------------------------------------------------------------------------
+Title: "The Throne Has Been Broken!"
+Description: "The insurgents of the United Republican Front have successfully repelled monarchist forces sent to supress the revolt, and have now managed to secure Wittenburgh itself. Local merchants and peasants aided the rebels in forcing the garrison to surrender and stormed the Royal Palace in a frenzy. The Excubitors tried to hold back the tide but were overwhelmed. Finally, the rebels reached the throne room, where King Wulfric himself was waiting. He was surrounded by several loyal mage-nobles.\n\n"Foolish rebel scum," Wulfric muttered. "What chance do you think you have against our magical power?"\nVoliare, who was leading the mob, pulled out a pistol and aimed it at Wulfric's head. "Times have changed, old mule. Guns will bring an end to the age of magocrats and despots. Isn't it ironic that gunpowder was invented by a mage?"\nWulfric frowned and looked at the several dozen rifles and revolvers pointed at his head. "It would be honourable of me to refuse to surrender and die a glorious death defending my throne, but I still wish to see my daughter and granddaughter. It is clear you have won. Let them go and I will step down."\n"I thought you didn't care for them," Eadberhta said.\n"I said my love for Wittenland is greater. Not that I do not love them. And now, Wittenland is lost. Family is all I have left."\n"If you make any wrong moves, soon you won't have family either," Violet said. "Now come! You will be the first prisoner of the newborn Republic of Wittenland."\n\nWulfric's head hung low, and he let out a deep sigh. The stallion was weary of politics and power struggles. "So be it. Wittenland is yours to despoil and ruin, filth.""
+
+Option A: "Wittenland is ours!"
+  - add_political_power = 100
+  - add_stability = 0.15
+  - set_country_flag = WIT_wulfric_conflict_commie
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = WIT_Communists_Won_Flag
+  - clr_country_flag = WIT_Wulfric_Won_Flag
+  - clr_country_flag = blocked_coalition_focuses_flag
+  - clr_country_flag = WIT_insurgency_active
+  - clr_country_flag = WIT_insurgency_north_lose
+  - clr_country_flag = WIT_insurgency_north_over
+  - clr_country_flag = WIT_insurgency_north_win
+  - clr_country_flag = WIT_insurgency_south_over
+  - clr_country_flag = WIT_insurgency_south_lose
+  - clr_country_flag = WIT_insurgency_south_win
+  - triggers: wittenland.40
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.40 [triggered by wittenland.40]
+--------------------------------------------------------------------------------
+Title: "The End Of The Kingdom Of Wittenland"
+Description (variant 1): "[This.GetNewspaperHeader]Yet another unexpected turn has taken place in Wittenlandic politics. The ruling monarch, King Wulfric, has recently passed controversial reforms that aim to restore the old societal order. Protests and mutinies had already occured but were put down easily. Now, however, a group of rebels took Wulfric's relatives hostage and demanded him to disband the council of nobles, the Witenagemot, as well as abdicate. He accepted the ultimatum, fearing for the lives of the hostages, and recognized a new democratic government as legitimate. [WIT.GetLeader] now leads the nation."
+Description (variant 2): "[This.GetNewspaperHeader]Yet another unexpected turn has taken place in Wittenlandic politics. The ruling monarch, King Wulfric, has recently passed controversial reforms that aim to restore the old societal order. Protests and mutinies had already occured but were put down easily. Recently, however, a wide-scale insurgency rose up and beat back the royal army that was sent to suppress them. After many weeks of fierce fighting, the rebels have now managed to take the capital and force the King to abdicate. [WIT.GetLeader] now leads the nation. It remains to be seen what plans he has for Wittenland."
+Description (variant 3): "[This.GetNewspaperHeader]Yet another unexpected turn has taken place in Wittenlandic politics. The reigning Queen, Honoria, was challenged to a duel by her former friend Voliare. She had previously lifted any restrictions on duels so anyone could issue a challenge, which allowed the unskilled sailor to do so. To everypony's surprise, Voliare refused to surrender and Honoria refused to kill him, meaning she eventually gave in and surrendered herself. Voliare became King for less than a day before he announced that the Kingdom would be dismantled and a new democratic Republic would be formed in its place."
+
+Option A: "Well that was truly unexpected."
+
+Option B: "Wittenland is finally free!"

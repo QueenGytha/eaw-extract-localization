@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: KIR_empire_focus_coc4
+================================================================================
+Name: "Wards of the State"
+Description: "Why did the peasantry revolt against us? Well, that question has a simple answer: like recalcitrant children, they are drawn toward rebellion and outbursts of anger when not properly disciplined. To ensure this never happens again, we must use a firmer hoof with the peasantry and prevent them from even having the opportunity to think about revolt away from the watchful eye of the state."
+
+Prerequisites: KIR_empire_focus_coc2 AND KIR_empire_focus_coc3
+Cost: 4 days
+
+Effects:
+  - set_country_flag = unlocked_forced_labor_occupation_improved_EaW
+  - set_country_flag = unlocked_harsh_quotas_occupation_improved_EaW
+  - triggers: kirin_council.352
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.352
+--------------------------------------------------------------------------------
+Title: "Disciplining the Children"
+Description: "It seemed like the ashes of the revolt had barely settled before the Executive Council had gathered, along with the leaders of the Empire's many loyal VasCorps, in Fragrance to discuss the aftermath. Fickle Current watched the kirin around him discuss the impact of the revolt on the Empire, from suspected casualty figures to the much more important cost to the VasCorps' bottom line and damage to the Empire's economy. It would take a long time for the Empire and the corporations to rebuild their wealth following the destruction of so many profitable factories and fields due to the petulance of disgruntled peasants, and that left many of the VasCorps' leaders less than pleased. Current knew that they would expect financial aid and support from the government after they had so charitably negotiated a discounted contract for the use of their corporations' private security forces, but the drain on the Empire's already thin coffers were something that it could ill-afford.
+
+Thankfully, Cypress Snow had drafted a plan before this meeting, and Current had already given him his approval to propose it to the VasCorps as a potential remedy to all their problems. "Now that the revolt is finished, it is time for the post-mortem question of: why?" Cypress began. "Why was such a fierce revolt able to gain such a firm grip on an already war-weary populace? Let us put aside the failures of the local authorities and security forces who let it fester, as the seeds of revolt should never have been sewn in the first place. Let us instead go straight to the root of the problem: the poor, primitive, and recalcitrant peasantry are fundamentally unaccepting of our beliefs in the liberating power of the markets and our devotion to the Divine Fire. Give them too much freedom, too much time to think, and they will inevitably be drawn towards wrong answers and false promises. The natural drift of the poor kirin's state of mind is toward revolt, and as such, they must be watched closely to ensure that they do not fall victim to this backwards way of thinking.
+
+"To that end, I propose that we work to redefine the relationship between the peasantry and the state," Cypress continued, while the leaders of the VasCorps listened with growing curiosity. "We shall make the peasantry wards of the state, wards of Matriarch Superior Rain Shine. She shall see to them as their mother, providing for their needs in the form of food and shelter. In exchange, they will owe her their utmost loyalty, and it will be up to all of us as the trusted instruments of the Matriarch's will to ensure that they are worked hard, watched close, and firmly disciplined. To that end, the Executive Council will work on distributing the peasantry to each of the VasCorps as their humble wards, and giving you full authority to work them as you see fit to ensure that this does not happen again. And Sorghum Foundries, as the party that suffered the most during the revolt, will be given the lion's share of wards to help rebuild their home city. I hope that sounds agreeable to everykirin?""
+
+Option A: "The Matriarch provides for her children, and as such the children labor for us."
+  - add_manpower = -5000
+  - triggers: kirin_council.353
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.353 [triggered by kirin_council.352]
+--------------------------------------------------------------------------------
+Title: "The Matriarch's Feudal System"
+Description: "[This.GetNewspaperHeader]Today the NAKP delivered an announcement from Vermilion in place of Matriarch Superior Rain Shine, who was feeling ill and could not make the announcement personally, that in light of the uprising that so greatly devastated the Realm, the Matriarch has appointed her most trusted Vassal Corporations to oversee the administration and reconstruction of the Realm. In exchange, the Vassal Corporations, with the aid of the NAKP, have promised to protect the citizens of Kiria, and have taken the first step in addressing inequality by abolishing wages and other 'rights' that only promote resentment and instead negotiate contracts and services with the towns under their jurisdictions. Though some may cry that this is only slavery and the rebirth of feudalism, the checks and balances of a modern state will ensure that the VasCorps act only with the best interest of their wards in mind."
+
+Option A: "The VasCorps will provide for the kirin of the Realm, just as the kirin provide for them."

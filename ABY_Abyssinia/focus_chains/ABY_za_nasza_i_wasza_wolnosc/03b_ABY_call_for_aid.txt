@@ -1,0 +1,221 @@
+================================================================================
+FOCUS: ABY_call_for_aid
+================================================================================
+Name: "Call For Aid"
+Description: "By ourselves, we will not only struggle to topple the monarchical government, but also to secure our territory after our victory. Opponents of slavery sympathetic to our cause will surely answer to our requests for help. Hopefully, we will gain much-needed volunteers and weapons from our potential friends abroad."
+
+Prerequisites: ABY_rally_slaves
+Cost: 2 days
+
+Effects:
+  - triggers: abyssinia.153
+  - triggers: abyssinia.153
+  - triggers: abyssinia.156
+  - triggers: abyssinia.153
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.153
+--------------------------------------------------------------------------------
+Title: [abyssinia.153.t - not found]
+Description (variant 1): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian uprising, which is currently engaged in a conflict to overthrow the ruling government. While we have not officially recognized them, they seem to think that we'd be willing to help them in the struggle by sending them volunteers and supplies.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian rebels have the noble cause of slave liberation that we wholeheartedly support, but there are socialists and republicans among their ranks as well. Not only that, but the collapse or weakening of the Abyssinian monarchy may or may not be advantageous to us. It is entirely possible it could plunge the nation into even worse chaos than it already suffers from.\n\nUltimately, the decision must be done by [Root.GetLeader]."
+Description (variant 2): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian republic, which is currently engaged in a conflict against numerous rebels. They've looked for help before, when they first overthrew the Abyssinian monarchy, but this time they seem far more desperate. They're asking everyone willing to send volunteers and supplies to aid them in restoring order within Abyssinia.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian government has questionable legitimacy despite their idealistic policies, and there are socialists and republicans among their ranks as well. They received help before, and failed to keep the peace. How can we know they won't fail again?\n\nUltimately, the decision must be done by [Root.GetLeader]."
+
+Option A: "Send whatever we can afford!"
+  - triggers: abyssinia.154
+
+Option B: "We'll help... for a price."
+  - triggers: abyssinia.178
+
+Option C: "They'll be fine."
+  - triggers: abyssinia.155
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.154 [triggered by abyssinia.153]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Sends Us Support"
+Description: "The [From.GetAdjective] volunteers that arrived through the porous Abyssinian borders might have carried weapons of their own, but they were clearly not soldiers. Nevertheless, the former slaves met with them happily and gave them a warm welcome, providing them food and places to stay in.\n\nAfter hearing the news, Sharp Spear personally wrote a message that would secretly be relayed to [From.GetLeader], thanking them for their generous support in the struggle against slavery."
+
+Option A: "We are grateful."
+  - add_manpower = 10000
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.178 [triggered by abyssinia.154]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Payment"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, which was quickly delivered to Sharp Spear. The message said that [From.GetNameDef] would be happy to support our cause, but only if we agreed to cover the expenses ourselves. Lack of funds would not be a problem, as we could simply agree to pay them later if we couldn't afford to do so right now.\n\nIt was a difficult situation, and Sharp Spear didn't know how to respond at first. On one hoof, she could possibly use whatever loot taken from the enemy to pay for aid. On another hoof, she did not want to weaken herself in a precarious situation by owing debt to a foreign country. But eventually, she made a decision and sent a response back to [From.Capital.GetName]."
+
+Option A: "It's a deal."
+  - add_political_power = -50
+  - triggers: abyssinia.179
+
+Option B: "We asked for help, not extortion."
+  - triggers: abyssinia.180
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.179 [triggered by abyssinia.178]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she accepted our deal and would pay whatever she could afford. The rest would be paid later, whenever she could afford. As such, the Abyssinians themselves will pay for their own support, and thus we simply have to organize the shipment of volunteers and supplies."
+
+Option A: "A deal's a deal, then."
+  - add_political_power = 50
+  - triggers: abyssinia.154
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.180 [triggered by abyssinia.179]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she rejected our deal. She had asked for help, not "extortion" and was unwilling to owe debt to a foreign country. While it's a shame, it simply means we won't have to do anything, and can simply spectate the war from a safe distance."
+
+Option A: "No money, no support."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.155 [triggered by abyssinia.180]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused To Help"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, claiming they would've been happy to support our noble cause, but were unable to do so due to limited resources. Sharp Spear questioned how they had less resources than a slave rebellion did, but was not offended by the reply. Getting angry about it wouldn't help anyone. They would simply have to carry on with the struggle without their help."
+
+Option A: "Unfortunate."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.153
+--------------------------------------------------------------------------------
+Title: [abyssinia.153.t - not found]
+Description (variant 1): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian uprising, which is currently engaged in a conflict to overthrow the ruling government. While we have not officially recognized them, they seem to think that we'd be willing to help them in the struggle by sending them volunteers and supplies.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian rebels have the noble cause of slave liberation that we wholeheartedly support, but there are socialists and republicans among their ranks as well. Not only that, but the collapse or weakening of the Abyssinian monarchy may or may not be advantageous to us. It is entirely possible it could plunge the nation into even worse chaos than it already suffers from.\n\nUltimately, the decision must be done by [Root.GetLeader]."
+Description (variant 2): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian republic, which is currently engaged in a conflict against numerous rebels. They've looked for help before, when they first overthrew the Abyssinian monarchy, but this time they seem far more desperate. They're asking everyone willing to send volunteers and supplies to aid them in restoring order within Abyssinia.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian government has questionable legitimacy despite their idealistic policies, and there are socialists and republicans among their ranks as well. They received help before, and failed to keep the peace. How can we know they won't fail again?\n\nUltimately, the decision must be done by [Root.GetLeader]."
+
+Option A: "Send whatever we can afford!"
+  - triggers: abyssinia.154
+
+Option B: "We'll help... for a price."
+  - triggers: abyssinia.178
+
+Option C: "They'll be fine."
+  - triggers: abyssinia.155
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.154 [triggered by abyssinia.153]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Sends Us Support"
+Description: "The [From.GetAdjective] volunteers that arrived through the porous Abyssinian borders might have carried weapons of their own, but they were clearly not soldiers. Nevertheless, the former slaves met with them happily and gave them a warm welcome, providing them food and places to stay in.\n\nAfter hearing the news, Sharp Spear personally wrote a message that would secretly be relayed to [From.GetLeader], thanking them for their generous support in the struggle against slavery."
+
+Option A: "We are grateful."
+  - add_manpower = 10000
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.178 [triggered by abyssinia.154]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Payment"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, which was quickly delivered to Sharp Spear. The message said that [From.GetNameDef] would be happy to support our cause, but only if we agreed to cover the expenses ourselves. Lack of funds would not be a problem, as we could simply agree to pay them later if we couldn't afford to do so right now.\n\nIt was a difficult situation, and Sharp Spear didn't know how to respond at first. On one hoof, she could possibly use whatever loot taken from the enemy to pay for aid. On another hoof, she did not want to weaken herself in a precarious situation by owing debt to a foreign country. But eventually, she made a decision and sent a response back to [From.Capital.GetName]."
+
+Option A: "It's a deal."
+  - add_political_power = -50
+  - triggers: abyssinia.179
+
+Option B: "We asked for help, not extortion."
+  - triggers: abyssinia.180
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.179 [triggered by abyssinia.178]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she accepted our deal and would pay whatever she could afford. The rest would be paid later, whenever she could afford. As such, the Abyssinians themselves will pay for their own support, and thus we simply have to organize the shipment of volunteers and supplies."
+
+Option A: "A deal's a deal, then."
+  - add_political_power = 50
+  - triggers: abyssinia.154
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.180 [triggered by abyssinia.179]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she rejected our deal. She had asked for help, not "extortion" and was unwilling to owe debt to a foreign country. While it's a shame, it simply means we won't have to do anything, and can simply spectate the war from a safe distance."
+
+Option A: "No money, no support."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.155 [triggered by abyssinia.180]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused To Help"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, claiming they would've been happy to support our noble cause, but were unable to do so due to limited resources. Sharp Spear questioned how they had less resources than a slave rebellion did, but was not offended by the reply. Getting angry about it wouldn't help anyone. They would simply have to carry on with the struggle without their help."
+
+Option A: "Unfortunate."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.156
+--------------------------------------------------------------------------------
+Title: "Getting Up To Speed"
+Description: "Sharp Spear refused to touch the steaming hot cup of coffee on the table while the glasses-wearing cat enjoyed hers. "A lot has happened since I became a slave, huh," she mumbled, lost in thought.
+"Mhm. The Winter Revolution rejuvenated all socialists around the world, who had lost their hope after the failure of the Griffonian Revolution. Sure, Skynavia exists, but... nobody really cares about that frozen outpost."
+Sharp looked up from her cup. "But why would Stalliongrad support us? There's an entire ocean between us."
+"Mere physical distance will not stand in between the unity of the proletariat!" the cat exclaimed, raising a clenched paw in the air. "This is why, whenever dealing with Stalliongrad, you must emphasise the communist goals of our regime. They are more than happy to help whatever such movements they can."
+"I... I didn't even know what socialism was before you explained it to me. My goals are simply to ensure the institution of slavery will never arise here again, by having those who work on plantations and pastures own the land they use."
+"Socialist enough for now! Of course, the Abyssinian Socialist Party will be more than happy to flesh out the future government of the nation. We cannot neglect the urban proletariat either."
+"Riiiight," the purple mare said and looked back at her cup. "Anyways, uh, you do know I was a slave at a coffee plantation, right? And I don't like the taste of it either, it's awfully bitter."
+The feline eyes widened. "Oh, my apologies! I just got used to drinking this when studying theory at school. Sorry!" She quickly withdrew Sharp's drink in embarrassment."
+
+Option A: "Wait, what's the difference between socialism and communism?"
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.153
+--------------------------------------------------------------------------------
+Title: [abyssinia.153.t - not found]
+Description (variant 1): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian uprising, which is currently engaged in a conflict to overthrow the ruling government. While we have not officially recognized them, they seem to think that we'd be willing to help them in the struggle by sending them volunteers and supplies.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian rebels have the noble cause of slave liberation that we wholeheartedly support, but there are socialists and republicans among their ranks as well. Not only that, but the collapse or weakening of the Abyssinian monarchy may or may not be advantageous to us. It is entirely possible it could plunge the nation into even worse chaos than it already suffers from.\n\nUltimately, the decision must be done by [Root.GetLeader]."
+Description (variant 2): "We've received a secret communique through our diplomatic channels. It is a message from the leadership of the Abyssinian republic, which is currently engaged in a conflict against numerous rebels. They've looked for help before, when they first overthrew the Abyssinian monarchy, but this time they seem far more desperate. They're asking everyone willing to send volunteers and supplies to aid them in restoring order within Abyssinia.\n\n[Root.GetLeader] has been informed of this. In addition, we've been able to find volunteers outside the army reserve who'd be willing to travel to Abyssinia, while some equipment in the army stockpiles could be sent over as well. However, the question remains if any of this should be done. The Abyssinian government has questionable legitimacy despite their idealistic policies, and there are socialists and republicans among their ranks as well. They received help before, and failed to keep the peace. How can we know they won't fail again?\n\nUltimately, the decision must be done by [Root.GetLeader]."
+
+Option A: "Send whatever we can afford!"
+  - triggers: abyssinia.154
+
+Option B: "We'll help... for a price."
+  - triggers: abyssinia.178
+
+Option C: "They'll be fine."
+  - triggers: abyssinia.155
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.154 [triggered by abyssinia.153]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Sends Us Support"
+Description: "The [From.GetAdjective] volunteers that arrived through the porous Abyssinian borders might have carried weapons of their own, but they were clearly not soldiers. Nevertheless, the former slaves met with them happily and gave them a warm welcome, providing them food and places to stay in.\n\nAfter hearing the news, Sharp Spear personally wrote a message that would secretly be relayed to [From.GetLeader], thanking them for their generous support in the struggle against slavery."
+
+Option A: "We are grateful."
+  - add_manpower = 10000
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.178 [triggered by abyssinia.154]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Payment"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, which was quickly delivered to Sharp Spear. The message said that [From.GetNameDef] would be happy to support our cause, but only if we agreed to cover the expenses ourselves. Lack of funds would not be a problem, as we could simply agree to pay them later if we couldn't afford to do so right now.\n\nIt was a difficult situation, and Sharp Spear didn't know how to respond at first. On one hoof, she could possibly use whatever loot taken from the enemy to pay for aid. On another hoof, she did not want to weaken herself in a precarious situation by owing debt to a foreign country. But eventually, she made a decision and sent a response back to [From.Capital.GetName]."
+
+Option A: "It's a deal."
+  - add_political_power = -50
+  - triggers: abyssinia.179
+
+Option B: "We asked for help, not extortion."
+  - triggers: abyssinia.180
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.179 [triggered by abyssinia.178]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she accepted our deal and would pay whatever she could afford. The rest would be paid later, whenever she could afford. As such, the Abyssinians themselves will pay for their own support, and thus we simply have to organize the shipment of volunteers and supplies."
+
+Option A: "A deal's a deal, then."
+  - add_political_power = 50
+  - triggers: abyssinia.154
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.180 [triggered by abyssinia.179]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Pay"
+Description: "A secret message arrived from [From.Capital.GetName]. The head of state, Sharp Spear, replied that she rejected our deal. She had asked for help, not "extortion" and was unwilling to owe debt to a foreign country. While it's a shame, it simply means we won't have to do anything, and can simply spectate the war from a safe distance."
+
+Option A: "No money, no support."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.155 [triggered by abyssinia.180]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused To Help"
+Description: "There was no sight of any support from [From.GetNameDef]. Instead, a secret message was received as a response from the [From.GetAdjective] government, claiming they would've been happy to support our noble cause, but were unable to do so due to limited resources. Sharp Spear questioned how they had less resources than a slave rebellion did, but was not offended by the reply. Getting angry about it wouldn't help anyone. They would simply have to carry on with the struggle without their help."
+
+Option A: "Unfortunate."

@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: FEA_new_police_force
+================================================================================
+Name: "Korps Nationale Politie"
+Description: "The police force of our nation has been decentralised and disorganised for far too long. If we are to restore order, we must establish a unified national police force to enforce our will."
+
+Prerequisites: FEA_FNV_members AND FEA_protect_workers
+Cost: 5 days
+
+Effects:
+  - add_ideas = FEA_new_police_force_idea
+  - Grants Idea: "Korps Nationale Politie"
+    Description: "The Feathisian Police Force used to be a collection of locally organised forces. That was great for knowing your local officer, but not very efficient. To cope with the challenges of a modern state and the crime it brings with it, the national police force has been organised from the local corps. All miscreants will learn that crime doesn't pay!"
+  - triggers: feat.36
+
+--------------------------------------------------------------------------------
+EVENT: feat.36
+--------------------------------------------------------------------------------
+Title: "Heeren's Arrest"
+Description: "Godfried Heeren, ex-deputy of the Fetisisch Nationalistisch Verbond was arrested by the newly formed national police. The police had raided an old Brewhouse in De Vleugels, where they found several Bronze Sentinels and notes that they were storing weapons for a coup. They had hoped that if they could secure several key buildings and get the loyalty of the army, they could take over the country. The FNV and the other parties were quick to denounce these plans and it looks like the nationalist Heeren and his co-conspirators will be looking at a long prison sentence."
+
+Option A: "What happened to you Godfried..."
+  - add_political_power = -25
+  - add_stability = -0.03

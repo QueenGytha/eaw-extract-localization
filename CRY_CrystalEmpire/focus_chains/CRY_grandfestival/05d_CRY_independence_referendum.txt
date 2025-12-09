@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: CRY_independence_referendum
+================================================================================
+Name: "Referendum for Independence"
+Description: "As much as we've come to depend upon Equestria, there is a national spirit among our people that cannot be quelled. The calls for a severing of Equestrian Dominion over the Empire have grown in volume. In order to placate both the nationalists and Equestria, Princess Cadance will call for a vote on the issue."
+
+Prerequisites: CRY_miamore
+Cost: 10 days
+
+Effects:
+  - remove_ideas = equestrian_overlord
+  - remove_ideas = equestrian_overlord2
+  - triggers: crystalemp.20
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.20
+--------------------------------------------------------------------------------
+Title: "Independence Referendum Results"
+Description: "The status of the Crystal Empire under Equestria has remained a contentious issue for its inhabitants. Although many ponies are content under Princess Celestia's rule, a sizeable minority remains which has a strong opinion on the matter. They cite the fact that the Crystal Empire has been an independent nation in the past, older than Equestria, and it should by all rights be free once more. [Root.GetLeader] has, after extensive consideration, decided to hold a referendum to solve this problem once and for all.
+
+What have the Crystal Ponies chosen for the future of their fair nation?"
+
+Option A: "Full independence."
+  - triggers: equestria.58
+
+Option B: "Renegotiation of our status under Equestria."
+  - set_country_flag = CRY_referendum_dominion
+
+--------------------------------------------------------------------------------
+EVENT: equestria.58 [triggered by crystalemp.20]
+--------------------------------------------------------------------------------
+Title: "Maintaining Ties with the Crystal Empire"
+Description: "The Crystal Empire has declared its independence after a referendum, however we still surely have close ties with it. We should place efforts in remaining allies with our dear friends in the north."
+
+Option A: "Friends forever."
+  - triggers: crystalemp.22
+
+Option B: "Cadance is on her own."
+
+Option C: "Crystal Empire is our land!"
+  - add_political_power = -200
+  - add_stability = -0.2
+  - add_war_support = -0.4
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.22 [triggered by equestria.58]
+--------------------------------------------------------------------------------
+Title: "The Continuation of Our Alliance"
+Description: "With its independence secured, the Crystal Empire has found itself handling diplomatic concerns it previously delegated to Equestria. However, the most pressing matter is regarding our formal alliance with Equestria. There is no doubt that the Crystal Empire can stand on its own, but there are many dangers in this new world, far more threatening than Sombra, and the Crystal Princess has expressed that the alliance should be maintained. However, the dissenting opinion believes that the nation is more than capable of defending itself, and relying on [equestria.GetLeader]'s assistance would only result in continued subjugation. How should the matter at hoof be resolved?"
+
+Option A: "Ponies must all work together!"
+
+Option B: "We stand alone."
+  - add_political_power = 50

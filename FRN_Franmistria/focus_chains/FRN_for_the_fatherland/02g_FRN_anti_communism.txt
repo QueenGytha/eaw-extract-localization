@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: FRN_anti_communism
+================================================================================
+Name: "The Red Menace"
+Description: "Mario's bands of unruly peasants have terrorized the countryside ever since we took power, clashing with blackwing squads. Something must be done about this unrest before more of the peasants and workers join Mario's movement and threaten to take over. However, there is no consensus in the party on how to deal with them, so a meeting will soon be organized to decide what to do."
+
+Prerequisites: FRN_status_of_trinitarianism
+Cost: 7 days
+
+Effects:
+  - triggers: francistria.102
+
+--------------------------------------------------------------------------------
+EVENT: francistria.102
+--------------------------------------------------------------------------------
+Title: "The Communist Problem"
+Description: ""Dealing with leftists is simple," Gherita told the gathered leaders of LPF, "You arrest the ones who don't resist and shoot the ones who do."
+Vittorio let out a hearty laugh which almost made him drop his monocle. "And this is what you call 'class collaboration'? I thought that was part of fascist policy."
+Gherita sneered at him. "Yes, but if you think armchair intellectuals and violent thugs represent the working class, you're badly mistaken."
+"Well, quite a lot of the peasantry seems to like Mario and PSA. If we take violent action against them, the peasants won't like that."
+"Do you think I was not aware of that?" She pulled out some papers from a suitcase and presented them. "I have an entire program prepared to bring the rural workers to our side, offering them protections and fair wages, and promising free land."
+"So why not take that a step further?" Vittorio said and put a paper of his own on the table. "Here I have a peace treaty with the PSA, to put an end to violence. Mario has already signed it, as I told him if he did not the full force of fascism would be brought down upon him."
+
+The griffons in the room gasped. Vittorio had gone ahead and done something like that without even informing Gherita? After the initial shock resided, pro-Gherita and pro-Vittorio fascists began to squabble and yell at one another, until Gherita barked an order for them to stop. "Well, good work getting him to sign it," she told Vittorio, "But if the rest of the room doesn't sign it, then it's a worthless piece of paper."
+Vittorio seemed unshaken and turned to the other griffons in the room. "So what do you think, gentlegriffs? Should we use violence and anger the peasantry, or use words to get the communists to back down peacefully?""
+
+Option A: "Ban the party and hunt them down."
+  - add_political_power = 50
+  - add_stability = -0.05
+  - remove_ideas = FRN_commie_resistance
+  - clr_country_flag = FRN_escaped_castle
+
+Option B: "Sign the Pact of Pacification."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - remove_ideas = FRN_commie_resistance
+  - clr_country_flag = FRN_escaped_castle

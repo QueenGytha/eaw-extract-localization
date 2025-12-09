@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: GFF_funds
+================================================================================
+Name: "Grovel for Funds"
+Description: "It's that time of year again, the time of year we beg the big wigs in Weter for more funding to improve our dismal state. Who knows maybe this time we'll get lucky and actually get some money."
+
+Prerequisites: None (root focus)
+Cost: 20 days
+
+Effects:
+  - add_political_power = -50
+  - triggers: frontier.1
+
+--------------------------------------------------------------------------------
+EVENT: frontier.1
+--------------------------------------------------------------------------------
+Title: "Grovel for Funds"
+Description: "The frontier has had all sorts of issues ever since the first griffons decided to settle in the town of Frosthill, those issues have been ignored for decades now by incompetent governors. It's gotten to the point where bandits are actually threatening to take over the country! If we do not get funds to at least attempt to address the situation we are doomed!"
+
+Option A: "Now we just have to convince Teafeather..."
+  - triggers: griffons.18
+
+--------------------------------------------------------------------------------
+EVENT: griffons.18 [triggered by frontier.1]
+--------------------------------------------------------------------------------
+Title: "Muck Requests Funds"
+Description: "It's that time of year again, the time of year where Muck grovels for funds. Once more he is promising to fix the economic and bandit issues the Frontier faces on an hourly basis. What shall we do?"
+
+Option A: "Give him some money, see what happens."
+  - add_political_power = -75
+  - add_timed_idea
+  - Grants Idea: "Funding the Frontier"
+  - triggers: frontier.2
+
+Option B: "They're on their own."
+  - triggers: frontier.3
+
+--------------------------------------------------------------------------------
+EVENT: frontier.2 [triggered by griffons.18]
+--------------------------------------------------------------------------------
+Title: "A Miracle"
+Description: "Through some miracle we actually managed to get funding from Weter..."
+
+Option A: "A surprise, but a welcome one."
+  - set_country_flag = GFF_actual_funds
+  - add_timed_idea
+  - Grants Idea: "Griffonian Assistance"
+    Description: "We actually managed to convince Griffonia to give us funds. It's a miracle!"
+
+--------------------------------------------------------------------------------
+EVENT: frontier.3 [triggered by frontier.2]
+--------------------------------------------------------------------------------
+Title: "Expected Result"
+Description: "Unsurprisingly our begging fell on deaf ears..."
+
+Option A: "Well we're screwed."
+  - set_country_flag = GFF_no_funds

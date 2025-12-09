@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: MIT_prywhen_intervention
+================================================================================
+Name: "Operation Merchant Causeway"
+Description: "The Free Towns have long been our friends, but recent political changes have meant that drastic action must be taken to protect our interests in the Gryphus Sea."
+
+Prerequisites: MIT_economic_law
+Cost: 8 days
+
+Effects:
+  - triggers: asterion.31
+
+--------------------------------------------------------------------------------
+EVENT: asterion.31
+--------------------------------------------------------------------------------
+Title: "Asterionese Claims"
+Description: "Terrible news! This morning, we received a telegram from Aster's Landing declaring their intention to occupy our coastline for the sake of their national defense. This is of course complete and utter insanity, but is it worth trying to stand up to the Asterionese giants?"
+
+Option A: "It is not worth the death..."
+  - triggers: asterion.32
+
+Option B: "We shall fight to the last for our sovereignty!"
+  - create_wargoal
+  - triggers: asterion.33
+
+--------------------------------------------------------------------------------
+EVENT: asterion.32 [triggered by asterion.31]
+--------------------------------------------------------------------------------
+Title: "Gryphus Gives In"
+Description: "To the surprise of our army's High Command, Gryphus has submitted to our demands and has moved all military forces out of their coastal states. Asterion Coast Guard units are ready to move in and take direct control."
+
+Option A: "Wow... that was easy."
+
+--------------------------------------------------------------------------------
+EVENT: asterion.33 [triggered by asterion.32]
+--------------------------------------------------------------------------------
+Title: "Gryphus Disputes Our Claims"
+Description: "As expected, Gryphus has completely rejected our demands. Their army is on the move and we now have a reason to invade."
+
+Option A: "Fine, I'll do it myself."
+  - create_wargoal

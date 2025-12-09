@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: FLO_edu_reforms
+================================================================================
+Name: "Expand Education!"
+Description: "The mayor's father and predecessor, Bronzino the Magnificent, introduced free public education to all citizens of Flowena, greatly increasing literacy rates even among the poor. He also granted scholarships and patronage to promising students, who now work in our manufactories and schools, putting their skills to use. Chocolat will follow his example."
+
+Prerequisites: FLO_new_year
+Cost: 4 days
+
+Effects:
+  - triggers: flowena.3
+
+--------------------------------------------------------------------------------
+EVENT: flowena.3
+--------------------------------------------------------------------------------
+Title: "The Mayor's Enlightenment of Flowena"
+Description: "Chocolat's father, Bronzino, was a great patron of the arts and sciences and the mayor aspired to be just like him. He invited several hundred promising individuals from all across western Griffonia into Flowena, trying to find as many savants as possible. Of course, he didn't have time to check how many of them were frauds or eccentric individuals. Soon a pile of garbage was placed in the People's Palace, made by the "great maestro Donat" that "represented the inner rot of griffonkind". Cleaning the mess cost several thousand flowins.
+
+Chocolat also intended to increase the number of teachers and thus put some of the foreigners to work as well as hiring as many new educators as possible. Their qualifications were often non-existent and countless young griffons were taught complete nonsense or nothing at all as their teachers took naps during class."
+
+Option A: "That cursed fool!"
+  - add_political_power = -50
+  - Grants Idea: "Small Science Base"
+    Description: "While some philosophers and scholars in this country question traditional conceptions of nature and are curious about foreign ideas, they are few in number and most intellectuals are dedicated to natural philosophy rather than modern science. If there are any institutions of higher education here, they are small in size."
+  - triggers: flowena.6
+
+--------------------------------------------------------------------------------
+EVENT: flowena.6 [triggered by flowena.3]
+--------------------------------------------------------------------------------
+Title: "Illiteracy Rates Increase"
+Description: "Despite our schools having more teachers than ever, illiteracy rates are growing according to a recent survey. The students have received small amounts of poor education and they struggle comprehending even basic texts. At this rate many of them will have trouble graduating. Old teachers demand that the mayor sacks the horribly incompetent new teachers, but Chocolat called them jealous and said everything was their fault. As a result many of our best teachers have resigned."
+
+Option A: "It only gets worse!"
+  - add_political_power = -25
+  - Grants Idea: "Modest Illiteracy"
+    Description: "Despite continued efforts, about half of the populace in this country remains illiterate, with many being unable to attain any education. However, the foundation for the education of the entire population exists and simply needs to be expanded upon."

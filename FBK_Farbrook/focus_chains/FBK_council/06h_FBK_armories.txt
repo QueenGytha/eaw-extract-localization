@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: FBK_armories
+================================================================================
+Name: "Establish Armories"
+Description: "Our industrial weapons production lags woefully behind the times. We must have proper military industry if we are to attain the greatness that is our destiny."
+
+Prerequisites: FBK_imperialism
+Cost: 8 days
+
+Effects:
+  - triggers: FBK.51
+
+--------------------------------------------------------------------------------
+EVENT: FBK.51
+--------------------------------------------------------------------------------
+Title: "Investing In Our Defense"
+Description: "[Root.GetLeader] has always known the importance of defending [Root.GetName] from aggressors, and of the importance of well-armed warponies to that end. However, it is not certain how much they should spend on such - especially since the construction of more factories is only likely to destabilise our fragile developing society."
+
+Option A: "A modest investment will suffice."
+  - add_stability = -0.05
+
+Option B: "A significant investment is needed."
+  - add_stability = -0.10
+
+Option C: "For the glory of our people, we must have weapons!"
+  - add_stability = -0.15

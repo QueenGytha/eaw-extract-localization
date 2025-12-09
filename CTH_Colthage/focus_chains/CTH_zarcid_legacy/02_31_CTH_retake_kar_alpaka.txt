@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: CTH_retake_kar_alpaka
+================================================================================
+Name: "Reclaim Kar-Alpaka"
+Description: "Llambet seized the Coltvan state of Kar-Alpaka from us after the Storm King's invasion in order to gain sea access for themselves. Since then the territory has been out of our hooves, but the time has come to rectify this. We will demand the return of what is rightfully ours, and prepare to take it by force if necessary."
+
+Prerequisites: CTH_dream_of_zonicia
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.10
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.10
+--------------------------------------------------------------------------------
+Title: "Colthage Demands Kar-Alpaka"
+Description: "Although we currently control Kar-Alpaka, the Coltvan state was a part of Colthage before being seized by Llambet in the chaotic aftermath of the Storm King's invasion. Now, they have finally come back to reclaim what was once theirs. This morning, Colthaginian envoys contacted us with a demand that we withdraw all of our forces from Kar-Alpaka and cede the land to them. The government of [FROM.GetLeader] is determined to avenge the past humiliations inflicted upon their nation, and is spoiling for a fight. There is no doubt that refusing this demand will lead to armed conflict with Colthage. The only question is: should we agree to their demands?"
+
+Option A: "Very well, we will cede the territory."
+  - triggers: colthage_other.11
+
+Option B: "If they want our land, they'll have to take it!"
+  - triggers: colthage_other.12
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.11 [triggered by colthage_other.10]
+--------------------------------------------------------------------------------
+Title: "Kar-Alpaka Returned!"
+Description: "Wonderful news comes to us today — [FROM.GetLeader] and the [FROM.GetAdjective] government have decided not to test our mettle and have accepted our demands. Scouts at the border observe that they are already beginning to withdraw their military forces from Kar-Alpaka in preparation for its reincorporation into Colthage. This is a joyous occasion, as communities which were torn apart during the chaos of the Storm King's invasion will finally be reunited once more. Best of all, it was achieved without shedding a single new drop of blood."
+
+Option A: "Excellent."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.12 [triggered by colthage_other.11]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Our Demand"
+Description: "Our envoys return bearing unfortunate news: the [FROM.GetAdjective] government, instead being reasonable, have refused our demand for the return of Kar-Alpaka. Since they remain set on occupying this stolen land, we have no choice but to reclaim it by force of arms. Additionally, our scouts at the border observe that they are building up their military forces in Kar-Alpaka in anticipation of the impending conflict."
+
+Option A: "Such insolence!"
+  - set_country_flag = CTH_kar_alpaka_borderwar_unlocked
+  - set_country_flag = CTH_kar_alpaka_borderwar_unlocked

@@ -1,0 +1,92 @@
+================================================================================
+FOCUS: end_food_problem2
+================================================================================
+Name: "Market Regulations"
+Description: "These limited scale markets seem to be working. Perhaps an expansion is in order?"
+
+Prerequisites: STG_food_market
+Cost: 10 days
+
+Effects:
+  - add_political_power = 40
+  - Grants Idea: "Food Shortages"
+    Description: "Food shortages in Stalliongradian Republic have been a serious problem for quite a while now. After being cut off from Equestrian trade, rapid and unprepared collectivisation attempts, and several harsh winters, Stalliongrad is beginning to run out of food. If the situation gets out of control, the ponies are likely to lose their confidence in the current government."
+  - triggers: stalliongrad.4000
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.4000
+--------------------------------------------------------------------------------
+Title: "Landowners and petite bourgeoisie rebel!"
+Description: "Big landowners that were not persecuted when the collectivisation started now have freedom to continue their exploitation of free peasant ponies. They start to quickly monopolise the fragile food market. We need to enact stronger market regulations, provide social and financial security for free farmers."
+
+Option A: "Tak."
+  - add_political_power = -60
+  - triggers: stalliongrad.86
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.86 [triggered by stalliongrad.4000]
+--------------------------------------------------------------------------------
+Title: "Food Market"
+Description: "The free market of consumer agricultural goods is expanding, providing our ponies with more food every day."
+
+Option A: "Great!"
+  - add_political_power = -20
+  - Grants Idea: "Food Shortages"
+    Description: "Food shortages in Stalliongradian Republic have been a serious problem for quite a while now. After being cut off from Equestrian trade, rapid and unprepared collectivisation attempts, and several harsh winters, Stalliongrad is beginning to run out of food. If the situation gets out of control, the ponies are likely to lose their confidence in the current government."
+  - triggers: stalliongrad.87
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.87 [triggered by stalliongrad.86]
+--------------------------------------------------------------------------------
+Title: "Farmer Subsidies"
+Description: "The farmers are doing great job in cultivating the land of the country, however they all require new equipment."
+
+Option A: "They'll manage."
+  - Grants Idea: "Food Shortages"
+  - triggers: stalliongrad.88
+
+Option B: "Fund the development and production."
+  - add_political_power = -70
+  - add_ideas = sinnie_food_subsidies
+  - Grants Idea: "Lack of goods"
+  - Grants Idea: "Farmer Subsidies"
+  - triggers: stalliongrad.91
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.88 [triggered by stalliongrad.87]
+--------------------------------------------------------------------------------
+Title: "Food Market"
+Description: "The free market of consumer agricultural goods is expanding, providing our ponies with more food every day."
+
+Option A: "Great!"
+  - Grants Idea: "Lack of goods"
+  - triggers: stalliongrad.89
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.89 [triggered by stalliongrad.88]
+--------------------------------------------------------------------------------
+Title: "Food Market"
+Description: "The free market of consumer agricultural goods is expanding, providing our ponies with more food every day."
+
+Option A: "Great!"
+  - Grants Idea: "Lack of goods"
+  - triggers: stalliongrad.90
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.90 [triggered by stalliongrad.89]
+--------------------------------------------------------------------------------
+Title: "Food Market"
+Description: "The free market of consumer agricultural goods is expanding, providing our ponies with more food every day."
+
+Option A: "Great!"
+  - remove_ideas = severe_famine6
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.91 [triggered by stalliongrad.90]
+--------------------------------------------------------------------------------
+Title: "Food Market"
+Description: "The free market of consumer agricultural goods is expanding, providing our ponies with more food every day."
+
+Option A: "Great!"
+  - remove_ideas = severe_famine5
+  - remove_ideas = sinnie_food_subsidies

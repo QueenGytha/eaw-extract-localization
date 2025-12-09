@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: FRN_nap_with_aquileia
+================================================================================
+Name: "Negotiate With Aquileia"
+Description: "Aquileia has not forgotten that the County of Tarrin was once a subject of their nation. They now wish to reclaim the territory and seize it from our rule, with violent force if need be. If we wish to maintain control of Tarrin and avoid bloodshed, we must enter negotiations with the Aquileians. LPF will condemn the attempt, but if we succeed, we will have peace for our time."
+
+Prerequisites: FRN_invest_in_tarrin
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.69
+
+--------------------------------------------------------------------------------
+EVENT: francistria.69
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Wishes To Negotiate About Tarrin"
+Description: "Dignitaries from [From.Capital.GetName] have arrived to initiate talks about our claims on Tarrin. This region was once governed by a Discret Count who was a vassal of the Kingdom, before the Revolution of 980 took place and the area was taken by the republicans. The victory was short-lived, however, as Count Francis VIII invaded and took control of the region. After the restoration of the monarchy, he refused to cede it back, and thus [From.GetNameDef] retains Tarrin to this day.
+
+The dignitaries now try to persuade us not to attempt retaking Tarrin by force, claiming to wish nothing but peace. However, it is clear they still wish to retain their claim and control of the area despite continued resistance from the local populace. If we sign a pact of mutual non-aggression, then Tarrin will likely continue to remain in their claws for the near future. The dignitaries made vague promises of a possible referendum to decide the region's fate, but nothing more. We could, of course, demand them to abandon their claims to the region, and only then agree to maintain peace between our nations."
+
+Option A: "They can keep Tarrin for now, we have bigger concerns."
+  - add_political_power = -50
+  - triggers: francistria.70
+
+Option B: "We demand they abandon their claims at once."
+  - triggers: francistria.71
+
+Option C: "This is a ridiculous proposal."
+  - triggers: francistria.72
+
+--------------------------------------------------------------------------------
+EVENT: francistria.70 [triggered by francistria.69]
+--------------------------------------------------------------------------------
+Title: "Aquileia Signs Treaty Of Non-Aggression"
+Description: "A miracle has occured and our dignitaries have returned from [From.Capital.GetName] with wonderful news: Aquileia has officially signed a treaty of mutual non-aggression between our two nations, meaning they will not attempt to retake Tarrin from us by violent force. In return the dignitaries promised that a referendum would be held in the region in the near future, albeit they did not specify any details about it. We can now rest assured that the Aquileians will not use military force to try and retake Tarrin from us."
+
+Option A: "This went better than expected."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: francistria.71 [triggered by francistria.70]
+--------------------------------------------------------------------------------
+Title: "Aquileian Demands"
+Description: "The dignitaries we sent to [From.Capital.GetName] have sent us an urgent telegram requiring further instructions. They say that the Aquileians have demanded that we abandon our claims on the Tarrin region. If we do not, then a non-aggression treaty of any kind will be out of the question.
+
+If we were to do so, it would mean no longer recognizing Count Francis VIII's annexation of the region as legitimate and justified, as we'd consider our claim to the region null and void. Not only that, but it would be a propaganda victory for FLNT as we would have a harder time justifying our occupation of the region. But it is the only way we can get a non-aggression pact with Aquileia. If we refuse, then they will likely attempt to retake Tarrin by force."
+
+Option A: "We have no choice but to accept."
+  - add_political_power = -25
+  - triggers: francistria.73
+
+Option B: "Tarrin is ours! The negotiations are over!"
+  - triggers: francistria.74
+
+--------------------------------------------------------------------------------
+EVENT: francistria.73 [triggered by francistria.71]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Abandons Claims"
+Description: "The [From.GetAdjective] dignitaries sent a telegram to their home country regarding our demand and have received a response. They agree to relinquish their claims on the Tarrin region, as long as we in return accept to sign a treaty of non-aggression with them. This was reasonable, and thus we accepted. The papers have been signed and for now, there can be peace between our nations. The dignitaries reassured us still that a referendum would be held in the future to determine the final fate of Tarrin."
+
+Option A: "Good enough for now."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: francistria.74 [triggered by francistria.73]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Abandon Claims"
+Description: "The [From.GetAdjective] dignitaries sent a telegram to their home country regarding our demand and have received a response. They refuse to relinquish their claims on the Tarrin region, outrageously claiming that the invasion of Tarrin was justified and that Count Francis VIII's claim was legitimate. They also recalled their dignitaries back home, so it appears the negotiations are over. Our army should start preparing to liberate Tarrin from these brutes."
+
+Option A: "Tarrin will be ours!"
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: francistria.72 [triggered by francistria.74]
+--------------------------------------------------------------------------------
+Title: "The Negotiations Fail"
+Description: "Despite their best attempts, our dignitaries have failed to convince the Aquileians to sign any kind of treaty with us. This means they do not recognize our occupation of Tarrin as legitimate and will likely use military force to try and retake the region in the future. It's best we start preparing our defences for the inevitable."
+
+Option A: "Dark clouds loom in the west..."
+  - add_political_power = -25
+  - add_stability = -0.05

@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: EQC_open_banks_to_griffons
+================================================================================
+Name: "Open up Our Banks"
+Description: "The griffons are swimming in money, but their constant wars mean that none of it is safe. We should offer a safe place for their money in exchange for protection. All we ask is a little and totally fair fee."
+
+Prerequisites: EQC_national_work_act
+Cost: 8 days
+
+Effects:
+  - triggers: mareland.31
+
+--------------------------------------------------------------------------------
+EVENT: mareland.31
+--------------------------------------------------------------------------------
+Title: "Banking with [From.GetNameDef]"
+Description: "New Mareland possesses a banking system that can help our finances stay secure and have them grow. Their state has recently deregulated their finance sector and they offer this golden opportunity to us. The only price, a pledge of non-aggression. Shall we invest in them?"
+
+Option A: "An excellent idea!"
+  - add_ideas = EQC_new_mareland_banks
+  - Grants Idea: "New Mareland Banking"
+    Description: "We have invested funds into the New Mareland Banking System. So long as New Mareland is safe, so is our financial future."
+  - triggers: mareland.32
+
+Option B: "They won't get a single bit of gold from us!"
+
+--------------------------------------------------------------------------------
+EVENT: mareland.32 [triggered by mareland.31]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Has Opened a Bank Account"
+Description: "The griffons seem more open to business than we first believed. One of their states has decided to stock their reserves with us. They're actually giving us their money!"
+
+Option A: "Capitalism is great!"
+  - add_ideas = EQC_new_mareland_banks
+  - Grants Idea: "New Mareland Banking"
+    Description: "We have invested funds into the New Mareland Banking System. So long as New Mareland is safe, so is our financial future."

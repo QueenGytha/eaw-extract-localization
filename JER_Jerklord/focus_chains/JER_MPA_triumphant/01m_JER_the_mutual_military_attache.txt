@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: JER_the_mutual_military_attache
+================================================================================
+Name: "Aquileian-Wingbardian War Games"
+Description: "Both the Aquileian and Wingbardian armies are experienced forces, who have fought in many wars in recent years and have their own unique tactics and doctrines. By sending military attachés to each other and participating in joint exercises and war-games, we could learn from each other in the ever-evolving field of warfare."
+
+Prerequisites: JER_new_friends
+Cost: 5 days
+
+Effects:
+  - triggers: aquileia.160
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.160
+--------------------------------------------------------------------------------
+Title: "The Mutual Military Assistance Treaty"
+Description: "A new treaty has come from Aquileia, proposing a joint military assistance agreement and the possibility of war games with each other. Though our army is the most glorious on Griffonia, the Aquileian armed forces are nothing to scoff at and we could learn from them should we accept. It also appears that the Aquileians have the same idea in learning from us. What is our response?"
+
+Option A: "We agree!"
+  - triggers: aquileia.161
+
+Option B: "We must respectfully decline"
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - triggers: aquileia.162
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.161 [triggered by aquileia.160]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Accept"
+Description: "The Kingdom of Wingbardy has agreed to our military treaty! Our military officials are traveling to Karthin right now, and joint war-games between us have already been drawn up."
+
+Option A: "Splendid!"
+  - triggers: aquileia.163
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.163 [triggered by aquileia.161]
+--------------------------------------------------------------------------------
+Title: "The Aquileian-Wingbardian War Games"
+Description: "Both the Aquileian and Wingbardian militaries have participated in a joint session of war games today, with both general staffs fully participating in the activity. The games included simulated tank battles, infantry charges and other such activities. While very competitive, neither nation had a definitive victory over the other, and both armies went home satisfied. It has also given us invaluable knowledge on future warfare."
+
+Option A: "Good show!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.162 [triggered by aquileia.163]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Decline"
+Description: "Regrettably, the Wingbardians have turned down our offer of military assistance. Perhaps they believe that they need no help with their army, or maybe they do not want us learning their military secrets. Either way, the treaty and war games have been shot down."
+
+Option A: "Sad!"

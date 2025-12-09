@@ -1,0 +1,22 @@
+================================================================================
+EVENT CHAIN: political.31
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: 08_bba_on_actions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: political.31
+--------------------------------------------------------------------------------
+Title: "Talk of a [ROOT.GetAdjective] Reunification"
+Description: "War has divided our country. It is time to start rebuilding now that we once more are at peace. There is a strong push for reunification among the [ROOT.GetRulingIdeology] [ROOT.GetAdjective] factions."
+
+Option A: "We should embrace this"
+  - set_country_flag = yes_to_unification_flag
+  - clr_country_flag = unification_request_sent_flag
+
+Option B: "Let's stay out. Let the past be the past."
+  - set_country_flag = no_to_unification_flag
+  - clr_country_flag = unification_request_sent_flag

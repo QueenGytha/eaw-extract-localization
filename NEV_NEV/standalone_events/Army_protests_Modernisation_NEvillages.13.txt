@@ -1,0 +1,28 @@
+================================================================================
+EVENT CHAIN: NEvillages.13
+
+TRIGGERED BY:
+  [EVENT] NEvillages.13
+
+Events in chain: NEvillages.13, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.13
+--------------------------------------------------------------------------------
+Title: "Army protests Modernisation"
+Description: "Many members of our military have come out to publicly criticise [Root.GetLeader]'s policies of reform, arguing that they are a break with the traditions of our ancestors, cause strife and division between the people, and cause confusion in the army, as we are unfamiliar with these foreign ways of army organisation. While the situation is not yet at crisis point, it is worrying that anyone in the military would dare to say such a thing out loud, and more worrying that their superiors have not shut them up."
+
+Option A: "The Army serves us, we do not serve them."
+  - add_manpower = -3000
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "We should halt our modernisation efforts for now."
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"
+
+Option C: "Root out those traitors! I don't care what it takes!"
+  - add_manpower = -5000
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22

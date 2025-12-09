@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: FRN_meet_with_nobles
+================================================================================
+Name: "Negotiate With The Nobility"
+Description: "The aristocrats of [Root.GetFrancistriaName] have been very influential ever since the death of Count Francis VIII. There is no doubt some of them see our new government as a threat to their personal power. We should enter talks with the most powerful nobles, ex-members of the Arengo, and see if they can be reasonable. They could be useful allies, or a threat to our stability."
+
+Prerequisites: (FRN_reform_the_army OR FRN_religious_coexistence)
+Cost: 7 days
+
+Effects:
+  - triggers: francistria.121
+
+--------------------------------------------------------------------------------
+EVENT: francistria.121
+--------------------------------------------------------------------------------
+Title: "A Meeting At Martlewing Castle"
+Description: "As the knights now used the castle of the Martlewing dynasty as their headquarters, the conference with the nobles was arranged there. This already proved to be controversial, as Viscountess Ippolita La Ciliegia believed they had no right to use it as a government building and should vacate it instead.
+
+Aside from Ippolita, Baron Dante Covello and Lady Bianca Bentivoglio arrived at the meeting as well. They would talk to the Grandmaster, Gina de Gioia, and her two trusted assistants, Sir Vincenzo Arieggiare and Sir Fabrizio del Uccello.
+"It's been a while since we've been here," Lady Bianca said as she sat down in the chamber where the Arengo used to meet.
+"I, for one, did not miss this place," Baron Dante muttered.
+"Ladies and gentlegriffs, we have summoned you here to discuss the future of nobility in [Root.GetFrancistriaName]," Gina de Gioia said. "I am aware that you may not agree with all of our policies, but I still hope we may find a way to work together."
+"Work together?" Ippolita said in disdain. "With you? You knights are supposed to serve, not rule! Already you are steering the nation into doom and ruin. Why would we wish to have anything to do with you?"
+"Viscountess, please, let us act like civilized griffons," Bianca urged.
+Gina sighed. "Yes, we were not meant to have this role, but it was not our choice. We are simply fulfilling our duty as guardians of [Root.GetFrancistriaName]."
+"Guardians of commoners, probably," Dante said, "but not the nobles. You've done everything in your power to weaken and impoverish us."
+"For the greater good of the nation," Gina replied. "Look, I am sorry but we regard all citizens as equals. However, Sir Fabrizio suggested that we do not infringe on your rights and properties too much. We could offer you a guarantee of protection of sorts, in return for mutual cooperation."
+"That does sound good, doesn't it?" Lady Bianca said, trying to sound optimistic. Dante and Ippolita were hesitant, but quiet.
+"Of course, if you're not interested in cooperation, then I will follow the advice of Sir Vincenzo."
+Gina did not elaborate further, so Ippolita asked "And what is his advice?"
+Vincenzo grinned. "We'll strip you bare of privileges and end your oppression once and for all."
+Ippolita gulped, Dante glared at him and Bianca tried to calm the situation. "So, we better accept their offer, fellow nobles?" she said with a smile."
+
+Option A: "The nobles agree to cooperate."
+  - add_stability = -0.1
+  - set_country_flag = FRN_nice_with_nobles
+
+Option B: "The nobles leave without saying a word."
+  - add_political_power = 75
+  - add_stability = 0.05

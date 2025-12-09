@@ -1,0 +1,24 @@
+================================================================================
+DECISION: ERI_white_peace
+================================================================================
+Name: "Negociate for peace!"
+
+
+Triggered Events:
+  - erie.1
+  - erie.2
+
+--------------------------------------------------------------------------------
+EVENT: erie.1
+--------------------------------------------------------------------------------
+Title: "Our Rivals offer peace!"
+Description: "Our eternal rivalry with [From.GetName] has long dominated the politics of our nation, but it seems that this age-old rivalry might come to an end. An envoy from [From.GetName] has arrived, with an offer of a final peace between our nations, do we accept?"
+
+Option A: "Peace it is!"
+  - set_country_flag = had_war_with_rival
+  - triggers: erie.2
+
+Option B: "No peace for you!"
+  - add_stability = -0.01
+  - add_war_support = 0.01
+

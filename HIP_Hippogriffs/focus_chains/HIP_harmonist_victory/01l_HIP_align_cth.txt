@@ -1,0 +1,75 @@
+================================================================================
+FOCUS: HIP_align_cth
+================================================================================
+Name: "A Harmonist Sufrit"
+Description: "Jezabzella and the other Harmonites and constitutionalists are ready to hold a new convention to draft a new constitution for Colthage which enshrines Harmonist values and ensures no sufrit turns Colthage into a dictatorship as the Zarcids did. We wish her luck, and hope that soon Colthage will be a shining example of Harmony in North Zebrica."
+
+Prerequisites: HIP_harmonist_victory
+Cost: 7 days
+
+Effects:
+  - add_political_power = 75
+  - add_stability = -0.10
+  - set_country_flag = CTH_colthage_harmonite
+  - set_country_flag = CTH_HIP_harmonist_puppet
+  - set_country_flag = CTH_no_co_sufrit_flag
+  - clr_country_flag = CTH_colthage_zarcaid
+  - clr_country_flag = CTH_colthage_militarists
+  - clr_country_flag = CTH_colthage_scientifids
+  - clr_country_flag = CTH_colthage_constitutionalist
+  - clr_country_flag = CTH_baltazar_zakbar_flag
+  - clr_country_flag = CTH_zaron_zorrel_flag
+  - clr_country_flag = CTH_batrun_zaryes_flag
+  - triggers: hippogriff.52
+  - triggers: hippogriff.521
+  - triggers: hippogriff.521
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.52
+--------------------------------------------------------------------------------
+Title: "The Fate of Coltva"
+Description (variant 1): "Skystar liked to think of herself as a good mediator. She firmly believed in solving conflicts by trying to see things from the other creature's perspective. Her empathy had served her well in the past, but now, faced with a decades-long social conflict, it was clear she would need more than empathy.
+
+On one side of her desk was a petition, signed by thousands of Coltvans, demanding near total autonomy for their region. An attached message detailed the many abuses they had suffered at the hooves of Colthaginian landlords and generals. Some of the signatures were little more than scratches, the zebras writing them not even able to spell their own names, yet still determined to have their freedom.
+
+On the other side of the desk was a letter from Jezabzella Zeshmid and other leading Colthaginian harmonists. While they acknowledged that Colthage unjustly oppressed the Coltvans in the past, they pointed out that their government has already formally apologized for these acts and plans to carry out the land reform Coltvans have long been demanding. They also argued that keeping Coltva within the Colthaginian Republic would make both regions stronger and more stable, while dividing them would do the opposite.
+
+Skystar sighed. Both groups made very good points, but neither was willing to budge. With the two sides deadlocked it was up to her to make a decision. She could understand both perspectives, but in the end she could only side with one."
+Description (variant 2): "Skystar liked to think of herself as a good mediator. She firmly believed in solving conflicts by trying to see things from the other creature's perspective. Her empathy had served her well in the past, but now, faced with a decades-long social conflict, it was clear she would need more than empathy.
+
+"I must've said it a thousand times already, but I'll say it again," snorted Zeshmunazash Zeirutid, the renowned Coltvan revolutionary, "the people of Coltva are tired of direct rule from Colthage. I've spent my whole adult life fighting off corrupt landlords and brutal generals sent by Colthaginian Sufrits to terrorize us. Enough is enough, we demand our land and our freedom!"
+
+"I don't deny that the abuses you've suffered are great," said Jezabzella Zeshmid, the leader of the Colthaginian harmonists, "but can't you see that things will be different now? Our new government has already apologized to the Coltvans and promised to enact sweeping land reforms. We should not use the sins of past Colthaginian tyrants to justify dividing our people. We are stronger when we stand together."
+
+Zeshmunazash and Jezabzella looked towards Skystar. Both of them had made very good points, but neither was willing to budge. With the two sides deadlocked it was up to her to make a decision. She could understand both perspectives, but in the end she could only side with one."
+
+Option A: "Coltva is an integral part of Colthage."
+
+Option B: "Coltva deserves autonomy."
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.521
+--------------------------------------------------------------------------------
+Title: "Colthaginian Independence"
+Description: "After years of military occupation and reconstruction, [HIP.GetNameDef]'s efforts in Colthage have finally come to an end. [CTH.GetNameDef] is no longer a nation ruled by corrupt autocrats and warmongering nationalists, it has become a thriving harmonic democracy.
+
+Now that the new government has firmly established itself, [HIP.GetNameDef] has decided to withdraw its remaining occupation forces and recognize [CTH.GetNameDef] as an independent, coequal member of its alliance.
+
+As the last [HIP.GetAdjective] troops left Colthage, [CTH.GetLeader] gave a speech to cheering crowds. She thanked the hippogriffs for overthrowing the illegitimate tyrants who destroyed democracy and promised that Colthage will remain a beacon of freedom and harmony."
+
+Option A: "They've come so far in so little time."
+
+Option B: "Colthage stands on its own hooves once again."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.521
+--------------------------------------------------------------------------------
+Title: "Colthaginian Independence"
+Description: "After years of military occupation and reconstruction, [HIP.GetNameDef]'s efforts in Colthage have finally come to an end. [CTH.GetNameDef] is no longer a nation ruled by corrupt autocrats and warmongering nationalists, it has become a thriving harmonic democracy.\n\nNow that the new government has firmly established itself, [HIP.GetNameDef] has decided to withdraw its remaining occupation forces and recognize [CTH.GetNameDef] as an independent, coequal member of its alliance.\n\nAs the last [HIP.GetAdjective] troops left Colthage, [CTH.GetLeader] gave a speech to cheering crowds. She thanked the hippogriffs for overthrowing the illegitimate tyrants who destroyed democracy and promised that Colthage will remain a beacon of freedom and harmony."
+
+Option A: "They've come so far in so little time."
+
+Option B: "Colthage stands on its own hooves once again."

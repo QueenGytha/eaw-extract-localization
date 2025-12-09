@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: PYT_rebuild_griffinstone
+================================================================================
+Name: "Rebuild The Home Of Griffonkind"
+Description: "Collapse of old Empire left Griffonstone in shambles. It is unacceptable for birthplace of our race to be in such state. It should be our imperative to rebuild it to its former glory. We shall spare no expense to achieve this!"
+
+Prerequisites: PYT_push_into_the_center
+Cost: 5 days
+
+Effects:
+  - triggers: imperial.95
+
+--------------------------------------------------------------------------------
+EVENT: imperial.95
+--------------------------------------------------------------------------------
+Title: "Griffonstone Repaired"
+Description: "Celebrations were held in Griffonstone today, commemorating the completion of the Imperial restoration program recently launched by the government at the behest of [Root.GetLeader]. The birthplace of griffonkind had truly seen better days before its reconquest by the Empire, as years of neglect had reduced the venerable city to nothing more than a glorified town in the midst of collapsing. When [Root.GetLeader] saw the sorry state of the city with their own eyes, they declared that the birthplace of griffonkind could not stay in such a state if the Empire was to control it, and mere days later work had started on restoring the city to its former glory.\n\n[Root.GetLeader] gave a rousing speech at the ceremony, decreeing that Griffonstone was a model of the many benefits that Imperial rule brought to the people of Griffonia, and declared that as long as they lived the city would not fall to such a low state ever again. The residents of the city were particularly appreciative of the efforts taken by the Empire, and hundreds of the city's residents volunteered to join the Imperial army once the festivities were over.\n\nNow some officials have brought up the idea of moving our capital to the ancient home of the Imperial dynasty, which is in a more central position than Griffenheim. However, the latter remains more prosperous and developed, and moving the governmental bodies would cost a fortune."
+
+Option A: "I rather like Griffenheim."
+  - add_political_power = -10
+
+Option B: "Griffonstone is the true capital of griffonkind!"
+  - add_political_power = 50
+  - add_war_support = 0.05

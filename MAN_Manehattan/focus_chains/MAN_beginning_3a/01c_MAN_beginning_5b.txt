@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: MAN_beginning_5b
+================================================================================
+Name: "The Spyeye Program"
+Description: "In true Changeling fashion, we have created the next evolution in state surveillance. The concept of an all-seeing, omniscient security apparatus is truly the best idea we could have ever asked for, and we did in fact explicitly ask for it. Smile for the camera."
+
+Prerequisites: MAN_beginning_3a
+Cost: 2 days
+
+Effects:
+  - add_ideas = MAN_the_spyeye_program
+  - set_country_flag = MAN_unlock_stasi_things_decision
+  - Grants Idea: "The Spyeye Program"
+  - triggers: MAN_ELF.25
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.25
+--------------------------------------------------------------------------------
+Title: "She Sees You When You're Sleeping"
+Description: "Rumors have been going around the town for a while about the mysterious new state program. Known as "S.P.Y.E.Y.E"., it is hard to sum up. It is, in fact, hard to even describe. There are propaganda posters plastered in and outside of Protectorate offices declaring that the Spyeye Program is here to protect the good citizens of Manehattan. Posters in the streets tote it as a crime fighting measure, or as an anti-insurgency measure, or as some vague security bit.
+It has haunted the minds of Resistance members and Collaborationists alike, and even some Changelings as well, as they begin to worry that the regime of the Lady Protectress is continuously watching them. And everywhere the Spyeye slogan appears in big, bold, red: "THE INNOCENT HAVE NOTHING TO FEAR", ringing loud and clear what serving the state can give you.
+Some posters and graffiti are just baffling. The slogans are vague or just openly sinister, the imagery frankly unkind. Questions directed to the collaborationist government return a dozen different answers, all contradictory, and all of them official. Cameras watch ponies in the street. Cameras watch other cameras. Ponies watch each other and no one is watching Lilac except when she wants everyone to be watching her.
+There was only one issue with Spyeye.
+It doesn't exist.
+The whole thing is an elaborate propaganda stunt made to show some progress to [CHN.Capital.GetName] of progress that has been made against the Resistance.
+The truth is that Spyeye is part surveillance system and part propaganda drive. The "real" material part of the program is merely an extreme stepping up of surveillance in public and private spaces. The true meat of the program is a massive, almost impossible to grasp system of chaos, misdirection, misinformation, and constant paranoia.
+And yet, it ended up working. The trickery on such a massive scale lead to the ability of the state to actually manage anti-insurgent operations more effectively. Now they just need to choose a focus."
+
+Option A: "Focus on intimidation."
+  - set_country_flag = MAN_event_25_forsook_resistance_pp
+
+Option B: "Focus on ensuring loyalty of collaborationists."
+  - add_political_power = -50
+  - set_country_flag = MAN_event_25_forsook_changeling_pp
+  - set_country_flag = MAN_event_25_forsook_resistance_pp
+
+Option C: "Focus on getting confessions from suspects."
+  - add_stability = -0.005
+  - set_country_flag = MAN_event_25_forsook_changeling_pp

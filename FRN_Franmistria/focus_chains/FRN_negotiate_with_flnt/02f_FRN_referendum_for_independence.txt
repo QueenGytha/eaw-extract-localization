@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: FRN_referendum_for_independence
+================================================================================
+Name: "Referendum For Independence"
+Description: "Hoping to appease the unruly Tarrinians, we made vague promises in the past to hold a referendum for independence. Now it is time we keep our promise. However, with everything we've done for the Tarrinians, it is hoped that a majority will vote to stay as part of our nation and embrace the possibility of integration and unification."
+
+Prerequisites: FRN_return_land_to_locals AND FRN_limited_autonomy
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.76
+
+--------------------------------------------------------------------------------
+EVENT: francistria.76
+--------------------------------------------------------------------------------
+Title: "The Fate Of Tarrin"
+Description: "The entire region of Tarrin was abuzz as the day for the independence referendum approached. Voting ballots were being set up in every town and village, and griffons discussed what option to vote for in the cafes and on the streets. Some griffons even held public speeches or spread propaganda leaflets to convince others to vote for one option or the other. FLNT members were especially active, trying to smear and slander the [Root.GetAdjective] government, and even preparing to call the vote illegitimate if majority voted for staying as part of [Root.GetNameDef]. As a result, the [Root.GetAdjective] garrison was sent to guard voting stations to discourage FLNT terrorists from targeting them, just in case.
+
+The arguments on both sides could be seen as reasonable. The pro-independence faction reminded others of the terrible acts the foreign occupiers had done in the past and pointed out many grievances with the governance of the region. The pro-[Root.GetAdjective] faction on the other claw focused more on the recent events, how the government in [Root.Capital.GetName] had invested much into the region, creating new jobs and improving the lives of the citizenry. They said how the current foreign government was far better for the common griffons than the Discrets had been, and were able to defend them unlike the weak republican government which Count Francis VIII had toppled.
+
+After many weeks of preparation, the vote finally commenced, with thousands of griffons flocking to the voting stations across the region. The destiny of Tarrin would be decided on that day."
+
+Option A: "Tarrin votes to STAY!"
+  - add_political_power = 100
+
+Option B: "Tarrin votes to LEAVE!"
+  - add_political_power = -50
+  - add_stability = -0.05
+
+Option C: "Tarrin votes to LEAVE... and I'll leave with them!"
+  - add_political_power = -50
+  - add_stability = -0.05

@@ -1,0 +1,87 @@
+================================================================================
+EVENT CHAIN: cryscr.11
+
+TRIGGERED BY:
+  [EVENT] cryscr.11
+
+Events in chain: cryscr.11, cryscr.12, cryscr.13, cryscr.14, crystalemp.14, crystalemp.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.11
+--------------------------------------------------------------------------------
+Title: "A Group of Dissidents"
+Description: "Rumours spread across the Crystal City that there exists a group of ponies that support the old Sombra regime. That is very unlikely, because there are still ponies that have lived under Sombra's tyranny and horror of his enslavement lives in the hearts of the crystal ponies. Regardless, a spectre from the past haunts the Crystal Empire."
+
+Option A: "That can't be true."
+  - triggers: cryscr.12
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.12 [triggered by cryscr.11]
+--------------------------------------------------------------------------------
+Title: "An interesting meeting"
+Description: "On one ordinary [GetMonth] day in the Crystal City, you are walking through the streets. You stop near a souvenir shop and glance at the poster behind the front display window. A pony in over-exaggerated, heavy chains languishes in the foreground, while a dark silhouette of King Sombra looms in the background. "May tyranny never return to the Crystal lands" reads the writing. "Who would ever pin that in their room?" You wonder aloud. Suddenly a young, pretty pony with light pink coloured fur and a dark blue mane stops nearby as you continue gazing over the poster. You turn and find her also staring through the window. "I hope he will return one day." She says quietly. "What?" You ask. "Have you never wondered what the Crystal Empire would be like, if King Sombra returned?" she replies. You look at her, stunned. "Come join us to find out" she says and puts a note into your hoof."
+
+Option A: "I need to take part in this."
+  - triggers: cryscr.13
+
+Option B: "Are you crazy?!"
+  - triggers: cryscr.14
+
+Option C: "I will support, without participating personally."
+  - triggers: crystalemp.14
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.13 [triggered by cryscr.12]
+--------------------------------------------------------------------------------
+Title: "Interesting Development"
+Description: "You are given an invitation to a club called "Stories of the Frost", as it says on the card. The description on the other side reads: "Join the historical literature club of the Amethyst University! Tea, cookies and long talks about world history are guaranteed! Top floor, door 37." Sounds like fun, you think. The mare, however, walks away before you can ask anything else. On the other side of the invitation card you can see a detailed map leading to the club."
+
+Option A: "I will have to check that out."
+  - set_country_flag = invitation_to_join_the_club
+  - set_country_flag = sakira_likes_that
+
+Option B: "Not worth it, eh."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: cryscr.14 [triggered by cryscr.12]
+--------------------------------------------------------------------------------
+Title: "Forget it!"
+Description: "You throw the invitation card away. Whirling in the light breeze, it falls down onto the pavement. "Are you serious? Why would you want that?! He destroyed our country! He..." You don't get to finish, as the pony turns away. She gives you a scornful glance as she goes. You turn around and walk away, wishing to forget this incident ever happened."
+
+Option A: "Youngsters these days."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.14 [triggered by cryscr.12]
+--------------------------------------------------------------------------------
+Title: "Supporting the Club"
+Description: ""I am indeed very intrigued by your offer and delighted that such an organisation exists. Bringing Sombra back to life is certainly a laudable goal, and I would like to fund you and provide you with all the materials required to succeed in your great task." 
+You exchange telephone numbers with the contact, allowing you to contact the organisation later."
+
+Option A: "Great."
+  - add_political_power = -20
+  - triggers: crystalemp.15
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.15 [triggered by crystalemp.14]
+--------------------------------------------------------------------------------
+Title: "Assistance"
+Description: "Ten days after you agree to help the organisation, an old stallion contacts you. He says that they require access to the library at the Amethyst University, and an Umbrum crystal. They also need someone to propagandise the idea of Sombra's return to the masses. You promise to help with everything you can."
+
+Option A: "Yes."
+  - set_country_flag = support_the_club

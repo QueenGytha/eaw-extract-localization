@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: MNC_republican_referendum
+================================================================================
+Name: "The Pan-Griffonian Referendum"
+Description: "Our ambition to create a new Republic has not gone unnoticed among our neighbours, specifically the Griffonian Republic. In their name, we will hold a referendum in which the people shall vote whether to unite with the West or stay separate."
+
+Prerequisites: MNC_armed_citizens AND MNC_rebuild_stuff
+Cost: 5 days
+
+Effects:
+  - triggers: mountain.17
+
+--------------------------------------------------------------------------------
+EVENT: mountain.17
+--------------------------------------------------------------------------------
+Title: "The Referendum"
+Description: "Our Citizens have voted on the possibility of joining the western Griffonian Republic or not. After a day of voting and many hours of counting the votes, the results have come in..."
+
+Option A: "The vote passes!"
+  - triggers: mountain.18
+
+Option B: "The vote fails!"
+  - set_country_flag = MNC_independant_republic
+
+--------------------------------------------------------------------------------
+EVENT: mountain.18 [triggered by mountain.17]
+--------------------------------------------------------------------------------
+Title: "Brantbeak Joins the Republic"
+Description: "After a successful referendum, the people of the neighbouring Whitetail Republic have decided to become one with us and unify under our banner to defend Democracy. What a time to be alive!"
+
+Option A: "Welcome home, Comrades!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - annex_country

@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.20
+
+TRIGGERED BY:
+  [EVENT] war_justification.20
+
+Events in chain: war_justification.20, war_justification.220
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.20
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Advocates Invasion of [From.GetName]"
+Description: "'If we want to have the strategic advantage in the foreseeable, not to say inevitable war with [From.GetName], there is no room to hesitate. This is about safeguarding our children's futures and ensuring that [Root.GetName] has a place in the world tomorrow. This is a matter of devotion to our cause and the ideals we take for granted. It's time to act.'
+
+A series of rousing speeches from [Root.GetRulingParty] leaders, most prominently [Root.GetLeader], has been calling the public to support an invasion of [From.GetName]. The geopolitical motives behind the invasion are less prominent in the rhetoric to patriotic sentiments, but this campaign appears highly efficient in convincing the public of its necessity."
+
+Option A: "The nation stands behind this important decision."
+  - set_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - clr_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - triggers: war_justification.220
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.220 [triggered by war_justification.20]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Advocates Invasion of [Root.GetName]"
+Description: "'If we want to have the strategic advantage in the foreseeable, not to say inevitable war with [Root.GetName], there is no room to hesitate. This is about safeguarding our children's futures and ensuring that [From.GetName] has a place in the world tomorrow. This is a matter of devotion to our cause and the ideals we take for granted. It's time to act.'
+
+A series of rousing speeches from [From.GetRulingParty] leaders, most prominently [From.GetLeader], has been calling the public to support an invasion of [Root.GetName]. The geopolitical motives behind the invasion are less prominent in the rhetoric to patriotic sentiments, but this campaign appears highly efficient in convincing the public of its necessity."
+
+Option A: "We better prepare. The war will come."

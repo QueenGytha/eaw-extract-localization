@@ -1,0 +1,83 @@
+================================================================================
+FOCUS: FLO_brotherly_reason
+================================================================================
+Name: "Brotherly Reason"
+Description: "Mayor Chocolat's younger brother, Bruno, is currently studying economics in Middenheim. However, now he has heard of what has happened and is coming back home."
+
+Prerequisites: FLO_cleanse_with_fire
+Cost: 3 days
+
+Effects:
+  - triggers: flowena.16
+
+--------------------------------------------------------------------------------
+EVENT: flowena.16
+--------------------------------------------------------------------------------
+Title: "A Brother's Return"
+Description: "In Middenheim, the news never spoke of Mayor Chocolat's new year's resolution. The students of its University of Economics paid no attention to it, and thus Bruno de Rosebrune, Chocolat's brother, did not know what had happened until it was too late. The realization came to him when his fellow students jokingly said that Flowena proved trickle-down economy was nothing more than pure bogus. But even then he remained in Middenheim, refusing to abandon his studies, yet increasingly nervous about what his older brother was doing.
+
+Then came the news of the plague epidemic and the great fire. Chocolat had become laughingstock of Griffonia. Bruno decided to leave with haste and took the first available train to Romau, then returned to his home city along the river Erne on a ferry. When he finally arrived, he was shaken to the core.
+
+The smell of death and burnt wood permeated the city. Anonymous bodybags remained stacked on the streets, waiting to be buried while their contents rotted. Shaken and traumatized griffons begged for food and coin. Everyone averted his gaze, even familiar patricians who knew him.
+
+He flew with all haste to the family manor, which had once been the party capital of the city but was now dead silent. The servants of his family were surprised to see him and welcomed him, but instead of greeting them Bruno fervently asked where his brother was.
+
+Inside, in his room, locked inside. Refused to open the door. Sounded like he did nothing but sob and rant by himself.
+
+Bruno, filled with worry, ran upstairs and banged on the door of his brother's room."
+
+Option A: ""Leave me alone!""
+  - triggers: flowena.17
+
+Option B: "..."
+  - triggers: flowena.109
+
+--------------------------------------------------------------------------------
+EVENT: flowena.17 [triggered by flowena.16]
+--------------------------------------------------------------------------------
+Title: "Brotherly Reason"
+Description: ""I said, leave me alone!" shouted Chocolat, his voice cracking. "How many times have I got to tell you idiots that I don't want to be disturbed?!"
+"Chocolat, it's me, Bruno. Your brother."
+Silence. Then, the door opened. Chocolat stood there, starting at his sibling in surprise. He was haggard, appeared skinnier than before and had clearly not slept for days. A half-empty bottle of Skyfall whiskey was in his claws and the floor of his room was littered with feathers.
+"What in the name of the Three Gods happened here?!" Bruno asked. "Trickle-down economy, plague, fire... Did you summon Maar himself or what?"
+Chocolat looked down and for a while did not answer. Then, silently he said: "I failed. Many times. Because I am a failure." He lied down on the floor and drank some whiskey.
+"And what made you fail? When I left, things were going well! You were having fun parties and the Seigneurie ran the city just fine."
+"I... I realized last year that if my father was alive, he'd be disappointed in me. I've done nothing to make him proud, yet he always believed in me. Turns out he never should've. Bloody Tartarus."
+Bruno sighed deeply and covered his eyes with his claws. "I should've known this would happen. Our father pampered you too much and never taught you how to actually rule. You were his favourite."
+Chocolat somberly nodded, then rose up, his eyes wide open. "You! You should've inherited his position, not me! Who cares if I am older than you, you would've been better for this city! Heck, you know what, I'll resign! Fix my mess while I go hide somewhere far away in shame! I-I beg you!"
+Bruno was taken by surprise, but he did not reject the idea at first. For a while he pondered, then responded:"
+
+Option A: ""Fine. I'll do it.""
+  - set_country_flag = FLO_brother_accepted
+  - retire_country_leader
+  - triggers: flowena.30
+
+Option B: ""I am here to help you, not to replace you.""
+  - set_country_flag = FLO_brother_refused
+
+--------------------------------------------------------------------------------
+EVENT: flowena.30 [triggered by flowena.17]
+--------------------------------------------------------------------------------
+Title: "A Refugee From Flowena"
+Description (variant 1): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Skyfall solely because of the whiskey which he greatly enjoyed. He said he was planning to apply for citizenship and buy a manor in the outskirts of Skyfall, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 2): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Rumare because he thought it was the most beautiful place on Griffonia. He said he was planning to apply for citizenship and buy a manor on a small island, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 3): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved across the ocean to Nova Griffonia because it was so far away from home. He said he was planning to apply for citizenship and buy a manor on the shores of Lake Kingsmere, where he would hold many parties. He promised to invite the officials if they allowed him to pass through the customs in the port."
+
+Option A: "The buffoon is welcome to stay."
+  - add_political_power = 1
+  - add_manpower = 1
+
+--------------------------------------------------------------------------------
+EVENT: flowena.109 [triggered by flowena.30]
+--------------------------------------------------------------------------------
+Title: "A Plot Twist"
+Description: "Bruno kept banging the door. Begging for Chocolat to come to his senses and listen to his dear brother. But all he received in return was silence. He grew increasingly worried, and noticed a nearby bronze statue depicting their father. With great effort, he lifted it and used it as a battering ram to break the door open. With some wood splinters in his skin, he entered inside and gasped.
+
+Chocolat lied on the floor, not breathing or moving. A half-empty bottle of Skyfall whiskey, his favourite drink, was in his claws.
+
+Bruno, overcome with terror, quickly tried to revive his brother with any means possible. But his body and heart remain still and ice-cold. All strength left Bruno and he broke down to tears as servants rushed inside, soon joining him in his mourning.
+
+As he sobbed, he noticed numerous empty bottles around his brother. Clearly, he had drank himself to death. If only he had asked for his help earlier, then none of this would've happened, and thousands of griffons including him would still be alive and happy..."
+
+Option A: "Most unfortunate."
+  - set_country_flag = FLO_brother_accepted

@@ -1,0 +1,174 @@
+================================================================================
+FOCUS: VED_Charity
+================================================================================
+Name: "The Quest of Charity"
+Description: "The princess has announced a charity tour around Vedina where she will help the poor and downtrodden, for why have chivalry if you won't use it for good?"
+
+Prerequisites: VED_Prepare
+Cost: 5 days
+
+Effects:
+  - set_country_flag = VED_quest_block_focuses
+  - triggers: vedina_quest.22
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.22
+--------------------------------------------------------------------------------
+Title: "Charity"
+Description: "In order to ensure a prosperous realm the king's court is expected to donate vast sums of money to good causes in order to boost economic growth in the country and to ensure the health and safety of the people. To get Vedina back on its paws and to ensure that its people prosper, Sköldsvärd is tasked with leading the donations."
+
+Option A: "What is the situation?"
+  - triggers: vedina_quest.23
+
+Option B: "No charity on my watch!"
+  - triggers: vedina_quest.30
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.23 [triggered by vedina_quest.22]
+--------------------------------------------------------------------------------
+Title: "Charity"
+Description: "There are three distinct issues the poor suffer in Vedina. Firstly, traditional village communities have suffered due to continued industrialisation and urbanisation, meaning griffons live increasingly often on their own, without a family to support them. We should invest in community projects and centres in order to bring griffons closer together once again. The second is the large amount of sick griffons in the country. Modern medicine has not quite made its way over to Vedina, so we should take steps to ensure that the people get the care they need. Thirdly, there has been an increase in the awareness of the plight of the disabled. If a factory worker is severely injured at work, then most of the time they are let go from the factory. We should ensure there is some kind of social care for these people, to ensure their families do not go hungry."
+
+Option A: "Focus on community projects."
+  - add_political_power = -50
+  - set_country_flag = community_dealt_with_flag
+  - triggers: vedina_quest.26
+
+Option B: "Focus on the sick."
+  - add_political_power = -50
+  - set_country_flag = lepers_dealt_with_flag
+  - triggers: vedina_quest.27
+
+Option C: "Focus on the disabled."
+  - add_political_power = -50
+  - set_country_flag = disabled_dealt_with_flag
+  - triggers: vedina_quest.28
+
+Option D: "No. We're trying this new thing called austerity."
+  - add_political_power = 50
+  - triggers: vedina_quest.30
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.26 [triggered by vedina_quest.23]
+--------------------------------------------------------------------------------
+Title: "Community projects"
+Description: "Investing in public parks and community projects, we have managed to restore a community spirit with the people. With some government support, these initiatives have soared, and community clubs and celebrations have began in earnest. Griffons support one another and are more willing to share, which is remarkable considering the inherent greed of our species."
+
+Option A: "No griffon left behind!"
+  - triggers: vedina_quest.24
+
+Option B: "No griffon left behind!"
+  - triggers: vedina_quest.25
+
+Option C: "No griffon left behind!"
+  - triggers: vedina_quest.29
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.24 [triggered by vedina_quest.26]
+--------------------------------------------------------------------------------
+Title: "Charity"
+Description: "There is still more to do. We have yet to focus on some areas in our country. What should we focus on next?"
+
+Option A: "Focus on community projects."
+  - add_political_power = -50
+  - set_country_flag = community_dealt_with_flag
+  - triggers: vedina_quest.25
+
+Option B: "Focus on the sick."
+  - add_political_power = -50
+  - set_country_flag = lepers_dealt_with_flag
+  - triggers: vedina_quest.27
+
+Option C: "Focus on the disabled."
+  - add_political_power = -50
+  - set_country_flag = disabled_dealt_with_flag
+  - triggers: vedina_quest.28
+
+Option D: "This is taking too long!"
+  - add_political_power = 50
+  - triggers: vedina_quest.30
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.25 [triggered by vedina_quest.24]
+--------------------------------------------------------------------------------
+Title: "Charity"
+Description: "There is still more to do. We have yet to focus on some areas in our country. What should we focus on next?"
+
+Option A: "Focus on community projects."
+  - add_political_power = -50
+  - set_country_flag = community_dealt_with_flag
+  - triggers: vedina_quest.26
+
+Option B: "Focus on the sick."
+  - add_political_power = -50
+  - set_country_flag = lepers_dealt_with_flag
+  - triggers: vedina_quest.27
+
+Option C: "Focus on the disabled."
+  - add_political_power = -50
+  - set_country_flag = disabled_dealt_with_flag
+  - triggers: vedina_quest.28
+
+Option D: "This is taking too long!"
+  - add_political_power = 50
+  - triggers: vedina_quest.30
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.27 [triggered by vedina_quest.25]
+--------------------------------------------------------------------------------
+Title: "Healing The Sick"
+Description: "Investment in modern hospitals and healthcare have borne fruit. Our people are healthier and better suited for modern life. Life expectancy rates are up and so is productivity. The new health service industry is booming and the people are greatful to the Princess for this investment."
+
+Option A: "Excellent."
+  - triggers: vedina_quest.24
+
+Option B: "Excellent."
+  - triggers: vedina_quest.25
+
+Option C: "Excellent."
+  - triggers: vedina_quest.29
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.29 [triggered by vedina_quest.27]
+--------------------------------------------------------------------------------
+Title: "Sköldsvärd the Charitable"
+Description: "With three major social issues solved by copious amounts of government funding, Sköldsvärd's position has been strengthened. She has been established as capable of social reform and has proven that she is more than capable of the knightly virtue of charity."
+
+Option A: "Huzzah."
+  - set_country_flag = can_improve_poverty
+  - set_country_flag = VED_Welfare
+  - set_country_flag = can_improve_poverty
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.28 [triggered by vedina_quest.29]
+--------------------------------------------------------------------------------
+Title: "The Disabled"
+Description: "Our focus on disabled citizens has earned us great respect. A new social credit has been established for those injured in the workplace, which means that less families are going hungry. With this safety net, the disabled can focus on retraining and rebuilding their livelihood."
+
+Option A: "Wonderful."
+  - triggers: vedina_quest.24
+
+Option B: "Wonderful."
+  - triggers: vedina_quest.25
+
+Option C: "Wonderful."
+  - triggers: vedina_quest.29
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.30 [triggered by vedina_quest.28]
+--------------------------------------------------------------------------------
+Title: "Austerity"
+Description: "The notion of charity is all well and good, but it doesn't help the economy. We should cut this waste and ensure that we continue to profit. There is no profit in such activities after all. In order to get our economy back on track, we must cut off this fat and prosper. With a healthier economy, our citizens will be healthier as well, eventually."
+
+Option A: "Yes, perfect."
+  - triggers: vedina_quest.31
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.31 [triggered by vedina_quest.30]
+--------------------------------------------------------------------------------
+Title: "Austerity"
+Description: "With the budget cuts we have purposed, we have managed to cut several unnecesary services down to the bone. This has resulted in a number of savings which can be poured back into our economy."
+
+Option A: "Job done!"
+  - set_country_flag = VED_Strength
+  - set_country_flag = can_improve_poverty

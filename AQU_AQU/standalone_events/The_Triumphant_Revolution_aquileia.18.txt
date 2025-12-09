@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: aquileia.18
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: aquileia.18, aquileia_news.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.18
+--------------------------------------------------------------------------------
+Title: "The Triumphant Revolution"
+Description: "It has been a long and bloody road, but today, the last of the monarchist vassals has finally collapsed beneath the unstoppable tide of freedom! Thanks to widespread and organized revolutionary fervor and the countless valiant sacrifices of so many griffons, the supporters of the old monarchy have been crushed, and the lineage of the Discrets scattered to the winds. Though our enemies fought on to the bitter end, they have all been defeated on the field of battle, their armies crushed and routed. A new generation of heroes will safeguard Aquileia from those that would see the monarchy restored yet again, but for now Aquileia is free, and a new day dawns on us and our new Republic!""
+
+Option A: "Long live the Republic!"
+  - add_political_power = 100
+  - add_stability = 0.25
+  - remove_ideas = JER_revolutionary
+  - triggers: aquileia_news.3
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.3 [triggered by aquileia.18]
+--------------------------------------------------------------------------------
+Title: "The Successful Revolution"
+Description: "[This.GetNewspaperHeader]With the official capitulation of the last monarchist supporters, The Aquileian Republic celebrates their victorious Revolution once again. The Discrets have either fled or been captured, and the Republic is now firmly established. With the recent passing of Marshal Berthelot, a counter-revolution seems unlikely.\n\nThe future of the Republic remains uncertain, however, as the temporary alliance of communists and republicans breaks apart in the light of the upcoming first General Election. The Aquileians and the world around them now ask themselves what the future holds for the Republic."
+
+Option A: "We shall await the results."
+
+Option B: "They will not last long."
+
+Option C: "The revolution has triumphed!"

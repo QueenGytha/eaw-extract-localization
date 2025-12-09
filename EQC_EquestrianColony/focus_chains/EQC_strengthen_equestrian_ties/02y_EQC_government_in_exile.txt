@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: EQC_government_in_exile
+================================================================================
+Name: "A Government in Exile"
+Description: "Equestria, our ancient homeland, has fallen! We must reevaluate our position in the world now that so many of our fellow ponies are living under oppression. New Mareland will start by sheltering all who flee from war and oppression, including the Royalty itself!"
+
+Prerequisites: EQC_strengthen_equestrian_ties
+Cost: 5 days
+
+Effects:
+  - set_country_flag = EQC_govt_in_exile
+  - triggers: eqsexile.2
+  - triggers: eqsexile.1
+
+--------------------------------------------------------------------------------
+EVENT: eqsexile.2
+--------------------------------------------------------------------------------
+Title: "Equestria in Exile"
+Description: "The Fall of Equestria has saddened all our hearts. With the capitulation of the Equestrian government, many ponies have fled to our shores. The most important of which was the Royal Family itself, arriving in one of the few warships of the Navy. Although the princess's escape was a welcome piece of good news this has raised an important question.
+
+The refugees have sent an official petition to us for a joint Equestrian-New Mareland government to be formed under the rule of Princess Luna. The Princess herself, not wishing to antagonise any of her subjects, is silent on such matters. Although Princess Luna is respected by almost all of us, a complete takeover would anger many citizens of New Mareland. How shall we proceed?"
+
+Option A: "We are all Ponies, and Luna is our Princess."
+  - add_stability = -0.05
+  - retire_country_leader
+
+Option B: "We are loyal to Her Majesty, but we have our rights."
+  - add_ideas = luna_exile
+  - Grants Idea: "Princess Luna"
+    Description: "Her Majesty has fled across the sea and taken refuge in [EQC.Capital.GetName]."
+
+--------------------------------------------------------------------------------
+EVENT: eqsexile.1
+--------------------------------------------------------------------------------
+Title: "Equestria in Exile"
+Description (variant 1): "The Fall of Equestria has saddened all our hearts. With the capitulation of the Equestrian government, many ponies have fled to our shores. The most important of which was the Royal Family itself, arriving in one of the few warships of the Navy. Although the princesses's escape was a welcome piece of good news this has raised an important question.
+
+The refugees have sent an official petition to us for a joint Equestrian-New Mareland government to be formed under the rule of Princess Celestia. The Princess herself, not wishing to antagonise any of her subjects, is silent on such matters. Although Princess Celestia is respected by almost all of us, a complete takeover would anger many citizens of New Mareland. How shall we proceed?"
+Description (variant 2): "The Fall of Equestria has saddened all our hearts. With the capitulation of the Equestrian government, many ponies have fled to our shores. The most important of which was the Royal Family itself, arriving in one of the few warships of the Navy. Although the princesses's escape was a welcome piece of good news this has raised an important question.
+
+The refugees have sent an official petition to us for a joint Equestrian-New Mareland government to be formed under the joint rule of Princess Celestia and Princess Luna. The Princesses themself, not wishing to antagonise any of their subjects, are silent on such matters. Although the Princesses are respected by almost all of us, a complete takeover would anger many citizens of New Mareland. How shall we proceed?"
+
+Option A: "We are all Ponies, and Celestia is our Princess."
+  - add_stability = -0.05
+  - retire_country_leader
+
+Option B: "We are all Ponies, and Celestia and Luna are our Princesses."
+
+Option C: "We are loyal to Her Majesty, but we have our rights."
+  - add_ideas = celestia_exile
+  - Grants Idea: "Princess Celestia"
+    Description: "Her Majesty has fled across the sea and taken refuge in [EQC.Capital.GetName]."

@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: HIP_trust_carrot_stick
+================================================================================
+Name: "Trust In Carrot Stick"
+Description: "Chiropterra may have done terrible things, but Harmony means giving your enemies a second chance. The insurgents have largely been pacified, and with the exposure of the crimes of the LMRD, many Chiropterrans truly are sorry and want to rebuild as something better. We will give them that chance, and hopefully we will one day be able to call them friends."
+
+Prerequisites: (HIP_parliment_and_executive OR HIP_entrench_representation OR HIP_reassert_absolutism)
+Cost: 5 days
+
+Effects:
+  - triggers: hippogriff.73
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.73
+--------------------------------------------------------------------------------
+Title: "A Leap Of Faith"
+Description (variant 1): ""My subjects," Queen Novo's voice crackled over the radio, "Today I have just given my blessing to the new constitution of the Chiropterran Republic. The signatories include some of the most prominent reformists both within the former legions and within the civilian government of Chiropterra, and it is set to be ratified via constituent assembly within the next week."
+
+"I know that many of you will never forgive the Chiropterrans for the war. Many of you will see the Republic as just a continuation of the old legions, and it is true that many legionnaires now work for that republic. I understand your pain, and I understand you may be angry with me. But the core of Harmony is a fundamental faith in the goodness inside every creature. Most Chiropterrans were just as shocked at the revelations during the famous 'Doctor's Trial' as you were, and their consciences drove them to change their society. They too have a sense of justice. So today, faced with a former enemy who wanted to become better, we chose peace over war. We chose Generosity over suspicion. We chose Kindness over vengeance."
+
+"Already, holdouts of legionnaire resistance are laying down their arms and submitting themselves to the republican government. Once the constitution comes into force, there will be a two year period of reconstruction under Aris' watchful eye, followed by the complete independence of the Chiropterran Republic. I ask you to join me, and be optimistic about the future. To bury the dead, to heal the maimed, to forgive, and if you cannot forgive, work towards a lasting peace nevertheless. As of now, the North Zebrican War is truly over.""
+Description (variant 2): ""Friends, countrygriffs, Arisians," Queen-Mother Novo's voice crackled over the radio, "Today my daughter has given her blessing to the new constitution of the Chiropterran Republic. The signatories include some of the most prominent reformists both within the former legions and within the civilian government of Chiropterra, and it is set to be ratified via constituent assembly within the next week. She asked me to speak on this matter, so that nogriff could mistake her faith in our former enemies for the folly of youth."
+
+"I know that many of you will never forgive the Chiropterrans for the war. Many of you will see the Republic as just a continuation of the old legions, and it is true that many legionnaires now work for that republic. I understand your pain, and I understand you may be angry with your new Queen. But the core of Harmony is a fundamental faith in the goodness inside every creature. Most Chiropterrans were just as shocked at the revelations during the famous 'Doctor's Trial' as you were, and their consciences drove them to change their society. They too have a sense of justice. So today, faced with a former enemy who wanted to become better, we chose peace over war. We chose Generosity over suspicion. We chose Kindness over vengeance."
+
+"Already, holdouts of legionnaire resistance are laying down their arms and submitting themselves to the republican government. Once the constitution comes into force, there will be a two year period of reconstruction under Aris' watchful eye, followed by the complete independence of the Chiropterran Republic. I ask you to join me and my daughter, and be optimistic about the future. To bury the dead, to heal the maimed, to forgive, and if you cannot forgive, work towards a lasting peace nevertheless. As of now, the North Zebrican War is truly over.""
+
+Option A: "A few boos were heard, but more cheers."
+  - set_country_flag = HIP_alliance_member
+  - triggers: hippogriff.731
+
+Option B: "Three cheers for the Chiropterran Republic!"
+  - set_country_flag = HIP_alliance_member
+  - triggers: hippogriff.731
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.731 [triggered by hippogriff.73]
+--------------------------------------------------------------------------------
+Title: "Chiropterran Independence"
+Description: "After years of military occupation and reconstruction, [HIP.GetNameDef]'s efforts in Chiropterra have finally come to an end. Chiropterra is no longer a militant theocracy ruled by cruel warmongers, it has become a thriving harmonic democracy. Some [HIP.GetAdjective]s still have a hard time trusting Chiropterrans, but for many others the wounds inflicted by the war are already beginning to heal.
+
+Now that the new government is stable and secure, [HIP.GetNameDef] has decided to withdraw its remaining occupation forces and recognize [BAT.GetNameDef] as a coequal member of its alliance.
+
+As the last [HIP.GetAdjective] forces left New Ayacachtli, [BAT.GetLeader] addressed the nation via a radio broadcast. He thanked the hippogriffs for breaking the power of the Lord Commanders and showing Chiropterrans the path of freedom and harmony."
+
+Option A: "They've come so far in so little time."
+
+Option B: "Chiropterra is ready for a second chance."

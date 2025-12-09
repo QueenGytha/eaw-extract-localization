@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: RCT_seek_equestrian_support
+================================================================================
+Name: "Seek Equestrian Aid"
+Description: "War has broken out, but the River Republic is not the sole defender of harmony in the world. A wise and kind princess rules over our western cousins in Equestria. River Swirl still has some connections there from when she studied overseas. Perhaps the Equestrians will aid our war effort?"
+
+Prerequisites: RCT_war_readiness_act
+Cost: 8 days
+
+Effects:
+  - triggers: rivercity.323
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.323
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Aid"
+Description: "Currently at war, [RCT.GetNameDef] has sent a diplomatic mission from the Riverlands requesting military support, in the interests of preserving pony Harmony and defending their way of life."
+
+Option A: "Anything for our eastern cousins!"
+  - triggers: rivercity.324
+
+Option B: "Lets not arm conflicts a world away."
+  - triggers: rivercity.325
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.324 [triggered by rivercity.323]
+--------------------------------------------------------------------------------
+Title: "Equestrian Aid"
+Description: "Equestria has agreed to provide some shipments of basic military equipment to support our effort."
+
+Option A: "Ponies must stick together."
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.325 [triggered by rivercity.324]
+--------------------------------------------------------------------------------
+Title: "Equestria Refuses"
+Description: "Equestria has refused our request for military assistance, citing their preference to not get involved in foreign conflicts."
+
+Option A: "Typical Equestrian arrogance."

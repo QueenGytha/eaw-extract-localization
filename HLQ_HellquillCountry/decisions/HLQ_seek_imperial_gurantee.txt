@@ -1,0 +1,53 @@
+================================================================================
+DECISION: HLQ_seek_imperial_gurantee
+================================================================================
+Name: "Seek an Imperial Guarantee"
+
+Cost: 35 political power
+One-time decision
+
+Triggered Events:
+  - hellquill.33
+  - hellquill.34
+  - hellquill.35
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.33
+--------------------------------------------------------------------------------
+Title: "The Hellquillian Request"
+Description: "The griffons of Hellquill have approached us with a request for protection, namely a formal guarantee of independence. Our advisors are split on the matter, though Hellquill argues that their safety is in the best interest of [Root.GetNameDef], as well. On the other claw, protecting Hellquill means we might get dragged into a war with the entire River Coalition. How shall we proceed?"
+
+Option A: "We shall guarantee them."
+  - triggers: hellquill.34
+
+Option B: "They don't deserve our protection."
+  - triggers: hellquill.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.34 [triggered by hellquill.33]
+--------------------------------------------------------------------------------
+Title: "The Empire Accepts"
+Description: "The Empire has shown reason and accepted our request for a gurantee. Our safety should henceforth be ensured."
+
+Option A: "Hellquill is safe!"
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.35 [triggered by hellquill.33]
+--------------------------------------------------------------------------------
+Title: "The Empire Refuses"
+Description: "Despite our best diplomatic attempts, the Imperials have refused to guarantee our Independence from any foreign force. We tried to tell them that our well-being was in their best interest, as well, but to no avail. We stand alone."
+
+Option A: "There is always next time..."
+  - add_political_power = -25
+

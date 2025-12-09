@@ -1,0 +1,37 @@
+================================================================================
+DECISION: GRF_send_help_to_EQS
+================================================================================
+Name: "Supporting Equestria against the Changelings"
+Description: "It seems that the Changelings have decided to invade Equestria, and while we don't exactly like either side, it's better to have the Equestrians at our doorstep than the Changelings. Therefore, some of our advisors have recommended that we send some assistance to the Equestrians."
+
+Cost: 20 political power
+One-time decision
+
+Triggered Events:
+  - griffons.34
+  - griffons.35
+
+--------------------------------------------------------------------------------
+EVENT: griffons.34
+--------------------------------------------------------------------------------
+Title: "Supporting Equestria against the Changelings"
+Description: "It seems that the Changelings have decided to invade Equestria, and while we don't exactly like either side, it's better to have the Equestrians at our doorstep than the Changelings. Therefore, some of our advisors have recommended that we send some assistance to the Equestrians."
+
+Option A: "Send them some equipment I'm sure they'll appreciate it."
+
+Option B: "Arm a couple of volunteer regiments and ship them off."
+  - add_manpower = -10000
+  - triggers: griffons.35
+
+Option C: "We've got better things to do."
+  - add_political_power = 20
+
+--------------------------------------------------------------------------------
+EVENT: griffons.35 [triggered by griffons.34]
+--------------------------------------------------------------------------------
+Title: "Griffon Volunteers Arrive"
+Description: "It seems that the griffons perhaps realising the threat that Changelings pose to the entire world have sent some volunteers to help us fight their forces."
+
+Option A: "At least it's something."
+  - add_manpower = 10000
+

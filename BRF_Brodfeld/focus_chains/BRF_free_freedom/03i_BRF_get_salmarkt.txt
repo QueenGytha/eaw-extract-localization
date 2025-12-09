@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: BRF_get_salmarkt
+================================================================================
+Name: "The Salmarkt Question"
+Description: "Shortly after the civil war began, soldiers of the Countess of Cyanolisia occupied the state of Salmarkt, claiming to protect the civilians from the conflict. But now peace has lasted for a while and Salmarkt remains in foreign control. It is time we decide what to do about the matter."
+
+Prerequisites: BRF_light_tunnel
+Cost: 8 days
+
+Effects:
+  - triggers: brodfeld_rework.22
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.22
+--------------------------------------------------------------------------------
+Title: "The Salmarkt Question"
+Description: "The Senate met today to discuss the matter of Salmarkt and what -- if anything -- should be done to reclaim Brodfeld's integral territory. The port-town and its surrounding lands were under the control of the Principality of Brodfeld ever since Emperor Grover II, who had taken it from the minotaurs, ceded it to Prince Radu over 200 years ago. Now, several years after Cyanolisia's occupation of the state, it was time to either take it back by force, ask for it nicely or let the foreigners have it. After several hours the senators came to a conclusion that Brodfeld should first ask for it, and if the refusal was negative, then war would be justified. However, it was ultimately Enrico's responsibility to decide what should be done."
+
+Option A: "Prepare our army at once!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - create_wargoal
+
+Option B: "It's Salmarkt or war."
+  - triggers: brodfeld_rework.100
+
+Option C: "Why die for Salmarkt?"
+  - add_political_power = -100
+  - add_war_support = -0.1
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.100 [triggered by brodfeld_rework.22]
+--------------------------------------------------------------------------------
+Title: "Salmarkt Or War"
+Description: "A diplomatic envoy from the Kingdom of Brodfeld arrived in our capital today, delivering an ultimatum to us. The Prywhenians demand that we cede Salmarkt to them, for it is an integral part of their country that was unjustly seized from them during the Civil War by the Countess of Cyanolisia. If we do not give in to their demands, war might break out. How should we respond to the envoy?"
+
+Option A: "We do not want war. Let them have it."
+  - add_political_power = -200
+  - add_stability = -0.1
+  - add_war_support = 0.1
+  - triggers: brodfeld_rework.102
+
+Option B: "Salmarkt belongs to us and us alone!"
+  - triggers: brodfeld_rework.101
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.102 [triggered by brodfeld_rework.100]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts The Ultimatum"
+Description: "Our envoy has returned from [From.GetNameDef] with good news: They have accepted our ultimatum and have ordered their governor and military garrison in Salmarkt to leave at once. Golden banners of Brodfeld shall once again be raised in Salmarkt and our populace rejoices! Our Kingdom has been fully restored to its former glory."
+
+Option A: "The pen is mightier than the sword."
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.101 [triggered by brodfeld_rework.102]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects The Ultimatum"
+Description: "Our envoy has returned from [From.GetNameDef] with bad news: They have rejected our ultimatum, despite our threats of war. It seems we will only regain our rightful clay by force, for diplomacy has failed us now. We could, of course, leave the matter alone, which might make our war-weary citizens happy, but then we'd face humiliation and our griffons in Salmarkt would continue to suffer under foreign rule."
+
+Option A: "This means war!"
+  - create_wargoal
+
+Option B: "Humiliation is preferable to bloodshed."
+  - add_political_power = -100
+  - add_stability = 0.05

@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: CTH_limited_land_redistribution
+================================================================================
+Name: "Limited Land Redistribution"
+Description: "The loyalty of the rural populace must be gained through action, not words. The estates of the landowners who betrayed the revolution will be seized by the state at once. Some of this land will then be given to those that work on it, while the rest will remain in the government's control until Zerutra is deposed and the bandits crushed."
+
+Prerequisites: CTH_the_first_chief AND CTH_death_penalty_for_reactionaries
+Cost: 4 days
+
+Effects:
+  - add_stability = -0.1
+  - add_manpower = 15000
+  - add_ideas = CTC_limited_land_reform
+  - Grants Idea: "Limited Land Reform"
+    Description: ""
+  - triggers: colthage_other.111
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.111
+--------------------------------------------------------------------------------
+Title: "Visiting The Front"
+Description: "Zenut Zaranzid was rarely seen outside of the headquarters of the Constitutionalist Army in [Root.Capital.GetName], so many were surprised to hear that he was going to tour the frontlines in person. Some were concerned of the risk and urged him not to go, but Zaranzid ignored them, saying he was not afraid of becoming a martyr like Mzelqatid.
+
+Once he arrived, escorted by numerous bodyguards, he was met by General Zarvad Orzagid, one of the more accomplished constitutionalist military leaders. Together, they toured the frontlines, inspecting trenches and meeting with common soldiers. Orzagid explained their current situation and said the war was going relatively well, but Zaranzid urged them to take more decisive action against the enemies of the revolution. The troops' morale was greatly improved by the brave visit of the First Chief.
+
+After the tour, the General met with Zaranzid in private, in an abandoned farmstead that had been repurposed for military use.
+"Mister Zaranzid, with all due respect, I must express concern of your recent decisions."
+"What do you mean?" the First Chief asked in response, appearing bemused.
+"I understand the need to safeguard the revolution, but are executions of prisoners of war truly necessary? It is hurting the morale of the soldiers. I also do not know why a civilian should interfere in military affairs as much as you do. And what happened to the promises of reform in the Plan of Zapsa?"
+Zaranzid's brow furrowed deeply. "General, you must understand. When a revolution makes concessions, it commits suicide. You saw what happened to Mzelqatid. We must learn from our mistakes, or Colthage is doomed."
+Orzagid sighed deeply. "Very well, Mister. But promise me this: After the struggle is over and the revolution is secured, we return to our original revolutionary and democratic program."
+Zaranzid smiled, though it was hard to tell how genuine it was. "Of course, General. I will always do what is best for our sacred homeland.""
+
+Option A: "Is he a zebra of his word?"
+  - add_timed_idea
+  - Grants Idea: "First Chief Touring The Front"
+    Description: ""

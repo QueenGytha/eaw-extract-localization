@@ -1,0 +1,29 @@
+================================================================================
+EVENT CHAIN: wingstrom.7
+
+TRIGGERED BY:
+  [EVENT] wingstrom.7
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingstrom.7
+--------------------------------------------------------------------------------
+Title: "The Separatist Menace"
+Description (variant 1): "Thanks to the support we have granted our special task force, we have managed to gather enough evidence of sedition and treason to charge Duke Fredjanik with treason.
+
+In the early hours of the morning, a special task group arrested him at his winter estate and he has been detained by our loyalist soldiers. He will be tried with treason, and with his arrest, the rest of the separatists will disband or will be arrested as well."
+Description (variant 2): "Disaster has struck! Our special task force has failed to sufficiently suppress the separatist movement, and they have now raised their flag in rebellion!
+
+Duke Fredjanik's forces have massed to the west and are well armed and well trained. Yet their divisions are spread very thinly, we may be able to win out if we concentrate our efforts and push hard against them. We should act quickly, this war will only deplete our strained resources."
+
+Option A: "One less problem to worry about."
+  - set_country_flag = VED_Dealt_With_Sepratists
+  - clr_country_flag = VED_Sepratist_Threat
+
+Option B: "Oh blow."
+  - add_stability = -0.2
+  - set_country_flag = VED_Separatists
+  - set_country_flag = VED_Dealt_With_Sepratists
+  - clr_country_flag = VED_Sepratist_Threat
+  - start_civil_war

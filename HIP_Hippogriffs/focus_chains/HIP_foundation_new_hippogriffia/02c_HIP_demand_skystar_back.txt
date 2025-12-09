@@ -1,0 +1,82 @@
+================================================================================
+FOCUS: HIP_demand_skystar_back
+================================================================================
+Name: "Demand Skystar's Extradition"
+Description: "Skystar is an enemy of the state, but more important to the Equestrian weaklings, she's a murderer. She gunned down an unarmed hippogriff in his home. While it's unlikely Equestria will accede to our demands, we must publicly ask. Politics as spectacle."
+
+Prerequisites: HIP_immortalize_the_ace
+Cost: 3 days
+
+Effects:
+  - triggers: commander.2
+  - triggers: commander.23
+
+--------------------------------------------------------------------------------
+EVENT: commander.2
+--------------------------------------------------------------------------------
+Title: "Aris Demands Skystar's Extradition!"
+Description: "The new dictator of Aris, "Supreme Commander" Razorbeak, has sent us a message demanding we hoof over the exiled Princess Skystar to be tried for treason and murder for her assassination of Crack Lightning, the previous dictator of Aris. Skystar had been staying with Pinkie Pie following her escape from Aris. She freely admitted to killing Crack Lightning when questioned, adding that he had forced her claw by refusing to surrender during her attempt to restore Aris' legitimate government.
+
+In the last few years, Aris has devolved from a Harmonic monarchy under Skystar's mother Novo to a pseudo-fascist regime which maintained at least a facade of decency under Crack Lightning, to a brazenly totalitarian military dictatorship. Novo's whereabouts are currently unknown.
+
+Hoofing Skystar over to the madgriff in charge of her homeland is out of the question, despite the outlandish threats contained in Razorbeak's missive. Given [HIP.GetName]'s recent defeat, her chances of following up on those threats are close to zero. Twilight Sparkle has offered to personally draft a scathing reply, but it might be best to not take an official position on the subject of Crack Lightning's assassination, lest we lend credence to Razorbeak's wild accusations that we somehow orchestrated it."
+
+Option A: "Let Twilight have her fun."
+  - triggers: commander.21
+
+Option B: "A simple "No" will suffice."
+  - triggers: commander.22
+
+--------------------------------------------------------------------------------
+EVENT: commander.21 [triggered by commander.2]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Response"
+Description: "Equestria's reply is everything we could have hoped for and more. Princess Twilight Sparkle sent the Supreme Commander a personal message denouncing her, Crack Lightning, everything [HIP.GetName] stands for, the Aris First movement, and even the principle of nationalism itself! She went so far as to say that the assassination of Crack Lightning was his own fault for refusing Skystar's mercy, and predict that Razorbeak's regime would last "three years at most" before Harmony came roaring back.
+
+Naturally, we have turned this letter into the basis of a whole new wave of propaganda: "Three years to prepare for Equestrian intervention! Look how these princesses hate Aris, and all Arisians. They all but admitted to aiding Skystar in her foul act of murder!"
+
+And so on and so forth. The Equestrians would from now on form the centerpiece, the eternal constant of the ever-shifting rogue's gallery of foreign enemies looming just beyond Aris' shores. Razorbeak would make sure every Arisian read this letter, and knew what it meant: the Equestrians hate us, they have always hated us, and any day now we will have to defend our homes against their wrath."
+
+Option A: "It's almost too good to be true!"
+  - add_political_power = 100
+  - set_country_flag = HIP_hates_EQS
+
+--------------------------------------------------------------------------------
+EVENT: commander.22 [triggered by commander.21]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Response"
+Description: "Unfortunately, it seems the Equestrians did not "bite." In a perfunctory response, [EQS.GetLeader] declined our request and said in no uncertain terms that they were not interested in pursuing diplomatic or other relations with [HIP.GetNameDef].
+
+While we could fabricate a more combative response or otherwise continue to stoke fears of Equestrian-backed Harmonist-Skystarist terrorism, some within Razorbeak's inner circle are suggesting we forget about Skystar and pivot to fearmongering about one of our foes from the North Zebrican War.
+
+This would remove the ability to neatly tie together internal and external enemies with the same elegance, but it might be easier to propagandize against countries which have killed so many Arisians in recent memory rather than former allies whose crimes are largely symbolic."
+
+Option A: "Skystar sold us out to Chiropterra!"
+  - add_political_power = -50
+  - set_country_flag = HIP_hates_bat
+
+Option B: "Skystar is in a patrician's mansion in Colthage!"
+  - add_political_power = -50
+  - set_country_flag = HIP_hates_CTH
+
+Option C: "Skystar is plotting a rebellion in Seaquestria!"
+  - add_political_power = -100
+  - set_country_flag = HIP_hates_EQS
+
+--------------------------------------------------------------------------------
+EVENT: commander.23
+--------------------------------------------------------------------------------
+Title: "The Elusive Princess"
+Description: "While she had initially set course for Equestria, it appears that Princess Skystar and her entourage never arrived. We have scoured up and down Aris and Seaquestria looking for her, but it is as if she vanished into thin air. Upon hearing the news, Supreme Commander Razorbeak shut herself in the war room for hours, pouring over maps to try and discern where Skystar could have gone.
+
+During that time, Razorbeak came up with a new idea: perhaps it didn't matter? Perhaps Skystar's very elusiveness could be used to our advantage? If she is nowhere to be found, then we can claim that she is still in Seaquestria somewhere, which would make our crackdowns on the riotous seaponies that much easier to justify. Or perhaps we could claim that she was a fifth-columnist all along, and is living like a Princess in the lands of one of our North Zebrican War enemies. The possibilities are limitless!"
+
+Option A: "Skystar sold us out to Chiropterra!"
+  - add_political_power = -25
+  - set_country_flag = HIP_hates_bat
+
+Option B: "Skystar is in a patrician's mansion in Colthage!"
+  - add_political_power = -25
+  - set_country_flag = HIP_hates_CTH
+
+Option C: "Skystar is plotting a rebellion in Seaquestria!"

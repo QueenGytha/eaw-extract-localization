@@ -1,0 +1,63 @@
+================================================================================
+EVENT CHAIN: bufstate.49
+
+TRIGGERED BY:
+  [EVENT] bufstate.49
+
+Events in chain: bufstate.49, bufstate.25, bufstate.26, bufstate.27
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.49
+--------------------------------------------------------------------------------
+Title: [bufstate.49.t - not found]
+Description: [bufstate.49.d - not found]
+
+Option A: [bufstate.49.a]
+  - triggers: bufstate.25
+
+Option B: [bufstate.49.b]
+  - set_country_flag = buf_union_formed
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.25 [triggered by bufstate.25]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] Offers Peace"
+Description: "[BUF.GetNameDefCap] offers to make peace with us on terms of them taking the whole southern region and establishing their empire there."
+
+Option A: "Make peace."
+  - triggers: bufstate.26
+
+Option B: "Continue fighting."
+  - triggers: bufstate.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.26 [triggered by bufstate.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Does Not Accept Our Peace"
+Description: "[From.GetNameDefCap] has foolishly chosen to continue fighting. Our war continues."
+
+Option A: "A terrible mistake."
+  - add_political_power = 30
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.27 [triggered by bufstate.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Peace"
+Description: "[From.GetNameDefCap] has wisely chosen to end the war. We enjoy peace in the South and rule over our territory."
+
+Option A: "Wonderful!"
+  - set_country_flag = buf_empire_formed
+
+Option B: "Wonderful!"
+  - set_country_flag = buf_union_formed

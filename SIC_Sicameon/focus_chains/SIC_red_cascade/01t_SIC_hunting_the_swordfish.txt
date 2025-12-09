@@ -1,0 +1,245 @@
+================================================================================
+FOCUS: SIC_hunting_the_swordfish
+================================================================================
+Name: "Hunting Down the Swordfish"
+Description: "With his commanders in captivity, we can begin hunting down the head of the damned Freeholders, Don Espadarte, or the Swordfish. He has been at large for years and is the chief reason for the Freeholder's rapid consolidation of most of Sicameon's homegrown crime, it's high time to gut him and his organization."
+
+Prerequisites: SIC_flush_out_rats
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.80
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.80
+--------------------------------------------------------------------------------
+Title: "The Hunt Begins"
+Description: "Since the election, the Corsair leader, Don Espadarte has been nowhere to be found. A criminal and a traitor to the Federation, he must be dragged out from where he is and put before a court to face justice. Sicameons finest is on the task, and they are already beginning to dig through the evidence and clues"
+
+Option A: "Let's get it over with."
+  - triggers: sicameon.81
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.81 [triggered by sicameon.80]
+--------------------------------------------------------------------------------
+Title: "An Investigation in Queruscos"
+Description: "The investigation has brought us to the city of Queruscos. While, of course, the traitor is nowhere to be found, he is rumoured to have all kinds of associates in the city's seedy underbelly. In the taverns, in the questionable activities and in the gangs, they all reign. Most of them gather in the taverns when the night falls. But what shall we do? Storm the taverns, or slowly nab them as they exit?"
+
+Option A: "Forcefully enter the taverns!"
+  - add_political_power = -25
+  - add_stability = -0.05
+  - triggers: sicameon.82
+
+Option B: "We shall be furtive and discreet."
+  - triggers: sicameon.83
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.82 [triggered by sicameon.81]
+--------------------------------------------------------------------------------
+Title: "The Result Of The Investigation"
+Description: "After we stormed the bars at the harbor, we have interrogated many of the suspects that we dragged out from there. After the investigators deployed their more persuasive tactics, playing on their fates in prison while Don Espadarte would slip away with all their gains, most broke down and confessed everything. Honestly, most of the thugs in there had rather mundane and irrelevant secrets. One stole an apple when they were a fledgling, another regularly eats vegetables. However, there was one scoop amongst all of this. There was one who had arranged transport for Don Espadarte to Keowen overland. No doubt he will try to flee upriver. We must hurry!"
+
+Option A: "We must go there at once!"
+  - triggers: sicameon.84
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.84 [triggered by sicameon.82]
+--------------------------------------------------------------------------------
+Title: "The Pursuit"
+Description: "The trail has led us to Keowen where we suspect the scoundrel is hiding out before he can hitch a ride on a boat to Blackrock. However, the whole town is up in arms over the news. The rumours that he was in town were exaggerated, and the populace seems just about ready to lynch anyone that even slightly resembles the Swordfish. Problem is, we don't have a lot of griffonpower and if we try to calm the populace, it may create the very window for the Swordfish to escape that we are trying to close by our presence."
+
+Option A: "After him! Quickly!"
+  - add_political_power = -50
+  - add_stability = -0.075
+  - add_war_support = -0.05
+  - triggers: sicameon.86
+
+Option B: "Divert our forces!"
+  - add_political_power = -25
+  - add_stability = -0.025
+  - add_manpower = -500
+  - triggers: sicameon.87
+
+Option C: "We must calm the people first!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_war_support = -0.1
+  - triggers: sicameon.88
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.86 [triggered by sicameon.84]
+--------------------------------------------------------------------------------
+Title: "Watching The River"
+Description: "Barges travel everyday up and down the river. A lot of them in fact. And while we can check most of them, it is nearly impossible to check them all. That would require so much griffonpower that we would leave most of the Federation defenceless. But enough about that. The river has been put on lockdown and all barges that enter the river at Keowen, or any other place will have to be checked for any sign of Don Espadarte. Griffons are also flying overhead, making sure that he doesn't sneak or jumps onto one of the boats. And now, there is only waiting for the news to tick in from the river."
+
+Option A: "Let's see how it goes..."
+  - add_political_power = -75
+  - add_stability = -0.05
+  - add_manpower = -150
+  - triggers: sicameon.89
+  - triggers: sicameon.90
+  - triggers: sicameon.91
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.89 [triggered by sicameon.86]
+--------------------------------------------------------------------------------
+Title: "The Swordfish Caught"
+Description: "The hours crawled past, the sun baking down on the militia and police set to search the boats. Onions, cabbages, even fish and meat daily passed by, much to the chagrin of the hungry guards. And then, something made a noise from a potato boat. A wall rumbled, bringing it down, revealing Don Espadarte. The guards were practically overjoyed to have the biggest catch of the year go into their net. Of course, the press were right on the scene where the investigators posed with their new prisoner.
+
+The latest reports from the river say that he is being transported to Midoria where he will stand trial for more crimes than a short report usually cares to mention."
+
+Option A: "We got him!"
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - add_manpower = -225
+  - triggers: sicameon.92
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.92 [triggered by sicameon.89]
+--------------------------------------------------------------------------------
+Title: "The Scoundrel's Fate"
+Description: "The courthouse has been packed with spectators as the griffon that sook to destroy the light of democracy in Griffonia is led in chains. Don Espadarte is guilty, and everygriff knows that. The trial is a mere formality, serving to read out the accusations that the Swordfish faces. Murder, theft, bribery and piracy. All with stacks of evidence larger than any one griffon. And yet, there's still verbal fights. Fights as to what penalty he should face when he is sentenced. 
+
+Some have advocated for locking him in the deepest, darkest gaol as far away from Midoria as possible and throwing away the key to show ourselves as bigger people, that we will not take lives. Other have advocated for the "Return to Sycaecia", which, while it would require us to change the laws to permit this over hanging, could certainly be done with the tribunes and parrators chomping at the bit to secure reelection.
+
+Of course, there are also some very angry griffons outside the courthouse that have offered to provide their own brand of punishment, the less details said about said punishment, the better. Officially, he would have committed suicide, and the corpse cremated and consigned to an unknown place."
+
+Option A: "Let him rot in prison."
+  - triggers: sicameon.93
+
+Option B: "We shall return him to Sycaecia."
+  - triggers: sicameon.94
+
+Option C: "He deserves nothing but pain and suffering."
+  - triggers: sicameon.95
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.93 [triggered by sicameon.92]
+--------------------------------------------------------------------------------
+Title: "Madness Behind The Bars"
+Description: "It started with the screams when he was thrown into the hole near Rocá Leon. The guards had their orders, of course, and stayed put, no matter what he screamed at them. Then, someone, and we don't know who, threw a blade down the hole. Though, one should note, the screams got more...interesting after that. Some of the guards that aren't in an asylum right now said that he ranted about him being a plaything for higher powers and that a whole new continent lies beyond the ocean.
+
+In any case, he now suffers mentally. He suffers just as his countless victims did."
+
+Option A: "Justice is bitter for the guilty."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.94 [triggered by sicameon.93]
+--------------------------------------------------------------------------------
+Title: "A Sinking Swordfish"
+Description: "The metal 'coffin' is specially made for the Journey to Sycaecia. Made to measure that is. The convict is usually placed into the coffin prior to the procedure and then shut in with thick bolts. The last rites for a griffon subjected to this are administered at this time before it is thrown into the sea.
+
+Today, Don Espadarte was executed this way, specifically brought back for this one-time use only. The scoundrel that had ruined so many lives, got a fitting end. Unfortunately for him, this swordfish couldn't swim. Then again, shackling a mass of iron to anyone tends to impede most floatation attempts"
+
+Option A: "The sea claims its own."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.95 [triggered by sicameon.94]
+--------------------------------------------------------------------------------
+Title: "Echoes Of Agony"
+Description: ""It is done. He got what he deserved."
+- Anonymous note delivered to [Root.GetLeader]
+
+Coincidentally, the corpse of Don Espadarte was found today in a couple of trash cans, after an anonymous phone call had pointed us to the place. Glass bottlenecks were found at the scene, along with a chain. However, no one was at the scene when we arrived. The injuries on the body show that these were clearly self-inflicted with no one around. As such, we have concluded that the death of Don Espadarte was a death by misadventure."
+
+Option A: "Good riddance."
+  - add_political_power = 75
+  - add_stability = 0.1
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.90 [triggered by sicameon.95]
+--------------------------------------------------------------------------------
+Title: "A Slippery Swordfish"
+Description: "We received an anonymous letter today. Don't worry, there's nothing dangerous in it, we made sure of that. Still, we think it's best that you see it personally.
+
+To [Root.GetLeader]
+
+Dear fools
+
+I write this from my mountainous retreat in Murkbeak as a personal guest of Blackhollow themselves. It is certainly a nice life with more than a few amenities, and a lot of freedom as long as I write the occasional letter to my organization in order to support my benefactors. I do hope they are causing you a lot of problems.
+
+Regards
+Don Espadarte."
+
+Option A: "Another reason to invade Blackhollow, then."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - set_country_flag = don_is_in_blackrock
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.91 [triggered by sicameon.90]
+--------------------------------------------------------------------------------
+Title: "A Slippery Swordfish"
+Description: "Everything had been in place, griffons had been placed everywhere up and down the river. We had focused on the river being the point where Don Espadarte would escape. So much so that we completely neglected the harbor that's also in Keowen. In fact, today, we received an oiled swordfish in the mail, no doubt a message from Don Espadarte that he's slipped our grasp.
+
+Investigators piecing together shipping manifests have concluded that he is on a ship belonging to the Zebra slavers and no doubt halfway there at this point. Damn."
+
+Option A: "Well this is going to be an issue..."
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - set_country_flag = don_is_in_stripes
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.87 [triggered by sicameon.91]
+--------------------------------------------------------------------------------
+Title: "Calming The People"
+Description: "With the townsgriffons up in arms, we had to divert a significant portion of our forces to calm the populace, in fact, so much that we had to rely on militia reserves and other irregular forces to bolster our numbers to avoiding a total breakdown in investigate services. While we finally got them under control, we may have squandered a critical advantage in our hunt for the Swordfish."
+
+Option A: "We need to get a move on!"
+  - add_political_power = -25
+  - add_manpower = -300
+  - triggers: sicameon.86
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.88 [triggered by sicameon.87]
+--------------------------------------------------------------------------------
+Title: "Unexpected Trouble"
+Description: "With our forces entering Keowen to keep the peace, it turned out the rumours of the town being up in arms were grossly wrong. They were grossly underestimating just how many were in the streets to find and lynch the Swordfish. Griffons had brought rope, spears and even guns into the city to find him. Of course, there are limits to what we can tolerate. No matter how despicable he is, Don Espadarte still deserves a fair trial, not a wildcat murder. 
+
+When we entered the city, the frenzied mob saw us as Don Espadarte's companions and attacked us! We had to call in reinforcements from not only neighboring, and more outlying parishes, but also militia and other forces that were available. Needless to say, Midoria hasn't exactly been happy with this show, mostly due to the favors they had to use to keep this quiet. To make it all worse, there's a chance that the Swordfish has escaped upriver in the ruckus!"
+
+Option A: "We need to get a move on!"
+  - add_political_power = -50
+  - add_war_support = 0.05
+  - add_manpower = -550
+  - triggers: sicameon.86
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.83 [triggered by sicameon.88]
+--------------------------------------------------------------------------------
+Title: "The Result Of The Investigation"
+Description: "After carefully surveying the bars at the harbor, we have napped those that seemed the most likely to harbor sympathies for the Swordfish. Interrogation yielded only a few results, however. However, there is a problem with the results. The problem is that they completely contradict each other. 
+
+The first of the two scoundrels say that he bribed a captain to let Don Espadarte onto his boat that was to leave for somewhere unknown within the week. It would be a large investment of our resources to watch the coasts, and would likely leave us lacking elsewhere
+
+The other has confessed that he arranged transport for Don Espadarte to Keowen. According to the investigators, it would allow him to travel upriver to Blackrock. If he reaches Blackrock, it would put us completely out of our reach. We need to make a decision quick, as we cannot reach everywhere at the same time."
+
+Option A: "He must be sailing somewhere. Watch the coasts!"
+  - triggers: sicameon.85
+
+Option B: "The trails clearly lead to Keowen!"
+  - triggers: sicameon.84
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.85 [triggered by sicameon.83]
+--------------------------------------------------------------------------------
+Title: "The Coast Is Clear"
+Description: "The days went by as the navy watched the coast for any sign of the Swordfish. And they waited
+
+And waited.
+
+And waited.
+
+Nothing.
+
+Then, a message arrived. One of Don Espadarte's compatriots had gotten a case of buyer's remorse and turned themselves in. They told everything. How they bribed just the right people to make sure that we would be sent on a wild chase in the wrong direction, how they arranged for Don Espadarte's transport to Keowen. Needless to say, all our forces are now converging on the city. Hopefully, he didn't get too much of an advantage."
+
+Option A: "We must go there at once!"
+  - triggers: sicameon.84

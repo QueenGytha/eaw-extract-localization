@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.19
+
+TRIGGERED BY:
+  [EVENT] war_justification.19
+
+Events in chain: war_justification.19, war_justification.219
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.19
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Angered by [From.GetAdjective] Posturing"
+Description: "'Those naïve citizens of [Root.GetName] who imagine the [From.GetAdjective] as a people of peace are entirely out of touch with reality. Those who live at our border do not have the luxury of such delusions, seeing their troops closing in on us just across it. This is a threat we cannot leave unanswered. With every passing day, [From.GetName] is preparing for war. It would be madness for us not to do the same.'
+
+The [From.GetAdjective] military presence close to our territory has sparked increased concern as this nation appears more and more to be the enemy of the [Root.GetRulingParty]. Whether it is the cause or the effect of their polemic is a matter of contention."
+
+Option A: "Regardless, we must ready the people for war."
+  - set_country_flag = war_justification_last_event_borderthreat
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - triggers: war_justification.219
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.219 [triggered by war_justification.19]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Angered by [Root.GetAdjective] Posturing"
+Description: "'Those naïve citizens of [From.GetName] who imagine the [Root.GetAdjective] as a people of peace are entirely out of touch with reality. Those who live at our border do not have the luxury of such delusions, seeing their troops closing in on us just across it. This is a threat we cannot leave unanswered. With every passing day, [Root.GetName] is preparing for war. It would be madness for us not to do the same.'
+
+Our military presence close to [From.GetAdjective] territory has sparked increased concern, since they interpret our troop movements as proof hostile intent. They hardly seem to have considered that their aggressive rhetoric is the reason for our defensive measures."
+
+Option A: "We can hardly disarm after these threats."

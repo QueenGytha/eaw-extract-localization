@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: TBK_payment_policy
+================================================================================
+Name: "Specify Payment"
+Description: "We have a lot of mercenary contracts, and the last thing we want is to accidentally break one of them through carelessness. That's how you get shot. We'll gather together the bookkeepers of the republic's bureaucracy and some of our old money launderers to keep track of all these contracts, making sure our payments are on-time and dependable."
+
+Prerequisites: TBK_mercenaries_command
+Cost: 7 days
+
+Effects:
+  - triggers: tobuck_military.1
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_military.1
+--------------------------------------------------------------------------------
+Title: "How To Pay Them All?"
+Description: "It was hardly a surprise that the mercenaries were harping on about their pay. Technically speaking they were on the payroll of the state, but Pea Shooter had failed to actually provide any sort of funding. This issue needed resolving as soon as possible, lest the commanders run out of surplus loot to tide over their soldiers with.
+
+Two ideas had been proposed, one from the troops themselves and another from their generals. The former simply wanted to be paid in regular money as they were having difficulties making use of their spoils of war when trying to buy goods in stores or in sending cash back to their families; their solution was merely to finalise the state contracts and earn their keep that way. Their officers meanwhile had other ideas, instead suggesting that their pay should be granted in the form of shares in state-owned mining companies. That way they could slowly earn more over time as the businesses expanded, leading to a greater eventual payday.
+
+Both concepts were viable, leaving the decision ultimately up to the administration."
+
+Option A: "Just pay them from the coffers."
+  - add_ideas = TBK_political_merc_payment
+  - Grants Idea: "Direct State Payment"
+    Description: "It has been decided that the mercenaries will be paid with money straight from the state coffers. This seems to have satisfied their desires for an official contract in addition to attracting new recruits."
+
+Option B: "Give them free hoof over the mines."
+  - add_ideas = TBK_resources_merc_payment
+  - Grants Idea: "Mining Bonds Payment"
+    Description: "It has been decided that the mercenaries will be paid via granting them shares in mining companies. Though some have speculated whether they will even know how to use them effectively, it seems to have satisfied their desires for an official contract in addition to attracting new recruits."
+
+Option C: "What about both?"
+  - add_ideas = TBK_both_merc_payment
+  - Grants Idea: "Extensive Payment Model"
+    Description: "It has been decided that the mercenaries will be paid with money straight from the state coffers in addition to shares in mining companies. This was substantially more than they were expecting to receive and as a result many new recruits have begun signing on; hopefully this influx of ponypower outweighs the immense cost to the state."

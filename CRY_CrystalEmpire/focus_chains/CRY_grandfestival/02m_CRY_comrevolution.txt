@@ -1,0 +1,87 @@
+================================================================================
+FOCUS: CRY_comrevolution
+================================================================================
+Name: "Democratic Coalition!"
+Description: "Rise! Rise, my brothers and sisters! You have nothing to lose but your chains! Come forth, every stallion and mare. Today, we stand together. For liberty! For ponykind! And for the revolution! Forward!"
+
+Prerequisites: CRY_communistideas
+Cost: 10 days
+
+Effects:
+  - triggers: crycom.2
+
+--------------------------------------------------------------------------------
+EVENT: crycom.2
+--------------------------------------------------------------------------------
+Title: "Elections!"
+Description: "The Red Crystal Worker's Party proposed that to the government that a referendum should be held, to see what regime the crystal ponies truly desire. The current monarchy, controlled from Canterlot and responsible for nothing but stagnation and decay, or a new socialist one, aiming to better the lives of all working ponies in the Crystal lands. Fortunately, the pressure on the parliament was too high and they could not reject the proposal."
+
+Option A: "All right."
+  - triggers: crycom.3
+
+--------------------------------------------------------------------------------
+EVENT: crycom.3 [triggered by crycom.2]
+--------------------------------------------------------------------------------
+Title: "Results of the Elections"
+Description (variant 1): "Arctic Lily thinks that the crystal Communists should focus on economic assistance to the working class of the country, and prepare to compete in the next parliamentary election. If it can gain a majority of seats, the RCWP will be able to block any bill it does not agree with and begin the socialist transformation of the country."
+Description (variant 2): "Arctic Lily thinks that the crystal communists should focus on agitation of the working class and preparations for a revolution. The Bourgeoisie won't let the Communists peacefully take power in the Empire. Only by using force and destroying the Monarchy will the Communists be able to begin the socialist transformation of the country."
+
+Option A: "Great."
+  - add_political_power = 50
+  - add_political_power = 100
+  - add_ideas = CRY_inexperienced_officers
+  - remove_ideas = royal_family
+  - remove_ideas = royal_family3
+  - remove_ideas = royal_family2
+  - remove_ideas = equestrian_overlord
+  - remove_ideas = equestrian_overlord2
+  - Grants Idea: "Inexperienced Officer Staff"
+  - triggers: crycom.9
+  - triggers: equestria.48
+
+Option B: "Let's see."
+  - start_civil_war
+
+--------------------------------------------------------------------------------
+EVENT: crycom.9 [triggered by crycom.3]
+--------------------------------------------------------------------------------
+Title: "Red Crystal Workers Party Wins the Elections!"
+Description: "The result of the elections was announced today. As experts predicted, the RCWP won the race with more than 50% of the votes. The Royal Family has hoofed the power to the socialists, who immediately started enacting their policies. The royal general staff was dismissed. The Equestrian advisors were sent home. And a new constitution was established on the territory of the Crystal Republic. Today is the new Independence Day of the Crystal ponies."
+
+Option A: "To a better future!"
+  - add_political_power = 50
+  - add_political_power = -50
+  - add_political_power = 1
+  - add_political_power = -60
+  - triggers: news.41
+
+--------------------------------------------------------------------------------
+EVENT: news.41 [triggered by crycom.9]
+--------------------------------------------------------------------------------
+Title: "Trotsky Meets His End"
+Description: "[This.GetNewspaperHeader]Leon Trotsky was found dead this morning in a Buenos Aires hotel room. 
+
+He appears to have been strangled to death by a mountaineering sling, and the killer was apprehended by Trotsky's bodyguards before he could leave the building.
+
+Although the murderer is a Portuguese national, there is evidence linking him to the Soviet intelligence directorate GRU. It would appear that Stalin has finally dealt a mortal blow to his old rival."
+
+Option A: [news.41.a]
+
+--------------------------------------------------------------------------------
+EVENT: equestria.48 [triggered by news.41]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Releases the Princess"
+Description: "After cutting all ties with the Crystal City and exerting our influence on other nations to do the same, we have managed to isolate the Crystal City to almost completely. At last, it seems our pressure was enough upon them, because this morning, we have received a telegram from Crystal City stating that they accept our conditions and will release the Royal Family and put them on a diplomatic train towards Canterlot. This is a great success for our diplomatic efforts."
+
+Option A: "Huzzah!"
+  - triggers: equestria.50
+
+--------------------------------------------------------------------------------
+EVENT: equestria.50 [triggered by equestria.48]
+--------------------------------------------------------------------------------
+Title: "Royal Family Returned!"
+Description: "Today, Princess Cadance and her family arrived in Canterlot. They were still visibly weakened from their time in the dungeons under the Crystal City but they have been recovering in private apartments in Canterlot. Both of Royal Sisters were there to welcome them in person as the train pulled into the station. A heartwarming reunion took place after weeks of fear and uncertainty about their fate and health. Several therapists and friends have paid them visits, both on their journey home, or has been rumoured to be visiting in the near future. It is yet unclear if they'll return to the north to rule over the Crystal Empire. In light of this joyous moment, a national holiday has been declared declared until the end of the week.""
+
+Option A: "Thank the Stars they are alright."
+  - remove_ideas = royal_family_imprisoned
+  - set_country_flag = royal_family_returned

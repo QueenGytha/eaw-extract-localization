@@ -1,0 +1,95 @@
+================================================================================
+EVENT CHAIN: griffonwill.24
+
+TRIGGERED BY:
+  [EVENT] griffonwill.24
+
+Events in chain: griffonwill.24, griffonwill.19, griffonwill.20, griffonwill.21, griffonwill.22, griffonwill.23
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.24
+--------------------------------------------------------------------------------
+Title: [griffonwill.24.t - not found]
+Description: [griffonwill.24.d - not found]
+
+Option A: [griffonwill.24.a]
+  - triggers: griffonwill.19
+
+Option B: [griffonwill.24.a]
+  - create_wargoal
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.19 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] demands surrender"
+Description: "[GRW.GetNameDefCap] demands our full annexation!"
+
+Option A: "Yes."
+  - triggers: griffonwill.20
+
+Option B: "Yes."
+  - triggers: griffonwill.21
+
+Option C: "No."
+  - triggers: griffonwill.22
+
+Option D: "No."
+  - triggers: griffonwill.23
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.20 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[ARA.GetNameDefCap] gives in"
+Description: "[ARA.GetLeader] today delivered a speech to their compatriots with a speech. In it, they told about the ultimatum and about the fact that they does not want to shed blood, so they will sacrifice sovereignty to save the lives of thousands of griffons."
+
+Option A: "A rational decision."
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.21 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] gives in"
+Description: "[FRN.GetLeader] today delivered a speech to their compatriots with a speech. In it, they told about the ultimatum and about the fact that they does not want to shed blood, so they will sacrifice sovereignty to save the lives of thousands of griffons."
+
+Option A: "A rational decision."
+  - annex_country
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.22 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] declines our offer"
+Description: "[FRN.GetLeader] surely keeps us for fools, they ignored our demand, and began mass mobilisation!"
+
+Option A: "Damned capitalists!"
+  - create_wargoal
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.23 [triggered by griffonwill.19]
+--------------------------------------------------------------------------------
+Title: "[ARA.GetNameDefCap] declines our offer"
+Description: "[ARA.GetLeader] surely keeps us for fools, they ignored our demand, and began mass mobilisation!"
+
+Option A: "Damned capitalists!"
+  - create_wargoal

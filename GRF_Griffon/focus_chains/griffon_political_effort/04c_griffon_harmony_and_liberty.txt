@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: griffon_harmony_and_liberty
+================================================================================
+Name: "Harmony And Liberty"
+Description: "The ponies of Equestria have shown us the way to harmony centuries ago, yet our citizens were always slow to adapt to new ideas. We must finally overcome this obstacle and embrace harmony and liberty for all of our citizens."
+
+Prerequisites: (griffon_noble_birthright OR griffon_gather_support OR griffon_fundations_of_a_modern_state)
+Cost: 10 days
+
+Effects:
+  - add_ideas = griffon_harmony_support_idea_trait
+  - add_ideas = griffon_harmony_support_idea
+  - Grants Idea: "Harmonious Thoughts"
+    Description: "Friendship and Harmony, free elections - such are the demands of the populace."
+  - Grants Idea: "Harmonious Thoughts"
+    Description: "Friendship and Harmony, free elections - such are the demands of the populace."
+  - triggers: griffonian.4
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.4
+--------------------------------------------------------------------------------
+Title: "The Principles of Harmony"
+Description (variant 1): "Equestrian Harmony has been the driving force on Equus for centuries and has led to peace and prosperity for all ponykind. Griffons, however, have mostly rejected these claims, choosing to fight instead. This has been a disaster for the common people and for our cultural and technological progress. Our monarch, in their infinite wisdom, has decided to take a step back and let harmonic reformers craft a modern constitution. We will be a beacon of light amidst the warring states that surround us."
+Description (variant 2): "Our nation was one of the first in Griffonia to truly embrace the principles of Harmony. As such it is no surprise that our monarch has decided to reaffirm the ideals and values we hold in high esteem. Delivering an address to the griffons about the value of liberty and cooperation, [Root.GetLeader] has expressed their hopes that our country will be an example for our neighbours that griffons can indeed follow harmony."
+Description (variant 3): [griffonian.4.d_ng_change - not found]
+Description (variant 4): [griffonian.4.d_ng - not found]
+
+Option A: "The future is ours now."
+  - add_political_power = -150
+
+Option B: "Harmony forever!"
+  - add_political_power = 100

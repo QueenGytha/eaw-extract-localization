@@ -1,0 +1,205 @@
+================================================================================
+EVENT CHAIN: changelings.52
+
+TRIGGERED BY:
+  [EVENT] changelings.52
+
+Events in chain: changelings.52, changelings.55, changelings.56, changelings.54, changelings.900, northern_protectorate.99, changelings.57, changelings.47, changeling_diplo.1, changeling_diplo.2, changeling_diplo.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.52
+--------------------------------------------------------------------------------
+Title: "The Changelings Beat Us!"
+Description: "Disaster! Our forces have been totally routed, and we have lost the state entirely! There is little to do but fall back and do what we can to at least save what's left of our country and heritage!"
+
+Option A: "Retreat!"
+  - triggers: changelings.55
+
+Option B: "We must negotiate for some shred of independence!"
+  - set_country_flag = flag_sent_negociations_offer_to_CHN
+  - triggers: changelings.54
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.55 [triggered by changelings.52]
+--------------------------------------------------------------------------------
+Title: "The Bears Resist!"
+Description: "Impossibly, it appears that direct force will not work against the bears on their home turf. The terrain is too favourable for the defenders, and they know it well, thwarting our obviously superior army and forces. However, we are changelings, and we have more than direct force available. If we cannot take them in open war, then we shall wreak havoc on their nation from within with a veritable army of infiltrators. Soon, they shall be unable to trust each other, and the chaos we can impart on their small and weak nation with just a small amount of infiltrators shall mean further resistance will prove impossible."
+
+Option A: "Send the Infiltrator Army."
+  - add_ideas = CHN_infiltrators_army
+  - Grants Idea: "Changeling Infiltrator Army"
+  - triggers: changelings.56
+
+--------------------------------------------------------------------------------
+EVENT: changelings.56 [triggered by changelings.55]
+--------------------------------------------------------------------------------
+Title: "Changeling Infiltrators in Our Land"
+Description: "Changelings have infilitrated our nation in response to our resistance! They are interfering with our nation, causing chaos and panic across our nation. Nobody knows who they can trust, and even the mere suggestion that somebody may be an infiltrator is enough to have their friends and even family turn against them. With our nation in this much chaos, how much longer can we hope to resist the hives?"
+
+Option A: "We must surrender to them!"
+  - triggers: changelings.54
+
+Option B: "We fight!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: changelings.54 [triggered by changelings.52]
+--------------------------------------------------------------------------------
+Title: "Negotiations Table"
+Description (variant 1): "As described by our terms, we will take a sum of your gold in exchange for our protection, forming a protectorate under our control."
+Description (variant 2): "As described by our terms, we will take a certain amount of your iron in exchange for our protection, forming a protectorate under our control."
+Description (variant 3): "As described by our terms, we will take a certain amount of your oil in exchange for our protection, forming a protectorate under our control."
+Description (variant 4): "As described by our terms, we will take a certain amount of your gold, iron, and steel in exchange for our protection, forming a protectorate under our control."
+
+Option A: "The Queen always gets what she wants!"
+  - set_country_flag = is_changeling_puppet
+  - add_timed_idea
+  - Grants Idea: "Gold Supplies to Changelings"
+  - triggers: changelings.900
+  - triggers: changelings.57
+  - triggers: changelings.47
+  - triggers: changeling_diplo.1
+
+Option B: "Our Queen cannot be stopped!"
+  - set_country_flag = is_changeling_puppet
+  - add_timed_idea
+  - Grants Idea: "Polar Resources"
+  - triggers: changelings.900
+  - triggers: changelings.57
+  - triggers: changelings.47
+  - triggers: changeling_diplo.1
+
+Option C: "The Bears will love their new Queen."
+  - set_country_flag = is_changeling_puppet
+  - triggers: changelings.900
+  - triggers: changelings.57
+  - triggers: changelings.47
+  - triggers: changeling_diplo.1
+
+Option D: "Our Queen is the best ruler one could ever wish for."
+  - set_country_flag = is_changeling_puppet
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Gold Supplies to Changelings"
+  - Grants Idea: "Polar Resources"
+  - triggers: changelings.900
+  - triggers: changelings.57
+  - triggers: changelings.47
+  - triggers: changeling_diplo.1
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.900 [triggered by changelings.54]
+--------------------------------------------------------------------------------
+Title: "We, the bears, have lost"
+Description: "Unfortunately, we have been forced to accept a place as just another puppet state of the Changelings. Already, Changeling garrison units are deploying throughout our territory, and our former leader is being forced out of power in favor of another. Rumors are building that it's the traitor Bjornling, who has spent almost a decade polishing Chrysalis's hooves. If true, this could mark a dark new chapter in our history..."
+
+Option A: "No!"
+  - set_country_flag = is_changeling_puppet
+  - triggers: northern_protectorate.99
+
+--------------------------------------------------------------------------------
+EVENT: northern_protectorate.99 [triggered by changelings.900]
+--------------------------------------------------------------------------------
+Title: "Stage 2 Begins"
+Description: "Bjornling has long had a plan in mind, a brilliant plan, the best plan anyone ever had. It goes as follows:\n\nStage 1: Polish the changelings' hooves until they gave him the Northern Protectorate as his personal fiefdom.\n\nStage 2: Launch a Third Unification War to break bearkind under him alone.\n\nStage 3: Use Changeling industry, science, and funds to develop powerful weapons and modernize the country rapidly.\n\nStage 4: —REDACTED—\n\nAnd soon, the glory of the Northern Protectorate shall be eclipsed by an even greater glory..."
+
+Option A: "For bearkind!"
+  - add_ideas = PLB_NP_schizophrenia
+  - remove_ideas = trade_relations_with_stalliongrad_close
+  - set_country_flag = PLB_northern_protectorate
+  - clr_country_flag = war_economy_only_flag
+  - Grants Idea: "A Country in Collapse"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.57 [triggered by changelings.54]
+--------------------------------------------------------------------------------
+Title: "Changelings honour the Deal"
+Description: "The changelings have kept their word! Not only have we officially gained their protection, but with that status comes a number of benefits; such as their researchers and construction workers coming to help bring us up to their level!"
+
+Option A: "Maybe it's actually more beneficial for us..."
+  - add_ideas = CHN_construction_tech_PLB
+  - Grants Idea: "Changeling Construction Technology"
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.47 [triggered by changelings.47]
+--------------------------------------------------------------------------------
+Title: "Changelings Occupy Polar Bears"
+Description (variant 1): "[This.GetNewspaperHeader] The imperialistic Changeling policy has taken another victim, those being the secluded Polar Bear Communities in the frozen north. While the Bears have been mostly isolated from world politics at large, that changed with the arrival of a changeling envoy, who demanded various concessions for their Queen. [PLB.GetLeader] rejected all of these demands as outlandish, saying that the bears would never bow before brutes and bullies, and if the changelings wanted those concessions so badly, they would have to come and take them.\n\nNaturally, a response from Chrysalis didn't take long, and changeling troops crossed the border in a full scale invasion. Bear defences quickly collapsed, and an armistice was signed the following day. With most of the bears retreating to safer lands, a new government was installed under the leadership of a bear known as Björnling, who is, by all accounts, known to be a fascist sympathiser."
+Description (variant 2): "[This.GetNewspaperHeader]The imperialistic Changeling policy has taken another victim, those being the secluded Polar Bear Communities in the frozen north. While the Bears have been mostly isolated from world politics at large, that changed with the arrival of a changeling envoy, who demanded various concessions for their Queen. While [PLB.GetLeader] has agreed to some of these demands, it was deemed insufficient by the emissary, and the changeling envoy returned unsatisfied with the partial terms. However, the bears of the north held their breath and prayed that the concessions they gave the Changeling Hives would be enough.\n\nIt seemed as if nothing would come out of this, but a week later, a series of raids and skirmishes began on the Changeling-Bear border, resulting in the devastation of numerous bear villages and many civilian casualties. The bear leadership, knowing that this could escalate into a full scale invasion, have agreed to the initial changeling demands, wishing to preserve their independence."
+Description (variant 3): "[This.GetNewspaperHeader]The imperialistic Changeling policy has taken another victim, those being the secluded Polar Bear Communities in the frozen north. While the Bears have been mostly isolated from world politics at large, that changed with the arrival of a changeling envoy, who demanded various concessions for their Queen. Knowing that resistance is futile, [PLB.GetLeader] agreed to all of the changelings' demands in exchange for their protection and payment.\n\nThe Queen was very pleased with this outcome, and a tight alliance was established, binding the bears to the Changeling Hegemony in exchange for Changeling military protection. Much of the bears' iron and gold reserves have been moved out of the country towards Vesalipolis, fuelling the future changeling war effort. Their citizens are dissatisfied to have bent over before the changelings' demands, but are more grateful to have kept a small measure of their independence and lives."
+
+Option A: "Worrying."
+
+Option B: "Great."
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.1 [triggered by changelings.54]
+--------------------------------------------------------------------------------
+Title: "Changelings Invade the Polar Bears"
+Description: "Word has reached us that the Changelings have, after issuing an official diplomatic threat, invaded [PLB.GetName] after they defiantly refused to bow down to Chrysalis. The bears, weak and outnumbered, are not likely to survive the onslaught of the changeling war machine. It seems like yet another nation will soon fall to the relentless advance of the Hives.\n\nWhile some say we should simply stand aside to avoid confrontation with Queen Chrysalis, others are pressuring our government to take a stance in the conflict and proclaim official support for either side."
+
+Option A: "Issue a diplomatic protest."
+  - add_political_power = -5
+  - add_stability = 0.001
+  - add_war_support = 0.001
+  - triggers: changeling_diplo.2
+
+Option B: "Send a letter of support."
+  - add_political_power = -5
+  - add_stability = 0.001
+  - add_war_support = 0.001
+  - triggers: changeling_diplo.3
+
+Option C: "Stay neutral."
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.2 [triggered by changeling_diplo.1]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Protests Our Intervention in [PLB.GetName]"
+Description: "[From.GetName] has issued a diplomatic protest against our invasion of the Polar Bears, calling it 'morally unsound' and a 'breach of the peace', asking us to back down. They have clearly ignored our valid casus belli and would side with the criminal regime in [PLB.GetName] over our attempts to right this wrong ourselves. Should they ever need OUR support, we'll make sure to remind them of how unfairly they have treated us this day.\n\nSomething may need to be done about this arrogant nation soon..."
+
+Option A: "It matters not."
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.3 [triggered by changeling_diplo.1]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Approves Of Our Intervention in [PLB.GetName]"
+Description: "[From.GetName] has sent an official approval of our actions against the Polar Bears. While we don't know exactly why they did it, the fact remains that they have still done it. At any rate, we'll take the justification on the global stage, and let no creature say that we pursued war without reason, if we've gained support for doing so."
+
+Option A: "Everything can be justified."

@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: WNG_unite_with_falcor
+================================================================================
+Name: "Karthinia Orientale"
+Description: "The Province of Karthinia Orientale, or Falcor in modern terms, was one of the core parts of the Republic before. We share values and heritage, and the Falcorians must rejoin the Republic, or be forcefully integrated."
+
+Prerequisites: WNG_reencourage_karthinian_martial_tradition
+Cost: 8 days
+
+Effects:
+  - triggers: wingbardy.107
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.107
+--------------------------------------------------------------------------------
+Title: "An "Offer" from [WNG.GetNameDef]"
+Description: "After weeks of negotiations [WNG.GetNameDef] has presented us with an ultimatum. Either we stand down our armies, allow [WNG.GetAdjective] officials to oversee all aspects of our government and accept the [WNG.GetAdjective] rules of law, or a state of war will exist between us and [WNG.GetNameDef]."
+
+Option A: "Perhaps things won't be so bad if we accept..."
+  - triggers: wingbardy.109
+
+Option B: "We won't go down without a fight!"
+  - triggers: wingbardy.108
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.109 [triggered by wingbardy.107]
+--------------------------------------------------------------------------------
+Title: "Falcor Accepts!"
+Description: "Our diplomatic corps in Falcor has succeeded in its task, and while there were much grumbling from the Falcorians, our ambassador returned with an agreement for Falcor to accept [WNG.GetAdjective] annexation."
+
+Option A: "Excellent!"
+  - add_political_power = 75
+  - set_country_flag = FAL_annexed
+  - annex_country
+  - triggers: news_wingbardy.6
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.6 [triggered by wingbardy.109]
+--------------------------------------------------------------------------------
+Title: "Falcor Surrenders to [WNG.GetNameDef]"
+Description: "[This.GetNewspaperHeader]In a stunning announcement, [WNG.GetLeader] has accepted the formal surrender from [FAL.GetName]. Citing the cost of a war among other things, [FAL.GetLeader] declared that the [WNG.GetAdjective] are the rising Southern power of the continent, and that, in the interest of the Falcorian people, a united nation under [WNG.GetNameDef] would benefit all parties.\n\nSpeculation from abroad ranges from coercion of the Falcorian leadership to the Falcorian General Staff refusing to fight, but one thing is clear: [WNG.GetNameDef] is the clear winner here."
+
+Option A: "They wouldn't have stood a chance."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.108 [triggered by news_wingbardy.6]
+--------------------------------------------------------------------------------
+Title: "Falcor Refuses!"
+Description: "Our demands were refused by the Falcorian government, and our ambassador has been expelled from the country."
+
+Option A: "We won the last war. Now we finish the job."
+  - create_wargoal

@@ -1,0 +1,44 @@
+================================================================================
+EVENT CHAIN: jan_brazowy.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 70 days)
+           from: eaw_on_startup_countries_on_actions.txt
+
+Events in chain: jan_brazowy.1, jan_brazowy.2
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: jan_brazowy.1
+--------------------------------------------------------------------------------
+Title: "Jan Brązowy Strikes!"
+Description: "Today, a patrol led by knight Edelgard failed to report back to Grypsburg. While there were often delays, Edelgard was known to be a diligent griffoness. So at the end of the day, the komtur decided to prepare a small force to investigate the fate of the patrol. However, before they could depart, a few villagers arrived at the castle with a cart. They said they found it near the edge of the village.
+
+The cart was heavily stained by blood. Inside it were helmets and broken Opinicus weapons and shields. However the worst was a spear on which the head of knight Edlegard had been planted with a note. The note said in native Gryphussian:
+
+"To whom it may concern,
+
+These things were found on the bodies of trespassers on land that did not belong to them. As a courtesy, we send them back. Do forgive us for the lack of attention put in the transport. We would have made a more proper package but we didn't care much about it.
+
+Surrender your castle to your serfs, distribute your wealth, shatter your swords, shower yourself with dirt in sign of shame, leave Gryphus and never return. Or we'll make you.
+
+Kind regards,
+Jan Brązowy"
+
+The Komtur yelled in anger. That Jan. Him again. That damned bandit had been fighting his little war in impunity for too many years. But there was no point in searching for him. Him and his band were already off to Gryphia, Kàsa or Barrad. They never stayed in place."
+
+Option A: "Increase the size of patrols! We'll get him eventually!"
+  - add_political_power = -5
+  - add_manpower = -17
+  - triggers: jan_brazowy.2
+
+--------------------------------------------------------------------------------
+EVENT: jan_brazowy.2 [triggered by jan_brazowy.1]
+--------------------------------------------------------------------------------
+Title: "Jan Brązowy Returns From the Front"
+Description: "Today, Jan Brązowy arrived in Kàsa after a successful raid in Gryphus. Allegedly.
+
+Brązowy is a well-known figure in Kàsa, a revolutionary figure in his native Gryphus and one of the staunchest abolitionists in the world. Though, he is also known for being slightly... overzealous about his cause. For years, he fought a guerrilla war in his native country alongside a small band of followers, fighting for liberty and the right of self-determination of the native Gryphussians. His biggest enemy being the Order of Opinicus, he always found no shortage of friends and allies in our country. However, the government never acknowledged his presence as it could mean war otherwise. Despite this, it was a barely kept secret that the madgriff collaborates frequently with agents of the Skapatoria Program."
+
+Option A: "Where is Jan? Not here! We swear!"
+  - add_political_power = 5

@@ -1,0 +1,33 @@
+================================================================================
+DECISION: LUS_marriage_preparations
+================================================================================
+Name: "Prepare the Wedding"
+
+One-time decision
+
+Triggered Events:
+  - lushi.32
+  - lushi_brodfeld.34
+
+--------------------------------------------------------------------------------
+EVENT: lushi.32
+--------------------------------------------------------------------------------
+Title: "Prince Tomado and Princess Mira Marriage"
+Description: "The Castle at Lumium was full of guests on the marriage day. An excited mood has taken hold as guests from both countries wait for the moment of truth. Prince Tomado and his father were accompanied by knights in colourful uniform, brandishing the banners of House Kissau. To match this, the Gallant Knights of Lushi also dressed up in the cheerful colours of the many nobles of the realm. To symbolise unity, knights from both countries had hanged their heraldic shields on the walls of the chapel where the ceremony would take place.\n\nThere was one star who outshone all these knights and ladies, however, the bride herself. After a herald announced them, [LUS.GetLeader] led the Princess into the overcrowded chapel in the Whitecrests' ancestral home. Princess Mira was wearing a dress of the finest satins. On her head was a silver tiara, with a large sapphire stone set in the centre. None could keep their eyes of the dazzling royal, but no griffon in the room was as enchanted by her as Prince Tomado, his eyes shining with unending love.\n\nAfter both bride and groom had arrived at the altar, the priest of Eyr repeated the vows of marriage. All those present held their breath.\n'Yes,' said the Prince, his voice dutiful but betraying a hint of nervousness.\n'Yes,' exclaimed the Princess, who could barely contain herself.\n\n'Then you are now husband and wife. May Eyr watch over your union,' the priest confirmed. As the two lovers moved to kiss each other, the nobles and notables of both countries erupted into cheers and applause. Love had not only brought these two lovers together, but both of their peoples as well. The party, both in the castle at Lumium and in the streets of all towns and villages in Brodfeld and Lushi, lasted until the sun rose up and deserves its place in legends in its own right. The love between Mira and Tomado, lasted forevermore."
+
+Option A: "May Eyr bless their Union!"
+  - add_ideas = LUS_BRF_marriage
+  - Grants Idea: "Prince Tomado and Princess Mira Union"
+  - triggers: lushi_brodfeld.34
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.34 [triggered by lushi.32]
+--------------------------------------------------------------------------------
+Title: "Prince Tomado and Princess Mira Married!"
+Description: "The Castle at Lumium was full of guests on the marriage day. An excited mood has taken hold as guests from both countries wait for the moment of truth. Prince Tomado and his father were accompanied by knights in colourful uniform, brandishing the banners of House Kissau. To match this, the Gallant Knights of Lushi also dressed up in the cheerful colours of the many nobles of the realm. To symbolise unity, knights from both countries had hanged their heraldic shields on the walls of the chapel where the ceremony would take place.\n\nThere was one star who outshone all these knights and ladies, however, the bride herself. After a herald announced them, [LUS.GetLeader] led the Princess into the overcrowded chapel in the Whitecrests' ancestral home. Princess Mira was wearing a dress of the finest satins. On her head was a silver tiara, with a large sapphire stone set in the centre. None could keep their eyes of the dazzling royal, but no griffon in the room was as enchanted by her as Prince Tomado, his eyes shining with unending love.\n\nAfter both bride and groom had arrived at the altar, the priest of Eyr repeated the vows of marriage. All those present held their breath.\n'Yes,' said the Prince, his voice dutiful but betraying a hint of nervousness.\n'Yes,' exclaimed the Princess, who could barely contain herself.\n\n'Then you are now husband and wife. May Eyr watch over your union,' the priest confirmed. As the two lovers moved to kiss each other, the nobles and notables of both countries erupted into cheers and applause. Love had not only brought these two lovers together, but both of their peoples as well. The party, both in the castle at Lumium and in the streets of all towns and villages in Brodfeld and Lushi, lasted until the sun rose up and deserves its place in legends in its own right. The love between Mira and Tomado, lasted forevermore."
+
+Option A: "To Whitecrest-Kissau unity!"
+  - add_ideas = LUS_BRF_marriage
+  - set_country_flag = daughter_married_to_brf
+  - Grants Idea: "Prince Tomado and Princess Mira Union"
+

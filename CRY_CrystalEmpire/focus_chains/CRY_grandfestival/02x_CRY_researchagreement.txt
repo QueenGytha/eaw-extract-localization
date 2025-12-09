@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: CRY_researchagreement
+================================================================================
+Name: "Research Cooperation"
+Description: "Our ties grow yet stronger! Now it is time we share our technological advancements in conjunction with our policies. This is the first step to breaking down the borders which arbitrarily divide pony from pony."
+
+Prerequisites: CRY_stgadvisory
+Cost: 10 days
+
+Effects:
+  - triggers: crycom.7
+  - triggers: stalliongrad.101
+
+--------------------------------------------------------------------------------
+EVENT: crycom.7
+--------------------------------------------------------------------------------
+Title: "Crystal City Research Centre"
+Description: "The Crystal City shall become the centre of socialist science! We will show the rest of the world the strength of ponies working together to achieve a common goal."
+
+Option A: "Awesome."
+  - add_political_power = 70
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.101
+--------------------------------------------------------------------------------
+Title: "Research agreement"
+Description: "[CRY.GetName] proposes research agreement. What do we reply?"
+
+Option A: "Do I have a choice here?"
+  - add_ideas = CRY_research_center
+  - Grants Idea: "Crystal City Research Centre"

@@ -1,0 +1,86 @@
+================================================================================
+FOCUS: FEZ_mercenary_cops
+================================================================================
+Name: "Private Police Force"
+Description: "Truth is, a city simply cannot operate without somegriffs to keep the daily order. We'll remake the police department, but filled with entirely our own griffons, who will answer only to us. They'll keep the riff raff at ease while turning a blind eye to our criminal operations."
+
+Prerequisites: FEZ_no_cops
+Cost: 8 days
+
+Effects:
+  - add_ideas = FEZ_fake_cops
+  - Grants Idea: "Gone To The Dogs"
+    Description: "Myles Pawtner and his private security forces have taken over policing matters in Fezera. Ruthless and loyal only to the deep pockets of mayor Gwenaël Godard, they serve Fezera only in ways that also serve certain interests. There is now order again, but only Godard's law."
+  - triggers: fezera.101
+
+--------------------------------------------------------------------------------
+EVENT: fezera.101
+--------------------------------------------------------------------------------
+Title: "Beagle Eyes"
+Description: "After discovering what troublemakers the Fezeraanse Politie could be, Godard swore himself to never be caught defenceless. However, finding some good help was difficult. Too many hired muscle in Fezera had penose ties or had more rewarding opportunities in Haukland or Skyfall. As for the mercenaries, they were very good for the battlefield but rather useless in the streets. Then arrived Myles Pawtner. Hailing from Bronzehill, he had served for a time in the Imperial army before setting up as a private investigator in Feathisia. And thus Beagle Eyes was born. He had amassed a small fortune solving cases for rich citizens and the nobility but his methods had become increasingly violent. What caused him to pack up and leave with his employees was a fiscal scandal that may or may not have been caused by Pawtner spending too much time around the wife of a top fiscal inspector. And so, he ended up in Fezera.
+
+Godard received him with interest. They talked a lot about his history back in Feathisia and even bonded a bit over their mutual distaste for fezzes. However, he still had some reservations.
+
+"Now, mister Pawtner, there is something I have to ask you. As an employee, you may encounter some... conflicts of interest when serving Fezera and its laws. After all, it is a rather innovative approach to law and order, of which there certainly are kinks to work out. May I ask how you would go about addressing them?"
+
+"Conflict of interest? There won't be one.", the dog calmly said. Godard had his attention peaked. "Oh? Why is that?" Pawtner continued: "As you said, I'm an employee. What the boss says goes."
+
+Godard smiled. After years of putting up with Holveder's tricks and Pasvogel's holier than thou attitude, it was refreshing to have a simple answer that worked for him."
+
+Option A: "You're hired."
+  - add_political_power = 25
+  - add_manpower = 400
+  - triggers: fezera.102
+
+--------------------------------------------------------------------------------
+EVENT: fezera.102 [triggered by fezera.101]
+--------------------------------------------------------------------------------
+Title: "Loose Ends"
+Description: "If there is one thing that matters in the Familie, they say, it's loyalty. But the thing is with loyalty among murderers and thieves, it's that it's nowhere near as romantic as the stories would have you believe. Let them stew long enough and some will begin to make mistake. And it applies all the more to those who don't do the actual thieving and murdering.
+
+Enter Jeannot Stoemeling, one of the accountant of the Familie and a griff very much not looking the part of the gangster. Frail, meak and snivelling, he was forced to go on the run when the drive by on the mayor didn't work out. But contrary to most criminals of the Familie, his family was not aware of his business partners. And when they were forced to hide in rundown flats in the worst neighborhoods of Fezera, they got infuriated as spoiled middle-class families do when robbed of their not all that well-earned comfort. This lead our dear accountant to evade his "bodyguards" and make a tobacco run to get some fresh air. And to run into one of our good Beagle Eyes employee.
+
+Needless to say, he got no cigarette out of it and was instead introduced to the luxury of our new "interrogation rooms". From our reports, he didn't even need a slap to start talking. And now, we have intelligence into both the finances of the Familie and their inner circle. He was sent back with a story about prostitutes to tell to his bodyguards to justify his absence."
+
+Option A: "It's almost as if criminals are not reliable employees."
+  - triggers: fezera.103
+
+--------------------------------------------------------------------------------
+EVENT: fezera.103 [triggered by fezera.102]
+--------------------------------------------------------------------------------
+Title: "Going After The Familie's Jewels"
+Description: "Old griff Holveder had a farm. Well, not much of a farm, more of a moonshine mill near Westtry where they hide a lot of guns and a good deal of their funds buried in the cave. While it was tempting to just raid the place, Stoemeling explained to our griffs that in case anything dangerous happened in the region, they would evacuate it at all cost. And that Holveder would only trust his son to oversee that kind of operation.
+
+Now, when you leave near the sea, what is dangerous? If you thought hurricane, congratulations, you got the same idea as two now ex-employees. The answer was Hauklandish raiders. Despite all that had happened, Godard still maintained good relations with some in Meyer's surroundings. And so did the Familie. So Godard called in a few favours to spread the word around the Isles that a raid could happen around the area where the farm is located. And through the wonders of pirates' incapability of keeping their beak shut, the news arrived in Fezera. And so Cor Holveder arrived with a few trucks and a squad of gangsters to save their stock. After all, they trusted their Hauklandish contacts enough to tip them off but not to the point of trusting them not to loot their little hidden bank.
+
+Unfortunately for them, Godard was waiting for them with a full squad of Beagle Eyes employees armed with the best weapons available. What ensued was not much of a fight. The first truck of the convoy got knocked over by a landmine. Two ambushed machine guns took care of the rest. Cor Holveder barely survived. Not for long however as Godard himself discharged five rounds in his skull."
+
+Option A: "One down. Two to go."
+  - add_manpower = -13
+  - triggers: fezera.104
+  - triggers: fezera.105
+
+--------------------------------------------------------------------------------
+EVENT: fezera.104 [triggered by fezera.103]
+--------------------------------------------------------------------------------
+Title: "A Meeting In A Bar"
+Description: "It had been months since the raid on Westtry but Pawtner and his employees had not remained idle. Thanks to the inside intel they had, they stayed on the offensive against Holveder. Stoemeling died in the process, sure, but he had served his purpose anyway. Now, the Family had been cornered and what had to happen happened: Holveder made contact, asking for a meeting. And Godard obliged. They agreed to meet in a small bar on the west side of Fezera, on the territory of a largely neutral penose that had no stakes in the fight between Godard and Holveder.
+
+It was late during the evening and it rained outside when Holveder arrived. He looked tired, the poor bird. Godard was already seated at the counter, leisurely drinking a pint of beer and smoking a cigar. As Holveder sat down, the mayor noticed that his nemesis was wearing a black armband as a sign of grief. Apparently, he did like the young Cor. The two griffs did not greet each other. Instead, Holveder simply said "This has gone on long enough". Godard blew some smoke: "Well you started it. We had a good thing going on." Holveder answered with weariness in his voice: "It was not personal. There was an opportunity and I tried to take it. You would have done the same." The mayor shrugged. His interlocutor continued "You won. It's said. What now?". The mayor drank a sip of his beer and answered nonchalantly "It's over for you. You know that, right?" The mobster sighed: "You've already taken my son. Is that not enough?" No answer. "Look. Just let my wife go. Just her." Godard smirked. "I'm afraid that is not possible". Holveder froze in despair. Godard added: "She has been dead for thirty minutes now. I'm afraid your compound was not artillery-proof." Holveder stood up, yelling "You mon..." before getting shot several time by the bartender, a Beagle Eyes employee. Godard didn't look as his goon made sure the mobster was dead and simply drank his beer while outside, the mobsters protecting Holveder were getting shredded by machine guns.
+
+After the gunfight died down, Pawtner entered the bar, bloody but calm as always. He sat next to Godard where Holveder previously sat. The mayor looked at him.
+"Do you have any pups, Myles?"
+"I do not, boss."
+"Good.""
+
+Option A: "Never been much of a family griffon myself..."
+  - add_stability = 0.05
+  - add_manpower = -26
+
+--------------------------------------------------------------------------------
+EVENT: fezera.105 [triggered by fezera.104]
+--------------------------------------------------------------------------------
+Title: "Mixed Signals From Fezera"
+Description: "Strange heated conversations have erupted in recent days in Haukhamn. Several pirates have been talking a lot about a possible raid on Westtry. Two things have caught the intention of some higher-ups about it. First, Westtry is well-known as the much poorer city of Fezera. Second, the Hauklandish who have talked the most about the raid are pirates with known ties to the Fezerrian penoses and to the smugglers back there. After a few days, the discussions seemed to have died down a lot and nogriff seems the wiser about exactly why there has been so much talk about a raid on such a minor and poor target."
+
+Option A: "Eh. Let's go drink."

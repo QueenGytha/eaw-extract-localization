@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: MAN_republic_1_e
+================================================================================
+Name: "Parades for Days!"
+Description: "The first Bridleway Parade was, admittedly, less than voluntary on the part of the ponies. Now that we have secured some support among the commoners we should exhibit our prestigious and diverse military in a second, more... authentic event. We are mostly confident the ponies will stick to token acts of protest and not outright violence."
+
+Prerequisites: (MAN_republic_1_a OR MAN_republic_2) AND MAN_republic_1_b
+Cost: 2 days
+
+Effects:
+  - add_war_support = 0.1
+  - remove_ideas = MAN_changeling_power_4
+  - set_country_flag = MAN_rations_for_recruits_unlocked_flag
+  - Grants Idea: "Garrison Shortcomings - Manageable"
+    Description: "Stage §Y5§! of 5.
+The Changeling military, fearsome as it is, has become severely overextended following the Queen's conquest of Equestria. Spread out over the territory of the eastern Equestrian seaboard, the Garrison of the [MAN.GetName] is crippled with a myriad of shortcomings; of personnel, equipment, resources, expertise - you name it."
+  - triggers: MAN_ELF.109
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.109
+--------------------------------------------------------------------------------
+Title: "The Second Bridleway Parade"
+Description: "A parade was held today along Bridleway, the second of its kind in the city. The [MAN.GetAdjective] soldiers marched down the boulevard, pennants and banners aloft in the wind, as large crowds of changelings and ponies cheered them on. A procession of armoured vehicles followed, accompanied by some planes from the air force that conducted a number of impressive maneuvers to impress the civilians watching from the sidewalks and rooftops.
+It is to be noted that this event was far different in tone from the first parade held along Bridleway some time ago, during the first days of the Protectorate. For one, the [MAN.GetAdjective] military has diversified and improved on their doctrine and equipment, now featuring pony units as well as cutting-edge ordnance on display, with one analyst remarking that the subtle signs of supply shortages and inexperience from the first parade were absent. Most importantly, the ponies in attendance this time around did so in greater numbers and in higher spirits - perhaps as a sign of a growing acceptance of the Pax Chrysalia amongst the local populace. No violent incidents occured other than some occasional foalish hooliganism and heckling, reflecting a growing tendency for the authorities to allow disgruntled ponies to engage in petty dissent as part of their development into mature citizens. Of course, most of the bystanders were usually much more measured in their conduct, at worst abstaining from the event and staying home. In light of the successful efforts to return peace and prosperity to the metropolis, the not-unpositive reception to this parade presents evidence that the ponies are becoming increasingly content with the new regime."
+
+Option A: "Things are looking up!"
+  - add_political_power = 150
+  - add_stability = 0.005

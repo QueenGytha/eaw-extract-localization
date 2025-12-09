@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: WIN_the_torch_of_fascism
+================================================================================
+Name: "The Torch Of Fascism In Zebrica"
+Description: "It is time now to march, not against the occupiers of Winggarden, but with our saviors from Wingbardy. It is them who brought the light of Fascism to Hippogriffia, but they can not do the job for us any longer. They are passing us the torch now, the beautiful light of pure Fascist ideals, and Zephyr Silversliver will bear that torch, and he shall lead Hippogriffia into a bright Fascist future."
+
+Prerequisites: WIN_the_hippogriff_duce AND WIN_help_rebuild
+Cost: 1 days
+
+Effects:
+  - triggers: legation.48
+
+--------------------------------------------------------------------------------
+EVENT: legation.48
+--------------------------------------------------------------------------------
+Title: "The Flame Of Fascism"
+Description: ""Would you mind explaining what that is supposed to mean?" Gappi asked, the calm in his voice being a mere illusion. His left eye twitched in irritation. Meanwhile, Zephyr still refused to look at him, preferring instead to admire the view of Winggarden from one of the windows in Gappi's office. "Zephyr, I did just ask you a question, you know. And I would like an answer right now. Do not think that I've not been listening to your recent speeches?"
+
+"You did?" Zephyr glanced his way, a sharp smirk on his beak. "What do you think? I've been trying to write them on my own from now on. I hope you appreciate the result. The inspiration came suddenly to me, and I felt the absolute need to put it on paper as soon as possible."
+
+"That is not the problem, but their content is!" Gappi took a moment to collect himself. "We have never discussed about 'following our own road towards fascism' or whatever that was. Do you know how such speeches could be interpreted back in Wingbardy?"
+
+Zephyr scoffed. "And why should we care about what they think? Winggarden is ready to stand on his own without Hippogriffia interference. And Wingbardy has bigger worries at the moment." It was then that Gappi's eyes narrowed to slits, the griffon fuming. "Careful there, Zephyr. That was not our agreement. And I'm still calling the shots here; it is still my project."
+
+"Is it?" Zephyr grinned before breaking out in a fit of chuckles. "You sure about that? It seems to me that my organization is currently in control of much of Winggarden. My Blackshirts patrol the streets after all, and the corporations turn to us to keep their workforce in line."
+
+Gappi opened his beak to answer but nothing came out. His eyes narrowed on the snake dressing as a hippogriff before him. "I believe we're done here," Zephyr said as he made his way for the door. "Enjoy your project, Legate Gappi. I have a national revolution to lead."
+
+Gappi said nothing as his office's door closed. Then, slowly, he reached down for the scotch bottle inside one of the drawers."
+
+Option A: "We shall seize our destiny!"
+  - add_ideas = limited_conscription
+  - remove_ideas = WIN_chaos_in_the_city
+  - remove_ideas = WIN_legation_volunteer_law_4
+  - set_country_flag = WIN_order_restored
+  - set_country_flag = WIN_regular_conscription
+  - triggers: legation.49
+
+--------------------------------------------------------------------------------
+EVENT: legation.49 [triggered by legation.48]
+--------------------------------------------------------------------------------
+Title: "The Winggarden Triumph"
+Description: "Wonderful news comes to us from Winggarden: Gilippo Gappi's bold plan has succeeded beyond our wildest expectations. Not only has the city been stabilised, but a dependable hippogriff named Zephyr Silversliver has emerged to lead it, bearing the title of Commandant. This incredible hippogriff has managed to build up an impressive level of support by using effective propaganda methods. Under him, Winggardeners have rallied to embrace fascism, with many of them rushing to join the local Blackwings.
+
+Despite some concerns expressed in Gappi's recent reports, there is no need to worry. Both Gappi himself and the Wingbardian delegation are being retained as trusted advisors to Commandant Zephyr. United in purpose and belief, the people of Winggarden have already begun demonstrating their resolve by proclaiming [WIN.GetNameDef]. This makes them a very useful tool for applying pressure to [HIP.GetNameDef] in the future. In light of these developments, the Duce is hopeful that we have gained a strong and loyal partner in the region."
+
+Option A: "A dagger pointed at Mount Aris..."
+  - add_political_power = 75
+  - add_stability = 0.05
+  - add_war_support = 0.05

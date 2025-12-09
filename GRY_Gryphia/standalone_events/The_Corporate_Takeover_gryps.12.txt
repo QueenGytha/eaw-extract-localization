@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: gryps.12
+
+TRIGGERED BY:
+  [EVENT] gryps.9
+  [EVENT] gryps.12
+
+Events in chain: gryps.12, gryps.16, gryps.17
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.12
+--------------------------------------------------------------------------------
+Title: "The Corporate Takeover"
+Description: "It all went too fast for us to do much of anything. Almost before we knew what had happened, the entire city of Riaportu shut down. The police station and garrison are under siege by foreign mercenaries, communications down and the roads blocked. From what we can gather, the Gryps-Süd GmbH wasn't happy with the results of the congress and have moved to take control of the nation."
+
+Option A: "I guess we'll step down..."
+  - add_political_power = -100
+  - set_country_flag = GRU_company_intervention
+  - set_country_flag = GRU_company_attempted_coup
+
+Option B: "They can't do that! Appeal to the Knights for help!"
+  - set_country_flag = GRU_company_attempted_coup
+  - triggers: gryps.16
+  - triggers: gryps.17
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.16 [triggered by gryps.12]
+--------------------------------------------------------------------------------
+Title: "The Knights Agree!"
+Description: "We have recevied excellent news, by the looks of it, half the Order of Opinicus is in the streets! The Grandmaster is personally commanding their forces! The knights are breaking through the blockades and sending the Company's mercenaries into a full rout!"
+
+Option A: "They truly are the protectors of Grypus."
+  - add_political_power = 50
+  - set_country_flag = GRU_council_survived
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.17 [triggered by gryps.12]
+--------------------------------------------------------------------------------
+Title: "The Knights Refuse!"
+Description: "Unbelievable! In Gryphus' greatest hour of need, the knights are absent! The Grandmaster has stated the order's intent to withdraw to its eastern holdings and guard the border. He points to the order's ancient duty and says that is what they do, nothing more and nothing less. We cannot count on them to help us..."
+
+Option A: "I guess we'll step down..."
+  - add_political_power = -100
+  - set_country_flag = GRU_company_intervention

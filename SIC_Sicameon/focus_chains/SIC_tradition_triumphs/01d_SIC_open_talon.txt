@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: SIC_open_talon
+================================================================================
+Name: "An Open Talon to Gryphus"
+Description: "We have fairly close ties to Gryphus, over the years their cities have been common ports of call for our merchants and many of them have settled there. They share our democratic and decentralized form of government which empowers local municipalities, and historically we have invested much in their development through the CCSG. In these uncertain times we should seek closer ties and work together."
+
+Prerequisites: SIC_looking_further_outward
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.22
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"

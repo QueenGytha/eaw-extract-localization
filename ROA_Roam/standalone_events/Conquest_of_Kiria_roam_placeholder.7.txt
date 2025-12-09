@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: roam_placeholder.7
+
+TRIGGERED BY:
+  [EVENT] roam_placeholder.7
+
+Events in chain: roam_placeholder.7, roam_placeholder.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: roam_placeholder.7
+--------------------------------------------------------------------------------
+Title: "Conquest of Kiria"
+Description: "The time has come.
+
+We will conquer Kiria for [ROOT.GetNameDef].
+
+Long Live [ROOT.GetNameDef]!"
+
+Option A: "They will be crushed beneath our hooves."
+  - create_wargoal
+  - create_wargoal
+  - triggers: roam_placeholder.100
+
+--------------------------------------------------------------------------------
+EVENT: roam_placeholder.100 [triggered by roam_placeholder.7]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Threatens War!"
+Description: "[FROM.GetNameDefCap] is massing troops on our border. We must prepare to defend ourselves against their invasion!"
+
+Option A: "To arms!"
+  - add_war_support = 0.01

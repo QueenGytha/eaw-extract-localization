@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: FEA_economy
+================================================================================
+Name: "A New Budget"
+Description: "It is time to craft a new budget. The top priority is to fix the tanking economy. Two plans have been prepared; one of limited intervention to kickstart the economy and one of massive intervention to steer and contain the market."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - add_political_power = 30
+  - triggers: feat.1
+
+--------------------------------------------------------------------------------
+EVENT: feat.1
+--------------------------------------------------------------------------------
+Title: "Saving the Economy"
+Description: "Parliament debated the budget today and it was an unusually heated deliberation by Feathisian standards. Two budget plans for the next years were put forward, one by the Ministry of Finance and one by the ministry of Economic Affairs. The first one would try to balance the books, only supporting a limited intervention in key areas and then counting on the market to readjust. The second one proposed a radical restructuring of the economy, with increased state control, even if this meant state debt. As one of the delegates requested a roll call vote, the representatives announced their decision one by one. The result determined the economic future of the entire Grand Duchy."
+
+Option A: "Limited intervention, let us not be overbearing."
+  - set_country_flag = FEA_free_trade_flag
+
+Option B: "We must take drastic measures!"
+  - set_country_flag = FEA_government_intervention_flag

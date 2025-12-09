@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: EQC_gather_our_friends
+================================================================================
+Name: "Gather our Friends"
+Description: "While our ponies are eager to return home and push back the foreign invaders, we simply cannot defeat them alone. It is time to plead for help, time to unite our friends on this continent under our leadership to bring about the return of peace and harmony for all. We will show them the true magic of friendship!"
+
+Prerequisites: (EQC_fill_stockpile OR EQC_boost_industry)
+Cost: 5 days
+
+Effects:
+  - triggers: mareland.41
+
+--------------------------------------------------------------------------------
+EVENT: mareland.41
+--------------------------------------------------------------------------------
+Title: "Call Our Friends"
+Description: "The ideas of Harmony are not lost yet. New Mareland isn't the only place where free souls enjoy their lives. We must now call our friends, all those we have made on our long journey as ponies. We will send them a message which they are sure to answer. A message about freedom, about love, about harmony. About how all of that has been destroyed in Equestria. And about us, those who will reclaim our home. If they will join us against evil, we might still make it, together with our friends. If we stand together, we will triumph over the dark forces that have taken our home."
+
+Option A: "Together for Victory!"
+  - add_war_support = 0.1
+  - triggers: mareland.42
+
+--------------------------------------------------------------------------------
+EVENT: mareland.42 [triggered by mareland.41]
+--------------------------------------------------------------------------------
+Title: "The Alliance Against Evil"
+Description: "We have received a letter from New Mareland. In it was a long story about harmony, the magic of friendship and peace. Those are values we at least ascribe to. The letter tells of the horrors that have befallen Equestria. They ask on us, as their friends, to aid them in their darkest hour. Shall we answer the call and fight for what is good in this world?"
+
+Option A: "Yes, we will join!"
+  - add_war_support = 0.1
+
+Option B: "We have other things to worry about than evil."
+
+Option C: "We will join, and bring our allies!"
+  - add_war_support = 0.1

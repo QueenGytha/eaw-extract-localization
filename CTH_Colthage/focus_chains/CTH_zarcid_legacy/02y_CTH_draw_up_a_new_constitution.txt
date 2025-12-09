@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: CTH_draw_up_a_new_constitution
+================================================================================
+Name: "The Zarcid Constitution"
+Description: "With all the political offices filled, it is time to fully return to political normalcy. Zalathel is accused of being a dictator, of his rule being unconstitutional. The same accusations were heard during his father's reign. But with majority support in the Senate, Zalathel can do what Zamilcar did not: Make his extensive powers enshrined in the constitution."
+
+Prerequisites: (CTH_appoint_zakbar OR CTH_appoint_zaryes OR CTH_appoint_zorrzel)
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.23
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.23
+--------------------------------------------------------------------------------
+Title: "Amending The Constitution"
+Description: "The office of Admiral Zaphod Zarca had a view straight through the Round Harbour of Colthage onto the sea, and it was here where Zalathel met with her and his two brothers, Zago and Zasdrubal. The zebra mare sat behind her desk, with her brothers sitting on comfortable chairs arranged in a small circle. The Zarca siblings preferred to meet in each other's offices, sharing a disdain for decadent establishments. "Thank you for inviting us today, Zaph." Zalathel smiled. "I feel like the political winds favour us, and we should take advantage by tackling the constitution."
+Zaphod smiles back, less genuinely. "Zal, you cannot just tackle one of the most ancient documents on this continent! The constitution is as old as the Stainless Banner of Aztarte, or the Round Harbour."
+Zago nodded in agreement. "It survived the rule of the Khans, and of the Storm King. What are you suggesting?"
+Zalathel smiled bemusedly now. "Don't worry, I would be the last to consider abolishing such a venerable document. I intend to bring to the Senate an amendment, which would stipulate that there must be a Zarcid Sufrit, and that this Sufrit has broad powers to preserve the Colthaginian Republic."
+
+All three siblings pondered the idea for a moment, and Zasdrubal was the first to speak up. "That seems like an excellent idea. Father always said that an emergency comes before the law, but now that the worst has past, we should formalise our position and pre-empt those who think our rule is unconstitutional."
+Zago shook his head. "I appreciate the sentimentality, brother. But our father did not need the constitution. It is a piece of paper, and a zebra of strength would do best not to trip on it.
+Zaphod sighed deeply. "I know you three never consider my perspective, but let me frame it in your terms. The constitutionalists know how you and our father broke the law. You cannot change our tradition with the flick of a pen, those who oppose you will not be fooled. But reign in the excesses, work within the law when you can, and you calm the hearts of many in this country." She stood up and grabbed a bottle of rum and a tray with four glasses from her cabinet. "But before you decide, Zal, let me calm our hearts a little.""
+
+Option A: "Propose an amendment to empower the First Sufrit."
+  - add_ideas = CTH_autocratic_constitution
+  - Grants Idea: "Autocratic Constitution"
+    Description: ""
+
+Option B: "Never mind, the constitution doesn't matter."
+  - add_stability = 0.05
+
+Option C: "Pay lip service to the constitution."
+  - add_ideas = CTH_semiliberal_constitution
+  - Grants Idea: "Facade Constitution"
+    Description: ""

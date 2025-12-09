@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: YAK_working_with_others
+================================================================================
+Name: "Working with Others"
+Description: "Is time to reach out to other harmonists across Equus and Griffonia, for help and cooperation! We see if can work together to fight evil supremacists and bad commies!"
+
+Prerequisites: (YAK_buy_old_lands OR YAK_demand_old_lands OR YAK_intervene_in_nova_civil_war OR YAK_sweep_east)
+Cost: 7 days
+
+Effects:
+  - triggers: newyaks.96
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.96
+--------------------------------------------------------------------------------
+Title: "The Yaks Call for Aid!"
+Description: "We are being approached by [YAK.GetName] with a diplomatic request for assistance. This once isolated nation has recently reaffirmed its newfound commitment to harmonic principles after its own civil war, and now hopes to speed up the transformation into a modern country with care packages from similarly aligned regimes."
+
+Option A: "We will help in safeguarding their freedom!"
+  - add_political_power = -25
+  - triggers: newyaks.97
+
+Option B: "Our knowledge will help them!"
+  - add_political_power = -25
+  - triggers: newyaks.98
+
+Option C: "Such an investment does not suit us."
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.97 [triggered by newyaks.96]
+--------------------------------------------------------------------------------
+Title: "Military Aid from [FROM.GetName]!"
+Description: "Friends make each other stronger! New transports with army equipment are coming soon, no doubt useful in our struggle for harmony and prosperity of the north!"
+
+Option A: "SMASH the tyranny!"
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.98 [triggered by newyaks.97]
+--------------------------------------------------------------------------------
+Title: "Economic Aid from [FROM.GetName]!"
+Description: "Friends make each other smarter! New, advanced blueprints are being sent our way, and we are happy to welcome learned specialists from other nations - Yakyakistan shall bloom!"
+
+Option A: "SMASH the ignorance!"

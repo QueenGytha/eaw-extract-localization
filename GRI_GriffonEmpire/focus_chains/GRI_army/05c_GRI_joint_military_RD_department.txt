@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: GRI_joint_military_RD_department
+================================================================================
+Name: "Joint Technological R&D Department"
+Description: "Changelings and griffons have very different mindsets and varying magical capabilities. Changelings excel in development of machines which enable rapid, aggressive warfare and have mastered infiltration magic, while griffons are skilled enchanters of armour and masters of aerial warfare. If our knowledge and mastery were combined, surely nothing would be able to stop us."
+
+Prerequisites: GRI_rocket_artillery_development AND GRI_joint_industrial_development
+Cost: 7 days
+
+Effects:
+  - triggers: imperial.114
+
+--------------------------------------------------------------------------------
+EVENT: imperial.114
+--------------------------------------------------------------------------------
+Title: "Joint Technological R&D Department"
+Description: "[From.GetLeader] has approached us with a new proposal for increased cooperation between our nations. Currently our scientific R&D departments are separate and jealously guard any discoveries and inventions they have made from others. [From.GetLeader] wishes for this to change, and says we should create a joint department where changeling and griffon researchers work together and share their documents and data openly. Of course, this would mean sharing top-secret military breakthroughs with them in return for their own breakthroughs, so we must consider carefully if we want to accept this proposal."
+
+Option A: "Let us learn from each other."
+  - add_ideas = GRI_joint_military_RD_department_idea
+  - set_country_flag = GRI_joint_military_RD_department_idea_accepted
+  - Grants Idea: "Changeling-Griffonian Mutual Research Pact"
+    Description: "Changelings and Griffons are now working claw in hoof to bring us new and powerful tools of war. Such a partnership is bound to return dividents, especially as our rivals prepare to move against us."
+  - triggers: imperial.115
+
+Option B: "Changelings never reveal their secrets!"
+  - triggers: imperial.113
+
+--------------------------------------------------------------------------------
+EVENT: imperial.115 [triggered by imperial.114]
+--------------------------------------------------------------------------------
+Title: "The Changelings Accept"
+Description: "[From.GetLeader] has found our proposal to be very intriguing and has officially approved it. We will now openly share our research data, even top-secret military research, so our scientists may cooperate smoothly and make new discoveries together."
+
+Option A: "Wunderbar!"
+  - add_ideas = GRI_joint_military_RD_department_idea
+  - set_country_flag = GRI_joint_military_RD_department_idea_accepted
+  - Grants Idea: "Changeling-Griffonian Mutual Research Pact"
+    Description: "Changelings and Griffons are now working claw in hoof to bring us new and powerful tools of war. Such a partnership is bound to return dividents, especially as our rivals prepare to move against us."
+
+--------------------------------------------------------------------------------
+EVENT: imperial.113 [triggered by imperial.115]
+--------------------------------------------------------------------------------
+Title: "The Changelings Decline"
+Description: "[From.GetLeader] has responded to our proposal, and unfortunately it seems she is not interested. She however says that other ideas for extended cooperation may still be accepted if they prove to be good enough for her."
+
+Option A: "That's rather disappointing."
+  - add_political_power = -10

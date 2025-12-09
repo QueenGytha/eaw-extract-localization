@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: francistria.85
+
+TRIGGERED BY:
+  [EVENT] francistria.85
+
+Events in chain: francistria.85, francistria.126, francistria.77
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.85
+--------------------------------------------------------------------------------
+Title: "Civil War In Wingbardy!"
+Description: "The restless communists and their allies have risen up in Wingbardy and have seized control of southern cities, and much of the army has turned to their side. The King and his loyalists have not given up however, and the leader of the fascists, Giulio Beakolini, has bravely formed a resistance against the red menace. At the same time, the Karthinian Pact has seemingly collapsed, as other member states of the alliance treat this as an internal Wingbardian affair, or simply do not want to gamble with the existence of their nation, especially with their own communists causing trouble.
+
+Francistria, thankfully, is mostly free from communist influence thanks to our smaller proletarian class. Not only that, but the fascists of the LPF are urgently pressuring the Arengo to come to Wingbardy's aid against the communist rebels. Even some of the nobility of the nation support intervention, as di Almieri have always been close friends of the Martlewings, so we are honour-bound to save the King before it is too late.
+
+However, there is no denying that the rebels are strong, and if we lose this battle, then we lose everything. Is it a gamble worth taking? The anti-Wingbardian nobles of the Arengo claim it is not, and say Francistria should avoid getting involved. This would also be a prime opportunity to curtail the rampant Wingbardian influence in the nation, and make Francistria a truly independent nation.
+
+With the Arengo unable to decide, the choice is ultimately left for Count Francis IX to make."
+
+Option A: "We must aid our ally!"
+  - add_stability = -0.1
+  - triggers: francistria.126
+
+Option B: "This is none of our business."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - Grants Idea: "§WPatriotic League:§! §RFurious§!"
+    Description: "Lega Patriottica di Fransistria, usually simply known as the LPF, is a far-right nationalist party comprised primarily of veterans of the Falcor War. The league is divided into [FRN.GetAdjective] nationalists and Wingbardian nationalists, with the latter wanting the country to unite with its "homeland". Despite these differences, members of the league cooperate well. They respect the rule of the Count, but advocate for policies that are in line with their ideology and might intervene if they grow displeased with his rule.\n\nAt the present, LPF has had enough. Its members in the military are disobeying orders and are openly preparing to overthrow the government. LPF is too strong and influential to be stopped by our police force or loyalist soldiers. If we do not swiftly do something to please them, we are in trouble."
+  - triggers: francistria.77
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.126 [triggered by francistria.85]
+--------------------------------------------------------------------------------
+Title: "Francistrian Intervention"
+Description: "Francistria, one of the member nations of the Karthinian Pact, has refused to act as a neutral observer in the civil war. [FRN.GetLeader] has announced that they will aid their ally against "treasonous rebels" who are fighting against the "rightful government which we are allied with". Their military has already been mobilized and is crossing the border into Wingbardy.\n\nThe die has been cast, and a new contender joins the fray."
+
+Option A: "This means a change in plans..."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.77 [triggered by francistria.77]
+--------------------------------------------------------------------------------
+Title: "The Patriotic Coup"
+Description: "The Arengo had assembled at Martlewing Castle to hold a meeting, and every member as well as the Count was present -- except for Vittorio Felice. The nobles were running out of patience and were about to begin the meeting without him, even though he had never been late before. But the door opened just as they were about to do so, and Vittorio entered. "There you are!" Viscountess Ippolita said. "What took you so long? You usually arrive early, not late."\n\nVittorio let out a sigh as General Gherita came in after him. "What is she doing here?" Lady Bianca demanded to know, but before she could get an answer, Gherita led a squad of soldiers into the room. They surrounded the Arengo, their rifles drawn.\n"Vittorio, what is the meaning of this?!" Dante furiously asked. Count Francis IX gulped as he looked at the stern-faced griffon soldiers, all of them having black-dyed feathers on their wings.\n"You know exactly what the meaning is," Vittorio said, with a hint of regret in his voice.\nGherita stepped forth and addressed the Arengo. "This is an intervention! Your misguided governance has gone on for too long, and recently you crossed a line which you should not have crossed. Therefore we have no choice but to step in and save the country from your selfish claws! From now on, the Arengo is disbanded and the Count is under our custody."\n"What right do you have to disband the Arengo?!" Dante barked.\nGherita smirked, pulled out a pistol and shot at the ceiling. The council members gasped and Francis wanted to hide under the table. "The only right that matters. The right of force."\n"This is outrageous!" Ippolita said, tears of shock forming in her eyes. "Never before has the military of [Root.GetNameDef] dared to betray those it is meant to serve!"\n"We did not betray anyone," Gherita said, contempt seeping from her voice. "You did. We are simply doing what is right, and what your late husband would've wanted us to do. Now begone! You are dismissed. Long live Francistria! Long live the Count! Long live fascism!"\nThe soldiers saluted Gherita and Vittorio, the new de facto leaders of the nation."
+
+Option A: "Oh no..."
+  - add_political_power = -100

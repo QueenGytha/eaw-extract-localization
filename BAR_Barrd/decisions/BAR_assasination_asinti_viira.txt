@@ -1,0 +1,52 @@
+================================================================================
+DECISION: BAR_assasination_asinti_viira
+================================================================================
+Name: "Viira and Asinti"
+Description: "It seems like they have things to §Rsettle§!."
+
+
+Triggered Events:
+  - barrad_death.3
+  - barrad_death.713
+  - barrad_death.741
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.3
+--------------------------------------------------------------------------------
+Title: "Viira-Asinti Disagreements"
+Description: "Relations between Asinti and Viira, while never particularly cordial, have disintegrated to the point where the two are now actively plotting assassination attempts against each other. At this point, there is no going back. The only question now is which one will orchestrate an attack on the other first."
+
+Option A: "Viira attempts to kill Asinti first."
+  - triggers: barrad_death.713
+  - triggers: barrad_death.741
+
+Option B: "Asinti attempts to kill Viira first."
+  - triggers: barrad_death.741
+  - triggers: barrad_death.713
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.713 [triggered by barrad_death.3]
+--------------------------------------------------------------------------------
+Title: "Asinti is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Asinti. This development marks the end of the long simmering feud between Asinti and Viira. Although Asinti made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Viira has salvaged all that she could from Asinti's research, and her efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "Are we still calling it the Pentarchy?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_death.741 [triggered by barrad_death.3]
+--------------------------------------------------------------------------------
+Title: "Viira is Dead"
+Description: "Barrad has been rocked by news of the sudden and violent death of Viira. This development marks the end of the long simmering feud between Asinti and Viira. Although Viira made efforts to strike first, the attempts ultimately failed with disastrous consequences. Reports indicate that Asinti has salvaged all that he could from Viira's research, and his efforts are sure to be bolstered by the infusion of resources."
+
+Option A: "She had it coming."
+

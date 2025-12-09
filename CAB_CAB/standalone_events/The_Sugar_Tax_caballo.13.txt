@@ -1,0 +1,49 @@
+================================================================================
+EVENT CHAIN: caballo.13
+
+TRIGGERED BY:
+  [EVENT] caballo.13
+
+Events in chain: caballo.13, caballo.14, caballonews.1
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: caballo.13
+--------------------------------------------------------------------------------
+Title: "The Sugar Tax"
+Description: "#TODO a tax on our largest export good, sugar, has been proposed today. While the flat tax of 1 bits ber kilo doesent seam that much, it is predicted to cause a rise in the costs of sugar and sugary goods. But what is more concerning is that an amendment to the bill will cause all money gained from the tax to go to new schools build and run by the Royal Guard. Many in the PAC have raised concenrs that this will lead to the militery having a strong infulene over young Puerto Caballions."
+
+Option A: "This is a scam! Veto!"
+  - add_political_power = -15
+  - triggers: caballo.14
+
+Option B: "The law must be passed!"
+  - add_ideas = PCB_sugar_tax_for_schools
+  - Grants Idea: "Sugar Tax"
+    Description: "The unpopular sugar tax is being used to fund military run schools and to line Buckista's pockets."
+
+--------------------------------------------------------------------------------
+EVENT: caballo.14 [triggered by caballo.13]
+--------------------------------------------------------------------------------
+Title: "Ponsé Cocktail Impeached!"
+Description: "#TODO Today an alliance of politicians managed to push through the impeachment of Ponsé Cocktail for various crimes relating to corruption. Citing his use of veto in the Sugar Tax law as one such example. Buckista has thrown his support behind Cuerda who was quickly sworn in as interim president."
+
+Option A: "Ponsé didn't stand a chance."
+  - add_ideas = PCB_sugar_tax_for_schools
+  - set_country_flag = PCB_cocktail_impeached
+  - retire_country_leader
+  - Grants Idea: "Sugar Tax"
+    Description: "The unpopular sugar tax is being used to fund military run schools and to line Buckista's pockets."
+  - triggers: caballonews.1
+
+--------------------------------------------------------------------------------
+EVENT: caballonews.1 [triggered by caballo.14]
+--------------------------------------------------------------------------------
+Title: "President Cocktail Impeached"
+Description: "[This.GetNewspaperHeader]In a surprising turn of events, an alliance of senators in the Puerto Caballo house of Representatives pushed through the impeachment of President Ponsé Cocktail for various crimes relating to corruption. Citing his use of veto in the Sugar Tax law as one such example, they listed out various claims of his abuse of power and exploitation of state funds. The president was prevented from defending himself and pushed out of the parliament building.
+
+The Captian of the Royal Guard, Buckista, has thrown his support behind Cuerda who was quickly sworn in as interim president.
+
+Cuerda will become the 9th pony to lead the island since the fall of the dictator President Quesadilla 7 years ago."
+
+Option A: "Yet another change in Puerto Cabello leadership."

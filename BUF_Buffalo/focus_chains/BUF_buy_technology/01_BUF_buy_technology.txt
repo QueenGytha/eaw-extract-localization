@@ -1,0 +1,91 @@
+================================================================================
+FOCUS: BUF_buy_technology
+================================================================================
+Name: "Purchase Technology"
+Description: "We need to advance our society, but we do not want ponies flooding into our lands. We will purchase modern machines from Equestria and use them ourselves. Naturally, we will have to choose how many machines we wish to purchase."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - triggers: bufstate.6
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.6
+--------------------------------------------------------------------------------
+Title: "Technology Import"
+Description: "We're about to send our agents to Equestria to purchase latest machine tools and inspect the newest methods of manufacturing. How much should we invest in this enterprise?"
+
+Option A: "All we can."
+  - set_country_flag = ninety_percent
+  - triggers: bufstate.7
+
+Option B: "Most of we have."
+  - set_country_flag = seventy_percent
+  - triggers: bufstate.7
+
+Option C: "Half of our riches."
+  - set_country_flag = fifty_percent
+  - triggers: bufstate.7
+
+Option D: "Thirty percent."
+  - set_country_flag = thirty_percent
+  - triggers: bufstate.7
+
+Option E: "Not that much."
+  - set_country_flag = ten_percent
+  - triggers: bufstate.7
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.7 [triggered by bufstate.6]
+--------------------------------------------------------------------------------
+Title: "Duration"
+Description: "For how long do we want to invest into purchasing technology from outside?"
+
+Option A: "Three years."
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+
+Option B: "Two years."
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+
+Option C: "One year."
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+
+Option D: "200 days."
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"
+  - Grants Idea: "Importing Technology"

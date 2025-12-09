@@ -1,0 +1,53 @@
+================================================================================
+FOCUS: GRW_EQS_cooperation
+================================================================================
+Name: "Cooperation with Equestria"
+Description: "Why fight, when we can cooperate for the good of both everygriff and everypony? Friendship is magic after all"
+
+Prerequisites: GRW_unite_the_rest
+Cost: 7 days
+
+Effects:
+  - triggers: griffonwill.96
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.96
+--------------------------------------------------------------------------------
+Title: "An Offer Across The Pond"
+Description: "Given the state of the world and Equestria's ideological leanings we should reach out and make nice with them. We have very little to lose from such a deal."
+
+Option A: "Send the letter."
+  - triggers: equestria.61
+
+--------------------------------------------------------------------------------
+EVENT: equestria.61 [triggered by griffonwill.96]
+--------------------------------------------------------------------------------
+Title: "[GRW.GetNameDefCap] offers their friendship"
+Description (variant 1): "An envoy from [GRW.GetNameDefCap] arrived in Canterlot today. He requested a personal audience with [EQS.GetLeader] and expressed best wishes to support the friendship of [GRW.GetName] and [EQS.GetName]. An appropriate reception was organised for the guest. But the question still stands, do we want to accept the friendship of the successful communist revolutionaries? Will they not backstab us by allying with [STG.GetNameDef] later?"
+Description (variant 2): "An envoy from [GRW.GetNameDefCap] arrived in Canterlot today. He requested a personal audience with [EQS.GetLeader] and expressed best wishes to support the friendship of [GRW.GetName] and [EQS.GetName]. An appropriate reception was organised for the guest. But the question still stands, do we want to accept the friendship of the successful communist revolutionaries? Will they not backstab and invade us while we're not ready?"
+Description (variant 3): "An envoy from [GRW.GetNameDefCap] arrived in Canterlot today. He requested a personal audience with [EQS.GetNameDef] and expressed the best wishes to support the friendship of [GRW.GetName] and [EQS.GetName]. A warm reception was organised for the guest. But we yet have to decide, is it in our advantage to ally [GRW.GetNameDef]?"
+
+Option A: "Sounds like a plan."
+  - add_political_power = 10
+  - triggers: griffonwill.97
+
+Option B: "No, we don't need such an ally."
+  - triggers: griffonwill.98
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.97 [triggered by equestria.61]
+--------------------------------------------------------------------------------
+Title: "[equestria.GetNameDefCap] Responds"
+Description: "Our envoy came back. He announced that [equestria.GetLeader] approves of our plan. They look forward to cooperate with us later."
+
+Option A: "Good."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.98 [triggered by griffonwill.97]
+--------------------------------------------------------------------------------
+Title: "[equestria.GetNameDefCap] Responds"
+Description: "Our envoy came back. He announced that [equestria.GetLeader] doesn't approve of our plan. They do not see as an ally in the future."
+
+Option A: "How could they?"
+  - add_political_power = -50

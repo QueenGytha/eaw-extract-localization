@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: JER_PAT_triumphant
+================================================================================
+Name: "The Third Step"
+Description: "The time has now come; the Republic stands triumphant over its greatest ideological enemy, and the PAT has brought it there. The support from the people for our regime has never been higher, and we are ready to take the final measure to ensure the workers' liberation. All that is left is to take the leap."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: aquileia.192
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.192
+--------------------------------------------------------------------------------
+Title: "The Third Step"
+Description: "Swiftly it came, unbidden, like a silent hunter, but in the years to come many would see how the signs pointed to this moment. In the late afternoon, and without warning, the socialist paramilitaries struck, raiding the party headquarters' of the MPA and of the PnDA and arresting several party officials. In the evening, President [ROOT.GetLeader] went on the radio to declare a state of emergency, citing the infiltration of anti-revolutionary elements into the rightist opposition, and assuring the citizens of Aquileia that the state was enacting temporary security measures for their safety. One of these measures was the suspension of the National Assembly, which was supposedly under particular threat, but not to worry: the executive would continue to make the necessary policies in its stead. The first order, of course, was the dissolution of the MPA and of the PnDA, who were deemed too compromised by enemies of the people.
+
+Those outside of the PAT saw it for what it was: a naked grab for power and a clear precursor to autocracy. Within hours of the announcement, protests erupted on the streets. The largest protest, in Aquila, was led by Théodore Vérany himself, who stood before the crowd denouncing [ROOT.GetLeader] as a tyrant and a traitor to the republic. His long speech on the evils of communism was interrupted by police and red militia, who dispersed the crowd by driving their riot vehicles into it. Maréchal Rodier was more circumspect, making his own radio announcement insulting [ROOT.GetLeader] (he was a "theory-addled pillock", among other colorful phrases) and vowing resistance before disappearing from public view. Whispers quickly arose of dissension and sedition within the ranks of the armed forces, prompting the executive to shuffle problematic members to less important posts. Meanwhile, Cécile Gaudreau, whose FJA was the only other remaining legal party, made a statement of protest, wildly published by a sympathetic press, but she quickly found herself disempowered when much of the FJA's left joined the socialists instead.
+
+As the dust settled, the ruling socialists found the Aquileian state in great disarray. Aquileians across the country had endured the shock of betrayal by their seemingly mild-mannered President, and with the police thoroughly reduced by the purges, social life died down as a pall of fear descended upon the nation."
+
+Option A: "The Revolution has come to Aquileia once more!"
+  - add_stability = -0.30
+  - add_war_support = -0.30
+  - add_ideas = JER_fascist_resistance
+  - add_ideas = JER_neutrality_resistance
+  - set_country_flag = JER_no_assembly
+  - clr_country_flag = JER_fight_for_freedom_flag
+  - clr_country_flag = hide_surpress_fascism
+  - clr_country_flag = hide_surpress_democratic
+  - clr_country_flag = hide_surpress_communism
+  - clr_country_flag = hide_surpress_neutral
+  - clr_country_flag = hide_censor_press
+  - Grants Idea: "MPA Resistance"
+    Description: "Nationalist militias sow dissent within the Right!"
+  - Grants Idea: "PnDA Resistance"
+    Description: "Vérany's loyalists arouse discord across the country!"

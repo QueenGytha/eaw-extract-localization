@@ -1,0 +1,113 @@
+================================================================================
+FOCUS: ZES_austurland_plan
+================================================================================
+Name: "Planu Austurland"
+Description: "For too long, Austurland has acted as a bane on our existence. Not content to oppress their own, the deers of the east raided our coast, enslaving or maiming innocent creatures for naught but greed and bloodlust. We will deal with them and free the thralls!"
+
+Prerequisites: (ZES_fortress_of_freedom OR ZES_vanguard_of_liberation)
+Cost: 5 days
+
+Effects:
+  - triggers: austurlandkasa.9
+  - triggers: austurlandkasa.1
+  - triggers: austurlandkasa.5
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.9
+--------------------------------------------------------------------------------
+Title: "The Stymied Raiders"
+Description: "Austurland was a great threat to Kása for the longest time, and after [ZES.GetLeader] took over after Mansu Erba, it seemed inevitable that the Austurland question would come to a head. Whether by warfare or diplomacy, something needed to be done. As it turned out though, fate played its cards early, and the Austurland question has to be put to rest. No longer are the deer in the east threatening our epople, and Kása is left to breathe a sigh of relief."
+
+Option A: "Fate twists and turns..."
+  - add_political_power = 50
+  - add_political_power = 1
+  - add_stability = 0.05
+  - set_country_flag = ZES_austurland_solved
+  - set_country_flag = ZES_austurland_solved
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.1
+--------------------------------------------------------------------------------
+Title: "The Unlikely Chance"
+Description: "There's little love lost between Kása and Austurland. Ever since the founding of Kása, the deer harrassed us and even slew Sinora Pon. Yet, the winds of change have swept our eastern neighbor, and the new Jarl has surpassed all our expectations. She has abolished thralldom, broken the power of the nobility and stated her intent to create a new Austurland, an Austurland that we have much in common with.
+
+Maybe this heralds a change for Austurland and Kása's relations? After decades of bloodshed, maybe the time has come for peace to reign between or two nations? Not just a lack of aggression either, but a formal and full declaration of peace and cooperation?
+
+It is a brave notion, not the least considering our longstanding enmity, but the past is the past, and the future is the future. Jarl Ygritte is a First Commander in her own right, and she has much in common with our founders. Maybe the time has indeed come to reach out a hoof, and find common ground despite all that has been."
+
+Option A: "We were enemies, but we could be kin."
+  - triggers: austurlandkasa.2
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.2 [triggered by austurlandkasa.1]
+--------------------------------------------------------------------------------
+Title: "A Curious Offer"
+Description: ""To the Most Noble [OLV.GetLeader] of Austurland.
+
+The traditional enmity between our peoples is an inescapable fact, one that it would be foalish to attempt to downplay. Yet all the same, this does not mean that we are permitted to be blind to the changes that can strike a nation. Time, after all, can make hatred turn into forgiveness, bitterness into hope, and enemies into friends.
+
+Our founder, Akeeku, was a slave who seized the moment when he saw it, and rose up against his oppressors, overthrowing them and leading his people to freedom. We venerate him even today, and yet we would do his memory a disservice if we did not see those who exhibited the same virtues and the same victories as him. It might pain some of the more resentful citizens of our nation, but recent events has proven beyond the shadow of a doubt that our eastern neighbor has had the fortune to receive a leader of similar virtue and capacity.
+
+You have turned your nation towards the light of freedom, breaking the chains of your people and embracing principles that align closely with our own. Adding to that, you have shown that you bow to neither noble nor tyrant, and this has raised a question for all of Kása: when the ruler of our eastern neighbor stand as tall and with moral fibre equal to any of our First Commanders, maybe it would behoove us to finally lay down arms, and let peace reign? When Austurland's new Jarl has guided them towards principles like our own, would not both our homelands benefit from looking across the border and see friends instead of enemies? Neither seeks the other's subjugation, and both are interested in protecting their people from tyranny.
+
+This offer has never before been extended to Austurland, yet the character we have seen you show make us feel confident it will be weighed fairly.
+
+I hope to hear from you regarding this proposal, and that we will be able to at last find peace between our two nations.
+
+Sincerely yours, [ZES.GetLeader]""
+
+Option A: "The wars and raids are over, the Zebras are our friends."
+  - triggers: austurlandkasa.3
+
+Option B: "We are not interested."
+  - triggers: austurlandkasa.4
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.3 [triggered by austurlandkasa.2]
+--------------------------------------------------------------------------------
+Title: "The Outstretched Hoof"
+Description: "We have received a reply from the Jarl, and it is the best possible that we could have hoped for! She has - tentatively - agreed to our proposal, and the path to not only peace, but cooperation, lies open in front of us! A flurry of activity has begun throughout Kása, and [ZES.GetLeader] is leading a meeting at the border to finalize the treaty. With it, Kása and Austurland will be two nations as one, standing firm for harmony and freedom."
+
+Option A: "Great news!"
+  - add_political_power = 1
+  - set_country_flag = ZES_austurland_solved
+  - set_country_flag = ZES_austurland_solved
+  - triggers: austurlandkasa.8
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.8 [triggered by austurlandkasa.3]
+--------------------------------------------------------------------------------
+Title: "The Kása-Austurlandic Treaty"
+Description: "On the border of our two nations, [ZES.GetLeader] and [OLV.GetLeader] have formally signed a treaty of peace and cooperation between their two nations. The meeting was tense, but hopeful, and both sides brought their most sincere well-wishes as well as gifts for the other side. A century of blood and death has finally been laid to rest, and a century of peace and co-prosperity is dawning."
+
+Option A: "To friendship and harmony!"
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.4 [triggered by austurlandkasa.8]
+--------------------------------------------------------------------------------
+Title: "The Rejection"
+Description: "The Jarl rejected our outstretched hoof, and she did so vehemently. Her interest is Austurland, and Austurland only. This has not and will not ever change, not as long as she rules, she stated.
+
+So it is then. If Austurland so blindly will refuse peace we will never be safe. We will never see the legacy of those who murdered Sinora Pon and who raided and enslaved us for over a century ended. How much more blood, then, shall be spilt? We do not know, but we do know that we will not silently wait for them to come at us. Austurland will be neutralized, whether by friendship or firepower.
+
+As we did against the Slavers, the Pirates and the Knights, we now march to war against the deer."
+
+Option A: "Damn you, Jarl."
+  - add_stability = -0.10
+  - set_country_flag = ZES_austurland_war
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: austurlandkasa.5
+--------------------------------------------------------------------------------
+Title: "The Bloody East"
+Description: "Austurland has tormented us like few others, with their raiders harrying our shores and enslaving our people at many times. Though recent times saw peace, and we perhaps had reason to hope the new Jarl would change things, those hopes have been long since dashed. Jarl Ygritte turned out to be no better than any of her predecessors, and the only real thing her rise to power gave us was time, time to prepare ourselves.
+
+The Deer are too much of a threat to be left alone. They already slew Sinora Pon and caused us untold grief once;  what happens when they come once more? We don't know, and we don't plan to find out, for there will not be a second time. Kása will go to war, a war so that the raiders will be broken, their thralls freed and the tyranny of these blood-soaked berserkers ended for good!"
+
+Option A: "For Sinora Pon, for Freedom!"
+  - add_war_support = 0.05
+  - set_country_flag = ZES_austurland_war
+  - declare_war_on
+  - create_wargoal

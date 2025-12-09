@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: FRN_consult_wingbardian_advisors
+================================================================================
+Name: "Consult Wingbardian Advisors"
+Description: "Wingbardy has generously provided us with talented griffons who are eager to improve the economy and the military of our nation. Instead of sidelining them, we need their valuable advice if we wish Francistria to become a fully functional modern nation. They shall guide the Arengo (and the Count of course) and help them draft sensible policies."
+
+Prerequisites: FRN_trust_in_wingbardy
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.40
+
+--------------------------------------------------------------------------------
+EVENT: francistria.40
+--------------------------------------------------------------------------------
+Title: "National Development Plan"
+Description: "The Arengo assembled once again in Martlewing Castle, this time inviting three Wingbardian advisors to attend: Agostino Paolino, Ismaele Rossi and Virgilio Piccio. During the meeting they would draft a comprehensive plan for the future of [Root.GetNameDef] and how the current issues plaguing the nation could be resolved.
+
+The meeting lasted many hours, during which many fiery arguments were had. Lady Bianca of Eatela kept demanding the influence of Wingbardian companies to be reduced, while Agostino Paolino claimed those companies invested into the local economy and allowed quick growth. Baron Dante on the other claw said the [FRN.GetAdjective] army was a mere shadow of its former self, but Virgilio Piccio rebuked him and said Wingbardy's superior army would take care of defending [FRN.GetNameDef] while cooperating with the local army. Count Francis was always there supporting the Wingbardians, so eventually Lady Bianca and Baron Dante gave up entirely, allowing the rest to do what they liked with the plan.
+
+Finally, a rough draft of a ten-year program was ready, which the advisors would refine into complete form. Wingbardy was strongly involved in it, but on paper the plan seemed effective. Wingbardian companies would employ more [FRN.GetAdjective]s and pay them higher wages, production methods and factory machines would be revised to match those used in Wingbardy, more Wingbardian officers would be integrated into the ranks of the army, and so on. Wingbardy, Wingbardy, Wingbardy.
+
+Count Francis wasn't sure what to think of it all. The way it was written, the plan seemed to treat [FRN.GetNameDef] as a backwards province of Wingbardy itself, instead of its own separate nation. But Viscountess Ippolita and Governor-General Vittorio seemed very pleased with it, rubbing their claws in glee. Perhaps in return they would agree to leave him be for a good while."
+
+Option A: "With Wingbardy's aid, we will become great!"
+  - add_political_power = 75
+  - add_ideas = FRN_wingbard_advice
+  - Grants Idea: "Wingbardian Development Plan"
+    Description: "Wingbardy has always been a staunch ally of Francistria, and thus we've drafted a plan that will accelerate the growth of our nation, in exchange for several concessions. A developed Francistria is a prerequisite for further regional advancement."
+  - triggers: francistria.41
+
+--------------------------------------------------------------------------------
+EVENT: francistria.41 [triggered by francistria.40]
+--------------------------------------------------------------------------------
+Title: "FLNT Condemns The Development Plan"
+Description: "When the news of the development plan were revealed in public, most griffons were either indifferent or accepting. However, Tarrinians were anything but happy. The plan stated that Wingbardian companies would prioritize hiring [FRN.GetAdjective]s and said nothing of Tarrinians. It was made worse by the fact that several Wingbardian companies have been accused of seizing land and property from locals in Tarrin and treating their workers poorly. Especially the activities of Wingbardian oil companies in Transista have been questionable at best. Now it seemed they received an expanded mandate to treat the Tarrinians as they pleased. Not only that, but the plan would increase Wingbardian military presence in the nation as well, making the struggle of FLNT even harder.
+
+FLNT has publicly condemned the plan and has called for Tarrinians to do anything they can to oppose its implementation. Soon after riots broke out in Tarrin and Transista where Wingbardian businesses were looted and oil pipes damaged, requiring the army to be called in to restore order."
+
+Option A: "They'll learn to appreciate it."
+  - add_political_power = -10

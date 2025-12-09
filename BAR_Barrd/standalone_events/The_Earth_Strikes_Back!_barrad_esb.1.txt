@@ -1,0 +1,143 @@
+================================================================================
+EVENT CHAIN: barrad_esb.1
+
+TRIGGERED BY:
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_strike_the_earth_cat "Strike the Earth"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] BAR_go_deeper "Dig Deeper"
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] else_if else_if
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+  [DECISION] random_list random_list
+           from: BAR_decisions.txt
+
+Events in chain: barrad_esb.1, barrad_esb.2, barrad_esb.21
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_esb.1
+--------------------------------------------------------------------------------
+Title: "The Earth Strikes Back!"
+Description: "Leopold's excavation has encountered an unexpected obstacle. As he dug deeper, Leopold uncovered an enormous being made out of reshaped magical crystals and various ores which he dubbed the "Titan". Even more shocking than the existence of this Titan is that fact that it is alive and has a will of its own. It also appears to be very, very angry. We sought to dig beneath Barrad, but Barrad itself has risen in defiance!"
+
+Option A: "Careful down there! Viira's voice echoed."
+  - triggers: barrad_esb.2
+
+Option B: "What?"
+  - triggers: barrad_esb.2
+
+--------------------------------------------------------------------------------
+EVENT: barrad_esb.2 [triggered by barrad_esb.1]
+--------------------------------------------------------------------------------
+Title: "FIGHT!"
+Description: "[This.BAR_esb_desc_text]"
+
+Option A: "Normal attack."
+
+Option B: "Strong attack."
+
+Option C: "Viira distracts Titan for critical blow."
+
+Option D: "Next page."
+  - triggers: barrad_esb.21
+
+--------------------------------------------------------------------------------
+EVENT: barrad_esb.21 [triggered by barrad_esb.2]
+--------------------------------------------------------------------------------
+Title: "FIGHT!"
+Description: "[This.BAR_esb_desc_text]"
+
+Option A: "Viira heals Leopold."
+
+Option B: "Def +1 AP"
+
+Option C: "Skip +3 AP"
+
+Option D: "Next page."
+  - triggers: barrad_esb.2

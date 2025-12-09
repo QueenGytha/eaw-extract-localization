@@ -1,0 +1,155 @@
+================================================================================
+FOCUS: HIP_reconfigure_nz_diplomacy
+================================================================================
+Name: "Reconfigure North Zebrican Diplomacy"
+Description: "North Zebrica was hardly stable before the Chiropterrans attacked. In order to ensure lasting peace in the region, we must settle old territorial disputes like the Tobuck issue, using our position as the region's dominant power to act as peacebrokers."
+
+Prerequisites: HIP_harmonist_victory
+Cost: 7 days
+
+Effects:
+  - triggers: hippogriff.56
+  - triggers: hippogriff.70
+  - triggers: hippogriff.71
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.56
+--------------------------------------------------------------------------------
+Title: "The Issue Of Tobuck"
+Description (variant 1): "As the ascendant power in North Zebrica, it is our responsibility to mediate regional disputes, and no dispute is more heated than the Tobuck Question. Founded over a millennia ago by ponies from Maregypt, the city was eventually conquered by the Kingdom of Warzena. Yet the Warzenans were never able to fully integrate the city's predominantly pony population, who came to see them as foreign occupiers.
+
+In 961 Imazeeb tribes invaded from the east and, with the support of the city's inhabitants, made Tobuck part of the new Zarantian state. The city remained content under Zarantian rule until the Storm King arrived and captured it in 1005. After we defeated the yeti conqueror, Tobuck became a republic ruled by merchants and warlords. Now we must decide what to do with it.
+
+Our allies in Warzena insist that Tobuck is an integral part of their kingdom. While some privately admit that Warzenans only represent a majority in the small region around Miharzehir, Tobuck still holds pride of place in the minds of Warzenan nationalists. [WAR.GetLeader] has formally requested that we allow Warzena to annex all of Tobuck.
+
+However, this request has been met with stiff resistance from the Zarantians. They argue that Tobuck is an integral part of their state, as most of the city's inhabitants preferred their rule to that of the Warzenans. They also claim that without access to the port and industry of Tobuck, Zarantia will be reduced to an unviable rump state. The Zarantians plead with us to award them all of Tobuck, with some even threatening to break off diplomatic relations if we side with Warzena.
+
+With the future of North Zebrica and [Root.GetName]'s diplomatic reputation hanging in the balance, a decision has to be made. We can give the entire territory to Warzena or Zarantia, or we can find some way of dividing it between the two."
+Description (variant 2): "As the ascendant power in North Zebrica, it is our responsibility to mediate regional disputes, and no dispute is more heated than the Tobuck Question. Founded over a millennia ago by ponies from Maregypt, the city was eventually conquered by the Kingdom of Warzena. Yet the Warzenans were never able to fully integrate the city's predominantly pony population, who came to see them as foreign occupiers.
+
+In 961 Imazeeb tribes invaded from the east and, with the support of the city's inhabitants, made Tobuck part of the new Zarantian state. The city remained content under Zarantian rule until the Storm King arrived and captured it in 1005. After we defeated the yeti conqueror, Tobuck became a republic ruled by merchants and warlords. Now we must decide what to do with it.
+
+Warzena, a member of our North Zebrican Federation, insists that Tobuck is an integral part of their kingdom. While some privately admit that Warzenans only represent a majority in the small region around Miharzehir, Tobuck still holds pride of place in the minds of Warzenan nationalists. King Barekzamal VII has formally requested that we allow Warzena to annex Tobuck, but other Federation members oppose this move. Many Arisians and Zumidians think the ponies of Tobuck are too culturally different from us to ever be properly integrated into the North Zebrican Federation.
+
+The Warzenan request has also met with stiff resistance from the Zarantians. They argue that Tobuck is an integral part of their state, as most of the city's inhabitants preferred their rule to that of the Warzenans. Additionally, without access to the port and industry of Tobuck, Zarantia will be reduced to an unviable rump state. The Zarantians plead with us to award them all of Tobuck, with some even threatening to break off diplomatic relations if we side with Warzena.
+
+With the future of North Zebrica and [Root.GetName]'s diplomatic reputation hanging in the balance, a decision has to be made. We can give the entire territory to Warzena or Zarantia, or we can find some way of dividing it between the two."
+Description (variant 3): "As the ascendant power in North Zebrica, it is our responsibility to mediate regional disputes, and no dispute is more heated than the Tobuck Question. Founded over a millennia ago by ponies from Maregypt, the city was eventually conquered by the Kingdom of Warzena. Yet the Warzenans were never able to fully integrate the city's predominantly pony population, who came to see them as foreign occupiers.
+
+In 961 Imazeeb tribes invaded from the east and, with the support of the city's inhabitants, made Tobuck part of the new Zarantian state. The city remained content under Zarantian rule until the Storm King arrived and captured it in 1005. After we defeated the yeti conqueror, Tobuck became a republic ruled by merchants and warlords. Now we must decide what to do with it.
+
+Warzena insists that Tobuck is an integral part of their nation. While some privately admit that Warzenans only represent a majority in the small region around Miharzehir, Tobuck still holds pride of place in the minds of Warzenan nationalists. The Warzenans have requested that we allow them to annex all of Tobuck.
+
+However, this request has been met with stiff resistance from the Zarantians. They argue that Tobuck is an integral part of their state, as most of the city's inhabitants preferred their rule to that of the Warzenans. They also claim that without access to the port and industry of Tobuck, Zarantia will be reduced to an unviable rump state. The Zarantians plead with us to award them all of Tobuck, with some even threatening to break off diplomatic relations if we side with Warzena.
+
+With the future of North Zebrica and [Root.GetName]'s diplomatic reputation hanging in the balance, a decision has to be made. We can give the entire territory to Warzena or Zarantia, or we can find some way of dividing it between the two."
+
+Option A: "Tobuck shall be a part of Zarantia."
+  - set_country_flag = HIP_awarded_ZAR_TBK
+  - triggers: hippogriff.561
+
+Option B: "Tobuck shall be a part of Warzena."
+  - add_political_power = -50
+  - add_stability = -0.10
+  - set_country_flag = HIP_awarded_WAR_TBK
+  - clr_country_flag = HIP_has_last_warband
+  - triggers: hippogriff.561
+
+Option C: "We will attempt a compromise."
+  - set_country_flag = HIP_compromised
+  - triggers: hippogriff.562
+
+Option D: [hippogriff.56.e]
+  - add_political_power = -50
+  - triggers: hippogriff.57
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.561 [triggered by hippogriff.56]
+--------------------------------------------------------------------------------
+Title: "[HIP.GetNameDefCap] Rules In Our Favour"
+Description: "The deliberations were intense, but in the end the hippogriffs awarded Tobuck to us! Our administrators are already moving in to take control of the territory, and our rivals can only watch as we reclaim what is rightfully ours.
+
+The hippogriffs went above and beyond our expectations. They decided that our claim to the territory was the most legitimate, and they even supplied us with equipment to keep order in the city. Our future looks bright, and our relations with [HIP.GetNameDef] have never been stronger."
+
+Option A: "Excellent."
+  - triggers: hippogriff.563
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.563 [triggered by hippogriff.561]
+--------------------------------------------------------------------------------
+Title: "Home At Last"
+Description (variant 1): "Umalez looked out at the green bay. They were so peaceful, these waters. Despite the endless wars of the last few years, these seas remained.
+
+She still couldn't quite believe her fortune. What her mother had built, what she had died trying to protect, it was finally restored. Restored by sheer fate, and the gratitude of another. Umalez had played a small part in directing that river of fate, of course. She'd gotten The Ironbreaker to Aris. She'd kept the Imazeeb alive through the long night. She'd kept the stories going, even when it seemed the Lunarist would take everything from them.
+
+But ultimately, it was fate. Power could not be grasped and held onto by an iron will, or a firm faith. If that were so, Chiropterra would not have fallen. Fate favoured those it favoured, and abandoned those it abandoned.
+
+Umalez looked back to the city of her birth. She would never forget her mother, but she didn't have to rule with her mother's strength and ruthlessness. Now was a time to heal, and to remember, and if time permitted, to enjoy peace. Fate would decide how long this time lasted."
+Description (variant 2): "Umalez was born as a mare caught between two worlds. Though she is the daughter of Mekiouzza, her childhood and upbringing was shaped by city life in Tobuck and the finest teachers available. Between her studies and her constant contacts with foreign delegates at her mother's court, Umalez grew to develop a mindset and attitude that was quite far removed from her kin, especially as Mekiouzza raised her to think of the role of Aguellid as something that would be hers by right. While she knows her people's traditions and observes them, she has always felt as though she is merely donning a costume, and she has always struggled with the idea that she could ever measure up to her mother.
+
+In the end, she realised that she shouldn't try to be Mekiouzza, and instead surrendered the authority her mother had claimed back to the tribes. She does not need to be the sole authority of Zarantia, and instead the council that her mother built can maintain that role, elevating all Imazeeb as her mother once said she wished to do. It might not be what Mekiouzza planned, but she did not raise Umalez to blindly follow the lead of others.
+
+§YPortrait By§!:Egil"
+
+Option A: "Umalez Ataghan walked, slowly, back home."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.562 [triggered by hippogriff.563]
+--------------------------------------------------------------------------------
+Title: "The Tobuckian Compromise"
+Description: "The Warzenan and the Zarantian stared at each other, exasperated Hippogriffs on each side glancing about nervously. It was supposed to be quite simple: a certain rivulet without a name served as an obvious place to draw the border. But then the Zarantian surveyor had accused his Warzenan counterpart of diverting the rivulet to get a few more square kilometers of territory.
+
+The Warzenan had immediately called in hippogriff surveyors, but their maps corroborated the Zarantian accusation. Then the Zarantian surveyor had produced his own maps... which had proven wildly inaccurate, and actually showed the rivulet in a position which would give the Warzenans even more territory.
+
+Eventually the surveyors found that the rivulet had dried up and then returned flowing in slightly different locations several times over the last century.
+
+Then something unexpected happened. The two zebras started laughing. "What does it matter anyways?" the Zarantian exclaimed, "All this land is owned by some Tobuckian farmers who'll probably apply for dual citizenship anyways."
+
+The border stone didn't matter. The rivulet would move, the border would move with it, and the ponies living on the land would not particularly care one way or another. Zarantia had Tobuck, Warzena had Miharzehir and the isle of Darnaigh, and the locals could sort out exactly which side of an insignificant rivulet they wanted to live on."
+
+Option A: "All's well that ends well."
+  - triggers: hippogriff.563
+
+[EVENT hippogriff.57 - not found in index]
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.70
+--------------------------------------------------------------------------------
+Title: "The Fate Of The Imazeeb"
+Description: "One of the stranger moments of the North Zebrican War was the "Last Charge of the Imazeeb." A large force of tribal warriors under Zawgha "The Ironbreaker" appeared seemingly out of nowhere, fighting not to free their homeland from Chiropterran oppression, but to avenge it. They fought with incredible brutality and tactical acumen, seemingly heedless of the rules of war but masters in the art of war.
+
+At the same time as these chargers fought by our side, a larger number of the Imazeeb fought with the Chiropterrans, either for pay or out of fear, with their Aguellid, Umalez Ataghan, the closest thing they have to a queen, being a figurehead for the Chiropterrans after her mother's death.
+
+It was only in the last days of the war that the truth of the situation came to light. Zawgha revealed that she had gathered her forces with the Aguellid's secret blessing, and that they never could have reached us had Umalez not distracted her supposed overseers. Zawgha then presented us an offer of peace from Umalez.
+
+After we accepted the curious offer of surrender, we realised just how little authority the Aguellid actually had to make the offer, and how many Imazeeb were fully ready to return to their old semi-nomadic ways and give up the dream of the "Kingdom of Zarantia."
+
+While we are grateful for their aid and their struggle for nationhood is romantic, between the division within Zarantia, the deviousness of this Umalez character, and the shocking brutality Zawgha's troops displayed fighting alongside us, we are unsure what will happen if we put our faith in these Imazeeb."
+
+Option A: "We will help them rebuild better than before."
+  - set_country_flag = HIP_released_ZAR
+
+Option B: "We cannot trust them. Keep this "Aguellid" under close supervision."
+  - set_country_flag = HIP_released_ZAR
+  - clr_country_flag = HIP_has_last_warband
+
+Option C: "The army will handle these territories."
+  - add_political_power = -50
+  - add_war_support = -0.10
+  - clr_country_flag = HIP_has_last_warband
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.71
+--------------------------------------------------------------------------------
+Title: "The Fate Of Warzena"
+Description: "Warzena, which was once a harmonic monarchy on friendly terms with our government, has come under our occupation. Now we must decide what to do with the territory of our former ally.
+
+Many believe that the best course of action would be to restore the previous harmonic government of Warzena. After all, we have no claim to the territory and would be hard-pressed to administer it in the long run. However, there is always the possibility that the country could be destabilized once again. For this reason some officials think we should retain some level of control over Warzena, while others say we need only supervise the restored Warzenan government."
+
+Option A: "Integrate them."
+  - add_political_power = -25
+
+Option B: "Leave them under a supervised state."
+
+Option C: "Puppet them."
+  - add_political_power = -25

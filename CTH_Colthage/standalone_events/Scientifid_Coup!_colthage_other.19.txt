@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: colthage_other.19
+
+TRIGGERED BY:
+  [DECISION] debug_decisions debug_decisions
+           from: CTH_decisions.txt
+  [DECISION] CTH_debug_scientifid_tree CTH_debug_scientifid_tree
+           from: CTH_decisions.txt
+  [DECISION] CTH_internal_factions "Faction Support"
+           from: CTH_decisions.txt
+  [DECISION] CTH_scientifid_coup "Imminent Scientifid Coup!"
+           from: CTH_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: CTH_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.19
+--------------------------------------------------------------------------------
+Title: "Scientifid Coup!"
+Description (variant 1): "Baltazar Zakbar had become a powerful and influential person in Colthage, to the point where his power rivaled the Sufrit. Therefore, [Root.GetLeader] had to be careful and appease him whenever possible. Lately, Baltazar's loyalty had become questionable, so an urgent meeting was arranged where disagreements could be peacefully resolved. After all, the Scientifids preferred more refined methods rather than brute force.
+
+[Root.GetLeader] and Baltazar Zakbar met in a safe and secure conference room in the depths of the Byrza Citadel. As [Root.GetLeader] sat down on a table opposite Zakbar, the old zebra offered a cup of steaming hot Hindian tea. It would be impolite to refuse, so the offer was accepted, but not before a taster was summoned to drink first. As Zakbar drank calmly from his own cup, the taster concluded that the tea was safe to drink and tasted normal, giving the cup to [Root.GetLeader]. And so the Sufrit drank, and the negotiations began.
+
+On the following day, both [Root.GetLeader] and the drink taster were bedridden and extremely sick. With the Sufrit unable to fulfill their duties, Baltazar Zakbar announced that he would take control of the government, claiming it was temporary. But when some officials or senators protested this, they were swiftly arrested by pro-Scientifid soldiers for conspiring treason. Meanwhile Zakbar met with the ill Sufrit who was in terrible pain. He brought with him a teapot and two cups. Into one, he poured normal tea, then flicked a switch, and poured an entirely different mixture into another. The Sufrit's eyes widened as it became clear how the poisoning had been done.
+"In this cup is the antidote to your poison. I offer it to you, but with a price. You must sign this document where you officially resign due to health issues." Baltazar offered a document and a pencil.
+[Root.GetLeader] hesitated, suffered a pang of pain, then hastily signed it while shaking. Baltazar Zakbar smiled gently, then gave the cure. "Thank you. Colthage is now in better hooves.""
+Description (variant 2): "While the Scientific Clique has no formal leadership, Baltazar Zakbar is widely acknowledged as the political figurehead of the faction. He supported the Zarcids from the very beginning, primarily because of Zamilcar's efforts to modernize the country which aligned with the goals of the Scientifids.\n\nHaving studied law and economics extensively and even worked as a teacher at the University of Colthage, Baltazar is an economic mastermind who was credited with laying the foundations for Colthage's economic miracle in the 900s. It was he who balanced the budget, established a gold standard for the zhekel and signed lucrative commercial treaties with Wingbardy and Sicameon. Without his genius, Colthage would've remained as backwards as many other zebra countries. However, his reforms came at the expense of the common folk, who lost much of their land and wealth to mighty magnates.\n\nBaltazar's influence was so great that Zamilcar grew worried. Shortly before the Storm King's invasion, he sent the economist far away to Griffonia to negotiate a loan, wanting to get him out of the picture. This move likely saved Baltazar's life, as he was on another continent when flames of chaos engulfed Colthage.\n\nAfter returning to his home, Baltazar was quick to assert dominance once again. His relations with the Zarcids had soured, especially because he saw Zalathel as nothing more than a selfish, hot-headed youth. The only thing that kept him from trying to take over the country was General Batrun Zaryes, who deeply distrusted Colthaginian intellectuals. It was clear to him that more preparations needed to be made before the Scientifids could assert dominance and guarantee order and progress in Colthage."
+Description (variant 3): "If there was one zebra who could've challenged Zamilcar Zarca head-on, it was Batrun Zaryes. He was a military stallion who rose through the ranks during Zamilcar's reign, thanks to the Sufrit's patronage. Eventually Zamilcar gave him a position in the government, and Batrun quickly proved to be a capable administrator as well.\n\nHe used the opportunity to build up his power base, forging alliances with other generals, earning the popularity of the commoners and building his personal army. His power grew quickly, much to the dismay of the Scientifids. They were concerned and advised Zamilcar to turn on Batrun. The old Sufrit saw the general's growing influence as a threat to his regime and agreed to do so: He disbanded Batrun's private army and arrested many of his supporters.\n\nSome years later, Zamilcar perished during the Storm King's invasion. Batrun re-established his army to fight off the invaders and reluctantly worked together with Zamilcar's eldest son, Zalathel Zarca. Thus he was able to take advantage of the chaos and rebuild his diminished power base. After the restoration of peace and order, Batrun stood as the second most powerful zebra in Colthage.\n\nBatrun is a counterweight to the Scientifids, and is very popular both among soldiers and citizens. Over the years, he earned the personal loyalty of many generals and admirals and in practice is the true head of the military. He opposed the state-directed economic policies of Zamilcar and is a proponent of free economy and business interests. It is clear that he has aspirations to "save" Colthage, so anyone who opposes him must tread carefully. They must remember that in the end, true political power grows out of the barrel of a gun."
+
+Option A: "A new future dawns."
+  - add_political_power = -100
+  - add_stability = -0.15
+  - add_ideas = CTH_political_instability
+  - add_ideas = CTH_no_co_sufrit
+  - set_country_flag = CTH_colthage_scientifids
+  - set_country_flag = CTH_no_co_sufrit_flag
+  - clr_country_flag = CTH_colthage_zarcaid
+  - clr_country_flag = CTH_colthage_constitutionalist
+  - clr_country_flag = CTH_colthage_militarists
+  - clr_country_flag = CTH_colthage_harmonite
+  - clr_country_flag = CTH_baltazar_zakbar_flag
+  - clr_country_flag = CTH_zaron_zorrel_flag
+  - clr_country_flag = CTH_batrun_zaryes_flag
+  - clr_country_flag = CTH_cosufrit_zaphod_flag
+  - clr_country_flag = CTH_cosufrit_zarvad_flag
+  - Grants Idea: "No Co-Sufrit"
+    Description: "The Colthaginian Constitution demands that the First Sufrit, elected by the people, chooses a Co-Sufrit. Since ancient times, this dual executive has stabilised the government and not adhering to this tradition is frowned upon."
+  - Grants Idea: "Political Instability"
+    Description: "The Colthaginian Republic has been plagued by political instability since its establishment. A civil war was fought between Centralists and Federalists and Zamilcar Zarca practically abolished the constitution, making Colthage into an oligarchic dictatorship. Yet successful economic reforms managed to calm the populace and the situation finally seemed stable.\n\nThen the Storm King arrived.\n\nNow Zamilcar is dead and [Root.GetLeader]'s hold over the country is tenuous at best. Something must be done about the dissenting voices within the elite of Colthage so order can be restored."

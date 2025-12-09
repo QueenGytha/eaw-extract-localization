@@ -1,0 +1,127 @@
+================================================================================
+FOCUS: ELF_postwar_7e
+================================================================================
+Name: "The Manehattan Trials"
+Description: "While the trials against various collaborators has been an ongoing process, there are still several high profile cases left to deal with. These more notable collaborators have provoked immense ire, and with the situation stable enough in the nation, the trials can begin."
+
+Prerequisites: ELF_postwar_6
+Cost: 4 days
+
+Effects:
+  - triggers: MAN_ELF_new.214
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.214
+--------------------------------------------------------------------------------
+Title: "Manehattan: Infamy on Trial"
+Description: "The courtroom, nay, the Grand Hall in Canterlot was packed to the brim with spectators. Ponies from all over Equestria had journey to see those who had turned their tail and eagerly collaborated with the Changelings. The accused stood to one side of the courtroom, guarded by armed soldiers and flanked by their defense attorneys. On the opposite side of the courtroom sat Dotted Line and his team of prosecutors. All sharply observing the defendants. A door opened in the far end of the court
+"All rise! Oyez, oyez, oyez. Calling all ponies having business before the Special Court for the Prosecution of Collaborators." A pegasus cried out as he entered in full armor. He was soon followed by eleven ponies, all of different races, all of different colors. They sat down, looking at the spectacle before them. Fifty ponies, all accused of collaborating with the changelings in some way.
+A pegasus standing in front of the defendants spoke "Good morning, your Honour. Neon Winds for the defense."
+"And the Right Honourable Dotted Line, Speaker of the House for the Crown" Dotted Line replied.
+The Chief Justice, a blue unicorn spoke "Dotted Line, I say, that this is quite an unusual request for the prosecution to make. You are asking to suspend the War Penal Code in favor of Pre-War Equestrian Law. Did this happen in agreement with the defence?"
+"It has, your honour. Should your Lordship permit, we will like to continue the trial with pre-war code as the sole code of laws" Neon said, eyes hopeful.
+The Chief Justice leaned over towards his colleagues, muttering in hushed voices, tension rising in the courtroom. At last, after a small while, the Chief Justice spoke up again."We, the Special Court for the Prosecution of Collaborators hereby find...""
+
+Option A: "That we must, through all this, preserve our principles. The trial will be under pre-war law."
+  - add_political_power = 50
+  - set_country_flag = ELF_manehattan_trials_fair
+  - triggers: MAN_ELF_new.215
+  - triggers: MAN_ELF_new.216
+  - triggers: MAN_ELF_new.219
+
+Option B: "That the crimes on trial are past anything ever seen. The trial will be under wartime law."
+  - add_political_power = -150
+  - set_country_flag = ELF_manehattan_trials_not_fair
+  - triggers: MAN_ELF_new.215
+  - triggers: MAN_ELF_new.216
+  - triggers: MAN_ELF_new.219
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.215 [triggered by MAN_ELF_new.214]
+--------------------------------------------------------------------------------
+Title: "Suri Polomare trial"
+Description (variant 1): "There were many collaborators that had their turn in the dock. Dotted Line himself and Neon Winds presumably too could count the hours of sleep they had in the past two days. And it was not a two-digit number. And yet, most of that sleep had been before today. Dotted Line looked towards the opposing Counsel. In the chair this time sat an unassuming mare. And yet, she probably had the heaviest charges save one. The Chief Justice spoke up as the two lawyers had begun to daydream. \"Dotted Line. Is the prosecution ready to put forth their closing arguments?\"
+He rose to the occasion, speaking immediately\"Your honours, you have seen the crimes of the defendant laid bare, her eager collaboration with the Changelings laid bare. She without regard for the life and limb of her fellow ponies, sold uniforms for changelings with actual malice. I would therefore like to push for the full force of the law and the seizure of all assets.\"
+As Dotted Line sat down again, Neon rose from her seat. \"We have seen that the prosecution has gone on and on. That's true. But wasn't she already found innocent in another related case? Was Suri Polomare not already found innocent of selling these uniforms in a related case? Is this not a breach of the Double Jeopardy Clause? No, to find my client guilty would be to violate the bedrock of our legal system. It is therefore necessary for my client to be exonerated of all charges\"
+Silence fell over the courtroom as the judges went into the back to deliberate. Then lunch passed by in a blur. Then they returned, one and all to the courtroom. The judges returned, noticeably in a better mood, Dotted Line noticed. \"We, the Special Court for the Prosecution of Collaborators hereby find that Suri Polomare is guilty of collaboration, but with certain extenuating circumstances. As of the circumstances, we hereby sentence Suri Polomare to ten years confinement, as well as the seizure of all assets."
+Description (variant 2): "Suri Polomare's eyes sank as the judges returned from deliberation, all of them clearly weighted down by the oral arguments heard over the past many days. Under Cover and other people had come and went, taking the stand to explain their stories. Night was falling on the city Dotted Line's face was one burdened by responsibility as the Chief Justice spoke up.
+"Suri Polomare, this court has seen many, many collaborators over the last few days. But this case is special, due to its closeness to the Element of Generosity and the cultural community of Equestria. However, the uniform issue has made holes in the prosecution's arguments. But there is still irrefutable evidence of your active involvement with the changelings."
+Dotted Line perked up at the mention of this, hoping for the guilty verdict
+"On the first charge, of actively giving aid and quarter to the changelings, we, the court, find the defendant guilty. On the second charge, of active collaboration beyond bare survival, we find the defendant guilty."
+The court read out the verdict, guilty crimes being hoofed down for the world to see. Dotted Line leaned over to his second chair "Damn good thing Under Cover swung by," he whispered
+"Lastly, on the seventh charge, of sixty counts of exploitation of ponies, we find the defendant guilty. It is clear that you, as a person eagerly and selfishly betrayed Equestria and your fellow ponies for money and status. As such, we, the Special Court for Prosecution of Collaborators hereby sentence the defendant to life imprisonment and confinement in the Manehattan Penitentiary.""
+
+Option A: "Another one judged."
+  - add_political_power = 50
+
+Option B: "Back to whence it started."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.216 [triggered by MAN_ELF_new.215]
+--------------------------------------------------------------------------------
+Title: "The Trial of Wind Rider"
+Description (variant 1): "The trials had dragged on. Hundreds of collaborators went in and out, each given their sentences as the judges gave out verdicts. And yet, some of the biggest fish remained. Not for long however...
+Neon Winds stood up as the last trial of the day commenced. "The defence calls Commander Wind Rider to the stand" she said as Wind Rider rose to the occasion, lazily trotting into the witness stand. "Commander. Did you willingly engage in collaboration with the changelings, other than to save your own life and the lives of the ones you hold most dear?"
+"No." Wind Rider said, to the gasps of the audience. "I collaborated. Willingly."
+Neon turned to the judges as she recoiled in horror at the statement. "Your honours, I request that my client be removed, and his testimony stricken from the record as he is clearly not at the full use of his conscience"
+Wind Rider smiled, "No. Let them hear about how I took part in spreading the values of a true Pegasus. One which does not bend, but rule. "
+"Go on" One of the judges, a unicorn said, eyes narrowing.
+Wind Rider stood up from the stand, loudly exclaiming "I took the chance when I got it. I pretended to have been cowed when the Changelings invaded, then took charge when they asked me." Neon and Dotted Line each reacted in their own ways. Neon Winds' ears wilted in horror, and Dotted Line only leaned over to his team, whispering something in their ears.
+Finally, after several minutes of Wind Rider ranting about his great exploits and supremacy, he came to an end. Neon, shocked, sat back in her chair. The judges had all gone blank-eyed. Wind Rider trotted back to his solicitor.
+Dotted Line rose again, clearing his mouth. "Your honour, it is clear that this person cannot stand trial under ordinary circumstances. I would request that the defendant be relegated to a mental institution for his own good.""
+Description (variant 2): "Dotted Line let his eyes glide over the next file for the next defendant. Suri first, and then it went with some greedy nobles and a few other small fish. And then there was the last name.
+CMDR Wind Rider (ret.)
+The big one. The one known as \"The Traitor\" to the Guard. And now, he was sitting there, same smug smile as always, sure he was gonna be found innocent.
+\"Oyez, oyez, oyez. Calling the case R v Wind Rider,\" The marshal announced.
+\"Let us dispense with the pleasantries. We all know what the charges are,\" Neon Winds said as she shot Wind Rider an angry glare for his showboating.
+\"That may be, but there's nothing normal about the charges against your client. War crimes, war profiteering, treason. Was it not for the fact that we don't practice the death penalty, he would have gotten it. The prosecution has the call\" The Chief Justice said
+\"Thank you, your Honour. Over the past few days, we have seen victims of the defendant's crime take the stand and testify as to what heinous actions he took during the occupation. He ordered the summary execution of resistance members, the use of caltrops against all rules of war not to mention the willingness he exhibited in collaborating. We, the prosecution would like to push for nothing less than indefinite confinement to the Manehattan Penitentiary,\" Dotted Line exclaimed, volume rising as he went on.
+Neon stood up, holding a piece of paper in her wing\"I will remind the court that opposing counsel has in many of these arguments done nothing but postulate. The defence is not impressed by the quality of evidence. In fact, I suspect that they are at the end of their ropes\"
+Dotted Line jumped to his hooves\"And yet, Wind Rider has gone on, stopping short of admitting it all. There is something rotten in the State of Equestria, and the rots is barely ten hooves from me.\"
+Time passed. The judges deliberated. Then the verdict came. \"We the Court for the Prosecution of Collaborators hereby find the defendant guilty. The punishment is to be life confinement at Fort Lightworth
+""
+
+Option A: "Verdict granted."
+  - add_political_power = 50
+
+Option B: "Thus for traitors."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.219 [triggered by MAN_ELF_new.216]
+--------------------------------------------------------------------------------
+Title: "Another Day in Court"
+Description: ""Oyez, oyez, oyez! Calling the case RE: Whinnyapolis," the marshal said as the judges entered the chamber, Dotted Line and Neon Winds at the ready.
+"This had better be so important that you filed a whole new case about it and dragged us in here at the break of dawn," the Chief Justice said, her mane frazzled and eyes baggy from the lack of sleep.
+Dotted Line rose, holding a piece of paper: "Your Honour, it has come to our attention that, in addition to the normal punishments imposed, there is grounds for stripping several convicted ponies of privileges and titles." He held the paper close to his eyes, reading from it: "Namely, any noble who has taken the oath: 'I do solemnly swear that I will well and truly serve the Princesses of Equestria, and bear true allegiance to them.' Their collaboration is a clear violation of this oath, and they should thusly be stripped of their titles."
+Neon rose to her hooves immediately, counterargument at the ready: "The nobles secretly aided the resistance and took part in it, while appeasing the invader to stay alive. They did what they had to do for survival, all in true service of the Princesses."
+"And yet, we have evidence that several peers have collaborated for the sake of personal gain, and did nothing to help the resistance, thus betraying the Princesses. Your Honour, the Peerage is not a right. It is a privilege, and these ponies have violated its terms and conditions. I would therefore move for all those convicted to be stricken from the Peerage Roll, along with their descendants."
+"Does the defence have something to say?"
+Neon grabbed a piece of paper with her wing: We do, your Honour. The rules regarding the Peerage Roll strictly establish that it is for life. As such, it would be unlawful to do as Dotted Line suggests."
+Dotted Line jumped to his hooves again: "And yet, the Code of Laws of Equestria shall always supersede any organizational rules or bylaws."
+The argument went on for some more hours, until the judges retired for a vote."
+
+Option A: ""We, the Court, find that...""
+  - triggers: MAN_ELF_new.2190
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.2190 [triggered by MAN_ELF_new.219]
+--------------------------------------------------------------------------------
+Title: "A Visit to the Herald"
+Description: ""So, Dotted Line. You got your wish for the titles to be stripped. The College of Arms hopes you have a good plan for what you intend to happen next," the Chancellor said, a cream pegasus mare who had clearly been bothered by all the extra work.
+Dotted Line avoided meeting her gaze "That's the problem, isn't it? There is no procedure for what to do with them."
+The Chancellor pulled out a pencil and paper and began writing while she spoke "You could do what they do in Griffonia. Strip them and give them to those that stayed true to their oath. For those that think in titles, it would be a powerful signal."
+"I'm not quite sure about that," Dotted Line muttered as he looked down at the paper. "What's the second option you've written down?"
+The Chancellor wrote a few more words in boxes on the paper. "You know how the collaborators used their titles as a method of intimidation and how they used it to gain inroads with the changelings back under the occupation? We can have them declared tainted and a tool of crime, and have them dissolved, with any heirs declared 'naturally dead'."
+"'Naturally dead'?" Dotted Line asked.
+The Chancellor chuckled."Ineligible to inherit the titles. There is a third option too, but knowing Her Majesty, she wouldn't be pleased if she found out."
+Dotted Line spotted the words on the paper: "Transfer?"
+"Yes." The Chancellor flatly answered "Use the Royal Prerogatives to transfer the titles out of the hooves of the collaborators and back into the Crown. It will be a bit controversial, but could probably be easily done. But we still need your decision before we get to work.""
+
+Option A: "Have them awarded to loyalists."
+
+Option B: "Have them abolished as archaisms."
+
+Option C: "Have them transferred to Princess Twilight."
+  - set_country_flag = ELF_twilight_gets_her_titles_country_flag

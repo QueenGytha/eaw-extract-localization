@@ -1,0 +1,58 @@
+================================================================================
+EVENT CHAIN: tobuck_arms_sale.1
+
+TRIGGERED BY:
+  [DECISION] TBK_arms_sales "Tobuck Arms Market"
+           from: TBK_decisions.txt
+  [DECISION] TBK_buy_infantry_equipment "Buy §Y200§! Infantry Equipment"
+           from: TBK_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: TBK_decisions.txt
+  [DECISION] TBK "Tobuck"
+           from: TBK_decisions.txt
+
+Events in chain: tobuck_arms_sale.1, tobuck_arms_sale.2, tobuck_arms_sale.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_arms_sale.1
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Offers To Purchase Firearms"
+Description: "Just this morning a delegation of merchants and diplomats from [From.GetNameDef] arrived and actively sought out counsel with our administration. Though initially they were concerned about the quality and quantity of the goods we have provided, their fears were soon put to rest as we allowed the envoy to peruse our stores of weaponry. Once satisfied by their trip through our many warehouses, they revealed their intentions to purchase large quantities of firearms.
+
+Needless to say that it is important that we consider our course of action in supporting [From.GetNameDef] in their endeavours. Though financial gain is a priority, the administration would do well to remain wary of those that may seek to turn our own wares against us in the future. What shall be the response to these customers?"
+
+Option A: "We're always happy to do business!"
+  - triggers: tobuck_arms_sale.2
+
+Option B: "Perhaps another time?"
+  - triggers: tobuck_arms_sale.3
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_arms_sale.2 [triggered by tobuck_arms_sale.1]
+--------------------------------------------------------------------------------
+Title: "Tobuck Accepts"
+Description: "Our envoys have returned with fantastic news and empty pockets! Having had our generous offer accepted by the Tobuckian administration, we can expect an influx of firearms any day now. They negotiated hard for a more desirable deal, but in the end our tenacious diplomats and merchants signed off on an agreement that was most beneficial for us."
+
+Option A: "Great!"
+  - clr_country_flag = TBK_infantry_equipment_deal_negotiations
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_arms_sale.3 [triggered by tobuck_arms_sale.1]
+--------------------------------------------------------------------------------
+Title: "Tobuck Refuses"
+Description: "Unfortunately our envoys have returned with nothing, having had their offer declined by the Tobuckian administration. Given that the Tobuckian stocks of equipment appeared to be full enough to sell, we must assume that a sale was simply not in their interest. We have hope that - though they have displayed such a lack of interest - they will be more willing to sell to us in the future; after all, good weapons on the cheap are hard to come by."
+
+Option A: "Blast!"
+  - add_political_power = 25
+  - clr_country_flag = TBK_infantry_equipment_deal_negotiations

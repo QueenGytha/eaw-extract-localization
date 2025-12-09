@@ -1,0 +1,35 @@
+================================================================================
+EVENT CHAIN: sicameon.50
+
+TRIGGERED BY:
+  [DECISION] SIC_TRD_trade_decisions_category "The Skyfall Technology Market"
+           from: SIC_decisions.txt
+  [DECISION] SIC_TRD_price_of_entry "The Price of Entry"
+           from: SIC_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: SIC_decisions.txt
+
+Events in chain: sicameon.50, sicameon.62
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.50
+--------------------------------------------------------------------------------
+Title: "The First Purchase"
+Description: "We have just made our first purchase through our new contacts in Skyfall. The shipment of machine tools, imported from both Equestria and Skyfall itself is currently on the way to the harbors of Midoria where they will be studied and then copied, provided they can get enough funding to carry this out. However, this shipment has cost us quite a sum and it is unlikely that we will be able to carry out any further purchases for the time being."
+
+Option A: "To a brighter future!"
+  - set_country_flag = SIC_TRD_made_purchase
+  - add_timed_idea
+  - Grants Idea: "Our First Purchase from Skyfall"
+    Description: ""
+  - triggers: sicameon.62
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.62 [triggered by sicameon.50]
+--------------------------------------------------------------------------------
+Title: "The coffers are replenished"
+Description: "The budget for our trade delegation in Skyfall has been replenished, and we should be able to once more make a purchase in Skyfall's market of technology."
+
+Option A: "Excellent news."
+  - clr_country_flag = SIC_TRD_made_purchase

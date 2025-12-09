@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: KTZ_war_plan_equus
+================================================================================
+Name: "War Plan Equus"
+Description: "The continent of Equus is not only one of the greater landmasses of this world, but also one of its best. Great amounts of untapped potential awaits us there. Thus, we must prepare to unleash our armies against the creatures there so we can defeat them and utilize their populations as well as exploit the very resources we seek."
+
+Prerequisites: KTZ_the_kattown_pyramid
+Cost: 3 days
+
+Effects:
+  - triggers: katzen_AF.649
+  - triggers: katzen_AF.8200
+  - triggers: katzen_AF.5000
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.649
+--------------------------------------------------------------------------------
+Title: "Global Embargo Declared against Kattail!"
+Description: "In light of our encroachment upon the territorial sovereignty of an entire continent, and Kattail's now-evident intent to take over the entire world, the international community has unilaterally decreed the establishment of a total trade embargo upon [KTZ.GetNameDef].
+
+Effective immediately, we will be completely isolated for international trade, with the clear intent of starving out our war machine before we can conquer any more states.
+
+This also unfortunately means we won't be able to import food should our nutritional balance be negative. This will drastically increase the negative consequences of a food deficit on our nation."
+
+Option A: "We don't need them!"
+  - add_ideas = closed_economy
+  - set_country_flag = KTZ_world_embargo
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8201
+--------------------------------------------------------------------------------
+Title: [katzen_AF.8201.t - not found]
+Description (variant 1): "The perfidious Kaiser Kattail has set his sights upon our continent and unleashed a crusade of unseen proportions against our very way of life! Consequently, many of the continents' foremost leaders are suggesting the creation of a united front against this existential threat.
+
+While this would involve ceasing any wars we are currently undertaking on the continent, this may very well be our only chance at stopping Kattail before he crushes millions of our kind under his boot."
+Description (variant 2): "The perfidious Kaiser Kattail has set his sights upon our continent and unleashed a crusade of unseen proportions against our very way of life! Consequently, many of the continents' foremost leaders are suggesting that we join forces with the other nations currently under assault by the Kaiser.
+
+While this would involve ceasing any wars we are currently undertaking on the continent, this may very well be our only chance at stopping Kattail before he crushes millions of our kind under his boot."
+
+Option A: "Let us join!"
+  - set_country_flag = KTZ_wants_to_join_equus_coalition
+
+Option B: "We have no need of this."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8203 [triggered by katzen_AF.8201]
+--------------------------------------------------------------------------------
+Title: [katzen_AF.8203.t - not found]
+Description: "Thanks to our status as a colony of a power on another continent, Kattail has left us alone.
+
+We could, however, break ties with our overlords and join the fight alongside our continental brethren. Should we do it?"
+
+Option A: "Let us join."
+  - set_country_flag = KTZ_wants_to_join_equus_coalition
+
+Option B: "Let's stay out of this."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8202 [triggered by katzen_AF.8203]
+--------------------------------------------------------------------------------
+Title: "The Battle for Equus"
+Description: "In response to the beginning of War Plan Equus, the continent's nations have put aside their struggles and subsequently united behind the leading continental superpower of Equestria.
+
+We must prepare for a battle of epic proportions if we are to wrestle control of the continent away from the Equestrians and their advanced technology."
+
+Option A: "This will not save them!"
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.5000
+--------------------------------------------------------------------------------
+Title: "The Unification Crusade"
+Description: "For better or worse, we are now at war with the entire world in what Kattail has declared to be the Unification Crusade. The only outcomes are now total victory or utter annihilation."
+
+Option A: "For Kaiser Kattail!"
+  - add_ideas = KTZ_grand_crusade_idea
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Unification Crusade"

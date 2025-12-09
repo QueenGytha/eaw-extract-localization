@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: YAL_cooperation_offer
+================================================================================
+Name: "Into the Fold"
+Description: "Archon Eros VII has been appointed regent of his Imperial Majesty Grover VI, with Archon Proteus III part of his ruling council. Our citizens clamour to re-join the Empire and enjoy the benefits of the Archons' guidance. Who are we to deny the people their birthright of Imperial citizenship?"
+
+Prerequisites: (YAL_crackdown_on_dissenters OR YAL_offer_compromise)
+Cost: 5 days
+
+Effects:
+  - triggers: yale.23
+
+--------------------------------------------------------------------------------
+EVENT: yale.23
+--------------------------------------------------------------------------------
+Title: "The Status of Yale"
+Description: "For a while now, Yale has been afforded great autonomy within the Griffonian Empire, as a mere vassal of the archons. Now that the Empire is rising again, however, we must consider what to do with the citizens of Yale. Prelate Michael has ensured us that the griffons would not object to total integration of their domain into the Empire itself, but he has stressed that letting Yale mind its own business could be a better way to profit from his prelature."
+
+Option A: "Welcome them to the Empire!"
+  - annex_country
+
+Option B: "Welcome them to the Empire! (Yale integrates you!)"
+  - annex_country
+
+Option C: "The current arrangement suits us best."
+  - triggers: yale.24
+
+--------------------------------------------------------------------------------
+EVENT: yale.24 [triggered by yale.23]
+--------------------------------------------------------------------------------
+Title: "The Empire Maintains our Autonomy"
+Description: "Our offer to give up our privileges and become a normal province of the Griffonian Empire has been refused by the archons. In a letter signed by the three, they explain to Michael that he and the griffons of Yale will serve the gods best as their own autonomous prelature within the empire. They cite the scientific and military fervour of the Yalish in particular as reasons for their decision.
+So it has been decided, and so it shall be. We will be the Emperor's Sword and Shield, the Arcturius to the Imperial Boreas. And we will march to the ends of the world, if it was is required of us."
+
+Option A: "We will stand in the grace of the divine."

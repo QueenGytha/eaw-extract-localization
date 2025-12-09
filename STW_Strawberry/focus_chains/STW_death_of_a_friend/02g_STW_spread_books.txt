@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: STW_spread_books
+================================================================================
+Name: "From the Griffenheim Presses"
+Description: "We can not hope to tackle illiteracy without books and other written material. Thankfully, the largest printing presses in Griffonia are located within Griffenheim. With their help, thousands of volumes will begin to flood our schools, libraries, and bookstores, offering our population access to books that would've been unheard of mere years ago."
+
+Prerequisites: STW_reward_loyalty
+Cost: 5 days
+
+Effects:
+  - add_political_power = 25
+  - triggers: strawberry.6
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.6
+--------------------------------------------------------------------------------
+Title: "An Unexpected Challenge"
+Description: "An unexpected issue has arisen in the countryside, where some of the farmers have been protesting the new literacy programs. A peasant elder from the region has used his legal right to address the court as a representative of the local village councils.\n\n"It is all well and good for you to read and write good sirs and ladies, but we are but simple griffs who tend the fields and the orchards. They need every claw we can muster, and wasting the days indoors to learn things we've managed without for centuries won't help us, it will weaken us. Please noble sirs and ladies, I pray that you will understand the concerns of our villages."\n\nAcknowledging the elder's words, the council must now deliberate on what to do. Aborting the programs are out of the question, but the peasants' complaint needs to be addressed somehow."
+
+Option A: "They will read or they will taste the lash."
+  - triggers: strawberry.5
+
+Option B: "Make sure to have the religious libraries well-stocked."
+  - add_political_power = -25
+  - triggers: strawberry.5
+
+Option C: "If they refuse to do their part, they will not eat."
+  - triggers: strawberry.5
+
+Option D: "Help them with agricultural machines to speed things along."
+  - add_political_power = -25
+  - triggers: strawberry.5
+
+Option E: "We understand their concern, send them books to read at home at least."
+  - triggers: strawberry.5
+
+Option F: "Those who perform well should be sponsored for further studies."
+  - add_political_power = -25
+  - triggers: strawberry.5
+
+Option G: "Hold speeches in each town on how important reading is!"
+  - triggers: strawberry.5
+
+Option H: "Provide each home with tales of our noble house!"
+  - add_political_power = -25
+  - triggers: strawberry.5
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.5 [triggered by strawberry.6]
+--------------------------------------------------------------------------------
+Title: "The Spread of Literacy"
+Description (variant 1): "Employing a firm claw with the populace was the right way to go. The level of literacy is increasing steadily, and our people are becoming well-taught in matters of faith. While some complain about "being needed at the farm" or similar excuses, this is the way forward for the duchy."
+Description (variant 2): "While our strict rationing program has made sure that griffons go to school diligently, hungry griffs, as it turns out, makes for poor students. By our estimates, the tradeoff is worth it, but it is hampering progress somewhat."
+Description (variant 3): "It has taken some investments, but the shortage of labour in the field has been more than compensated for with the sponsoring of agricultural machines for the peasantry. While there may be some time before we see a noticeable increase in production, the increase in literacy is progressing steadily."
+Description (variant 4): "The Duchess has taken to the road to visit schools around the duchy. While her excursions are by nature brief, she has shown an enthusiasm for meeting the local children whether they are commoners or not. She listens patiently as they read, helps those who stumble and gives praise readily, with the children being left starry eyed and awed by the visits."
+Description (variant 5): "We have seen that the people want to read but that the realities of their situation sometimes can get in the way. Yet, thanks to our efforts to provide learning opportunities at home and to make the most of our people's talents have helped a lot. In due time, this will only strengthen our people."
+
+Option A: "Good news indeed!"
+  - add_political_power = 25

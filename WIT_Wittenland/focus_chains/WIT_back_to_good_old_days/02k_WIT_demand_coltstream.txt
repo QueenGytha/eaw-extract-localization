@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: WIT_demand_coltstream
+================================================================================
+Name: "Demand Coltstream"
+Description: ""History tomes would tell of the splendour Coltstream once had under our benevolent rule, the many occasions held in its streets, plentiful trade flowing through its clear rivers. All that was lost when the despicable Rijekans took it away from us, dooming Wittenland to centuries of stagnation. Such an offence cannot stand anymore.""
+
+Prerequisites: WIT_remind_ponaidhean
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.21
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.21
+--------------------------------------------------------------------------------
+Title: "Wittenland Demands Coltstream"
+Description: "Soon after his ascension, King Wulfric promised to his ponies to restore their Kingdom to its former glory. Abroad, many suspected this would mean revived irredentism, and those fears are slowly but surely being confirmed as true. Today, the King sent [Root.GetLeader] an ultimatum, demanding the state of Wild-Vodina, or Wildwisa as the Wittenlanders call it, to be ceded back to them at once. Our garrison must vacate the territory immediately, or otherwise Wittenland will secede from the River Coalition and consider using military force to reclaim the area.
+
+This is certainly a shocking demand from a nation that we once considered our close ally. Even if we accept their brutish threat, how can we trust them afterwards? Then again, we don't want to provide them an easy casus belli by refusing to give them land that they have claimed.
+
+There is a time limit on the ultimatum, but it is not very generous. [Root.GetLeader] must make a decision soon."
+
+Option A: "We didn't want it anyways."
+  - triggers: wittenland.22
+
+Option B: "We will not give in to threats of violence!"
+  - triggers: wittenland.23
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.22 [triggered by wittenland.21]
+--------------------------------------------------------------------------------
+Title: "Coltstream Returned To Us"
+Description: "The ultimatum we sent to [From.GetName] was accepted, and the [From.GetAdjective] garrison is vacating the area of Wildwisa as well as the local capital of Coltstream. This was unexpected, but a pleasant surprise nonetheless, saving us a great amount of effort and ponypower. With this strategically vital location now in our hooves, King Wulfric has ordered our army to fortify the area as he prepares to formally sever diplomatic ties with the River Coalition. We have now gotten everything we wanted from them, so there is no reason to pretend to be friends any longer."
+
+Option A: "The High Kingdom shall be restored."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.23 [triggered by wittenland.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Ultimatum"
+Description: "The generous terms we offered to [From.GetLeader] were rejected. Our rightful patrimony remains in the hooves of the greedy enemy, and the populace is outraged by this news. King Wulfric has calmed them by promising action will be taken to reclaim our lands and that he will not tolerate our former allies treating us like this. All diplomatic ties with the River Coalition will now be severed and the army will mobilize. The region will be liberated one way or another, Wulfric promises."
+
+Option A: "They are rubbing salt to our old wound..."
+  - add_political_power = -25
+  - add_war_support = 0.05
+  - set_country_flag = WIT_coltstream_borderwar_unlocked

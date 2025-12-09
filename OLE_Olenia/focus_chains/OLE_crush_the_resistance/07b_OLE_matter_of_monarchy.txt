@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: OLE_matter_of_monarchy
+================================================================================
+Name: "Matter of the Monarchy"
+Description: "Now that King Johan has been placed under house arrest, what shall we do with him and the monarchy altogether?"
+
+Prerequisites: OLE_the_holy_coup
+Cost: 7 days
+
+Effects:
+  - triggers: olenia.800
+
+--------------------------------------------------------------------------------
+EVENT: olenia.800
+--------------------------------------------------------------------------------
+Title: "Fate of King Johan"
+Description: "With our new government, the question of the old monarch has come up. What should we do with the king?"
+
+Option A: "Exile him to the far north!"
+  - add_political_power = 100
+  - remove_ideas = OLE_johan_idea
+
+Option B: "He has failed the gods. Execute him and his lackeys."
+  - add_political_power = 150
+  - remove_ideas = OLE_johan_idea
+
+Option C: "He might still be useful, should he repent."
+  - add_political_power = -75
+  - Grants Idea: "King Johan 'Djävulen'"

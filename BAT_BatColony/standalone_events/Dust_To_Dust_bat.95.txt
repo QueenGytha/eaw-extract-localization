@@ -1,0 +1,45 @@
+================================================================================
+EVENT CHAIN: bat.95
+
+TRIGGERED BY:
+  [DECISION] BAT_chiropterran_hegemony "Chiropterran Hegemony"
+           from: BAT_decisions.txt
+  [DECISION] BAT_ai_partisans_kill_slave BAT_ai_partisans_kill_slave
+           from: BAT_decisions.txt
+
+Events in chain: bat.95, bat.96
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.95
+--------------------------------------------------------------------------------
+Title: "Dust To Dust"
+Description: "Officially, there never was any security operation in New Bales. The newspapers would report it in the following days as a tragic accident. A minor gas leak that had sparked a mighty conflagration and effectively brought down an entire apartment block. Surely a tragedy, yes, but the local police shut the case rather quickly. Governor Carrot Stick would later declare a couple of days of mourning for the unfortunate victims, but that would be it.
+
+Unofficially, however, the security operation in New Bales would go down in the annals of the Nightmare's Hoof as the organization's greatest triumph, nearly rivalling Operation Moonshine in scope, and for good reasons. It had followed months of intelligence and counter-intelligence work, pitting the True Moon Society against the Nightmare's Hoof best field operatives in a veritable game of cat and mouse across the entirety of the Commonwealth.
+
+In the end, despite the Jackal's thoroughness, he simply did not possess the sheer mole of resources that his opponents had. His headquarter was eventually tracked down through a simple mailmare to an apartment complex, and that's where the Nightmare's Hoof struck mercilessly.
+
+The Jackal probably expected a midnight raid, or a sniper from a rooftop. What he failed to consider, however, was the cargo truck loaded with nitro-glycerine."
+
+Option A: "Can we be sure he's dead?"
+  - remove_ideas = BAT_territorial_resistance_3
+  - set_country_flag = BAT_slave_dead
+  - clr_country_flag = BAT_slave_alive
+  - Grants Idea: "Native Resistance - §OMajor§!"
+    Description: "Our forces are engaged in a daily struggle. Bombs by the roadside, snipers and surprise attacks. We're holding the line so far, but this is not enough. We must strike back at once!"
+  - Grants Idea: "Native Resistance - §CReceding§!"
+    Description: "Resistance activities are receding all across the board, their resolve is breaking, and our forces are gaining ground. Let's not waste any time and let's strike them down once and for all!"
+  - triggers: bat.96
+
+--------------------------------------------------------------------------------
+EVENT: bat.96 [triggered by bat.95]
+--------------------------------------------------------------------------------
+Title: "The End Of The Bush War"
+Description: "Resistance activities are in sharp decline across the Commonwealth. With the biggest resistant groups dealt with, it seems the locals have finally come to accept our rule as inevitable, and a few have even started to view us with some sympathy, at least when compared to their previous rulers. Conversions are constantly growing over the last months; even now, there are talks amongst the High Command about down-sizing our detatchments assigned to anti-insurgency operation and let the loyalist militias deal with the mopping up. For all intent and purposes, the Bush War is over and the Commonwealth has endured."
+
+Option A: "To a thousand years more!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - add_war_support = 0.10
+  - clr_country_flag = BAT_resistance_enabled

@@ -1,0 +1,77 @@
+================================================================================
+FOCUS: KTZ_war_plan_zebrica
+================================================================================
+Name: "War Plan Zebrica"
+Description: "Zebrica is home to zebras, horses, kirin, hippogriffs, and more. This, too, is the home of our empire, forging it with the steel of our tanks, the blood of our soldiers, and the ambition of our Emperor. This shall be the foundation of our empire. Uniting all of Zebrica should be within our grasp, and none shall stay our march."
+
+Prerequisites: KTZ_the_kattown_pyramid
+Cost: 3 days
+
+Effects:
+  - triggers: katzen_AF.650
+  - triggers: katzen_AF.649
+  - triggers: katzen_AF.8300
+  - triggers: katzen_AF.5000
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.650
+--------------------------------------------------------------------------------
+Title: "Food Situation Degrades"
+Description: "As much as Kattail would like it to be the case, the logistics of a continent-spanning empire cannot ever be perfect. Our recent and blisteringly rapid expansion across the world is putting severe strain on our food distribution networks. This will negatively impact food safety throughout [KTZ.GetNameDef]."
+
+Option A: "It shall be resolved in due time."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.649
+--------------------------------------------------------------------------------
+Title: "Global Embargo Declared against Kattail!"
+Description: "In light of our encroachment upon the territorial sovereignty of an entire continent, and Kattail's now-evident intent to take over the entire world, the international community has unilaterally decreed the establishment of a total trade embargo upon [KTZ.GetNameDef].\n\nEffective immediately, we will be completely isolated for international trade, with the clear intent of starving out our war machine before we can conquer any more states.\n\nThis also unfortunately means we won't be able to import food should our nutritional balance be negative. This will drastically increase the negative consequences of a food deficit on our nation."
+
+Option A: "We don't need them!"
+  - add_ideas = closed_economy
+  - set_country_flag = KTZ_world_embargo
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8301
+--------------------------------------------------------------------------------
+Title: [katzen_AF.8301.t - not found]
+Description (variant 1): "The perfidious Kaiser Kattail has set his sights upon our continent and unleashed a crusade of unseen proportions against our very way of life! Consequently, many of the continents' foremost leaders are suggesting the creation of a united front against this existential threat.\n\nWhile this would involve ceasing any wars we are currently undertaking on the continent, this may very well be our only chance at stopping Kattail before he crushes millions of our kind under his boot."
+Description (variant 2): "The perfidious Kaiser Kattail has set his sights upon our continent and unleashed a crusade of unseen proportions against our very way of life! Consequently, many of the continents' foremost leaders are suggesting that we join forces with the other nations currently under assault by the Kaiser.\n\nWhile this would involve ceasing any wars we are currently undertaking on the continent, this may very well be our only chance at stopping Kattail before he crushes millions of our kind under his boot."
+
+Option A: "Let us join!"
+  - set_country_flag = KTZ_wants_to_join_zebrica_coalition
+
+Option B: "We have no need of this."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8303 [triggered by katzen_AF.8301]
+--------------------------------------------------------------------------------
+Title: [katzen_AF.8303.t - not found]
+Description: "Thanks to our status as a colony of a power on another continent, Kattail has left us alone.\n\nWe could, however, break ties with our overlords and join the fight alongside our continental brethren. Should we do it?"
+
+Option A: "Let us join."
+  - set_country_flag = KTZ_wants_to_join_zebrica_coalition
+
+Option B: "Let's stay out of this."
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.8302 [triggered by katzen_AF.8303]
+--------------------------------------------------------------------------------
+Title: "The Battle for Zebrica"
+Description: "Although Zebrica lacks a sufficiently powerful nation behind which the rest of the continent can rally, the continent's vast size is sure to bolster partisan operations in the land which we occupy.
+
+We must be ready for protracted partisan warfare if we are to proceed."
+
+Option A: "They can hide all they want!"
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.5000
+--------------------------------------------------------------------------------
+Title: "The Unification Crusade"
+Description: "For better or worse, we are now at war with the entire world in what Kattail has declared to be the Unification Crusade. The only outcomes are now total victory or utter annihilation."
+
+Option A: "For Kaiser Kattail!"
+  - add_ideas = KTZ_grand_crusade_idea
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Unification Crusade"

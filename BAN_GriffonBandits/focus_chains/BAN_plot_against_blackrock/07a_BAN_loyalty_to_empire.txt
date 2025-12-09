@@ -1,0 +1,22 @@
+================================================================================
+FOCUS: BAN_loyalty_to_empire
+================================================================================
+Name: "Bluecrest-Whitecrest Alliance"
+Description: "With our victory, we are forever grateful to [LUS.GetLeader] for coming to our aid. To further cement our eternal friendship, we should sign a formal alliance that shall stand the test of time! Together we will secure the rule of our houses and bring prosperity to our people."
+
+Prerequisites: BAN_back_in_power AND BAN_empire_strikes_back
+Cost: 10 days
+
+Effects:
+  - remove_ideas = BAN_lawless_land
+  - remove_ideas = BAN_economic_wasteland
+  - triggers: bandit.3
+
+--------------------------------------------------------------------------------
+EVENT: bandit.3
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Allies With Us"
+Description: "For months now we have secretly been aiding the rightful Countess of Blackhollow, Cyrille Bluecrest. Members of the Bluecrest dynasty were once loyal servants of the Kings of Griffonstone and have always been friendly with our Prince's house of Whitecrest. We have supplied them weapons and advisors, and in return the Countess has officially proclaimed that she will come to our aid whenever we need it. In return, [LUS.GetLeader] is more than happy to promise the same. Let our houses be united in friendship for centuries to come! Together we will weather any storm."
+
+Option A: "May our friendship stay strong!"
+  - add_political_power = 50

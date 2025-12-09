@@ -1,0 +1,54 @@
+================================================================================
+DECISION: GRW_union_with_blackrock
+================================================================================
+Name: "Union With Blackrock"
+
+Cost: 40 political power
+One-time decision
+
+Triggered Events:
+  - griffonwill.116
+  - griffonwill.117
+  - griffonwill.118
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.116
+--------------------------------------------------------------------------------
+Title: "A Union With Prywhen"
+Description: "Prywhenian delegates have arrived in Murkbeak, armed to the beak with barely scavenged guns to secure their passage, in an attempt to negotiate with [BAN.GetLeader] about a potential unification.\n\nWhile we'd normally laugh them out of the city, unification does present an opportunity for a united front against the reactionaries."
+
+Option A: "Sure, I guess."
+  - triggers: griffonwill.117
+
+Option B: "Go buck yourselves, Revisionist Scum!"
+  - triggers: griffonwill.118
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.117 [triggered by griffonwill.116]
+--------------------------------------------------------------------------------
+Title: "The Mountains Accept"
+Description: "Today, personally, Reeve arrived in [GRW.Capital.GetName] in order to coordinate with Comrade [GRW.GetLeader] the conditions for the unification and further course of the nation."
+
+Option A: "Puppet them."
+
+Option B: "Integrate them."
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.118 [triggered by griffonwill.116]
+--------------------------------------------------------------------------------
+Title: "The Mountains Close"
+Description: "Reeve declined our offer and in a very 'colourful' letter told us to, for lack of a better phrase, 'Get Bent, Revisionist Scum!'"
+
+Option A: "Bugger"
+

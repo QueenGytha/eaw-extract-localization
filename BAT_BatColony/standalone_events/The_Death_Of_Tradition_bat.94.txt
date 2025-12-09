@@ -1,0 +1,43 @@
+================================================================================
+EVENT CHAIN: bat.94
+
+TRIGGERED BY:
+  [DECISION] BAT_chiropterran_hegemony "Chiropterran Hegemony"
+           from: BAT_decisions.txt
+  [DECISION] BAT_ai_partisans_kill_zarantia BAT_ai_partisans_kill_zarantia
+           from: BAT_decisions.txt
+
+Events in chain: bat.94, bat.96
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.94
+--------------------------------------------------------------------------------
+Title: "The Death Of Tradition"
+Description: "The operation was a delicate one. Failure would have meant allowing the Anzarawdie to fade away into the Zarantian desert, spending countless months chasing down the small bands of warriors to little effect; effectively sending priceless intelligence work down the drain for good. Only the elite could be trusted with that task, and as such the Legionary Council sent out their deadliest dagger.
+
+The Imazeeb tribes probably realized something was wrong when they heard the whistle of aircrafts above as they unleashed a deadly payload on their camp in the middle of the night. Such inkling became a frightful certainty as SAS elements popped into existence all around them, seemingly crawling out of the sand itself. The Zarantians were fierce warriors in their own rights, but those under Captain Stirling Silver's guidance had superb training, experimental night vision, and a general lack of self-preservation instinct on their side. Having cut their teeth in a series of bold and risky operations in the last war, they were the kind of colts and fillies that would find charging into a saturation bombardment as an honestly boring proposal.
+
+Tracers and armoured vehicles' headlights illuminated the night for hours. Surrounded by his most fanatical warriors and clansmen, Izem stood his ground and fought to the bitter end, directing the resistance from his command tent in his camp's centre. That is, until a young mare from Bravo Company tossed a couple of white phosphorus grenade in there. His charred remain would only be identified much later."
+
+Option A: "Should have just embraced the new world."
+  - remove_ideas = BAT_territorial_resistance_3
+  - set_country_flag = BAT_zarantia_dead
+  - clr_country_flag = BAT_zarantia_alive
+  - Grants Idea: "Native Resistance - §OMajor§!"
+    Description: "Our forces are engaged in a daily struggle. Bombs by the roadside, snipers and surprise attacks. We're holding the line so far, but this is not enough. We must strike back at once!"
+  - Grants Idea: "Native Resistance - §CReceding§!"
+    Description: "Resistance activities are receding all across the board, their resolve is breaking, and our forces are gaining ground. Let's not waste any time and let's strike them down once and for all!"
+  - triggers: bat.96
+
+--------------------------------------------------------------------------------
+EVENT: bat.96 [triggered by bat.94]
+--------------------------------------------------------------------------------
+Title: "The End Of The Bush War"
+Description: "Resistance activities are in sharp decline across the Commonwealth. With the biggest resistant groups dealt with, it seems the locals have finally come to accept our rule as inevitable, and a few have even started to view us with some sympathy, at least when compared to their previous rulers. Conversions are constantly growing over the last months; even now, there are talks amongst the High Command about down-sizing our detatchments assigned to anti-insurgency operation and let the loyalist militias deal with the mopping up. For all intent and purposes, the Bush War is over and the Commonwealth has endured."
+
+Option A: "To a thousand years more!"
+  - add_political_power = 100
+  - add_stability = 0.10
+  - add_war_support = 0.10
+  - clr_country_flag = BAT_resistance_enabled

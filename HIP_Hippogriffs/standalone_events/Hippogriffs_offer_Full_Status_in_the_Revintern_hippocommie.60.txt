@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: hippocommie.60
+
+TRIGGERED BY:
+  [DECISION] HIP_communist_international_decisions "Praise and Denounce Communist Regimes Worldwide"
+           from: HIP_decisions.txt
+  [DECISION] HIP_comintern_full_status "Offer Membership to the Revintern"
+           from: HIP_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: HIP_decisions.txt
+  [DECISION] FROM FROM
+           from: HIP_decisions.txt
+
+Events in chain: hippocommie.60, hippocommie.61, hippocommie.62
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.60
+--------------------------------------------------------------------------------
+Title: "Hippogriffs offer Full Status in the Revintern"
+Description: "The nation of [HIP.GetName] has formed a "Revolutionary Internationale", or Revintern for short, designed to help organize and synchronize the efforts of comrades around the globe. To our surprise, they have extended full membership. We would pledge not to attack each other, share our research, and promise to come to the other's aid if they are ever endangered."
+
+Option A: "Of course!"
+  - triggers: hippocommie.61
+
+Option B: "A defensive pact? That seems too dangerous."
+  - triggers: hippocommie.62
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.61 [triggered by hippocommie.60]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetName] Agrees to Join the Revintern"
+Description: "To our utter joy, [FROM.GetName] has agreed to full membership in the Revintern! Whatever our fates, they are now inexorably tied together in the spirit of eternal revolution. Glory to the proletariat!"
+
+Option A: "To the workers of the world!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.62 [triggered by hippocommie.60]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetName] Declines to Join the Revintern"
+Description: "Our comrades in [FROM.GetName] have declined our offer. Perhaps they fear we are too radical, or they are simply naturally suspicious. Whatever the case, it seems we will have to face the forces of reaction separately, instead of together."
+
+Option A: "Upsetting; we had believed them true allies..."

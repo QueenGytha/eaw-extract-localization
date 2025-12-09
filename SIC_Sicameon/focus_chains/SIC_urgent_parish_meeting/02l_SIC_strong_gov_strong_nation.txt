@@ -1,0 +1,91 @@
+================================================================================
+FOCUS: SIC_strong_gov_strong_nation
+================================================================================
+Name: "A Strong Government, A Stronger Nation"
+Description: "While the voice of every parish and every griffon within them will still be valued and acted upon as they have always been, the long overdue establishment of a swift, supreme authority within our republic will finally allow us to truly contest the power of our neighbors and harness the true powers of our liberty."
+
+Prerequisites: SIC_integrate_militias AND SIC_federal_supremacy_clause
+Cost: 6 days
+
+Effects:
+  - add_political_power = 125
+  - remove_ideas = SIC_constitutionalized_decentralization
+  - set_country_flag = SIC_political_resolve
+  - add_timed_idea
+  - Grants Idea: "Inexperienced Bureaucracy"
+    Description: ""
+  - triggers: sicameon.11
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.11
+--------------------------------------------------------------------------------
+Title: "Tsunami Strikes Scarlet Island!"
+Description: "Disaster on Scarlet island today! As huge amounts of the island's coast has been completely devistated by a massive tsunami coming from the south. Our nation is reeling as the government scrambles for emergency funds to bring recovery to the people. And while this is all happening, and interesting offer has come to us. Both the communists and the... controversial Don Espadarte have offered funds to assist in the repairs. While this would lift a huge economic burden off of the naiton, it would also give them serious credibility that we would rather them not have."
+
+Option A: "We do not need their aid..."
+  - add_manpower = -20000
+  - add_manpower = -10000
+  - add_manpower = -10000
+  - add_manpower = -5000
+  - triggers: sicameon.12
+
+Option B: "Help is always appreciated!"
+  - add_manpower = -20000
+  - add_manpower = -10000
+  - add_manpower = -10000
+  - add_manpower = -5000
+  - add_timed_idea
+  - Grants Idea: "Disaster Relief"
+    Description: ""
+  - triggers: sicameon.12
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.12 [triggered by sicameon.11]
+--------------------------------------------------------------------------------
+Title: "Election Campaigning Begins"
+Description: "With the writs for the election having dropped, tribunes, parrators and candidates looking to topple the former alike have rushed to their home parish to campaign. As always, one of the highlights of the campaign is a big team debate in Queruscos, this time between the Moderates and Radicals in the PIS, spearheaded by their respective leaders, Alexis de Sicameon and Remige Plumar, for the Moderates and Radicals, respectively. \n\nThe debate itself has shown itself to be a momentous one, with accusations of flip-flopping abound and various props being carried in (but never thrown around) to make their point. Remige Plumar in particular brought in a giant billboard to underline his points. In any case, with the moderates countering with skillful arguments, most spectators agreed that there still was one definitive victor when the debate ended and everygriff went home, which was that..."
+
+Option A: "The moderates presented better arguments."
+  - triggers: sicameon.13
+
+Option B: "The radicals convinced the populace with their fervour!"
+  - triggers: sicameon.13
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.13 [triggered by sicameon.12]
+--------------------------------------------------------------------------------
+Title: "The Unexpected Candidate"
+Description: "Despite the actual election being most pro-forma with the Primary elections between the Moderates and Radicals being the more exciting part of the elections. However, it seems as though the elections this year will be stranger than first thought. The Free Corsairs, led by Don Espadarte have today declared their intention to stand in several parishes all over the Federation. However, he is widely considered to be one of the most extreme candidates, and is unlikely to attract support from much of the population. He is, contrary to all logic, going full out, holding speeches all over the Federation."
+
+Option A: "Don't listen to that scoundrel!"
+  - triggers: sicameon.14
+
+Option B: "He sure is a charming fellow..."
+  - triggers: sicameon.14
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.14 [triggered by sicameon.13]
+--------------------------------------------------------------------------------
+Title: "A Radical Argument"
+Description: "Don Espadarte, despite the very, very slim chance of victory in the Federal Election has still gone all out, holding stump speeches and flooding parish after parish in with the same obnoxious flyers. Lately, he, in one of his speeches in Escarlata, has put forth some very...radical arguments for what the Parishes should do in the future. \n\nThese arguments have caused quite the furor in the established political sphere, if nothing else due to the language deployed and the implications in the plans. But the populace responded to his arguments, but how?"
+
+Option A: "Don knows what's best for the people!"
+  - triggers: sicameon.15
+
+Option B: "That rat is a liar and a thief!"
+  - triggers: sicameon.15
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.15 [triggered by sicameon.14]
+--------------------------------------------------------------------------------
+Title: "Federal Elections"
+Description: "With the campaigning over, after hundreds of stump speeches, doorknocking and obnoxious flyers, the griffons all over the parishes has now gone to the polls to have their say in the governing of our Federation. The last polling numbers has put the PIS at a comfortable supermajority, but, of course, the Moderates and Radicals are standing against each other in several places. In any case, the Free Corsairs are not expected to win seats in any but the most "out-there" parishes. \n\nHowever, the Corsairs are not expected to win any sort of base, or even hold the balance of power in the Tribunes or amongst the Parrators. In any case, the elections will soon be over, as the ballot boxes are opened and counted. First results have shown PIS, Moderate and Radical taking parish after parish, but..."
+
+Option A: "The moderates are re-elected!"
+  - set_country_flag = SIC_harmonic_victory
+
+Option B: "The radicals rise at last!"
+  - set_country_flag = SIC_communist_victory
+
+Option C: "Perhaps we can "adjust" the results a little..."
+  - set_country_flag = SIC_fascist_victory

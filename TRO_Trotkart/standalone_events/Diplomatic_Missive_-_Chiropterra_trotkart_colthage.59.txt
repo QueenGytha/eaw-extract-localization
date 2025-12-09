@@ -1,0 +1,229 @@
+================================================================================
+EVENT CHAIN: trotkart_colthage.59
+
+TRIGGERED BY:
+  [DECISION] TRO_CTH_the_great_game "The Great Game"
+           from: TRO_decisions.txt
+  [DECISION] TRO_CTH_negotiate_with_chiropterra "Negotiate With §0Chiropterra§!"
+           from: TRO_decisions.txt
+
+Events in chain: trotkart_colthage.59, trotkart_colthage.60, trotkart_colthage.61, trotkart_colthage.62, trotkart_colthage.63, trotkart_colthage.64, trotkart_colthage.65, trotkart_colthage.67, trotkart_colthage.66
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.59
+--------------------------------------------------------------------------------
+Title: "Diplomatic Missive - Chiropterra"
+Description: "To whomever, it may concern,
+
+We regret to inform you that the diplomatic corps of the Colthaginian Republic has chosen you to act as the chief diplomatic officer concerning the Republic's negotiations with the rogue state of Chiropterra, may Za'al help your soul. Contained within this diplomatic missive are the talking points you shall be discussing with the Chiropterran representative, one Emerald Light, make sure to study the talking points thoroughly before proceeding with the negotiations, which shall take place in Hippone at exactly 18:00.
+
+1. Frankly speaking, the Chiropterrans, insane as they are, make for much better trade partners than the Hippogriffs. As such the first matter you shall be discussing with Lady Commander Light is the matter of Chiropterran arms manufacturers setting up shop within the Republic's borders. This matter can be resolved in whichever way you desire - Although it is advised that you feign pensiveness at the prospect of the deal to give further concessions more weight.
+
+2. The second matter is one of national security. It's no secret that the Chiropterrans possess an astonishing intelligence network with ties so extensive and lucrative we can only begin to speculate upon them. That being said, not every aspect of the Chiropterran Intelligence Community is of equal use. Lady Commander Light, being the leader of the infamous LMRD, will doubtlessly request that her pet organization is allowed to establish black sites within Colthage - Seeing as this would likely contribute to the destabilisation of the Republic were these sites ever discovered it is your duty to attempt to limit Chiropterra's influence within Colthage to an acceptable amount.
+
+3. Surveys of the area have revealed a rather considerable amount of oil and natural gasses underneath the dunes of Zarantia. The Chiropterrans currently do not possess the technical know-how, the resources or the tools to tap into said resources on more than a surface level. Fortunately for them, we do - As such, your goal is to attempt to wrangle the oil fields as compensation for our considerable contributions to the Chirropteran war effort. Whether this deal takes the form of joint ownership or full ownership is irrelevant, even if the Sufrit would vastly prefer that Colthaginian Oil companies have sole ownership of the Zarantia wells.
+
+4. The Chiropterrans, owing to their nature as a rogue state do not have any legal trading partners. However, with the sheer scope of their operations in North Zebrica that is bound to change. Additionally to this, not many nations are willing to trade with Chiropterra, to begin with, and as such the vast majority of their exports are counted as smuggled goods. Fortunately for the bats, the Sufrit has deemed that morality is a matter of personal opinion. Hence, your job is to convince the Chiropterrans to use our ports and ships to export their goods. This will have the natural side-effect of strengthening the Republic's economy... Even if it will drastically increase Chiropterra's revenue. It is important that you do not ask them for any sort of compensation for this act, play into their egotism and allow them to believe that we are a gaggle of dumb savages if need be.
+
+5. Neither the Sufrit nor the Senate cares about anything West of Zapsa. As such, should the matter of Zumidia or the treatment of the Zumidians come up during the negotiations, assure the Lady Commander that we have no intention of condemning any anti-terrorist operations Chiropterra may embark upon. However, if the negotiations have gone poorly up until this point or if the Chiropterran representative is looking pensive you are authorized to offer the Republic's assistance in dealing with any sort of Zumidian resistance against Chiropterra."
+
+Option A: "Affirmative."
+  - triggers: trotkart_colthage.60
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.60 [triggered by trotkart_colthage.59]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Weapon Production"
+Description: "The grand hall was lavishly decorated with the banners of both Chiropterra and the Colthaginian Republic lining the corridor and walls. It was important to make a good impression right off the bat and show the Thestrals that their traditions and culture were respected, not just here in Hippone but throughout the Republic. Truth be told it might have been a slight waste of time though as Emerald light seemed a little out of her depth.
+
+"Guns win wars and as our armed forces expand, we need more weapons to outfit them. With supply lines being what they are and the unlikely chance that we might lose territory, we want a secure base from which to produce our weapons. To this end, we'll need to step up workshops within the Republic from which to manufacture and ship guns. The Hippogriffs won't attack the republic's territory and thus we will have guns no matter what. We will of course offer payment for this."
+
+The diplomat listened somewhat surprised by what they heard. Emerald was asking to rent land to make guns. This was better than they could have hoped. The Republic gets paid for leasing land they weren't using anyway, and the bats would do all the actual work by making the guns themselves. They hadn't even asked for some of the Republic's stockpiled weapons or the use of the existing arms factories. It was a win-win.
+
+"I'm certain we can come to terms about this. The only real point of discussion is our fee.""
+
+Option A: "Agree to allow Chiropterran Weapon manufacturers as long as they pay a premium tax for the first five years."
+  - set_country_flag = TRO_BAT_diplo_1_A
+  - triggers: trotkart_colthage.61
+
+Option B: "Agree to allow Chiropterran Weapon manufacturers to set up within Colthage with no extra concessions."
+  - set_country_flag = TRO_BAT_diplo_1_B
+  - triggers: trotkart_colthage.61
+
+Option C: "Agree to allow Chiropterran Weapon manufacturers to set up within Colthage as long as they provide an upfront one-time payment."
+  - set_country_flag = TRO_BAT_diplo_1_C
+  - triggers: trotkart_colthage.61
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.61 [triggered by trotkart_colthage.60]
+--------------------------------------------------------------------------------
+Title: "The Matter Of The Hoof"
+Description: ""Shall we discuss your proposal for joint intelligence operations." The diplomat turned the page.
+
+"Indeed. As you are aware we pride ourselves on our intelligence services and research divisions, leading the way in the development of technology and keeping our citizens safe. The ongoing situation though requires an adjustment in our operations. With our finances somewhat stretched we require the Republics' support going forward. In exchange for allowing our agents to operate within your government's territory and allowing some LMRD labs to be established, we would be willing to share our resources in these areas."
+
+The diplomat raised an eyebrow. "What do you mean by sharing your resources."
+"Well, we'll share our technology from the labs or help you find any individuals that might be causing you problems."
+
+"Let me get this straight. In exchange for allowing Chiropterran agents in and signing another few land leases you're going to give us tech and round up our dissidents for us?" The diplomat looked incredulously at Emerald who nodded in response. This couldn't be right, the Chiropterrans could not be as naive as this, they had to be building up to some massive request. Best to play along for the moment, it wouldn't do well to let them know we know what's up.
+
+"Again, these seem like very reasonable requests. I can see these talks are going rather well." The diplomat smiled."
+
+Option A: "Offer full cooperation with the LMRD in exchange for any useful research they conduct."
+  - set_country_flag = TRO_BAT_diplo_2_A
+  - triggers: trotkart_colthage.62
+
+Option B: "Offer assurance that the entire Chiropterran's Intelligence community will be able to set up shop in Colthage."
+  - set_country_flag = TRO_BAT_diplo_2_B
+  - triggers: trotkart_colthage.62
+
+Option C: "Request that only the Nightmare's Hoof be allowed to set up shop."
+  - set_country_flag = TRO_BAT_diplo_2_C
+  - triggers: trotkart_colthage.62
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.62 [triggered by trotkart_colthage.61]
+--------------------------------------------------------------------------------
+Title: "The Matter Of The Zarantian Oil Wells"
+Description: ""If I might direct the discussions towards the topic of the Zarantian oil fields." Stamping their authority on the talks the diplomat pressed forward with the Republics' demands. "Our surveyors have told us there are substantial deposits under the sand, the only problem is there going to be tricky to get at."
+
+"Indeed. I've had the reports confirmed by our surveyors, unfortunately, we lack the equipment and expertise to get at it and until the situation improves, we're unlikely to get it." Emerald admitted.
+
+"Fortunately, the Republic does have the required expertise, and if our engineers were to operate the rigs you wouldn't have to be concerned about hippogriff attacks on the fields which is a nice bonus." Emerald pondered the idea, weighing up the benefit of access to a safe supply of oil against the downside of... well, there wasn't a downside as far as she could see.
+
+"You'll want a share of the output of course. How much of the oil does your government want?""
+
+Option A: "Offer to buy the Zarantian oil fields off Chiropterra outright."
+  - set_country_flag = TRO_BAT_diplo_3_A
+  - triggers: trotkart_colthage.63
+
+Option B: "Propose the formation of a joint Zarantian Trade Company."
+  - set_country_flag = TRO_BAT_diplo_3_B
+  - triggers: trotkart_colthage.63
+
+Option C: "Ask for joint ownership of the oil fields in Zarantia."
+  - set_country_flag = TRO_BAT_diplo_3_C
+  - triggers: trotkart_colthage.63
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.63 [triggered by trotkart_colthage.62]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Chiropterran Trade"
+Description: ""Now the issue is trade." The diplomat set aside their previous notes and collected a small stack of papers from across the table. Taking this brief interruption Emerald turned to one of her diplomatic aids.
+
+"Scarfy, pass me a mango would you please?" An earth pony quickly retrieved a mango from a fruit bowl and passed it to Emerald.
+
+"Very nice those Mangoes aren't they." The diplomat stated, turning to some financial figures. "Locally grown. Part of the Sufrit's policies to expand our trade goods. We can happily include them in the tariff exemptions if you like."
+
+"We're more interested in the black market that operates within your nation. Access to this network would enable us to move supplies and goods to boast our war chest without having to worry about possible blockades or embargoes. The free market isn't very free in a war."
+
+"Ah, I see, you want access to the government-sponsored designated trade zones which incorporate the tariff-free and inspection light policies to speed the shipment of valuable goods to private enterprises throughout the nation."
+
+"yeah, the black market.""
+
+Option A: "Explain that such operations will require compensation."
+  - set_country_flag = TRO_BAT_diplo_4_A
+  - triggers: trotkart_colthage.64
+
+Option B: "Assure the Chiropterrans they shall have full access to our shipping facilities."
+  - set_country_flag = TRO_BAT_diplo_4_B
+  - triggers: trotkart_colthage.64
+
+Option C: "Offer to help them expand their markets."
+  - set_country_flag = TRO_BAT_diplo_4_C
+  - triggers: trotkart_colthage.64
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.64 [triggered by trotkart_colthage.63]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Zumidians"
+Description: ""The Zumidian territories, the final item on your agenda. Would you be willing to expand on your government's intentions in this area?" The diplomat enquired. This had to be the moment the Chiropterrans were building to. All the bumbling diplomacy until now had to have been a ruse and now they'd spring some outrageous demands like land concessions or military support.
+
+"Zumidia is Chiropterran territory as we're sure you appreciate. We request that the Republic publicly recognises this territory as Chiropterran lands." As Emerald finished the diplomat waited for her to continue but as the silence began to become awkward the realisation started to take hold.
+"That's it?"
+
+"Yes." Emerald replied, her tone flat and her gaze confident. This couldn't be right, there was no big request, no dramatic revealing of unreasonable demands. It wasn't a ploy; they didn't know what they were doing. This entire discussion had been the thestrals giving the republic what it wanted without even knowing it. Shaking themselves out of the stupor the diplomat refocused on the task at hoof, regardless of how naive the Chiropterrans were being here there was still a job to be done.
+
+"There are a few details I would like to clear up.""
+
+Option A: "We will seek nominal "assurance" that the rights of the Zumidians shall be respected."
+  - set_country_flag = TRO_BAT_diplo_5_A
+  - triggers: trotkart_colthage.65
+
+Option B: "Tell the Chiropterrans you intend to offer some thoughts and prayers to the Zumidians, but nothing more."
+  - set_country_flag = TRO_BAT_diplo_5_B
+  - triggers: trotkart_colthage.65
+
+Option C: "Assure the Chiropterrans we don't care about Zumidia."
+  - set_country_flag = TRO_BAT_diplo_5_C
+  - triggers: trotkart_colthage.65
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.65 [triggered by trotkart_colthage.64]
+--------------------------------------------------------------------------------
+Title: "The Gerza Papers"
+Description: "Following our diplomatic talks the following terms have been received from The Colthaginian Republic for our approval:
+
+1.[TRO.TRO_BAT_term1]
+2.[TRO.TRO_BAT_term2]
+3.[TRO.TRO_BAT_term3]
+4.[TRO.TRO_BAT_term4]
+5.[TRO.TRO_BAT_term5]"
+
+Option A: "We shall accept this proposal."
+  - add_ideas = BAT_BAT_favoured_treaty
+  - add_ideas = BAT_TRO_favoured_treaty
+  - add_ideas = BAT_neutral_treaty
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+  - triggers: trotkart_colthage.67
+
+Option B: "They can't be serious!"
+  - triggers: trotkart_colthage.66
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.67 [triggered by trotkart_colthage.65]
+--------------------------------------------------------------------------------
+Title: "Chiropterra Accepts"
+Description: "The reply has come from the Chiropterrans. They have considered our requests, taking into account the various points we raised and how they would fit into their designs.
+
+After what was no doubt a careful and thorough discussion on their end, they have decided to accept our terms. Emerald Light grasped the position of her nation when she came to Hippone and how cooperation with the republic could benefit them during this time. Perhaps we misjudged her when she was here, she must have conveyed the real crux of our arguments and offers to her nation when she returned to her homeland."
+
+Option A: "Splendid! Now to wait for them to beat those perfidious Hippogriffs!"
+  - add_ideas = TRO_CTH_BAT_favoured_treaty
+  - add_ideas = TRO_CTH_TRO_favoured_treaty_2
+  - add_ideas = TRO_CTH_neutral_treaty_2
+  - set_country_flag = TRO_CTH_decided_upon_north_zebrica
+  - clr_country_flag = TRO_CTH_already_negotiating
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+  - Grants Idea: "The Treaty Of Hippone"
+    Description: ""
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: trotkart_colthage.66 [triggered by trotkart_colthage.65]
+--------------------------------------------------------------------------------
+Title: "Chiropterra Refuses"
+Description: "The reply has come from the Chiropterrans. They have considered our requests, taking into account the various points we raised and how they would fit into their designs.
+
+After what was no doubt a lazy and half-hearted discussion on their end, they have decided to reject our terms. Clearly Emerald Light did not understand the position her nation represented when she came to Hippone and muddled the whole crux of our arguments and offers when she returned to her homeland."
+
+Option A: "Bah, I knew we should have went with the Hippogriffs..."
+  - clr_country_flag = TRO_CTH_already_negotiating

@@ -1,0 +1,52 @@
+================================================================================
+DECISION: RCT_DMT_trade
+================================================================================
+Name: "Guns of the Mountain"
+Description: "The Diamond Dogs are experienced in the use of artillery. If we both pooled our collective research potential, we could both benefit, improving our big guns."
+
+Cost: 70 political power
+One-time decision
+
+Triggered Events:
+  - rivercity.36
+  - rivercity.39
+  - rivercity.38
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.36
+--------------------------------------------------------------------------------
+Title: "The Rijekan Horses Want To Share Artillery"
+Description: "[From.GetName] has approached us with a proposal of technological cooperation, focussing on artillery development that would make use of our existing expertise in explosives and cannons."
+
+Option A: "We should build on our strengths."
+  - triggers: rivercity.39
+
+Option B: "We're already experts, why do share?"
+  - triggers: rivercity.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.39 [triggered by rivercity.36]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been accepted, stating that their existing specialists in the area, they welcome the exchange of knowledge."
+
+Option A: "This will be of benefit to both our countries."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.38 [triggered by rivercity.36]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our recently diplomatic approach to [From.GetNameDef] has been rejected, stating that as existing specialists in the area, they have no need of our help."
+
+Option A: "It was worth a try."
+

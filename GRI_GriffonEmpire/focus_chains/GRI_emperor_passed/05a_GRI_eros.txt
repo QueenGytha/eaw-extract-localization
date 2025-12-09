@@ -1,0 +1,423 @@
+================================================================================
+FOCUS: GRI_eros
+================================================================================
+Name: "The Archon"
+Description: "His Holiness Archon Eros VII, the voice of Boreas and protector of the small folk, has managed to become the Imperial regent. The future of Griffonia lies in his claws. The accursed nobility will pay for their indolence!"
+
+Prerequisites: GRI_sway_the_commoners AND GRI_sway_the_army
+Cost: 5 days
+
+Effects:
+  - add_political_power = 100
+  - add_political_power = 100
+  - add_stability = 0.10
+  - add_stability = 0.10
+  - set_country_flag = GRI_chose_eros
+  - set_country_flag = GRI_chose_eros
+  - kill_country_leader
+  - triggers: imperial.6
+  - triggers: grover.8
+  - triggers: grover.19
+
+--------------------------------------------------------------------------------
+EVENT: imperial.6
+--------------------------------------------------------------------------------
+Title: "The Great Betrayal"
+Description: "After nearly a month since we managed to secure the Regency Council's support for our cause it seemed as if things were finally calming down in Griffenheim following the initial power struggle. Unfortunately we were proven wrong, as today during a council meeting Duchess Gabriela Eagleclaw, Grand Duke Gerlach and other allies of hers simply left the room, followed by numerous notable nobles from all across Herzland. Hours later, the Duchess announced the formal secession of the Strawberry Duchy and the Grand Duchy of Feathisia from the Empire.
+
+News are also arriving of Greifenmarschen declaring independence, their Peasant Council outrageously refusing to recognize Archon Eros as the rightful regent of the Empire."
+
+Option A: "Traitors! Every single one of them!"
+  - add_political_power = -100
+  - triggers: strawberry.2
+  - triggers: bronzehill.10
+  - triggers: feat.22
+  - triggers: marschen.15
+  - triggers: romau.1
+  - triggers: yale.49
+  - triggers: angriver.21
+  - triggers: katerin.26
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.2 [triggered by imperial.6]
+--------------------------------------------------------------------------------
+Title: "Our Duchess Returns!"
+Description: "Across the duchy, all griffons would surely be overjoyed at the long overdue return of our beloved Duchess, had the situation not been so extreme. Arriving by high speed car, she ordered all of her closest ministers and vassals assembled right there and then without even changing out of her travel clothes.
+
+As the confused and worried griffons were all ushered in into the throne room Gabriela barely gave them time to even say hello before she spoke up. While dusty from the road and with visible lines under her eyes, she still spoke briskly, moving around the room with poise and grace but at the same time with lightning in her eyes and anger in her voice.
+
+"My apologies for summoning you all so quickly, my dear friends, but there is no time to waste. I trust Regina has been keeping you abreast of events in the palace, yes?" she asked, giving her younger cousin a quick look that left Regina floundering.
+
+"I... I have..." Regina began before Gabriela cut her off.
+
+"Do not be coy, not now," she all but snapped before continuing. "I know you have informants there and would be disappointed if you didn't. You know what has happened, and I presume you have spread the news?" When Regina could only nod Gabriela took a deep breath before continuing.
+
+"I tried, the gods will know that I tried, but this time around, that old crow got the upper claw. He bribed the commoners and the army to his side... and now our rightful emperor is in Eros' claws. I don't know what comes next, but I know that he will not settle for this. He has a vision, and he will not stop before he has burned all that the empire is down to achieve it. Our history, our traditions and our legacy means nothing to this zealot, and unless we are content to watch them all burn, I fear this conflict is only going to escalate... maybe even to war.""
+
+Option A: "Boreas help us all..."
+  - add_stability = -0.40
+
+[EVENT bronzehill.10 - not found in index]
+
+--------------------------------------------------------------------------------
+EVENT: feat.22 [triggered by strawberry.2]
+--------------------------------------------------------------------------------
+Title: "The Regency Debate"
+Description (variant 1): "The death of Emperor Grover has left the entire empire in turmoil. His heir is too young to rule alone and Griffenheim turned into a political showdown between two parties - those that supported Duchess Eagleclaw as regent and those that supported Archon Eros. Many griffons in Feathisia, along with the Duke himself, backed Duchess Eagleclaw and her more moderate policies. Now that the Duchess has rightfully taken control of the Imperial government, some lords have severed their vassalage and tensions are brewing. The Archons' defiance has enflamed political debate on where the country should head now."
+Description (variant 2): "The death of Emperor Grover has left the entire empire in turmoil. His heir is too young to rule alone and Griffenheim turned into a political showdown between two parties - those that supported Duchess Eagleclaw as regent and those that supported Archon Eros. Many griffons in Feathisia, along with the Duke himself, backed Duchess Eagleclaw and her more moderate policies. Now that the Archon has seized control of the Imperial government, Feathisia has severed their vassalage. The formal declaration of independence has enflamed political debate on where the country should head now."
+
+Option A: "A worrisome development..."
+  - add_political_power = -25
+  - triggers: feat.23
+
+Option B: "You will not get away with this, Archons!"
+  - add_political_power = -25
+  - triggers: feat.23
+
+--------------------------------------------------------------------------------
+EVENT: feat.23 [triggered by feat.22]
+--------------------------------------------------------------------------------
+Title: "The Coalition Breaks!"
+Description: "The economic crisis and the events in Griffenheim have eroded all sense of unity among the normally so stable coalition that governs Feathisia. The Liberaal Democratische Partij announced today that their differences with the FHP are irreconcilable. The LDP ministers have offered their resignation to Duke Gerlach, while the FHP remains in a minority government for the time being."
+
+Option A: "The Opposition must see reason!"
+  - add_political_power = -75
+  - add_stability = -0.10
+  - Grants Idea: "Governmental Crisis"
+    Description: "The so called Regency Debate has managed to tear any semblance of order in the Feathisian Parliament to pieces. As long standing grudges, dissatisfaction with the ruling coalition's policies and general dissatisfaction with the government have all finally reached a boiling point. The PvdA has lashed out against the poverty of the working class and while Gerben Kogchel, the leader, is somewhat reasonable, inflammatory comments by Stappenbeld, his communist ally and the Rozenkamp brothers, who are more millitant socialists have enflamed the left. The rightwing has seen the rise of ultranationalist Heeren along with the nationalist leader, Moldernik."
+  - triggers: feat.24
+
+--------------------------------------------------------------------------------
+EVENT: feat.24 [triggered by feat.23]
+--------------------------------------------------------------------------------
+Title: "The Vote of No Confidence"
+Description: "After a heated debate in the Feathisian Parliament, where the opposition viciously debated the FHP government, the pragmatism and gentleness of Feathisian politics seems all but gone. The PvdA and FNV fraction leaders shouted accusations at the prime minister, while the LDP also attacked them. At the end of the debate, which lasted until well after midnight, the opposition announced a vote of no confidence.\n\nWhen Feathisia woke up next day, the country learned that the government had been voted out, signalling the continuation of a turbulent time for the Grand Duchy. "
+
+Option A: "Back to the drawing board then..."
+  - add_political_power = -75
+  - add_stability = -0.20
+  - set_country_flag = FEA_new_government_formation
+  - triggers: feat.25
+
+--------------------------------------------------------------------------------
+EVENT: feat.25 [triggered by feat.24]
+--------------------------------------------------------------------------------
+Title: "Prime Minister Talonsley's Criticism"
+Description: "Talonsley, head of the LDP and prime minister in the LDP-FHP coalition has criticised the Grand Duke himself for the recent interventionism, accusing his friend of not thinking this through, while the liberal said he had warned against intervening too much in the economy. That the prime minister was so outspoken has shocked Feathisia and many wonder if this wound can be healed."
+
+Option A: "Et tu?"
+  - add_political_power = -25
+  - Grants Idea: "Duke Gerlach the Silent"
+    Description: "Grand Duke Gerlach IV Weijermars is known far and wide as one of the most reasonable leaders in Griffonia. The Duke, who earned his nickname 'The Silent' for his patience and calm, transformed his fief into the very first proper Constitutional Monarchy in Griffonia. The people of Feathisia love their Grand Duke and as long as he keeps listening to the concerns of his Griffons, this is unlikely to change"
+
+--------------------------------------------------------------------------------
+EVENT: marschen.15 [triggered by feat.25]
+--------------------------------------------------------------------------------
+Title: "News From the Capital"
+Description: "The uncertain situation in Griffenheim seems to have finally ended and the underaged Emperor has a regent to rule in his stead. The regent in question is Archon Eros VII, a religious cleric who used populist rhetoric to gain the support of the common griffons and has in return granted them limited rights. However, Eros and his two companions Erion XII and Proteus III have only amassed more power to themselves and have shown no interest in creating any kind of democratic governing body.
+
+Most worryingly, the Archons have not made any statements regarding our independence and freedom. It is entirely possible they intend for it to end.
+
+A hectic emergency meeting of the council was held soon after the news arrived. The arguments lasted for hours, with council members getting exhausted in the end. Ultimately, it was for naught as no agreement was made on what should be done about the situation, leaving all factions frustrated. After several more days the Council finally decided that it might be wise to deny the legitimacy of the Archons' regency and hold a referendum about independence. Nothing else.
+
+Erebus, Dietrich, Archibald and Wingbert all left the Temple of Boreas without saying a single word, newfound determination in their eyes. They all seemed to have realized that the democracy of Greifenmarschen is completely unable to cope with the crisis. How they plan to resolve this issue is anybody's guess."
+
+Option A: "Perhaps it's time for some change..."
+  - set_country_flag = PYT_dictatorship
+
+--------------------------------------------------------------------------------
+EVENT: romau.1 [triggered by marschen.15]
+--------------------------------------------------------------------------------
+Title: "The Proclamation of the Regent"
+Description: "Bad news. The northern and western states of the Empire, under the lead of Gabriela Eagleclaw, have announced their formal secession from the Empire and declared their independence. The Imperial Regent, unsure how to react to this development, was powerless.\n\nMore importantly, the Empire's military and economical might shrinks further. With it being cut in half, once again, many griffons inside Romau are questioning whether a continued allegiance and servitude to the Empire is beneficial or not. A continued relationship might very well result in an economic crash, they argue. Radicals have already picked up on this issue, and already there are propaganda leaflets in the streets antagonising the Council."
+
+Option A: "This does not bode well for us..."
+  - add_political_power = -250
+  - add_stability = -0.35
+  - set_country_flag = ROU_chaos_in_the_streets
+  - Grants Idea: "Political Violence"
+    Description: "With the proclamation of the new Imperial Regent the entire city is rioting!"
+
+--------------------------------------------------------------------------------
+EVENT: yale.49 [triggered by romau.1]
+--------------------------------------------------------------------------------
+Title: "A Regent has been chosen"
+Description (variant 1): "After months of squabbling, the factions in Griffenheim have finally chosen a regent. Duchess Gabriela Eagleclaw, cousin of the late Emperor, has come out on top and now has a firm control over Griffenheim and presumably her already wealthy estate as well. The council was forced to react and pick a side, as rumour had it that Archon Eros would not let his defeat slide so easily.
+In Yale, all the rectors were present for an emergency gathering. As Mikusian expected, Gamia and Bruma were two birds of a feather and demanded that Yale would secede from the Empire, as Eros was the legitimate regent for young Grover VI. Cyrusval, demanded secession as well, naming a long list of alleged imperialist crimes the Empire had committed. This left the four central universities; Yale, Middenheim, Greengate and Greenback. The rectors of Middenheim and Greengate, who were not much for politics, were willing to stick with the Duchess, which was Mikusian's preferred option. Greenback, however, voted with the radicals. The university refused to be part of what they named "the spending of lives in useless conflicts."
+This left Mikusian with no choice but to travel to Griffenheim to announce Yale's formal secession from the Empire. He hoped duchess Eagleclaw would swallow her pride and let the Rectorate be, but he feared that the country had to prepare for the worst."
+Description (variant 2): "After months of squabbling, the factions in Griffenheim have finally chosen a regent. Archon Eros VII, the highest priest in the Hierarchy of Boreas, has come out on top and now has a firm control over Griffenheim as well as the clergy. The council was forced to react and pick a side, as rumour had it that Duchess Gabriela Eagleclaw would not let her defeat slide so easily.
+In Yale, all the rectors were present for an emergency gathering. As Mikusian expected, Gamia and Bruma were two birds of a feather and pleaded for Yale to support the Empire, denouncing Eagleclaw as a heathen noble. Cyrusval, demanded secession, however, naming a long list of alleged imperialist crimes the Empire had committed. Greenback also supported secession as they hoped to steer Yale away from any conflict. This left the other central universities; Yale, Middenheim and Greengate. Although Mikusian shared Greengate and Middenheim's loathing for religious authority, the three universities decided that the Archonate, now that it was in control of Griffenheim, was more likely to come out on top. Thus, those three decided to stick with the Empire, meaning a majority of rectors chose for loyalty to Griffenheim.
+Mikusian sent a letter to Griffenheim the same day to announce to Eros that the Yale Rectorate fully intended on keeping the current arrangement it had with Griffenheim. He hoped the Archons would limit their ambitions and let the Rectorate be, but he feared that the country had to prepare for the worst, even though they tried to stay loyal."
+
+Option A: "We should prepare for the worst."
+  - set_country_flag = YAL_regent_chosen
+
+Option B: "Let's hope we can trust the Archon."
+  - add_political_power = 50
+  - set_country_flag = YAL_regent_chosen
+
+--------------------------------------------------------------------------------
+EVENT: angriver.21 [triggered by yale.49]
+--------------------------------------------------------------------------------
+Title: "Daggers in the Dark"
+Description: "Dark figures move in the night, their targets resting after a long and hard day of work. Their aim is to wrest control of Angriver away from the Baron and deliver it to the Republicans on the silver platter. The first attacks soon commence, with makeshift bombs going off in the barracks of the army, and militias moving to secure key government institutions. The fighting starts soon after. The garrison is bloodied, but they are better equipped and trained than the republican militia. The streets are consumed with a steel storm of gunfire, punctuated by large explosions rolling in the distance. As the Republicans move to attack the headquarters of the militia, the garrison moves to defend it. The fate of Angriver now rests on a knife-edge, and any faction could walk away victorious this night."
+
+Option A: "The Traitors are beaten back."
+  - add_political_power = 50
+  - add_stability = 0.03
+  - set_country_flag = ANG_the_barons_country
+
+Option B: "The Traitors wrest control of the Barony!"
+  - add_political_power = -100
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: angriver.22
+
+--------------------------------------------------------------------------------
+EVENT: angriver.22 [triggered by angriver.21]
+--------------------------------------------------------------------------------
+Title: "The Großmarschall's Last Stand"
+Description: "The traitors now control the Barony, their victory seemingly secure. But the location of the Großmarschall remains unknown to them, and they would surely panic if they knew where he was. Großmarschall Othmar Stoiber sits in the command seat of a tank, one of the few present in Angriver, and rides through the streets of Griffing with his personal guard and whatever other loyalist remnants he could gather in tow. Their destination is the headquarters of the Republicans, containing their officers and leaders. The complex itself is built like a fort and is well defended. \n\nThe Großmarschall intends to wipe out the leadership of the traitors with a single decapitation strike, aiming to inspire the crestfallen loyalists in the same act. As his forces reach the entrance to the Republican headquarters, the militia readies to attack his forces. The Großmarschall draws a sword and steps out of his tank. He intends to charge the headquarters of the traitors head-on with his griffons, their chances of success are slim. Whatever fate is ahead of him, the Großmarschall will meet it head-on."
+
+Option A: "He is defeated as expected."
+  - triggers: angriver.23
+
+Option B: "The Marshal defeats the Revolutionaries!"
+  - triggers: angriver.24
+
+--------------------------------------------------------------------------------
+EVENT: angriver.23 [triggered by angriver.22]
+--------------------------------------------------------------------------------
+Title: "A Bright Future"
+Description (variant 1): "With the final remnants of the old regime finally vanquished, Angriver has been delivered firmly into the claws of the rebels. But the ultimate fate of Angriver has yet to be decided, as the rebels who overthrew the old government are far from united. The revolution was broadly carried out by two factions. These two factions now wage an invisible war of influence, both sides seeking to take absolute control of the revolutionary forces, while sideling the desires of the other faction.\n\nFirstly, there is the National Republican Party lead by Gerhard Bluhm. The NRP is the local branch of the leading party of the Griffonian Republic and is comprised of a broad coalition of various democratic ideologies. The National Republican party advocates for a free and democratic society, with the various parties that make up the faction intending to run for office once elections are in place.\n\nThen, there are the Anarchists lead by Willie Scherler. The Anarchists have been waging a guerrilla war against the government for decades, and their forces comprise a large amount of the revolutionary militias. They intend to turn Angriver into an Anarchist paradise, one that is ready to defend itself at any cost.\n\nAs the shadow war rages on, no griffon could say with absolute clarity which faction would triumph. Once again the fate of Angriver rests on the whims of fate."
+Description (variant 2): "§YBorn§!: 29th of April, 957 in Romau\n\n§YBiography§!: Willie Scherler was once a professor of sociology at Cyrusval university in Yale. Passionate about his field and a staunch anarcho-syndicalist, he was popular with his students and became well-known for giving lively and rousing lectures. Ironically for an academic, he preferred actions over ideas and grew restless at his post. He came to resent his peers at the university for being armchair revolutionaries, and burned with a desire to take the future into his own claws.\n\nOne day he resigned from his position and left for Angriver to put his theories into practice. Filling a vacuum in leadership, he quickly became a rallying point for the disorganised socialist groups in Angriver, and in time came to lead all of them. It was under his direction that the Free State Army became reorganised into a trained and formidable guerrilla force.\n\nScherler has a forceful yet compassionate personality and is a natural leader, inspiring intense loyalty in his followers. He is a devout believer in the Gods, although he disdains the rigid structure and dogma of established temples, which he views as distorting and misrepresenting the true messages of the Gods for their own gain.\n\n§YPortrait By§!: Scroup"
+Description (variant 3): "§YBorn§!: 7th of July, 972 in Griffing\n\n§YBiography§!: Next to nothing is known about the formative years of Hera Eichberg. Although an ever-present figure in Angriver's social circles, she gained a reputation for being a cipher and rarely let slip any details about her personal life. Her apparent introversion and bizarre mannerisms left many observers baffled at her initial rise to political prominence, but at this point none still doubt her efficacy.\n\n§YPortrait By§!: Printik"
+Description (variant 4): "§YBorn§!: 31st of October, 946 outside Gerashofen\n\n§YBiography§!: Gerhard Bluhm was born in a small town in rural Angriver, the son of poor farmers. His humble upbringing did nothing to stunt his ambition, which led him to join the Imperial Army in the hope of gaining glory, but his hopes were dashed and he found himself disgruntled with the Empire's rigid and outdated military doctrine. When Kemerskai launched his Republican Revolution in 978 Bluhm was an enthusiastic supporter, believing the Empire was in need of drastic reform to thrive in a changing world.\n\nAfter the Revolution failed, Bluhm declined to follow his fellow Republicans in the Long March North. He instead returned to Angriver to form a resistance, beginning what would become a decades-long fight to free his homeland. With limited resources and a rag-tag force, Bluhm was a constant thorn in the side of the Barony. Unwavering resolve and courage are traits that Bluhm's soldiers always attributed to him during this period.\n\n§YPortrait By§!: cadillacdynamite"
+
+Option A: "Willie Scherler and his Anarchists shall free Griffonia!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_anarcho_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "Gerhard Bluhm and the National Republican Party create a provisional government!"
+  - remove_ideas = ANG_republican_sentiments_idea
+  - remove_ideas = ANG_anarchists
+  - set_country_flag = ANG_republic
+  - set_country_flag = have_regular_puppets
+  - set_country_flag = ANG_democratic_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: angriver.24 [triggered by angriver.23]
+--------------------------------------------------------------------------------
+Title: "The Marshal-Regent"
+Description: "Republican blood paints the streets, the disruption to Angriver has been dealt with and the Marshall stands at the top of it all. No longer will Angriver be stuck in the past, stuck in the ways of old while other nations modernise underneath our beaks. The Marshall promises peace, prosperity, happiness. \n\nThings never before given to the peasant people of Angriver, a shining new hope that comes with a new dawn. There are those that doubt the Marshall, but most, most are happy that there will finally be change within this rotting nation. \n\nAll hail the great Marshall! May his wisdom be infinite and his reign be blessed!"
+
+Option A: "Glory to Angriver!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = ANG_marshal_takeover
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: katerin.26 [triggered by angriver.24]
+--------------------------------------------------------------------------------
+Title: "The Regent Is Chosen"
+Description (variant 1): "The news out of Griffenheim was somewhat of a relief to the reeling principality. The power struggle in the capital had ended and [GRI.GetLeader] was now the head of the regency council. This has apparently caused an uproar, with some of the vassals seceding from the Empire. Most of the southern Heartlands had remained loyal, and the Katerintreue Council hoped the new Regent would reward them handsomely in return for continuing loyalty. The knights, too, were pleased with the turn of events. But the ex-Prelate Duskfeather was furious. He refused to acknowledge the legitimacy of the new regent and condemned them in a public speech. Thankfully, despite his popularity, he was unable to sway many griffons to his side."
+Description (variant 2): "The news out of Griffenheim was somewhat of a relief to the reeling principality. The power struggle in the capital had ended and [GRI.GetLeader] was now the head of the regency council. This has apparently caused an uproar, with some of the vassals seceding from the Empire. Most of the southern Heartlands had remained loyal, and the Katerintreue Council hoped the new Regent would reward them handsomely in return for continuing loyalty. However, they still needed the blessing of Princess Diellza. Her authority was still absolute, after all, so a servant soon headed for the princess' quarters to inform her.
+
+When the Princess heard of what had happened, she was angered by the betrayal of Duchess Eagleclaw, and began a frantic rant about how traitors to the Empire were spawns of Maar and should all be slaughtered. She suspected the servant of being a traitor himself and ordered him to be hanged at once. Soon, the news spread among the people as well, giving them a brief glimpse of hope. Perhaps one day, the Emperor or his Regent would intervene against their mad ruler and bring an end to the nightmare."
+
+Option A: "In the Regent we trust..."
+  - add_political_power = 20
+
+--------------------------------------------------------------------------------
+EVENT: grover.8
+--------------------------------------------------------------------------------
+Title: "Meeting The Emperor"
+Description: "Archon Eros waited patiently yet eagerly in the child-Emperor's throne room. Finally, he had secured his position as regent and saved Grover VI from the greedy claws of the nobility. All those months of planning and work would finally pay off.
+
+The grand door opened, and a maid entered, holding the claw of the young Emperor and leading him inside, to his new Regent. Eros smiled and looked down on the small griffon, who glanced back at him shyly.
+"Grover, meet the Archon. He will be your new regent," the maid said. Grover remained silent.
+"Do you know what a regent is, child?" Eros asked with the warm voice of a wise grandpa. Grover shook his head in response.
+"You see, you're the Emperor, a big boss who gets to tell everyone what to do. But you are too young yet. While you grow up, study and play, I will be ordering others around and taking care of unexciting paperwork. How does that sound?"
+Grover frowned. "My daddy was Emperor. Where is daddy, old bird?"
+Eros' smile faded away. How would he explain death to a four-year-old?
+"Your father... he's with Boreas now. Among golden fountains in the heavenly mountains, walking in the gardens of Eyr along with his ancestors, testing his newfound strength by sparring with Arcturius. So he cannot be Emperor now. He trusts me and you to do his duty from now on."
+Grover's eyes were wide open in amazement. "Old bird, can you tell me more about that Boreas?"
+Eros smiled again. "Of course, young Grover. And you can call me Eros.""
+
+Option A: "You're in safe claws now, little Grover."
+  - triggers: grover.9
+
+--------------------------------------------------------------------------------
+EVENT: grover.9 [triggered by grover.8]
+--------------------------------------------------------------------------------
+Title: "The Emperor's Education"
+Description: "Eros entered the spacious courtyard of the Imperial Palace. There, the six-year-old Emperor played with the children of the maids and servants, running around and having a good time. Already he showed innate abilities as a leader: His friends listened to him and he listened to them, and they trusted him fully. Perhaps one day they would be ready to die by his side.
+
+"Your majesty, come here," Eros beckoned. Grover ran up to him, his friends not far behind.
+"What is it, mister Eros?" he asked, panting.
+"I would like you to meet your tutors. Remember, your studies begin tomorrow."
+"B-but mister Eros, we were going to play hide and seek—"
+"No buts, young griffon. Now come, they are waiting for you, and their time is valuable."
+
+Grover bid farewell to his friends and followed his regent inside. There, two griffons stood.
+"Your majesty, meet Erion, Archon of Eyr. He will train your mind by teaching you theology, writing, grammar, mathematics and more."
+Erion sneered. "You better not fall asleep during my classes, child. I will use my beating stick, Emperor or not."
+Eros rolled his eyes and turned to the other griffon. "And this is Proteus, Archon of Arcturius. He will train your body and teach you martial arts, military science, marksmanship and more."
+Proteus strongly grasped Grover's claw and shook it vigorously. "Pleasure to meet you, my Emperor! I will turn you into a true son of Arcturius!" Grover winced and pulled away his squished claw.
+Eros looked at the young Emperor. "These two will be your primary educators whenever they have time. There will be other tutors as well. They all have your best in mind and want to give you the finest possible education. Do you understand?"
+Grover nodded silently.
+"Good. Like I said, your studies begin tomorrow. Now go play with your friends while you still can."
+"But we can play later too, mister Eros?"
+"I'm afraid you will need to focus on your studies. But perhaps if you study well, your teachers will be generous."
+"I will do my best, mister Eros, so I can play as much hide and seek as I want!" Grover exclaimed.
+Eros smiled. "I know you will, your majesty.""
+
+Option A: "His potential is limitless."
+  - triggers: grover.17
+  - triggers: grover.10
+
+--------------------------------------------------------------------------------
+EVENT: grover.17 [triggered by grover.9]
+--------------------------------------------------------------------------------
+Title: "The Roaring Tiger"
+Description: "The preparations for the young Emperor's birthday have been going on for several months. Caterers have been researching the Emperor's palate for hours on end in an attempt to discover the perfect menu for the event and the greatest interior designers available have been designing the venue for the event. The tide of gifts for the young ruler has been almost overflowing, with many nobles using this event as a chance to curry favor with the Emperor.
+
+But it seems that among the flood of gifts, the Emperor's favorite comes directly from the embassy of the changeling lands. While this would normally not be a problem, as establishing strong ties with foreign allies is an important part of being Emperor, the gift itself was highly... unusual.
+
+While an exotic pet or expensive treasures might have been anticipated as gifts, what was not expected was a fully functioning Panzerkampfwagen VI Tiger, decorated in the imperial colors. While this unorthodox gift was not a problem in itself, it seems that somebody forgot to secure the keys to the tank. The Emperor soon showed up, dragging the top tank aces of the Empire with him, and demanded that he be put into the driver's seat.
+
+What followed was an impromptu crash course on tank command, as the Emperor set out into the countryside along with his crew, only returning after a massive griffonhunt had been started. On a positive note, it seems that the young Emperor showed skill as a tank commander, and has displayed interest in increasing funding to the Imperial Committee for Armored Research and Development, demanding another tank for his next birthday."
+
+Option A: "Hopefully, he will be better next year..."
+  - add_stability = -0.01
+  - add_manpower = -3
+
+--------------------------------------------------------------------------------
+EVENT: grover.10 [triggered by grover.17]
+--------------------------------------------------------------------------------
+Title: "Mischief Of Youth"
+Description: ""Grover, where did you go?" Proteus called in the empty hallways, his voice echoing as he searched for the young emperor. Behind the corner, Grover quietly slid inside a janitor closet and closed the door. All of his muscles were aching after the sparring session, and he sighed tiredly. He turned on the electric light and took out a book and a bar of Grover IV's famed chocolate from his bag. He then sat down, put on his glasses, and opened the thick book. It was called "Bygone Griffons of Greatness", but out of all the great conquerors and kings, he found his ancestor, Grover I, to be by far the most interesting. He seemed almost divine in his perfection and glory.
+
+The door opened with a creak. Startled, Grover looked up and saw the janitor starting at him. "Y-your majesty?" she asked in confustion. "Aren't you supposed to be sparring with Archon Proteus?"
+"I can explain! Just don't tell anyone!" Grover pleaded.
+
+Half an hour later he was in the sparring room, his head hung low from shame and tears in his eyes. Proteus shook his head in disappointment. The other Archons finally entered and Proteus greeted them. "I am glad you could come. Grover here was skipping from my sparring class! I do not know what to do with him."
+Erion sneered. "I knew it. The child lacks discipline. Eros, you should've let me use my beating stick!"
+"Silence!" Eros barked, and Erion whimpered. "I will take care of this myself. You two, leave us alone." Erion nodded fearfully and scurried away, while Proteus bowed respectfully and left as well. As soon as the door closed, Eros' expression softened. He kneeled down next to Grover. "Tell me, child, why did you do this?"
+"I-I don't like sparring," he explained. "I'm bad at it and I never get better at it, no matter how hard Proteus tries. Same with fencing. W-what's the point, even? Everyone uses guns nowadays."
+Eros sighed. "The point of this exercise isn't to make you a good fighter, it's to keep you physically fit and healthy, so you don't end up like your father. Why didn't you tell Proteus you don't like it?"
+"B-because I have to get good at everything. So I can be like Grover I."
+Eros chuckled. "Your majesty, no Grover was ever perfect. Not even Grover I. If you're hopeless at close combat, you can train something else. Say, how does archery sound?"
+Grover lifted his gaze. "Archery? That... sounds good. I can try that."
+"Very well. See, it's always more pious to be honest.""
+
+Option A: "There's no wrong in admitting."
+  - triggers: grover.11
+
+--------------------------------------------------------------------------------
+EVENT: grover.11 [triggered by grover.10]
+--------------------------------------------------------------------------------
+Title: "A Cause For Celebration"
+Description: "The sun had risen mere moments ago, but Grover was already awake in his room, preparing for a yet another day of studying. While it was his birthday, he still expected to have a class or two in the morning before celebrations would begin. As he was sorting his quills and pens, the door behind him opened. It was Eros, and he had a stern look on his face. "Grover. Come to my office. Now." He left without saying more. Grover stood in shock for a moment. What had he done this time? He gulped and left his room, slowly and hesitantly walking towards the office. Eros was already inside waiting for him. He took a deep breath and entered.
+
+"Surprise!" a dozen griffons shouted. The room had been decorated for a party and a huge chocolate cake was on Eros' desk, with two large candles shaped like the numbers one and zero. Eros smiled. "Fooled you. Happy tenth birthday, Grover." Sons and daughters of the servants and maids, his friends, ran up to him and congratulated more. Grover laughed, then turned to Eros. "Does this mean I don't have to study today"?
+Eros shook his head. "No. This birthday is a special one. Feel free to play hide and seek with your friends."
+"Hah. I'm too old for that. I'd rather show off my archery skills. But first, cake!"
+
+Hours later, the sun was setting and a weary Grover headed back to his room. Eros greeted him as he passed by. "I hope you enjoyed this day. Reaching the age of ten is a major milestone on the way to adulthood, and is worth celebrating."
+"I very much did, thank you mister Eros." He smiled for a moment, but then frowned. "But... it will still be eight years before I can become Emperor. It feels like such a long time. What if I end up like my dad?"
+"Your father's regents were nobles, who only cared for their own power and wealth. We priests have no need for wordly vanities."
+"What if you say I'm not ready and don't let me become Emperor when I'm eighteen, like the nobles did?"
+Eros chuckled and let out a sickly cough. "My dear Grover, chances are I won't be alive by then. And even then, I would never deny your divine right to rule."
+"What of the other Archons?"
+"I swear to you, if any of them stand in your way, by Boreas I will rise from the dead and strangle them personally."
+Grover remained silent for a moment. "I know I can trust you, mister Eros. I suppose I just have to be patient."
+"Indeed. Now go to sleep. It's getting late and your studies will continue tomorrow. You still have much growing up to do.""
+
+Option A: "Happy birthday, Grover."
+  - triggers: grover.12
+
+--------------------------------------------------------------------------------
+EVENT: grover.12 [triggered by grover.11]
+--------------------------------------------------------------------------------
+Title: "Spoils Of War"
+Description: "Emperor Grover waved to the enthusiastic crowd from the top of his armoured car as it slowly rolled down the streets of Griffenheim, leading a long column of marching soldiers and vehicles. The older he got, the more often he appeared in public, but security measures remained strict. Every building along the way had been emptied and was guarded by Imperial Knights. But Grover did not feel anxious. Only a little shy, but also happy about his subjects and their adoration of him. Though in the back of his mind, he suspected they only loved him because of the spoils of war that were being presented in the parade. He glanced behind him, at trucks carrying hundreds of prisoners of war, foreigners from distant lands. Unlike the crowd, they were silent and downcast. He also thought how after the parade, the citizens would get back to work overtime in military factories, churning out weapons for his army.
+
+Grover returned to his home at the Palace with no incidences. Eros was there to greet him, almost proud that Grover had led a parade without him. While he smiled, Grover frowned, and wished to ask a question. The Archon was happy to answer.
+"Mister Eros, I know you are leading the army to many wars to reunite my father's Empire. But... is it worth all the suffering it causes?"
+Eros' smile faded and he pondered silently for a moment. "A good and mature question. All this warmongering is indeed difficult to understand if you are young. But an old griffon like me remembers the good old days, before the Idol of Boreas was lost and everything fell apart. Back then, there was stability and prosperity among all of griffonkind."
+"So you want to relive the glory days of the Empire?"
+Eros shook his head and placed his claw on Grover's shoulder. "No. I'll be dead before I can do that. I want you and your subjects to experience such a golden age."
+Grover smiled faintly for a moment. "Still... is it really worthwhile?"
+"Is the pain and toil of life worthwhile? Yes, as long as you are righteous and believe in the Gods, for they will reward you with paradise. So too will the reunification of the Empire be worth everything, as long as we believe in it."
+The young Emperor nodded slowly, and wondered what life had been like when Eros was twelve like him. Surely it must have been amazing, for why else would the Archon be so zealous about restoring the Empire?"
+
+Option A: "What will it take to restore the Empire?"
+  - triggers: grover.13
+
+--------------------------------------------------------------------------------
+EVENT: grover.13 [triggered by grover.12]
+--------------------------------------------------------------------------------
+Title: "What The Heart Desires"
+Description: "The sun had set many hours ago and most of Griffenheim was asleep - but not Grover. He had just entered the Imperial Palace, a young griffoness with him, after a long day out in the city. His bodyguards followed him but kept their distance as His Majesty had requested. The chick looked around the courtyard in amazement, her eyes wide. "Wow, this place is even fancier from the inside! Such wonderful statues and fountains and gardens. Almost looks as good as you do," she said with a giggle.
+Grover smiled warmly and held her claw. "Maybe one day you'll get to live here too. I'm willing to give anything to you."
+"Anything? Even like... a fabulous new car? And a dress decorated with diamonds?"
+"Anything," Grover swore with determination.
+
+He opened the door and entered inside, but stopped when he saw Eros, leaning on a walking cane, waiting for him and frowning. "E-Eros? I thought you'd be asleep by now!"
+"Grover, we need to talk. In private," he said, and turned to look scornfully at the griffoness, who hid behind the Emperor. "Begone, harlot! You do not belong here."
+After the initial shock, Grover boldly stepped forth. "Don't talk to her like that!" he shouted. Eros remained silent and glared at the chick.
+"Sweetie, I should leave. See you tomorrow," she said meekly, gave him a quick peck and left. Before Grover could say anything, Eros began to drag him along to his room, with surprising strength in his old arms.
+
+"Why did you do that?" Grover exclaimed, his high-pitched voice cracking. "Now she'll be too afraid to ever come here!"
+"You do not need her. She doesn't truly love you. You're too young to realize it, but she's after your wealth and prestige, nothing else."
+"Well I am old enough to decide who I spend my time with!"
+"Listen here, Grover. Do not give in to your desires. Your forefathers specifically avoided having more than one child to prevent succession wars. Because of this, the Empire has never been torn asunder by dynastic bickering."
+"It fell apart all the same," he mumbled.
+"No, the Empire still stands, and I am making sure it will remain so. Trust me, Grover, Eyr will ensure that one day you will find a partner who truly loves you. Someone who will stand by your side no matter what. Look in your heart and you will know that she is not that griffon."
+Grover remained humbly silent and gazed at the floor. "I... I suppose you're right. But she's so beautiful. Can I not-"
+"Beauty lies within, not without. The sooner you learn this, the better.""
+
+Option A: "Responsibilities come first."
+  - triggers: grover.14
+
+--------------------------------------------------------------------------------
+EVENT: grover.14 [triggered by grover.13]
+--------------------------------------------------------------------------------
+Title: "A Pause In Regency"
+Description: "Grover was walking down the hallway in the Palace, headed to a lesson about law while carrying a stack of thick books. He passed by Eros' office, and noticed that the door was open. Out of curiosity, he peeked inside. There, the old griffon was sitting at his desk like always, hard at work with his papers. Grover smiled and admired how diligent he still was, despite being a frail bird who was over a hundred years old at this point. He turned to leave, worried that he'd be late from class.
+
+A loud thump came from the office. A chill went down Grover's spine and he stopped for a moment, before dropping his books on the floor and rushing inside. Eros had fallen on the floor from his chair. He seemed unconscious. Without hesitation, he immediately called for aid and went to revive the poor old griffon. His heart was still beating, but his claws were cold and he did not wake up, despite Grover's best attempts.
+
+The courtly doctors examined Eros and concluded that he had suffered a mild stroke and fallen into a coma. They were unsure if he would wake up, and predicted he'd most likely die within days. The Imperial court soon erupted into chaos, with no one being entirely sure who was in charge now, and the other two Archons did their best to restore order. Grover did not let grief and worry overcome him and boldly stepped forth, saying he would rule in Eros' stead before he'd wake up. Despite him being under-aged, the Archons agreed to let him help them at the very least.
+
+While the expectations were low, Grover impressed everyone when he confidently began to fulfill Eros' duties, such as performing religious rituals, filling paperwork, issuing commands to the chief of staff, holding speeches, drafting legislation and meeting foreign dignitaries. He was shy and avoided confrontation, his vast knowledge made up for it.
+
+A week later a miracle occurred and Eros woke up from his coma. He almost jumped out of bed, fearing that the Empire had collapsed in his absence, only to discover that Grover had made him proud. Now he knew for sure that the Emperor was ready to rule."
+
+Option A: "Soon, he won't need a regent."
+
+--------------------------------------------------------------------------------
+EVENT: grover.19
+--------------------------------------------------------------------------------
+Title: "Of Ponies And Changelings"
+Description: "The mornings of Griffenheim tended to be surprisingly peaceful. It seemed that despite all the hustle and bustle of the city, the Griffons still valued their slow mornings, and as such, they tended to become quite alarmed when something out of the ordinary happened. That is exactly what happened that morning, as an Equestrian tourist ran desperately through the streets.
+
+"THEY ARE COMING, RUN, RUN EVERYPONY, RUN FOR YOUR LIVES"
+
+Their screams echoed throughout the massive streets of the capital and caused quite a stir. Mistakenly many assumed that the treacherous communists had staged an uprising, or that a Wingbardian commando group had been sent to assassinate the Emperor.
+
+As the Pony ran through the streets, they eventually reached the imperial palace, where they claimed to have information on a grave security threat. After eventually screaming their way in, they forced themselves into the imperial meeting room to speak to, or more likely scream at, the regent.
+
+But as they opened the doors to the meeting room, the pony fainted out of shock and left the regent and changeling ambassador, which the regent had been meeting with, quite shocked. After recovering, the pony claimed that they had spotted changelings readying to attack and that they could be disguised as anyone, of course, this all happened in front of the changeling ambassador.
+
+The pony was shortly escorted out and told to be more tolerant and friendly to other races."
+
+Option A: "How rude."
+  - add_political_power = 10

@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: darkwing_leader
+================================================================================
+Name: "General Secretary Dark Wing"
+Description: "Dark Wing is the new general secretary."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - add_political_power = 150
+  - triggers: stalliongrad.95
+  - triggers: stalliongrad.106
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.95
+--------------------------------------------------------------------------------
+Title: "Hunger continues"
+Description: "For the last few weeks, no book, magazine, or a newspaper was released without mentioning hunger. Two years of a crop failure couldn't pass easy. The shelves of Stalliongrad shops which were once bursting with goods promptly become empty. The government is near to an establishment of a rationing system, but whether it will be enough, or it is necessary to ask for some help from more prosperous neighbours..."
+
+Option A: "Right."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.106
+--------------------------------------------------------------------------------
+Title: "A chance to eliminate the enemy"
+Description: "Our agents are spying on both Vasiliy and Sinister in their daily lives. They've figured how to make them silent once and for all."
+
+Option A: "Of course, get rid of them."
+  - set_country_flag = vasya_assasination
+  - set_country_flag = sinister_assasination
+  - triggers: stalliongrad.107
+  - triggers: stalliongrad.108
+
+Option B: "How can you think of that?"
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.107 [triggered by stalliongrad.106]
+--------------------------------------------------------------------------------
+Title: "Vasiliy is dealt with"
+Description (variant 1): "The cold-hearted agent of ours have successfully assassinated Vasiliy in his apartment earlier today. At least one of our enemies will never bother us again."
+Description (variant 2): "Our misfortune agents could not fulfil the duty entrusted on them. The assassination attempt of Vasiliy has failed. Worse, now he knows that we're spying on him!"
+
+Option A: "Wonderful."
+  - add_political_power = 100
+  - set_country_flag = vasya_assasination_success
+
+Option B: "How could you?"
+  - add_political_power = -150
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.108 [triggered by stalliongrad.107]
+--------------------------------------------------------------------------------
+Title: "Sinister Serov killed"
+Description (variant 1): "Earlier today Sinister Serov has been killed in his apartment by our capable agents. It is reported that he tried to fight back using a kitchen knife, however all the resistance was futile and now he rests in the local morgue."
+Description (variant 2): "Earlier today an attempt to kill Sinister Serov was made by one of our agents, however, using a kitchen knife, Sinister managed to severely wound the agent and escape his apartments alive. His location is currently unknown."
+
+Option A: "Perfect!"
+  - add_political_power = 100
+  - set_country_flag = sinister_assasination_success
+
+Option B: "Idiots!"
+  - add_political_power = -150

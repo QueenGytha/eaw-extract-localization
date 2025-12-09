@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: FEA_open_to_world
+================================================================================
+Name: "Open Up"
+Description: "As we look to the future, we must make sure that we are a free nation. Feathisia shall be a crossroad, a place where all can meet and trade."
+
+Prerequisites: FEA_open_door_policy AND FEA_support_factories
+Cost: 5 days
+
+Effects:
+  - add_ideas = FEA_open_to_world_idea
+  - Grants Idea: "The World's Crossroad"
+    Description: "Feathisia sits on the crossroad between nations. Trade has always been in our blood as our ships sailed the seas in ages past. We have rekindled that ancient traders' mentality and have become the World's Crossroad once again."
+  - triggers: feat.39
+
+--------------------------------------------------------------------------------
+EVENT: feat.39
+--------------------------------------------------------------------------------
+Title: "An Interesting Proposal"
+Description: "A local Rottendedam official has discreetly approached the government with regards of an offer that he has received from one of the local Wingbardian crime families. Somehow they've caught wind that the Feathisian army is still short on rifles to consider all of our divisions properly armed, and are willing to give a substantial cache of rifles from Nova Griffonia in exchange for law enforcement to turn a blind eye to some of their more... egregious activities.
+
+Our local government representative at Rottendedam knows that allowing this free reign will only hurt the public faith in government institutions, and had originally intended to arrest the culprits to then publicly showcase a 'judicial victory' against a well-entrenched adversary. However, he too knows about the current supply problem in the army, and decided to ask how he should respond to the offer."
+
+Option A: "Have those responsible arrested!"
+  - add_political_power = 30
+
+Option B: "That is quite a deal..."
+  - add_political_power = -75

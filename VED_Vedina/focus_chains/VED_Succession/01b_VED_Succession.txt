@@ -1,0 +1,117 @@
+================================================================================
+FOCUS: VED_Succession
+================================================================================
+Name: "The Succession Crisis"
+Description: "The king's mortality has become not just a thought in griffons' minds but an indisputable fact. The succession must be secured and it must be done soon. Princess Sköldsvärd has no choice but to prove herself worthy of the throne of Vedina and the title of Queen."
+
+Prerequisites: None (root focus)
+Cost: 5 days
+
+Effects:
+  - triggers: vedina.1
+  - triggers: wingstrom.1
+  - triggers: wingstrom.4
+
+--------------------------------------------------------------------------------
+EVENT: vedina.1
+--------------------------------------------------------------------------------
+Title: "The Succession Crisis"
+Description: "With the noble courts of Vedina growing restless, Wingstrom knows he must act soon to prevent a succession crisis. His young daughter Sköldsvärd must pass the traditional trials and prove her worth in three key areas.
+
+First, she must find a suitor and prove she can further her lineage. Next she must embark on a grand knightly quest and prove her valor and bravery. She must gather great deeds and victories to show to the nobility that she is ready to lead. Lastly, she must prove she can govern a state and improve Vedina as a whole.
+
+The road will be long and arduous, but if she applies herself, Sköldsvärd can rise to become the greatest leader Vedina has ever seen."
+
+Option A: "We shall see."
+
+--------------------------------------------------------------------------------
+EVENT: wingstrom.1
+--------------------------------------------------------------------------------
+Title: "Quest Anxiety"
+Description (variant 1): "The local nobility are getting anxious. As every day passes the promises of Wingstrom sound hollower and hollower. They have yet to see Princess Sköldsvärd embark on her noble quest, and there are mutterings of unrest and rumours that the great king was making promises he couldn't keep.
+
+As a result, we have lost some of our political clout in the country. In order to counteract this, the Princess should embark on her quest of heroism, or these rumours will only spin out of control."
+Description (variant 2): "While the Princess is away, rumour continues to stir. While the nobility seem pleased that Sköldsvärd has embarked on her quest, they are eager for her to return.
+
+Wingstrom does his best to assure the country that the Princess is more than capable of handling herself, but as she is a yet unproven warrior, these promises ring hollow with some. She should return soon, all the better."
+Description (variant 3): "With the return of the Princess, the nobility is finally content that she is indeed a worthy hero of legend. Her deeds are currently being made into song by the local bards, and an Equestrian movie producer has requested the film rights to her adventures. Apparently it will make a great cinema series.
+
+Nonetheless, the matter has now been settled."
+
+Option A: "I'm working on it."
+  - add_political_power = -20
+
+Option B: "Give her a chance."
+  - add_political_power = -10
+
+Option C: "I'd watch that!"
+  - add_political_power = 10
+
+--------------------------------------------------------------------------------
+EVENT: wingstrom.4
+--------------------------------------------------------------------------------
+Title: "The Separatist Threat"
+Description: "They have a name, and they have a face. Rumours have been circulating in Vedina for a while now about a growing separatist movement opposed to Princess Sköldsvärd being chosen as King Wingstrom's heir.
+
+Wingstrom's spymaster informs him that Duke Fredjanik has begun to amass support in the court and has formed a significant faction within it, earning support among the more traditional Vedinan nobility.
+
+In order to stop this, we must perform suppressive operations in order to force this faction to disperse."
+
+Option A: "Let us hope it comes to nothing."
+  - set_country_flag = VED_Sepratist_Threat
+  - triggers: wingstrom.5
+
+Option B: "We should make a general denouncement of this."
+  - set_country_flag = VED_Sepratist_Threat
+  - triggers: wingstrom.5
+
+Option C: "Perhaps a little reminder to the court about loyalty?"
+  - set_country_flag = VED_Sepratist_Threat
+  - triggers: wingstrom.5
+
+Option D: "Executioner!"
+  - set_country_flag = VED_Sepratist_Threat
+  - triggers: wingstrom.5
+
+--------------------------------------------------------------------------------
+EVENT: wingstrom.5 [triggered by wingstrom.4]
+--------------------------------------------------------------------------------
+Title: "Separatists Rooted In Court"
+Description: "Over the past few days Duke Fredjanik has been making inroads into court and he has managed to turn a good portion of the court against us. He now has a large portion of the old feudal levy on his side and poses a significant enough threat to cause us some pause. We should continue to suppress this initiative if we are not doing so already, as the duke now represents a threat to the Princess.
+
+From what we can tell as well, he has connections in the Griffonian Empire, and possibly selfish ambitions as well. His victory will no doubt spell doom for Vedina."
+
+Option A: "We have our own spies, use them."
+  - triggers: wingstrom.6
+
+Option B: "This is nothing to be concerned about."
+  - triggers: wingstrom.6
+
+Option C: "Executioner!"
+  - triggers: wingstrom.6
+
+Option D: "We must continue denouncing them. Prepare for the worst."
+  - triggers: wingstrom.6
+
+--------------------------------------------------------------------------------
+EVENT: wingstrom.6 [triggered by wingstrom.5]
+--------------------------------------------------------------------------------
+Title: "The Separatists Mass"
+Description: "Deep in their lands, the marshals of known traitor counts are readying their levies and beginning what looks to be war preparations. Equipment and soldiers are being massed in key locations, and it seems they are drawing plans to strike. We have learned that they plan to upset our forces with a large array of small units in the hopes to gain encirclements. We should either prepare for the worst, or hope that our suppression efforts have been enough."
+
+Option A: "We must convince the court."
+  - add_political_power = -50
+  - set_country_flag = VED_wingstrom_uprising
+
+Option B: "Ready our troops."
+  - add_manpower = -1000
+  - set_country_flag = VED_wingstrom_uprising
+  - set_country_flag = VED_wingstrom_uprising_350
+
+Option C: "A tactical raid will do."
+  - add_manpower = -100
+  - set_country_flag = VED_wingstrom_uprising
+  - set_country_flag = VED_wingstrom_uprising_170
+
+Option D: "Prepare the Princess."
+  - set_country_flag = VED_wingstrom_uprising

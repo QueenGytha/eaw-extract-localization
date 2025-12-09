@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: CRY_stgcompromise
+================================================================================
+Name: "Sinister Alliance"
+Description: ""I thought all those Stalliongrad ponies fools, but this one is different. I can work with him. I can tell he shares my vision. He had better see it my way.""
+
+Prerequisites: CRY_conquest
+Cost: 5 days
+
+Effects:
+  - triggers: crysom.33
+
+--------------------------------------------------------------------------------
+EVENT: crysom.33
+--------------------------------------------------------------------------------
+Title: "Alliance with Stalliongrad"
+Description: "While walking in a park today, King Sombra had an epiphany. He realised that having Stalliongrad as an ally would be desirable, since it seems very powerful and would make a valuable partner in his various war plans. And their current leader, Sinister Serov seems like the kind of Stallion who would actually be inclined to accept such an offer. Once back in his office, he sent a telegram to the leader of Stalliongrad and now all we are awaiting is Sinister's response."
+
+Option A: "Okay."
+  - triggers: stalliongrad.99
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.99 [triggered by crysom.33]
+--------------------------------------------------------------------------------
+Title: "[CRY.GetName] Proposes cooperation"
+Description: "We've received a note from [CRY.GetLeader] about their desire to join a military alliance. Although Sombra's tyranny is horrific, these are dark times, and alliances with one imperialist against another may help us achieve our aims."
+
+Option A: "Dark times call for dark measures."
+  - triggers: crysom.34
+
+Option B: "May you be strangled with your own chains!"
+  - triggers: crysom.34
+
+--------------------------------------------------------------------------------
+EVENT: crysom.34 [triggered by stalliongrad.99]
+--------------------------------------------------------------------------------
+Title: "Sinister's Response"
+Description (variant 1): "A message from the Supreme Soviet arrived today, stating that the soviet has thought over the idea of alliance between their state and [CRY.GetNameDef], and decided that this will be of great benefit to both nations. King Sombra was pleased and sent his best wishes to Sinister."
+Description (variant 2): "A message from the Supreme Soviet arrived today, stating that the soviet has thought over the idea of alliance between their state and [CRY.GetNameDef], and decided that an alliance between a socialist state and an aggressive imperialist power is not possible. Furthermore, the soviet expressed it's hope that the crystal ponies will one day throw off the shackles of King Sombra and organise a revolution. A revolution in which they will be surely supported by Stalliongrad."
+
+Option A: "Great!"
+
+Option B: "A terrible mistake."
+  - create_wargoal

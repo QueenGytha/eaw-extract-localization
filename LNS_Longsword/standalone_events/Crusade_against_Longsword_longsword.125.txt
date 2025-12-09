@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: longsword.125
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_declare_war_on_actions.txt
+
+Events in chain: longsword.125, longsword.126, longsword.127
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: longsword.125
+--------------------------------------------------------------------------------
+Title: "Crusade against Longsword"
+Description: "Our armies rally to wage war against the "Griffking Empire" - but the madpony Golden Morning and his regime control armies, resources and industry far greater than our own. Only the might of the entire Griffon species can possibly liberate Griffenheim and restore the pride of the Griffon species. Shall we invite our brothers and peers to join us in arms?"
+
+Option A: "Send out the call!"
+  - triggers: longsword.126
+
+Option B: "Longsword is a paper tiger, we just need to kick the door."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.126 [triggered by longsword.125]
+--------------------------------------------------------------------------------
+Title: "Crusade against Longsword"
+Description: "The capital of the Griffon species, Griffenheim, is under the control of the Ponies of Vartai. Their leader, Golden Morning, has proclaimed a mockery of an Empire upon its ruins - the so-called "Griffking Empire", which proclaims to be a union of the Griffon and Pony species, achieved under force. Under his regime, Griffon culture is being stamped out, replaced by an unnatural mix of the traditions of both species, in name of an indescipherable higher ideal. [From.GetName] has chosen to rise against it and defend the pride of the Griffons, and their diplomats are on our doorstep, calling us to join the crusade. What shall we do?"
+
+Option A: "Griffons together strong."
+  - triggers: longsword.127
+
+Option B: "That Empire looks scary..."
+
+--------------------------------------------------------------------------------
+EVENT: longsword.127 [triggered by longsword.126]
+--------------------------------------------------------------------------------
+Title: "Vultures from [From.Capital.GetName]"
+Description: "The Griffons refuse to accept the legitimacy of the Griffking Empire, and rally to war against us. Today, [From.GetName] has cut all ties with us, joining an increasingly wide coalition of Griffon states which seek to evict us from Herzland. Another traitor to add to the list of challenges which our Vadeiva will overcome."
+
+Option A: "They will perish like the rest."
+  - add_war_support = 0.01
+  - add_manpower = 1000

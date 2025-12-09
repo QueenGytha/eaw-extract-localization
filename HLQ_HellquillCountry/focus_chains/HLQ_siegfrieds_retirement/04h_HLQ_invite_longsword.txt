@@ -1,0 +1,71 @@
+================================================================================
+FOCUS: HLQ_invite_longsword
+================================================================================
+Name: "Invite Our Friends"
+Description: "For a long time, Hellquill and Longsword have cooperated as friends and allies to combat the Ponies to the East. Now, as we have made peace, it is time to reach out to the Longswordian and help them heal from the wounds of the civil war. Our great society won't be whole without the Longswordians."
+
+Prerequisites: (HLQ_duchy OR HLQ_republic OR HLQ_the_ponies OR HLQ_the_bund)
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - triggers: hellquill.15
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.15
+--------------------------------------------------------------------------------
+Title: "Dealing with Longsword"
+Description: "Our nation has changed a lot during these past couple of months. From an ancient knightly order, we have reformed ourselves into something greater, a place where two races can cooperate and coexist with one another. Our neighbours, friends and old allies of Longsword to the south, however, have not seen reason just yet. It is time we approached them, as friends, and invited them to join us. Only through unification can we guarantee that no further blood is shed between Griffons and ponies."
+
+Option A: "Let us talk to our friends."
+  - triggers: hellquill.16
+
+Option B: "Sadly, blood must be shed for unification."
+  - add_political_power = 50
+  - add_political_power = -100
+  - add_war_support = 0.05
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.16 [triggered by hellquill.15]
+--------------------------------------------------------------------------------
+Title: "An Offer From Hellquill"
+Description: "Our neighbours and ancient allies to the north, Hellquill, have sent us a telegram today. It attempts to charm us and portrays our alliance and friendship in great detail, but the main point of it is Unification. The Hellquillians ask for us to surrender our nation to them for peaceful unification under their banner. All our griffons (and ponies) would receive immediate citizenship and protection from Hellquill. What should our response be? Do we unite with our friends? Or is this the time to finally break ties with them?"
+
+Option A: "We shall join them in harmony."
+  - annex_country
+  - triggers: hellquill.17
+
+Option B: "We politely refuse."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: hellquill.18
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.17 [triggered by hellquill.16]
+--------------------------------------------------------------------------------
+Title: "Longsword Accepts"
+Description: "Huzzah! Our friends and allies in Longsword have seen reason in our polite request and have given in to our request for unification. Henceforth, Hellquillians and Longswordians shall stand as one, together!"
+
+Option A: "Great!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.18 [triggered by hellquill.17]
+--------------------------------------------------------------------------------
+Title: "Longsword Declines"
+Description: "It appears that despite our best efforts and kindest words, Longsword has declined our request for unification. This is most unfortunate, and poses a dangerous question to us: Do we accept their decision? Or do we ensure lasting peace between ponies and Griffons by taking them by force?"
+
+Option A: "An unfortunate decision."
+  - add_political_power = -50
+  - add_stability = 0.05
+
+Option B: "Forceful unification it is, then."
+  - add_political_power = 50
+  - add_political_power = -50
+  - add_war_support = 0.05
+  - create_wargoal

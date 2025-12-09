@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: LAK_protectionist_policies
+================================================================================
+Name: "Officialise Workers' Rights Legislature"
+Description: "In the past, the workers of Rumare have had a few rights and favorable dealings with industry, though on the whole, this has never been formalized. Doing so now will help to draw more workers, and keep our quality and capability on the up and up."
+
+Prerequisites: LAK_industry_technology
+Cost: 8 days
+
+Effects:
+  - add_ideas = LAK_protectionist_policies_idea
+  - Grants Idea: "Modern Workers' Rights Legislature"
+    Description: "Even though historically Rumare's workers have had more rights than any others in Griffonia, this has never been formalized until now. The government has drafted and passed legislation officially recognizing several rights to Rumare's workers, including the right to unionize and collectively bargain with their employers."
+  - triggers: dawn.11
+
+--------------------------------------------------------------------------------
+EVENT: dawn.11
+--------------------------------------------------------------------------------
+Title: "Unions Expand"
+Description: "With the increase in the number of local businesses the local unemployment rate has fallen to nearly unheard of lows. This has resulted in a spike in collective bargaining as both Employers and Employees have realised that the power balance has swung to the workers as in this new market, a skilled worker can always find a new job but a stingy employer may not be able to find someone to take his place."
+
+Option A: "As long as they aren't causing trouble"
+  - add_political_power = -25
+  - add_stability = 0.025

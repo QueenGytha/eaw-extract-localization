@@ -1,0 +1,92 @@
+================================================================================
+DECISION: KIS_stop_corporate_war_mission
+================================================================================
+Name: "Sycee-Guild Rivalry"
+Description: "The dangerous rivalry between the Sycee Trading House and the All-Kiria Artificiers' Guild has reached a boiling point. Their competition escalates as tensions mount, with both sides mobilising increasing numbers of para-militia units and resorting to serious acts of sabotage, trade interdiction and commercial warfare. Sycee-Guild tensions must be defused lest they erupt into open conflict between the Empire's two most powerful VasCorps."
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - kirin_council.505
+  - kirin_council.506
+  - kirin_council.507
+  - kirin_utility.43
+  - kirin_utility.56
+  - kirin_council.503
+  - kirin_council.504
+  - kirin_council.502
+  - kirin_council.501
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.505
+--------------------------------------------------------------------------------
+Title: "Corporate Madness"
+Description: "Cypress Snow was surprised to see the half-emptied bottle of brandy sitting on Chairkirin Current's desk when he entered his study. It wasn't that the NAKP's chairkirin was enjoying a drink that surprised him, but rather the brand. It was fairly cheap stuff, strong but lacking in the flavors and subtleties of finer brands. Looks like the Chairkirin intended to replace tonight's headache with a much stronger one tomorrow morning.\n\nStill, Cypress opened with a friendly jab as he sat down across from Fickle, who stared into the glass he swirled with his magic. "I thought I taught you to drink better than that in Yale," he teased him. Current scoffed lightly, but he didn't return the barb, and Cypress' features grew sterner. "That bad?"\n\n"Never before has the "Vas" part of "VasCorps" felt more fitting than now," Current said with a sigh, and he pushed a dossier over to Cypress. As the elder kirin leafed through it, Current elaborated. "The situation with Sycee and the Guild is deteriorating faster than anykirin would have thought. There's been an alarming increase in mercenary activities and terror attacks in the land those two control, each with enough plausible deniability for the VasCorps to deny any involvement. There was a shootout at the Grand Canterlot Teahouse, for example. My sources claim that Sycee-sponsored operatives attacked and destroyed the Guild's subsidiary. Many kirin went nirik and the whole thing burned down. The whole neighborhood was filled with paper houses that went up in flames too; we're still sifting through the dead."\n\n"I thought I heard something to that effect," Cypress agreed. "And I take it the other VasCorps haven't had much to say?"\n\n"They have not. They're probably negotiating with both sides as we speak. For now we can assume they're loyal, but tomorrow isn't today..." Current sighed and took another drink from his glass, a long and slow one. When he set it down he shook his head. "Maybe they know something we don't. I can't tell. And now I feel like a king sitting on his throne watching his vassals quarrel among each other, wondering how long I can hold my realm together. I think you'll forgive me a stiff drink over a good one in times like these.""
+
+Option A: "Aye, I do. Pour me one as well, while you're at it."
+  - add_political_power = -75
+  - add_stability = -0.05
+  - triggers: kirin_council.506
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.506
+--------------------------------------------------------------------------------
+Title: "Corporate Ultimatums"
+Description: ""Start it," Fickle Current said as soon as he sat down in his chair. The early hour of the emergency meeting left him rubbing at his eyes as he settled in; he would need a double shot of espresso when this was over just to get himself back up to speed. "Let's hear the bad news."\n\nA mare in a black suit nodded and pulled a sheet of paper out of her briefcase as Fickle and the other kirin of the NAKP's executive council leaned in closer to hear her words. "At midnight last night, the Artificiers' Guild issued an ultimatum to Sycee to cease all aggression and pay reparations in damages for the actions they have undertaken against the Guild's holdings and corporate interests. They claim that Sycee's actions are illegal and contrary to the Imperial Code and the Way of Fire, and a direct challenge to the ultimate authority of the NAKP's rule of Kiria and the divine authority of the Matriarch Superior. Once again, they denied all involvement in the death of Sycee's former chairmare and expressed their desires to return to a more respectful business relationship."\n\nThe mare set the paper down and picked up another one. "Sycee's response was an immediate repudiation of the Guild's ultimatum. Chairmare Silver Silks reiterated her demands that the Artificers' Guild formally apologize for the murder of her aunt and to pay reparations to the Trading Houses in light of their heinous acts of corporate espionage and murder. She stressed that Sycee would be forced to take 'extraordinary action' to recoup its losses at the hooves of the Guild if it did not do so. The Guild immediately rejected Sycee's counter demands, and that's where things stand now. The other VasCorps have begun evacuating their assets and capital from the rival guilds' headquarters in Sycee and Massicot, as they claim they are too dangerous to continue to do business in."\n\nThe mare set down her papers and looked Current in the eyes. "As of a little over an hour ago, we have heard reports of intensifying fighting in Sycee and Massicot. The two VasCorps are no longer denying their involvement in each other's affairs, it would seem. Kirin have been identified on both sides wearing the uniforms and wielding the weapons of each VasCorp's preferred security forces. I think we all know what this means.""
+
+Option A: "We're standing on the brink of a war between two VasCorps."
+  - add_stability = -0.01
+  - triggers: kirin_council.507
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.507
+--------------------------------------------------------------------------------
+Title: "Corporate War"
+Description: "The ExecCo was in turmoil, and Fickle Current had been up since dawn pulling his mane out.\n\nThere was no more pretense to the game anymore: earlier that week, the Sycee Trading House and the All-Kiria Artificers' Guild had formally declared the beginning of 'hostile business relations' with each other, immediately followed by clashes and open combat between the two VasCorp's private security arms in the fields of the Vespertine Valley. In Sycee's holdings from the Comely Cape to the Peaks of Peril, and in the Guild's demesne from their Massicot headquarters to the southeastern coastlands, the two VasCorps had locked down their territory, rallied their private armies, and set all their industry and subsidiaries to produce equipment and materiel for a war at full bore. Even in Vermilion, the rumbling of distant artillery was difficult to ignore.\n\nThe problems did not stop there; no, they were only the beginning. The war was already undercutting the NAKP's authority over the Realm, as banners that would normally be supplied to the Imperial Kirian Army by the Guild and Sycee had instead defected to their parent corporations and both sides refused to engage in dialogue with the ExecCo while there was still 'unfinished business' to be dealt with. A consortium of the VasCorps led by the Sorghum Foundry had unilaterally declared that they would keep the conflict out of the heartlands of the Realm, and established the Mellifluve Delta Authority that would answer to the consortium's board, not the ExecCo. On top of that, local NAKP governors and commanders of Civil Defense in the western reaches of the Realm had declared the Government for Peace and Security in the West, effectively establishing a western governorate independent of the party's control. In the blink of an eye, Fickle Current found his hold on the Realm effectively quartered with nothing more than lip service from its constituents to assure him of their loyalty.\n\nBut to Current, that was not the worst part. The worst came when the ExecCo preemptively vetoed any attempts by the state to intervene in what was happening, citing Article 12 of the Imperial Code and stressing that the state must not interfere in intercorporate affairs without the consent of all the corporate parties involved. Even his own board was in revolt against him, and there was nothing Current could do to rein them in. And with the situation as volatile as it was, there was nothing he could do but sit and wait and pray that he could find a solution before the Realm's nationalist-corporatist experiment went up in flames."
+
+Option A: "We have to find a way to put a stop to this infighting!"
+  - add_stability = -0.1
+  - add_ideas = KIS_sycee_guild_corporate_dispute
+  - Grants Idea: "The Sycee-Guild Corporate War"
+    Description: "The Sycee-Guild Corporate War, also known as the Kirian Corporate War or the KirCorWar, is the high-powered armed conflict between the Empire of Kiria's two largest Vassal Corporations: the Sycee Trading House and the All-Kiria Artificers' Guild. With the corporate heartlands of the two warring VasCorps having seceded from the Empire in all but name and with Vermilion cut off from its western territories, the KirCorWar will leave lasting scars on the industrial, economic and political landscape of Kiria."
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.503
+--------------------------------------------------------------------------------
+Title: "Silver Silks Appointed Sycee Chairmare"
+Description: "[This.GetNewspaperHeader]In an emergency meeting of Sycee Trading House's board of directors, Silver Silks, the niece of Madame Silvertael and heir-apparent to the Sycee fortune, was unanimously appointed by the board to fill the position of chairmare after her aunt's untimely demise. Citing evidence gathered from the crash site from the Procurate of Rhapsody's investigator-magistrates, Silver's first statement as chairmare was to accuse the All-Kiria Artificers' Guild of arranging the hijacking of her aunt's airship by terrorists. The Guild immediately responded that such heinous accusations are false and announced it would commence libel proceedings against Sycee. Silver Silks, in turn, announced that the Trading House would reallocate its legal funding toward an increase in the budget of its security assets, a response mirrored by the Artificers' Guild."
+
+Option A: "It seems like this conflict is about to move out of the courthouse and into the field..."
+  - add_political_power = -75
+  - triggers: kirin_council.504
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.504
+--------------------------------------------------------------------------------
+Title: "Corporate Terror"
+Description: "Fickle Current rubbed his eyes and frowned into his cup of coffee as the Iron Chrysanthemum captain in the boardroom explained the situation to him, Cypress Snow, and several other high ranking kirin of the NAKP. The sun had yet to rise, and wouldn't for several more hours, but the developing situation in the Empire was grave enough that it required an immediate meeting despite the early hour of the morning.\n\nAs Current listened to the captain's report, his eyes grew darker, his frown sharper, even as the other kirin present muttered in alarm or disquiet. The situation over the dispute between the Sycee Trading House and the Artificers' Guild was growing and escalating at an alarming rate. In Fragrance alone there had been two dozen hostile takeover attempts of Sycee or Guild subsidiaries by corporate raiders. The two VasCorps had begun using their security forces to interdict and seize convoys of goods and supplies belonging to their rival, and several reports of violent clashes between the two sides had already been reported and verified by the NAKP's investigative apparatus. On top of that, the Guild Technical College on the outskirts of Massicot was attacked by guerrillas flying the banner of the Cascading Sparks, the flag of the rebellious western provinces, with students and faculty butchered and their labs and libraries burned to the ground; the Guild accused Sycee of staging the attack, but Sycee denied any involvement. Then there was the chilling story of a Sycee showroom raided by a paramilitary force wielding magitech rifles and wearing the patches of the defunct Realm and Harmony Party, with the top executives of several Sycee subsidiaries who were there on a meeting murdered in the chaos; Sycee accused the Guild of staging the attack, but the Guild denied any involvement. It appeared the two companies were engaging in espionage and banditry using the symbols of the Empire's enemies for plausible deniability.\n\nThe news was proving devastating to the economy, with stocks tumbling and the NAKP having to reach deep into its coffers to stabilize the markets. On top of that, the Marksist-Stallionist Workers' Party of Kiria was growing in size and staging strikes and trot-outs all across Greater Providence, and the NAKP found itself stretched thin to stop those subversive activities. But even then, it was clear that the strikes would hurt Sycee's sweatshops far more than they would the Guild's studios, and it left little wonder as to where such a fringe political group managed to find the funds to organize to such an extent..."
+
+Option A: "Sycee and the Guild are playing dangerous games, and we're caught in the middle!"
+  - add_stability = -0.01
+  - triggers: kirin_council.505
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.502
+--------------------------------------------------------------------------------
+Title: "Terror in the Open Skies"
+Description: "[This.GetNewspaperHeader]A little after 3AM last night, an airship crashed into the ocean near the town of Jubilee, its fuel burning on the water for hours before it was finally exhausted. After an extensive search and rescue operation, reports have confirmed that the airship belonged to Madame Silvertael, the chairmare of the Sycee Trading House, who was due to arrive in [KIS.Capital.GetName] this morning. How the airship ended up so far off course is unknown, but the current rumors suggest that anarchists hijacked and redirected the ship before crashing it into the ocean. Whether intentional or not, as of yet there have been no signs of survivors, and it is believed that Madame Silvertael perished in the crash."
+
+Option A: "What does this mean for Sycee?"
+  - add_political_power = -75
+  - triggers: kirin_council.503
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.501
+--------------------------------------------------------------------------------
+Title: "Raising the Stakes"
+Description: "If there was one thing that anykirin knew about Madame Silvertael, it was that the chairmare of the Sycee Trading Houses fought like a pitbull. But the old mare's arena was not the field of battle; no, hers was the courtroom, her sword her pen, her shield her encyclopedic knowledge of law and procedure. And when she squared off against an opponent before a judge, her arguments would bite hard and drag her unfortunate victim down into the dirt until Sycee's coffers bled it dry under mountains of litigation.\n\nAnd so it was as Madame Silvertael boarded her airship with Sycee's negotiation team en route to [KIS.Capital.GetName]. As the discontent and jockeying between the Trading House and the Artificers' Guild festered, the two VasCorps had taken to litigious thrusts, parries, and ripostes at each other in the Realm's courts. But litigation was expensive, especially between two heavyweight fighters with deep coffers and the willingness to go all-in to box out the competition, and so Madame Silvertael, once a renowned and notoriously successful lawyer in Skyfall before returning to Kiria, had decided to personally involve herself in the fight. By throwing her hat into the ring, Sycee's chairmare hoped to deliver a final, crushing blow to the Artificers' Guild.\n\nAs she addressed a crowd of gathered reporters before stepping onto her airship, the old mare assured them that it was her goal to find a resolution that pleases everykirin, as the ongoing feud benefitted nokirin. And, with a smile, she hinted that she'd already found an angle of attack that would deliver a fatal blow to the Guild's lawsuits and prove Sycee was in the right the entire time."
+
+Option A: "The House calls."
+  - set_country_flag = KIS_corporate_war_happened_flag
+

@@ -1,0 +1,71 @@
+================================================================================
+DECISION: RIV_invite_country_decision
+================================================================================
+Name: "Offer Membership to [From.GetName]"
+Description: "Formally ask [From.GetName] to join the treaty of Coltstream."
+
+
+Triggered Events:
+  - riverfed.12
+  - FIR.3
+  - riverfed.122
+  - riverfed.13
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.12
+--------------------------------------------------------------------------------
+Title: "[From.GetName] has Invited Us to Join the Treaty of Coltstream"
+Description: "We have been invited to join the Treaty of Coltstream, guaranteeing mutual defence in the event of an attack. The treaty, however, seems to be more than just that. The member states work together on all sorts of issues and are looking to intensify this cooperation. We must consider carefully if that is truly the road we want to take."
+
+Option A: "Sign the treaty, this is our best shot at preserving peace and harmony."
+  - add_ideas = RIV_member_state
+  - Grants Idea: "Treaty of Coltstream Member"
+    Description: "This state has signed the Treaty of Coltstream. In 898 the River Coalition was founded, following Emperor Grover II's destructive invasion and the continuous raids by neighbouring griffons and deer. The founding members of the treaty were Lake City, Bakara, River Republic and Nimbusia. Although the treaty has been mainly a defensive alliance since its inception, some politicians and their supporters advocate to expand the treaty to allow for more cooperation between the states of the River Coalition.\n\n§YThe River Coalition is primarily a defensive alliance. Therefore, member states cannot join offensive wars unless they are waged by the Coalition leader.§!"
+  - triggers: FIR.3
+  - triggers: riverfed.122
+
+Option B: "We are not interested at this time."
+  - triggers: riverfed.13
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.3 [triggered by FIR.3]
+--------------------------------------------------------------------------------
+Title: "Our application is accepted!"
+Description: "Our application has been accepted. We have signed the Treaty of Coltstream, and are now a full member of the River Federation."
+
+Option A: "Excellent."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.122 [triggered by riverfed.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Signs the Treaty"
+Description: "[From.GetNameDefCap] was invited by us to join the Treaty of Coltstream to further mutual cooperation. Their ambassador appeared today with the treaty signed and ratified. With [From.GetNameDef] joining the treaty, we are even stronger against outside threats."
+
+Option A: "A joyous occasion!"
+  - add_ideas = RIV_member_state
+  - Grants Idea: "Treaty of Coltstream Member"
+    Description: "This state has signed the Treaty of Coltstream. In 898 the River Coalition was founded, following Emperor Grover II's destructive invasion and the continuous raids by neighbouring griffons and deer. The founding members of the treaty were Lake City, Bakara, River Republic and Nimbusia. Although the treaty has been mainly a defensive alliance since its inception, some politicians and their supporters advocate to expand the treaty to allow for more cooperation between the states of the River Coalition.\n\n§YThe River Coalition is primarily a defensive alliance. Therefore, member states cannot join offensive wars unless they are waged by the Coalition leader.§!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: riverfed.13 [triggered by riverfed.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Declined to Join"
+Description: "[From.GetName] does not want to join the Treaty of Coltstream. In an official statement, the country declared that although they appreciate the values of the Riverlands, they do not see a place for themselves in the treaty just yet. Nevertheless, [From.GetName] has said that their rejection does not have to mean the end of our friendship."
+
+Option A: "At least we can still be friends?"
+

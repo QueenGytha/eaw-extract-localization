@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: NCH_armoured_vehicles
+================================================================================
+Name: "KLAA Prototypes"
+Description: "The Changeling Lands are at the cutting edge of armour development, and it would be remiss of us to not approach one of their famed designer companies for some of their armoured behemoths. Perhaps they may even be willing to set up a mutual company on Greneclyf dedicated to the develompent of tanks."
+
+Prerequisites: NCH_purchase_production_licenses
+Cost: 6 days
+
+Effects:
+  - triggers: greneclyf.82
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.82
+--------------------------------------------------------------------------------
+Title: "An offer from Greneclyf"
+Description: "An envoy from Greneclyf came today. They asked us to encourage one of our tank production companies to do business in their country. This will no doubt grant them their expertise. Shall we oblige their request?"
+
+Option A: "Yes."
+  - triggers: greneclyf.89
+
+Option B: "No."
+  - triggers: greneclyf.90
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.89 [triggered by greneclyf.82]
+--------------------------------------------------------------------------------
+Title: "Tanks for Greneclyf"
+Description: "The Tank Manufacturer we contacted has accepted our offer to allow them to do business in Greneclyf."
+
+Option A: "Now this is a war machine!"
+  - set_country_flag = NCH_KLA_flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.90 [triggered by greneclyf.89]
+--------------------------------------------------------------------------------
+Title: "No tanks for us"
+Description: "The Tank Manufacturer we contacted has declined our offer to allow them to do business in Greneclyf."
+
+Option A: "I liked their tanks."

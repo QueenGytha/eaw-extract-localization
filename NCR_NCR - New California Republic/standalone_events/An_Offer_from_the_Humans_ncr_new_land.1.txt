@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: ncr_new_land.1
+
+TRIGGERED BY:
+  [DECISION] NCR_equestrian_claims "Equestrian Expansion Plans"
+           from: NCR_decisions.txt
+  [DECISION] NCR_suggestion_to_buffalo "Suggest Statehood and Autonomy to Buffalos"
+           from: NCR_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: NCR_decisions.txt
+  [DECISION] BUF "Buffalo Lands"
+           from: NCR_decisions.txt
+
+Events in chain: ncr_new_land.1, ncr_new_land.2, ncr_new_land.3
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_new_land.1
+--------------------------------------------------------------------------------
+Title: "An Offer from the Humans"
+Description: "It has been many years since something last happened of note in these reaches. Yes, there was the ponies, but this, this is has broken all barriers for what we thought possible. Bipedal...metal creatures with outreageous weapons showed up a few scant days ago, bearing envoys for Strongheart. They have given a very interesting proposal that we've been advised to look closer at. The proposal would, no doubts effectively make us subservient on the strange humans, but, we've been promised, that the humans would in turn agree to bring our nation into a new, more modern era of technology, one which they promise will be just as good, if not better than Equestria."
+
+Option A: "Join up with them."
+  - triggers: ncr_new_land.2
+
+Option B: "Refuse."
+  - triggers: ncr_new_land.3
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_new_land.2 [triggered by ncr_new_land.1]
+--------------------------------------------------------------------------------
+Title: "An Offer Accepted"
+Description: "The Buffalos have accepted our agreement and have opened their borders for us to take over. A strategic piece of real estate indeed and a population which will certainly be useful and loyal in the future. "
+
+Option A: "Here's to many years of cooperation."
+  - set_country_flag = NCR_buffalo_annexation_flag
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: ncr_new_land.3 [triggered by ncr_new_land.1]
+--------------------------------------------------------------------------------
+Title: "An Offer Refused"
+Description: "Despite our generous offer, the Buffalos have said no! They have sealed themselves off and are refusing to talk about our offer. Indeed, they have been instead been reaching out to Equestria instead, for what we guess to be their own agreement."
+
+Option A: "Maybe we need to rethink our strategy."

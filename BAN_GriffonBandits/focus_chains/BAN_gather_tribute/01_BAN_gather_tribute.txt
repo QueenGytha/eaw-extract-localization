@@ -1,0 +1,193 @@
+================================================================================
+FOCUS: BAN_gather_tribute
+================================================================================
+Name: "Gather Tribute"
+Description: "It is that time of the year again, when Blackrock summons the lesser bandit leaders to assemble in Murkbeak and present a cut of their plunder. Hopefully, nogriff will try to swindle Blackrock again. Last time somegriff tried to, he had his wings tied together and was thrown off a mountain."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: bandit.12
+
+--------------------------------------------------------------------------------
+EVENT: bandit.12
+--------------------------------------------------------------------------------
+Title: "Factory Construction Completed"
+Description: "We've put the captives from our most recent raid to good use. As it turns out, some of them have experience in constructing and designing industrial plants. While we have some standards and don't allow slavery here, unlike those shifty zebras, we've promised to set them free if they were to build us a factory. Surprisingly, these griffons did their task with minimal complaint, and now we have a new liquor factory."
+
+Option A: "Excellent."
+  - triggers: bandit.13
+  - triggers: bandit.14
+  - triggers: bandit.15
+  - triggers: bandit.16
+  - triggers: bandit.17
+
+--------------------------------------------------------------------------------
+EVENT: bandit.13 [triggered by bandit.12]
+--------------------------------------------------------------------------------
+Title: "Military Workshop Completed"
+Description: "Through intimidation and coercion, we've got the worthless peasants to build and operate a workshop for producing shiny new firearms. Our diligent overseers will ensure our quotas are met, and that some sort of decent labour experience exists. The second part is optional, of course."
+
+Option A: "More guns!"
+  - triggers: bandit.14
+  - triggers: bandit.15
+  - triggers: bandit.16
+  - triggers: bandit.17
+  - triggers: bandit.18
+
+--------------------------------------------------------------------------------
+EVENT: bandit.14 [triggered by bandit.13]
+--------------------------------------------------------------------------------
+Title: "An Influx of Crooks"
+Description: "Following the mass escapes from various high security prisons across southern Griffonia, a large number of these hardened, vicious griffons have made their way to our lands, seeking sanctuary from the law. We welcome these dashing rogues, provided they refrain from causing excessive trouble."
+
+Option A: "We'll put them to good use."
+  - add_manpower = 10000
+  - add_manpower = 9000
+  - add_manpower = 8000
+  - triggers: bandit.15
+  - triggers: bandit.16
+  - triggers: bandit.17
+  - triggers: bandit.18
+  - triggers: bandit.19
+
+--------------------------------------------------------------------------------
+EVENT: bandit.15 [triggered by bandit.14]
+--------------------------------------------------------------------------------
+Title: "Bandit Cruelty"
+Description: "News has reached Murkbeak about an secluded mountain village being burned down and all of its inhabitants gunned down. From what we could piece together, Gaston, a notoriously dim griffon, was attempting to extort a tribute from the villagers. After they could offer nothing but the clothes off their backs and old grain, Gaston, in a fit of rage, ordered his griffons to slaughter and raze the village to the ground. Afterward, he was strutting around and telling to anyone who listened that they had it coming for being poor."
+
+Option A: "Regrettable, but isn't a real issue."
+  - add_manpower = -5000
+  - add_manpower = -7000
+  - add_manpower = -10000
+  - triggers: bandit.16
+  - triggers: bandit.17
+  - triggers: bandit.18
+  - triggers: bandit.19
+  - triggers: bandit.20
+
+--------------------------------------------------------------------------------
+EVENT: bandit.16 [triggered by bandit.15]
+--------------------------------------------------------------------------------
+Title: "Drunken Disaster"
+Description: "Our firefighters - who also serve as racketeers, bodyguards and fences, depending on the day - had their claws full last night, after an arms factory had suddenly caught fire and burned down to the foundations. Investigation has revealed that during their evening shift, the slacking workers decided to cut their time with drunken revelry. One thing led to another, and the fun quickly ended after they attempted to discover what happens if you were to mix gunpowder, alcohol and a stack of matches."
+
+Option A: "Typical."
+  - triggers: bandit.17
+  - triggers: bandit.18
+  - triggers: bandit.19
+  - triggers: bandit.20
+  - triggers: bandit.21
+
+--------------------------------------------------------------------------------
+EVENT: bandit.17 [triggered by bandit.16]
+--------------------------------------------------------------------------------
+Title: "Peasant Reprisal"
+Description: "Fear keeps the mob in line, that is true, but we've pushed the civilians too hard and they've retaliated by staging an insurrection. While this pitiful rebellion was struck down in a day, it wasn't without its price - homes, stores and factories lie in wrack and ruin. It will take us considerable time to rebuild the vital buildings."
+
+Option A: "There will be consenquences for this."
+  - triggers: bandit.18
+  - triggers: bandit.19
+  - triggers: bandit.20
+  - triggers: bandit.21
+  - triggers: bandit.22
+
+--------------------------------------------------------------------------------
+EVENT: bandit.18 [triggered by bandit.17]
+--------------------------------------------------------------------------------
+Title: "Influx of Drugs"
+Description: "The trafficking drug ring has lately had a surge of success, and perhaps, luck. The plants' yield has been higher than average, and with that, we were able to sell more. The boss will be pleased with the profits, she's been eyeing some fine jewelry lately..."
+
+Option A: "Life is good."
+  - add_political_power = 100
+  - triggers: bandit.19
+  - triggers: bandit.20
+  - triggers: bandit.21
+  - triggers: bandit.22
+  - triggers: bandit.23
+
+--------------------------------------------------------------------------------
+EVENT: bandit.19 [triggered by bandit.18]
+--------------------------------------------------------------------------------
+Title: "Missing Contraband"
+Description: "Blackrock won't be happy with this, not one bit. We've been planning a large trade with one of the biggest Wingbardian mafias for a while - and these birds don't mess around - but few days before the trade was set to take place, we've discovered our stock of drugs has been significantly depleted. The guards swear by their lives that no thief got past them, nor did they indulge in vices - but the fact remains that the Wingbardians will be severely displeased if we renege on our deal. Replenishing our stock on such a quick notice will cut heavily into our profit margin."
+
+Option A: "Of all the..."
+  - add_political_power = -100
+  - triggers: bandit.20
+  - triggers: bandit.21
+  - triggers: bandit.22
+  - triggers: bandit.23
+  - triggers: bandit.24
+
+--------------------------------------------------------------------------------
+EVENT: bandit.20 [triggered by bandit.19]
+--------------------------------------------------------------------------------
+Title: "Raiding the Poncy Nobles"
+Description: "The old nobility that ruled this land long ago has been and still is a thorn in our side. They hide in their mountain holds, plotting their return. While their schemes are nothing but a flight of fancy, to say the least, they still contest our rule and rouse the peasants into committing acts of rebellion. Thus, to teach them a lesson, we've raided one of the weaker holds and depleted it of its inhabitants. The late noble was so kind to leave us a large amount of precious stones and ornaments."
+
+Option A: "I'd like some of that, yes."
+  - triggers: bandit.21
+  - triggers: bandit.22
+  - triggers: bandit.23
+  - triggers: bandit.24
+  - triggers: bandit.12
+
+--------------------------------------------------------------------------------
+EVENT: bandit.21 [triggered by bandit.20]
+--------------------------------------------------------------------------------
+Title: "Caravan Plundered"
+Description: "Everygriff should know that pride marks your end. In a bold attempt, a trade caravan carrying various semi-precious goods, such as imported food, foreign texts, rare materials from Aquileia and so on, has attempted to take a shortcut through our country in order to secure a larger reward from their clients. Needless to say, while their escapade worked for a few days, after our patrols discovered them they were quickly seized and their puny protection was cut down. Should have known better than going through Blackrock's land."
+
+Option A: "Prey stepping into the trap willingly? Amusing."
+  - triggers: bandit.22
+  - triggers: bandit.23
+  - triggers: bandit.24
+  - triggers: bandit.12
+  - triggers: bandit.13
+
+--------------------------------------------------------------------------------
+EVENT: bandit.22 [triggered by bandit.21]
+--------------------------------------------------------------------------------
+Title: "Bandit Infighting"
+Description: "Victory does not always guarantee success in the end, unfortunately. Following a successful raid on a Falconese port town, our raiders started squabbling over dividing the loot. Tensions flared up, rivalries were brought to light, and afterward a shootout occured in which most of our griffons perished. The survivors, driven by greed and fear, seized all of the spoils and have reneged on their oath to Blackrock."
+
+Option A: "They won't live for long."
+  - add_political_power = -100
+  - triggers: bandit.23
+  - triggers: bandit.24
+  - triggers: bandit.12
+  - triggers: bandit.13
+  - triggers: bandit.14
+
+--------------------------------------------------------------------------------
+EVENT: bandit.23 [triggered by bandit.22]
+--------------------------------------------------------------------------------
+Title: "The Raid on Blackrock's Treasury"
+Description: "Blackrock has always had a habit for keeping track of her victories. So much, that she has made a trophy room in her makeshift mansion, which she frequently visits and reminiscences about the good times. It is, of course, heavily guarded by her most loyal bandits.
+
+And yet, this did not deter a flock of foreign criminals who had immigrated here recently. Showing that there is no honour among thieves, these daring griffons have plotted to abscond with the boss' riches for a long time, and last night, their efforts came to success as they stole Blackrock's entire stash of stolen jewelry - which she enjoys taking from those stiff necked nobles - and fled as quickly as they came. The guards were stumped at being so egregiously duped, and did not have a good day once Blackrock found out..."
+
+Option A: "I will have their beaks for this! You are all incompetent cowards!"
+  - add_political_power = -150
+  - triggers: bandit.24
+  - triggers: bandit.12
+  - triggers: bandit.13
+  - triggers: bandit.14
+  - triggers: bandit.15
+
+--------------------------------------------------------------------------------
+EVENT: bandit.24 [triggered by bandit.23]
+--------------------------------------------------------------------------------
+Title: "An Uneventful Day"
+Description: "Blackrock stood on her balcony, gazing proudly across the lands she called her own. It was good to be the Queen, certainly. Her followers were dedicated and loyal, for all their vices, and her spoils have been growing ever larger. And yet... she began feeling bored of the conventional extravagance. She's been sitting on her rear for long enough, it's time to do something productive instead of making coin castles or playing Stalliongradian roulette. With that, she took flight and headed for the local tavern."
+
+Option A: "A drink, to clear the ennui..."
+  - triggers: bandit.12
+  - triggers: bandit.13
+  - triggers: bandit.14
+  - triggers: bandit.15
+  - triggers: bandit.16

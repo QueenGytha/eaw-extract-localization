@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: WIT_demand_deet
+================================================================================
+Name: "An Ultimatum For The Traitors"
+Description: ""Austurland, too, once proudly served the kingdom of Wittenland, before they grew indolent and slothful, reneging on their oaths and promises. The deer must be reminded who allowed them to settle where there was little land to share, and stress what could occur should they fail to prostrate themselves before their rightful rulers.""
+
+Prerequisites: WIT_demand_coltstream
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.110
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.110
+--------------------------------------------------------------------------------
+Title: "Wittenland Demands Obedience!"
+Description: "When King Wulfric announced his ambitions to restore the glory of Wittenland, it became immediately clear he would sooner or later press his claims on Austurland. These lands had once belonged to Wittenland, before King Haysil II the Lakepony Slayer had granted them to our ancestors as a reward for loyal service during his war against Lake City. However, the treaty signed in 357 ALB stipulated that Austurland would remain a vassal state, bound to serve the Wittenlandic Kings and Queens. During Wittenland's age of decadence, this treaty was broken and the Jarls of Austurland never again swore oaths to reassure their loyalty to the monarchy.
+
+Now Wittenland is rising in strength, and our past decisions are coming back to haunt us. As feared, King Wulfric has issued an ultimatum, demanding [Root.GetLeader] to kneel before him and swear an oath, or else Wittenland will reclaim its rightful lands by force.
+
+Our leader must now decide how to respond to this threat. Will we seek to restore our honour by respecting the ancient treaty, or will we fight to the death to preserve our precious freedom?"
+
+Option A: "Issue a formal apology and bend the knee."
+  - add_political_power = -100
+  - triggers: wittenland.113
+
+Option B: "We bow to no one!"
+  - triggers: wittenland.114
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.113 [triggered by wittenland.110]
+--------------------------------------------------------------------------------
+Title: "Austurland Bends The Knee"
+Description: "[From.GetLeader] of Austurland has wisely decided to accept our demands and has travelled to Wittenburgh to apologize for their ancestors' error and to swear an oath of loyalty before King Wulfric. It seems the deer have chosen to regain their lost honour by respecting the treaty which their forebears broke so long ago. They will be faithful and useful servants in our quest to restore the ancient High Kingdom."
+
+Option A: "Everything proceeds as planned."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.114 [triggered by wittenland.113]
+--------------------------------------------------------------------------------
+Title: "Austurland Defies Us"
+Description: "[From.GetLeader] of Austurland has foolishly decided to refuse our demands to swear an oath of loyalty. The ancient treaty signed their ancestors will remain broken and the deer have proven what dishonourable traitors they truly are. If we want to reclaim lands which rightfully belong to us, it seems we have no choice but to use military force against these savages."
+
+Option A: "To war!"
+  - create_wargoal

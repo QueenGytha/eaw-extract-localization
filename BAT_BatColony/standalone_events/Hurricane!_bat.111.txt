@@ -1,0 +1,59 @@
+================================================================================
+EVENT CHAIN: bat.111
+
+TRIGGERED BY:
+  [EVENT] bat.111
+
+Events in chain: bat.111, warzena.1, hippogriff.1
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.111
+--------------------------------------------------------------------------------
+Title: "Hurricane!"
+Description: "Our naval patrols reported a massive hurricane descending on our state, likely to cause extreme loss of life. [ROOT.GetLeader] ordered a massive contingent of pegasi and thestrals to engage with the storm and redirect it away. Most conveniently, the hippogriffs are well within the range we could deflect it. Although the storm still grazed our northernmost provinces, and many heroic soldiers gave their lives trying to control this storm, in the end we were successful. We are confident that this will strike a powerful blow against the hippogriffs."
+
+Option A: "Enjoy your present, [HIP.GetName]!"
+  - add_manpower = -250
+  - add_manpower = -500
+  - add_manpower = -350
+  - add_manpower = -250
+  - add_manpower = -500
+  - triggers: warzena.1
+  - triggers: hippogriff.1
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: warzena.1 [triggered by bat.111]
+--------------------------------------------------------------------------------
+Title: "Hurricane!"
+Description: "A powerful hurricane glanced off the edge of our coastline. Inland flooding led to many deaths, and our roads lie buried in mud."
+
+Option A: "That's horrible."
+  - add_manpower = -250
+  - add_manpower = -500
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.1 [triggered by bat.111]
+--------------------------------------------------------------------------------
+Title: "Hurricane!"
+Description: "A devastating hurricane with sustained winds over 220 kilometres per hour slammed into Hippogriffia from Warzena and Chiropterra, with the heaviest damage done to East Aris. Although our ability to shift between hippogriffs and seaponies let us avoid any deaths due to flooding, it provided no protection against the trees hurled through the air or the gusts slamming us into walls. The death toll is thankfully low, although the property damage is devastating. The economic impact of this disaster cannot yet be calculated, and many seaponies are using it as an evidence that the surface is too dangerous."
+
+Option A: "So much destruction..."
+  - add_manpower = -50
+  - add_manpower = -230
+  - add_manpower = -110
+  - add_manpower = -90
+  - add_manpower = -65
+  - add_manpower = -25
+  - add_manpower = -20
+  - add_manpower = -20

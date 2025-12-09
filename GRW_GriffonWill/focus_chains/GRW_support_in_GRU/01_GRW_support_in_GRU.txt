@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: GRW_support_in_GRU
+================================================================================
+Name: "Support In Gryphus"
+Description: "There are several partisan rebel groups hiding out in the forests of northern part of Gryphus. We must send an envoy and ask them to join us in the final push in the civil war."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: prywhen.37
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.37
+--------------------------------------------------------------------------------
+Title: "Possible Support From Gryphus"
+Description: "There are several partisan rebel groups hiding out in the forests of the northern part of Gryphus. We must send an envoy and ask them to join us in the final push in our own civil war. It is a much better option than fighting in the forests endlessly with victory nowhere in sight."
+
+Option A: "Great."
+  - triggers: prywhen.39
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.39 [triggered by prywhen.37]
+--------------------------------------------------------------------------------
+Title: "Support For The Prywhenian Liberation Army"
+Description: "We may provide support for [GRW.GetNameDef] in their struggle for freedom, shall we? While this will obviously cost us griffonpower that could be used elsewhere, the experience gained by our volunteers could prove to be invaluable."
+
+Option A: "Yes."
+  - add_manpower = -4000
+  - set_country_flag = supported_GRW
+  - triggers: prywhen.40
+
+Option B: "No."
+  - triggers: prywhen.56
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.40 [triggered by prywhen.39]
+--------------------------------------------------------------------------------
+Title: "Volunteers Arrived!"
+Description: "[From.GetNameDefCap] has arranged for more volunteer brigades to help us in our struggle to spread the revolution."
+
+Option A: "Fantastic!"
+  - add_manpower = 4000
+  - set_country_flag = LUS_volunteers_arrived
+  - set_country_flag = GRY_volunteers_arrived
+  - set_country_flag = GRU_volunteers_arrived
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.56 [triggered by prywhen.40]
+--------------------------------------------------------------------------------
+Title: "Volunteers Denied!"
+Description: "[From.GetNameDefCap] has denied our request for help in the struggle against monarchism and oppresion."
+
+Option A: "Curses!"

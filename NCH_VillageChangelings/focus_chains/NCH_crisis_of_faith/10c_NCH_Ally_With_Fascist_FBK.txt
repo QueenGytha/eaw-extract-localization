@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: NCH_Ally_With_Fascist_FBK
+================================================================================
+Name: "Offer an Alliance"
+Description: "With Farbrook having similar goals to our own, it might be best to rekindle our friendship for a new purpose. Who knows? Perhaps with them on our side, our military ventures will prove to be far easier."
+
+Prerequisites: NCH_plan_white
+Cost: 3 days
+
+Effects:
+  - triggers: greneclyf.70
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.70
+--------------------------------------------------------------------------------
+Title: "An Alliance with Farbrook"
+Description: "Farbrook has been our ally for generations. We should send a formal request for an alliance."
+
+Option A: "Here we go."
+  - triggers: greneclyf.71
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.71 [triggered by greneclyf.70]
+--------------------------------------------------------------------------------
+Title: "Greneclyf wants an alliance"
+Description: "The state of Greneclyf wants to ally with us. How should we respond?"
+
+Option A: "We Decline."
+  - triggers: greneclyf.72
+
+Option B: "We Accept."
+  - triggers: greneclyf.73
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.72 [triggered by greneclyf.71]
+--------------------------------------------------------------------------------
+Title: "Farbrook Declines"
+Description: "Farbrook has declined our offer of an alliance"
+
+Option A: "Drat."
+  - set_country_flag = NCH_Plan_White_Flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.73 [triggered by greneclyf.72]
+--------------------------------------------------------------------------------
+Title: "Farbrook Accepts"
+Description: "Farbrook has accepted our alliance"
+
+Option A: "Excellent."
+  - set_country_flag = NCH_FBK_Allied_Fascist_Flag

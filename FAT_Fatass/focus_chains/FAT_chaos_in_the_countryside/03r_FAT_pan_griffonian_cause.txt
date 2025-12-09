@@ -1,0 +1,150 @@
+================================================================================
+FOCUS: FAT_pan_griffonian_cause
+================================================================================
+Name: "The Republican Pact"
+Description: "Griffons all over Griffonia wish to rid the land of the Monarchy just as we do. They are our allies and friends. We shall make an effort to befriend them and have them join us in our great effort of liberation of the continent."
+
+Prerequisites: (FAT_the_task_ahead OR FAT_the_griffons_tutelage)
+Cost: 4 days
+
+Effects:
+  - add_ideas = FAT_republican_pact
+  - add_timed_idea
+  - Grants Idea: "The Republican Pact"
+    Description: "If one country in the Pact is attacked by [GRI.GetNameDef], or if [FAT.GetNameDef] attacks [GRI.GetNameDef], all other members will be called to war. Members already at war with [GRI.GetNameDef] will not be called."
+  - Grants Idea: "Extra Supplies"
+  - triggers: griffonRepublic.2
+  - triggers: griffonRepublic.2
+  - triggers: griffonRepublic.2
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.2
+--------------------------------------------------------------------------------
+Title: "Griffonian Republic has invited us to the Republican Pact"
+Description: "We have been invited by the Griffonian Republic to join the Republican Pact, a military, economic and political alliance that aims to unite all Griffonian Republics against foreign aggression. In the event of invasion, they would lend us a claw or, if they are attacked, we would be obliged to aid them, in turn."
+
+Option A: "Yes, we will join the Republic in their struggle."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.6
+
+Option B: "We cannot join them, but we would appreciate their help."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.66
+
+Option C: "We are better off on our own."
+  - triggers: griffonRepublic.7
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.6 [triggered by griffonRepublic.2]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] joins our Faction!"
+Description: "We have just received confirmation that [From.GetName] has officially agreed to join our faction!"
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.66 [triggered by griffonRepublic.6]
+--------------------------------------------------------------------------------
+Title: "Mutual Guarantees"
+Description: "[From.GetName] has decided that it would be in their best interest to fully join our Pact, though they have made it clear that they did not want to fully commit - thus, a treaty against the Empire has been signed."
+
+Option A: "Works for me."
+  - add_ideas = FAT_republican_pact
+  - Grants Idea: "The Republican Pact"
+    Description: "If one country in the Pact is attacked by [GRI.GetNameDef], or if [FAT.GetNameDef] attacks [GRI.GetNameDef], all other members will be called to war. Members already at war with [GRI.GetNameDef] will not be called."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.7 [triggered by griffonRepublic.66]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses!"
+Description: "It seems that [From.GetName] has refused to join us, as we have just received confirmation that they don't wish to partake in our struggle..."
+
+Option A: "What a Shame."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.2
+--------------------------------------------------------------------------------
+Title: "Griffonian Republic has invited us to the Republican Pact"
+Description: "We have been invited by the Griffonian Republic to join the Republican Pact, a military, economic and political alliance that aims to unite all Griffonian Republics against foreign aggression. In the event of invasion, they would lend us a claw or, if they are attacked, we would be obliged to aid them, in turn."
+
+Option A: "Yes, we will join the Republic in their struggle."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.6
+
+Option B: "We cannot join them, but we would appreciate their help."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.66
+
+Option C: "We are better off on our own."
+  - triggers: griffonRepublic.7
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.6 [triggered by griffonRepublic.2]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] joins our Faction!"
+Description: "We have just received confirmation that [From.GetName] has officially agreed to join our faction!"
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.66 [triggered by griffonRepublic.6]
+--------------------------------------------------------------------------------
+Title: "Mutual Guarantees"
+Description: "[From.GetName] has decided that it would be in their best interest to fully join our Pact, though they have made it clear that they did not want to fully commit - thus, a treaty against the Empire has been signed."
+
+Option A: "Works for me."
+  - add_ideas = FAT_republican_pact
+  - Grants Idea: "The Republican Pact"
+    Description: "If one country in the Pact is attacked by [GRI.GetNameDef], or if [FAT.GetNameDef] attacks [GRI.GetNameDef], all other members will be called to war. Members already at war with [GRI.GetNameDef] will not be called."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.7 [triggered by griffonRepublic.66]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses!"
+Description: "It seems that [From.GetName] has refused to join us, as we have just received confirmation that they don't wish to partake in our struggle..."
+
+Option A: "What a Shame."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.2
+--------------------------------------------------------------------------------
+Title: "Griffonian Republic has invited us to the Republican Pact"
+Description: "We have been invited by the Griffonian Republic to join the Republican Pact, a military, economic and political alliance that aims to unite all Griffonian Republics against foreign aggression. In the event of invasion, they would lend us a claw or, if they are attacked, we would be obliged to aid them, in turn."
+
+Option A: "Yes, we will join the Republic in their struggle."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.6
+
+Option B: "We cannot join them, but we would appreciate their help."
+  - set_country_flag = FAT_minor_to_integrate
+  - triggers: griffonRepublic.66
+
+Option C: "We are better off on our own."
+  - triggers: griffonRepublic.7
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.6 [triggered by griffonRepublic.2]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] joins our Faction!"
+Description: "We have just received confirmation that [From.GetName] has officially agreed to join our faction!"
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.66 [triggered by griffonRepublic.6]
+--------------------------------------------------------------------------------
+Title: "Mutual Guarantees"
+Description: "[From.GetName] has decided that it would be in their best interest to fully join our Pact, though they have made it clear that they did not want to fully commit - thus, a treaty against the Empire has been signed."
+
+Option A: "Works for me."
+  - add_ideas = FAT_republican_pact
+  - Grants Idea: "The Republican Pact"
+    Description: "If one country in the Pact is attacked by [GRI.GetNameDef], or if [FAT.GetNameDef] attacks [GRI.GetNameDef], all other members will be called to war. Members already at war with [GRI.GetNameDef] will not be called."
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.7 [triggered by griffonRepublic.66]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses!"
+Description: "It seems that [From.GetName] has refused to join us, as we have just received confirmation that they don't wish to partake in our struggle..."
+
+Option A: "What a Shame."

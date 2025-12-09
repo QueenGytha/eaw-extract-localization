@@ -1,0 +1,134 @@
+================================================================================
+FOCUS: CES_resistance_end
+================================================================================
+Name: "Daring Do and the Heroes of Harmony"
+Description: "The world watches with bated breath as we struggle against the forces of tyranny. As our soldiers fight and die for the hope of a better tomorrow, the Commander can finally commence her plan to utilize her international fame and call any and all nations who sympathize with us to our cause."
+
+Prerequisites: CES_resistance_10_1 AND CES_resistance_10_4
+Cost: 3 days
+
+Effects:
+  - set_country_flag = CES_dealing_with_aggressive_stalliongrad
+  - declare_war_on
+  - declare_war_on
+  - triggers: daring_resistance.11
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.11
+--------------------------------------------------------------------------------
+Title: "Heard 'Round the World"
+Description: "Wires, swaying in the air, had criss-crossed to string telegraph stations, finally dipping into the sea to announce the perseverance of Equestria against the odds. What could've been a dictator's swift and painless rout against Harmony was blunted by the acts of average ponies coming together to do the impossible. This was what Daring had brewed in her mind, drafted on her table, and memorised in her heart: the goal of her trip to a station transmitting to continents beyond.
+
+Two friends flanked each side. Well, Quibble was a stretch of a friend; he still trotted with her, repeatedly shushed out of the gravity of what'd be next. On the other side walked the president, whose muzzle had garnered a wistful smile at the message they'd blast across the seas. Doors creaked open, eyes looked Daring's way—a moment of hesitation or further thought, and she began:
+
+"We live. Every creature that's continued the fight has our unending trust; every one that has fallen, we will forever thank them for keeping us here. But we can't do it alone. There's no shame in admitting it—in fact, we rely on our friends... so our president and I are giving the order to call our friends abroad for help. To the world, we say: Equestria does not stand alone! It is not a weakness but a strength to rely on the bond we've shared for so, so long!"
+
+Huddled in the corner, fast on the telegraph, a familiar wall-eyed mare would do the honours of transmitting Equestria's first call for aid..."
+
+Option A: "They have to come through. They must."
+  - triggers: daring_resistance.16
+  - triggers: daring_resistance.15
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.16 [triggered by daring_resistance.11]
+--------------------------------------------------------------------------------
+Title: "[CES.GetNameDefCap] Calls Us To Arms"
+Description (variant 1): "Just recently, a telegram arrived from across the sea to Mount Aris. It was brought immediately to Posada's attention, as it concerned our friends in the war-torn land of Equestria.
+
+"Dear General Secretary Posada,
+
+"I hope that this message finds you well. Our struggle to reunite Equestria has been long and arduous, but the forces of tyranny work at every turn to prevent us from seeing our peaceful tomorrow. In the past, we have asked you for aid in the form of volunteers and equipment, but now, the reality of our situation has become apparent: we cannot win. Our cause may be just and our morale still high, but victory does not care how right you are or how much you want it. It cares about how strong you are, and right now, we are not strong enough. We need your help. Just as you stopped the Storm King before his shadow overtook the whole of Zebrica, we are asking you to help us stop the tyrants on Equus from overtaking us.
+
+"I know that this is not an easy request. I know that your government might see me as just another dictator. I know that many hippogriffs will perish if you do decide to help us. I know that even with your help, victory would not be certain. But most of all, I know that without your help, the reactionaries you vehemently oppose will seize my home and never let go.
+
+"I often tell my ponies that 'Harmony calls for Heroes', but the reality is that heroes, just like everyone else, can't win alone. They need friends. They need you."
+
+-Commander Daring Do
+
+Posada tentatively set the message down as she raised her hoof to her face. Daring Do sure had a way with words... but she was right, this wasn't an easy request. Her presidium might not even want to help, given Daring's admission that she was technically a dictator. Furthermore, accepting her request would be a commitment that [HIP.GetNameDef] could not back out of if they agreed to help. After a while, Posada stood from her seat with her decision made."
+Description (variant 2): "Just recently, a telegram arrived from across the sea to Mount Aris. It was brought immediately to [HIP.GetLeader]'s attention, as it concerned our friends in the war-torn land of Equestria.
+
+"Dear [HIP.GetLeader],
+
+"I hope that this message finds you well. Our struggle to reunite Equestria has been long and arduous, but the forces of tyranny work at every turn to prevent us from seeing our peaceful tomorrow. In the past, we have asked you for aid in the form of volunteers and equipment, but now, the reality of our situation has become apparent: we cannot win. Our cause may be just and our morale still high, but victory does not care how right you are or how much you want it. It cares about how strong you are, and right now, we are not strong enough. We need your help. Just as you stopped the Storm King before his shadow overtook the whole of Zebrica, we are asking you to help us stop the tyrants on Equus from overtaking us.
+
+"I know that this is not an easy request. I know that your government might see me as just another dictator. I know that many hippogriffs will perish if you do decide to help us. I know that even with your help, victory would not be certain. But most of all, I know that without your help, harmony on Equus will slowly wither and die.
+
+"I often tell my ponies that 'Harmony calls for Heroes', but the reality is that heroes, just like everyone else, can't win alone. They need friends. They need you."
+
+-Commander Daring Do
+
+[HIP.GetLeader] tentatively set the message down as she raised her claw to her beak. Daring Do sure had a way with words... but she was right, this wasn't an easy request. It would be a commitment that [HIP.GetNameDef] could not back out of if they agreed to help. After a moment, [HIP.GetLeader] stood from her seat with her decision made."
+Description (variant 3): [daring_resistance.16.desc_harmony - not found]
+
+Option A: "Equestria has called for aid, and [HIP.GetNameDef] will answer."
+  - add_war_support = 0.1
+  - triggers: daring_resistance.37
+
+Option B: "We cannot help them. They must win without us."
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.37 [triggered by daring_resistance.16]
+--------------------------------------------------------------------------------
+Title: "A Legendary Alliance"
+Description (variant 1): ""It's nice to meet you, General Secretary. I must admit that I've never seen a Hippogriff before, much less one so respected by her citizens."
+
+"You're one to talk, 'Commander', you're practically a living legend."
+
+Standing on an aircraft carrier not too far off of the coast of the Spa Islands were two leaders beloved by their respective people. The [HIP.GetNameDefCap] armada was a sight to behold, especially as they had brought quite the fleet to ensure that any potential third parties would think twice about interfering with the meeting between Daring Do and Posada.
+
+The former adventurer was adorned in her signature outfit, grinning as she took in both the view and the gravity of the alliance she was about to secure. "You know, a few of my advisors told me I was foolish to even consider asking for help from a communist state."
+
+"And a few of mine told me that you were just another absolute dictator who answers to no one," Posada extended a claw to her, notably not as uncomfortable in her hippogriff form as she usually felt, "But when I heard of the reactionaries who would control Equus if you were to fall, I knew we had to do something."
+
+"I'm only leading until Equestria is whole again," Daring took the hippogriff's claw in her hoof and shook it for the cameras, "We've established a republic and elected a civilian president."
+
+"I know. It's a shame you didn't embrace communist principles, but I applaud your treatment of the socialist movement in Baltimare. Pardoning all of them, and even implementing some of their policies into your government? I was already a fan of your actions in your stories, but now I'm practically a super-fan!" Posada smiled as she adjusted her neon blue hat, "As much as I'd love to try and convince you to adjust your government, I believe we have a common enemy to discuss."
+
+Daring nodded, "Yeah. Equestria is under threat by the worst kind of tyrants, and if we're going to work together to stop them, then we'll need to make our alliance official, won't we?"
+
+"Yep! We will never pass on an opportunity to help stomp out tyranny whenever it threatens the innocent, whether our friends are communist or not!""
+Description (variant 2): "Any anti-communist fears of being shot on sight, or being called a reactionary, or whatever else her more anxious ministers had told Daring Do—these disappeared when [HIP.GetAdjectiveCap] soldiers saluted Daring upon her arrival aboard the RHS Stormfall. Up close, the carrier and its escorts seemed far more imposing than any boats Daring had ever seen her shipyards assemble, but any nervousness evaporated when [HIP.GetLeader] greeted her with a claw extended. "It's a relief to see you, Daring Do, and an honor as well. I didn't mention this earlier, but I'm a big fan of your books."
+
+"Not quite the same as theory isn't it?" Daring noted the chuckle from [HIP.GetLeader] as she shook the hippogriff's claw, "I'll admit I haven't read, well, any of that sort of stuff. But I do know one thing: existential threats make for strange friendships."
+
+"Not as strange as you might think. It didn't take much convincing for our party to agree to come to your aid. Your cause is one of liberation, not just of the workers, but of all who suffer from oppression." [HIP.GetLeader] smiled and turned toward a nearby camera along with Daring for a picture, "You may not follow any socialist theory, but even we can recognize that the ponies of Equestria need our help."
+
+Daring smiled as the cameras began to flash. "Yeah. Equestria is under threat from the worst kind of tyrants, and I wouldn't be lying if I said that we really, really needed that help. Thanks for coming to our aid; this marks a turning point for sure."
+
+"Don't worry. With us, you won't have to hold them off alone anymore," [HIP.GetLeader] gestured to the combined might of the [HIP.GetAdjectiveCap] armada that was waiting for approval to set course for Equestria, "We'll make those tyrants regret ever threatening the common pony."
+
+Daring turned with [HIP.GetLeader] toward the sea, toward her home. Victory was not just possible now, it was almost certain."
+Description (variant 3): ""Like, this is great!" screeched Skystar across the throne room, leaving a stunned Daring Do in her wake. "I mean, we could've talked ages ago from before everything went down, but what!? Not only are you real, but you're friends with A.K. Yearling!? When I heard you were coming, I had to show off my entire collection!" She hefted a duffel bag out, books threatening to spill under her claws. "Would it be okay to get Yearling to sign them back home?"
+
+"Oh, Skystar, don't you know? We're one and the same. Yearling's just a pen name I made up; I've always been Daring Do."
+
+Before Skystar could squee more, a thought hit her—one of Yearling. That perennial smile of hers finally diminished. "I guess it makes sense why nopony's seen Yearling for a long time now, huh?"
+
+"Yeah, she's... let's just say the world's needs a hero, not a writer." Shuffling for a while, she continued: "At least back home, it's easier to do it when everypony's reading your books, singing your praises, applauding you for just about everything you do. But visiting you, Skystar, being in another country to ask for help... it's..." Warmth flooded her all around—Skystar had leaped and given her a hug. Daring had to take it in, patting Skystar all the while. "W-well, I guess... I'd never been a proper leader like a princess or a queen before this happened. This world may love heroes, but it needs more than just heroes."
+
+"You're right," Skystar said. Already, she'd given the slip to royal advisors to spread the news, take the entire military out and to mobilise them for an intervention on a scale never before seen. With that in mind, she finished it off: "The world needs friends.""
+
+Option A: "With this alliance, tyrants everywhere will fear for their lives!"
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.15 [triggered by daring_resistance.37]
+--------------------------------------------------------------------------------
+Title: "[CES.GetNameDefCap] Calls Us To Arms"
+Description: "[CES.GetNameDefCap] has thus far survived the onslaught of tyranny across Equus thanks in no small part to the astonishing leadership skills of Daring Do. Holding the line for so long is a miracle that inspires hope across the world - hope that the light of harmony will never die out. In her own words, Daring Do has sent us a plea for help that goes beyond simple equipment and volunteers. This time, she is asking us to join in her nation's struggle to restore peace and harmony to Equus, going as far as to end her message with the same phrase that many of her increasingly motivational speeches end in: "Harmony is not yet lost!"
+
+While we have sent them aid before, this is more than a simple request: it is a commitment that we cannot back out of should we agree to help."
+
+Option A: "What are friends for but to fight by their side?"
+  - add_war_support = 0.1
+  - triggers: daring_resistance.13
+
+Option B: "We admire her persistence, but we regretfully decline."
+
+--------------------------------------------------------------------------------
+EVENT: daring_resistance.13 [triggered by daring_resistance.15]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Joins Our Alliance"
+Description: "Just today, we've received word that [FROM.GetLeader] in [FROM.GetNameDef] has accepted our offer and will join us in our crusade to reunite Equestria under a harmonic banner!"
+
+Option A: "Together for Equestria! Together for Harmony!"

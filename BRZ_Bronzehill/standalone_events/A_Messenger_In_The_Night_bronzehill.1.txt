@@ -1,0 +1,115 @@
+================================================================================
+EVENT CHAIN: bronzehill.1
+
+TRIGGERED BY:
+  [EVENT] bronzehill.1
+  [EVENT] imperial.3
+
+Events in chain: bronzehill.1, bronzehill.2, bronzehill.3, bronzehill.4, bronzehill.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill.1
+--------------------------------------------------------------------------------
+Title: "A Messenger In The Night"
+Description: "Count Ignatius' paws gripped tightly into his wooden throne. There had to be some mistake. Or perhaps this was just some cruel joke? He stared down at the griffon messenger who remained bowed at the foot of his throne. He wore a simple black cloak, held around him by an Imperial broach. One given out by the Emperor himself.
+
+The pit that had opened in his stomach only grew wider. It couldn't be true, it just couldn't.
+
+\"Say it again,\" he said. His throat was dry and each word was a painful, breathless gasp.
+
+\"My Lord,\" the messenger said. \"The Emperor. He's...\"
+
+Dead. The word hung in Count Ignatius' mind like a ball in flight. The throne creaked under his grip. No, it couldn't be true. How could the Emperor have died? He was always there - just like the sun and the moon. Without him there would be no world. There would be no light, no beauty, no joy. How could there be without him?
+
+Count Ignatius couldn't feel his own heart anymore. It was as if it some unseen being had ripped it out of his chest, leaving only an inky black void in his place. His essence of life and very soul had vanished with the messenger's words. Perhaps for good.
+
+He launched himself from his seat, startling the messenger. \"No! You... You lie! It's not true. It can't be true. The Emperor. He can't... He can't be...\"
+
+A rasping choke caught in Count Ignatius' throat. He was on the ground now with his tail between his legs. He didn't know how he had fallen there. It hurt to breath and his eyes burned as if someone had rubbed lime and soap into them. And there was a sound. A pained, unnatural sound that echoed all around. Like the wails of a million lost souls all crying out in pain.
+
+His ears stood on ends, fearful of the source, whatever horror it might be. Then he realised it: The sound was coming from his own throat and joined in with a symphony of anguish from all other dogs in his court.
+
+The Emperor was Dead. And every dog in Bronzehill wept that day."
+
+Option A: "No, please no. Please..."
+  - add_stability = -0.25
+  - set_country_flag = BRZ_grover_v_dead
+  - add_timed_idea
+  - Grants Idea: "The Mourning"
+    Description: "The dogs of Bronzehill mourn the death of their beloved emperor Grover V."
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill.2 [triggered by bronzehill.1]
+--------------------------------------------------------------------------------
+Title: "The Flower Gems"
+Description: "It is a Diamond Dog tradition, that in the event of a death, the family and friends of the deceased are expected to gather a bouquet of precious stones known as flower gems. These stunning rocks are then crafted into a beautiful display which adorns the deceased's grave and acts as a reminder of how much they were loved and cherished.
+
+In the wake of Grover's death, the dogs of Bronzehill have begun a migration to the capital. Each of them depositing their own collection of gems at the count's palace. Within a day this collection was impressive, within a week it was majestic, now it's overwhelming.
+
+Count Ignatius Bronzetail has commissioned the greatest artisans of the county to work together and manufacture these gems into a grand display of our dogs' devotion to the emperor. Already this display has begun to take shape, composed of a beautiful statue of Grover's likeness with a base that houses a mural which promotes the Emperor's many accomplishments.
+
+As it nears completion, we must decide if we should send this to Griffenheim, as a solemn gift to Grover VI, or if it should remain in Bronzekreuz as a monument to our devotion and loyalty to the crown."
+
+Option A: "Send it to Griffenheim."
+  - triggers: bronzehill.3
+
+Option B: "Display it in Bronzekreuz."
+  - add_stability = 0.03
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill.3 [triggered by bronzehill.2]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Sends a Gift"
+Description: "In the wake of the emperor's death, our vassals in Bronzehill have presented us with a truly beautiful gift. It is a part of Diamond Dog culture, that in the event of a death, the dogs close to deceased will gather gemstones, known as flower gems, and sculp them into a memorial.
+
+These dogs have remembered their loyalty to the crown well and have submitted their gift, crafting a truly impressive statue of Grover V constructed out of precious gems gathered by hundreds of thousands of the county's citizens.
+
+Many have called for us to place this statue in the imperial mausoleum as a sign of our gratitude for this cherished gift. While it would no doubt be a glorious addition to the emperor's tomb, it can not be ignored that this statue would fetch a rather high price amongst art collectors with the money helping to stabilise our budget."
+
+Option A: "Send our thanks to Bronzehill!"
+  - triggers: bronzehill.4
+
+Option B: "It's a shame it never arrived..."
+  - add_timed_idea
+  - Grants Idea: "Stolen Gift Sold"
+  - triggers: bronzehill.5
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill.4 [triggered by bronzehill.3]
+--------------------------------------------------------------------------------
+Title: "Griffenheim Accepts our Gift"
+Description: "Our gift to the imperial court has been graciously accepted with our statue being proudly displayed within the hallowed grounds of the imperial mausoleum. For generations to come, many will pass through those chambers and see our contribution to Grover V's memory presented front and centre.
+
+A thank you letter from Grover VI was received by Count Ignatius Bronzetail. In it, the young emperor thanks both the Count and his subjects for their lovely gift and he assures us all that our devotion has made these troubled times easier.
+
+It's rumoured that the Count had this letter framed and displayed within his personal office."
+
+Option A: "May our bond with Griffenheim never waver."
+  - add_political_power = 25
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill.5 [triggered by bronzehill.3]
+--------------------------------------------------------------------------------
+Title: "Insult from Griffenheim"
+Description: "For days, the status of our memorial to Grover V has been left in limbo. We knew for a fact that it was received in Griffenheim but information on its whereabouts was left fuzzy as soon as it was transferred to imperial officials. Days passed and there was no official word from the imperial court.
+
+However, a leading Griffenheim capitalist recently hosted a memorial ball, which our ambassador attended. In his report, our ambassador states that he discovered that our memorial was not only in the possession of this capitalist but that he had purchased it from government officials for a considerable amount of money.
+
+When pressured, the imperial court failed to provide a statement."
+
+Option A: "Was it... not good enough?"
+  - add_political_power = -25
+  - add_war_support = 0.05
+  - set_country_flag = BRZ_empire_stole_flowergems

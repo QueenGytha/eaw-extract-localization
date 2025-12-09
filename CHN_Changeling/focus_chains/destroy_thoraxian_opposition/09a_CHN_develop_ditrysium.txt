@@ -1,0 +1,26 @@
+================================================================================
+FOCUS: CHN_develop_ditrysium
+================================================================================
+Name: "Ditrysium"
+Description: "Queen Chrysalis decrees that the northern naval port-city, Ditrysium, must be developed. She has ordered the construction of two naval dockyards and financing of the production of naval supplies. New railroads will be built as well, along with expanded fisheries. Queen Helvia should be grateful for this, even if the project will be done without her approval."
+
+Prerequisites: CHN_develop_vesalipolis
+Cost: 10 days
+
+Effects:
+  - add_stability = 0.02
+  - triggers: changelings.36
+
+--------------------------------------------------------------------------------
+EVENT: changelings.36
+--------------------------------------------------------------------------------
+Title: "Ditrysium Naval Effort"
+Description: "Building ships is a costly and time-consuming endeavour. Unlike a rifle which can be assembled by a single drone, or a tank which is neatly fabricated and welded together by a few changelings in a factory, a ship is practically a town floating on the sea. It takes the efforts of countless dockyards and factories working together to assemble the ship, piece by piece, over weeks of hard work. Ditrysium is the largest of our dockyards and our greatest port, and even it is struggling to keep up with the demands of our navies. Queen Helvia has petitioned Queen Chrysalis for more funding and resources to expand the dockyards and supply the navy with the ships it desperately needs. Unfortunately, the resources we can set aside for Ditrysium cannot do both. We can either expand the dockyards to gain more ships in the long run, or dedicate the resources that could be used to construct those dockyards to instead bolster the construction of our ships, giving us more in the short term. What shall we tell Queen Helvia?"
+
+Option A: "Construct more dockyards!"
+  - add_timed_idea
+  - Grants Idea: "Ditrysium Naval Focus"
+
+Option B: "Produce more ships!"
+  - add_timed_idea
+  - Grants Idea: "Ditrysium Naval Focus"

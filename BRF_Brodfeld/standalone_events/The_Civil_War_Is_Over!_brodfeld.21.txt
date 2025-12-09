@@ -1,0 +1,78 @@
+================================================================================
+EVENT CHAIN: brodfeld.21
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_actions.txt
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: brodfeld.21, prywhen_news.2, brodfeld_rework.59, brodfeld_rework.61, brodfeld_rework.60
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.21
+--------------------------------------------------------------------------------
+Title: "The Civil War Is Over!"
+Description: "After a long struggle, the civil war has at last come to an end. Yet the suffering continues, for our once fair and beautiful country lies in ruin. Food prices are sky-high, trade has come to a halt and the infrastructure is badly damaged. Now we must rebuild and recover, as well as punish the scum responsible for the devastation."
+
+Option A: "Brodfeld shall prevail!"
+  - add_political_power = 150
+  - triggers: prywhen_news.2
+  - triggers: brodfeld_rework.59
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen_news.2 [triggered by brodfeld.21]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Loyalists End The Prywhen Civil War!"
+Description (variant 1): "[This.GetNewspaperHeader]After nearly three years of bloody fighting in the fields of Prywhen, the civil war ended with the Brodfeld royalists claiming the victory. The country is left devastated and it will take many months or years for the griffons to rebuild their homeland. The fate of the peasantry and the PLA soldiers, along with the future of Prywhen, is now in the claws of a tyrant [BRF.GetLeader] and his supporters."
+Description (variant 2): "[This.GetNewspaperHeader]After nearly four years of bloody fighting in the fields of Prywhen, the civil war ended with the Brodfeld royalists claiming the victory. The country is left devastated and it will take many months or years for the griffons to rebuild their homeland. The fate of the peasantry and the PLA soldiers, along with the future of Prywhen, is now in the claws of a tyrant [BRF.GetLeader] and his supporters."
+Description (variant 3): "[This.GetNewspaperHeader]After nearly five years of bloody fighting in the fields of Prywhen, the civil war ended with the Brodfeld royalists claiming the victory. The country is left devastated and it will take many months or years for the griffons to rebuild their homeland. The fate of the peasantry and the PLA soldiers, along with the future of Prywhen, isnow in the claws of a tyrant [BRF.GetLeader] and his supporters."
+
+Option A: "A black day for communism..."
+
+Option B: "Let us hope the King will be merciful."
+
+Option C: "The King retains his rightful throne."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.61 [triggered by brodfeld_rework.59]
+--------------------------------------------------------------------------------
+Title: "Chimera Attack!"
+Description: "Worrisome news has arrived from the oil fields of the Terrible Marsh. Multiple reports claim that a huge pack of wild chimeras, horrible beasts with the body parts of a tiger, goat and a snake, emerged suddenly from the swamp and attacked the fields, toppling several drills, setting everything ablaze with their fiery breath and eating dozens of workers. They then seem to have claimed the area as their own and are building nests. If something is not done about the terrifying monsters, then our oil production will be impacted substantially!"
+
+Option A: "Leave the beasts alone."
+  - add_stability = -0.1
+
+Option B: "Send our army to hunt them down!"
+  - add_stability = -0.05
+  - add_manpower = -10000
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.60 [triggered by brodfeld_rework.59]
+--------------------------------------------------------------------------------
+Title: "Liberation Day"
+Description (variant 1): "On this day, PLA capitulated and peace was restored to Prywhen. The King had made it into a national holiday, so today a large celebration was held across the country and our subjects had a day off. Golden flags of Brodfeld were flown from public buildings in every city and town. A large military parade was held in Kivessin, Prelate Denali held a sermon in the Grand Temple of Eviliana and the King spoke about the dangers of communism and the importance of stability and unity. Afterwards there was a minute of silence to honour the fallen. The day ended with a spectacular firework display."
+Description (variant 2): "On this day, PLA capitulated and peace was restored to Prywhen. The King had made it into a national holiday, but unfortunately the current conflict has prevented us from celebrating it properly. Nevertheless, golden flags of Brodfeld were flown from public buildings in every city and town, the Prelate held a sermon and the King spoke. The two emphasised the importance of the current war effort and told our soldiers to follow the example of the veterans of the Civil War, who had bravely given up their lives for Prywhen. This day reminded our subjects that Brodfeld shall remain free and prevail forever!"
+
+Option A: "Long live Brodfeld! Long live the King!"
+  - add_stability = 0.01
+
+Option B: "Onwards to Victory!"
+  - add_war_support = 0.01
+  - add_manpower = 5000

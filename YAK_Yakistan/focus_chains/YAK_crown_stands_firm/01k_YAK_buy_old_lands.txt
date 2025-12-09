@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: YAK_buy_old_lands
+================================================================================
+Name: "Buy Old Lands"
+Description: "Is time to get old lands back. Luckily, we can avoid messy fight. Just buy lands and all better!"
+
+Prerequisites: YAK_eying_our_lost_lands AND (YAK_appease_ghenikhan OR YAK_reconcile_the_traitors)
+Cost: 7 days
+
+Effects:
+  - triggers: newyaks.88
+  - triggers: newyaks.88
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.88
+--------------------------------------------------------------------------------
+Title: "An Offer from the West"
+Description: "The latest report from the ministry of foreign affairs relays that [YAK.GetName] has expressed interest in purchasing the fringe western territories from our country. While they offer a significant investment and this diplomatic approach is a refreshing change compared to their usual stronghoofing, griffon settlers have been staying in these lands for centuries now, making them historically ours as much as theirs. At the same time, there exists a possibility that yaks will continue pressing this issue in a less civilized manner if we refuse."
+
+Option A: "Tangible benefits for barren mountains? We agree."
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Bought Land"
+  - Grants Idea: "Sold Land"
+
+Option B: "National integrity is not for sale."
+  - set_country_flag = YAK_refused_lands
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.88
+--------------------------------------------------------------------------------
+Title: "An Offer from the West"
+Description: "The latest report from the ministry of foreign affairs relays that [YAK.GetName] has expressed interest in purchasing the fringe western territories from our country. While they offer a significant investment and this diplomatic approach is a refreshing change compared to their usual stronghoofing, griffon settlers have been staying in these lands for centuries now, making them historically ours as much as theirs. At the same time, there exists a possibility that yaks will continue pressing this issue in a less civilized manner if we refuse."
+
+Option A: "Tangible benefits for barren mountains? We agree."
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Bought Land"
+  - Grants Idea: "Sold Land"
+
+Option B: "National integrity is not for sale."
+  - set_country_flag = YAK_refused_lands

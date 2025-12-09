@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: kirin_council.50
+
+TRIGGERED BY:
+  [EVENT] kirin_council.50
+
+Events in chain: kirin_council.50, kirin_council.72
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.50
+--------------------------------------------------------------------------------
+Title: "The Spoils of the Realm"
+Description: "As Fickle Current entered Vermilion, safe in the middle of an armored convoy, he couldn't help but look over the Realm's capital and think back to when he first arrived what felt like a lifetime ago. Back then, he had arrived in an automobile, a piece of machinery so alien to the locals that they could only stare at it in awe and fascination. It had been difficult to cut a path to Vermilion over the Realm's ruined and abandoned roads, but he had done it anyway to make a statement: the future was coming to the backwards Realm. Now, at the end of a brutal civil war, the similarities between then and now seemed almost laughably remarkable, like a bad case of deja vu. With blood and iron, the NAKP had cut a path through Vermilion's defenders, once more bringing the future to the doorstep of Kiria.
+
+The battle for the capital had taken a toll on its rustic splendor, with many buildings gutted by bombs and artillery and entire blocks reduced to ashes from uncontrolled fires. But apart from a few bullet holes in the walls and the odd crater around its periphery, the Vermilion Palace loomed over the scarred city, utterly untouched. Fitting, then; the Realm could only hold together so long as the constant presence and assuring infallibility of its Matriarch Superior remained unblemished, and even in war, the idea still held true.
+
+"The Matriarch's personal guard refused to fight with our forces," Cypress Snow said as he watched from the seat next to Fickle Current. "They retreated into the palace when the city fell. They haven't budged since. By all reports, the Matriarch is still inside."
+
+"She's too soft to push the kirin who protect her to kill in her name," Fickle Current said. "Besides, the army had orders to not push on the palace at all. We couldn't risk anything happening to the Matriarch. We may hold all the power in the Realm, but she's the one who holds it together with her mere presence. Half of our soldiers fought thinking they were trying to save her from her prison. We would lose everything if we so much as hurt a scale on her body."
+
+Cypress Snow only nodded at that. "True enough. But the war's over. It's time for her to come out and do her job.""
+
+Option A: "The Matriarch will give us the legitimacy we need to rule."
+  - set_country_flag = KIS_unlock_empire_focus_tree
+  - set_country_flag = KIR_circuit_board_company_available
+  - set_country_flag = KIR_rhapsody_arsenal_available
+  - add_timed_idea
+  - Grants Idea: "Griffonian Debts"
+    Description: "Skyfall's and Flowena's loaded merchants have lent us a serviceable amount which will be of especial assistance during times of strife. They will expect interest; we shall certainly uphold our end of the deal."
+  - triggers: kirin_council.72
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.72 [triggered by kirin_council.50]
+--------------------------------------------------------------------------------
+Title: "Due Payment"
+Description: "The reception had been beyond lavish, with the NAKP's creditor being welcomed with all the luxuries that were available. Fine wines, luxurious foods from across the world and performances by the greatest musicians money could hire had all been employed as a show of gratitude. Gratitude, and also to hopefully soften up the Changeling that was currerntly making himself comfortable in the seat across from Fickle Current.
+
+"It's been quite the lovely reception, if I didn't know better I'd say you were trying to butter me up," Finicus Vesali gave Fickle Current a knowing smile. "However, I still believe we have the matter of your payment plan to discuss."
+
+"Of course." Fickle Current smiled back, though he felt a small chill going down his spine. He had seen the estimates, and though desperate times had called for desperate measures, this was one debt he was not looking forward to squaring. "Some more wine while we discuss it?"
+
+"No thank you, and from one businesscreature to another, let's just get this band-aid ripped off without dragging it out, shall we?" Finicus's smile had turned vicious now. "The interest rate for the loan you took was set at 150%, quite the reasonable price considering the high risks of the investment I must say. Still, I am not wholly unreasonable, and though my queen is expecting the money back expeditiously, I do have some leeway. We could just get the repayment out of the way right now, though if you require more time, we could see about stretching it out over a few months. What will it be?""
+
+Option A: "The NAKP thank you for your understanding."
+  - add_timed_idea
+  - Grants Idea: "Changeling Debts"
+    Description: "Our bargain with the changelings is holding up so far, and we can have the surprising generosity of Finicus to thank for this, as he has spread out our dues over several months."
+
+Option B: "There is no need, the NAKP pays its debts."
+  - add_timed_idea
+  - Grants Idea: "Changeling Debts"
+    Description: "Paranoid heads claimed that we would not survive this roguish relationship with the bugs, but not only have we survived, we have thrived well enough to pay what is owed from us as soon as possible."

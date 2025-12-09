@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: GRW_root_out_supporters
+================================================================================
+Name: "Rip Out The Monarchist Roots"
+Description: "We must ensure that monarchy never returns to the country, by ousting any and all Monarchist supporters. They will be removed by force if necessary, and as quickly as we are able to do so. The old ways are dead, and the new ways shall rise."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - triggers: prywhen.24
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.24
+--------------------------------------------------------------------------------
+Title: "Find The Monarchist Supporters!"
+Description: "We may have been victorious in the civil war, but monarchists and counter-revolutionaries still exist in Prywhen. If we wish to secure all that we have accomplished here, these reactionary elements must be dealt with. How big shall our effort to find these traitors be? "
+
+Option A: "Find them at any cost!"
+  - add_political_power = -200
+  - triggers: prywhen.25
+  - triggers: prywhen.26
+
+Option B: "A moderate effort should be enough."
+  - add_political_power = -150
+  - triggers: prywhen.25
+  - triggers: prywhen.26
+
+Option C: "We cannot spare much for this."
+  - add_political_power = -100
+  - triggers: prywhen.25
+  - triggers: prywhen.26
+
+Option D: "They are not important."
+  - add_political_power = -60
+  - triggers: prywhen.25
+  - triggers: prywhen.26
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.25 [triggered by prywhen.24]
+--------------------------------------------------------------------------------
+Title: "The Revolution Is Safe!"
+Description: "After weeks of searching, we believe we have finally captured and imprisoned all reactionary elements within the nation. They will now be put to trial, and the worst of them shall never see the light of day again. At this point, it seems highly unlikely that counter-revolutionary forces will ever be able to organise a militia in Prywhen again."
+
+Option A: "Great News!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - add_manpower = -5000
+  - add_ideas = GRW_revolutionary_unity
+  - set_country_flag = situation_secured
+  - Grants Idea: "Revolutionary Unity"
+
+Option B: "Great News!"
+  - add_political_power = 100
+  - add_stability = 0.1
+  - add_manpower = -1000
+  - add_ideas = GRW_revolutionary_unity
+  - Grants Idea: "Revolutionary Unity"
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.26 [triggered by prywhen.25]
+--------------------------------------------------------------------------------
+Title: "Royalists In The Country!"
+Description: "Though the efforts of our police and military have been very great, we have not managed to capture all of the royalist filth that still remains in Prywhen. This will certainly cause problems for us in the future."
+
+Option A: "Damn those traitors!"
+  - add_stability = -0.1

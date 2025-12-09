@@ -1,0 +1,73 @@
+================================================================================
+EVENT CHAIN: MAN_ELF.59
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF.59
+
+Events in chain: MAN_ELF.59, MAN_ELF.60, MAN_ELF.61, MAN_ELF.62
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.59
+--------------------------------------------------------------------------------
+Title: "Changeling Dispatches - Rumours"
+Description: "An exhausted Lilac and a few Changeling bureaucrats shuffled into a dark and dank room in the cellar of the Crystaller building for an intel briefing. Lilac had been sleeping only fifteen minutes earlier but had been woken by a report in from Jaegers in the field fighting resistance forces. As they all sat around a steel table, Lilac shapeshifting from one form to another in an attempt to keep herself awake, a tall and lanky Jaeger officer entered the room carrying a file folder of field reports.
+Taking his seat the officer begins to speak, "Sorry to wake you all at this late hour, but we've found something serious. The recent expansion of the use of various chemical agents in resistance suppression has drawn the ire of many high ranking members of the resistance. And there is credible evidence to suggest that an attack may be in the planning stages to strike at our capabilities to manufacture chemical compounds."
+Lilac stares at the officer for a moment, picks up a glass of water, takes a drink, and says to the Jaeger, "You woke me up at midnight for this. Please state that in language that I can understand while trying to keep my eyelids open."
+The young officer shuffled his papers and said, "We found a note on a dead resistance fighter talking about how he wants to attack the Bronclyn Chemical Plant, should we open an investigation?"
+Lilac sighs in relief, "That's better. Also...""
+
+Option A: ""...we don't have the resources for this.""
+  - set_country_flag = MAN_event_59_has_fired_already
+  - triggers: MAN_ELF.60
+
+Option B: ""...I guess we open an investigation.""
+  - add_political_power = -50
+  - set_country_flag = MAN_event_59_has_fired_already
+  - triggers: MAN_ELF.61
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.60 [triggered by MAN_ELF.59]
+--------------------------------------------------------------------------------
+Title: "Bronclyn Chemical Plant Bombed"
+Description: "[This.GetNewspaperHeader]In a series of predawn explosions that shattered windows and shook ponies awake all over Manehattan, the Harmonic Resistance has landed yet another blow against the Protectress Lilac's administration, destroying the Bronclyn Chemical Plant on the outskirts of the satellite town. The chemical plant, recently overhauled to facilitate the production of crowd control agents such as CS gas, was at the heart of the administration's effort to subsume Manehattan's preexisting chemical and thaumaturgical industries into the East Coast's burgeoning military-industrial complex. No official response has been issued from the Crystaller Building yet, but it is sure that this will be a formidable setback for the Protectorate."
+
+Option A: "The air is glowing."
+  - add_political_power = -50
+  - add_stability = -0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.61 [triggered by MAN_ELF.59]
+--------------------------------------------------------------------------------
+Title: "The Treasonous Retiree"
+Description: "Lilac was having dinner alone when the messenger burst through the doors, uniform askew and membranous wings aflutter.
+If only she herself could get away with looking as haggard as she felt; neither makeup, shapeshifting, or liberal imbibitions of Love could unburden her of her fatigue, only disguise it, and even those measures had their limits.
+She gives him a few seconds to catch his breath, and to compose herself, before she moves to speak: "Report."
+"I have the latest development on the investigation into the suspected attack on the Bronclyn Chemical Plant, ma'am!"
+"Just give me a brief summary for now," Lilac interrupts, hooves massaging her already-aching temples. "I'll review the full report later."
+"Understood, ma'am! Our infiltrators have discovered that the estate of retired Equestrian general Fairy Light is being used as a staging ground for Harmonic Resistance operations. Public Security reconnaissance teams surveilling the property report that the perimeter is lightly defended but completely hostile, with suspected resistance members serving as groundskeepers and servants."
+Lilac pauses to think for a moment. Fairy Light, a unicorn and a noblepony, was one of the few Equestrian military officers that she had pardoned at the end of the war, in a gesture of goodwill towards the East-Equestrian upper class whom she had hoped to court. Fairy Light had seemed nice enough on their first and only meeting; Lilac couldn't help but feel attracted to the unicorn's doey eyes and plushy, felt-lined ears. Perhaps it was the ravenous hunger pangs for Love, then-commonplace throughout the Changeling ranks, that had been the culprit; back then they had yet to fully stabilise the Love Taxation regime.
+With a snap Lilac is jolted back to reality. She considers her options, deciding that it was a shame about what had to happen next."
+
+Option A: "Send in the jaegers!"
+  - triggers: MAN_ELF.62
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.62 [triggered by MAN_ELF.61]
+--------------------------------------------------------------------------------
+Title: "Fate of the General"
+Description: "[This.GetNewspaperHeader]Units from the Manehattan Constabulary, the Office of Public Safety, and the Changeling Garrison participated in a joint raid on the estate of former Equestrian general Fairy Light this evening. Facing concerted small-arms fire, initial probing attacks were repulsed by well-positioned Harmonic Resistance snipers, before a spearhead consisting of a changeling panzergrenadier squad breached the defenses. The Ost-Kommando has credited the successful raid for preventing an attack on the Bronclyn Chemical Plant.
+With the revelation that a pardoned member of the Equestrian army had been implicated in the activities of the Harmonic Resistance, the East Coast's noble houses have stepped forward to disavow themselves of Fairy Light, pledging their support for the Changeling administration."
+
+Option A: "Good."
+  - add_political_power = 50

@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: BUF_buy_tech_from_STG
+================================================================================
+Name: "Alternative Trade"
+Description: "Why should we limit ourselves to trade with Equestria? Stalliongrad produces excellent weaponry as well."
+
+Prerequisites: (BUF_arms_workshops OR BUF_seize_the_corporations)
+Cost: 10 days
+
+Effects:
+  - triggers: bufstate.44
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.44
+--------------------------------------------------------------------------------
+Title: "Establish Trade Route with Stalliongrad"
+Description: "Establish Trade Route with Stalliongrad through Equestria."
+
+Option A: "Yes."
+  - triggers: bufstate.45
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.45 [triggered by bufstate.44]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] offers to establish a trade route"
+Description: "A message came from [BUF.GetLeader], their revolution was successful and they wish to establish a trade route with our state. Let's see what [STG.GetLeader] thinks about it."
+
+Option A: "Establish the route, help them with firearms."
+  - add_political_power = -30
+  - set_country_flag = STG_infantry_equipment
+  - triggers: bufstate.46
+
+Option B: "Establish the route, help them with support equipment."
+  - add_political_power = -30
+  - set_country_flag = STG_support_weapons
+  - triggers: bufstate.46
+
+Option C: "Just establish the route."
+  - add_political_power = -15
+  - triggers: bufstate.47
+
+Option D: "Don't do anything."
+  - triggers: bufstate.48
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.46 [triggered by bufstate.45]
+--------------------------------------------------------------------------------
+Title: "Response from Stalliongrad"
+Description: "Trade route established. Plus, equipment!"
+
+Option A: "Great."
+  - add_ideas = trade_relations_with_stalliongrad
+  - Grants Idea: "Trade Relations with Stalliongrad"
+    Description: "Our isolation has ended, and a healthy flow of goods travels every day with Stalliongrad."
+
+Option B: "Our army needs it."
+  - add_ideas = trade_relations_with_stalliongrad
+  - Grants Idea: "Trade Relations with Stalliongrad"
+    Description: "Our isolation has ended, and a healthy flow of goods travels every day with Stalliongrad."
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.47 [triggered by bufstate.46]
+--------------------------------------------------------------------------------
+Title: "Response from Stalliongrad"
+Description: "Trade route established."
+
+Option A: "Great."
+  - add_ideas = trade_relations_with_stalliongrad
+  - Grants Idea: "Trade Relations with Stalliongrad"
+    Description: "Our isolation has ended, and a healthy flow of goods travels every day with Stalliongrad."
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.48 [triggered by bufstate.47]
+--------------------------------------------------------------------------------
+Title: "Response from Stalliongrad"
+Description: "Stalliongrad did not agree to establish a trade route."
+
+Option A: "Oh."

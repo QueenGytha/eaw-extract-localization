@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: FAT_export_seeds_chaos
+================================================================================
+Name: "Export The Seeds Of Chaos"
+Description: "The [TRD.GetName] is fat, weak and soft. They have woeful forces compared to ours and the Warmaster has seen fit to offer them a place at our feet, rather than being outright slaughtered. We will see how savvy these griffs are."
+
+Prerequisites: FAT_behold_the_world_to_maar
+Cost: 5 days
+
+Effects:
+  - triggers: chaos.15
+
+--------------------------------------------------------------------------------
+EVENT: chaos.15
+--------------------------------------------------------------------------------
+Title: [chaos.15.t - not found]
+Description: "The Most Glorious and Supreme Commander, Warmaster Dawnclaw, hereby submits demand that the government of [TRD.GetName] be disbanded and all state assets, land and population be surrendered and considered true and proper vassals of his. This demand must be satisfied within a short while, as our warriors hunger to sup the blood of the fallen. Our military forces greatly outnumber and outmatch your own, and to resist is merely prolonging suffering. Warmaster Dawnclaw offers that surrendering now will at least preserve some lives, rather than render all those who oppose him as chattel. This notice will not be repeated, nor will this offer of surrender be extended. Sacrifice to Maar awaits those who prevaricate."
+
+Option A: "We will never surrender"
+  - triggers: chaos.16
+
+Option B: "We cannot survive their assault..surrender it is."
+  - triggers: chaos.17
+
+--------------------------------------------------------------------------------
+EVENT: chaos.16 [triggered by chaos.15]
+--------------------------------------------------------------------------------
+Title: [chaos.16.t - not found]
+Description: "The bloated idiots in Skyfall have rejected our demands for submission. They have chosen the hard path, and are to be slaughtered like the mewling cattle that they are. Deploy the infantry, send in the Void Knights, but now we must ensure that they are ground into paste, as an example to all others that refusing the Warmaster will lead to death, wrack and ruin. Their pitiful warriors will not stand in our way, nor will their flimsy defenses protect them from our aircraft and ground assaults. Ah, today is a good day to reap some skulls and souls. We must make it last long enough to truly savour the suffering!"
+
+Option A: "DEATH, DEATH AND SLAUGHTER."
+  - declare_war_on
+
+--------------------------------------------------------------------------------
+EVENT: chaos.17 [triggered by chaos.16]
+--------------------------------------------------------------------------------
+Title: [chaos.17.t - not found]
+Description: "An official notice of submission has been received from the government of [TRD.GetName] today. It seems that their pathetic politicians could not offer even the most meagre, simple fight for their lives and chose to capitulate like children. Whilst our warriors are surely disappointed at the lack of chance to dig their blades into some foes today, they can be rest assured that the opportunity will present itself in the near future. After all, there are a great many lands around us, and some surely have the faintest flame of a fight in them. The only positive from this is that the lack of slaughter will allow us to gain a better accounting of their resources and assets a lot easier, so that we may distribute them intact rather than piecemeal."
+
+Option A: "Ah, perhaps the slaughter will be another day."
+  - annex_country

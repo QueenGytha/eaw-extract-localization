@@ -1,0 +1,297 @@
+================================================================================
+FOCUS: GRI_reward_loyalty
+================================================================================
+Name: "Reward The Faithful"
+Description: "The rulers of southern Herzland served us faithfully once, which is all good and true. Yet the new order in the Empire cannot tolerate this loose decentralisation and dissidence, for we must all work together closely for the good of the Empire. Thus, they shall receive a perfectly reasonable offer to either rejoin the Empire, or suffer the consequences of unholy treason."
+
+Prerequisites: GRI_holy_order AND GRI_kill_the_traitors
+Cost: 7 days
+
+Effects:
+  - triggers: imperial.14
+  - triggers: imperial.15
+  - triggers: imperial.15
+  - triggers: imperial.15
+  - triggers: imperial.65
+
+--------------------------------------------------------------------------------
+EVENT: imperial.14
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description: "It seems that after solidifying their position, the Council of Three has decided to end our autonomy without asking asking us or the Regency Council for consent. While we could most likely veto this decision in the Regency Council and garner the support of what few of the nobility is left, chances are the Archons won't take no for an answer. How do we respond?"
+
+Option A: "We have no choice but to accept."
+  - annex_country
+
+Option B: "To Tartarus with the Archons! Let them come!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.18
+
+Option C: "We've got the situation under control."
+  - add_political_power = 25
+  - add_stability = 0.05
+  - triggers: romau.6
+
+--------------------------------------------------------------------------------
+EVENT: imperial.18 [triggered by imperial.14]
+--------------------------------------------------------------------------------
+Title: "Romau Refuses"
+Description: "It seems that [From.GetLeader] and the burghers of Romau have decided to defy us, wishing to retain their status as an autonomous Imperial Free City. They even had the gall to demand this autonomy to be expanded even further! Needless to say, they made the wrong choice."
+
+Option A: "Oh well, no one can say we weren't diplomatic."
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Let them be, we don't need them."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: romau.6 [triggered by imperial.18]
+--------------------------------------------------------------------------------
+Title: "The State of Romau"
+Description: "The Free City of Romau to our south has recently experienced a massive revolt, in which many political elements clashed with each other. At the end of the day, the local Archon, Erion XII, stepped in and re-installed order through brutal use of force. The previous government in the form of a City Council was abolished, and the Archon now rules the city by himself. Archon Eros VII has already met with him personally after this turn of events, and it appears the two of them are happy to continue mutual collaboration. Unlike some other traitors in the Empire, Romau will remain a part of the realm."
+
+Option A: "Good to see Erion has it all handled."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: imperial.15
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description (variant 1): "It seems that after solidifying their position, the Council of Three has decided to end our autonomy without asking asking us or the Regency Council for consent. While we could most likely veto this decision in the Regency Council and garner the support of what few of the nobility is left, chances are the Archons won't take no for an answer. How do we respond?"
+Description (variant 2): "Now that the Council of Three is firmly established, they have decided to move forward with their plans to unify the Heartlands under the Imperial banner. [Root.GetLeader] has anticipated this and has been lobbying excessively with his superiors to keep [Root.GetNameDef] an independent part of the Empire. Now the moment of truth has arrived, what do we do?"
+
+Option A: "We will give up our independence."
+  - annex_country
+
+Option B: "To Tartarus with the Archons! Let them come!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.19
+  - triggers: imperial.20
+  - triggers: imperial.21
+
+Option C: "We will serve the Empire best as a vassal."
+  - triggers: yale.50
+
+--------------------------------------------------------------------------------
+EVENT: imperial.19 [triggered by imperial.15]
+--------------------------------------------------------------------------------
+Title: "[YAL.GetName] Defies Us"
+Description: "[From.GetLeader] and the scholars of Yaledom, with their heads always in the clouds, have decided to deny our little request. All they wish is to be left alone to pursue their studies in peace. It seems, then, that Yale must re-join the Empire by force."
+
+Option A: "Teach them the price of defiance!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Yale is of no importance to our future plans."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.20 [triggered by imperial.19]
+--------------------------------------------------------------------------------
+Title: "Katerin Defiant"
+Description: "[From.GetLeader] and their legion of glorified hillbillies have once again proven to be idiots, as they've decided to not rejoin the Empire. Perhaps it's about time we show them the might of the Empire and restore order and civilization in their backwards marshes."
+
+Option A: "Let's crack some skulls!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The Empire doesn't need that cursed land anyways."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.21 [triggered by imperial.20]
+--------------------------------------------------------------------------------
+Title: "The Obvious Suspect"
+Description: "To no one's surprise, [From.GetLeader] and his followers have decided to defy us. While this was an expected result, it certainly won't stop us from taking what is rightfully ours."
+
+Option A: "Time to deal with Angriver once and for all!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Let them rot in their forest for all I care!"
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: yale.50 [triggered by imperial.21]
+--------------------------------------------------------------------------------
+Title: "Prelate Michael's Humble Request"
+Description: "Developments in Yale have been going more smoothly than we could have hoped for. Not only did the academics of Yale wisely choose to side with us against the Duchess, they also elected to put the local Prelate into power. Most fortunately, Prelate Michael of Yale is a loyal member of the Hierarchy and he has been guiding his flock well.
+It is in this context that the prelate has replied to our recent request for annexation. Instead of simply accepting to become a part of the Empire, Michael has pleaded for continued vassalage of Yale, on the basis of its unique way of doing things and the scientific benefits such an arrangement could bring. Although we could still demand annexation, refusing this humble request may lead to the prelate being forced to go against our wishes. We must carefully consider how far we are willing to push this."
+
+Option A: "We graciously accept this request."
+
+Option B: "We demand annexation."
+  - set_country_flag = YAL_refused_puppet
+  - triggers: imperial.15
+
+--------------------------------------------------------------------------------
+EVENT: imperial.15
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description (variant 1): "It seems that after solidifying their position, the Council of Three has decided to end our autonomy without asking asking us or the Regency Council for consent. While we could most likely veto this decision in the Regency Council and garner the support of what few of the nobility is left, chances are the Archons won't take no for an answer. How do we respond?"
+Description (variant 2): "Now that the Council of Three is firmly established, they have decided to move forward with their plans to unify the Heartlands under the Imperial banner. [Root.GetLeader] has anticipated this and has been lobbying excessively with his superiors to keep [Root.GetNameDef] an independent part of the Empire. Now the moment of truth has arrived, what do we do?"
+
+Option A: "We will give up our independence."
+  - annex_country
+
+Option B: "To Tartarus with the Archons! Let them come!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.19
+  - triggers: imperial.20
+  - triggers: imperial.21
+
+Option C: "We will serve the Empire best as a vassal."
+  - triggers: yale.50
+
+--------------------------------------------------------------------------------
+EVENT: imperial.19 [triggered by imperial.15]
+--------------------------------------------------------------------------------
+Title: "[YAL.GetName] Defies Us"
+Description: "[From.GetLeader] and the scholars of Yaledom, with their heads always in the clouds, have decided to deny our little request. All they wish is to be left alone to pursue their studies in peace. It seems, then, that Yale must re-join the Empire by force."
+
+Option A: "Teach them the price of defiance!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Yale is of no importance to our future plans."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.20 [triggered by imperial.19]
+--------------------------------------------------------------------------------
+Title: "Katerin Defiant"
+Description: "[From.GetLeader] and their legion of glorified hillbillies have once again proven to be idiots, as they've decided to not rejoin the Empire. Perhaps it's about time we show them the might of the Empire and restore order and civilization in their backwards marshes."
+
+Option A: "Let's crack some skulls!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The Empire doesn't need that cursed land anyways."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.21 [triggered by imperial.20]
+--------------------------------------------------------------------------------
+Title: "The Obvious Suspect"
+Description: "To no one's surprise, [From.GetLeader] and his followers have decided to defy us. While this was an expected result, it certainly won't stop us from taking what is rightfully ours."
+
+Option A: "Time to deal with Angriver once and for all!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Let them rot in their forest for all I care!"
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: yale.50 [triggered by imperial.21]
+--------------------------------------------------------------------------------
+Title: "Prelate Michael's Humble Request"
+Description: "Developments in Yale have been going more smoothly than we could have hoped for. Not only did the academics of Yale wisely choose to side with us against the Duchess, they also elected to put the local Prelate into power. Most fortunately, Prelate Michael of Yale is a loyal member of the Hierarchy and he has been guiding his flock well.\nIt is in this context that the prelate has replied to our recent request for annexation. Instead of simply accepting to become a part of the Empire, Michael has pleaded for continued vassalage of Yale, on the basis of its unique way of doing things and the scientific benefits such an arrangement could bring. Although we could still demand annexation, refusing this humble request may lead to the prelate being forced to go against our wishes. We must carefully consider how far we are willing to push this."
+
+Option A: "We graciously accept this request."
+
+Option B: "We demand annexation."
+  - set_country_flag = YAL_refused_puppet
+  - triggers: imperial.15
+
+--------------------------------------------------------------------------------
+EVENT: imperial.15
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description (variant 1): "It seems that after solidifying their position, the Council of Three has decided to end our autonomy without asking asking us or the Regency Council for consent. While we could most likely veto this decision in the Regency Council and garner the support of what few of the nobility is left, chances are the Archons won't take no for an answer. How do we respond?"
+Description (variant 2): "Now that the Council of Three is firmly established, they have decided to move forward with their plans to unify the Heartlands under the Imperial banner. [Root.GetLeader] has anticipated this and has been lobbying excessively with his superiors to keep [Root.GetNameDef] an independent part of the Empire. Now the moment of truth has arrived, what do we do?"
+
+Option A: "We will give up our independence."
+  - annex_country
+
+Option B: "To Tartarus with the Archons! Let them come!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.19
+  - triggers: imperial.20
+  - triggers: imperial.21
+
+Option C: "We will serve the Empire best as a vassal."
+  - triggers: yale.50
+
+--------------------------------------------------------------------------------
+EVENT: imperial.19 [triggered by imperial.15]
+--------------------------------------------------------------------------------
+Title: "[YAL.GetName] Defies Us"
+Description: "[From.GetLeader] and the scholars of Yaledom, with their heads always in the clouds, have decided to deny our little request. All they wish is to be left alone to pursue their studies in peace. It seems, then, that Yale must re-join the Empire by force."
+
+Option A: "Teach them the price of defiance!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Yale is of no importance to our future plans."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.20 [triggered by imperial.19]
+--------------------------------------------------------------------------------
+Title: "Katerin Defiant"
+Description: "[From.GetLeader] and their legion of glorified hillbillies have once again proven to be idiots, as they've decided to not rejoin the Empire. Perhaps it's about time we show them the might of the Empire and restore order and civilization in their backwards marshes."
+
+Option A: "Let's crack some skulls!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The Empire doesn't need that cursed land anyways."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.21 [triggered by imperial.20]
+--------------------------------------------------------------------------------
+Title: "The Obvious Suspect"
+Description: "To no one's surprise, [From.GetLeader] and his followers have decided to defy us. While this was an expected result, it certainly won't stop us from taking what is rightfully ours."
+
+Option A: "Time to deal with Angriver once and for all!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Let them rot in their forest for all I care!"
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: yale.50 [triggered by imperial.21]
+--------------------------------------------------------------------------------
+Title: "Prelate Michael's Humble Request"
+Description: "Developments in Yale have been going more smoothly than we could have hoped for. Not only did the academics of Yale wisely choose to side with us against the Duchess, they also elected to put the local Prelate into power. Most fortunately, Prelate Michael of Yale is a loyal member of the Hierarchy and he has been guiding his flock well.\nIt is in this context that the prelate has replied to our recent request for annexation. Instead of simply accepting to become a part of the Empire, Michael has pleaded for continued vassalage of Yale, on the basis of its unique way of doing things and the scientific benefits such an arrangement could bring. Although we could still demand annexation, refusing this humble request may lead to the prelate being forced to go against our wishes. We must carefully consider how far we are willing to push this."
+
+Option A: "We graciously accept this request."
+
+Option B: "We demand annexation."
+  - set_country_flag = YAL_refused_puppet
+  - triggers: imperial.15
+
+--------------------------------------------------------------------------------
+EVENT: imperial.65
+--------------------------------------------------------------------------------
+Title: "The Republican Dream"
+Description: "A few days ago, one of the most famous modern day authors in the Griffonian Empire, Friedrich Winger, released his newest Book called 'The Republican Dream'. In the book, Winger looks back at the Republican Revolution inside the Griffonian Empire. He makes an effort to not only teach history, but also attempts to show that some of the Republican thoughts were quite progressive for the time, and they could still be a valid and necessary addition to imperial society today. After harsh backlash from public, Winger once again clarified that he supports the Crown, and that he does not affiliate himself with the Republic in any way. The book has so far been a moderate success in the Empire itself, but saw even greater success in other countries such as Aquileia."
+
+Option A: "A surprisingly interesting read."
+  - add_political_power = 10
+
+Option B: "A load of potentially dangerous nonsense."
+  - add_political_power = -5

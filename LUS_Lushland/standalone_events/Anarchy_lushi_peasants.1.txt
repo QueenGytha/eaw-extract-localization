@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: lushi_peasants.1
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 50 days)
+           from: eaw_on_actions.txt
+
+Events in chain: lushi_peasants.1, lushi_peasants.2
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.1
+--------------------------------------------------------------------------------
+Title: "Anarchy"
+Description: "With the revolution over, the peasantry are lost. There is no government to guide them, and no one knows how to make a new one."
+
+Option A: "What have we wrought upon ourselves."
+  - add_stability = -0.1
+  - add_ideas = LUS_state_of_anarchy
+  - Grants Idea: "State of Anarchy"
+  - triggers: lushi_peasants.2
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.2 [triggered by lushi_peasants.1]
+--------------------------------------------------------------------------------
+Title: "Bandit Groups Appear"
+Description: "Armed peasants are forming bandit bands in order to steal food, money, and other materials to survive. Has all hope been lost?"
+
+Option A: "What do we do?"
+  - add_ideas = LUS_banditry
+  - Grants Idea: "Peasant Banditry"

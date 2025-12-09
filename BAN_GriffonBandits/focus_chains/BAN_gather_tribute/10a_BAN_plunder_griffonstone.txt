@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: BAN_plunder_griffonstone
+================================================================================
+Name: "Plunder Griffonstone"
+Description: "Griffonstone has been in a slump since... As long as anyone can remember, really. It's a surprise they haven't collapsed yet, barely held together by their mutual need for protection. Blackrock has decided to direct the next raid to them. The Cradle of Griffonkind gotta have some valuables left..."
+
+Prerequisites: BAN_black_market_expansion
+Cost: 10 days
+
+Effects:
+  - triggers: bandit.8
+
+--------------------------------------------------------------------------------
+EVENT: bandit.8
+--------------------------------------------------------------------------------
+Title: "Plundering Griffonstone"
+Description: "Blackrock smirked as she sat upon a bale of hay, just outside a village. The work was done, so the Queen of Bandits lit a cigarette as she watched the last of her birds leave the little hamlet they had chosen to raid tonight. Her raiding party gathered behind her, waiting with glee for what was to come. Each and every one of them had a large sack filled with loot of whatever they could find. The locals were long gone, well, the ones who didn't get shot, anyhow. And now, after a night of stealing othergriffons' hard work, it was time to let off some steam.
+
+Blackrock raised her voice, her cigarette almost up. "We're gonna leave soon, you lousy penguins. The sack of potatoes Griffonstone calls a government will someday find out about our antics." The griffon looked down, taking in the air of petrol, which had made a nice puddle at her feet, a stream extending towards the few houses that made up this village. "Enjoy the show."
+
+A flick of her talon and the cigarette fell to the ground. A stream of light made its way to the houses and in an eyeblink, the village turned into a sea of flames. Their work in Griffonstone was done!"
+
+Option A: "Time to head home, folks."
+  - add_political_power = 60
+  - triggers: bandit.81
+
+--------------------------------------------------------------------------------
+EVENT: bandit.81 [triggered by bandit.8]
+--------------------------------------------------------------------------------
+Title: "Bandit Raids"
+Description: "It seems that Blackrock's Bandits have crossed our borders. These scourges have descended upon our countryside like a swarm of locusts, leaving nothing standing and retreating home before the police or the army could react. Some griffons are angry and the lords demand retribution for these ungodly acts. Others say we are too poor and weak to retaliate and have no other option than to pray to Arcturius so he can protect us from further raids."
+
+Option A: "Criminals will pay the price."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - create_wargoal
+  - add_timed_idea
+  - Grants Idea: "Ransacked"
+    Description: "Thugs and bandits have plundered our countryside!"
+
+Option B: "Have faith in Arcturius..."
+  - add_stability = -0.05
+  - add_timed_idea
+  - Grants Idea: "Ransacked"
+    Description: "Thugs and bandits have plundered our countryside!"

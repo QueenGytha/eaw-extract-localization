@@ -1,0 +1,36 @@
+================================================================================
+DECISION: HLR_react_to_sabotage
+================================================================================
+Name: "Purge the infiltrators"
+Description: "A group of exceptionally powerful necromancers plague the countryside, reaping death, sorrow, and terror amongst our populace. Their very presence has greatly harmed our ability to fight. We must strike against these demons and purge their taint from our domains."
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - arcturian.48
+  - arcturian.25
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.48
+--------------------------------------------------------------------------------
+Title: "Infilitrators Persist"
+Description: "Ours knights managed to plot the path of destruction laid out by the Dread League infiltrators, using it to determine the most likely location for their next raid. With this information, a whole chapter of our most elite knights were summoned and sent to intercept them.\n\nWhen they engaged, our knights were soon enveloped in an ambush, surrounding them almost immediately. While our knights fought bravely, they were battling on all sides and soon crushed under the sheer weight of the undead. The survivors were scattered, with few of our knights managing to make it back to friendly outposts.\n\nWhile news of this incident has been put under tight censorship, the Dread League's path of destruction can not be ignored as even more of our villages and towns lie in ruin."
+
+Option A: "Only a miracle can save us."
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.25
+--------------------------------------------------------------------------------
+Title: "The [HLR.GetName] Stands Strong"
+Description: "In our constant struggle with the Dread League, it can be easy to lose focus on what we fight for. The forces of the Dread League are unrelenting, they have no morale to break, a constant stream of the dead is all that awaits our troops when they fight. \n\nThey strike from every direction, constantly harassing and killing our troops. Taking every opportunity to terrorize our forces.\n\nThey burn our supplies, waiting until we are too burdened by famine and disease to strike.\n\nThey sabotage our efforts at every single opportunity, in the hope that one day we will collapse. That we will be unable to continue our long battle against their dark forces.\n\nThey are wrong. Whatever vile tricks and underclawed tactics they employ, they will never be able to defeat us. We are dedicated to our long vigil until the end, and they will never be able to shake us from our eternal duty."
+
+Option A: "For the [HLR.GetName]!"
+  - remove_ideas = HLR_poison_attack_idea
+  - remove_ideas = HLR_terror_attack_idea
+  - remove_ideas = HLR_sabotage_attack_idea
+  - clr_country_flag = HLR_attacked
+  - clr_country_flag = HLR_poison_attack
+  - clr_country_flag = HLR_terror_attack
+  - clr_country_flag = HLR_sabotage_attack
+

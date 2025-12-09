@@ -1,0 +1,36 @@
+================================================================================
+EVENT CHAIN: MAN_ELF_new.302
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF_new.302
+
+Events in chain: MAN_ELF_new.302, MAN_ELF_new.303
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.302
+--------------------------------------------------------------------------------
+Title: "Testing our Patience"
+Description: "We were patient.
+We thought that the Protectorate would see truth.
+And they didn't.
+For the second time in a row now, the Protectorate has failed to pay their dues in return for us having liberated them. The Queen is outraged at what she has termed 'a betrayal'. Indeed, she has already ordered that another full invasion be drawn up to correct the actions of Lilac and her ilk."
+
+Option A: "Let it slide."
+  - add_political_power = -50
+
+Option B: "Intervene. Now."
+  - create_wargoal
+  - triggers: MAN_ELF_new.303
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.303 [triggered by MAN_ELF_new.302]
+--------------------------------------------------------------------------------
+Title: "Not so Harmless"
+Description: "Catastrophe! The border guards have reported that the Changeling armies have crossed the border, plundering everything in sight. A recent communique delivered from Vesalipolis has stated that they are intervening under the Intervention Clause to make sure that the 'Love Tax' is paid to the fullest. Our meager forces are being swept aside, those few that dare resist.
+The liaison with Vesalipolis has stated that only one option remains for us.
+Surrender."
+
+Option A: "What a disaster!"
+  - add_political_power = -70
+  - add_stability = -0.05

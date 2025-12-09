@@ -1,0 +1,126 @@
+================================================================================
+FOCUS: FEA_the_PvdA
+================================================================================
+Name: "The PvdA"
+Description: "The Partij Van De Arbeid is the premier socialist party in Feathisia. It supports further rights for the workers and unions and is broadly supported by a good portion of the proletariat, particularly in urban areas."
+
+Prerequisites: FEA_left_parties
+Cost: 2 days
+
+Effects:
+  - add_political_power = 30
+  - triggers: feat.42
+
+--------------------------------------------------------------------------------
+EVENT: feat.42
+--------------------------------------------------------------------------------
+Title: "The Attempt"
+Description: "While visiting Rottendedam's poor harbour district to open a children's hospital, the Grand Duke was approached by a fan. His eyes glistened and he shouted praise at the noblegriffon while he approached. The Grand Duke frowned a little but then gave the griffon a smile. It was a gloomy day, but nothing a friendly conversation couldn't clear up.
+
+The Grand Duke's thoughts floated away for a moment. Soon he would have to go back to the negotiating table to get the PvdA and FNV to agree on a coalition. Moldernik and Kogchel were surprisingly easy to work with and they had some similar ideas on economic policy, but it would be a challenge to keep the radical parts of the socialists and nationalists in line.
+
+Something had changed in the admirer's eyes. Fear, anger? "Are you alright, sir?" Gerlach asked, approaching closer. In a flash, the griffon's claw reached into his coat, pulling out a gun. The Grand Duke stared at the assassin in disbelief, before collapsing to the floor.
+
+While guards killed the assailant, hospital staff preformed first aid on the Grand Duke. Although most of the bullets hit non vital organs, one of the bullets penetrated Gerlach's skull and he had to be kept in a coma for the time being. The entire nation prayed for the Duke as Feathisia's best doctors perform the surgery on his skull. Many know that Gerlach's person is one of the only things holding Feathisia together."
+
+Option A: "Duke Gerlach dies!"
+  - add_political_power = -75
+  - add_stability = -0.20
+  - remove_ideas = FEA_beloved_monarch
+  - remove_ideas = FEA_beloved_monarch_2
+  - remove_ideas = FEA_beloved_monarch_3
+  - set_country_flag = STW_sadder_gabriela
+  - triggers: feat.43
+  - triggers: feat.74
+
+Option B: "The Duke survives!"
+  - add_political_power = -75
+  - add_stability = -0.20
+  - set_country_flag = STW_sad_gabriela
+  - triggers: feat.45
+
+--------------------------------------------------------------------------------
+EVENT: feat.43 [triggered by feat.42]
+--------------------------------------------------------------------------------
+Title: "The Civil War"
+Description: "The Duke's death has completely destroyed what unity was left amongst the populace. Protests and even riots are growing rampant, with the police barely keeping orders in the streets of Mirabelle and Rottendedam. At the eleventh hour, Gerben Kogchel and Anton Moldernik met to try and contain the crisis. No griffon else present, the two shook claws before sitting down and grabbing their papers from their suitcases.
+
+"Thank the gods you are here, Gerben." Moldernik gave a slight smile to his political adversary, before looking down to his documents. "So, where were we?"
+
+"The military, I believe, Anton." Kogchel answered, sighing. "About that, I agree with you that we better not politicise the army, but we should allow them to unionise." Moldernik shook his head as Kogchel continued. "Rozenkamp will have my head if I don't allow that, you have to help me out here." The socialist's eyes pleaded with Anton, who again shook his head.
+
+"I get it, but I have the Baron telling me he'll court-martial every soldier who asks for a union."
+
+"The economy then." The PvdA leader stated. Both griffons turned a few pages in their documents and after half an hour of negotiations Kogchel smiled. "I think the Welfare program looks acceptable to me, Anton."
+
+ Moldernik took a deep breath. "Only Feathisians."
+"You mean no ponies, Anton. That's not you."
+"Gods no. Well, he means that." The nationalist continues, "Heeren will turn Rottendedam into a slaughterhouse if I don't give him this, Gerben, please."
+"Stappenbeld will make Mirabelle a battlefield if I do." The socialist answered resolutely.
+
+"This is it then." Moldernik declared, standing up, leaving his papers on the table as Kogchel packs his suitcase.
+
+"I am sorry, Mister Moldernik." The socialist shook the nationalist's claw.
+
+"Gods preserve us, Mister Kogchel."
+
+"Gods preserve us all." The leaders of the FNV and PvdA parted ways, steeling themselves for the coming conflict.
+
+They would never meet again."
+
+Option A: "To Tartarus with it!"
+  - set_country_flag = FEA_civil_war_flag
+  - Grants Idea: "Ruined Economy"
+    Description: "In spite of efforts to fix it, the brief and bloody Feathisian Civil War has managed to utterly destroy our economy. Again."
+  - triggers: feat_news.7
+
+--------------------------------------------------------------------------------
+EVENT: feat_news.7 [triggered by feat.43]
+--------------------------------------------------------------------------------
+Title: "The Feathisian Civil War"
+Description: "[This.GetNewspaperHeader]Following the assassination of Grand Duke Gerlach IV, Feathisia has plunged into a civil war. In most major cities, communists and fascists are fighting each other in the streets, the government completely unable to keep order. The political middle ground which ones held sway over the country seems to have completely disappeared. Whoever emerges victorious will have to heal the wounds of the civil war."
+
+Option A: "Interesting."
+
+Option B: "The Revolution spreads!"
+
+Option C: "What an interesting situation."
+
+Option D: "Ha! The fools fight amongst themselves!"
+
+--------------------------------------------------------------------------------
+EVENT: feat.74 [triggered by feat_news.7]
+--------------------------------------------------------------------------------
+Title: "The Rima Question"
+Description: "With Feathisia embroiled in a civil war, we have gotten a letter from the mayor of Rimau. They have requested us to march in and take the city before violence takes over his State, as it has done in so many other places. Rima used to belong with Romau in ancient times, so it would only be natural if we take it back. Only to protect these griffons from harm, of course."
+
+Option A: "Seize our moment!"
+  - add_political_power = 75
+  - add_stability = 0.05
+  - triggers: feat.77
+
+Option B: "I never did like Rima anyway..."
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: feat.77 [triggered by feat.74]
+--------------------------------------------------------------------------------
+Title: "The Rima Takeover"
+Description: "Scattered reports reach de Vleugels about foreign invasion, from the City State of Romau. It appears that their army has taken control of Rima province, with most of the populace eagerly accepting their protection. The small country used to be much larger in the past and using ancient claims, Romau decided this was the perfect time to win back some of their long lost land.
+
+With the country embroiled in a civil war, there was no Feathisian soldier to stop this flagrant violation of our sovereignty. The conflict still continues, with or without Rima and with no end to the war in sight, it seems that Romau will face no repercussions in the near future."
+
+Option A: "We can't do anything!"
+  - add_political_power = -25
+  - add_stability = -0.05
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: feat.45 [triggered by feat.77]
+--------------------------------------------------------------------------------
+Title: "Martial Law"
+Description: "In a speech broadcast to every radio in Feathisia, Grand Duke Gerlach spoke from his manor. Apparently the attempt on his life scarred him greatly. His calm and collected composure couldn't hide an undertone of seething anger in his voice. Declaring that the political and economic situation is out of control, the Duke took direct control over the armed forces and issued martial law until the situation is back under control. Many Feathisians received the news of the Grand Duke taking over with joy. He was quite possibly the most reasonable griffon in the country and they expected Feathisia to soon be back to normal again."
+
+Option A: "It is a necessary measure."
+  - add_stability = 0.10
+  - set_country_flag = FEA_absolute_rule

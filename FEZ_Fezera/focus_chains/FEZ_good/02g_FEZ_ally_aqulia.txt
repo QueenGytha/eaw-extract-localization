@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: FEZ_ally_aqulia
+================================================================================
+Name: "Friendship with Aquileia"
+Description: "The griffons of Aquileia are some of the most fervent supporters of Harmony on the continent, and we should aim towards establishing an alliance with them. This way, our safety will be forever ensured, and we focus exclusively on keeping to our internal matters."
+
+Prerequisites: FEZ_war_with_evil
+Cost: 8 days
+
+Effects:
+  - triggers: fezera.30
+
+--------------------------------------------------------------------------------
+EVENT: fezera.30
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Requests Protection"
+Description: "Few have paid attention to the city-state of Fezera, for it was merely a seedy town past its glory days, desperately trying to eek out an edge against the merciless merchants of Skyfall. The stories of the policegriffs who have rooted out corruption from both the underbelly and the heights of the society has not gone unnoticed by our local newspapers, but nogriff expected them to take their crime fighting spree to Skyfall itself! Even more surprisingly, these upstanding griffons have not exacted any cruelties upon the local population, merely seeking out criminals. Now that they have solidified control over the western trade cities, [FEZ.GetLeader] has humbly requested our protection against the greater malcontents in the world, trusting us to act in the spirit of harmony."
+
+Option A: "We welcome just griffons as our friends."
+  - triggers: fezera.36
+
+Option B: "Our concerns lie elsewhere."
+  - set_country_flag = FEZ_aquileia_rejects_cops
+  - triggers: fezera.37
+
+--------------------------------------------------------------------------------
+EVENT: fezera.36 [triggered by fezera.30]
+--------------------------------------------------------------------------------
+Title: "Fezera Gazette - 
+[JER.GetLeader] Pledges To Protect [FEZ.GetName]!"
+Description: "Our illustrious leaders had a grand announcement for the citizens of Fezera - weeks of negotiations between [FEZ.GetLeader] and the Aquileian representative have resulted in a successful conclusion. Our reporters were present at the press conference held by [FEZ.GetLeader] and the leader of the Aquileian diplomatic mission. The Fezera Gazette has transcribed their statements:
+
+[FEZ.GetLeader]: "[JER.GetLeader] is a just and kind griffon who has recognised our devotion to the letter and spirit of the law. Our citizens shall stand together against any aggressors, and we have already agreed on our first mutual military exercises. Criminals shall never more seep into our fair society, I can assure you."
+
+The Aquileian representative had this to say to our inquiries about the alliance details: "The Fezzerians have proven themselves time and again to be righteous and dependable griffons. They have brought their society back from the abyss, put an end to the Skyfall monopoly and much more I couldn't fit in the short time we have. We are happy to count them as our partners and allies."
+
+We were unable to obtain any information on whether the Aquileians would drop their historical claims on the city of Fezera. Regardless, this is a great day for the Fezzerians and a sign that our times of troubles have ended."
+
+Option A: "Three cheers for Aquileia!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: fezera.37 [triggered by fezera.36]
+--------------------------------------------------------------------------------
+Title: "[JER.GetName] Declines Our Request"
+Description: "Despite our earnest pleas, [JER.GetLeader] has refused to guarantee our independence. We'll have to protect the good citizens of Fezera and Skyfall on our own, unfortunately."
+
+Option A: "Such a shame."

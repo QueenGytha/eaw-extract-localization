@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: RCT_red_saturday
+================================================================================
+Name: "Red Saturday"
+Description: "It was like any other Saturday. The Sabor prepared for a meeting in Rijekograd to discuss recent political developments and the rapid rise of the SKR. Then, something happened..."
+
+Prerequisites: RCT_undermine_the_ohs
+Cost: 5 days
+
+Effects:
+  - triggers: rivercity.27
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.27
+--------------------------------------------------------------------------------
+Title: "Red Saturday"
+Description: "Though they were allies for as long the Harmonists were in power, Nova Whirl has never seen eye to eye with her second-in-command, Caramel Haze. He was always too radical, too willing and ready to fight, too dismissive of stategy or common sense. He was a fanatic, assured that all that was needed for the Revolution to succeed was for Communists to fight for it with sufficient zeal. In fact, when Nova once asked him in exasperation whether he would prefer fighting the entire River Coalition alone to subverting the bourgeois democracy from within first, he immediately replied with a "Yes".
+It was for these reasons, among others, that the two have never gotten along that well. Today, that division has flared up in a dramatic way. Caramel Haze, as a high-ranking army general, has authority over many divisions, and it has come to the attention of Nova's spies that the divisions assigned to protect Rijekograd have slowly been rotated out over the last few weeks in favor of units nominally under Haze's control. This is a deeply worrying sign, for the two socialist leaders have recently argued in the Sabor, and it seems that Caramel's patience has finally run out. All the evidence points to the early stages of a coup. Will Nova Whirl's spies report back in time?"
+
+Option A: "Caramel's loyal soldiers seize control of the government!"
+  - add_ideas = RCT_caramels_stubbornness
+  - set_country_flag = RCT_caramels_coup
+  - Grants Idea: "Paranoid Caramel"
+    Description: "No one can be trusted. Anyone could be plotting to betray you and overthrow the rightful leadership of the River Republic. Friends are just capitalists in disguise."
+  - triggers: rivercity.1932
+
+Option B: "The spies' report makes it through, and the Army arrests Caramel."
+  - set_country_flag = RCT_nova_remains
+  - triggers: rivercity.1932
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1932 [triggered by rivercity.27]
+--------------------------------------------------------------------------------
+Title: "Hector Leads A Revolt!"
+Description: "Ever since the socialist government assumed power over the Republic, reactionary forces have been mustering. At first they merely complained, then they protested, then they rioted. Each time, the police and armed forces urged them to to peacefully dissipate, and strife was avoided. However, after a radical Caramelite soldier attempted to assassinate Marshal Hector, something changed. Hector, galvanised by this brush with death, redoubled his efforts to unite the reactionaries, and they have attached to him like iron filings to an electromagnet. Today, in a broadcast heard widely throughout the countryside, he proclaimed the Socialist government illegitimate, and called on all patriotic riverponies to rally behind his flag, for the restoration of Rijekan Democracy."
+
+Option A: "They must be stopped at once!"
+  - set_country_flag = RCT_hector_revolted_against_you
+  - set_country_flag = RCT_hector_revolt
+  - start_civil_war

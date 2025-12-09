@@ -1,0 +1,129 @@
+================================================================================
+FOCUS: TRD_absolute_power
+================================================================================
+Name: "Total Control"
+Description: "Finally, after all this time and work. Guichard's goals have been met, he has cleansed Skyfall of the ones who wish to ruin it, never shall the syndicalists nor boreasiste even think of doing anything to hurt this nation ever again. Truly, Guichard has saved Skyfall."
+
+Prerequisites: TRD_bust_it_open AND TRD_church_guards
+Cost: 8 days
+
+Effects:
+  - triggers: tradefed.48
+  - triggers: tradefed.47
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.48
+--------------------------------------------------------------------------------
+Title: "The Collapse"
+Description: "Guichard sat back in his office and let out a long, satisfied sigh. How much these last few months had reinvigorated him. He felt like a young griff, just like when he pulled the double crossing of both the Empire and the Republicans, back in 978.
+
+These days were not so different. Both the syndies and Desramaux's angry fanatics embodied more or less the same ideals as his old enemies but they had been so incompetent... He caught himself smiling at how easy it all was. It was just a question of time. Without Genevieve or the Council to stop him doing what needed to be done, it wouldn't take much to completely destroy the far left and right. He stood up to go meet with his intelligence officers but lost his balance and fell on the ground. He had a striking pain in his chest. He tried to call out his secretary but to no avail. He tried grabbing on his desk to get the phone but the only thing he could get was Genevieve's damn letter. He slowly lost consciousness"
+
+Option A: "Is this how it ends..?"
+  - add_political_power = -75
+  - add_stability = -0.10
+  - set_country_flag = TRD_something_has_happened
+  - triggers: tradefed.49
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.49 [triggered by tradefed.48]
+--------------------------------------------------------------------------------
+Title: "Thus Unto Tyrants"
+Description: "Guichard woke up in Skyfall General Hospital. He was told that he was not found until the maids came the next morning to clean up and found him, barely breathing on the floor. They had no explanation as to why nogriff else tried to come and check on him. Perhaps out of fear?
+
+The doctors told him he was receiving the best treatment money could buy but he didn't really care. Alone and bed-ridden, Guichard pondered on what had happened. It had all been justified, had it not? He was simply dealing with the threats to Skyfall and her people. He was so sure of it. And yet, he was wishing Genevieve was still around. Heck, even one of the stuffy councillor would be better than the silent room..."
+
+Option A: "The Iron Chancellor's grip loosens..."
+  - remove_ideas = TRD_the_iron_chancellor
+  - triggers: tradefed.50
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.50 [triggered by tradefed.49]
+--------------------------------------------------------------------------------
+Title: "Mass Strikes"
+Description: "Following the Chancellor's hospitalisation, Skyfall effectively went through a power vacuum. Executive authority was entirely in Guichard's claw and with the council suspended, there was no constitutional process as to who would succeed Guichard in such an occurrence. The council tried to reconvene but Guichard's loyalist within the Veiligheid and administration were refusing any decree from them and tried to rule their own way. It was all as if the Trade Federation had been designed to be ruled by the Iron Chancellor and without one, it could do naught but fail.
+
+Meanwhile, in the streets, the Wildcat strikes escalated. Emboldened by the Iron Chancellor's condition and infuriated by the increased police brutality, the syndicalist workers didn't confined themselves to their factory anymore. The protests spread to the streets and non-unionized citizens begun to join them."
+
+Option A: "Anarchy in the Trade Federation!"
+  - add_political_power = -75
+  - add_manpower = -10000
+  - triggers: tradefed.51
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.51 [triggered by tradefed.50]
+--------------------------------------------------------------------------------
+Title: "Desramaux Emerges"
+Description: "Desramaux, apparently emboldened by the Chancellor's death, has come out of hiding, and with a band of thugs no less! Rallying the boreasistes from the city and countryside, he has broadcasted a warning to the government to resign and let the temples settle matter once again in what he calls a "degenerate, illegitimate and godless state". He has taken his makeshift army to the streets, determined to take down our legitimate government!"
+
+Option A: "Can this get any worse?"
+  - add_political_power = -75
+  - add_manpower = -10000
+  - triggers: tradefed.52
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.52 [triggered by tradefed.51]
+--------------------------------------------------------------------------------
+Title: "The End, or the Beginning?"
+Description: "After a few days of fighting against the violent mobs of boreasiste and syndicalist protesters, the Veiligheid finally collapsed and fled. Guichard's loyalist were nowhere to be found, having left the policegriffs and soldiers to die. Those who didn't either tried to flee too or join either of the two protesters' factions. At the end of the night, the city was plunged into total darkness, the electric relays of the city having been shut down, with only two sources of light: the torches of the protesters and the burning Council Hall. The opposition had won.
+
+With fires raging in the cities, factories sabotaged and infrastructure destroyed throughout the countryside, the nation had been scarred by this revolution- but was it not worth it, for liberty?"
+
+Option A: "Down with the Oligarchs! Down with corruption!"
+  - Grants Idea: "Economic Ruin"
+    Description: ""
+  - Grants Idea: "Scars of the Revolution"
+    Description: ""
+  - triggers: tradefed.53
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.53 [triggered by tradefed.52]
+--------------------------------------------------------------------------------
+Title: "The Final Battle"
+Description: "As the remains of the Veiligheid laid dead or dying on the streets, a sudden realization came to the revolutionaries. The Syndicalists and Boreaiste had been fighting back to back against the big money griffs in the city and now stood one next to another at the top of the pile. But now that they were gone, what did they have other than being both there, armed and angry?
+
+Bloodshed was inevitable. Throughout the countryside militias rallied on both sides and the only order from the closest thing to a command structure they had was: "Take Skyfall. Take Skyfall. Take Skyfall."
+
+The only winner could be the side who bled the other faster..."
+
+Option A: "The RSP and Vakbonden defeat the Boreaiste"
+  - triggers: tradefed.148
+
+Option B: "The Boreaiste takes over Skyfall"
+  - add_stability = -0.40
+  - triggers: tradefed.149
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.148 [triggered by tradefed.53]
+--------------------------------------------------------------------------------
+Title: "The Chancellor Dies In Custody"
+Description: "During the revolution, a key target was Skyfall General Hospital where the criminal Ghislain Guichard had been hospitalized. Our comrades could only reach the old chancellor with great difficulty as the boreasist militias were also trying to get to him.
+
+After an hour of fighting, our comrades prevailed and stormed the building, but Guichard was nowhere to be found. Some vacuous mercenaries had apparently taken him, probably hoping for a handsome reward from either us or him. But the revolution always finds a way to prevail. As they were trying to board a ship, dockers sympathetic to our cause spotted them and stopped them. Guichard was arrested while the mercenaries either died in the fight or fled.
+
+Sadly for us all, Ghislain Guichard has died in custody. It is unknown if it was due to poor treatment or his poor health and old age but it's no matter. We won't ever get to have him face trial for his crimes."
+
+Option A: "He even robbed us of rendering justice onto him!"
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.149 [triggered by tradefed.148]
+--------------------------------------------------------------------------------
+Title: "The Bonfire of Iron"
+Description: "When the news broke that Guichard had been hospitalized, our faithful partisans did their best to capture him so that he could face Boreas' justice. It was however easier said than done as his pet mercenaries were guarding him. That is until they finally fled when it dawned on them that you do not get payment for dying. Some of our partisans made sure to teach them a harder lesson than that one.
+
+Unfortunately for us, the unholy syndicalists had the same idea and we had to fight them off to gain control of Skyfall General Hospital. The fight spiraled out of control and combat in the hospital lobby caused a fire. Without any firefighters able to respond, our partisans could only watch as the building began to burn down.
+
+The syndicalists did scatter after failing to win their target. But then, our partisans began to pray and chant around the burning building, understanding that maybe this is how Boreas wanted Guichard to face justice. Burning in a bonfire fit for the extent of his crimes. A bonfire of iron."
+
+Option A: "He has gone back to Maar, his master!"
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.47
+--------------------------------------------------------------------------------
+Title: "Total Control"
+Description: "Oh look another fucking cheater"
+
+Option A: "I'm not a cheater!"
+  - add_political_power = -1000
+  - add_stability = -1.00
+  - add_war_support = -1.00

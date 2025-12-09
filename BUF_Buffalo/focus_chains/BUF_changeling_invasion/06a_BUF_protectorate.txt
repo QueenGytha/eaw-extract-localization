@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: BUF_protectorate
+================================================================================
+Name: "Commissariat"
+Description: "Now that we are seizing Equestria's territory, it's only sensible to ensure we keep this new land. Let's become a part of the [CHN.GetName], so we can move through each others' territory and work to crush Equestria!"
+
+Prerequisites: BUF_backstab
+Cost: 10 days
+
+Effects:
+  - triggers: bufstate.30
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.30
+--------------------------------------------------------------------------------
+Title: "The Buffalo Protectorate"
+Description: "As Equestria grows ever more militaristic, we have no other option but to voluntarily yield to Queen Chrysalis. She will no doubt aid us in retaking our rightful land, and ensure that the ponies will never again steal what is ours from us. By cooperating with her, we'll be able to do what we never could alone."
+
+Option A: "We kneel before you, Your Majesty."
+  - add_political_power = 100
+  - triggers: bufstate.29
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.29 [triggered by bufstate.30]
+--------------------------------------------------------------------------------
+Title: "The Buffalo Offer their Loyalty"
+Description: "Chrysalis stared down at the letter in disbelief. Stamped with a flag she'd never seen before, the letter claimed to be an official diplomatic message. She rolled her eyes, and sliced it open with a flick of magic.
+
+"To the most esteemed Queen Chrysalis," it began, "After much deliberation, I have decided to write to you formally. With Equestria becoming more and more openminded about war, I fear for the survival of our tribes as a nation. Thus, I turn to you. In return for your protection, the buffalo will give you our allegiance. We will be able to open a second front, diverting pony troops from your lines. Although we may not be strong, the distraction would surely be valuable to your great army, and should they choose to ignore us we can cut them off from valuable resources."
+
+Chrysalis rubbed her eyes. The BUFFALO of all nations wanted to serve her? She'd always considered them completely irrelevant, merely a part of Equestria those foolish princesses hadn't seen fit to seize, but apparently they were up to their own conquests.
+
+"We do, of course, have our own reasons for seeking an alliance. Long ago, the buffalo roamed free across much of the South. Generations of settlers have pushed us back, driving us out of our own land. Retaking and holding our rightful territory has been my lifelong goal. I'm sure you understand how that feels, Your Majesty. We believe that with your assistance and guidance, we can forge a better future for our people."
+
+"With my humblest regards, Elder Greyhorn"
+
+She pondered this unexpected offer. Certainly, an attack from the south would slice Equestria's troops in half, and if the buffalo already controlled ports the Heer wouldn't have to deal with the headache of an amphibious invasion. New subjects were always welcome, and there was something deliciously ironic about punishing Equestria for their softheartedness on the buffalo question. Nonetheless, she could always refuse and take it by force."
+
+Option A: "I never turn away willing subjects!"
+  - triggers: changelings.904
+
+Option B: "I have... other plans for the region."
+  - add_political_power = 50
+  - create_wargoal

@@ -1,0 +1,28 @@
+================================================================================
+FOCUS: FAT_the_battle_for_cloudbury
+================================================================================
+Name: "The Battle For Cloudbury"
+Description: "Now that our movement has consolidated the North, it is time to strike at the decadent regime of President-Marshal Kemerskai, and restore order to the Griffonian Republic. Using Rosewing's connections in the monarchist movement and Suntail's in underground ultranationalist organizations, it is time to declare open revolt against Kemerskai's administration."
+
+Prerequisites: FAT_move_south AND FAT_sway_the_old_guard AND FAT_bring_in_the_monarchists
+Cost: 3 days
+
+Effects:
+  - triggers: griffonRepublic.13
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.13
+--------------------------------------------------------------------------------
+Title: "The Nation In Flames"
+Description: "It's too late. The mutineers, deserters and protesters have gathered under the banner and command of our old guard generals. They demand much, but most importantly hate our regime, Republic and our Leader. Our government only controls the area of Cloudbury and the surrounding urban territory, but we will not falter! We will not lose to the traitors! We will preserve the Republic, or die trying. It shouldn't have come to this... but it's time to fight, once again. Time to fight for our liberty!"
+
+Option A: "For the Republic!"
+  - add_political_power = -200
+  - start_civil_war
+  - triggers: griffonRepublic.14
+
+Option B: "For the True Principles!"
+  - add_political_power = -200
+  - set_country_flag = i_support_rebels
+  - start_civil_war
+  - triggers: griffonRepublic.14

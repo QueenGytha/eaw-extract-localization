@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: griffon_the_old_ways
+================================================================================
+Name: "The Old Ways"
+Description: "Monarchy has worked well for thousands of years, why should we change our government now? Radical changes can be very harmful and even dangerous to our society. We will make sure that every [Root.GetRaceMember] understands the importance of tradition and the old ways."
+
+Prerequisites: (griffon_noble_birthright OR griffon_fundations_of_a_modern_state OR griffon_gather_support)
+Cost: 10 days
+
+Effects:
+  - add_ideas = griffon_neutrality_support_idea
+  - Grants Idea: "The Old Ways"
+    Description: "Change for the sake of it never works well for those who instigate it - The Old Ways are simply the best."
+  - triggers: griffonian.5
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.5
+--------------------------------------------------------------------------------
+Title: "A Noble Tradition"
+Description (variant 1): "Many radicals try to control the nations of Griffonia. They either try to give too many rights to the commoners, weakening the nation beyond repair, or cling to the totalitarian ways of communism or supremacy. These are not the ways of our ancestors. A true griffon knows the values of heritage and tradition. Of the family name and of honour. [Root.GetLeader] has vowed to return to these principles, so that our nation may become what it once was. "
+Description (variant 2): "We have seen how harmonists, communists and supremacists all try to lead the common griffon astray. Their false promises only serve themselves in the end. We have stayed true to the old ways. To the guiding claw of nobility and true griffon tradition. We have put our trust in [Root.GetLeader] as our sovereign. Come what may, they will lead us through these turbulent times."
+Description (variant 3): [griffonian.5.d_ng_change - not found]
+Description (variant 4): [griffonian.5.d_ng - not found]
+
+Option A: "Now we know who swings the sceptre."
+  - add_political_power = -150
+
+Option B: "We will stay true to the Old Ways!"
+  - add_political_power = 100

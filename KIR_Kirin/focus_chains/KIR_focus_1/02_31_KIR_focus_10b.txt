@@ -1,0 +1,97 @@
+================================================================================
+FOCUS: KIR_focus_10b
+================================================================================
+Name: "Reclaim Auburn Isle"
+Description: "The pirates of Nacre on Auburn Isle have long been a nuisance to the Realm. Their constant raids along our coastline have destabilized us for too long, and their punishment is overdue. We will sail forth with our new navy and our modern army and put an end to the pirate menace in Nacre!"
+
+Prerequisites: KIR_focus_9e AND KIR_focus_9f
+Cost: 4 days
+
+Effects:
+  - add_stability = 0.05
+  - add_war_support = 0.1
+  - triggers: kirin.24
+  - triggers: kirin.26
+
+--------------------------------------------------------------------------------
+EVENT: kirin.24
+--------------------------------------------------------------------------------
+Title: "The Troubled Waters of Hyacinth"
+Description: ""Ships spotted off the port bow! Gunners, at your stations!"
+
+Fickle Current looked up from his book as sailors scrambled about the steamer, spurred on by the captain's call to arms. Setting it aside, the businesskirin climbed up to the top deck, dodging a few sailors hurriedly moving up and down the stairs leading into the ship's hull, and found a spot along the port side of the ship, where a marine squinted out over the waters with a frown. "Ships?" Current asked him, spotting three outdated junks sailing towards the steamer. "Are they pirates?"
+
+"We're close to Hyacinth, so aye, likely," the marine responded. "They aren't answering our signals, so they're likely part of the Nacre Armada. Not to worry, though. The forward gun on this ship can turn them all into splinters before we get in range of their muskets and cannons."
+
+Fickle nodded, his ears flattening as the steamer's forward gun let loose a warning shot to ward off the approaching ships, the shell creating a plume of frothy white water where it landed. As he watched, the junks threw up the black flag, though one barely had a chance to raise it to the top of its mast before a kill shot from the steamer's gun crumpled the wooden hull in on itself. The marines let out a cheer, even as futile musket shot from the surviving junks began to splash the water off the steamer's port side, though that abruptly stopped when a booming clang rang out and the ship lurched to port, sending Fickle Current tumbling to the side.
+
+"Submarine!" somekirin yelled, but it was too late. The submarine had surfaced from directly underneath the steamer, and from its hatches burst forth a swarm of pirates, armed to the teeth with swords and antiquated firearms. Ropes flew up over the starboard rails, and the subsequent onslaught of the pirate boarding party overwhelmed the marines, who could only muster a token resistance before they lost the deck.
+
+Fleeing from the carnage, Fickle stumbled through the steamer's narrow corridors, sighing in relief as he ran into a quartet of sailors armed with rifles and bayonets, prepared to fight on in a rearguard action belowdecks. But hurtling out of a side corridor was a mare garbed in splendid raiment with two swords held aloft in her magic, falling upon the unprepared sailors with her twirling blades and cutting them down in a flurry of steel. She grinned as Current tried to slide to a stop, and before he could gallop the other way, spun one of her swords around in her magical grip and smashed the pommel against the scales under his horn."
+
+Option A: "Darkness."
+  - clr_country_flag = KIR_pol_2_available
+  - triggers: kirin.25
+
+--------------------------------------------------------------------------------
+EVENT: kirin.25 [triggered by kirin.24]
+--------------------------------------------------------------------------------
+Title: "The Matriarch of the Auburn Isle"
+Description: "Fickle Current sat in the corner of his dark cell, wondering how much time had passed since his last meal of stale bread and rice wine. He'd awoken in the black abyss convinced he was dead, and it wasn't until the heavy metal door opened for his first meal that he'd seen any light. But apart from when a slot in the door opened to give him his meals, it was barred shut. The walls of the cell were all brick, and the one time he had managed to work himself up into enough of a rage to try and tap into the nirik taboo to burn a way out of his cell, he couldn't find a flammable weak spot to set fire to. All he'd accomplished was burning his suit to ashes, and the experience had left him dizzy, disoriented, and sick. Another attempt was off the table.
+
+Hoofsteps approached, and Current looked up, turning to where he thought the door was supposed to be. Keys turned in the lock, and the door squealed on rusty hinges as it opened outwards. Torchlight blinded the stallion, and he had to cover his face for a few moments to let his eyes adjust to the sudden light. When he could see again, he looked up to see a kirin mare standing over him, and he quickly realized it was the same one who had knocked him out during the ambush. "You," he croaked, recoiling slightly from her. "What do you want? What happened to the crew? To the ship?"
+
+His response was a biting slap across his face, hard enough to rattle his teeth together. "Quiet, and listen," the mare said, frowning at him. "My name is Roaring Fire. The pirates of the Auburn Isle sail under my command, and the kirin of Nacre call me their matriarch and protector. I have come to bargain." Roaring Fire gestured vaguely to the outside world. "Your friends in Fragrance paid your ransom, and so I am letting you go. A ship will take you back to Hyacinth, where your navy is waiting to put its hoof to my neck and break the back of my armada. That is a fight I cannot win. But I know you are also staring down a fight you cannot win, and so I want to make a deal." She squatted down and thought her next words over carefully, the jewelry in her mane jingling faintly in the darkness of the cell. "I don't just have buccaneers, I have spies. I know what you want. I know that the NAKP is training paramilitaries and preparing for the worst. And should the worst come to pass... wouldn't it be better to have more friends on your side than enemies?"
+
+She dug through her robes and pulled out a white candle with a jade wick. "This candle has been enchanted by dragon fire. Burn a message in it, and I will receive it. Your navy will take Auburn Isle, but they will not find my armada here. But rest assured, I will answer the call when you need me.""
+
+Option A: ""Release me and take your ransom, pirate, but you will have no help from me.""
+  - set_country_flag = KIR_fickle_current_rejected_roaring_fire_flag
+  - triggers: kirin.27
+
+Option B: ""I'm a stallion of business, and I know when a good deal is on the table.""
+  - add_political_power = 75
+  - set_country_flag = KIR_fickle_current_allied_roaring_fire_flag
+  - set_country_flag = KIR_pol_2_available
+  - set_country_flag = KIR_pol_2_removable
+
+--------------------------------------------------------------------------------
+EVENT: kirin.27 [triggered by kirin.25]
+--------------------------------------------------------------------------------
+Title: "No Dealings with Scoundrels"
+Description: "It only took Current a few moments to make up his mind, and he took the candle from Roaring Fire and snapped it in two with his magic before crushing the wax into the ground. "I am a proud son of Fragrance," he proclaimed, sternly scowling at Roaring Fire. "I am a reputable businesskirin and I will not stoop so low as to consorting with criminal scum to get what I need. I do not need you, and so I will not dirty myself with your help."
+
+Roaring Fire bared her teeth, and red flames began to lick at the edges of her mane. Her eyes turned piercing white, and her teeth elongated into vicious daggers as her rage started to consume her. "Insolent fool!" she growled, her voice taking on a demonic edge as she slipped closer to the nirik state. "I should flay you alive! Hammer nails under your scales and peel them off one by one! You will know pain when I am through with you!"
+
+But Current stood his ground. "You would not dare hurt me," he stated. "If you lay a hoof on me, your armada will be hunted to the ends of the earth. You can flee from Nacre, but my friends will make sure every single one of your ships is found and sunk, and every single one of your pirates is executed for their crimes. Face it; the age of piracy is over. You are a dying breed, a last gasp of a lawless time. But I am the face of law and order in Kiria. I am the face of progress. I am the face of the future. And the future does not need you anymore."
+
+He stood up and looked down his muzzle at the angry pirate captain before him. "You gambled everything on this, didn't you?" he asked her. "You wanted to kidnap me, to try and convince me of my own desperation so you could make a career change and be my mercenaries? We do not need more mercenaries. We can afford trained professionals should we need it, not an undisciplined pirate rabble. No, you will not save yourself this way. The only way you save yourself is to let me go, take your ransom, and try to start again somewhere else. I know it. You know it. Now let's stop dancing around the point anymore, shall we?"
+
+Even after all that, Current still harbored a little worry at seeing the half-transformed nirik in front of him, but after a few moments, the flames went out and Roaring Fire returned to her kirin form. "Fine," she spat, turning away from him. "Have it your way then. Pray that you never see me again, Current, because you do not want to see what happens when you trap a pirate like a caged animal.""
+
+Option A: "The pirates of Auburn Isle are all caged animals, and it is our duty to put them down."
+  - add_political_power = 75
+  - set_country_flag = KIR_pol_2_available
+  - set_country_flag = KIR_pol_2_removable
+
+--------------------------------------------------------------------------------
+EVENT: kirin.26
+--------------------------------------------------------------------------------
+Title: "The Capture of Auburn Isle"
+Description (variant 1): "Fickle Current watched from the bow of an armored junk as the Fragrant Flotilla steamed into Nacre's harbor, their marines quickly seizing control of the docks and allowing the larger troop transports to dock and disgorge their troops. But he soon realized there was no fight to be had; the pirates were already long gone, just as Roaring Fire had promised, and not a shot was fired in the capture of the island. The prancing kirin banner of the Vermilion Realm soon replaced the black flag hanging from the flagpole in the center of Nacre, and the marines let out a cheer while the townsfolk sullenly watched their home fall to the invaders, their once mighty pirate armada having abandoned them.
+
+"Guess even pirates know when a fight's lost," the junk's captain remarked to Current from his side. "Smart move on their part. The Flotilla would have broken that fleet into driftwood, even if they had a submarine hiding in it. Without their base in Nacre, the armada's going to fracture and wither away. We'll have a couple more raids I'm sure, but their glory days are done."
+
+Current silently nodded along, remembering the offer Roaring Fire made him, and how he'd spurned it. She'd been enraged and had nearly turned nirik on him, but had enough common sense to realize when she was beat and to cut her losses and run. He doubted he'd seen the last of her, but even if he hadn't, it wouldn't be too long before somekirin did her in. The captain was right; without Nacre to supply her armada, Roaring Fire's days were numbered, hers and the rest of her pirate brethren.
+
+It was another victory for the NAKP and the Realm as a whole."
+Description (variant 2): "Fickle Current watched from the bow of an armored junk as the Fragrant Flotilla steamed into Nacre's harbor, their marines quickly seizing control of the docks and allowing the larger troop transports to dock and disgorge their troops. But he soon realized there was no fight to be had; the pirates were already long gone, just as Roaring Fire had promised, and not a shot was fired in the capture of the island. The prancing kirin banner of the Vermilion Realm soon replaced the black flag hanging from the flagpole in the center of Nacre, and the marines let out a cheer while the townsfolk sullenly watched their home fall to the invaders, their once mighty pirate armada having abandoned them.
+
+"Guess even pirates know when a fight's lost," the junk's captain remarked to Current from his side. "Smart move on their part. The Flotilla would have broken that fleet into driftwood, even if they had a submarine hiding in it. Without their base in Nacre, the armada's going to fracture and wither away. We'll have a couple more raids I'm sure, but their glory days are done."
+
+Current silently nodded in agreement, but he knew the truth of the matter. Roaring Fire had let them take Nacre, on the assumption that she'd one day get it back. Doubtless that would be what she would ask for in return for her services to the NAKP; she'd make a useful governor at any rate, given how the kirin of Nacre loved her. In the meanwhile, she would take her armada to some other hideaway and lay low for a while, maybe sustaining herself off of raiding the Zebrides and the Zebrican southeast until Current called for her. He absentmindedly touched the small candle tucked away in his suit. One letter and a spark of fire, and he'd have the entirety of Roaring Fire's armada at his disposal.
+
+The board was set and the pieces were in position. Now all he had to do was wait for somekirin make the first move."
+
+Option A: "Auburn Isle belongs to the Realm once more."
+  - set_country_flag = KIR_gotten_rid_of_auburn_isle_pirates_flag

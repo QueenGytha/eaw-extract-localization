@@ -1,0 +1,131 @@
+================================================================================
+EVENT CHAIN: bakara.3
+
+TRIGGERED BY:
+  [DECISION] BAK_elections_category "The Presidential Race"
+           from: BAK_decisions.txt
+  [DECISION] BAK_elections_category "The Presidential Race"
+           from: BAK_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAK_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BAK_decisions.txt
+  [DECISION] else_if else_if
+           from: BAK_decisions.txt
+  [DECISION] else_if else_if
+           from: BAK_decisions.txt
+
+Events in chain: bakara.3, bakara.17, bakara.18, bakara.19, bakara.20, bakara.21, bakara.22, bakara.23
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.3
+--------------------------------------------------------------------------------
+Title: "The End of the Run"
+Description: "The long, grueling, and highly contentious campaign of 1007 has at last come to an end, and in a surprising turn of events, the BSP has emerged victorious. Their call for maximising individual freedom and limiting government power was heard loud and clear, and the voters agreed. Now vaulted to the forefront of Bakara's political scene, their task now is putting their ambitious agenda into effect. Although the road ahead may still be treacherous, one thing is certain: Tea Dip is the pony who shall lead us."
+
+Option A: "All hail the new President!"
+  - remove_ideas = BAK_elections
+  - triggers: bakara.17
+  - triggers: bakara.22
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.17 [triggered by bakara.3]
+--------------------------------------------------------------------------------
+Title: "The Shattered Dream"
+Description: "The end of the 1007 election was supposed to mark a return to normalcy, and an end to the bitterness and discord that plagued the nation during the campaign. Instead, the divisions have only gotten worse. The wounds have not healed, and throughout Bakara, neighbour still distrusts neighbour.\n\nMutual suspicion is the order of the day, with ponies' scepticism extending beyond the promises of the new administration to the Bakaran political system itself. After all, what good is a system which has fostered such bloody internal conflict? It is doubtful that the new government will be at all capable of bridging the divide. Among the general public, despair remains as chronic as ever, and hope seems dim for a saviour."
+
+Option A: "Perhaps Democracy has failed us..."
+  - set_country_flag = BAK_worse_ideas
+  - Grants Idea: "The End of an Era"
+    Description: "Optimism and faith in Bakaran democracy has given way to widespread fear and cynicism. Trust in the Republic's institutions has reached an all-time low, and many question if the Ancient Republic's time is nearing its end."
+  - triggers: bakara.18
+
+--------------------------------------------------------------------------------
+EVENT: bakara.18 [triggered by bakara.17]
+--------------------------------------------------------------------------------
+Title: "The Admiral Speaks"
+Description: ""You know I always give my honest opinion. No beating around the bush." Admiral Cobalt Wind spoke from behind a podium at the Navy press briefing in Vetailje, with the flash of cameras and clicking of shutters accompanying her oration. "From what I can see, the newly elected government hasn't done a good job inspiring confidence. And it certainly hasn't brought Bakarans together." She spoke sternly, harsh words channeling the scorn felt by many citizens.\n\n"Are you questioning the legitimacy of the government?" shouted a reporter.\n\n"I only question the process," replied the Admiral. "That campaign— I don't think it can be described as anything other than a disaster. It definitely did more to divide the nation that any event I can remember. I don't know if any government that came out of it would deserve the loyalty of the people."\n\nA cacophony of voices rose up to pose the next question to the Admiral. Eventually, the voice of one pony rose above the rest. "What can be done to improve the situation?"\n\nCobalt Wind frowned, shaking her head slowly. "I wish I knew.""
+
+Option A: "That's not very helpful, Admiral."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: bakara.19
+
+--------------------------------------------------------------------------------
+EVENT: bakara.19 [triggered by bakara.18]
+--------------------------------------------------------------------------------
+Title: "The Admiral's Choice"
+Description: "From her office inside the Naval Headquarters in the capital, Cobalt Wind looked out over the sprawling city. Dark clouds were gathering in the sky, wind was blowing and snow was beginning to fall. A blizzard was coming. She closed her eyes and sighed; what she was contemplating was drastic. The new government was in a precarious position. It was despised by many, and if threatened, few Bakarans would rush to its defence.\n\nIt would be easy to lead a detachment of Marines all the way to Parliament. While marching through the streets they would be cheered by the city's populace, hailed as bringers of order, cutting through the factional strife crippling Bakara. The loyalty of her soldiers was ironclad, they would follow her into tartarus, and would certainly have no qualms about overthrowing an unpopular government.\n\nAt that moment, Cobalt Wind knew she held all the cards. If she decided to go through with it, nopony would stop her. But she had to wonder: was it the right thing to do?"
+
+Option A: "Step in, the nation needs a guiding hoof!"
+  - triggers: bakara.20
+
+Option B: "No... Democracy must be preserved."
+  - triggers: bakara.21
+  - triggers: bakara.22
+  - triggers: bakara.23
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.20 [triggered by bakara.19]
+--------------------------------------------------------------------------------
+Title: "The Patriotic Putsch"
+Description: "In the streets of the capital this morning, Admiral Cobalt Wind surprised the city by taking command of a squadron of Marines and marching on Parliament. The Admiral encountered no resistance as she led her troops, with Parliament's own security forces standing down to allow her to enter the building. Supported by about 40 Marines, Cobalt Wind cleared the chamber and dissolved the body by force. While on the floor the Admiral had harsh words for Parliament, which were quickly printed and circulated to great acclaim among the city's population.\n\nAlthough she has the backing of the military and most of the capital, several ponies in other cities have expressed outrage at Cobalt Wind's actions as a new wave of unrest ripples across the land. In light of this volatile situation, the Admiral has announced that she will serve as interim president until the nation's situation has fully stabilised. All looters apprehended by authorities so far have been harshly punished, with Cobalt Wind saying threats to public order will no longer be tolerated. The message is clear: there is a new, firm hoof holding the reins of government."
+
+Option A: "Bakara has been saved!"
+  - add_stability = 0.10
+  - add_ideas = BAK_massive_unrest
+  - Grants Idea: "Utter Chaos"
+    Description: "May the gods of the sea save us all! Bakara has fallen into chaos and our political system has broken down! What we once held so dear to us has broken down before our very eyes. All seems lost for Bakara..."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.21 [triggered by bakara.19]
+--------------------------------------------------------------------------------
+Title: "President Firm Scow"
+Description: "Firm Scow stood in front of her mirror in the presidential office in Bakara city. In a few minutes, she was set to go out and make a speech to a crowd of waiting citizens, and tell them her plans as their new leader. She straightened her tie. Not too casual, not too formal. Today she was the mare who needed to appeal to all Bakarans, not just her supporters. An aide brought her a cup of coffee, and she slowly sipped it. Her staff bustled about outside her office, preparing. Some feared a ZDS attack, but she knew that Foam wouldn't do anything that brazen.\n\nAn exhausted stallion entered. "Miss Scow, It's time."\n\nFirm sauntered out to her balcony, overlooking the crowd. Many of the closer ones cheered with enthusiasm, but many of those further back darted their eyes back and forth in worry. Many still considered her a radical, after all. Opening her mouth, she began to speak.\n\n"Ponies of Bakara! I am grateful for the chance you have given me to lead you into the future. We are at a turning point in our history, where the strong shall step above the weak and forge a new nation. Currently, our society is bound, held down by the elites who worship the River Coalition, but they have lost sight of its purpose! If they truly wished for Riverlands unity, they would bring the states together to create a greater destiny for all! But no, they want to control our nation from afar! They leave us as puppets to their establishment, which is now filled with monarchists and slavers! They let in those who would control and extort their own people! They try to separate the ponies of the Riverlands! To prevent us from achieving our true destiny of unification and the banishing of the old and corrupt order! I have fought for years to try to gain unity for the ponies, the dogs, and all the other citizens of the Riverlands! In this fight, I have seen the corruption of the establishment—how it lies through its teeth, how it says it wishes for "common prosperity." This is a lie. Their so-called "prosperity" is little more than slavery! It is submission to monarchs, it is domination by elites who care not for the common stallion or mare! I know they will not accept reason. With this, I declare that Bakara will no longer participate in the corrupt union that tries to control us. And that it shall be the goal of this nation to create a new union! A superior union! That shall unite all the Riverponies to achieve our true destiny! We shall enter a new era of greatness and opportunities! The coalition of Rijekograd has abandoned their mandate to bring together all the ponies of the east! And now Bakara must bear it! The dream of Riverland unity lives on in Bakara! Long live Bakara! Long live the Riverlands!" "
+
+Option A: "Bakara lives and marches on to a new future!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.22 [triggered by bakara.3]
+--------------------------------------------------------------------------------
+Title: "President Tea Dip"
+Description: "On a chilly day in Bakara City, a crowd gathered in front of the Capitol Building to hear the victory address of President Tea Dip. The mood was electric, as the crowd was filled with ponies enthusiastic about the triumph of the BSP and hopeful about their future. Confetti fell from building roofs when Tea Dip stepped up to the podium to speak, accompanied by raucous shouts of approval from her supporters.\n\n"My friends," began Tea Dip, "I am incredibly grateful. But this victory is not mine, this is a victory for freedom!" She held up her hoof to wild cheers. "When so many others believed the worst about the common pony, I have maintained that the nature of a pony is inherently good. But this goodness will always be corrupted when caged by intrusive institutions and coercive authority. And so let today mark the liberation of all Bakarans from the overbearing hoof of big government!" A cold and cutting wind did nothing to dampen the spirits of her audience, who hung on her every word.\n\n"I promise you a government that will get out of your way!" Tea Dip pointed forcefully towards the horizon. "I promise you a state that will have nopony shaking in fear of repression! Freedom is at the foundation of Bakara, but for too long we have neglected to fight for it. That ends today! Together, we will build a new society that respects the rights of every pony, with liberty and justice for all!" Enraptured, the crowd stomped so hard in agreement that the ground seemed to quake."
+
+Option A: "To a better Bakara!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bakara.23 [triggered by bakara.19]
+--------------------------------------------------------------------------------
+Title: "President Water Lily"
+Description: "On a sunny day in the city of Bakara, a crowd gathered in front of the Capitol Building to hear the victory address of President Water Lily. The mood was electric, as the crowd was filled with ponies enthusiastic about the triumph of the SDH and hopeful about their future. Confetti fell from building roofs when Water Lily stepped up to the podium to speak, accompanied by polite shouts of approval from her supporters.\n\n"Fellow citizens," began Water Lily, "I am incredibly grateful. But this victory is not mine, this is a victory for the Little Pony!" She held up her hoof to scattered cheers. "With the mandate we have been given, we will embark upon a new programme to provide assistance to ponies who lack food or housing. We will focus on improving our education system, so that all can have access to a full education and the opportunities that come with it. And we will make greater investments in our nation's infrastructure, so that we may be brought closer together. The welfare of every citizen will be guaranteed!" At this, a forceful wave of cheering swept through the crowd.\n\n"But we must always remember that Bakara is not in it alone, for where would we be without the cooperation of our River Coalition partners?" Water Lily spread her hooves out wide. "We must work tirelessly to forge closer ties to our friends in other Riverlands nations. I promise you that a day will come when all citizens of the Riverlands recognise the common history that binds us together. A day will come when all nations in the Riverlands form a union closer than any seen before. And that day will mark the beginning of a new era of peace, progress, and prosperity!""
+
+Option A: "To a brighter future!"
+  - add_political_power = 50

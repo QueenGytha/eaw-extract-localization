@@ -1,0 +1,218 @@
+================================================================================
+FOCUS: demand_equestria
+================================================================================
+Name: "Lead the Armies"
+Description: "The time has come to seek our redemption from the failure at Canterlot! The time has come to destroy our primary rival and assume our rightful position as the masters of Equus. Our military is poised to strike and the Queen's Guard are ready to crush any dissidents once we secure Equestria. The Queen shall lead us to eternal glory and a swift victory!"
+
+Prerequisites: prepare_for_war
+Cost: 14 days
+
+Effects:
+  - add_political_power = 35
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - triggers: changelingattache.13
+  - triggers: changelings.20
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.13
+--------------------------------------------------------------------------------
+Title: "Orders from the Queen"
+Description: "The Queen has issued the return of the Changeling-Griffonian Expeditionary Mission, including the two commanders, General Thranx and Marshal Synovial. She believes there is no need for the mission anymore, seeing as how changeling efforts would best be off directed entirely on Equestria."
+
+Option A: "At once my queen!"
+  - remove_ideas = CHN_GRI_Attache_For_GRI
+  - triggers: changelingattache.1
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.1 [triggered by changelingattache.13]
+--------------------------------------------------------------------------------
+Title: "Chrysalis Recalls Attaché"
+Description: "'Because of internal matters within the Changeling Lands the scientists, soldiers, advisors, and all related personnel of the Changeling-Griffonian Expeditionary Mission are hereby ordered to return home at once by the decree of Queen Chrysalis.'
+The message is simple, written in a taciturn dialect of the language the two distant nations share, yet profound in its meaning. For years the changelings assisting the Imperial Army and attached research divisions have become a staple of life for those in the upper echelons of the command hierarchy, and now it is time for them to leave. The mood is unsurprisingly somber when the message is read aloud, both for what leaving means and for what awaits the changelings in their homeland.
+Synovial, senior military commander of the mission, seems relieved at the news, as if a great weight had been lifted off his wings. His compatriot, Thranx, seems to have had the opposite reaction, falling into a depressive stupor that in turn lowers the mood of all those near him. The differing reactions have prompted one of the Imperial commanders who worked with the CGEM to voice the idea that they should throw a party for all the members of the mission to wish them fond farewells, for it would seem to be kind to let their last memories of the Griffonian Empire be happy ones."
+
+Option A: "Let's not make a fuss about this and send them off with stoicism."
+  - remove_ideas = CHN_GRI_Attache_For_GRI
+  - remove_ideas = CHN_GRI_Attache_For_CHN
+
+Option B: "A farewell party sounds like just the thing!"
+  - remove_ideas = CHN_GRI_Attache_For_GRI
+  - remove_ideas = CHN_GRI_Attache_For_CHN
+  - triggers: changelingattache.3
+  - triggers: changelingattache.2
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.3 [triggered by changelingattache.1]
+--------------------------------------------------------------------------------
+Title: "A Farewell Party to Remember"
+Description: "The night is young when the changeling members of the Changeling-Griffonian Expeditionary Mission arrive at the Imperial Palace in Griffenheim for their grand farewell party. There are hundreds of them, and hundreds more griffons that seek to attend the party as well. Luckily for all those involved, when the capital was first moved from Griffonstone to Griffenheim the designers of the new Imperial Palace's grand ballroom had capacity first in mind.
+
+The party ends up lasting well into the early dawn hours, with many an event to be seen. Scientists exchanged last minute notes while reminiscing about strange discoveries, a noblegriff actually managed to impersonate a changeling colonel, and soldiers of both species broke out into song over large flaggons of beer. Fun was had by all, and somecreature was even able to get Thranx to smile again.
+
+During the party though it seems that [GRI.GetLeader] overheard Imperial Army soldiers wishing their Changeling friends that they could help them out or even fight alongside them in whatever struggle awaited them back home. This would lead to a review of supplies and troop strength in the morrow. Theoretically, the proposal could be done, but it also could just be written off as an alcohol-induced hallucination.
+
+In any case, this night will long be remembered as the rowdiest party in memory, and a true bright spot on the record of Imperial affairs."
+
+Option A: "We wish our friends well in their journey home."
+  - triggers: changelingattache.4
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.4 [triggered by changelingattache.3]
+--------------------------------------------------------------------------------
+Title: "A Plea for Asylum"
+Description: "Following the ordered return of the Changeling military mission back to Vesalipolis, General Thranx has now approached none other than [GRI.GetLeader], begging them to let him stay in the Empire.
+They were immediately caught within the crossfire of other nobles and advisors. Some argued for, some against this plead for asylum. At the end, however, the choice was entirely up to the ruling griffon themselves.
+As Thranx broke down in tears before them, a choice had to be made."
+
+Option A: "We will not abandon our friends!"
+  - triggers: changelingattache.5
+
+Option B: "He must do as his Queen commands."
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.5 [triggered by changelingattache.4]
+--------------------------------------------------------------------------------
+Title: "Traitor General"
+Description: "Your majesty, we have bad news coming from the Griffonian Empire.
+It appears that one of our military commanders who was part of the Expeditionary Mission, General Thranx, has refused to heed your wise and reasonable order to return home! Instead, he has broken down in tears like the weakling he is and asked [GRI.GetLeader] for political asylum. And they accepted!
+My Queen, this is outrageous. We must see this traitor punished!"
+
+Option A: "I demand they return him to us at once!"
+  - triggers: changelingattache.6
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.6 [triggered by changelingattache.5]
+--------------------------------------------------------------------------------
+Title: "Chrysalis Demands Thranx to be Returned Home"
+Description: "Queen Chrysalis of the changelings has issued a very vocal diplomatic protest on our decision to shelter General Thranx within the Empire. She now calls for us to return him home at once, so that she, as his rightful Queen, can deal with him and his treacherous dealings, accordingly.
+Thranx has proven to be a good, valuable friend to us, and he appreciates our help and support. But... is he worth the trouble we risk in continuing to shelter him?"
+
+Option A: "Never! He will stay!"
+  - triggers: changelingattache.8
+
+Option B: "We mustn't risk trouble with the Queen."
+  - triggers: changelingattache.7
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.8 [triggered by changelingattache.6]
+--------------------------------------------------------------------------------
+Title: "Griffonian Response"
+Description: "To our great shock, the imperial nobility, including [GRI.GetLeader], have declined our demand to return General Thranx to us. This is unbelievable, and will not go unpunished!
+However, first we must let the Queen know of this..."
+
+Option A: "The queen will be most displeased..."
+  - triggers: changelingattache.9
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.9 [triggered by changelingattache.8]
+--------------------------------------------------------------------------------
+Title: "Chrysalis Swears Revenge"
+Description: "The Queen gnarled aloud as she listened to the changeling in front of her who relayed the Griffonian response to her. With a swift stroke and blast from her crooked horn, the small and unimportant minion was obliterated, and only a black, dusty crater remained where he had stood.
+"Listen to me when I say this: the wicked and disgusting griffons within the Empire have today made the biggest mistake in their sorry, petty lives! Their 'empire' had already been torn apart by their own minions, and their decadence and incompetence even today does not cease to amaze me. If they so valiantly refuse my orders and demands, then they must be entirely unaware of who they've just made an enemy with. Their sorry little Empire will collapse like a house of cards, and I will tear it apart and burn it and its citizens to ashes myself if I have to! None shall stand in my way!"
+The other changelings present applauded and cheered for their Queen."
+
+Option A: "We will strike them soon enough."
+  - triggers: changelingattache.11
+  - triggers: changelingattache.10
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.11 [triggered by changelingattache.9]
+--------------------------------------------------------------------------------
+Title: "Best Served With Wine"
+Description: "Fantastic news reached us from Griffonia today, my Queen! The devilish traitor, General Thranx, has been killed by one of our infiltrators today!
+It appears that Thranx had tried to fit into the Griffonian society. So much, in fact, that he tried to seek out a lover. Our infiltrator used this opportunity to charm and get near him, and later poisoned his drink while they were eating at a restaurant. The infiltrator managed to flee the scene before anyone could catch onto him."
+
+Option A: "The traitor is dead, at last."
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.10 [triggered by changelingattache.11]
+--------------------------------------------------------------------------------
+Title: "Revenge of the Queen"
+Description: "It all appeared to be a perfectly normal day, today. For the most part.
+General Thranx had used the time in Griffonia and away from other changelings to better incorporate himself into the life of a griffon. Often times he had used his shapeshifting abilities to 'fit in', but many griffons, especially those who had previously worked with him, respected and liked him either way, no matter the appearance.
+Thranx has even gone so far as finding a lover that lived just outside of the capital. It was all too perfect, it seemed, and the lone Changeling appeared to be in good claws.
+That was nothing but a ruse though, it seems. Earlier today, during a visit at a restaurant, Thranx began to cough heavily, and shortly after collapsed to the ground. Griffons nearby immediately rushed to his rescue, seeing him cough up blood, but it was no use. General Thranx... died.
+A funeral has already been organised for this brave changeling, and he has been issued griffonian citizenship post-mortem to thank him for the appreciation he shared for our nation and culture.
+Shockingly though, police has found out that the cause of Thranx death was a deadly poison, one that has never been seen or used in all of Griffonia before. In addition, his fiancée is nowhere to be found following his death. Could this be the work of a fellow changeling, sent by Chrysalis? For now, we are unsure."
+
+Option A: "Rest in peace, friend."
+  - add_political_power = -1
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.7 [triggered by changelingattache.10]
+--------------------------------------------------------------------------------
+Title: "The Firing Squad"
+Description: "Today, just as the sun began to rise, General Thranx arrived at Vesalipolis. In chains, naturally. He was escorted through the grand hive, taunted and insulted by many of the other changelings along the way. When he was brought to the Queen, the disgust on her face sealed the fate of the young General. No less than 20 minutes after his arrival at Vesalipolis, he was blindfolded, and Field Marshal Trimmel himself commanded the firing squad. A loud bang echoed throughout the hive, and Thranx was no more."
+
+Option A: "Serves him right."
+
+--------------------------------------------------------------------------------
+EVENT: changelingattache.2 [triggered by changelingattache.7]
+--------------------------------------------------------------------------------
+Title: "A Farewell Party to Remember"
+Description: "The night is young when the changeling members of the Changeling-Griffonian Expeditionary Mission arrive at the Imperial Palace in Griffenheim for their grand farewell party. There are hundreds of them, and hundreds more griffons that seek to attend the party as well. Luckily for all those involved, when the capital was first moved from Griffonstone to Griffenheim the designers of the new Imperial Palace's grand ballroom had capacity first in mind.
+
+The party ends up lasting well into the early dawn hours, with many an event to be seen. Scientists exchanged last minute notes while reminiscing about strange discoveries. A noblegriff actually managed to impersonate a changeling colonel, and soldiers of both species broke out into song over large flaggons of beer. Fun was had by all, and somecreature was even able to get Thranx to smile again.
+
+During the party though it seems that [GRI.GetLeader] overheard Imperial Army soldiers wishing their Changeling friends that they could help them out or even fight alongside them in whatever struggle awaited them back home. This would lead to a review of supplies and troop strength in the morrow. Theoretically, the proposal could be done, but it also could just be written off as an alcohol-induced hallucination.
+
+In any case, this night will long be remembered as the rowdiest party in memory, and a true bright spot on the record of Imperial affairs."
+
+Option A: "We wish our friends well in their journey home."
+  - triggers: changelingattache.4
+
+--------------------------------------------------------------------------------
+EVENT: changelings.20
+--------------------------------------------------------------------------------
+Title: "The War Is Inevitable!"
+Description: ""The time to act is now, my Queen," Hivesmarschall Trimmel said. "The Heer has worked closely with VOPS to analyse the Equestrian defences, and they are, shall I put it simply, woefully inadequate. We have the soldiers, we have the supplies, and most importantly, we have the willpower to dominate Equestria. All we have to do is storm across the border, give their defences a solid kick, and the whole rotten structure should come crashing down."
+
+Chrysalis frowned, and her wings gave a little flutter. This was the moment she'd been waiting for ever since the disastrous attack on Canterlot in 1002. She was practically giddy at the chance to have her revenge... but she'd learned lessons from her defeat in Canterlot. It wouldn't do to rush her nation to war before it was ready. "Are you sure that we are prepared? We aren't in need of additional preparations?"
+
+Trimmel resolutely nodded. "We are as ready as we ever will be, my Queen," he assured her. "And now is the time to strike. The longer we wait, the stronger Equestria becomes. They know that war between us inevitable, and every day, they bolster their defences. An attack can only be readied so much before we see diminishing returns; a defence can be reinforced virtually forever. We must strike now while the iron is hot, or forever miss our chance."
+
+Trimmel's arguments settled it for the Queen. "Then we have no choice but to attack," she said. "Send out the order. The Hives march to war on my command. Not before.""
+
+Option A: "Equestria, your days are numbered!"
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - add_timed_idea
+  - triggers: changelings.10
+
+--------------------------------------------------------------------------------
+EVENT: changelings.10 [triggered by changelings.20]
+--------------------------------------------------------------------------------
+Title: "War With [VAN.GetName]."
+Description: "A fractured Equestria is a weak Equestria, that much is certain. The current situation in the aftermath of the War of the Two Sisters is very favourable to us as we seek to end this Equestrian blight once and for all. While Equestria struggles to put back together the pieces from its catastrophic civil war, we will be sure to take advantage of the chaos and confusion. The city of Vanhoover is one of Equestria's most important naval ports, and not only that, a significant population of changelings lives in and around the city. It's time that we welcome our brothers and sisters back into the fold with open forelegs, and while we're at it, seize the all-important Equestria dockyards in Luna Bay. Not only will these dockyards be put to better use producing ships for our navy, but it will widen the border against Equestria, giving us an opportunity to outflank the Equestrian left and crush their army before the war has even truly begun. We will need every advantage fighting the Equestrian beast, and picking off one of its strongest city-states will benefit us greatly."
+
+Option A: "Vanhoover will fall, and that'll really give Equestria something to worry about."
+  - create_wargoal
+  - create_wargoal

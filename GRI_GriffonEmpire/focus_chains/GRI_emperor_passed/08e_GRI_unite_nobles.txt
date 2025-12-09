@@ -1,0 +1,174 @@
+================================================================================
+FOCUS: GRI_unite_nobles
+================================================================================
+Name: "Unite The Nation"
+Description: "If the Empire is to survive in this new age, we must unite under a common banner. Our present and former subjects should share our view, or we'll have to spill unnecessary blood. There is no doubt, however, that they will be reasonable, unlike the southern subjects."
+
+Prerequisites: GRI_noble_industrial AND GRI_the_secret_service
+Cost: 7 days
+
+Effects:
+  - triggers: imperial.31
+  - triggers: imperial.32
+  - triggers: imperial.32
+  - triggers: imperial.65
+
+--------------------------------------------------------------------------------
+EVENT: imperial.31
+--------------------------------------------------------------------------------
+Title: "Joining the Empire?"
+Description: "The Duchess, together with several other allies of nobility in the Council, has decided to end the autonomy of what territories the Empire has left. This decision naturally also affects our lands. With our own Duchess as Regent of the Empire, should we accept and let Strawberry be integrated into the Empire?"
+
+Option A: "Our fate will be that of the Empire."
+  - annex_country
+
+Option B: "The Duchess has betrayed her own people!"
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - set_country_flag = STW_its_going_down
+  - triggers: imperial.35
+
+--------------------------------------------------------------------------------
+EVENT: imperial.35 [triggered by imperial.31]
+--------------------------------------------------------------------------------
+Title: "Idiocy in Action"
+Description: "We have just received word that [From.GetLeader] has taken control over the Duchy of Strawberry. [From.GetLeader] has managed to rally the population against us, in defiance against our demand for integration."
+
+Option A: "[From.GetLeader] and the other traitors must pay!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "A foolish move... but we don't have time for family feuds, right now."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.32
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description: "It seems that after solidifying her position, the Duchess has come to the conclusion that it would be best to end the autonomy of the Empire's remaining vassals. She is determined to restore the Empire and her ambitious plans have no place for autonomous self-governing regions. While we could most likely veto this outrageous decision in the Regency Council and garner the support of what few of the nobility doesn't support her, chances are Gabriela won't take no for an answer, no matter how much we plead with her. The fate of our nation and its independence stands on a knife's edge. How do we respond?"
+
+Option A: "If you so desire, dear Gabriela."
+  - annex_country
+
+Option B: "She has betrayed Feathisia. She has betrayed me."
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.36
+  - triggers: imperial.37
+  - triggers: imperial.38
+
+--------------------------------------------------------------------------------
+EVENT: imperial.36 [triggered by imperial.32]
+--------------------------------------------------------------------------------
+Title: "Feathisia Politely Refuses"
+Description: "It seems that Duke Gerlach has somehow taken our demand to formally rejoin the Empire as something he can politely refuse. Additionally, he has 'politely' ended his country's vassalage and servitude to the Empire. What is our response?"
+
+Option A: "We politely declare war."
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We politely step back."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.37 [triggered by imperial.36]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Defies Us"
+Description: "It appears [From.GetLeader] has gone mad, with not only refusing our request for integration but also insisting on no longer being our vassal. This backstabbing is baffling as the dogs have always been the most loyal servants of the Emperor and his closest allies. Their unusual act of betrayal must have some sinister motive behind it. It seems we can no longer trust the Emperor's best friends."
+
+Option A: "Up the mountain we go..."
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "There's plenty of other mountainous land to reclaim."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.38 [triggered by imperial.37]
+--------------------------------------------------------------------------------
+Title: "Greifenmarschen's Defiance"
+Description: "The peasants of Greifenmarschen have decided to openly defy us and reasserted their independence after we called for the integration of Imperial vassals. It seems they wish to remain in their blissful, backwards and impoverished anarchy. Surely they are aware of the consequences of this decision?"
+
+Option A: "Let's teach these fools a lesson!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The Empire doesn't need them, anyways."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.32
+--------------------------------------------------------------------------------
+Title: "An Offer"
+Description: "It seems that after solidifying her position, the Duchess has come to the conclusion that it would be best to end the autonomy of the Empire's remaining vassals. She is determined to restore the Empire and her ambitious plans have no place for autonomous self-governing regions. While we could most likely veto this outrageous decision in the Regency Council and garner the support of what few of the nobility doesn't support her, chances are Gabriela won't take no for an answer, no matter how much we plead with her. The fate of our nation and its independence stands on a knife's edge. How do we respond?"
+
+Option A: "If you so desire, dear Gabriela."
+  - annex_country
+
+Option B: "She has betrayed Feathisia. She has betrayed me."
+  - add_political_power = 50
+  - add_stability = 0.10
+  - set_country_flag = herzland_diplomacy_blocked
+  - triggers: imperial.36
+  - triggers: imperial.37
+  - triggers: imperial.38
+
+--------------------------------------------------------------------------------
+EVENT: imperial.36 [triggered by imperial.32]
+--------------------------------------------------------------------------------
+Title: "Feathisia Politely Refuses"
+Description: "It seems that Duke Gerlach has somehow taken our demand to formally rejoin the Empire as something he can politely refuse. Additionally, he has 'politely' ended his country's vassalage and servitude to the Empire. What is our response?"
+
+Option A: "We politely declare war."
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "We politely step back."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.37 [triggered by imperial.36]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Defies Us"
+Description: "It appears [From.GetLeader] has gone mad, with not only refusing our request for integration but also insisting on no longer being our vassal. This backstabbing is baffling as the dogs have always been the most loyal servants of the Emperor and his closest allies. Their unusual act of betrayal must have some sinister motive behind it. It seems we can no longer trust the Emperor's best friends."
+
+Option A: "Up the mountain we go..."
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "There's plenty of other mountainous land to reclaim."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.38 [triggered by imperial.37]
+--------------------------------------------------------------------------------
+Title: "Greifenmarschen's Defiance"
+Description: "The peasants of Greifenmarschen have decided to openly defy us and reasserted their independence after we called for the integration of Imperial vassals. It seems they wish to remain in their blissful, backwards and impoverished anarchy. Surely they are aware of the consequences of this decision?"
+
+Option A: "Let's teach these fools a lesson!"
+  - add_stability = -0.025
+  - declare_war_on
+  - create_wargoal
+
+Option B: "The Empire doesn't need them, anyways."
+  - add_political_power = -100
+
+--------------------------------------------------------------------------------
+EVENT: imperial.65
+--------------------------------------------------------------------------------
+Title: "The Republican Dream"
+Description: "A few days ago, one of the most famous modern day authors in the Griffonian Empire, Friedrich Winger, released his newest Book called 'The Republican Dream'. In the book, Winger looks back at the Republican Revolution inside the Griffonian Empire. He makes an effort to not only teach history, but also attempts to show that some of the Republican thoughts were quite progressive for the time, and they could still be a valid and necessary addition to imperial society today. After harsh backlash from public, Winger once again clarified that he supports the Crown, and that he does not affiliate himself with the Republic in any way. The book has so far been a moderate success in the Empire itself, but saw even greater success in other countries such as Aquileia."
+
+Option A: "A surprisingly interesting read."
+  - add_political_power = 10
+
+Option B: "A load of potentially dangerous nonsense."
+  - add_political_power = -5

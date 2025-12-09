@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: JAK_negotiate_our_entry_to_hegemony
+================================================================================
+Name: "Future of Steel"
+Description: "Chrysalis brilliant leader, and changeling army incredibly powerful. If we wait like Bradford want, surely crushed by bugs. But if we JOIN bugs, then we smash harmony together!"
+
+Prerequisites: JAK_triumph_over_isolation AND JAK_up_to_the_north
+Cost: 7 days
+
+Effects:
+  - triggers: newjaks.58
+
+--------------------------------------------------------------------------------
+EVENT: newjaks.58
+--------------------------------------------------------------------------------
+Title: "The Yaks wish to join the Hegemony"
+Description: "It is high time for creatures of the North to start recognizing our superiority of their own accord. Khan Kerr, the newest warchief of the mountain creatures, has sent an envoy proposing a military alliance between our nations. Interestingly, he pledges to "SMASH bug enemies on command" for nothing else but research support. Some high-ranking members of the Heer point out that despite their relatively low numbers, hardened yak brutes could work as excellent shock troops in the future conflicts."
+
+Option A: "Their ferocity will become an asset."
+  - add_ideas = JAK_yak_zone
+  - Grants Idea: "The Yak Compromise"
+  - triggers: newjaks.59
+
+Option B: "Their ferocity will become an asset."
+  - triggers: newjaks.60
+
+--------------------------------------------------------------------------------
+EVENT: newjaks.59 [triggered by newjaks.58]
+--------------------------------------------------------------------------------
+Title: "The Changelings Accept!"
+Description: "Unsurprisingly, our true talents were duly recognized by the Hegemony. When the war comes, yaks shall march in the first lines, wielding strongest weapons, clad in sturdiest armor and - for now, at least - with support from the newfound allies."
+
+Option A: "We go forward and SMASH!"
+  - add_ideas = JAK_yak_zone
+  - Grants Idea: "The Yak Compromise"
+
+--------------------------------------------------------------------------------
+EVENT: newjaks.60 [triggered by newjaks.59]
+--------------------------------------------------------------------------------
+Title: "The Changelings Refuse"
+Description: "Displaying their weakness for all to see, the leaders of the so-called "Hegemony" did not accept our pact. No matter - when the war ends, their tattered banners will join the celebratory pyres, where they shall burn as nicely as all the others."
+
+Option A: "True yaks SMASH alone."

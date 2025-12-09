@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: newyaks.24
+
+TRIGGERED BY:
+  [EVENT] newyaks.24
+
+Events in chain: newyaks.24, newyaks.241, newyaks.243
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.24
+--------------------------------------------------------------------------------
+Title: "An Offer from Yakyakistan"
+Description: "We have received a rather odd, and simply worded missive from the yaks nearby. They state that they want to buy some of our territory from us, which is an interesting proposal. The problem is, it is still our territory and though poorly developed and relatively inhospitable, land is land. There is also an added complication in that the yaks have stated that they will take the lands if we do not sell, which..well, makes it a problem. Do we sell or do we go to war over land we don't really care about, but is still our land?"
+
+Option A: "It's just good business."
+  - add_timed_idea
+  - Grants Idea: "The Northeast Purchase"
+  - triggers: newyaks.241
+
+Option B: "If they want that land, they'll have to take it!"
+  - triggers: newyaks.243
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.241 [triggered by newyaks.24]
+--------------------------------------------------------------------------------
+Title: "Griffons Agree!"
+Description: "Yaks get word that catbirds, pretty pretty catbirds agree to sell land to yaks. Clever yaks are big and strong, will get bigger now with catbird land that belong to yaks. This just what yaks need, yaks must make good use of it."
+
+Option A: "Yay!"
+  - add_timed_idea
+  - Grants Idea: "The Northeast Purchase"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.243 [triggered by newyaks.24]
+--------------------------------------------------------------------------------
+Title: "Griffons Refuse"
+Description: "Stupid pretty catbirds not agree to sell us land that we want. Stupid pretty catbirds think yaks are stupid, so we must smash stupid pretty catbirds and show then that yaks smart, yaks big and yaks strong. Yaks smash them good!"
+
+Option A: "Yaks smash pretty catbirds!"
+  - create_wargoal
+  - create_wargoal

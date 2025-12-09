@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: OLV_settle_disputes
+================================================================================
+Name: "Settle The Disputes"
+Description: "As the highest and final authority of the land, the Jarl is obligated to resolve feuds that arise between her vassals. As she holds everydeer's allegiance, it is a civilised method of settling scores, without falling into a cycle of vengeance. A particularly clever judgement may further impress her subjects."
+
+Prerequisites: OLV_host_a_feast
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.15
+
+--------------------------------------------------------------------------------
+EVENT: austurland.15
+--------------------------------------------------------------------------------
+Title: "The Dispute"
+Description: "One of the most important roles of the Jarl of Austurland is resolving feuds between the various noble families within the country. Indeed, one of the primary reasons the position was created in the first place was to stop the entire country from killing each other every few years. But while Ygritte did her best to nip any budding feuds in the bud before they could grow into anything serious, sometimes it was impossible to resolve every single argument in a timely manner.
+
+It all started, as most feuds did, over a crime so petty it was barely worth mentioning. The two nobles involved, Hafnfríður the Deep Minded and Kjartan Þorleiksson, had been attending the Grand feast, only for a scabbard owned by one of Hafnfríður's retainers to go missing. Days later it was found in a nearby swamp, and after a few heads had been knocked over the culprit was found to have been Kjartans son, who had mistakenly taken it in a drunken stupor during the feast, and subsequently lost it. 
+
+Kjartan offered to pay for the replacement of the scabbard, but Hafnfríður found the sum to be insultingly low and refused to accept it. Later that week, one of Hafnfríður's Thralls had been found stealing from Kjartans granary, and was quickly killed by the annoyed Kjartan. This prompted Hafnfríður to send a cadre of Vikingar over to Kjartans estate to collect payment for the dead Thrall, without asking Kjartan for permission.
+
+On and on the feud went until eventually Kjartan's son was killed by a drunk Viking in Hafnfríðurs employ, leading to a series of revenge killings that were ready to spill out into open warfare between the two houses at any moment. The nobles had decided to appeal to Ygritte for arbitration to prevent the feud from escalating further, and something clearly had to be done."
+
+Option A: "The dispute was forgotten as the two nobledeer bonded over their hatred of you."
+
+Option B: "You decide to simply seize their land and give it to the commondeer."
+  - add_stability = -0.05
+
+Option C: "You quickly grow angry by the nobledeer's bickering, and fly into a rage ultimately killing them both."
+
+Option D: "You gracefully defuse the situation and manage to get the two to settle their dispute peacefully."
+  - add_political_power = 50
+
+Option E: "You decide to plot with one of the nobledeer to seize the other's land."
+
+Option F: "Using your knowledge of the local geography you fairly distribute the land between the two nobledeer."
+  - add_stability = 0.025
+
+Option G: "You decide to seize the land and distribute it amongst your loyal warriors."
+  - add_war_support = 0.05

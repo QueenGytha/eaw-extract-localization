@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: political.19
+
+TRIGGERED BY:
+  [DECISION] communism_on_the_rise communism_on_the_rise
+           from: political_decisions.txt
+  [DECISION] hold_the_communist_national_referendum hold_the_communist_national_referendum
+           from: political_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: political.19
+--------------------------------------------------------------------------------
+Title: "Communists Demand Referendum"
+Description: "Marxist ideas took root in [Root.GetName] a long time ago, but have gained much more widespread support lately. The movement has spread outside political theory and into political practice, with disgruntled workers and even some high-profile celebrities voicing support. The communists call this class consciousness. The [Root.GetRulingParty] call it a fast track to riots and treason.
+
+Showing little faith in [Root.GetLeader] being willing to implement the reforms they demand, the more vocal communists have called for an immediate referendum to have the current government removed. While we might be able to reverse the momentum of this mass movement, failure to do so will doubtlessly result in the more popular communist method of removal: Revolution."
+
+Option A: "Un-[Root.GetAdjective] activities must be stopped!"
+  - add_political_power = -100
+  - add_stability = -0.05
+  - add_timed_idea
+  - add_timed_idea
+
+Option B: "Ignore them, they're just causing trouble."
+  - add_stability = -0.05
+  - add_timed_idea
+
+Option C: "The referendum is preferable to a bloody revolt."
+  - add_stability = -0.05

@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: abyssinia.124
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_yearly_on_actions.txt
+
+Events in chain: abyssinia.124, abyssinia_news.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.124
+--------------------------------------------------------------------------------
+Title: "Uprising In Abyssinia!"
+Description (variant 1): "Colonial authorities in Abyssinia have long been reporting of increased guerilla activity targeting isolated outposts and unguarded convoys in the region. Yet the massive uprising still came as a complete surprise, taking all of [Root.GetNameDef] by shock. Out of the mountains, tens of thousands of robed and armed felines appeared, attacking garrisons across Abyssinia. While many of these savage attacks were repelled, the cats managed to overwhelm multiple defensive positions and secure control of countless towns and villages. Already, there are reports that they have established a government that claims to be the sole rightful state authority in all of Abyssinia. This is of course absurd and ridiculous, but with our nation already stretched thin, it remains to be seen if the resistance can be crushed as quickly as it should be."
+Description (variant 2): "No one really knows who the Patriot is. His identity is a well-kept secret and he spends much of his time in hiding, refusing to make any public appearances. Somehow, he became the supreme leader of the Abyssinian Patriotic Front, a devout nationalist resistance movement, yet only the higher ranking members of the organization know how or why. Theories and rumours about him spread like wildfire. Some theorize he is in fact King Gomez, a few claim King Mawkonnen has risen from the dead, while others say he is a former notorious bandit and murderer turned freedom fighter. Whatever the truth is, it is clear the Patriot will use any methods possible to liberate Abyssinia and enact brutal vengeance upon the enemies of felinekind."
+Description (variant 3): "No one really knows who the Patriot is. His identity is a well-kept secret and he spends much of his time in hiding, refusing to make any public appearances. Somehow, he became the supreme leader of the Abyssinian Patriotic Front, a devout nationalist resistance movement, yet only the higher ranking members of the organization know how or why. Theories and rumours about him spread like wildfire. Some theorize he is in fact King Gomez, a few claim King Mawkonnen has risen from the dead, while others say he is a former notorious bandit and murderer turned freedom fighter. Whatever the truth is, it is clear the Patriot will use any methods possible to liberate Abyssinia and enact brutal vengeance upon the enemies of felinekind."
+
+Option A: "This revolt must be crushed!"
+  - add_political_power = 100
+  - add_war_support = 0.5
+  - add_war_support = 0.5
+  - set_country_flag = ABY_no_peace
+  - set_country_flag = ABY_uprising_puppet
+  - set_country_flag = ABY_no_peace
+  - set_country_flag = ABY_uprising_puppet
+  - declare_war_on
+  - declare_war_on
+  - triggers: abyssinia_news.6
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia_news.6 [triggered by abyssinia_news.6]
+--------------------------------------------------------------------------------
+Title: "The Abyssinian Uprising"
+Description: "[This.GetNewspaperHeader]Ever since its conquest by a foreign power, Abyssinia has been a restless region as resistance movements conducted violent attacks on the occupiers. With the occupying forces stretched thin recently, these freedom fighters have grown increasingly bold and organized. There are reports of a massive uprising that has taken control of hundreds if not thousands of square kilometers. A new native Abyssinian provisional government has been formed that has sworn to expel the enemy from their territory. It is unknown if the occupiers will be able to deal with this revolt, or if they will lose control of the feline peninsula completely."
+
+Option A: "We shall protect you – we have a duty."
+
+Option B: "We must deal with them swiftly."
+
+Option C: "Will Abyssinia ever catch a break?"

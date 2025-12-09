@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: BAN_cyanolisia_cannabis
+================================================================================
+Name: "Cyanolisian Opium"
+Description: "The fields of Auropallieta are the perfect place to start planting vast opium fields. You can't grow that in these mountains! And if they were to complain that we are "stealing" and "exploiting" their land, well, we've got the answer to that too."
+
+Prerequisites: BAN_down_river_drug_trade
+Cost: 10 days
+
+Effects:
+  - triggers: bandit.11
+
+--------------------------------------------------------------------------------
+EVENT: bandit.11
+--------------------------------------------------------------------------------
+Title: "Poppy Fields"
+Description: "The wilder parts of Cyanolisia have turned out to be excellent for growing drugs and setting up workshops for making the synthetic parts. The wilderness has turned into quite the productive enterprise and with some well-placed bribes, the enterprise has managed to elude the authorities. From there couriers smuggled the tablets away on their way to some (un)lucky customer.
+
+Of course the waste for all those products had to be dumped somewhere and Blackrock was certain that in a hundred years, all these chemicals would turn Cyanolisia's forests into a second Scheißwald. But that wasn't really her problem now, was it?"
+
+Option A: "Who wants to live forever?"
+  - Grants Idea: "Thriving Drug Trade"
+    Description: "With more and more foreign nations being part of our illegal drug trade, our profit margins have greatly increased."
+  - triggers: bandit.102
+
+--------------------------------------------------------------------------------
+EVENT: bandit.102 [triggered by bandit.11]
+--------------------------------------------------------------------------------
+Title: "Bandit Pollution"
+Description: "The forest rangers came back with a barrel leaking warm green fluid. It was the third find of drug waste this month and the problem kept getting worse. No griffon seemed to know where these drug industries were hiding, but they had to be somewhere in the wild. The criminals seemed to have a part of our country under their claw and it is up to the rangers and the police to take care of the problem."
+
+Option A: "Boreas preserve the just."
+  - add_ideas = BAN_growing_drug_trade_bad
+  - Grants Idea: "Growing Drug Trade"
+    Description: "As of lately, we've caught wind of criminals and smugglers trading contraband in our nation. This is having a negative effect on our economy."

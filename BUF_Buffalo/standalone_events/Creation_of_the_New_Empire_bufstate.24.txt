@@ -1,0 +1,63 @@
+================================================================================
+EVENT CHAIN: bufstate.24
+
+TRIGGERED BY:
+  [EVENT] bufstate.24
+
+Events in chain: bufstate.24, bufstate.25, bufstate.26, bufstate.27
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.24
+--------------------------------------------------------------------------------
+Title: "Creation of the New Empire"
+Description: "We've taken all of the lands that we were interested in, and we can at last create the Buffalo Empire. Shall we send a peace offer to our enemies?"
+
+Option A: "Make peace."
+  - triggers: bufstate.25
+
+Option B: "Continue fighting."
+  - add_political_power = 100
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.25 [triggered by bufstate.24]
+--------------------------------------------------------------------------------
+Title: "[BUF.GetNameDefCap] Offers Peace"
+Description: "[BUF.GetNameDefCap] offers to make peace with us on terms of them taking the whole southern region and establishing their empire there."
+
+Option A: "Make peace."
+  - triggers: bufstate.26
+
+Option B: "Continue fighting."
+  - triggers: bufstate.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.26 [triggered by bufstate.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Does Not Accept Our Peace"
+Description: "[From.GetNameDefCap] has foolishly chosen to continue fighting. Our war continues."
+
+Option A: "A terrible mistake."
+  - add_political_power = 30
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.27 [triggered by bufstate.25]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Peace"
+Description: "[From.GetNameDefCap] has wisely chosen to end the war. We enjoy peace in the South and rule over our territory."
+
+Option A: "Wonderful!"
+  - set_country_flag = buf_empire_formed
+
+Option B: "Wonderful!"
+  - set_country_flag = buf_union_formed

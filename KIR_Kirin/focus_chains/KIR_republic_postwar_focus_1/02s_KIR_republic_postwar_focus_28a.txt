@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: KIR_republic_postwar_focus_28a
+================================================================================
+Name: "Our Younger Sisters"
+Description: "One wonders if the scars of the Silence could ever truly fade. Though, the question persists to Kiria on how to truly heal from them. Even now, Concord's subjects live divided among borders. Is it within our right to remedy this?"
+
+Prerequisites: KIR_republic_postwar_focus_4b AND KIR_republic_postwar_focus_26a
+Cost: 3 days
+
+Effects:
+  - set_country_flag = KIR_republic_postwar_focus_28a_flag
+  - triggers: kirin_republic.207
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.207
+--------------------------------------------------------------------------------
+Title: "What to do when the Flower Blooms?"
+Description: "Rising Sun looked at the map sprawled across her desk and calmly sipped on her tea. It was a map of Kiria and the states that surrounded it, but Rising found her attention attracted to the southwest, where the collection of states that made up the region of Zaikiria lay. One day, those states would be free, free like the Realm, saved from warlords and nirik and hostile zebra raiders. When that day came, they would be ready to join the Realm as a sister republic, ready to take after Kiria after a little bit of guidance and a gentle hoof showing them the way from Vermilion.
+
+But as her attention swept over Sen Kinh, she paused on the city of Blossom. The city sat near the border of the Realm and was an important center of riverine trade. Once upon a time, it had been a core part of the Realm that controlled and managed the waterways that divided kirin land from zebra land, but when the disaster of The Silence came to be, the kirin there had separated from the Realm rather than follow its decrees. Over time, the Kirian kirin that lived there culturally drifted in a Zaikirian direction to the point where they were neither Kirian nor Zaikirian, but a mixture of both. When the sister republic of Zaikiria is inevitably created, what should the Realm do? Should it keep Blossom for itself, reuniting long lost foals of the Realm? Should it send Blossom off its sisters in Zaikiria, to continue on the trend it has followed for a century? Maybe the kirin of Blossom themselves should decide?
+
+Rising Sun took another sip of her tea and pondered the question in silence."
+
+Option A: "Blossom has grown close to her Zaikirian sisters. She should stay with them."
+  - add_political_power = 25
+
+Option B: "Blossom is a lost foal of the Realm. We should bring her back into our embrace."
+  - add_political_power = -75
+
+Option C: "Blossom has had a century of independence. Who are we to judge what their interests are?"
+  - triggers: kirin_republic.208
+  - triggers: kirin_republic.209
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.208 [triggered by kirin_republic.207]
+--------------------------------------------------------------------------------
+Title: "Blossom Votes to Join the Republic of Kiria!"
+Description: "[This.GetNewspaperHeader]As the polls close and the ballots are tallied in the city of Blossom, it is becoming increasingly clear and all but certain that a large majority of the citizens of Blossom have voted to join the Republic of Kiria. Blossom was once a Kirian city, and though they drifted away over the years, evidently more of its residents felt a closer connection to the Realm than to the other peoples of Zaikiria. Blossom shall soon be welcomed as a full province of the Realm with all the rights and privileges that come with it, along with a special provision to protect the rights and distinct culture of the Zaikirian kirin who also inhabit it."
+
+Option A: "Welcome to the Realm, Blossom!"
+  - add_political_power = 75
+
+--------------------------------------------------------------------------------
+EVENT: kirin_republic.209 [triggered by kirin_republic.208]
+--------------------------------------------------------------------------------
+Title: "Blossom Votes to Join the Union of Zaikiria!"
+Description: "[This.GetNewspaperHeader]As the polls close and the ballots are tallied in the city of Blossom, it is becoming increasingly clear and all but certain that a large majority of the citizens of Blossom have voted against rejoining the Republic of Kiria. Blossom was once a Kirian city, and as they drifted away over the years, evidently more of its residents felt a closer connection to the cultures of Zaikiria than they do their homeland. Blossom shall soon be integrated as a special province in the Union of Zaikiria with a special provision to protect the rights and distinct culture of the Kirian kirin who also inhabit it."
+
+Option A: "Best of luck to our sisters in Blossom!"
+  - add_stability = 0.035

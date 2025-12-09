@@ -1,0 +1,140 @@
+================================================================================
+FOCUS: HIP_north_zebrica_rises
+================================================================================
+Name: "Revolutionary North Zebrica Rises!"
+Description: "From the ashes of monarchism and capitalism, the revolution has been entrenched across the equator. Long live the workers of the world! Long live international communism!"
+
+Prerequisites: HIP_end_of_chiropterra AND HIP_steal_chiropterras_stuff AND HIP_depleted_uranium AND HIP_expand_crystal_mining AND HIP_create_new_design_bureaus AND HIP_towards_post_scarcity AND HIP_industrial_bureaus
+Cost: 6 days
+
+Effects:
+  - set_country_flag = posada_tree_2_sad
+  - set_country_flag = posada_tree_2
+  - triggers: hippocommie.54
+  - triggers: hippocommie.38
+  - triggers: hippocommie.39
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.54
+--------------------------------------------------------------------------------
+Title: "A New Capital?"
+Description (variant 1): "A surprising measure was put forth to the Supreme Workers' council by a Zumidian comrade. As we are now in control of all of North Zebrica, he proposed we formally recognize this fact by moving our capital to Ain Trotgourait. Its position near the coast will make administration of both the continent and Aris easy, and moving will send a strong signal to those mainlanders who fear we seek to establish a Hippogriff racial hierarchy over them.
+
+The Supreme Workers' Council has a hearty debate on this topic, as some argue the level of bureaucrats and party officials required to relocate will be too labor-intensive. Others counter the party and the state need to take a strong stance against racism, and this is a firm statement that reactionary conceptions of race have no place in our nation.
+
+After the debates are done, what position holds sway in the Supreme Workers' Council?"
+Description (variant 2): "A surprising measure was put forth to the Supreme Workers' council by a Zumidian comrade. As we are now in control of all of North Zebrica, he proposed we formally recognize this fact by moving our capital to Ain Trotgourait. Its position near the coast will make administration of both the continent and Aris easy, and moving will send a strong signal to those mainlanders who fear we seek to establish a Hippogriff racial hierarchy over them.
+
+The Supreme Workers' Council has a hearty debate on this topic, as some argue the level of bureaucrats and party officials required to relocate will be too labor-intensive. Others counter the party and the state need to take a strong stance against racism, and this is a firm statement that reactionary conceptions of race have no place in our nation. The RWP-NC has threatened to boycott the Supreme Worker's Council if they have to conduct their business in "that filthy zebra city" and suggest that "If this body wants to send a message that we are abandoning our Hippogriff civilization so badly, why not move the capital to [712.GetCapitalVictoryPointName]? I hear there's plenty of Lunarist comrades who would simply love to meet us!"
+
+After the debates are done, what position holds sway in the Supreme Workers' Council?"
+
+Option A: "Ain Trotgourait will govern the state with revolutionary fervor!"
+  - add_stability = -0.05
+  - add_manpower = 200000
+  - add_manpower = -200000
+  - triggers: hippocommie.103
+
+Option B: "Mount Aris has served us well; there's no reason to move."
+  - add_stability = 0.05
+  - triggers: hippocommie.103
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.103 [triggered by hippocommie.54]
+--------------------------------------------------------------------------------
+Title: "A Visit to Macawia"
+Description: "As Revolutionary North Zebrica grew to encompass the entire region, General Secretary Posada made an effort to visit each newly liberated territory. Her travels had taken her from Tobuck to Kizil-Zeb, and everywhere in between. Now she was finally visiting the last destination on her list: the islands that once comprised the nation of Macawia.
+
+What she found there wasn't encouraging. The Macawians were a proud and independent people with their own unique language and culture. They were not exactly thrilled about being absorbed into a North Zebrican superstate. In cities and towns still strewn with rubble, harpies of all ages glared at Posada and her military escort. Garrison commanders reported stiff resistance from the population and begged for reinforcements.
+
+Yet there were still bright spots. Macawia had its own native socialist parties before the liberation, and many of their members had agreed to join the RWP. On the last day of her visit Posada addressed these new party members at a special conference. It was a nice change of pace to meet harpy comrades who had rejected national chauvinism.
+
+Posada gave a short speech praising the socialist harpies and thanking them for embracing their new status as North Zebricans. Her remarks were well-received, and after a round of applause many harpies rose to shake Posada's claw. One harpy who seemed especially eager to meet the General Secretary reached into his coat pocket as he approached.
+
+Posada barely had time to register what was happening as he took out a pistol and opened fire."
+
+Option A: "Medic! We need a medic!"
+  - triggers: hippocommie.104
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.104 [triggered by hippocommie.103]
+--------------------------------------------------------------------------------
+Title: "The Question of Regional Autonomy"
+Description (variant 1): "Posada lay in bed recovering. The bullet only grazed her shoulder, but the assassination attempt weighed heavily on her conscience. If the would-be assassin had been a crypto-reactionary that would have been one thing, but by all accounts he wasn't. According to those who knew him, the harpy had been a devoted socialist all his life.
+
+Posada read through the manifesto he'd written again:
+"All our socialist parties are banned, ordered to merge with the RWP or be labeled as reactionaries. We have never met an RWP member except at gunpoint. Reactionary means enemies of the hippogriffs; revolutionary means those who praise them for destroying our republic. If that is so, then I am the arch-reactionary! A "raceless society" is one where hippogriffs and zebras patrol harpy streets, heavily armed, disdaining property and shutting down "counter-revolutionary" printing presses, completely convinced of their own righteousness. Any who want these thugs gone are racist; those few collaborators who storm the presses with them are anti-racist. If that is so, then I am the arch-racist!"
+
+If a socialist felt this way then Posada had clearly failed the people of Macawia. Now she had to find a way to make things right.
+
+In her writings, Rosey Softfur always warned against autonomy for minority nationalities, saying nationalism is an inherently reactionary force. If autonomy was off the table, the best way to win the harpies over would probably be ordering personnel in the country to integrate into the local culture. Yet Posada couldn't shake the feeling that in this case Rosey was wrong. The Macawians had made their feelings crystal clear, and granting them an autonomous republic would be the best way of showing that she was willing to listen."
+Description (variant 2): "Posada lay in bed recovering. The bullet only grazed her shoulder, but the assassination attempt weighed heavily on her conscience. If the would-be assassin had been a crypto-reactionary that would have been one thing, but by all accounts he wasn't. According to those who knew him, the harpy had been a devoted socialist all his life.
+
+Posada read through the manifesto he'd written again:
+"All our socialist parties are banned, ordered to merge with the RWP or be labeled as reactionaries. We have never met an RWP member except at gunpoint. Reactionary means enemies of the hippogriffs; revolutionary means those who praise them for destroying our republic. If that is so, then I am the arch-reactionary! A "raceless society" is one where hippogriffs and zebras patrol harpy streets, heavily armed, disdaining property and shutting down "counter-revolutionary" printing presses, completely convinced of their own righteousness. Any who want these thugs gone are racist; those few collaborators who storm the presses with them are anti-racist. If that is so, then I am the arch-racist!"
+
+If a socialist felt this way then Posada had clearly failed the people of Macawia. Now she had to fix the mess she'd created.
+
+In her writings, Rosey Softfur always warned against autonomy for minority nationalities, saying nationalism is an inherently reactionary force. If autonomy was off the table, the best way to win the harpies over would probably be ordering personnel in the country to integrate into the local culture. Yet Posada couldn't shake the feeling that in this case Rosey was wrong. The Macawians had made their feelings crystal clear, and granting them an autonomous republic would be the best way of showing that she was willing to listen.
+
+Then again, giving in would set a dangerous precedent. Posada had used harsh methods to keep the Chiropterrans in line, and giving autonomy to another rebellious people would be to admit she was wrong, to admit it had all been for nothing..."
+
+Option A: "Rosey was right, no autonomy, but we should integrate with the local socialists."
+
+Option B: "Our Macawian comrades deserve a little autonomy."
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.38
+--------------------------------------------------------------------------------
+Title: "For Justice Thunders Condemnation"
+Description: "Posada lay down on the hot sand of the remote, uninhabited island. It warmed her to her core, making her think of the times everything had looked so much brighter. Before she'd had to do so many awful things.
+
+Had she really? She'd always told herself that, but now there was that terrible nagging feeling that maybe this could have been avoided. That if she'd been a better person, a stronger person, she could have threaded the needle and saved the world from reaction without killing so many.
+
+Her claw hovered over the radio receiver. She knew what she had to do, but it was never easy to admit you were wrong. Even if you'd spent years wishing you could. Finally, she pressed it.
+
+"People of Revolutionary North Zebrica," she said slowly, "it's time that you hear what I've been saying to myself for years. I started on the path to communism because of the cruelties I suffered at the hands of the Storm King. I declared war on supremacist after supremacist, hoping to stamp out ideas like this, so that nocreature would ever have to be hurt because of imperialist ambitions again. But along the way, I lost myself. I became like the monsters I was fighting."
+
+She looked up at the azure sky. The plane would be here any moment, and she had to say her part.
+
+"Don't emulate me. Don't consider me a hero. What I did was a terrible atrocity that may not even have been justified. And even if it was, it certainly shouldn't be upheld as a paragon of praxis. It was a desperate measure, not a proud example."
+
+Posada heard the telltale buzzing of strategic engines, getting steadily louder. In truth, it was a relief to know that she would not escape the workers' justice.
+
+"Please, be better than I was. Don't make my mistakes. Goodbye, comrades."
+
+With a brilliant, beautiful light, like a new star being born, she saw no more."
+
+Option A: "A better world's in birth..."
+  - kill_country_leader
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.39
+--------------------------------------------------------------------------------
+Title: "The True Gift of Gifting"
+Description: "Posada couldn't imagine a more perfect scene. The soft sand of the beach cradled her back comfortably. The air was cool, but the warmth coming off the water made it feel just right. The night sky was crystal clear, providing a dazzling view of the distant stars. And for the first time in a long time, she had someone to share it with.
+
+"See that constellation? It's a dog."
+"Really?" Skystar asked excitedly.
+"Yep. See, there's the head and there's the tail."
+"Ohhh." Skystar scratched her head, "It looks kinda like a bird to me."
+
+Posada giggled. "I can see that, sort of. It doesn't really matter, the stars are beautiful either way."
+"They sure are." Skystar replied, smiling. "I'm glad I got to experience them with you."
+
+Posada turned to look at Skystar, but was surprised to find the former princess already looking at her.
+
+"I want to thank you..." Skystar began, struggling to find the right words.
+"Thank me?"
+"Yes! You've been an amazing leader, always standing strong and staying true to your ideals," she paused again. "And you've been a great friend too."
+
+Posada blushed furiously. "Th... Thanks," she stammered, "that really means a lot."
+
+"I made something for you," Skystar continued, holding up a shell necklace.
+Posada's eyes widened as she admired the shells, which shimmered in the dim light.
+
+"Do you like it?"
+"Yes, it's beautiful!" Posada felt her heart skip a beat. "Thank you so much!""
+
+Option A: ""I'll treasure it for the rest of my life!""
+  - set_country_flag = HIP_coral_rejoined

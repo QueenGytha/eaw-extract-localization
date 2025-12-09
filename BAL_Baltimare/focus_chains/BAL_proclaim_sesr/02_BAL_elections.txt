@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: BAL_elections
+================================================================================
+Name: "Hold Elections"
+Description: "The foundations for our republic are in place. Soon it will be time for the provisional government to step down and for new leaders, elected democratically, to take their place. Of course, reactionary parties will not be allowed to participate, but other than that all adult proletariat are free to vote or become candidates."
+
+Prerequisites: BAL_proclaim_sesr
+Cost: 5 days
+
+Effects:
+  - triggers: baltimare.23
+  - triggers: baltimare.24
+  - triggers: baltimare.25
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.23
+--------------------------------------------------------------------------------
+Title: "An Unexpected Event"
+Description: "Today was supposed to be the day when elections were held. Voting ballots had been prepared across the country and political campaigning had lasted for weeks. But the anarchists of CAN had different ideas.
+
+Masked militants raided voting stations across the country, burned ballot papers and vandalized government buildings which had only recently been occupied by workers' councils. Many of the militants belonged to SESR's revolutionary army, and thus there was little opposition strong enough to stop them.
+
+When the anarchists realized that no one would stop them, their actions escalated. They spread out from city to city, overthrowing any nascent governmental institutions that had been established in recent weeks, and made their way towards Baltimare. There, a small battle was fought before Golden Delicious intervened and ordered his loyal militiaponies to stand down and end the bloodshed. He convinced Cricket Chafer to flee the country and entered negotiations with the anarchists.
+
+Several days later, the SESR turned out to be stillborn as it was formally dismantled. The Ponies' Parliament was no more, and any remaining military units had to either join the anarchist militias or give up their weapons. The rule of government and state in the south-east had ended."
+
+Option A: "Power begets parasites. Long live Anarchy!"
+  - add_political_power = -50
+  - add_stability = -0.1
+  - set_country_flag = BAL_COMPLETE_ANARCHY
+  - set_country_flag = BAL_commie_advisors_blocked
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.24
+--------------------------------------------------------------------------------
+Title: "An Unexpected Event"
+Description (variant 1): "Today was supposed to be the day when elections were held. Voting ballots had been prepared across the country and political campaigning had lasted for weeks. But then, while speaking in Stableside to a large audience, Golden Delicious was shot and killed by an unknown assailant. He had been one of the most popular candidates for the position of chairpony and the leader of the anarcho-syndicalist TER organisation which was participating in the elections like a regular party. His death resulted in a plummet of support for TER, so the other popular candidate, Cricket Chafer, was confident in his victory. Indeed when the election results finally came in, he won by a landslide and his party, PON, took control of the Parliament.
+
+But on the following day something strange happened. Cricket announced in public that he would step down, and that a coalition would be formed between PON and IES. He said that there had been an attempt on his life and was now so afraid that he would abandon politics and retire back to his maize farm near Saltlickingham. The police chief Lavender Berry would assume temporary control over the government.
+
+What followed was a widespread purge of the parliament and the military. Almost all members of PON party as well as many anarcho-syndicalists were arrested, suspected of participating in the murder of Golden Delicious, leaving Stallionist IES the sole party in control. Lavender Berry also assumed emergency powers which he claimed were needed to ensure the guilty were found and put to justice."
+Description (variant 2): "Lavender Berry is a former police officer, who has secretly been a member of the Stallionist IES party for years. When the uprising took place and lunarists were driven out, he revealed his membership and betrayed his fellow officers, ensuring that the Baltimare police force was swiftly neutered. Afterwards he led a controversial repression of monarchists, republicans and lunarists, as well as innocent thestrals who were suspected of being sympathisers of Nightmare Moon. It is not known how many died, but eventually the Congress intervened and put a stop to his short-lived reign of terror. Now he has secured control of the government, and nothing stands in his way any longer."
+Description (variant 3): "Lavender Berry is a former police officer, who has secretly been a member of the Stallionist IES party for years. When the uprising took place and lunarists were driven out, he revealed his membership and betrayed his fellow officers, ensuring that the Baltimare police force was swiftly neutered. Afterwards he led a controversial repression of monarchists, republicans and lunarists, as well as innocent thestrals who were suspected of being sympathisers of Nightmare Moon. It is not known how many died, but eventually the Congress intervened and put a stop to his short-lived reign of terror. Now he has secured control of the government, and nothing stands in his way any longer."
+
+Option A: "...I'm sure it'll be fine."
+  - add_political_power = -50
+  - add_stability = -0.1
+  - set_country_flag = BAL_GLORY_TO_ARSTOTZKA
+  - clr_country_flag = BAL_anarchist_advisors_unlocked
+  - clr_country_flag = mayor_pardoned
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.25
+--------------------------------------------------------------------------------
+Title: "The [GetYear] Elections"
+Description (variant 1): "Today was finally the day for the elections. Due to the country needing all kinds of leaders on all levels, parliamentary elections and elections for the chairpony were held simultaneously. Voting ballots had been prepared across the country and political campaigning had lasted for weeks. Of course, there were plenty of complaints that all the ponies running for office were socialists, communists or trade union members, but they still represented diverse values and as such most eligible voters found some representative they largely agreed with.
+
+While the candidates for both the Ponies' Parliament and the position of chairpony were numerous, in the end it became clear that two parties and two ponies dominated the vote: Golden Delicious of TER and Cricket "Pig" Chafer of PON. Both had gained fame during the fighting and were liked for their more moderate, reformist policies which appealed to those who were sceptical about socialism. Golden was an anarcho-syndicalist and strived for federalism and libertarian policies, while Cricket was a more traditional communist who nevertheless favoured a slow and patient transition to communism with the wise guidance of the state.
+
+After the first round of voting only these two remained. The second round would decide who would lead the nation for the near future."
+Description (variant 2): "Cricket "Pig" Chafer is a veteran of the communist PON party and has been its formal leader for many years. He has spent much of his life in Stalliongrad and participated in the Winter Revolution of 995/996. The rest he spent on his humble farm near Saltlickingham, secluded in the jungle which he has become familiar with. Working as a farmer, he fell in love with maize and now always advocates for its cultivation. He admires the ideals of Steel Stallion and Caramel Marks, and distrusts the more radical and unorthodox anarcho-syndicalists. However, he also thinks communism can only be achieved with patience and compromise."
+
+Option A: "The winner is Golden Delicious!"
+  - add_stability = 0.05
+
+Option B: "The winner is that pig-looking pony!"
+  - add_stability = 0.05

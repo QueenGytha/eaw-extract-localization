@@ -1,0 +1,102 @@
+================================================================================
+FOCUS: WIT_remind_ponaidhean
+================================================================================
+Name: "Remind The Pònaidh Of Their Oaths"
+Description: ""Wittenland was once great, and by my effort it will be such again. But the mountain castle was not built in a single day and night, my actions must be careful and considerate, lest we have an unfortunate situation develop. First, we must bring the primitive ponies of Pònaidhean back to our aegis, as they have served us in the centuries past.""
+
+Prerequisites: WIT_bureau_of_barbarians
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.105
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.105
+--------------------------------------------------------------------------------
+Title: "Wittenland Demands Fealty"
+Description: "Our relations with Wittenland have long been friendly, and Queen White Star did much to support our ponies. However, after King Wulfric rose to power, things have begun to change. The Wittenlandic embassy was recalled, trade between our nations was limited and annual diplomatic meetings were cancelled. [Root.GetLeader] has grown concerned, and today they had a troubling meeting with an envoy from the west.
+
+King Wulfric is reminding us of our long-forgotten oaths, which we once swore to the High Kings of Wittenland almost a millennium ago. These oaths of fealty and servitude were never broken, simply ignored as centuries passed and Wittenland became isolated and decadent. This means that Pònaidhean, de jure, is still a vassal of Wittenland. No one, not even [Root.GetLeader], can deny that this claim is righteous and true.
+
+However, oaths are made by individuals, and for generations now the Taoiseachs have not re-affirmed the oath by swearing it again. [Root.GetLeader] can choose to simply refuse to swear any oaths and thus keep Pònaidhean independent. But it is clear King Wulfric would not be pleased. Chances are he'd seek support in the River Coalition for his claims. If he manages to receive it, the future will be very grim for Pònaidhean."
+
+Option A: "We must do the honourable thing."
+  - add_stability = -0.1
+  - triggers: wittenland.106
+
+Option B: "No! Pònaidhean must remain free!"
+  - triggers: wittenland.107
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.106 [triggered by wittenland.105]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Returns To The Fold"
+Description: "The Taoiseach of Pònaidhean, [From.GetLeader], has reaffirmed the oath of loyalty and came to Wittenburgh to swear it before King Wulfric himself. The tribes are now once again under the protection of Wittenland, and King Wulfric has vowed to protect them from any aggression, no matter where it comes from."
+
+Option A: "They shall serve us loyally."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.107 [triggered by wittenland.106]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Renounces Oaths"
+Description (variant 1): "The Taoiseach of Pònaidhean, [From.GetLeader], has refused to swear an oath of loyalty, and says Pònaidhean must remain free. This outrageous arrogance has shocked King Wulfric. However, he will not simply give up. Our claim is righteous, so there is a chance the rest of the River Coalition might support us. This way we could pressure Pònaidhean into vassalage, for they cannot hope to stand against the entire coalition on their own."
+Description (variant 2): "The Taoiseach of Pònaidhean, [From.GetLeader], has refused to swear an oath of loyalty, and says Pònaidhean must remain free. This outrageous arrogance has shocked King Wulfric. However, he will not simply give up. Our claim is righteous, so we can easily justify a war to subjugate the barbaric tribes of the east."
+
+Option A: "We need the River Coalition's support!"
+  - triggers: wittenland.108
+  - triggers: wittenland.109
+
+Option B: "We'll have to teach them a lesson later."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.108 [triggered by wittenland.107]
+--------------------------------------------------------------------------------
+Title: "Tensions Between Wittenland And Pònaidhean"
+Description: "A representative of the recently ascended King Wulfric of Wittenland arrived in [Root.Capital.GetName] to inform us of growing tensions between them and Pònaidhean. The King asked the tribes to reaffirm their ancient oaths of loyalty and once again become vassals of the Kingdom, but the Taoiseach simply refused to do so. Now Wittenland is seeking for our support in the dispute, so they can convince Pònaidhean to accept the demand.
+
+This is a controversial issue, but our researchers have confirmed that the representative is being truthful. The vassal contract between the two nations was never broken, it was simply forgotten, and by law Pònaidhean should still be Wittenland's subject state. However, things have changed over the centuries, and nowadays Pònaidhean is an independent nation that is proud to be a member of the River Coalition.
+
+Ultimately, it is up to [Root.GetLeader] to decide which side to support. The decision must be made carefully, as it may result in one or the other leaving the River Coalition entirely in protest."
+
+Option A: "Pònaidhean is a full coalition member and will remain free!"
+
+Option B: "Wittenland's claims are righteous."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.109 [triggered by wittenland.108]
+--------------------------------------------------------------------------------
+Title: [wittenland.109.t - not found]
+Description (variant 1): "Unfortunately, the rest of the coalition has also refused to acknowledge that our claim is righteous, saying that things have changed over the centuries and that Pònaidhean is now a fully independent member state of the River Coalition. They did not even try to deny the legitimacy of our claim and simply ignored it like the Taoiseach did.
+
+King Wulfric refuses to tolerate such injustice and has formally announced that Wittenland will permanently secede from the River Coalition and pursue "independent foreign policy", unsubtly warning that Pònaidhean will eventually be dealt with."
+Description (variant 2): "Fortunately, the rest of the coalition has acknowledged that our claim is righteous. Their researchers have confirmed that the oath was never broken or abolished and that by law, Pònaidhean should still be our vassal state. With the River Coalition on our side, the ponies of Pònaidhean cannot possibly hope to defy our King's will."
+
+Option A: "This insult will not be forgotten."
+  - add_political_power = -50
+
+Option B: "Let us inform Pònaidhean of the good news..."
+  - add_political_power = 50
+  - triggers: wittenland.111
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.111 [triggered by wittenland.109]
+--------------------------------------------------------------------------------
+Title: "The River Coalition Supports Wittenland!"
+Description: "Shockingly, the River Coalition has acknowledged King Wulfric's claim as righteous and is fully supporting them in the issue. Our allies have abandoned us and left us at Wittenland's mercy. A very difficult choice must now be made by [Root.GetLeader]: Do we submit and swear an oath of fealty, or do we desperately defy the King?"
+
+Option A: "We have no choice but to bend the knee."
+  - add_stability = -0.1
+
+Option B: "Pònaidhean will be free forever!"
+  - triggers: wittenland.112
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.112 [triggered by wittenland.111]
+--------------------------------------------------------------------------------
+Title: "Pònaidhean Refuses To Bend"
+Description: "Even after we informed them that the River Coalition is on our side, the stubborn fools of Pònaidhean have refused to submit to our will. Not only that, but they have left the River Coalition in protest. It seems they are willing to fight for their freedom if necessary. King Wulfric is not afraid to use force to enforce his will and has ordered the military to prepare for an immediate invasion of Pònaidhean."
+
+Option A: "They dare defy us?!"
+  - create_wargoal

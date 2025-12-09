@@ -1,0 +1,104 @@
+================================================================================
+EVENT CHAIN: colthage_sicameon_murder.1
+
+TRIGGERED BY:
+  [EVENT] colthage_sicameon_murder.1
+
+Events in chain: colthage_sicameon_murder.1, colthage_sicameon_murder.2, colthage_sicameon_murder.6, colthage_sicameon_murder.3, colthage_sicameon_murder.4, colthage_sicameon_murder.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.1
+--------------------------------------------------------------------------------
+Title: "A Murder in Scarlet"
+Description: "Professor Balazar Zatid of the University of Colthage was found dead yesterday morning at an archaeological dig site in the ancient Colthaginian colony of New Colthage located on the southern coast of the Scarlet Island. The professor was well renowned among the Colthaginian academic and archaeological communities and was a forerunner in the study of early Colthaginian civilisation. He had travelled to the island of Scarlet to continue his work of excavating the remains of the town. Early reports say that he was found having been beaten, strangled, shot, and stabbed with his own pickaxe. Local authorities have yet to bring forth any suspects, but there is no doubt that this will spill over into a major diplomatic incident between our two nations.
+
+Colthage's ancient history in Griffonia has always been controversial to many griffons, who reject the idea of any substantial Zebrican civilization on their continent, or even deny any meaningful interactions between our two worlds in the past. This flies in the face of contemporary evidence that Professor Balazar Zatid and many others in both Colthage and Griffonia have uncovered, along with historical accounts and events, such as the famed Karthinian General Gripio Zebricanus who conquered the island of Scarlet for the Karthinian Republic over 1500 years ago.
+
+Such a crime has shocked the local community and the hunt for the perpetrators is still ongoing."
+
+Option A: "We must reassure Colthage that we're handling this with the utmost urgency."
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.2 [triggered by colthage_sicameon_murder.1]
+--------------------------------------------------------------------------------
+Title: "Murder in Sicameon"
+Description: "Professor Balazar Zatid of the University of Colthage was found dead yesterday morning at an archaeological dig site in the ancient Colthaginian colony of New Colthage, in modern-day Sicameon. The professor was well renowned among the Colthaginian academic and archaeological communities and was a forerunner in the study of early Colthaginian civilisation. He had travelled to the island of Scarlet in Sicameon to continue his work of excavating the remains of the town. Early reports say that he was found having been beaten, strangled, shot, and stabbed with his own pickaxe. Local authorities have yet to bring forth any suspects, but the Sicameonese authorities assured us that they are treating the matter with utmost urgency.
+
+Colthage's ancient history in Griffonia has always been controversial to many griffons, who reject the idea of any substantial Zebrican civilization on their continent, or even deny any meaningful interactions between our two worlds in the past. This flies in the face of contemporary evidence that Professor Balazar Zatid and many others in both Colthage and Griffonia have uncovered, along with historical accounts and events, such as the famed Karthinian General Gripio Zebricanus who conquered the island of Scarlet for the Karthinian Republic over 1500 years ago.
+
+The professor's death has sparked outcry and mourning across Colthage. Protests have already started in the universities and there are many in the Senate who are calling for a firm response to such a crime."
+
+Option A: "Sicameon must apologise and give us full compensation for this crime."
+  - triggers: colthage_sicameon_murder.3
+
+Option B: "We trust Sicameon will handle this well."
+  - add_political_power = -15
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.6 [triggered by colthage_sicameon_murder.2]
+--------------------------------------------------------------------------------
+Title: "The Murder Riots"
+Description: "Over the past 24 hours, the protests which initially began in the universities in response to Balazar Zatid's murder have intensified and spilled outwards, with countless angry young Colthaginians taking to the streets. These protests have very quickly morphed into protests directed against the Zarcid government. Many have latched onto a ridiculous conspiracy theory that because Balazar criticized the government prior to his departure, that he was in fact assassinated by Colthaginian agents. Believers in this theory therefore blame Zalathel for his death.
+
+In major cities, the protesters have attacked government buildings and are demanding political reform and for an end to the Zarcid administration. However, local police forces have been able to quell the unrest in most places, although the underlying issue remains. Until things die down, we can use this as an opportunity to hunt down dissenters and lock them away before they have a chance to stir up any more trouble in the future."
+
+Option A: "This can work to our advantage."
+  - add_stability = -0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.3 [triggered by colthage_sicameon_murder.2]
+--------------------------------------------------------------------------------
+Title: "[CTH.GetNameDefCap] Demands Compensation and an Apology"
+Description: "As expected, the Colthaginian ambassador in Midoria has openly and officially asked for an apology from our country in regards to the murder of Professor Zatid. Our ambassador notes that newspapers in the Zebrican nation have been printing inflammatory editorials, accusing the Scarlet islanders and griffons in general of denying their history and of racial supremacy. Naturally our government doesn't support such notions, but the Colthaginian government has taken the opportunity to look tough towards their own people with both claws. Or both hooves, to be more apt.
+
+Either way, the ball is now in our park. There is no easy solution here, as our investigators have not found any evidence or even any suspects and delaying a response to the ambassador would only escalate tensions further. We could give an apology for something we had no claw in and lose face towards our own people, but put the case to rest, or take a stand against Colthage's demands and risk putting fuel on the fire of protests overseas, perhaps forcing Colthage to take more drastic actions."
+
+Option A: "We will give them what they want."
+  - add_political_power = -25
+  - triggers: colthage_sicameon_murder.4
+
+Option B: "Colthage won't get anything more from us."
+  - triggers: colthage_sicameon_murder.5
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.4 [triggered by colthage_sicameon_murder.3]
+--------------------------------------------------------------------------------
+Title: "[SIC.GetNameDefCap] Apologises"
+Description: "In an official statement by the Sicameonese ambassador in Colthage, published in the major newspapers, he apologised for the murder of Professor Balazar Zatid. The Sicameonese government proposed a government allowance for the victim's family and a plaque to be placed at the crime scene commemorating the professor's contributions to understanding of our shared histories.
+
+It seems this generous gesture has calmed tensions across the country, and the press has already started speculating about closer trade ties and a new appreciation of the shared history between griffons and zebras."
+
+Option A: "Let's put this behind us."
+  - add_political_power = 25
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_sicameon_murder.5 [triggered by colthage_sicameon_murder.3]
+--------------------------------------------------------------------------------
+Title: "[SIC.GetNameDefCap] Refuses Our Demands"
+Description: "In an official statement by the Sicameonese ambassador in Colthage, published in the major newspapers, he pointedly declined to apologise for the murder of Professor Balazar Zatid. He also revealed that the investigation launched by the Sicameonese government has thus far failed to uncover any evidence or even any suspects. Despite this stunning display of incompetence, they refuse to assume any responsibility for Zatid's death, and have rejected our reasonable demands of compensation out of hoof: a show of blatant disrespect toward the professor's contributions to understanding of our shared histories.
+
+It seems this provocative gesture has inflamed tensions across the country, leading to an explosion of anti-griffon sentiment in the press. The diplomatic breach caused by this incident will take some time to heal."
+
+Option A: "It's obvious where Sicameon stands."
+  - add_political_power = -25

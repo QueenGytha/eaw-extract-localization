@@ -1,0 +1,125 @@
+================================================================================
+DECISION: FLO_ask_loan
+================================================================================
+Name: "Borrow From Flowena"
+Description: "The banks of the small city-state of Flowena are filled to the brim with gold and coin. If we wish, we can ask them for a loan. We'd have to pay yearly interest but could invest the money into our economy."
+
+Grants Ideas:
+  - Grants Idea: "Loan From Flowenan Bankers"
+    Description: "The banks of Flowena have loaned us a substantial amount of money which we can now invest into our economy. However, one year after taking it we must pay back the loan with interest, or consider extending it."
+
+Cost: 50 political power
+
+Triggered Events:
+  - flowena.20
+  - flowena.21
+  - flowena.23
+  - flowena.24
+  - flowena.25
+  - flowena.22
+
+--------------------------------------------------------------------------------
+EVENT: flowena.20
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Asks For A Loan"
+Description: "A representative of [From.GetNameDef] arrived in [Root.Capital.GetName] today and wished to meet with our banking families. He said they desire to borrow money from us and are willing to pay the interest for it. After some negotiation it was agreed that they could repay the loan in one year or choose to extend it. Of course, we must consider if they truly are capable of paying their debts and if we can afford to give them money."
+
+Option A: "It is a deal."
+  - triggers: flowena.21
+  - triggers: flowena.23
+
+Option B: "Keep your claws away from our coins!"
+  - triggers: flowena.22
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.21 [triggered by flowena.20]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Grants A Loan"
+Description: "The representative we sent to [From.Capital.GetName] has returned and brought us good news: The banking families have accepted our offer and are preparing a shipment of money. The interest rate is relatively high so we must invest the money wisely, although the time for repayment will be a year from now."
+
+Option A: "Excellent."
+  - set_country_flag = FLO_loan_taken
+  - add_timed_idea
+  - Grants Idea: "Loan From Flowenan Bankers"
+    Description: "The banks of Flowena have loaned us a substantial amount of money which we can now invest into our economy. However, one year after taking it we must pay back the loan with interest, or consider extending it."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.23 [triggered by flowena.20]
+--------------------------------------------------------------------------------
+Title: "Loan Repayment"
+Description (variant 1): "A year has passed since we took a loan from the banks of Flowena, and now the time for repayment has come. Due to the relatively high interest rate this will be a drain on our coffers. However, we can alternatively extend the loan and simply pay the interest for the previous year, which would cost us less in the short term."
+Description (variant 2): "A year has passed since we took a loan from the banks of Flowena, and now the time for repayment has come. Due to the relatively high interest rate this will be a drain on our coffers. However, due to Flowena's recently imposed embargo on us, we do not have the option of extending the loan."
+
+Option A: "Let the greedy griffons have their coin."
+  - add_political_power = -100
+  - clr_country_flag = FLO_loan_taken
+  - add_timed_idea
+  - Grants Idea: "Loan Repayment"
+    Description: "Paying back the interest on the loan we took from Flowena is putting a strain on our economy. The interest rate was rather high."
+  - triggers: flowena.24
+
+Option B: "We wish to extend the loan."
+  - add_political_power = -50
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Loan From Flowenan Bankers"
+    Description: "The banks of Flowena have loaned us a substantial amount of money which we can now invest into our economy. However, one year after taking it we must pay back the loan with interest, or consider extending it."
+  - Grants Idea: "Loan Repayment"
+    Description: "Paying back the interest on the loan we took from Flowena is putting a strain on our economy. The interest rate was rather high."
+  - triggers: flowena.25
+
+Option C: "Flowena's current situation means our loans are cancelled."
+  - add_political_power = 25
+  - clr_country_flag = FLO_loan_taken
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.24 [triggered by flowena.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Repays With Interest"
+Description: "A shipment of money from [From.Capital.GetName] arrived in Flowena today, escorted by armed soldiers. The loan we gave to [From.GetNameDef] has now been repaid, with substantial interest. We have made a profit and the cash shall now be stored in our vaults."
+
+Option A: "Our wealth grows."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.25 [triggered by flowena.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Extends Loan"
+Description: "An envoy from [From.Capital.GetName] came to Flowena today and wished to meet with our banking families. She said they wish to extend their loan for one more year, meaning they will not repay it until later. She did however promise that the interest accrued from last year would be paid soon and a shipment was already on its way."
+
+Option A: "It's a deal."
+  - triggers: flowena.23
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.22 [triggered by flowena.20]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Request"
+Description: "The representative we sent to [From.Capital.GetName] has returned and brought us bad news: The banking families have refused our offer and have no desire to borrow us money. They said they cannot afford to give loans at the moment."
+
+Option A: "They guard their wealth jealously..."
+  - add_political_power = 50
+

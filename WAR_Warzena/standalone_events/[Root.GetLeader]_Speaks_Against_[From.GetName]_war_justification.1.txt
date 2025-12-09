@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.1
+
+TRIGGERED BY:
+  [EVENT] war_justification.1
+
+Events in chain: war_justification.1, war_justification.201
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.1
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Speaks Against [From.GetName]"
+Description: "'Does [From.GetName] belong to the [From.GetAdjective]? Let us ask ourselves a better question: Does the future belong to the [From.GetAdjective] or does it belong to [Root.GetNameDef]?'
+
+[Root.GetLeader]'s speech today suggested that [Root.GetName] is on the path to war. Political tensions have been building over the past month and it seems the [Root.GetAdjective] people are coming to accept that war is inevitable."
+
+Option A: "The future belongs to [Root.GetName]!"
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.201
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.201 [triggered by war_justification.1]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Speaks Against [Root.GetName]"
+Description: "'Does [Root.GetName] belong to the [Root.GetAdjective]? Let us ask ourselves a better question: Does the future belong to the [Root.GetAdjective] or does it belong to [From.GetName]?'
+
+[From.GetLeader]'s speech today, suggested that [From.GetName] is on the path to war. Political tensions have been building over the past month and it seems the [From.GetAdjective] people have accepted that war is inevitable. [Root.GetName] must also prepare."
+
+Option A: "Why can we not be allowed to live in peace?"

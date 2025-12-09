@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: war_justification.7
+
+TRIGGERED BY:
+  [EVENT] war_justification.7
+
+Events in chain: war_justification.7, war_justification.207
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.7
+--------------------------------------------------------------------------------
+Title: "[From.GetAdjective] Communism Failing"
+Description: "'Comrades, although the greatest revolutionaries have once been called traitors, it has become plain to see that the revolution itself has been betrayed. How else would you explain the rule of the [From.GetRulingParty] of [From.GetName], who have cast aside every hint of Marxist ideas to build a degenerated worker's state where they can reign under false premises? In strengthening their own power at the price of the international revolution, they have shown that they care little for the ideals they claim to hold. We must bring the true revolution to them.'
+
+Although initially supportive of the [From.GetAdjective] revolution, [Root.GetLeader] has expressed increased disappointment with how it has developed. The [Root.GetRulingParty] may have to intervene before it is too late."
+
+Option A: "There is time yet to salvage their attempt at socialism."
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.207
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.207 [triggered by war_justification.7]
+--------------------------------------------------------------------------------
+Title: "[Root.GetAdjective] Communism Failing"
+Description: "'Comrades, although the greatest revolutionaries have once been called traitors, it has become plain to see that the revolution itself has been betrayed. How else would you explain the rule of the [Root.GetRulingParty] of [Root.GetName], who have cast aside every hint of Marxist ideas to build a degenerated worker's state where they can reign under false premises? In strengthening their own power at the price of the international revolution, they have shown that they care little for the ideals they claim to hold. We must bring the true revolution to them.'\n\nAlthough initially supportive of [Root.GetRulingParty]'s victory in [Root.Capital.GetName], [From.GetLeader] has drifted away from [Root.GetLeader]'s philosophy. The conflict has escalated to the point where they are preparing to invade to enforce their brand of socialism on us."
+
+Option A: "They do not understand what the revolution means to the [Root.GetAdjective] people."

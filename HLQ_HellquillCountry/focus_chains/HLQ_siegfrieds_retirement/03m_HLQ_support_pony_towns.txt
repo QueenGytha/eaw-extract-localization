@@ -1,0 +1,84 @@
+================================================================================
+FOCUS: HLQ_support_pony_towns
+================================================================================
+Name: "Support For Pony Towns"
+Description: "Pony towns are far older than the Griffon ones in Hellquill but, due to our hostility, they have been neglected and left in squalor if not outright damaged by repression. They are worth treasuring and protecting as much as any other! We shall aid them with necessary funds and support for their projects."
+
+Prerequisites: (HLQ_open_dialogue OR HLQ_build_relations)
+Cost: 6 days
+
+Effects:
+  - add_stability = 0.03
+  - add_manpower = 5000
+  - triggers: hellquill.97
+  - triggers: hellquill.98
+  - triggers: hellquill.6
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.97
+--------------------------------------------------------------------------------
+Title: "Light At Last!"
+Description: "As the sun was setting and the cloudy sky promising a dark night, Purple Top was galloping as fast as possible towards her village. She didn't want to get home at night but if her and her friends had waited for another day to fix the irrigation system, her whole field would have been at risk. And heck if she would ever let that happen to Turnip Family land! On her way, she was passed by a military truck with griffons in it and she hid. Her heart started beating with fear. Did a raid happen? She had to rush!
+
+Suddenly, she fell after sticking her hoof in a hole on the ground. She hurt herself but she didn't want to rest. She gathered her strength and went back on her way but no more galloping. Halfway home, the sun finally set and she was plunged in the darkness. Finally, the stress of the day got to her and she sat on the ground, wanting to cry. Then, all of a sudden, a light was casted in the distance. She gulped, and looked on. It didn't look like a fire. Worried, she got up and walked towards the light.
+
+Ten minutes later, she was at the village. There was no fire, nor were there any screams or cries except of excitement. The whole village had been adorned with public lights and electrified. The villagers were gathering outside to marvel at the sight, some still wearing their sleeping cap. They had never seen electricity in the pony towns, the Order had always forbad it. And so she walked back home in the light. After a few minutes, she was home and found her father drinking cider in his rocking chair. He got up and smiled at her, spilling some cider.
+
+"Purple! Ain't that incredible?!""
+
+Option A: "It sure is!"
+  - add_stability = 0.04
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.98
+--------------------------------------------------------------------------------
+Title: "Opposition Grows"
+Description: "The reforms of August von Ortelsberg haven't made everyone in Hellquill happy. Several reactionary and conservative voices from within the Order of Hellquill and in the cities have denounced the reforms as unneeded, excessive or even downright traitorous. And while the Grandmaster maintains a majority support within the Inner Circle of the Order, opposition to his policies is growing steadily and some within the administration are resisting his policies. Some knights have retired or left the Order on political ground too.
+
+Recently, Carl von Soldau, despite being in good personal terms with August, has emerged as the unlikely leader of this diverse faction of disgruntled knights. In more worrying news, friends and family members of von Soldau have formed a civilian organization called the "Ost-Griffonien Bund" to try and help coordinate opposition to August by making use of his liberalizing reforms. However, they officially claim to only be a charitable organization aimed at helping farmers and settlers.
+
+Some in the Grandmaster's circle fear that with such support, the knight may decide to attempt a coup. However, Carl has repeatedly said that he would abide by the law and would uphold his oath to the Order."
+
+Option A: "Let's hope he is sincere..."
+  - add_political_power = -15
+  - add_manpower = -200
+  - triggers: hellquill.101
+  - triggers: hellquill.102
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.101 [triggered by hellquill.98]
+--------------------------------------------------------------------------------
+Title: "The Former Grandmaster Speaks"
+Description: "Today, Siegfried Trappenfeld has come out of his silence. The former grandmaster spoke to a journalist sympathetic to The Ost-Griffonische Bund in an article that only saw limited printing in the Bund's newsletter. However, the interview proved to be so controversial that it made its way to the national papers.
+
+In it, Trappenfeld openly complained about the direction Hellquill was taking. Angered by rumours of his ill-health, he accused August's supporters of spreading lies and smearing his reputation to further his agenda. He compared August's reforms to those attempted by Republicans in the east though he stopped just short of calling August a traitor. He endorsed the Bund's creation, calling it one of the most important historical event in recent history and lamented that Carl von Soldau hadn't been made Grandmaster.
+
+Many were shocked at the critic between living grandmasters, something that had almost never happened in Hellquill's history but August brushed it off, considering that his predecessor was entitled to his opinion and that he would welcome any advice going forward. When asked about the rumours regarding Trappenfeld's health, August simply answered: "Nonsense! I don't believe them for a second. The last time I saw him, sir Trappenfled looked wonderfully apt and alert for his age!""
+
+Option A: "No matter..."
+  - add_political_power = -15
+  - add_stability = -0.03
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.102 [triggered by hellquill.101]
+--------------------------------------------------------------------------------
+Title: "Urlach Swears Off Politics"
+Description: "Since the nomination of August von Ortelsberg, Urlach ap Cyrod has been at odds with the new Grandmaster. While most of his anger was targeted towards Wingfried von Katerinburg, he had no love for August nor his plan. Yet, in the end, he had conceded defeat to his rival, though not without some bitter words about what he called "the librarian's naivety".
+
+As August's reforms went forward, many who opposed them tried to turn to Urlach for guidance but he showed little interest for politics, only criticizing August during private parties. When Carl von Soldau founded his Ost-Griffonien Bund, many thought that he was simply testing ground in Urlach's name. As time went by, many began to realize that maybe Urlach would not answer their call.
+
+Yesterday, Carl von Soldau formally asked the Rumarean knight to join their movement to which he openly refused. He lambasted politics as being alien to a knight's duties and offered a rare but timid compliment to August's success."
+
+Option A: "That was unexpected..."
+  - add_stability = 0.03
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.6
+--------------------------------------------------------------------------------
+Title: "Black Cloak Attack"
+Description: "Groups of Griffons that are said to belong to the Sturmgreife, the paramilitary wing of the reformisten, have carried out an attack on multiple pony communities last night. Travelling from town to town, they went ahead and torched every building they could find, destroy or captured food rations and shot any pony that was brave enough to oppose them. When troops arrived, the raiding party was already gone, nowhere to be seen. Rumours claim that Edler von Wingenberg, leader of the SG, was part of these attacks himself, but no one truly knows. We have no information on the whereabouts of Wingfried von Katerinburg himself but there is little doubt that he has at least approved of the attacks."
+
+Option A: "This is a disaster!"
+  - add_political_power = -30
+  - add_stability = -0.02
+  - add_manpower = -5000

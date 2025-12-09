@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: FLO_army_reforms
+================================================================================
+Name: "Reform The Militia!"
+Description: "Flowena has no standing army and relies on mercenaries and militiagriffs for defence, but it might not be enough to ensure the city's safety if war erupts. Our mayor will take swift and decisive action to make our militia truly mighty!"
+
+Prerequisites: FLO_new_year
+Cost: 4 days
+
+Effects:
+  - triggers: flowena.4
+
+--------------------------------------------------------------------------------
+EVENT: flowena.4
+--------------------------------------------------------------------------------
+Title: "The Mayor's Mighty Army"
+Description: "The city's militia was small but well-drilled. It was lead by competent Captains such as Nicolas de Charbon and Astrit Koch, the latter of which was a renowned former mercenary from Herzland. But Mayor Chocolat wanted it to make it larger and more professional, with full-time soldiers. Nicolas warned him of how difficult and expensive that would be but he cared little, saying how he had inherited his father's wisdom and knew exactly what he was doing.
+
+He appointed the famed Laurent the Old as supreme leader of the militia. The griffon had long been a friend of his family and was famous for defending the city during the chaos of the Empire's collapse, but was now over eighty years old. Chocolat assured everyone Laurent had lost none of his talents over the years and continued to reform training programs, making them extremely rigorous. He also proposed reduced pay for militiagriffs so the expansion of the army could be afforded, and the Seigneurie gladly let him reduce governmental expenses. Several thousand griffons ended up resigning as a result of these reforms, among them dozens of skilled officers."
+
+Option A: "What is he even doing?!"
+  - add_political_power = -25
+  - add_stability = -0.025
+  - add_manpower = -2500
+  - triggers: flowena.29
+
+--------------------------------------------------------------------------------
+EVENT: flowena.29 [triggered by flowena.4]
+--------------------------------------------------------------------------------
+Title: "Laurent The Old Passes Away"
+Description: "Sorrowful news spread: Laurent the Old, hero of Flowena, passed away last night. He died peacefully during sleep in his family manor. The Seigneurie declared this day to be a day of mourning and the city dedicated ten minutes of silence to him at six o'clock. Banners of the city were held at half-mast. The priests began to arrange his burial in the tombs of the Temple of Arcturius while the mayor promised that a statue depicting him would be raised in his honour.
+
+Laurent had commanded the city's militia during the tumultuous years of the Aquileian Revolution, when the entire nation had been in chaos. Under his masterful leadership the garrison held the forces of Pomovarra at bay and five years later repelled a large invading force from the restored Kingdom of Aquileia. His heroic acts and ingenius strategies ensured the freedom and independence of our beautiful city."
+
+Option A: "Repose en paix."
+  - add_political_power = -10

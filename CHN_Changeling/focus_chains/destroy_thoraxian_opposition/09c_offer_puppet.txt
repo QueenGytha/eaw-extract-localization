@@ -1,0 +1,101 @@
+================================================================================
+FOCUS: offer_puppet
+================================================================================
+Name: "Peaceful Integration of Olenia"
+Description: "While we could easily crush Olenia, it might be more worthwhile to propose [OLE.GetLeader] a peaceful alternative to war. By offering our 'protection' and allowing Olenians limited autonomy, we can focus our forces elsewhere. This way changeling lives will be spared and Olenia secured without a single drop of blood. Should they refuse our generous offer however, we can still have our war."
+
+Prerequisites: pressure_olenia
+Cost: 10 days
+
+Effects:
+  - add_political_power = -150
+  - add_ideas = war_economy
+  - triggers: changelings.2
+
+--------------------------------------------------------------------------------
+EVENT: changelings.2
+--------------------------------------------------------------------------------
+Title: "An Olenian Protectorate?"
+Description: ""The situation in Olenia is favourable," Hivesmarschall Trimmel said, gesturing at a map of the deer nation spread across a table before his queen. "The country is tearing itself apart already. Most think King Johan is illegitimate, and Princess Velvet should be the rightful queen. On top of that, the Equestrians have been pushing their disgusting harmonic ways on the nation, while Stalliongrad thinks that Olenia would be better as a communist puppet in the west to outflank Equestrian advances. All of this together means the deer are at each other's throats, and the true disasters haven't even started. It would just be tragic should a foreign power as strong as the Changeling Hives decided it should swoop in and intervene."
+
+"So what are you suggesting?" Chrysalis asked. "Clearly we cannot afford to let either Equestria or Stalliongrad establish closer ties with the Olenians. They are the first domino that needs to fall to take down Equestria, and it won't do if the domino is twice as heavy."
+
+"It's simple, really," Trimmel said. "Offer the Olenians the once in a lifetime opportunity to bow before you and kiss the dirt beneath your hooves. Say that we in the Changeling Hives are worried about the state of affairs in Olenia, and are merely offering our help. And if they refuse, or rather, when they refuse, we can claim it is in our best interests to see to it that we save the deer from themselves. Either way, Olenia bends to us. It just depends on how stupid they are to tell if we need to send in the tanks or not."
+
+Chrysalis thought about it for a moment, then grinned. "I like the way you think, Hivesmarschall," she said."
+
+Trimmel grinned back at her. "I like the way I think too, Your Majesty.""
+
+Option A: "Let's see how the deer react to this one."
+  - add_political_power = 50
+  - triggers: olenia.2
+  - triggers: news.18
+
+--------------------------------------------------------------------------------
+EVENT: olenia.2 [triggered by changelings.2]
+--------------------------------------------------------------------------------
+Title: "Changelings Demand Further Concessions"
+Description: "Queen Chrysalis claims Olenia is a part of the Changeling sphere of interest, and wants us to peacefully accept their demands for Olenia to submit itself as an autonomous region. Refusal would lead to war."
+
+Option A: "In the name of peace, we agree."
+  - add_political_power = 50
+  - add_war_support = -0.05
+  - triggers: changelings.6
+
+Option B: "Are they out their minds? War it is."
+  - add_political_power = -50
+  - add_war_support = 0.075
+  - set_country_flag = puppet_chain
+  - triggers: news.19
+  - triggers: changelings.7
+
+--------------------------------------------------------------------------------
+EVENT: changelings.6 [triggered by olenia.2]
+--------------------------------------------------------------------------------
+Title: "Olenia Yields To Our Might"
+Description: "Queen Chrysalis scoffed as she read the response from [OLE.GetLeader] to her demands that the entire country submit to the might of the Changeling Hives. "It was that easy? Pathetic," she said, rolling her eyes and passing the response back to an aide to file away safely. "I guess the deer really are frightened prey. I suppose it's a good thing for them we'll be set to look out for them... so long as they give us the love we deserve." She giggled to herself and sat upright on her throne. "Well, fortunately for the deer, the Heer won't get to try out our new toys on them. Those, we'll save for Equestria. The Olenians can rest assured that they have the might of our armies to protect them from Equestrian influence. We will truly be the kindest and most benevolent guardians of the deer we could be, because if any of them say otherwise, they won't be around long enough to say much else." She rubbed her hooves together. "The first domino has fallen...""
+
+Option A: "Onwards to Equestria!"
+  - add_political_power = 250
+  - add_war_support = 0.1
+  - set_country_flag = OLE_CHN_puppet
+
+--------------------------------------------------------------------------------
+EVENT: news.19 [triggered by changelings.6]
+--------------------------------------------------------------------------------
+Title: "[GER.GetNameDefCap] Claims Memel"
+Description: "[This.GetNewspaperHeader]With German forces on their border poised to attack, [LIT.GetNameDef] has given in to a [GER.GetAdjective] ultimatum demanding the surrender of the old Prussian territory of Memel.
+
+It was passed to [LIT.GetNameDef] by the Treaty of Versailles, but has now been reintegrated into the region of Ostpreussen. 
+
+Have we yet reached the extent of German territorial ambitions in Europe? Experts are doubtful..."
+
+Option A: "Another batch of maps made obsolete."
+
+Option B: "Germans everywhere must be united."
+
+--------------------------------------------------------------------------------
+EVENT: changelings.7 [triggered by news.19]
+--------------------------------------------------------------------------------
+Title: "Olenia Refuses To Yield"
+Description: ""The deer have rejected our kind offer to surrender, my Queen," Queen's Guard captain Lacin Cardo said, tossing the Olenian response on the ground before Queen Chrysalis' throne. "And rather rudely, too. They used language I believe would be improper of me to use in your presence. But, it is just as you expected. The deer are too proud to realize when death is staring them in the face."
+
+"Good," Chrysalis said. "I've been waiting for the opportunity to try out our reorganized Heer. The deer have given me just the excuse to send in the tanks and crush those pathetic creatures beneath their treads. Mobilize the armies. They'll fall before us in moments, crushed under our superior might, and the Olenians will realize what a mistake it was to stand up to us... not that it will save them from what they deserve in the slightest.""
+
+Option A: "They want to do this the hard way? I want to do it the hard way too!"
+  - add_political_power = 40
+  - add_war_support = 0.045
+  - create_wargoal
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: news.18 [triggered by changelings.7]
+--------------------------------------------------------------------------------
+Title: [news.18.t - not found]
+Description: "[This.GetNewspaperHeader]Negotiations between [HUN.GetNameDef] and [ROM.GetNameDef] regarding a territorial dispute have broken down at Vienna. 
+
+[GER.GetNameDef] acted as arbiter, but when they decided to return Northern Transylvania to [HUN.GetNameDef], [ROM.GetNameDef] rejected the decision. The Romanian government promptly ordered their delegation to return to Bucharest. 
+
+It would appear that [GER.GetNameDef] does not yet wield the diplomatic influence they imagined they did."
+
+Option A: [news.18.a]

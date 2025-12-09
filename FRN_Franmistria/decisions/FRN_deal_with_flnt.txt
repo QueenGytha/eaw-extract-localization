@@ -1,0 +1,37 @@
+================================================================================
+DECISION: FRN_deal_with_flnt
+================================================================================
+Name: "Deal With Tarrin Resistance"
+Description: "While occupied by Francistria, a strong resistance movement organized in Tarrin which the occupying authorities were too incompetent to suppress. Now that we occupy the region, we have to do something about the bothersome resistance to secure order in Tarrin."
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - francistria.127
+  - francistria.128
+
+--------------------------------------------------------------------------------
+EVENT: francistria.127
+--------------------------------------------------------------------------------
+Title: "The Problem Of FLNT"
+Description: "For many decades now, resistance has been rampant in Tarrin, mostly thanks to the highly organized activites of FLNT. They are in many ways pioneers of modern insurgency, utilizing hit-and-run tactics, targeted assassinations, popular support and numerous other methods to conduct acts of terror against occupying authorities. Francistria, as a small country, was unable to deal with them. Now that [Root.GetNameDef] occupies the area, the responsibility of dealing with them is now on our shoulders.\n\nThe easiest way to end the resistance is to negotiate directly with FLNT leaders. They will most likely demand extensive regional autonomy or even nominal independence. Alternatively, we can expend a considerable amount of time and resources to resolve the issue with a military solution. The latter has less public support, but the former will mean we cannot fully benefit from occupying Tarrin. The last option is the transformation of Tarrin into a puppet state, independent on paper but required to follow our foreign policy. It is uncertain how much the locals would tolerate this, however.\n\nIt is a tough decision, but it is one [Root.GetLeader] will have to make."
+
+Option A: "We're willing to grant them autonomy."
+  - add_political_power = -50
+
+Option B: "Crush them."
+  - triggers: francistria.128
+
+Option C: "Establish a puppet state and be done with it."
+
+--------------------------------------------------------------------------------
+EVENT: francistria.128 [triggered by francistria.127]
+--------------------------------------------------------------------------------
+Title: "FLNT Activities Suppressed"
+Description: "When [Root.GetLeader] gave the order to pacify the insurgency by any means possible to finally bring lasting peace to Tarrin, the local garrison prepared a large-scale campaign, utilizing tactics which [Root.GetAdjective] theorists had proposed would prove to be effective against FLNT. First, all of Tarrin was divided into sectors, and each sector was assigned a garrison, tasked with suppressing resistance in their area of responsibility. Next, any support from abroad or other regions which FLNT was possibly receiving was addressed by building a barrier on the border of the region, consisting of mines, barbed wire, electrified fences and anti-air turrets with searchlights. This would prevent infiltration on land and in the air. Lastly, the garrison would conduct search and destroy operations, targeting areas with highest resistance activity.\n\nThe civilian populace would not be spared from the campaign. Any villages that harboured resistance members (or cooperating with them in any way) were torched, their inhabitants driven from their homes, robbed and sometimes slain. A strict curfew was imposed to isolate the civilians from the resistance members. Conscripted locals were used in the anti-guerrilla operations as well, utilizing similar tactics which FLNT used, to devastating effect.\n\nDespite their best efforts to fight back, FLNT suffered massive casualties, with thousands of its members being detained and hundreds killed. As the local populace saw how FLNT's strength was faltering, they were even less motivated to aid them, feeling that hope was lost. In the end, the remnants of FLNT began to surrender en masse, its leaders fleeing abroad.\n\nAfter much bloodshed and suffering, the Tarrinian insurgency had finally come to a painful end."
+
+Option A: "We did what the Francistrians failed to do!"
+  - add_war_support = -0.05
+  - add_manpower = -15000
+

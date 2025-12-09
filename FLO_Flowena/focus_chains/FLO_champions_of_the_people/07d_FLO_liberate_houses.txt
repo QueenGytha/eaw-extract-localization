@@ -1,0 +1,76 @@
+================================================================================
+FOCUS: FLO_liberate_houses
+================================================================================
+Name: "Prosperity In Verenia"
+Description: "For decades now the two noble Houses of Erie and Eyrie have been locked in an intense rivalry, caring little for the suffering of their subjects and waging constant war for selfish reasons. Does this not prove to all how flawed aristocratic rule is? We must intervene and ensure peace prevails in the east so it can once more prosper."
+
+Prerequisites: FLO_spread_the_word
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: flowena.94
+  - triggers: flowena.94
+
+--------------------------------------------------------------------------------
+EVENT: flowena.94
+--------------------------------------------------------------------------------
+Title: "Flowena Invites Into Alliance"
+Description: "The free and democratic city-state of Flowena has sent an emissary to us who presented a gracious invitation. They wished for us to join their alliance, so we can form a closer bond and become stronger together, strong enough to fight back against foreign invaders who wish to take away our precious freedom. We appreciate this offer, but at the same time we must question if we truly need them as an ally. What can a mere city-state do to help us?"
+
+Option A: "Let us be friends."
+  - add_political_power = 50
+  - triggers: flowena.95
+
+Option B: "We are strong enough alone."
+  - triggers: flowena.96
+
+--------------------------------------------------------------------------------
+EVENT: flowena.95 [triggered by flowena.94]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted Our Invitation"
+Description: "The emissary we sent to [From.GetNameDef] has returned from her journey, a joyful expression on her face. They have accepted our invitation into [Root.GetFactionName] and are eager to seek closer relations with us. Together, we can face any foreign oppressor and defeat them with ease!"
+
+Option A: "We are stronger together!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.96 [triggered by flowena.95]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Invitation"
+Description: "The emissary we sent to [From.GetNameDef] has returned from his journey, a mournful expression on her face. They have refused our invitation into [Root.GetFactionName] and have no interest in seeking closer relations with us. [Root.GetLeader] is concerned that they are too weak without an ally to aid them and hopes to find another way to help if they are threatened by invasion."
+
+Option A: "Shame."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.94
+--------------------------------------------------------------------------------
+Title: "Flowena Invites Into Alliance"
+Description: "The free and democratic city-state of Flowena has sent an emissary to us who presented a gracious invitation. They wished for us to join their alliance, so we can form a closer bond and become stronger together, strong enough to fight back against foreign invaders who wish to take away our precious freedom. We appreciate this offer, but at the same time we must question if we truly need them as an ally. What can a mere city-state do to help us?"
+
+Option A: "Let us be friends."
+  - add_political_power = 50
+  - triggers: flowena.95
+
+Option B: "We are strong enough alone."
+  - triggers: flowena.96
+
+--------------------------------------------------------------------------------
+EVENT: flowena.95 [triggered by flowena.94]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted Our Invitation"
+Description: "The emissary we sent to [From.GetNameDef] has returned from her journey, a joyful expression on her face. They have accepted our invitation into [Root.GetFactionName] and are eager to seek closer relations with us. Together, we can face any foreign oppressor and defeat them with ease!"
+
+Option A: "We are stronger together!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.96 [triggered by flowena.95]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Invitation"
+Description: "The emissary we sent to [From.GetNameDef] has returned from his journey, a mournful expression on her face. They have refused our invitation into [Root.GetFactionName] and have no interest in seeking closer relations with us. [Root.GetLeader] is concerned that they are too weak without an ally to aid them and hopes to find another way to help if they are threatened by invasion."
+
+Option A: "Shame."
+  - add_political_power = -50

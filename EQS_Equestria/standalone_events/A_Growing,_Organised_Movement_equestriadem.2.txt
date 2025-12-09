@@ -1,0 +1,31 @@
+================================================================================
+EVENT CHAIN: equestriadem.2
+
+TRIGGERED BY:
+  [EVENT] equestriadem.8
+  [EVENT] equestriadem.2
+
+Events in chain: equestriadem.2, equestriadem.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.2
+--------------------------------------------------------------------------------
+Title: "A Growing, Organised Movement"
+Description: "The Moderates have grown in number and have pulled other groups into their demands for democratic reform, they are an organised opposition now."
+
+Option A: "Change is coming..."
+  - triggers: equestriadem.6
+
+--------------------------------------------------------------------------------
+EVENT: equestriadem.6 [triggered by equestriadem.2]
+--------------------------------------------------------------------------------
+Title: "Protests for the Vote and Democracy Begin"
+Description: "The Moderates and their allies have launched mass strikes and protests against the rule of their Princess."
+
+Option A: "Wasn't the war enough turmoil for a millennium?"
+  - add_political_power = -50
+  - add_ideas = democratic_protest
+  - set_country_flag = demands_democracy
+  - Grants Idea: "Democratic Protests and Strikes"
+    Description: "Dissatisfied with the current form of government, the ponies have been organising large protests and strikes, and will continue doing so until their demands for a referendum are met."

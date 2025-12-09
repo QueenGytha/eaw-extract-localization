@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: LSP_reconcile_with_equestria
+================================================================================
+Name: "Reconcile with the Motherland"
+Description: "When one sits down and thinks, they must recognize that we seceded to preserve our own lives. Now that the War is over, we shall petition for reconciliation. It may not be a happy reunion, but a reunion it will be."
+
+Prerequisites: LSP_the_republic_left
+Cost: 8 days
+
+Effects:
+  - add_political_power = -100
+  - triggers: lsp.74
+
+--------------------------------------------------------------------------------
+EVENT: lsp.74
+--------------------------------------------------------------------------------
+Title: "Democracy in Las Pegasus"
+Description: "When the civil war started, Las Pegasus declared its independence from Equestria, the city's mayor fearing bloodshed and instability. Independence hasn't done the city much good, and as the war raged around the city, the ponies' demand to return to us has grown louder and louder. A social democratic party has taken control of Las Pegasus now, a country with open sympathies towards Celestia.
+
+Today the new government in Las Pegasus has acted on her promises and has officially petitioned Princess Celestia for a far-reaching partnership and integration scheme with the ultimate goal of returning to Equestria once and for all."
+
+Option A: "United in Harmony, just like before!"
+  - triggers: lsp.75
+
+Option B: "We can't go back to how it was."
+  - triggers: lsp.76
+
+--------------------------------------------------------------------------------
+EVENT: lsp.75 [triggered by lsp.74]
+--------------------------------------------------------------------------------
+Title: "Equestria Accepts the Arrangement"
+Description: "Massive celebrations have broken out across the city as news leaked that Princess Celestia personally accepted our petition for close cooperation and future integration. Everypony still remembers the good times before the civil war, and now there is a real chance to go back to harmony under our beloved princess."
+
+Option A: "Thank goodness!"
+  - set_country_flag = LSP_accepted_back
+
+--------------------------------------------------------------------------------
+EVENT: lsp.76 [triggered by lsp.75]
+--------------------------------------------------------------------------------
+Title: "Equestria Rejects the Arrangement"
+Description: "A sense of uncertainty has taken hold over our streets, as if somepony filled the air with pessimism. Today the news leaked to the public that Equestria has denied our petition to get closer, saying that they have never stopped considering Las Pegasus an integral part of the country. Apparently, the Equestrian military will be back once it has sorted out other, more urgent problems."
+
+Option A: "What do we do now?"
+  - set_country_flag = LSP_rejected

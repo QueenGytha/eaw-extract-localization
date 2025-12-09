@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: CCN_Marry_Velvet
+================================================================================
+Name: "Marry Queen Velvet"
+Description: "While our relations with Olenia have been closer than any other, there is a way we could draw relations even closer, between both our nations and our rulers..."
+
+Prerequisites: CCN_Join_Velvet
+Cost: 10 days
+
+Effects:
+  - triggers: thoraxian.15
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.15
+--------------------------------------------------------------------------------
+Title: "Marriage Offer"
+Description: "After numerous nights together, Thorax and Velvet have grown close over the past few weeks after her successful installation as the rightful monarch of the Kingdom of Olenia, and it was tonight that Thorax proposed to Velvet. Offering to not only bring their nations closer in alliance, but also to bring themselves closer in the bonds of matrimony, as both King and Queen."
+
+Option A: "I accept, I will get my best dress!"
+  - triggers: thoraxian.16
+
+Option B: "I refuse, but we can still remain allies."
+  - triggers: thoraxian.17
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.16 [triggered by thoraxian.15]
+--------------------------------------------------------------------------------
+Title: "Velvet accepted!"
+Description: "Velvet was wooed by Thorax's boldness, and agreed to marriage. The ceremony was uneventful, but still celebrated across the two nations with joy from the citizens. Older deer and changeling reacted with suspicion, citing prior rivalry and hatred between the two nations, but those times are over now."
+
+Option A: "Till death do us part..."
+  - set_country_flag = married_velvet
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.17 [triggered by thoraxian.16]
+--------------------------------------------------------------------------------
+Title: "Velvet refused but insisted we remain just allies"
+Description: "Ouch."
+
+Option A: "Oh... okay."

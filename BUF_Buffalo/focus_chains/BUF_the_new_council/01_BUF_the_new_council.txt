@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: BUF_the_new_council
+================================================================================
+Name: "The New Council"
+Description: "All power to the workers! Never again will the greedy capitalists destroy the livelihood of the poor. Pony, buffalo, or otherwise, all our brothers and sisters in revolution stand united! All that remains is choosing which revolutionary to follow."
+
+Prerequisites: None (root focus)
+Cost: 7 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: bufstate.31
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.31
+--------------------------------------------------------------------------------
+Title: "The Meeting of the New Council"
+Description: "Instead of the old chiefs, younger representatives from every buffalo province were called to participate in the new council. Together, the youth of the nation will decide what course the Buffalo State should take in order to advance into the future."
+
+Option A: "Okay, let's see."
+  - add_political_power = 30
+  - triggers: bufstate.32
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.32 [triggered by bufstate.31]
+--------------------------------------------------------------------------------
+Title: "Gorick Speaks"
+Description: "The leader of the revolt against the Equestrian corporations, Gorick, thinks our state should follow the example of Stalliongrad, avoid the rise of capitalist economics in our country and transform it directly into a socialist state."
+
+Option A: "Okay."
+  - triggers: bufstate.33
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.33 [triggered by bufstate.32]
+--------------------------------------------------------------------------------
+Title: "Gentle Giant Speaks"
+Description: "The other less known buffalo communist theorist, Gentle Giant, says that such a transition is not possible and that in order to establish a socialist state, you ought to have fully developed capitalist economic relations."
+
+Option A: "Okay."
+  - triggers: bufstate.34
+
+--------------------------------------------------------------------------------
+EVENT: bufstate.34 [triggered by bufstate.33]
+--------------------------------------------------------------------------------
+Title: "Time to Choose"
+Description: "Both speakers gave a speech on their ideas. Now the representatives shall elect the leader."
+
+Option A: "Support Gentle Giant."
+  - set_country_flag = socdem_elected
+
+Option B: "Support Gorick."
+  - set_country_flag = gorick_elected

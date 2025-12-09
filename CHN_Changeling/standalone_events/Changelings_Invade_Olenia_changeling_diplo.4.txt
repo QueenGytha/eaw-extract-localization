@@ -1,0 +1,61 @@
+================================================================================
+EVENT CHAIN: changeling_diplo.4
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 2 days)
+           from: eaw_on_declare_war_on_actions.txt
+
+Events in chain: changeling_diplo.4, changeling_diplo.5, changeling_diplo.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.4
+--------------------------------------------------------------------------------
+Title: "Changelings Invade Olenia"
+Description: "Word has reached us that the changelings have officially declared war against Olenia. After months of buildup, changeling forces marched across the border, where they have already begun to clash with the first line of Olenian defence. Heavy casualties are being reported, and it seems like the situation in Olenia is about to become a bloodbath. While we are not exactly sure on the reasons for war, one thing is for certain:  Olenia is in dire straits.
+
+Any offers for diplomatic intermediation from a third party have been bluntly rejected by Queen Chrysalis. She says this is a dispute between Olenia and the Changeling Lands, and will be resolved shortly. Thus, intervention from other countries is unnecessary.
+
+We were unable to stop the outbreak of war, and now we need to decide what to do. We could either issue an official protest condemning either side for causing hostilities, or simply say nothing and stay out of the matter. Surely, once the changelings are done with Olenia, they will demobilize their army and remain content with what they have."
+
+Option A: "Issue a diplomatic protest."
+  - add_political_power = -5
+  - add_stability = 0.001
+  - add_war_support = 0.001
+  - triggers: changeling_diplo.5
+
+Option B: "Send a letter of support."
+  - add_political_power = -5
+  - add_stability = -0.001
+  - add_war_support = 0.001
+  - triggers: changeling_diplo.6
+
+Option C: "Stay neutral."
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.5 [triggered by changeling_diplo.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Condemns Our Invasion Of [OLE.GetName]"
+Description: "[From.Getname] has issued a diplomatic protest against our military operation against the deer, berating us for picking on our weaker neighbours and calling us 'a threat to the stability and peace of Equus'. Clearly, they have overlooked our valid reasons for pressing forward with the invasion, as Olenia has refused to settle our disputes diplomatically. One thing is for certain, though: The changeling hives will no longer be bullied or disrespected at the table of diplomacy by the arrogant deer.
+
+Queen Chrysalis has personally ordered the diplomatic letter to be destroyed and reaffirmed her orders for the invasion. There will be no turning back now. Olenia must be destroyed, and what the rest of the world thinks matters not."
+
+Option A: "What do we care?"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: changeling_diplo.6 [triggered by changeling_diplo.4]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Approves Our Intervention in [OLE.GetName]"
+Description: "[From.Getname] has sent an official approval of our actions against the deer, citing that 'The weak should fall to the strong' amongst other things. Whatever their reason, it is clear that they seek closer relations with us. Perhaps they wish to avoid becoming our next victims; after all, 'The weak should fall to the strong' is just as easily applicable to them as it is to the deer."
+
+Option A: "Everything can be justified."

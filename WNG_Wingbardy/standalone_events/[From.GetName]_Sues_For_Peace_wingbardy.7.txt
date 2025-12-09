@@ -1,0 +1,77 @@
+================================================================================
+EVENT CHAIN: wingbardy.7
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: WNG_decisions.txt
+  [DECISION] foreign_politics foreign_politics
+           from: WNG_decisions.txt
+  [DECISION] WNG_secure_new_mareland "Sue For Peace"
+           from: WNG_decisions.txt
+  [DECISION] WNG_secure_new_mareland "Sue For Peace"
+           from: WNG_decisions.txt
+  [DECISION] FROM FROM
+           from: WNG_decisions.txt
+  [DECISION] overlord overlord
+           from: WNG_decisions.txt
+  [DECISION] else_if else_if
+           from: WNG_decisions.txt
+  [DECISION] every_enemy_country every_enemy_country
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy.7, wingbardy.105, news_wingbardy.5, wingbardy.8
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.7
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Sues For Peace"
+Description: "A communique from [From.GetLeader] has been received, asking for peace. New Mareland has capitulated, [EQC.Capital.GetName] has fallen and [EQC.GetLeader]'s government has been forced into exile. It would be difficult for us to liberate them from the griffon claws, for the sea between us is wide and the [From.GetAdjective] navy is a threat that may be too great to overcome. However, would this be a betrayal of our loyal friends down under? Should we keep waging a futile war, hoping that one day the [EQC.GetAdjective] flag flies once more in [EQC.Capital.GetName]?"
+
+Option A: "They have won."
+  - add_political_power = -200
+  - triggers: wingbardy.105
+
+Option B: "We won't abandon our friends!"
+  - triggers: wingbardy.8
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.105 [triggered by wingbardy.105]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Gives In"
+Description: "[From.GetLeader] has agreed with our just demands and they have surrendered the colony to us. The local griffons rejoice and welcome us as liberators, while the ponies cower in their homes. We will prove them that we are more benevolent overlords and treat them better than they treated the griffon minority."
+
+Option A: "As expected."
+  - add_political_power = 75
+  - set_country_flag = EQC_annexed
+  - annex_country
+  - triggers: news_wingbardy.5
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.5 [triggered by wingbardy.105]
+--------------------------------------------------------------------------------
+Title: "The Annexation of [EQC.GetName]"
+Description: "[This.GetNewspaperHeader]\nUnder mounting pressure from occupying forces, [EQC.GetNameDef]'s overseas allies have acquiesced to their demands to cede the country to the enemy. The borders were left unguarded as triumphant troops marched into the territory unopposed and to crowds of griffons. While there has been much jubilation from the local population, ponies were far more reserved in welcoming the foreign forces.\n\nThe continent of Equus has lost its hoofhold on Griffonia, and the future seems uncertain for the ponies of [EQC.GetName]."
+
+Option A: "Worrisome."
+
+Option B: "It's rightful [Root.GetAdjective] land!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.8 [triggered by wingbardy.7]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses"
+Description: "[From.GetLeader] has foolishly refused our benign and reasonable call for peace between our nations. They want to keep fighting, vainly hoping to greedily seize New Mareland from our claws. Very well, let them come! The royal navy is ready to face them."
+
+Option A: "New Mareland is ours!"
+  - add_war_support = 0.1

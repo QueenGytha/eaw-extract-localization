@@ -1,0 +1,60 @@
+================================================================================
+DECISION: form_equestrian_socialist_union
+================================================================================
+Name: "Form the Socialist Union of Equestria"
+
+Cost: 300 political power
+One-time decision
+
+Triggered Events:
+  - stalliongrad.148
+  - stalliongrad.149
+  - stalliongrad.150
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.148
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Demands Submission"
+Description: "The Supreme Soviet of [STG.GetNameDef] sends their greetings, and petitions [Root.GetName] that they be integrated into the larger Socialist Republic, in the name of the revolution that will spread to every shore and land soon. Of course, our expert studies of the works of Steel Stallion and Caramel Marks have also shown that they have desired one large socialist republic, rather than many small ones. To go against their words would not only be to go against the will of the people but would in fact be revising the words of Caramel Marks and Steel Stallion themselves!"
+
+Option A: "Let us join our comrades!"
+  - annex_country
+  - annex_country
+  - triggers: stalliongrad.149
+
+Option B: "Perhaps we can maintain some sort of autonomy?"
+  - annex_country
+  - triggers: stalliongrad.149
+
+Option C: "Joining those revisionists? Never!"
+  - create_wargoal
+  - triggers: stalliongrad.150
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.149 [triggered by stalliongrad.148]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Agrees!"
+Description: "As they wisely has read in the books of Marks and Steel Stallion, [From.GetNameDef] has agreed to be integrated into our greater socialist republic and become a part of something greater to further the revolution!"
+
+Option A: "Excellent."
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.150 [triggered by stalliongrad.148]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects Our Demands!"
+Description: "Those revisionists and reactionaries in [From.GetNameDef] have refused to be a part of the greater worker's revolution! They have sent us a reply that can only be read as a confession of revisionism and counterrevolutionary activities. Very well, if they will not learn by the pen, they must learn by the sword."
+
+Option A: "So be it."
+  - create_wargoal
+

@@ -1,0 +1,111 @@
+================================================================================
+FOCUS: elections
+================================================================================
+Name: "Hold Elections"
+Description: "Hold elections for a new leader."
+
+Prerequisites: purge
+Cost: 6 days
+
+Effects:
+  - triggers: stalliongrad.23
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.23
+--------------------------------------------------------------------------------
+Title: "Party Elections!"
+Description: "Since all of the Altidiya's supporters have been expelled from the party, it is time to elect a new General Secretary. There were several candidates for that post, however, some of them refused to take the responsibility, that leaves us with two main candidates."
+
+Option A: "Let's see."
+  - add_political_power = 50
+  - set_country_flag = old_admins_elections
+  - triggers: stalliongrad.27
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.27 [triggered by stalliongrad.23]
+--------------------------------------------------------------------------------
+Title: "Sinister Serov"
+Description: "Sinister Serov announced his intentions to participate in the elections. Earlier, he supported Vasily and was a part of the same coalition with him, but his different view on the solution of state problems made him take a separate stance in these elections.
+Sinister's speech is demagogic and populist, he insists on toughening the role of the state in all spheres of society, but at the same time openly expresses his view on ineffectiveness of the collective farm system and the need to allow market elements in agriculture. The pony has imperialistic ambitions, justified by the struggle against plutocratic enemies, and calls to build up Stalliongrad's hegemony on the continent."
+
+Option A: "Tak."
+  - triggers: stalliongrad.28
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.28 [triggered by stalliongrad.27]
+--------------------------------------------------------------------------------
+Title: "Vasiliy"
+Description: "Vasiliy Wheatin was a prime minister after Altidiya whose political rhetoric is characterised by ultra-communist convictions. Vasiliy stands for preserving and toughening the "true-socialist way" of the state ideology and supports interventionist foreign policy. He has gained paranoia after years of work with Altidiya, that affects his political course in both foreign and internal spheres. He claims he struggles for "purity" of the communist ideas in the party and will to defend the achievements of revolution to an end."
+
+Option A: "Tak."
+  - triggers: stalliongrad.29
+  - triggers: stalliongrad.30
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.29 [triggered by stalliongrad.28]
+--------------------------------------------------------------------------------
+Title: "Dark Wing"
+Description: "Darkwing begins his election campaign with an appeal to the ponies of Stalliongrad. Speaking of his goals as the ruler of Stalliongrad, he calls himself loyal to Altidiya Revoltsova and her ideas. At the same time, Darkwing considers other party leaders to be corrupt and incompetent, and lays the blame of famine and the economic difficulties entirely on them.
+The politician saw the way out of the crisis in the rapprochement and cooperation with Equestria, first of all for the common good, in order to overcome hunger, and for mutual protection against the growing threat represented by changelings."
+
+Option A: "Tak."
+  - triggers: stalliongrad.31
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.31 [triggered by stalliongrad.29]
+--------------------------------------------------------------------------------
+Title: "Elections!"
+Description: "We are gathered here today to elect a new General Secretary of the Stalliongradian Communist Party. The decisions of the general secretary are going to be most influential in the state's foreign and internal politics. We have three candidates to choose from."
+
+Option A: "Vasiliy."
+  - set_country_flag = vasya_elected
+  - retire_country_leader
+  - triggers: stalliongrad_news.101
+
+Option B: "Sinister."
+  - set_country_flag = sinister_elected
+  - triggers: stalliongrad_news.102
+
+Option C: "Dark Wing."
+  - set_country_flag = darkwing_elected
+  - triggers: stalliongrad_news.100
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.101 [triggered by stalliongrad.31]
+--------------------------------------------------------------------------------
+Title: "Vasiliy Wheatin Elected General Secretary"
+Description: "[This.GetNewspaperHeader]This morning, Vasiliy Wheatin was sworn in as General Secretary of the Stalliongrad Communist Party in a short ceremony held in the Supreme Soviet. The former Prime Minister is a staunched believer in the socialist ideals and is expected to continue the current collectivist policies."
+
+Option A: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.102 [triggered by stalliongrad_news.101]
+--------------------------------------------------------------------------------
+Title: "Sinister Serov Elected General Secretary"
+Description: "[This.GetNewspaperHeader]This morning, Sinister Serov was sworn in as General Secretary of the Stalliongrad Communist Party in a short ceremony held in the Supreme Soviet. In his speech, the populist candidate promised radical reform to the collectivist economy. He also denounced Stalliongrad's neighbours as capitalist imperialists and swore to spread the revolution to the oppressed workers."
+
+Option A: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad_news.100 [triggered by stalliongrad_news.102]
+--------------------------------------------------------------------------------
+Title: "Dark Wing Elected General Secretary"
+Description: "[This.GetNewspaperHeader]This morning, Dark Wing was sworn in as General Secretary of the Stalliongrad Communist Party in a short ceremony held in the Supreme Soviet. A close aide to former-Secretary Altidiya, Dark Wing's anti-establishment rhetoric won over support with the proletariat. However, a vocal minority has expressed concern at his support of Stalliongrad-Equestrian relations."
+
+Option A: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.30 [triggered by stalliongrad_news.100]
+--------------------------------------------------------------------------------
+Title: "Elections!"
+Description: "We are gathered here today to elect a new General Secretary of the Stalliongradian Communist Party. The decisions of the general secretary are going to be most influential in the state's foreign and internal politics. We have two candidates to choose from."
+
+Option A: "Vasiliy."
+  - set_country_flag = vasya_elected
+  - retire_country_leader
+  - triggers: stalliongrad_news.101
+
+Option B: "Sinister."
+  - set_country_flag = sinister_elected
+  - retire_country_leader
+  - triggers: stalliongrad_news.102

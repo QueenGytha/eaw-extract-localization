@@ -1,0 +1,107 @@
+================================================================================
+EVENT CHAIN: equestria.119
+
+TRIGGERED BY:
+  [DECISION] EQS_bring_back_civil_war_countries "The "Welcome Home" program"
+           from: EQS_decisions.txt
+  [DECISION] EQS_bring_back_BAL "Approach Baltimare"
+           from: EQS_decisions.txt
+
+Events in chain: equestria.119, stalliongrad.8, equestria.120, stalliongrad.9, civwar.12, equestria.121, equestria.122
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.119
+--------------------------------------------------------------------------------
+Title: "[BAL.GetNameDefCap]"
+Description: "After being seized by Nightmare Moon rebels, Baltimare saw a bloody revolt of worker ponies against the new regime. The ponies were led a revolutionary [BAL.GetLeader]. They bravely fought against the Disciples of Nightmare Moon alongside the supporters of Celestia, led by Daring Do. But the war is over and the question stands, whether they are becoming a part of Equestria again or remain independent. As always in such situations there are two options for us, take the state by force or organise a conference. Right now, they are improving their relations with Stalliongrad, and presumably, they will support Baltimare in case of war. We need to be careful."
+
+Option A: "Take them by force."
+  - create_wargoal
+  - triggers: stalliongrad.8
+
+Option B: "Hold a conference."
+  - triggers: civwar.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.8 [triggered by equestria.119]
+--------------------------------------------------------------------------------
+Title: [stalliongrad.8.t - not found]
+Description: [stalliongrad.8.d - not found]
+
+Option A: [stalliongrad.8.a]
+  - triggers: equestria.120
+
+Option B: [stalliongrad.8.b]
+
+--------------------------------------------------------------------------------
+EVENT: equestria.120 [triggered by equestria.120]
+--------------------------------------------------------------------------------
+Title: "Warning from Stalliongrad"
+Description: "We received a message from [STG.GetLeader] and their comrades, stating that they're going to do all they can to protect the young Baltimare Republic against foreign invasions. Apparently, we will not be able to secure Baltimare without having to fight on two fronts."
+
+Option A: "Tell them that we understand."
+  - triggers: stalliongrad.9
+
+Option B: "Tell them that we understand."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.9 [triggered by equestria.120]
+--------------------------------------------------------------------------------
+Title: [stalliongrad.9.t - not found]
+Description: [stalliongrad.9.d - not found]
+
+Option A: [stalliongrad.9.a]
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.12 [triggered by civwar.12]
+--------------------------------------------------------------------------------
+Title: [civwar.12.t - not found]
+Description: [civwar.12.d - not found]
+
+Option A: [civwar.12.a]
+  - triggers: equestria.121
+
+Option B: [civwar.12.b]
+  - triggers: equestria.122
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.121 [triggered by civwar.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] doesn't agree on terms"
+Description: "The talks took several hours, but the delegates from [From.GetNameDef] refused to give up their new home and become part of Equestria once again."
+
+Option A: "This means war!"
+  - create_wargoal
+
+Option B: "Let them be."
+  - add_political_power = 50
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.122 [triggered by civwar.12]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] agrees"
+Description: "The talks took several hours and our diplomats managed to persuade the delegates from [From.GetNameDef] to give up on their position and become a protectorate of Equestria for now."
+
+Option A: "Victory with words!"
+  - add_political_power = 100

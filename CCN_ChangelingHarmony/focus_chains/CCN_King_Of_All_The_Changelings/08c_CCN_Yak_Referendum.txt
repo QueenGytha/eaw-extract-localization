@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: CCN_Yak_Referendum
+================================================================================
+Name: "Yak Referendum"
+Description: "The yaks have embraced our ideology openly, and many citizens are voicing their disapproval of the government. We must send an envoy to request the Yak government has a referendum, so our friends can rise to power."
+
+Prerequisites: CCN_Influence_Yakistan
+Cost: 10 days
+
+Effects:
+  - triggers: thoraxian.38
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.38
+--------------------------------------------------------------------------------
+Title: "An Offer From The Changelings"
+Description: "The changelings have recently started to pressure us to hold a referendum for the supporters of Harmony within Yakyakistan.[From.GetLeader] is wary of accepting the offer, as the changelings have established very close ties with the Yakitan Liberal Nam, and there is no telling what they might do after the referendum."
+
+Option A: "We must accept."
+  - triggers: thoraxian.39
+
+Option B: "We can't cave into changeling demands that easily!"
+  - triggers: thoraxian.40
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.39 [triggered by thoraxian.38]
+--------------------------------------------------------------------------------
+Title: "The Yaks Accept"
+Description: "Yakyakistan recently held a referendum for their harmony supporters, and our good friends the in the Yakitan Liberal Nam have come out on top. Naturally, we must provide aid to the Yaks, both economically and politically. "
+
+Option A: "Fantastic news!"
+
+--------------------------------------------------------------------------------
+EVENT: thoraxian.40 [triggered by thoraxian.39]
+--------------------------------------------------------------------------------
+Title: "The Yaks Refuse"
+Description: "It seems that our demands did not go over well with [From.GetLeader], and our offer was rejected by Yakyakistan. After this small setback, it might be necessary to pursue other options in bringing harmony to the Yaks."
+
+Option A: "Unfortunate."

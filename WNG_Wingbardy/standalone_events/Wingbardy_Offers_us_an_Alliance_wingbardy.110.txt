@@ -1,0 +1,71 @@
+================================================================================
+EVENT CHAIN: wingbardy.110
+
+TRIGGERED BY:
+  [EVENT] wingbardy.110
+
+Events in chain: wingbardy.110, wingbardy.111, wingbardy.112, wingbardy.113
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.110
+--------------------------------------------------------------------------------
+Title: "Wingbardy Offers us an Alliance"
+Description: "Diplomats from Wingbardy arrived today with an unexpected offer. They wish to make amends for the past and for us to join their Southern Alliance."
+
+Option A: "It's time to forgive and move on."
+  - triggers: wingbardy.111
+
+Option B: "Only if they return Falcor!"
+  - triggers: wingbardy.112
+
+Option C: "They must be joking!"
+  - triggers: wingbardy.113
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.111 [triggered by wingbardy.110]
+--------------------------------------------------------------------------------
+Title: "Falcor Accepts our Alliance"
+Description: "Shocking even our ambassador in Matton, Falcor has agreed to accept our offer and has expedited their diplomatic missions to all alliance members."
+
+Option A: "Excellent."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.112 [triggered by wingbardy.110]
+--------------------------------------------------------------------------------
+Title: "Falcor Demands the Return of their Capital"
+Description: "In exchange for accepting an alliance with us, Falcor demands that their capital is returned to them. The city of Falcor was seized from them in the war 20 years ago and has been an important part of the Kingdom ever since. What instructions should we send to our embassy in Matton?"
+
+Option A: "We accept their terms."
+  - add_political_power = -150
+
+Option B: "Never! Good Wingbardians died for that city!"
+
+Option C: "They'll pay for this insolence!"
+  - create_wargoal
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.113 [triggered by wingbardy.110]
+--------------------------------------------------------------------------------
+Title: "Falcor Refuses our Alliance"
+Description: "Unsurprisingly, Falcor has refused our offer of an alliance."
+
+Option A: "Unfortunate."
+
+Option B: "We won the last war, we will win again."
+  - create_wargoal

@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: GFF_annexation
+================================================================================
+Name: "Apply for Statehood"
+Description: "With our situation more or less stabilised, we can formally apply to become a Griffonian province."
+
+Prerequisites: GFF_hunt_bandits AND GFF_hunt_redtail
+Cost: 15 days
+
+Effects:
+  - triggers: frontier.5
+
+--------------------------------------------------------------------------------
+EVENT: frontier.5
+--------------------------------------------------------------------------------
+Title: "Apply for Statehood"
+Description: "After all the turmoil and hardships we've finally managed to more or less fix our situation, and as such we should make a formal request to officially join Nova Griffonia as a proper province."
+
+Option A: "Now we just have to convince Teafeather..."
+  - triggers: griffons.19
+
+--------------------------------------------------------------------------------
+EVENT: griffons.19 [triggered by frontier.5]
+--------------------------------------------------------------------------------
+Title: "Muck's Request"
+Description: "Despite all odds the powder keg that was the Frontier was stabilised by Governor Muck, and the people of the Frontier are requesting to join Nova Griffonia as a proper province."
+
+Option A: "We welcome them into the fold."
+  - annex_country

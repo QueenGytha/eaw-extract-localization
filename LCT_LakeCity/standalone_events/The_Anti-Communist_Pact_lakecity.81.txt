@@ -1,0 +1,29 @@
+================================================================================
+EVENT CHAIN: lakecity.81
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_declare_war_on_actions.txt
+
+Events in chain: lakecity.81, lakecity.82
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.81
+--------------------------------------------------------------------------------
+Title: "The Anti-Communist Pact"
+Description: "Today, war has been declared between ourselves and [GRW.GetName]. Our forces are now besieged by elements of the Prywhenian Liberation Army, and without aid they will likely fold before long. Now is the time to call upon the Anti-Communist Pact and bring our allies into this struggle."
+
+Option A: "Send out the call!"
+  - triggers: lakecity.82
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.82 [triggered by lakecity.81]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Enacts the Anti-Communist Pact"
+Description: "To war!"
+
+Option A: "To war!"
+
+Option B: "On second thought, let's not get involved."
+  - remove_ideas = LCT_anti_commie_pact

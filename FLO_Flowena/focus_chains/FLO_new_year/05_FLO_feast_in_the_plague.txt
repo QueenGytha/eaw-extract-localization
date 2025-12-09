@@ -1,0 +1,163 @@
+================================================================================
+FOCUS: FLO_feast_in_the_plague
+================================================================================
+Name: "Organize A Party"
+Description: "Chocolat finally admits that he is not the best mayor, but he knows there is one thing he is good at: hosting parties. And that is exactly what he will do! A grand celebration to make everyone happy and calm."
+
+Prerequisites: FLO_general_strike
+Cost: 2 days
+
+Effects:
+  - triggers: flowena.11
+
+--------------------------------------------------------------------------------
+EVENT: flowena.11
+--------------------------------------------------------------------------------
+Title: "A Feast In The Plague"
+Description: "Mayor Chocolat had grand plans for the party. It would be a massive feast, with all kinds of cuisine from all across the world, from Griffonia and Equestria and Zebrica, and there would be performers entertaining everyone with stunning acts, and great music, and games for all ages so even the children could have a good time, and great atmosphere that would make everyone feel happy. And he would invite Pinkie Pie from Equestria to help him and ensure it would truly be great!
+
+Then the plague struck.
+
+It began in the western borough, where the largest slums were located. They had suffered from an infestation of black rats for a long time, and now these rats were blamed for the outbreak. From west it quickly spread to the commercial northern borough and the industrial southern borough before reaching the city centre in the east, where the patricians' manors and the great bridges were located. At first several hundred griffons fell ill and were incapacitated before they suffocated in their own bodily fluids. Several days later thousands of griffons were sick, then tens of thousands as the disease spread like wildfire. It cared little for class and infected patricians and commoners alike. Many were dying every day and priests were busy performing burial rites for all the dead. Graveyards across the city began to fill and soon enough graves were dug in the city's gardens. Some said Maar Himself was punishing the citizens for their sins.
+
+Chocolat did not cancel his grand party. Instead, he downscaled it (mostly because of lack of funds) and moved it outside the city, to a deserted villa near the border with Pomovarra. Every participant told stories in turn, with one being chosen as the King or Queen of the party and choosing the theme of the tale being told. Patricians who participated enjoyed it and thought it was a pleasant break from the horrors in the city."
+
+Option A: "Sacre Bleu!"
+  - add_stability = -0.25
+  - add_war_support = -0.25
+  - add_manpower = -25000
+  - add_ideas = FLO_wet_plague
+  - add_timed_idea
+  - Grants Idea: "Peste Humide"
+    Description: "Peste Humide, the Wet Plague, is a horrifying disease possibly spread by black rats. It makes the lungs of the infected fill up with fluid that suffocates them. It is highly infectious and kills within hours."
+  - triggers: flowena.12
+
+--------------------------------------------------------------------------------
+EVENT: flowena.12 [triggered by flowena.11]
+--------------------------------------------------------------------------------
+Title: "The Last de Charbon"
+Description: "As soon as he heard the news, militia commander Nicolas de Charbon abandoned his post and rushed to his small and derelict family manor, flying above the disease-ridden city. As he hurriedly entered, the door's rusty hinges finally gave in and it fell on the floor, but Nicolas cared little and ran upstairs, pushing aside the few servants his family had. But by the time he burst into his father's bedroom, it was already too late.
+
+The elderly griffon lied still on his bed, eyes open and staring into nothingness. Viscous liquid dripped out of his open beak, a sign of the dreaded Wet Plague. A mourning servant and a doctor, both wearing face masks, sat beside him and turned to look at Nicolas. He was frozen in shock. The plague truly was merciless especially upon the older griffons, killing them within hours. The news had come too late and now he would never know his father's final words.
+
+He came to a terrible realization that he was now alone, the last member of de Charbon family. Once, they had been Princes of Pomovarra and overlords of Flowena, but had been reduced to almost nothing over the centuries. He suddenly felt the weight of a hundred generations upon his shoulders and the judging gaze of a thousand ancestors piercing his body. The responsibilty to keep his bloodline going was now entirely his, and so was restoring his family to its former glory if he so desired.
+
+But should he really gamble it all and take such a risk? It would be safer to simply continue his humble duty as the commander of the militia, find some patrician chick to marry and bear as many children as possible, so the dynasty would survive, content with its modest existence. But perhaps it is better to be bold than cautious, and take advantage of the chaos in the city to make everyone once again know and fear the name of de Charbon."
+
+Option A: "I will continue to loyally serve my home city."
+
+Option B: "I'm not interested in preserving the status quo; I want to overthrow it."
+  - triggers: flowena.108
+
+--------------------------------------------------------------------------------
+EVENT: flowena.108 [triggered by flowena.12]
+--------------------------------------------------------------------------------
+Title: "Forging A Plan"
+Description: "The plague presents an opportunity given by fortune, and it must be seized by a griffon of great ability who recognizes it. Nicolas believes himself to be such a person. He desires to seize power in the city one way or another and overthrow the incompetent Chocolat de Rosebrune, saving the city from his stupidity and ending the corrupt rule of his dynasty once and for all. However, it ought to be remembered that there is nothing more difficult to take in claw, more dangerous to conduct, or more uncertain in its success, than to take the lead in the introduction of a new order of things. Therefore Nicolas considers carefully how he will make his move.
+
+In the end, he concludes that he has two options: Either take power dishonourably with wickedness and subterfuge, which would have a low chance of failure, or to boldly depose Chocolat with the favour of his fellow citizens, which would be difficult, arduous and extremely risky."
+
+Option A: "I choose the safer method."
+  - set_country_flag = Nicolas_chose_wickedness
+
+Option B: "Never was anything great achieved without danger."
+  - triggers: flowena.113
+
+--------------------------------------------------------------------------------
+EVENT: flowena.113 [triggered by flowena.108]
+--------------------------------------------------------------------------------
+Title: "A Solid Foundation"
+Description: "In all cities two distinct parties are found: The wealthy patricians of the upper class, and the common people of the lower class. Rulership can be obtained either by the favour of the people or by the favour of the merchants. The people do not wish to be ruled or oppressed by the patricians, and the patricians wish to rule and oppress the people. A principality is created either by the people or by the patricians, depending on who has the opportunity. Therefore Nicolas will try to convince either party that they need a strong leader. The patricians will need one if they see they cannot overcome the people by themselves, and the people, finding they cannot resist the wealthy, need one so as to be defended by his authority.
+
+But there is a common saying in Griffonia: "He who builds on the people, builds on the mud." The rabble cannot always be relied upon, and it would be foolish to persuade yourself that the people will free you when you are oppressed by your enemies. The people are fickle and weak, easily roused into rebellion, while the patricians are determined and strong, dedicated to preserving order in the city at all costs."
+
+Option A: "I will seek the support of the patricians."
+  - set_country_flag = FLO_chose_patricians
+  - triggers: flowena.114
+
+Option B: "I will seek the support of the people."
+  - triggers: flowena.114
+
+--------------------------------------------------------------------------------
+EVENT: flowena.114 [triggered by flowena.113]
+--------------------------------------------------------------------------------
+Title: "Armed Support"
+Description: "The arms with which a prince acquires his state are either his own, or they are mercenaries. Nicolas has for many years been a commander of the city's militia, and has gained their respect and loyalty. But they are militia, commoners with guns who spend most of their time living civilian lives with their families, sometimes forgetting even most basic training. In the face of true danger, they are likely to flee or surrender, wishing to survive so they can continue to make a living by supporting their relatives. Mercenaries, on the contrary, are grizzled and war-hardened, and loyal to the bitter end as long as they are paid. They care not for their families and spend all their time either fighting or preparing to fight. With their support, the coup would be easy, and any resistance would be crushed."
+
+Option A: "I will hire some mercenaries."
+  - triggers: flowena.115
+  - triggers: flowena.116
+
+Option B: "I will rely on my militiagriffs."
+  - triggers: flowena.115
+  - triggers: flowena.117
+
+--------------------------------------------------------------------------------
+EVENT: flowena.115 [triggered by flowena.114]
+--------------------------------------------------------------------------------
+Title: "The Coup"
+Description: "Today was the day that Nicolas had spent much time preparing and planning for. Today, the plans would be set in motion and Chocolat would be deposed at last. For many days he had secretly discussed the necessity of a coup with his fellow patricians, seeking their support and ultimately gaining it. He had convinced them that Flowena needed a strong leader to restore order and undo all the damage done by the incompetent mayor. Their immense wealth would now be used to guarantee his success and rise to power.
+
+Or so he thought.
+
+As soon as Nicolas left his manor, he was arrested by his militiagriffs. Among them was Anna de Indigo, one of the patricians he had avoided talking with due to her democratic ideals, with a smug smile on her beak.
+
+"What is the meaning of this?!" Nicolas asked, which made Anna chuckle.
+"A little bird told the militia about your plans to depose the mayor and seize power. Apparently, the patricians saw you as your equal and weren't too fond of your delusions of grandeur. You're not the only power-hungry griffon who's trying to be clever. But don't worry, I'll do my best to become mayor through more legitimate means and bring true democracy, ending these conspiracies once and for all."
+
+Nicolas muttered a curse as he was carried off to prison. However, he was surprised to learn that Chocolat de Rosebrune was willing to pay his ransom, as long as he'd curb his ambitions. He had a need for a skilled commander, and clearly wasn't too fond of Anna de Indigo either."
+
+Option A: "I should be content with my life as it is..."
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: flowena.116 [triggered by flowena.115]
+--------------------------------------------------------------------------------
+Title: "The Coup"
+Description: "Today was the day that Nicolas had spent much time preparing and planning for. Today, the plans would be set in motion and Chocolat would be deposed at last. He had negotiated with an infamous mercenary captain from Skyfall and struck a deal with her, which had unfortunately cost all of his family's remaining wealth. The captain's company of myriad creatures from all across the world consisted of pony veterans from the Riverlands, fellow griffons from Nova Griffonia as well as zebra warriors, cruel harpy pirates and heavily armed centaurs from Zebrica. The mercenaries would support Nicolas, crush any resistance and ensure he would gain power in the city.
+
+Or so he thought.
+
+As Nicolas left his manor and met with the captain in a shadowy alley, he was surprised to find out she asked for more money. When he said this was outrageous, the captain simply said she had altered the deal. Nicolas demanded his money back if they refused to follow his orders, and received a clawed fist in the face. The captain left, saying the deal was terminated, and thanked him for the gold.
+
+Nicolas considered using his militia to arrest the traitors, but that would mean revealing to all that he had hired them in the first place, which would arouse suspicion. So he had no choice but to let them go and return to work as a humble militia commander. He now needed the salary to survive."
+
+Option A: "I should be content with my life as it is..."
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: flowena.117 [triggered by flowena.116]
+--------------------------------------------------------------------------------
+Title: "The Coup"
+Description (variant 1): "Today was the day that Nicolas had spent much time preparing and planning for. Today, the plans would be set in motion and Chocolat would be deposed at last. He had held private speeches to commoners and spread pamphlets across the city, saying how only he, Nicolas de Charbon, had the power to bring order and prosperity to their suffering city. He would end the decadent and corrupt rule of the patricians and end their oppression of the people. He reminded them of his skills as the commander of the militia and vowed to have the people's best interests in mind despite being a patrician. With this, thousands soon supported him, some even doing so openly, seeing him as their black saviour.
+
+Nicolas had also spoken to his loyal citizen-soldiers, who would be his most fanatic supporters. He knew them personally and they knew him; To them, he was like a wise and strong father figure. On the day before the coup, they had all sworn oaths of loyalty, and trusted that with their help Nicolas would end the disarray in the city.
+
+When the time finally came, the plan was executed flawlessly. Nicolas lead the militiagriffs from the barracks on a march to the People's Palace, and as they went commoners soon followed them and joined their ranks. By the time they reached the Cherryblossom Square, Nicolas was leading a vast host of thousands. But in front of the palace stood a force equal in size: Grim mercenaries armed to the beak. Apparently someone had revealed his plot to the patricians who had hired them to stop his coup. For a moment his followers wavered, but Nicolas drew his pistol and charged at the sellswords. The militia followed after a moment of hesitance, and soon the people did so too.
+
+To their surprise, the mercenaries did not fire a single shot. Instead, they immediately broke and fled, having no intention to actually risk their lives for a paltry amount of gold. Nicolas grinned and entered the Palace, where the members of the Seigneurie were hiding in terror. As the militiagriffs pointed their rifles at Chocolat, he signed a document presented to him by Nicolas which granted him all powers of state in perpetuity."
+Description (variant 2): "Bruno de Rosebrune is the youngest son of Bronzino the Magnificent. During his childhood he was often neglected by his father, who spent much of his time taking care of his older brother Chocolat. Left on his own, Bruno became reclusive and focused on his studies. When he grew older his mother ensured he could afford studying at the University of Economics in Middenheim before passing away. Now, after many years, he has returned to his home city and replaced his brother as the mayor of Flowena. His extensive knowledge of economics will be put to good use."
+
+Option A: "Long live Nicolas de Charbon, hero of the people!"
+  - add_political_power = 50
+  - add_stability = -0.05
+  - clr_country_flag = FLO_merc_1_hired
+  - clr_country_flag = FLO_cheaper_merc_1_hired
+  - clr_country_flag = FLO_merc_2_hired
+  - clr_country_flag = FLO_cheaper_merc_2_hired
+  - clr_country_flag = FLO_merc_3_hired
+  - clr_country_flag = FLO_cheaper_merc_3_hired
+  - clr_country_flag = FLO_merc_4_hired
+  - triggers: flowena.30
+
+--------------------------------------------------------------------------------
+EVENT: flowena.30 [triggered by flowena.117]
+--------------------------------------------------------------------------------
+Title: "A Refugee From Flowena"
+Description (variant 1): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Skyfall solely because of the whiskey which he greatly enjoyed. He said he was planning to apply for citizenship and buy a manor in the outskirts of Skyfall, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 2): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved to Rumare because he thought it was the most beautiful place on Griffonia. He said he was planning to apply for citizenship and buy a manor on a small island, where he would hold many parties. He promised to invite the officials if they allowed him to cross the border."
+Description (variant 3): "Chocolat de Rosebrune, the disgraced former mayor of Flowena, arrived in our country earlier today. His term had been a complete disaster that had completely ruined his home city of Flowena and marred his reputation. It was therefore no surprise that he decided to flee his home and move abroad. When questioned by our officials, he said he moved across the ocean to Nova Griffonia because it was so far away from home. He said he was planning to apply for citizenship and buy a manor on the shores of Lake Kingsmere, where he would hold many parties. He promised to invite the officials if they allowed him to pass through the customs in the port."
+
+Option A: "The buffoon is welcome to stay."
+  - add_political_power = 1
+  - add_manpower = 1

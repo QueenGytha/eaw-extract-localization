@@ -1,0 +1,97 @@
+================================================================================
+EVENT CHAIN: hippogriff_abyss.60
+
+TRIGGERED BY:
+  [DECISION] HIP_SIR_changeling_negotiations "Changeling Negotiations"
+           from: HIP_decisions.txt
+  [DECISION] HIP_SIR_the_status_of_the_crystal_empire "The Status of the Crystal Empire"
+           from: HIP_decisions.txt
+
+Events in chain: hippogriff_abyss.60, hippogriff_abyss.61, hippogriff_abyss.64, hippogriff_abyss.65, changelings_paxchrysalia.1000
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.60
+--------------------------------------------------------------------------------
+Title: "The Status Of The Crystal Empire"
+Description: "Equestrian Region: Crystal Empire
+
+Primary City: Crystal City
+
+Secondary Cities: Porridge Town, Rainbow Falls, Rubrum
+
+Strategic Importance: Massive population in the Crystal City, large amount of magical crystals grown and mined in the northern mountains.
+
+Notes: While generally having less population than the western half, the core of the Crystal Empire holds the jewel of the north, the Crystal City itself, home to millions of Crystal Ponies. In addition, it is the world's highest source of magical crystals for use in magi-tech and other similar applications, or for our use in siren gem crafting. The Changeling Queendom sees no difficulty in maintain a hold over an occupation, and so wishes to see it remain under their administration. Surrender to a demand for land is unlikely to meet success unless odds are stacked in our favor.
+
+Addendum: As the last region in the north for negotiation, there is no further benefit to holding the region past the initial benefits. While still highly desired, there is not an irredeemable loss from surrendering to the changelings in this regard."
+
+Option A: "It's already ours, let's just make it official."
+  - set_country_flag = HIP_SIR_siren_crystal_empire
+  - set_country_flag = HIP_SIR_crystal_empire_negotiated
+
+Option B: "We might have to do a little convincing here..."
+  - triggers: hippogriff_abyss.61
+
+Option C: "Just let the Changelings have it."
+  - set_country_flag = HIP_SIR_changeling_crystal_empire
+  - set_country_flag = HIP_SIR_crystal_empire_negotiated
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.61 [triggered by hippogriff_abyss.60]
+--------------------------------------------------------------------------------
+Title: "Siren Demands: The Crystal Empire"
+Description: "In one last act of petty spite against us, the sirens have demanded for us to hoof over and acknowledge their rule over the core of the Crystal Empire, centered around the Crystal City itself. Having already taken Canterlot and Stalliongrad from us, they still desire to have the last insult towards all our sacrifice that we made for glory against Equestria. While we would still get the western half of the Empire as was previously agreed upon, we would still lose the most critical part of the once-banished land of Crystal Ponies, as well as their vast magical crystal mines in the mountains. In almost every term, the sirens would be getting all of the population and resources, leaving us with only empty wastes.
+
+With nothing left to lose, we could take our stand here and refuse any further humiliation. Or, because of that, we can give up and just let them have this last victory. It is disgusting, it is untenable, and it will only leave them in that much a stronger position for a certainly guaranteed war between us in the future, but if we remain 'compliant' we may get the chance to take them by surprise one day..."
+
+Option A: "These demands are agreeable... for now."
+  - set_country_flag = HIP_CHN_gave_up_crystal_empire
+  - set_country_flag = HIP_SIR_siren_crystal_empire
+  - set_country_flag = HIP_SIR_crystal_empire_negotiated
+  - triggers: hippogriff_abyss.64
+
+Option B: "We will not be taken advantage of by some upstarts!"
+  - triggers: hippogriff_abyss.65
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.64 [triggered by hippogriff_abyss.61]
+--------------------------------------------------------------------------------
+Title: "Demands Successful"
+Description: "Fortunately for both us and them, the changelings have wisely chosen to accede to our demands and have handed over the region of Equestria to us. Our hold over it has been completely secured, and we can trust to remain in possession of it for the future. However, this will also likely make the changelings far less compliant in any future demands made against them, so we should remain careful not to overstep our bounds should we wish to remain on friendly terms with them."
+
+Option A: "Good for us."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.65 [triggered by hippogriff_abyss.61]
+--------------------------------------------------------------------------------
+Title: "Demands Rejected"
+Description: "Unfortunately for both of us, the changelings have refused our demand for one of the regions of Equestria. Furthermore, they have ceased all negotiations with us, and are refusing to participate in any further discussion of the partition of Equestria. It appears that we have overstepped our bounds, and that we will be getting no more from our agreements with them. While this matters little in the grand scheme of things, it is also unfortunate that our opportunities to gain from any further cooperation with them have ended."
+
+Option A: "At least we got what we could."
+  - set_country_flag = HIP_SIR_negotiations_finished
+  - set_country_flag = HIP_CHN_negotiations_ended
+  - clr_country_flag = HIP_SIR_equestria_partition_start
+  - triggers: changelings_paxchrysalia.1000
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.1000 [triggered by changelings_paxchrysalia.1000]
+--------------------------------------------------------------------------------
+Title: "The End of the Great War"
+Description: "It is finally over.\n\nAfter countless months of bloody struggle, Equestria has finally succumbed to our victorious armies. On every battlefield in every theatre, the pony armies have been routed, crushed, and scattered to the winds. The enemy's organized resistance has been put to an end, and its leaders - those who haven't fled into exile, at least - have formally surrendered in Canterlot. The Great War is over.\n\nBut while the changelings back home pour into the streets in celebration from Vraks to Vesalipolis, those 'lings tasked with garrisoning our new gains are far from jovial. For while Equestria's armed forces lie in ruin, the fighting spirit of the ponies now under changeling rule will be much harder to pacify. As former soldiers melt back into their hometowns with fresh scars and painful memories of the bitter fighting on the front, the civilian population is beginning to mobilize in a way it hadn't during the war. There is much work to be done if we want to guarantee our hold over Equestria will stand the test of time.\n\nQueen Chrysalis has proclaimed this new era the "Pax Chrysalia", but those words are as hollow as the bells that toll our victory.\n\nConquering Equestria was the easy part. Holding on to it will be a much harder task."
+
+Option A: "The "Pax Chrysalia" is anything but."
+  - add_ideas = CHN_equestria_chaos3
+  - set_country_flag = CHN_pax_chrysalia_begun
+  - Grants Idea: "Anti-Changeling Insurgency: §RUtter Chaos§!"
+    Description: "\nForce of valour and arms may have crushed the pony armies, but that hasn't convinced the civilian population to stand down and cease their resistance. Only a delusional changeling would have anticipated a complacent conquered nation, yet the current situation is becoming untenable in long run. Not a day passes without reports of disappeared soldiers, sabotaged railroads or civil disobedience. The changeling administration has an immense effort ahead of them, which may prove costlier than the Great War itself."

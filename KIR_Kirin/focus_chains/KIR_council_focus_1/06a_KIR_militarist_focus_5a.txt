@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: KIR_militarist_focus_5a
+================================================================================
+Name: "Overseas Investors"
+Description: "We have many contacts in Griffonia that would be willing to lend us money, equipment, and perhaps even military support, should we come to them with an acceptable deal. By providing land and resources as collateral, we can satisfy potential Griffonian investors in our cause. Or perhaps we could turn our attention further westward..."
+
+Prerequisites: KIR_militarist_focus_4a
+Cost: 4 days
+
+Effects:
+  - triggers: kirin_council.40
+
+--------------------------------------------------------------------------------
+EVENT: kirin_council.40
+--------------------------------------------------------------------------------
+Title: "Picking Your Friends"
+Description: ""I hate being in debt," Fickle Current announced to Ardent Bloom as he paced in the latter's office. "Business deals are one thing. Debts change with time. They're unpredictable, and you don't know what you're in for when the debt is called." He sighed and shook his head. "But it's a necessary evil, is it not? We need overseas investors, and our contacts in Griffonia are happy to give us funds if we lease them land, property, and resources as collateral. If we lose, we won't have to worry about our creditors in Skyfall or Flowena calling due, but if we win..."
+
+"There is another option that's not with our usual Griffonian contacts," Ardent said, steepling his hooves as he considered whether or not to press forward. But at Current's curious look, he continued. "The Changelings have caught wind of our offer. I don't know how, but when you're dealing with a race of shapeshifting insects, I suppose it only makes sense that they would. They're interested, and they're offering exceedingly generous terms."
+
+"How generous?" Current asked. In his experience, the more generous the terms, the larger the knife hidden behind a creature's back.
+
+"They want the same things as our Griffonian business partners, but they're more interested in property than resources, and they're willing to pay more for it — much more. But..." Here he hesitated, then sighed and continued. "They're negotiating through Main Hive Industries, their largest industrial conglomerate. It's all run through one bug named Finicus Vesali, and I'll warn you, he's no slouch when it comes to the negotiating table. He probably knows how to cut a deal as well as you do, Current. Long story short, I don't trust them."
+
+"And to make a short story slightly longer?" Current asked, raising an eyebrow.
+
+"Well, the Changelings, unlike Skyfall or Flowena, have the means to collect if we don't pay up," Bloom said. "And they want land more than anything else. You'd think an industrial powerhouse like them would want resources above anything else. Something's fishy, and I don't like it... but at the end of the day, it's your call.""
+
+Option A: "Generous terms from the Changelings are to our advantage."
+  - set_country_flag = KIS_chose_changeling_investors_flag
+  - set_country_flag = KIS_chose_changeling_investors_flag
+  - triggers: kirin_utility.6
+
+Option B: "It's better to cut a deal with somegriffon who can't hurt you should we break it."
+  - set_country_flag = KIS_chose_griffonian_investors_flag
+  - add_timed_idea
+  - Grants Idea: "Griffonian Debts"
+    Description: "Skyfall's and Flowena's loaded merchants have lent us a serviceable amount which will be of especial assistance during times of strife. They will expect interest; we shall certainly uphold our end of the deal."

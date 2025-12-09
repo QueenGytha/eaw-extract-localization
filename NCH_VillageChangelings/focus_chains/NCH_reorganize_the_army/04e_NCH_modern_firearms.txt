@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: NCH_modern_firearms
+================================================================================
+Name: "Reichswaffen Rifles"
+Description: "The Reichswaffen Company in the Griffon Empire has made massive waves in the armaments industry, of which even we have felt. Our experts have experimented with their rifles, and have deemed them to be the best from the continent. Let us send a formal offer to their company to establish a cooperative enterprise on our isle."
+
+Prerequisites: NCH_purchase_production_licenses
+Cost: 6 days
+
+Effects:
+  - triggers: greneclyf.79
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.79
+--------------------------------------------------------------------------------
+Title: "An offer from Greneclyf"
+Description: "An envoy from Greneclyf came today. They asked us to encourage one of our rifle production companies to do business in their country. This will no doubt grant them their expertise. Shall we oblige their request?"
+
+Option A: "Yes."
+  - triggers: greneclyf.83
+
+Option B: "No."
+  - triggers: greneclyf.84
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.83 [triggered by greneclyf.79]
+--------------------------------------------------------------------------------
+Title: "Rifles for Greneclyf"
+Description: "The Rifle Manufacturer we contacted has accepted our offer to allow them to do business in Greneclyf."
+
+Option A: "More Dakka!"
+  - set_country_flag = NCH_griffon_rifles_flag
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.84 [triggered by greneclyf.83]
+--------------------------------------------------------------------------------
+Title: "Rifles Refused"
+Description: "The Rifle Manufacturer we contacted has declined our offer to allow them to do business in Greneclyf."
+
+Option A: "Aww."

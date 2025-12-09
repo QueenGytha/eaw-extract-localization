@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: ABY_meritocratic_offier_promotion
+================================================================================
+Name: "Meritocratic Officer Corps"
+Description: "While we don't lack capable leaders for our army, many officers are still aristocats who gained their positions through inheritance. We should consider making our officer corps entirely meritocratic, meaning military positions have to be earned through exemplary service."
+
+Prerequisites: (ABY_professional_army OR ABY_mass_conscription OR ABY_hire_mercenaries)
+Cost: 5 days
+
+Effects:
+  - triggers: abyssinia.75
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.75
+--------------------------------------------------------------------------------
+Title: "A Desperate Plea"
+Description: "Gomez was walking down a hallway in the [Root.ABY_royal_loc_nocap] palace when he was ambushed by Ras Thurston. "There you are, Your Extraordinary Excellency!" he exclaimed, and before Gomez even realized what was happening, the white cat was on his knees and kissing the floor.
+"Uh... greetings, esteemed Ras. You can stop doing that. Why did you not seek a formal audience with me?"
+Thurston looked up from the floor. "Oh, Your Most Elevated And Adored Greatness, I tried to, I tried! But your advisor Dejen kept saying you weren't available for a meeting."
+Gomez frowned. "While I'm busy, there's no reason why I couldn't have spoken with you earlier. You're a high-ranking noble, after all."
+Thurston's eyes widened. "Oh, thank you, thank you!" He returned to kissing the floor.
+Gomez glanced around him, hoping no one was seeing this awkwardness. "Erm, what did you wish to talk about?"
+Thurston was suddenly standing, paws on Gomez's shoulder. "Please, reconsider your decision to expel us nobles from the officer corps! I promise, I will do my best to improve!"
+"Ah, that's what this is about." Gomez sighed. "You know, you haven't exactly proven yourself as being capable enough to lead my soldiers."
+Thurston wailed in despair. "I beg you, Flawless And Infallible Lord! I will prove myself worthy, if you just give me the chance to do so!""
+
+Option A: ""No, my decision is final.""
+  - add_ideas = ABY_meritocratic_officers_idea
+  - set_country_flag = ABY_block_noble_generals_flag
+  - Grants Idea: "Meritocratic Officer Corps"
+    Description: "Abyssinian soldiers are now led by those who have proven themselves capable, instead of nobles who either inherited their position of military leadership or bought it from someone."
+
+Option B: ""Fine, the nobles can stay after all.""
+  - add_political_power = 150
+  - add_stability = 0.05

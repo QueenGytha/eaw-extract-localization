@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: NIM_slave_affair
+================================================================================
+Name: "A Scandal of Decency"
+Description: "A slave and her master have been caught having an affair. The purist faction is furious, demanding they are punished for diluting pure pegasus blood. The traditionalists are content with a scolding for the two lovers, while the reformists consider the affair personal and want the Boule to acknowledge it has no rights to intervene here."
+
+Prerequisites: NIM_boule_deliberates
+Cost: 3 days
+
+Effects:
+  - triggers: nimbusia.11
+  - triggers: nimbusia.5
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.11
+--------------------------------------------------------------------------------
+Title: [nimbusia.11.t - not found]
+Description (variant 1): "When the general public and the Boule have an opinion about something, it is not often that somepony dares sail against the wind. However, Ponetagoras is arrogant and has the words to back it up. Thus, the philosopher argued that, in the affair of the Helot and the Citizen, the Boule has no right to intervene.
+
+The pony stated that who a stallion or a mare sleeps with is private business and that surely nopony, especially no stallion, would want the public watching whenever they shared the blessings of the God of love. This bold claim made almost all of the pegasi present flush red with embarrassment, prompting Ponetagoras to follow his claim up. Arguing that, if the Nimbusians do not want to watch what happens in private, they should also not seek to control it, not even in this case. The orator's speech caused the Boule, still full of blushing ponies, to acknowledge that it would be best if everypony looked the other way."
+Description (variant 2): "The nature of slavery has been a hot topic of debate for centuries amongst Nimbusian scholars. On the surface, the Helots seem the same as any other pony, making it hard to justify slavery from the onset. However, over time many philosophers, seeking to justify the status quo, have argued backwards. Seeing the current situation as the best, they started to think of reasons why Helots aren't the same as others. Demarescios's master, Aristrotle, was known for his great knowledge of the natural world. But he deduced that Helots must have less advanced minds than normal ponies, therefore it was justified to have them as slaves. The great philosopony of old indeed equated it to raising children.
+
+Demarescios, a faithful pupil of Aristrotle, reminded the Boule about this natural state of things in his oration. He, to the approval of the traditionalists present, made clear that like a child being taught not to do wrong, the couple required a public scolding. This would make it so that others did not follow the example of mingling with those who were not mature of spirit..."
+Description (variant 3): "It appeared that Speushippos, normally the philosopher of choice for the purist officers, had a disagreement with Andreia, the purist leader. So instead of the scattered-brained philosopher, the Boule was greeted by a stern-looking pegasus mare in full military dress, with only the sheath where her sword was supposed to be, being empty, since no weapons were allowed in the meeting. From the onset of her plea, it was clear Andreia was already furious. Her narrative, however, was still strong enough to convince the Boule.
+
+Arguing that competition exists everywhere in nature, the purist defended that such should be the way with ponies as well. The citizens, through martial training and superior ability, had taken control of society. The weak and lazy Helots, however, lost on all accounts. She argued that these groups were fundamentally opposed to each other, and that the life of a helot was more akin to that of an animal, when compared to that of a citizen. Therefore, the citizen and the helot, by having an affair, committed a crime against nature and should be arrested for it.
+
+When she was done, the Boule barely passed her story, many ponies still finding her language too radical."
+
+Option A: "Daring!"
+
+Option B: "[Root.GetNimbusia11ABad]"
+
+Option C: "Citizens should not mingle with Helots."
+
+Option D: "[Root.GetNimbusia11BBad]"
+
+Option E: "The right of the strongest!"
+
+Option F: "[Root.GetNimbusia11CBad]"
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.5
+--------------------------------------------------------------------------------
+Title: "The Power Of Gossip"
+Description: "The Boule's heated debate elevated what would normally be relegated to agora-gossip to the front of political debate. Of course, many citizens revelled in the scandal, openly declaring how disastrous it was for the morals and values of Nimbusia. Naturally, there were also those that agreed with the reformists, that regardless of the opinions of others, what happens in the bedroom is a private matter."
+
+Option A: "The Ecclesia lets the matter rest."
+  - add_political_power = 40
+  - add_stability = -0.04
+
+Option B: "The Ecclesia scolds the lovers."
+  - add_political_power = 20
+
+Option C: "The Ecclesia demands the lovers' arrest."
+  - add_political_power = -40
+  - add_war_support = 0.02

@@ -1,0 +1,70 @@
+================================================================================
+FOCUS: NIM_censorship
+================================================================================
+Name: "Censorship of Foreign Works"
+Description: "After yet another academy student was caught citing the work of Caramel Marks on campus, the traditionalists have had enough of foreign literature. They are a threat to the stability of Nimbusia and should be controlled by a censor. The reformists see this as a direct threat to their freedom and have rallied against the measure."
+
+Prerequisites: NIM_what_to_grow AND NIM_silver_mines AND NIM_city_culture AND NIM_renovate_acropolis AND NIM_slave_affair
+Cost: 5 days
+
+Effects:
+  - triggers: nimbusia.22
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.22
+--------------------------------------------------------------------------------
+Title: "Censorship Of Foreign Works"
+Description: "The reformists and the traditionalists have picked a fight over a growing concern about foreign influence in Nimbusia. Works from far off places like Equestria and Stalliongrad are being consumed by the youth, especially students. While the reformists consider this natural and think that foreign ideas could be adapted into Nimbusian culture, the traditionalists have rallied to defend Nimbusia's own culture. With only limited political resources at their disposal, both parties can still choose to influence the Ecclesia and the Boule with bribes, flatteries and smearing campaigns, for a price."
+
+Option A: "A campaign for free speech!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.23
+
+Option B: "Let fate decide."
+  - add_political_power = -20
+  - add_stability = -0.02
+  - triggers: nimbusia.23
+
+Option C: "A campaign for public decency!"
+  - add_political_power = -80
+  - add_stability = -0.08
+  - triggers: nimbusia.23
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.23 [triggered by nimbusia.22]
+--------------------------------------------------------------------------------
+Title: "Metakeros Speaks"
+Description: "The leader of the reformist faction, the wealthy unicorn merchant known as Metakeros, was about to speak to the Ecclesia. The theatre at Nimbusi was packed with the citizens who were going to vote on the issue at hoof. An entire evening was set aside for the issue of censorship. The unicorn took a deep breath, steeling himself for the task ahead. The political situation was slowly reaching a boiling point and Metakeros didn't even cross the street alone at night anymore, afraid of fanatical opponents. Soon, all of that would be over and Nimbusia would be safe and free again. The unicorn raised his voice...
+
+"Citizens, Nimbusians, we have been brought together to face a grave danger. This foe is not one we can fight with spears or even guns, nay! But yet we have to muster all our courage to stand against it. The danger of which I speak, is tyranny disguised behind a seemingly noble cause!" The very mention of tyranny already riled up the crowd, as Metakeros expected. "Freedom! A word which under the traditionalists has lost all meaning! Citizens, Nimbusians, I do not hold you for fools! I do not seek to control your spirit. When you vote on this matter, do not consider your political faction. Consider if Nimbusia stands for freedom or for tyranny!" Loud cheering and applause broke out from the theatre and Metakeros tried to gauge whether his speech convinced enough ponies. It was going to be close..."
+
+Option A: "Pegalaios speaks next..."
+  - triggers: nimbusia.24
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.24 [triggered by nimbusia.23]
+--------------------------------------------------------------------------------
+Title: "Pegalaios Responds"
+Description: "Pegalaios trotted towards the stage, giving a quick nod to Metakeros, who took his seat amongst the citizens' assembly. The reformists have been stirring up trouble for some time now. They were idealist and did not fully understand the pillars that stabilised Nimbusian society. With so many dangerous ideas floating around, there was no telling what godless ideology could grip the minds of the ponies. The older stallion reached the stage. He was oh so tired of all this political manoeuvring, but it was the only way to guide the Nimbusians back to the right path.
+
+"Honourable citizens, let me, first of all, thank the respected Metakeros for his words. He is right. This measure does inhibit the freedom of us all. However, for virtuous citizens such as yourself, this measure will not even be felt. For only those of us who stray away from our sacred traditions, however, will be affected. And even they, in the end, when they see that the exclusion of foreign works has cleared their troubled minds, will be thankful." Pegalaios let that sink in, using the time to gather air, "The freedom the reformists are preaching about is not the freedom to choose between virtuous alternatives. The freedom they are seeking, is the freedom to throw Nimbusia into chaos! Stay true to the gods and to the bonds we share and we shall prevail over our internal doubts!" Pegalaios sighed deeply as parts of the crowd cheered him on. Would the citizens stay true, or had this political infighting eroded all trust in the laws and traditions of old?"
+
+Option A: "It is up to the Ecclesia now."
+  - triggers: nimbusia.25
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.25 [triggered by nimbusia.24]
+--------------------------------------------------------------------------------
+Title: "The Ecclesia Decides"
+Description: "Like in the old days, after hearing the speeches of both sides and debating amongst each other, the Ecclesia of Nimbusia cast their vote by a show of hooves. Metakeros and his hopeful reformers and Pegalaios and his older band of traditionalists both looked on, for this issue was a test of the clout they held amongst the citizenry."
+
+Option A: "The Ecclesia votes against censorship!"
+  - add_ideas = NIM_censorship_harmony
+  - Grants Idea: "Foreign Works Allowed"
+    Description: "The thoughts of foreign writers and philosophers are mostly uncensored, if hard to obtain."
+
+Option B: "The Ecclesia votes to censor foreign works!"
+  - add_ideas = NIM_censorship_neutrality
+  - Grants Idea: "Foreign Works Censored"
+    Description: "The thoughts of foreign writers and philosophers are censored and illegal to possess without permission."

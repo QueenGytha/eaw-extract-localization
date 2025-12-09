@@ -1,0 +1,628 @@
+================================================================================
+FOCUS: TBK_assess_hippogriffia
+================================================================================
+Name: "Assess Hippogriffia"
+Description: "The hippogriffs represent perhaps the greatest threat to our great paradise. Their island is defensible, their military prowess renowned and their fighters feared; but they shall not best our revolution this day."
+
+Prerequisites: TBK_wallnut_communist_diplomacy
+Cost: 4 days
+
+Effects:
+  - set_country_flag = TBK_wallnut_ZUM_not_fully_owned
+  - triggers: tobuck_wallnut.86
+  - triggers: tobuck_wallnut.61
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.86
+--------------------------------------------------------------------------------
+Title: "When Aris Shrugged"
+Description: "It had come as an incredible surprise to the administration that Hippogriffia, once a firmly rooted monarchy, had transitioned peacefully into a communist state; one that had been quick to normalise relations with nearby socialist regimes. Unfortunately for [HIP.GetLeader] - the leader of [HIP.GetNameDef] - the federation nevertheless had designs on all parts of Hazrumenia, including the bits currently controlled by [HIP.GetName].
+
+The outcome of whatever was to come was obvious, but the method to achieve the region's full integration into the federation proper was less clear. Some wanted war to depose the false communists, some proposed a stern and clear threat to assert federal sovereignty whilst others were adamant that a diplomatic solution was still possible. Politicians and people alike had their own ideas, but in the end it was the executive's job to decide how to approach these political newcomers; in the end it was all up to Wallnut. Were they friend, or foe?
+
+His secretary nervously shifted on her seat, having asked the question that everyone wanted to know the answer to. "Apologies generalissimo, making this choice must be difficult."
+
+He smiled and put a hoof to his chin, realising that this decision could decide the fate of the federation and of all the north of the continent. His office was filled with an uneasy silence as she sat, notepad in hoof to write down whatever the thestral had to say."
+
+Option A: ""Them commies seem... strange. Let's not risk it.""
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+
+Option B: ""Just politely nudge 'em to get off the mainland.""
+  - triggers: tobuck_wallnut.66
+
+Option C: ""They're a little off, but a chat could go a long way.""
+  - triggers: tobuck_wallnut.66
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.66 [triggered by tobuck_wallnut.86]
+--------------------------------------------------------------------------------
+Title: "U.L.N.Z Sends a Telegram"
+Description: "Just a year ago, an offer like this would never have been taken seriously. Now however, the United Lands of North Zebrica were very far from the farce of a republic that they had once been and could be both a powerful ally or a dangerous foe.
+
+The deal proposed, as signed by Wallnut Drive, reads as follows:
+
+'To whom it may concern within the administration,
+
+It has always been known that Zumidia as part of the continent, local cultural sphere and Hazrumenian geographical area is little more than a spoil of war in the hooves of a decadent monarch. Until recently nothing has been done to affect this status quo; but, as this message is received, that is to change.
+
+The federal government proposes to their fellow socialists a very simple deal; an exchange of the territory in its entirety along with all national assets therein for compensation at its expense. However, if the deal is not accepted and the territory of Zumidia in its entirety alongside national assets in the region are not officially ceded within two weeks, a state of war will exist between [Root.GetNameDef] and the ULNZ.
+
+We urge the recipients of this message to consider the consequences of such a war and to reply post-haste, lest miscommunication beget any unintended conflict. It should be noted that the administration and leadership of the ULNZ truly wish to cooperate with our ideological allies, if such is possible.'
+
+It was a simple if large demand. An opportunity for international cooperation in the service of the revolution, or a threat that demonstrated that the UNLZ was a reactionary nationalist state painted red."
+
+Option A: "It's a deal. To the workers of the world!"
+  - set_country_flag = HIP_gave_ZUM_willing
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Treaty of Tobuck"
+    Description: "Our friends in the United Lands of North Zebrica are paying us an excellent sum for the purchase of the Zumidian territories. We shall prosper together!"
+  - triggers: tobuck_wallnut.67
+
+Option B: "We have no intention of abandoning our Zumidian comrades!"
+  - triggers: tobuck_wallnut.65
+
+Option C: "What about a treaty of mutual aid instead?"
+  - triggers: tobuck_wallnut.80
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.67 [triggered by tobuck_wallnut.66]
+--------------------------------------------------------------------------------
+Title: "The Treaty Of Tobuck"
+Description: "Fantastic news! Just this morning a return message was received from the hippogriffs, containing exactly what we wanted to hear.
+
+Though the message was filled with jargon about the details of the deal and possible complications, the general response was heard loud and clear. Despite some objections, our socialist brethren are preparing to leave Zumidia with full intent to cede the land and industry in the coming days in accordance with the treaty that we proposed.
+
+This is a historic day for the federation and for the continent, successfully and peacefully cooperating with a friendly government that wishes to apologise for their transgressions against the Hazrumenian people. Our dreams stand in the face of adversity as those that would oppose it bow before our military prowess and technological progress.
+
+Wallnut Drive shall deliver a speech to the nation this afternoon, congratulating the citizenry on their hard work and dedication to our cause and celebrating the brokered peace between two great socialist states."
+
+Option A: "A toast to our new Hippogriff friends!"
+  - add_timed_idea
+  - Grants Idea: "Treaty of Tobuck"
+    Description: "With a few diplomatic pleasantries and some tenacious bargaining, we have successfully negotiated a deal with our new hippogriff friends! Of course it's going to cost us a little, but it's a small price to pay for the Hazrumenian dream and building bridges with fellow socialists!"
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.65 [triggered by tobuck_wallnut.67]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Holds Firm"
+Description: "Wallnut Drive sat, not entirely sure how to feel.
+
+On the one hoof, most had been looking for a war with Hippogriffia when the ultimatum was sent; what with the much improved army, industry and general sense of national pride. On the other, it was still a war and a lot of creatures would most likely die. Creatures that he had made good friends with in his years at the helm of the federation.
+
+By signing off on the official diplomatic notice he was technically responsible for everything that followed, even though he hadn't been the political force behind the call for war. He had to win, for his own sake if not the nation's.
+
+Soon enough he was off through a corridor and out onto a podium in front of his palace with an enormous crowd of gathered supporters who cheered his name and chanted anti-hippogriff slogans.
+
+"Mares and gentlecolts; thestrals, zebras and ponies all, today I 'ave both the privilege and responsibility to tell all of you something very important. As of three-and-a-quarter hours ago, a state of war exists between the federation and the hippogriff menace." He calmly explained, somehow maintaining his personable demeanour in spite of the subject matter.
+
+The crowd erupted into cheers of support and jeers directed at the hippogriffs, forcing the Generalissimo to gesture for silence.
+
+"Now they ain't so bad as the Chiropterrans, but they ain't gonna play nice either. This war'll be a messy one, it may even be the fight of our lives,""
+
+Option A: ""...but we will drive 'em back into the sea!""
+  - add_political_power = -50
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.80 [triggered by tobuck_wallnut.65]
+--------------------------------------------------------------------------------
+Title: "A Surprising Counter-Offer"
+Description: ""I'm... Sorry to bother you so suddenly sir, but this is rather urgent."
+
+Wallnut looked up at her and couldn't help but laugh. There were certainly better times for a secretary to walk in on a stallion with paper in hoof than when they'd only just come out of the shower with a bathrobe on, but he was at least wearing said bathrobe having just sat down on a messy bedspread to read it. In his hooves he held an official diplomatic telegram from the hippogriffs, signed off by one Posada. He'd heard some things about her; about how she was apparently a pretty unique socialist, though he hadn't the slightest idea why. All he knew for sure was that her note made for a rather interesting read.
+
+"You're just doin' ya job. Can't fault ya fer that." He returned, mulling over the piece of paper after reading it a second time.
+
+Soft Blot stood silently for a moment before awkwardly raising a hoof, "If I may sir, uhm... What does it say? Nopony else has read it yet." 
+
+At that he raised an eyebrow, having momentarily forgotten his executive importance. "Oh, it's a counter offer; y'know, for Zumidia. Communists ain't much interested in money, how about that." the Generalissimo added with a slight chuckle. "They wanna have us in an alliance in return for us gettin' the territory, or a war I guess."
+
+"Ah." Was all she could say, holding back a laugh. "So you're... Going to decide on a course of action, dressed in only a towel?"
+
+"Well, yeah. I don't see why not," He retorted, glancing at her with a friendly grin.
+
+At that it was her turn to laugh, despite the importance of the subject matter. Wallnut Drive truly could make anyone feel at ease, no matter the situation or circumstances. Eventually, having made sure the bathrobe was firmly around his waist, the stallion stood with his mind made up."
+
+Option A: ""Nothin' like makin' new friends, eh?""
+  - set_country_flag = HIP_gave_ZUM_willing
+  - annex_country
+  - triggers: tobuck_wallnut.84
+  - triggers: tobuck_wallnut.85
+
+Option B: ""Well, that's a real shame.""
+  - add_political_power = -50
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.84 [triggered by tobuck_wallnut.80]
+--------------------------------------------------------------------------------
+Title: "Red Wine, Red Thoughts"
+Description: "Any state visit involving Wallnut was inevitably going to be interesting, not least for his parties-over-party approach to politics. It hadn't taken long for Posada to take notice of this during his tour around [HIP.Capital.GetName], but it wasn't really a problem. The ponies that worked for him were communists, he had authority where it was necessary; everything was still in order. Once all formal bases had been covered, it hadn't taken long for the leaders to make their way to somewhere more private with several bottles of wine.
+
+"Sho.. Yer shayin 'at... D'eres like, space ponies? An' spasche comm'nism? 'Ats wild..." The thestral managed, severely slurring his words as he stared at his host with wide eyes. "An' do they like.. 'Ave par'iesh and... And 'at shtuff?"
+
+It would surprise nobody to learn that they had both become incredibly drunk over an hour or so of conversation. The Generalissimo had obviously learned little of the finer points of Posada's unique take on socialism, but he was enthralled by the possibility of making space friends.
+
+"Yeah! Naw, well uh we'd... Ashume that; wou'nt we? Who doeshn't enjoy a good... A good party with friensh and... and comrades, right?" She returned, repeating herself between hiccups and thankfully more comprehensible words.
+
+Wallnut then spent the next thirty seconds nodding and swaying slowly back and forth, thoroughly convinced by her words in spite of his general state of intoxication. If it weren't for the fact that he likely wouldn't remember most of this conversation he might even have tried to talk to his friends at home about these 'space aliens' when he returned.
+
+Having spectacularly failed to pour another glass of wine, the thestral leaned over the table with a warm if utterly messy grin. "Yer... Yoush a weird 'un Pos... But yer a good lash... We're gonna be besht friensh I fink... you an' me. Yoush a good... A good comrade...""
+
+Option A: ""And sho are you!""
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.85 [triggered by tobuck_wallnut.84]
+--------------------------------------------------------------------------------
+Title: "Red Friends, Red Roses"
+Description: "Generalissimo Wallnut and General Secretary Posada were glad for a break. The former's comrades, one Dusk Wane and another Niftyn, had been utterly exhausting for the two heads of state. There was a time and a place for discussing socialist theory, and it was whenever the people you were talking to didn't bore you out of your mind; something that both of those old ponies were unfortunately very good at doing.
+
+Barely containing his glee, Wallnut Drive was just about managing to finish a far more interesting story. "...and y'know, they found me inna wine cellar after the party! I was fully in one of them barrels!"
+
+"What, like you emptied the barrel and got inside somehow?" She asked, amazed that the foundations of his federation were apparently built by whoever happened to help the Generalissimo clean up after a celebration.
+
+He almost doubled over from resisting his mirth, needing to brace himself on the balcony. "That's the best bit! I ain't ever remembered!"
+
+At that they both burst out laughing, filling the evening air with noise as they stood outside, leaning on a high-up railing. It took both leaders a little while to calm down, catching their breath and collecting their thoughts. There was however one nagging question that came to mind for Posada, having seen how serious all of Wallnut's comrades apparently were.
+
+She tentatively looked over the edge of the balcony for a moment, "I hope this isn't mean but... it seems kinda lonely here; for you I mean. You're... kind of a lynchpin for those two more than a friend. D'you... Have anyone? Some closer friends?"
+
+He let out a slight chuckle, "I'm workin' on both. You?"
+
+"Well, yes and... yeah a hippogriff, called Skystar. Actually I could do with some advice on uh... 'making a move' I guess." She explained with a nervous smile and a very slight blush, assuming correctly that the Generalissimo wouldn't know who she was.
+
+"I'm afraid that ain't my area of expertise, comrade.""
+
+Option A: "Then they shared an understanding smile, like old friends."
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.61
+--------------------------------------------------------------------------------
+Title: "Perfidious Hippogriffia"
+Description: "Those destructive and decadent Hippogriffs... What had they ever done for the continent except invade and occupy the poor zebras of Zumidia under some pretence of 'peacekeeping' or something of that sort? Oh how little they knew of the trials and tribulations of the continent, the realities of governance and what the citizens of Zumidia truly wanted.
+
+The outcome of whatever was to come was obvious, but the method to achieve the region's full integration into the federation proper was less clear. Some wanted war, some proposed a stern and clear threat whilst others were adamant that a diplomatic solution was still possible. Politicians and people alike had their own ideas, but in the end it was the executive's job to decide how to approach; it was all up to Wallnut.
+
+Soft Blot nervously shifted on her seat, having asked the question that everyone wanted to know the answer to. "Apologies generalissimo, making this choice must be difficult."
+
+He smiled and put a hoof to his chin, agreeing silently. His office was filled with an uneasy silence as his secretary, notepad in hoof to write down whatever the thestral had to say."
+
+Option A: ""Diplomacy? Hah! You're kiddin' right?""
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - create_wargoal
+  - create_wargoal
+
+Option B: ""Just tell 'em to get off the mainland.""
+  - triggers: tobuck_wallnut.63
+
+Option C: ""They ain't so bad, a little chat could go a long way.""
+  - triggers: tobuck_wallnut.66
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.63 [triggered by tobuck_wallnut.61]
+--------------------------------------------------------------------------------
+Title: "The U.L.N.Z Sends a Telegram"
+Description: "Just a year ago, an official notice like this would never have been taken seriously. Unfortunately, the United Lands of North Zebrica were very far from the farce of a republic that they had once been and represent an openly hostile threat to our presence and influence on the continent.
+
+The official demand, as signed by Wallnut Drive, reads as follows:
+
+'To whom it may concern within the administration,
+
+It has always been known that Zumidia as part of the continent, local cultural sphere and Hazrumenian geographical area is little more than an occupied territory in the talons of a foreign power. Until recently nothing has been done to affect this status quo; but, as this message is received, that is to change.
+
+If the territory of Zumidia in its entirety alongside national assets in the region are not officially ceded within two weeks, a state of war will exist between [Root.GetNameDef] and the ULNZ.
+
+We urge the recipients of this message to consider the consequences of such a war and to reply post-haste, lest miscommunication beget any conflict.'
+
+It was a simple if large demand. An opportunity for peace, or to prove that [Root.GetName] was not a nation that could be threatened so easily."
+
+Option A: "This could quickly escalate, we would be wise to withdraw."
+  - annex_country
+  - triggers: tobuck_wallnut.64
+  - triggers: hippogriff.1002
+
+Option B: "We will not give in to such ludicrous demands!"
+  - triggers: tobuck_wallnut.65
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.64 [triggered by tobuck_wallnut.63]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Abandons Zumidia"
+Description: "Fantastic news! Just this morning a return message was received from the hippogriffs, containing exactly what we wanted to hear.
+
+Though the message was filled with jargon about the inappropriate nature of such a threat, the general response was heard loud and clear. Despite their objections, the occupiers are evacuating the territory with full intent to hoof it over in the coming days along with whatever assets they fail to quietly remove in the meantime.
+
+This is a historic day for the federation and for the continent, successfully and peacefully removing the foreign stain from the mainland. Our dreams of a united Hazruemia stand in the face of adversity as those that would oppose it bow before our might for fear that our glorious military would wage a devastating campaign against them.
+
+Wallnut Drive shall deliver a speech to the nation this afternoon, congratulating the citizenry on their hard work and dedication to our cause."
+
+Option A: "Our family grows ever larger."
+  - add_political_power = 25
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.25 [triggered by tobuck_wallnut.64]
+--------------------------------------------------------------------------------
+Title: "The Articles of Surrender"
+Description: "Rather than continue a losing battle, [HIP.GetLeader] has signed away our Zebrican territories in exchange for an armistice. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.
+
+So very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them unpatriotic and cowardly. The seaponies blame the hippogriffs for being foolish. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.
+
+[HIP.GetLeader] has convened the cabinet to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Hippogriffia is to survive."
+  - add_stability = 0.10
+  - add_ideas = HIP_crisis_2
+  - add_ideas = HIP_crisis_1
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+  - triggers: hippogriff.28
+  - triggers: hippogriff.251
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.28 [triggered by hippogriff.25]
+--------------------------------------------------------------------------------
+Title: "No Good Options"
+Description: "[HIP.GetLeader] didn't want to aggravate the national unity situation, but unfortunately today we must do just that. With the country in chaos, only one capitol can be sufficiently secured to function as a seat of government, so until the crisis has passed, all government directives will have to come from either Aris or Seaquestria, rather than both as was our practice before. Whichever we choose, either seaponies or hippogriffs will see it as a betrayal."
+
+Option A: "We will govern from Seaquestria."
+  - Grants Idea: "Divided Society - Seapony Total Control"
+    Description: "Seaquestria is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing seapony interests. Unrest is brewing among the hippogriffs, and may soon boil over."
+
+Option B: "We will govern from Mount Aris."
+  - set_country_flag = HIP_offended_seaponies
+  - Grants Idea: "Divided Society - Hippogriff Total Control"
+    Description: "Mount Aris is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing hippogriff interests. Unrest is brewing among the seaponies, and may soon boil over."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.251 [triggered by hippogriff.28]
+--------------------------------------------------------------------------------
+Title: "Falling On His Sword"
+Description: "Raft Wood glanced back and forth between the two seaponies he'd brought together. Novo was stern, but Skystar was staring daggers at him.
+
+He knew she would gloat over what he was about to say, but he wasn't about to give her the satisfaction of losing his cool in front of her. "As you are aware," Raft began, "The war has turned out not necessarily to Aris' advantage."
+
+Skystar scoffed, but Novo raised a flipper and quieted her impetuous daughter. "Therefore, I have decided to preempt what I am sure you two are thinking, and offer my resignation as Chief Advisor. Before you accept it however, I have one last piece of advice to give you."
+
+"Go on," said Novo, her mind racing with how to salvage the rapidly-deteriorating situation in Aris.
+
+Raft Wood presented two laminated folders full of documents. He mustered all his stoicism and continued: "This will help you deal with the present crisis. I made a copy for each of you. It includes a number of my more controversial acts, which you could repeal in order to assuage the populace. It also contains lists of my appointments, outlining which were appointed on merit and which were appointed on more... political grounds. Feel free to retain or dismiss them as you see fit, with one exception: I would strenuously advise you to keep Violet Facade in your employ."
+
+"So you can keep influencing us from behind the scenes?" Skystar demanded.
+
+"On the contrary. Ms. Facade is the main reason we were able to stop Crack Lightning from turning Aris into a dictatorship, and she has worked tirelessly to protect it. She is no puppet of mine. Feel free to disparage me in any way you want; I know I will not be well-remembered. My only wishes now are that Aris survives, and I am able to fade into the twilight years of retirement.""
+
+Option A: "With that, he departed."
+  - remove_ideas = HIP_figurehead_novo
+  - set_country_flag = HIP_raft_resigned
+  - clr_country_flag = HIP_arisfirst_government
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.26 [triggered by hippogriff.251]
+--------------------------------------------------------------------------------
+Title: "The Intolerable Surrender"
+Description: "Rather than continue a losing battle, [HIP.GetLeader] has signed away our Zebrican territories in exchange for an armistice. Worse still, we allowed our enemies to set up a treaty port on Arisian soil, giving over the thriving port of Winggarden to the Chiropterran zealots, the Colthaginian despots and the Wingbardian fascists. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.
+
+So very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them unpatriotic and cowardly. The seaponies blame the hippogriffs for being foolish, and everywhere looms the shadow of our friends and fellow citizens, trapped in Winggarden and left at the mercy of our foes. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.
+
+[HIP.GetLeader] has convened the cabinet to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Hippogriffia is to survive."
+  - add_stability = 0.10
+  - add_ideas = HIP_crisis_3
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+  - triggers: hippogriff.28
+  - triggers: hippogriff.251
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.60 [triggered by hippogriff.26]
+--------------------------------------------------------------------------------
+Title: "The Phalanx Revolt"
+Description: "Crack Lightning staggered into his war room. It wasn't his regular one; this one was a glorified storage closet, tucked away in a small bunker. But it sufficed. The single incandescent bulb in the room flickering, he read through the reports.
+
+Of course this had happened. He'd known the Phalanx wouldn't take his surrender well; he'd known they were two-bit thugs who'd turn on him at the first sign of weakness. At least a few units were still loyal. He almost thought he could hear the distant gunfire: Razorbeak's army units reminding his erstwhile enforcers that The Ace was still in charge. He didn't need them, in the end. Now that the Phalanx were an outlaw organization, minus a few units he'd pardon, he could use them as a scapegoat. Yes, he could still turn this around. He could still keep control.
+
+The reports were mostly good: the Phalanx had been cleared out of Mount Aris, their leadership was in disarray after their attempted takeover in Seaquestria had completely fizzled, they still held Starfield but wouldn't for long... he leafed to the section on high-level dissidents. Of course, this would have to be updated. Now that his Phalanx had turned on him, could anygriff really be trusted? Still, the report showed that the high-level dissidents were all accounted for; Hard Line, Silverstream, Starry Eyes... He noticed a line. Crack Lightning's bodyguards rushed in as he sputtered:"
+
+Option A: ""Where in Tartarus is Princess Skystar?!""
+  - add_ideas = HIP_crisis_3
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - triggers: arisfirst.61
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.61 [triggered by arisfirst.60]
+--------------------------------------------------------------------------------
+Title: "Hostage Situation"
+Description (variant 1): "Crack Lightning never thought it would end this way. The palace had been secured, the Phalanx rebellion had been mopped up, the strike leaders had been identified. Everything was going according to plan, and then this. Skystar, a BAR, and a platoon of mutinous soldiers taking him hostage in his own villa. Of course, it wasn't just them. How could two dozen armed hippogriffs make it to him without firing a shot? No, his own guards had deserted him. One of the few loyal ones lay unconscious on the floor, stunned by the strike of a rifle-butt.
+
+"So what's your game, now, hmm?" Crack Lightning asked the Princess, "Do you think you can just take over Aris by killing me?"
+"Nope!" Skystar chimed, "I was more thinking you'd give it over to me."
+"And then everything would just fall into place?"
+"Yep! Face it, nogriff likes you, Crack, and they want Harmony back. Your Phalanx has turned on you, the military doesn't like you because you lost the war, and don't even get me started on the workers! Other than that Razorbeak fellow-"
+"Who has standing orders to storm this compound if she loses contact with me. I have long been aware of the threat of kidnapping, Princess."
+"Oh I know! She should be here in like twenty minutes, at the rate she's driving."
+
+"So what now?"
+"Now, you take that radio on your desk and you tell Razorbeak to stand down. You take that radio, and you broadcast a speech - don't worry, I wrote you one - telling the people of Aris that you are sorry, that you failed them all, and that you are stepping down and immediately releasing all of the political prisoners. All of my friends."
+"And if I don't?"
+"I would cock this gun, but I did that five minutes ago."
+"You wouldn't."
+"I fought the Storm King's retinue. I assure you, I would."
+
+Crack Lightning took the microphone. He knew he was out of options, and one way or another he would never see his dream of a mighty Aris realized. He took a deep breath, then addressed his subordinate."
+Description (variant 2): [HIP_skystar_desc - not found]
+Description (variant 3): "§YBorn§!: 1st of December, 971 in Winggarden.
+
+A harsh and demanding officer, Colonel Razorbeak has spent most of her career as an instructor at Hippogriffia's military academies, attempting to weed out weakness among future officers. Her involvement in the Phalanx, once considered a career-limiting move, led her into Crack Lightning's inner circle during his brief rule as dictator of Aris. Even when the rest of the Phalanx turned on him, Razorbeak remained loyal.
+
+Lightning's assassination and the bloody fighting which followed has seen Razorbeak take over as Supreme Commander of Aris, unleashing her signature cold-hearted violence on those who failed The Ace. She now rules with an iron claw, seeking to weed out weakness among the entire Hippogriff race in the same way she once did to cadets at the academy, now completely unrestrained by law and oversight. The people of Aris once called Crack Lightning a tyrant, but Razorbeak is determined to show them real tyranny, and to mould the next generation into a nation of fanatics who will succeed where their parents failed.
+
+§YPortrait By§!: Egil"
+
+Option A: ""Razorbeak, stand down.""
+  - add_stability = -0.10
+  - clr_country_flag = HIP_arisfirst_government
+  - triggers: antifa.1
+
+Option B: ""Razorbeak, storm the compound. Skystar is--""
+  - clr_country_flag = HIP_arisfirst_government
+  - kill_country_leader
+  - triggers: commander.1
+
+--------------------------------------------------------------------------------
+EVENT: antifa.1 [triggered by arisfirst.61]
+--------------------------------------------------------------------------------
+Title: "The Aftermath"
+Description: "The orders went out. Razorbeak's troops were quickly placed under arrest as more and more army and police units declared their loyalty to Skystar. Teams went searching into the crags of Mount Aris for the seven hidden prisons Crack Lightning had identified. After three hours, all that was left to do was for the once-dictator of Aris to read the speech Skystar had prepared. But after reading it over, he refused.
+
+"What do you mean you refuse?" demanded Skystar.
+"Half of this isn't true."
+Skystar laughed. "You're defending yourself? Now?"
+"No, not defending myself. For instance, the Phalanx torturing Hard Line to extract information about the RWP? True. Holding Novo as a glorified hostage? True. Falsifying charges against Raft Wood to have him executed? True. But I never had Posada disappeared or laid a single claw on her despite knowing where she was hiding during my rule, I never blackmailed Stratus Skyranger, and so on."
+
+Skystar blinked. "Well... alright. You have thirty minutes. Make your edits."
+
+Skystar looked over the speech one last time. "No," she declared, "You are not cutting the part about betraying Aris and all it stands for."
+"I never betrayed Aris."
+"You did!" Skystar shouted, "You betrayed Aris when you oppressed its people! You betrayed Aris when you lied to them all, over and over and over again! You manipulated us, you terrorized us, you took my mom hostage! You are a traitor and you will say those words!"
+"I don't see it like that. All I did, I did for Aris."
+
+Skystar collected herself, and her voice grew cold. "I don't care what you believe. I have the power now, and you will confess to treason. I let you edit out the things which I didn't know weren't true before. I will not let my enemy write his own story."
+
+Crack Lightning blinked.
+
+"You... you are stronger than Novo. Very well.""
+
+Option A: ""Citizens of Aris and Seaquestria, I am sorry...""
+  - add_ideas = HIP_lightning_question
+  - Grants Idea: "The Lightning Question"
+    Description: "The former dictator, Crack Lightning, is still alive and has not faced trial. Even in prison he forms a rallying point for the remnants of Aris' far-right and a sore spot for the military. Disputes over his crimes and what to do with him frequently descend into vicious insults and fights."
+  - triggers: antifa.2
+  - triggers: hippogriff_news.10
+
+--------------------------------------------------------------------------------
+EVENT: antifa.2 [triggered by antifa.1]
+--------------------------------------------------------------------------------
+Title: "Mother to Daughter"
+Description: "Seeing her daughter again, Novo smiled for the first time in months. Skystar was tense, seemed to be worried about something, but Novo embraced her without reservation.
+
+"Skystar," she said, "It's really you. It's really over."
+"Yes, mom. It's me."
+
+They held the embrace for a long time. Finally, Novo let her daughter go. "When I heard Crack Lightning's confession I, I honestly couldn't believe it was happening. I thought it was another one of his horrible schemes, somehow. I thought I'd never see you again until the moment you walked into this room."
+
+Novo looked like she'd aged ten years. Skystar smiled a little, still holding something back. Finally, Novo collected herself and reassumed a small fraction of her normal regality.
+
+"Do you hate me, Skystar?"
+"What?! Mom, no!"
+"It's okay if you hate me. Even just a little. I gave Crack Lightning the reigns of power, I know I did. I didn't know at the time how bad things would become, but you and Silverstream, you warned me. Told me not to give into fear. And I didn't listen. I'm sorry."
+
+Skystar threw her arms around her mother, sobbing into her shoulder.
+
+After what felt like forever, Novo let go of Skystar, resting a claw on her shoulder. "I know the other reason you've come here. I bet everygriff who helped you thought that after it was all done, you'd be queen and not me. Well... they're right. I've made so many mistakes, and Hippogriffia needs you now. And I think you're ready. The courage you've shown, the conviction... you will make a wonderful queen.""
+
+Option A: ""I won't let you down, mom.""
+  - add_ideas = HIP_queen_mother_novo
+  - Grants Idea: "Queen-Mother Novo"
+    Description: "Queen-Mother Novo abdicated the throne to her daughter Skystar, but the younger monarch still turns to her mother for guidance and advice. The close relationship between the two is seen as a point of continuity and stability, despite Skystar's chaotic personality."
+  - Grants Idea: "The Royal Line of Novo"
+    Description: "Novo's royal lineage dates back over half a milennium to the ancient Novo I, and her daughter Skystar will succeed her. To the hippogriffs and seaponies, this is simply how things are. Any change from this predictable formula will be a major shock to the people of Aris."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.10 [triggered by antifa.2]
+--------------------------------------------------------------------------------
+Title: "Antifascist Coup in Aris!"
+Description: "[This.GetNewspaperHeader]Chaos has overtaken Mount Aris after their defeat in the North Zebrican War. Following an uprising by Phalangist hardliners, Crack Lightning was deposed by former-princess Skystar, who has set up a provisional antifascist government. Crack Lightning confessed to numerous violations against the Arisian people and is awaiting trial.
+
+Queen Novo, who was little more than a hostage during Lightning's reign, has been freed. While Skystar is currently acting as de facto monarch, there is no word on whether Queen Novo will resume her royal duties or abdicate in favour of her daughter. No word either on whether Skystar plans to respect the Trotgourait treaty or to start a second North Zebrican War."
+
+Option A: "Typical Hippogriff idealism."
+
+Option B: "Long Live Skystar!"
+
+Option C: "Oh thank goodness..."
+
+Option D: "This will not save them."
+
+Option E: "This doesn't bode well..."
+
+--------------------------------------------------------------------------------
+EVENT: commander.1 [triggered by hippogriff_news.10]
+--------------------------------------------------------------------------------
+Title: "The Aftermath"
+Description: "Razorbeak looked down at the Ace's body. Crack Lightning was barely recognizable. The damned princess had shot him, probably at least a half dozen times from the look of it. There was simply no way he was alive. Such a pity. With him died the hope of a strong Aris.
+
+She had driven off Skystar and the traitors, but it was too late. Nogriff could lead like Crack Lightning did, not even Razorbeak. Still, she knew he would approve of her taking power after his assassination. Yes, assassination. That is what had befallen her mentor, her hero, her Ace. Vile assassination. Murdered in his own home. Could Aris sink any lower?
+
+Of course it could. Degeneracy knew no limits. Crack Lightning had tried to save Aris from its decadence, had tried to lead them to glory, and they had repaid him with cowardice, betrayal and murder. But Razorbeak held the power now. If she acted quickly, she could finish off Skystar's traitors, finish off the disloyal Phalanx, secure control over the army. She had all of Crack's files, all his information on every officer, every dissident, every traitor within Aris.
+
+They called Crack Lightning a tyrant. Cursed him for trying to make them strong. Well, Razorbeak would show them true tyranny. She would avenge Crack Lightning on the pathetic population of Aris, and then mould the next generation into a nation worthy of carrying on Crack Lightning's legacy."
+
+Option A: "The commander takes the helm..."
+  - add_political_power = -25
+  - add_stability = -0.05
+  - remove_ideas = HIP_hostage_novo
+  - remove_ideas = HIP_royal_line_of_novo_2
+  - clr_country_flag = HIP_has_last_warband
+  - triggers: commander.11
+  - triggers: hippogriff_news.9
+
+--------------------------------------------------------------------------------
+EVENT: commander.11 [triggered by commander.1]
+--------------------------------------------------------------------------------
+Title: "Riots In Seaquestria!"
+Description: "Following our takeover, riots and protests have broken out across Seaquestria. Razorbeak has always had disdain for seapony cowardice, but it seems this was the final straw. Going on the radio, she railed against the seaponies for being cowards, weaklings, pathetic Harmonists who had failed their country and failed The Ace.
+
+"You were given so many chances", she concluded, "You were coddled, protected, nurtured by us hippogriffs. But you have repaid our leadership with failure and now with rebellion. It seems you need a firm claw from now on. I am hereby declaring curfew and martial law in Seaquestria. All terrorists, separatists, and defeatists shall be dealt with in the harshest manner. Those who surrender themselves will be spared."
+
+After her address, Razorbeak pondered her orders. No doubt, the seaponies would try to resist. No doubt, many in the army would refuse to do what was necessary. This would help her separate the wheat from the chaff: those hippogriffs who "went native" while suppressing the seaponies, those who refused to carry out her orders, those who expressed sympathies with the separatists, they would be discharged or court-martialled. The violence she would unleash upon Seaquestria would bring the seaponies to heel, but it would also purify the Hippogriffs. Just as The Ace would want."
+
+Option A: "The seaponies have underestimated our resolve."
+  - set_country_flag = HIP_razorbeak_hates_seaponies
+  - Grants Idea: "Divided Society - Hippogriff Total Control"
+    Description: "Mount Aris is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing hippogriff interests. Unrest is brewing among the seaponies, and may soon boil over."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.9 [triggered by commander.11]
+--------------------------------------------------------------------------------
+Title: "Military Coup in Aris!"
+Description: "[This.GetNewspaperHeader]Chaos has overtaken Mount Aris after their defeat in the North Zebrican War. Following an uprising by Phalangist hardliners, Crack Lightning was assassinated by Princess Skystar. In the aftermath, Lightning's loyal subordinate Razorbeak has seized power and is now enacting bloody reprisals against her enemies.
+
+Razorbeak has promised to respect the Trotgourait Treaty, while simultaneously declaring that the defeat was only due to "Equestrian-backed Harmonist-Skystarist traitors." She is remaking Aris into a fortress, with the methods of her predecessor abandoned in favour of indiscriminate terror, all with the goal of purging Arisian society of all weakness."
+
+Option A: "What a loon..."
+
+Option B: "One day they may be as ruthless as us..."
+
+Option C: "Revere the Ace! Destroy the traitors!"
+
+Option D: "This will not save them."
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.68 [triggered by hippogriff_news.9]
+--------------------------------------------------------------------------------
+Title: "The Temporary Victory of Reaction"
+Description: "Rather than continue a losing battle, the Revolutionary Workers' Party has signed away our mainland comrades in exchange for an armistice. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.
+
+So very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them crypto-reactionaries and isolationists. The seaponies blame the hippogriffs for being foolish and adventurist. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.
+
+[HIP.GetLeader] has convened the Supreme Workers' Council to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Revolutionary North Zebrica is to survive."
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.65 [triggered by hippocommie.68]
+--------------------------------------------------------------------------------
+Title: "Hippogriffia Holds Firm"
+Description: "Wallnut Drive sat, not entirely sure how to feel.\n\nOn the one hoof, most had been looking for a war with Hippogriffia when the ultimatum was sent; what with the much improved army, industry and general sense of national pride. On the other, it was still a war and a lot of creatures would most likely die. Creatures that he had made good friends with in his years at the helm of the federation.\n\nBy signing off on the official diplomatic notice he was technically responsible for everything that followed, even though he hadn't been the political force behind the call for war. He had to win, for his own sake if not the nation's.\n\nSoon enough he was off through a corridor and out onto a podium in front of his palace with an enormous crowd of gathered supporters who cheered his name and chanted anti-hippogriff slogans.\n\n"Mares and gentlecolts; thestrals, zebras and ponies all, today I 'ave both the privilege and responsibility to tell all of you something very important. As of three-and-a-quarter hours ago, a state of war exists between the federation and the hippogriff menace." He calmly explained, somehow maintaining his personable demeanour in spite of the subject matter.\n\nThe crowd erupted into cheers of support and jeers directed at the hippogriffs, forcing the Generalissimo to gesture for silence.\n\n"Now they ain't so bad as the Chiropterrans, but they ain't gonna play nice either. This war'll be a messy one, it may even be the fight of our lives,""
+
+Option A: ""...but we will drive 'em back into the sea!""
+  - add_political_power = -50
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.66 [triggered by tobuck_wallnut.65]
+--------------------------------------------------------------------------------
+Title: "U.L.N.Z Sends a Telegram"
+Description: "Just a year ago, an offer like this would never have been taken seriously. Now however, the United Lands of North Zebrica were very far from the farce of a republic that they had once been and could be both a powerful ally or a dangerous foe.\n\nThe deal proposed, as signed by Wallnut Drive, reads as follows:\n\n'To whom it may concern within the administration,\n\nIt has always been known that Zumidia as part of the continent, local cultural sphere and Hazrumenian geographical area is little more than a spoil of war in the hooves of a decadent monarch. Until recently nothing has been done to affect this status quo; but, as this message is received, that is to change.\n\nThe federal government proposes to their fellow socialists a very simple deal; an exchange of the territory in its entirety along with all national assets therein for compensation at its expense. However, if the deal is not accepted and the territory of Zumidia in its entirety alongside national assets in the region are not officially ceded within two weeks, a state of war will exist between [Root.GetNameDef] and the ULNZ.\n\nWe urge the recipients of this message to consider the consequences of such a war and to reply post-haste, lest miscommunication beget any unintended conflict. It should be noted that the administration and leadership of the ULNZ truly wish to cooperate with our ideological allies, if such is possible.'\n\nIt was a simple if large demand. An opportunity for international cooperation in the service of the revolution, or a threat that demonstrated that the UNLZ was a reactionary nationalist state painted red."
+
+Option A: "It's a deal. To the workers of the world!"
+  - set_country_flag = HIP_gave_ZUM_willing
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Treaty of Tobuck"
+    Description: "Our friends in the United Lands of North Zebrica are paying us an excellent sum for the purchase of the Zumidian territories. We shall prosper together!"
+  - triggers: tobuck_wallnut.67
+
+Option B: "We have no intention of abandoning our Zumidian comrades!"
+  - triggers: tobuck_wallnut.65
+
+Option C: "What about a treaty of mutual aid instead?"
+  - triggers: tobuck_wallnut.80
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.67 [triggered by tobuck_wallnut.66]
+--------------------------------------------------------------------------------
+Title: "The Treaty Of Tobuck"
+Description: "Fantastic news! Just this morning a return message was received from the hippogriffs, containing exactly what we wanted to hear.\n\nThough the message was filled with jargon about the details of the deal and possible complications, the general response was heard loud and clear. Despite some objections, our socialist brethren are preparing to leave Zumidia with full intent to cede the land and industry in the coming days in accordance with the treaty that we proposed.\n\nThis is a historic day for the federation and for the continent, successfully and peacefully cooperating with a friendly government that wishes to apologise for their transgressions against the Hazrumenian people. Our dreams stand in the face of adversity as those that would oppose it bow before our military prowess and technological progress.\n\nWallnut Drive shall deliver a speech to the nation this afternoon, congratulating the citizenry on their hard work and dedication to our cause and celebrating the brokered peace between two great socialist states."
+
+Option A: "A toast to our new Hippogriff friends!"
+  - add_timed_idea
+  - Grants Idea: "Treaty of Tobuck"
+    Description: "With a few diplomatic pleasantries and some tenacious bargaining, we have successfully negotiated a deal with our new hippogriff friends! Of course it's going to cost us a little, but it's a small price to pay for the Hazrumenian dream and building bridges with fellow socialists!"
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.80 [triggered by tobuck_wallnut.67]
+--------------------------------------------------------------------------------
+Title: "A Surprising Counter-Offer"
+Description: ""I'm... Sorry to bother you so suddenly sir, but this is rather urgent."\n\nWallnut looked up at her and couldn't help but laugh. There were certainly better times for a secretary to walk in on a stallion with paper in hoof than when they'd only just come out of the shower with a bathrobe on, but he was at least wearing said bathrobe having just sat down on a messy bedspread to read it. In his hooves he held an official diplomatic telegram from the hippogriffs, signed off by one Posada. He'd heard some things about her; about how she was apparently a pretty unique socialist, though he hadn't the slightest idea why. All he knew for sure was that her note made for a rather interesting read.\n\n"You're just doin' ya job. Can't fault ya fer that." He returned, mulling over the piece of paper after reading it a second time.\n\nSoft Blot stood silently for a moment before awkwardly raising a hoof, "If I may sir, uhm... What does it say? Nopony else has read it yet." \n\nAt that he raised an eyebrow, having momentarily forgotten his executive importance. "Oh, it's a counter offer; y'know, for Zumidia. Communists ain't much interested in money, how about that." the Generalissimo added with a slight chuckle. "They wanna have us in an alliance in return for us gettin' the territory, or a war I guess."\n\n"Ah." Was all she could say, holding back a laugh. "So you're... Going to decide on a course of action, dressed in only a towel?"\n\n"Well, yeah. I don't see why not," He retorted, glancing at her with a friendly grin.\n\nAt that it was her turn to laugh, despite the importance of the subject matter. Wallnut Drive truly could make anyone feel at ease, no matter the situation or circumstances. Eventually, having made sure the bathrobe was firmly around his waist, the stallion stood with his mind made up."
+
+Option A: ""Nothin' like makin' new friends, eh?""
+  - set_country_flag = HIP_gave_ZUM_willing
+  - annex_country
+  - triggers: tobuck_wallnut.84
+  - triggers: tobuck_wallnut.85
+
+Option B: ""Well, that's a real shame.""
+  - add_political_power = -50
+  - set_country_flag = TBK_wallnut_ZUM_war_hip
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.84 [triggered by tobuck_wallnut.80]
+--------------------------------------------------------------------------------
+Title: "Red Wine, Red Thoughts"
+Description: "Any state visit involving Wallnut was inevitably going to be interesting, not least for his parties-over-party approach to politics. It hadn't taken long for Posada to take notice of this during his tour around [HIP.Capital.GetName], but it wasn't really a problem. The ponies that worked for him were communists, he had authority where it was necessary; everything was still in order. Once all formal bases had been covered, it hadn't taken long for the leaders to make their way to somewhere more private with several bottles of wine.\n\n"Sho.. Yer shayin 'at... D'eres like, space ponies? An' spasche comm'nism? 'Ats wild..." The thestral managed, severely slurring his words as he stared at his host with wide eyes. "An' do they like.. 'Ave par'iesh and... And 'at shtuff?"\n\nIt would surprise nobody to learn that they had both become incredibly drunk over an hour or so of conversation. The Generalissimo had obviously learned little of the finer points of Posada's unique take on socialism, but he was enthralled by the possibility of making space friends.\n\n"Yeah! Naw, well uh we'd... Ashume that; wou'nt we? Who doeshn't enjoy a good... A good party with friensh and... and comrades, right?" She returned, repeating herself between hiccups and thankfully more comprehensible words.\n\nWallnut then spent the next thirty seconds nodding and swaying slowly back and forth, thoroughly convinced by her words in spite of his general state of intoxication. If it weren't for the fact that he likely wouldn't remember most of this conversation he might even have tried to talk to his friends at home about these 'space aliens' when he returned.\n\nHaving spectacularly failed to pour another glass of wine, the thestral leaned over the table with a warm if utterly messy grin. "Yer... Yoush a weird 'un Pos... But yer a good lash... We're gonna be besht friensh I fink... you an' me. Yoush a good... A good comrade...""
+
+Option A: ""And sho are you!""
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.85 [triggered by tobuck_wallnut.84]
+--------------------------------------------------------------------------------
+Title: "Red Friends, Red Roses"
+Description: "Generalissimo Wallnut and General Secretary Posada were glad for a break. The former's comrades, one Dusk Wane and another Niftyn, had been utterly exhausting for the two heads of state. There was a time and a place for discussing socialist theory, and it was whenever the people you were talking to didn't bore you out of your mind; something that both of those old ponies were unfortunately very good at doing.\n\nBarely containing his glee, Wallnut Drive was just about managing to finish a far more interesting story. "...and y'know, they found me inna wine cellar after the party! I was fully in one of them barrels!"\n\n"What, like you emptied the barrel and got inside somehow?" She asked, amazed that the foundations of his federation were apparently built by whoever happened to help the Generalissimo clean up after a celebration.\n\nHe almost doubled over from resisting his mirth, needing to brace himself on the balcony. "That's the best bit! I ain't ever remembered!"\n\nAt that they both burst out laughing, filling the evening air with noise as they stood outside, leaning on a high-up railing. It took both leaders a little while to calm down, catching their breath and collecting their thoughts. There was however one nagging question that came to mind for Posada, having seen how serious all of Wallnut's comrades apparently were.\n\nShe tentatively looked over the edge of the balcony for a moment, "I hope this isn't mean but... it seems kinda lonely here; for you I mean. You're... kind of a lynchpin for those two more than a friend. D'you... Have anyone? Some closer friends?"\n\nHe let out a slight chuckle, "I'm workin' on both. You?"\n\n"Well, yes and... yeah a hippogriff, called Skystar. Actually I could do with some advice on uh... 'making a move' I guess." She explained with a nervous smile and a very slight blush, assuming correctly that the Generalissimo wouldn't know who she was.\n\n"I'm afraid that ain't my area of expertise, comrade.""
+
+Option A: "Then they shared an understanding smile, like old friends."

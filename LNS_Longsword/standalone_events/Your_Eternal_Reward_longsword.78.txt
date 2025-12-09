@@ -1,0 +1,80 @@
+================================================================================
+EVENT CHAIN: longsword.78
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_peaceconference_end_on_actions.txt
+
+Events in chain: longsword.78, longsword.79, longsword.80
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: longsword.78
+--------------------------------------------------------------------------------
+Title: "Your Eternal Reward"
+Description: "The country lay in ruins. Cities were razed, villages and forests were burned, farmlands were despoiled, and the triumphant Count spared none in his quest to purify Longsword. Even the victorious Reformisten were starting to have second thoughts about this plan, but they were kept in check by their zealous superiors. Longsword was purified... at a heavy cost. 
+
+The hastily erected fortifications of Zeltstadt were no match for the Reformisten onslaught, as they broke through and mercilessly slaughtered the loyalist soldiers. Conrad Silvertalon was found in his room, lying dead at the command table, pistol in his claws. The surviving commanders were quickly executed. 
+
+Visaginas' forests were burning as the Reformisten were driving out the ponies, by any means necessary. For all their effort, Starry Night and most of the Partisans were able to flee across the border to Lake City, their escape covered by ponies and griffons who sacrificed themselves to enable it. In the end, it could reasonably be said not a single pony was left in Longsword. 
+
+After all these years, setbacks and outright revolts, Count Pallas Dusktalon considered his dream fulfilled. Sure, he had to destroy most of the country to accomplish that, but did that matter once von Katerinburg learned of his success? Surely he'd get richly rewarded, maybe even gain a higher title! Now all that's left is for Rosa Heidenreich to send the letter to Hellquill, reporting of their success. 
+
+On the other claw, Rosa herself was feeling disillusioned by this outcome. The Reformisten cause is self-destructive, they have no future... Perhaps she can still make the final decision of this civil war."
+
+Option A: "Our mission is complete!"
+  - remove_ideas = LNS_civil_war
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Recovering from a Civil War"
+    Description: "This country has recently experienced a civil war and needs time to recover before becoming a player on the world stage again."
+  - triggers: longsword.79
+
+Option B: "The uniform is rather nice... But the Reformisten's days are over."
+  - add_timed_idea
+  - Grants Idea: "Anarchy"
+    Description: "The police have stopped functioning, taxes aren't being paid, the Hinterlands are killing fields, employment is a foreign concept, and our currency is worth dirt... We really dropped the ball here, didn't we?"
+  - Grants Idea: "Recovering from a Civil War"
+    Description: "This country has recently experienced a civil war and needs time to recover before becoming a player on the world stage again."
+  - triggers: longsword.80
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: longsword.79 [triggered by longsword.78]
+--------------------------------------------------------------------------------
+Title: "Count Dusktalon's Letter"
+Description: "This evening, a letter has arrived for [HLQ.GetLeader]'s eyes only, bearing the seal of the Count of Longsword. In it, Pallas Dusktalon explained in great detail how he has "personally slain the traitor scum with his own claws" and "established the purest nation in all of Griffonia". While Dusktalon is known to be a coward and a blowhard, the fact remains that the Reformisten are the winners of the Longswordian civil war. It's anygriff's guess how he had managed to win, but nonetheless plans have been drawn to quickly integrate the Longswordian lands into our own, so that together we may prepare for the final conflict against the ponies..."
+
+Option A: "Assign Dusktalon somewhere far from my sight and hearing."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_manpower = 1
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: longsword.80 [triggered by longsword.78]
+--------------------------------------------------------------------------------
+Title: "A New Dawn"
+Description: "Count Dusktalon sat gleefully in his office, writing of his many victories, until he was interrupted by Heidenreich and a small group of other high ranking Reformisten. 
+
+"What is the meaning of this, Heidenreich? I haven't summoned you." The group exchanged quick glances before Heidenreich spoke: "Dusktalon, this cannot go on anymore. The country is ruined, we went too far and accomplished nothing worth boasting about. It is time for you to step down", disappointment clear in her tone. 
+
+The nerve of this griffon! He has achieved his dream and so much more, and now she wants to throw it all away?! He stood up and started screeching: "Heidenreich, how dare you interfere in our sacred du-", but he didn't get to finish as one of the conspirators shot him in the head. 
+
+Word of this event quickly spread, and anarchy ensued as the Reformisten turned on each other in brutal infighting. The following week saw much violence and destruction of what was left in Longsword, until a semblance of order was restored by Heidenreich and her close supporters. She has some radical changes in mind for Longsword."
+
+Option A: "Hail to the Queen!"
+  - add_ideas = outlaw_economy
+  - set_country_flag = LNS_bandit_takeover
+  - Grants Idea: "A Bandit State"
+    Description: "The economy has crashed, internal production is almost non-existent, and quality of life doesn't exist. Longsword is nothing more than a war-torn country which depends on raiding its neighbors to sustain itself."
+  - Grants Idea: "Criminal Economy"

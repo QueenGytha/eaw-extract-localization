@@ -1,0 +1,72 @@
+================================================================================
+EVENT CHAIN: talouse.1029
+
+TRIGGERED BY:
+  [DECISION] TAL_invite_commie_allies "Invite our Allies"
+           from: TAL_decisions.txt
+  [DECISION] TAL_invite_a_country_to_join_the_socialist_internationale "Invite Neighbors"
+           from: TAL_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: TAL_decisions.txt
+  [DECISION] FROM FROM
+           from: TAL_decisions.txt
+
+Events in chain: talouse.1029, talouse.1032, talouse.1030, talouse.1031
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1029
+--------------------------------------------------------------------------------
+Title: "An Offer From Talousian Comrades"
+Description: "Our ideological allies in Talouse have made note of our valuable contributions to the workers' cause, and this morning we received an invitation for us to join the [TAL.GetFactionName]. Standing together with other socialist republics, we could spread the revolution with renewed strength."
+
+Option A: "We must join together in solidarity!"
+  - triggers: talouse.1032
+
+Option B: "We're fine as we are, thanks."
+  - triggers: talouse.1030
+
+Option C: "Give us time to think about it?"
+  - triggers: talouse.1029
+  - triggers: talouse.1031
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1032 [triggered by talouse.1029]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Joins Our Cause"
+Description: "Today is a glorious day, as [FROM.GetLeader] has accepted our invitation to join together in the defence of communism. We salute this display of revolutionary solidarity! With our combined might, ultimate victory against the forces of reaction will be far easier to achieve."
+
+Option A: "Onward to liberation!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1030 [triggered by talouse.1029]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Betrays the Revolution"
+Description: "In a stunning display of cowardice, [FROM.GetLeader] has declined our invitation to join together in the defence of communism. They have made a grave mistake, as they could have played a part in shattering the tyranny of the Griffonia's corrupt rulers. Instead, they have chosen to do nothing while the forces of reaction and oppression grow stronger and stronger."
+
+Option A: "We should have expected this..."
+  - add_political_power = -25
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1031 [triggered by talouse.1029]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Remains Aloof"
+Description: "Puzzlingly, [FROM.GetLeader] has not yet responded to our invitation to join the [TAL.GetFactionName]. Although officially tight-beaked, we have learned through unofficial channels that their leadership is divided on the matter of allying with us. Still, lacking a definitive yes or no answer, all we can do now is wait for them to come to a decision."
+
+Option A: "Hurry it up, already!"

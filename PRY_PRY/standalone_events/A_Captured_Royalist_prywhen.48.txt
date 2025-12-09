@@ -1,0 +1,117 @@
+================================================================================
+EVENT CHAIN: prywhen.48
+
+TRIGGERED BY:
+  [EVENT] prywhen.48
+
+Events in chain: prywhen.48, prywhen.49, prywhen.50, prywhen.51, prywhen.53, prywhen.52
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.48
+--------------------------------------------------------------------------------
+Title: "A Captured Royalist"
+Description: "In one of our raids on monarchists houses, our soldiers captured a drunk merchant who was willing to cooperate with us in a way. He offered our negotiator to lead a brigade of our soldiers through a passage underground, which leads all the way to Sydia port. He said that his father used the tunnel to transfer rice and wine from the fields he owned without paying taxes to the king.
+The drunkard agreed to lead our company through the passages. He says they are like second home for him
+
+This sounds like a lovely possibility to take the Sydia port past the enemy lines! However, what if the bastard lies?"
+
+Option A: "This is a fine idea."
+  - set_country_flag = make_it_through_passage
+  - set_country_flag = passage_gets_destroyed
+  - set_country_flag = company_lost_in_passage
+  - triggers: prywhen.49
+  - triggers: prywhen.50
+  - triggers: prywhen.51
+
+Option B: "Great, Redglad will lead the charge!"
+  - add_political_power = 25
+  - set_country_flag = make_it_through_passage
+  - set_country_flag = passage_gets_destroyed_redglad_ded
+  - set_country_flag = company_lost_in_passage_redglad_ded
+  - triggers: prywhen.49
+  - triggers: prywhen.53
+  - triggers: prywhen.52
+
+Option C: "Throw this guy into a mud puddle."
+
+Option D: "We already own Sydia, you idiot!"
+
+Option E: "Shoot the idiot."
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.49 [triggered by prywhen.48]
+--------------------------------------------------------------------------------
+Title: "Sydia Port!"
+Description: "Our group of saboteurs successfully made their way through the tunnel to Sydia port. They came out of the docks at night and swiftly started their advance through the city. The operation can be concluded successful. We have to put all efforts to support the troops in the enemy territory now."
+
+Option A: "That's good, right."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.50 [triggered by prywhen.48]
+--------------------------------------------------------------------------------
+Title: "The Passage Is Blocked"
+Description: "Our group of saboteurs found themselves trapped in the passage as the ceiling exploded. Someone planned this from the beginning. Many of our soldiers died under the rubble and others have no way out."
+
+Option A: "That bastard tricked us!"
+  - add_manpower = -1000
+
+Option B: "Can we rescue them?"
+  - add_political_power = -20
+  - add_manpower = -750
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.51 [triggered by prywhen.48]
+--------------------------------------------------------------------------------
+Title: "The Company Is Lost!"
+Description: "Our group of saboteurs is lost in the tunnel. Apparently, there is a whole labyrinth of passages and tunnels under the ground. Something happened, the group made a wrong turn or the drunkard tricked them. Our brave griffon can't find the way out!"
+
+Option A: "Curse him!"
+  - add_manpower = -1000
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.53 [triggered by prywhen.48]
+--------------------------------------------------------------------------------
+Title: "The Passage Is Blocked"
+Description: "Our group of saboteurs found themselves trapped in the passage as the ceiling exploded. Someone planned this from the beginning. Many of our soldiers died under the rubble including Comrade-General Redglad as he led the way and was the first to be struck, and others have no way out."
+
+Option A: "That bastard tricked us!"
+  - add_manpower = -1000
+
+Option B: "Can we rescue them?"
+  - add_political_power = -25
+  - add_manpower = -750
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.52 [triggered by prywhen.48]
+--------------------------------------------------------------------------------
+Title: "The Company Is Lost!"
+Description: "Our group of saboteurs is lost in the tunnel, and with them Comrade-General Redglad. Apparently, there is a whole labyrinth of passages and tunnels under the ground. Something happened, the group made a wrong turn or the drunkard tricked them. Our brave griffon can't find the way out!"
+
+Option A: "Curse him!"
+  - add_manpower = -1000

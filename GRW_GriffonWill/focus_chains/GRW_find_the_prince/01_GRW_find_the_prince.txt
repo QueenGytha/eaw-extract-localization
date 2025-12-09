@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: GRW_find_the_prince
+================================================================================
+Name: "Hunt Down The Prince"
+Description: "We must make efforts to find the prince before he flees the country, so as to teach a lesson to any peoples wanting to try to re-institute the dead monarchy to power."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - triggers: prywhen.16
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.16
+--------------------------------------------------------------------------------
+Title: "Search For The Prince!"
+Description: "We must not allow Prywhen to return to the oppression of a king ever again. To this end, we must hunt down and capture the heir to the throne of Brodfeld as soon as possible."
+
+Option A: "The Hunt is on."
+  - triggers: prywhen.17
+  - triggers: prywhen.18
+  - triggers: prywhen.19
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.17 [triggered by prywhen.16]
+--------------------------------------------------------------------------------
+Title: "The Prince Has Escaped!"
+Description: "After eluding our capture for weeks, we had finally managed to corner the Prince while attempting to leave the country. Unfortunately, his loyalist guards managed to delay the arrest, and his current whereabouts are unknown. It can be safely assumed, however, that he has left the country and has found shelter in the court of some other tyrannical regime. The Prince has eluded our grasp."
+
+Option A: "Damn that blue-blooded swine!"
+  - add_political_power = -15
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.18 [triggered by prywhen.17]
+--------------------------------------------------------------------------------
+Title: "The Prince Was Killed!"
+Description: "Our police finally managed to track down the prince in hideout near Twelt. Our special forces stormed the cave, and in the ensuring firefight, the Prince and all his loyalists were killed."
+
+Option A: "So the bastard's dead? A shame we didn't capture him alive."
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.19 [triggered by prywhen.18]
+--------------------------------------------------------------------------------
+Title: "The Prince Was Captured!"
+Description: "After citizens reported seeing a griffon matching the Prince's description in the port of Sydia, our police managed to stop him from boarding a ship bound for Equestria in the last minute. The Prince was arrested and imprisoned immediately. What shall we do with him?"
+
+Option A: "Hang him publicly in [GRW.Capital.GetName]!"
+  - add_political_power = 20
+  - add_stability = 0.05
+
+Option B: "Just execute him. No need for a show."
+  - add_political_power = 10
+
+Option C: "Let him rot in jail."

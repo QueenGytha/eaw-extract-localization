@@ -1,0 +1,56 @@
+================================================================================
+DECISION: JES_federalization_decision
+================================================================================
+Name: "Propose Federal Union With [FROM.GetNameDefCap]"
+Description: "For too many years has the Aquileian nation been splintered. It is time for it to be brought together and united once more, now under the banner of socialism!
+
+§YNote: Having§! §GHigh Opinion§! §Yincreases likelihood of acceptance.§!"
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - tarrin.22
+  - tarrin.23
+  - tarrin.24
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.22
+--------------------------------------------------------------------------------
+Title: "Tarrin Proposes Federal Union"
+Description: "The so-called Sisterly Leader of Tarrin, Corina Trasviraire, has personally visited our country today and met with our head of state [ROOT.GetLeader]. During the meeting, she told of her dreams of a socialist Pan-Aquileian federal union, where the rights of all member states were fully guaranteed. This, she said, would permanently end the division of Aquileia which occurred after the revolution of 980. She suggested that our country join this federation with Tarrin, so the two nations be stronger together.\n\nOur leader was hesistant to accept this proposal immediately. She did not clarify the exact structure of this federation or who would lead it, leading to a fear that it'd be a federation dominated by Tarrin. Some advisors say that Corina is claiming her government to be the only legitimate Aquileian one, which contests the claims of others. However, she was right in saying that a united Aquileia is stronger than a divided one. In these uncertain times, security is what we need the most.\n\nAfter some pondering, [Root.GetLeader] finally decided how to respond to Corina Trasviraire."
+
+Option A: "Let us unite with our brothers and sisters!"
+  - triggers: tarrin.23
+
+Option B: "This is a ridiculous proposal."
+  - triggers: tarrin.24
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.23 [triggered by tarrin.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Proposal!"
+Description: "The Sisterly Leader, Corina Trasviraire, went on a personal visit to [FROM.GetNameDef] and met with its leader, [FROM.GetLeader]. She told them about her plans for a Pan-Aquileian federation and suggested that their nation join it.\n\nThankfully, [From.GetLeader] has accepted this proposal and officially signed a treaty with Corina, laying the groundwork needed for their nation to join the Federation. Soon enough, a ceremony will be held to officially make [FROM.GetNameDef] a federal state alongside Tarrin."
+
+Option A: "One step closer to unity!"
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.24 [triggered by tarrin.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Proposal"
+Description: "The Sisterly Leader, Corina Trasviraire, went on a personal visit to [FROM.GetNameDef] and met with its leader, [FROM.GetLeader]. She told them about her plans for a Pan-Aquileian federation and suggested that their nation join it.\n\nUnfortunately, [From.GetLeader] was not fond of the proposal, calling it "ridiculous". Corina was offended by this and ended the meeting, deciding to return home with empty claws."
+
+Option A: "They've made a grievous mistake."
+  - add_political_power = -25
+

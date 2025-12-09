@@ -1,0 +1,46 @@
+================================================================================
+EVENT CHAIN: barrad_firanka.1
+
+TRIGGERED BY:
+  [DECISION] BAR_viira_cat "Viira Lehtola"
+           from: BAR_decisions.txt
+  [DECISION] BAR_search_in_silver_library "Search Silver Star's Library"
+           from: BAR_decisions.txt
+
+Events in chain: barrad_firanka.1, barrad_firanka.11
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_firanka.1
+--------------------------------------------------------------------------------
+Title: "Forced Entry"
+Description: "In the library of Silver Star's tower, Viira sat flipping through book after book, searching for an answer. Somewhere within the most complete collection of magical knowledge on Griffonia, there had to be one. She searched and searched until at last she found it: the final piece of the puzzle. Viira smiled. "Now all I have to do is-"
+
+"WHAT are you DOING in here?" Silver Star exploded, standing at the library entrance.
+
+"Silver Star, thank goodness I found you!" Viira ran frantically over to him. "They've come back for you, they want to kill you!" She grabbed his shoulders and shook vigourously.
+
+"Oh no." Silver Star's eyes went impossibly wide. "No, no, no," he repeated, shaking on his own now.
+
+"Don't worry. You find someplace to hide, and I'll take care of them!" Viira packed up her things, including the tome containing the missing piece.
+
+"Hide, yes. Good idea!" Silver Star rushed to open a secret alcove behind one of the bookcases. "And Viira... thank you.""
+
+Option A: "Make sure to keep the lights off!"
+  - set_country_flag = bar_elemele6
+  - clr_country_flag = bar_elemele5
+
+Option B: "On second thought..."
+  - set_country_flag = bar_elemele6
+  - clr_country_flag = bar_elemele5
+  - triggers: barrad_firanka.11
+
+--------------------------------------------------------------------------------
+EVENT: barrad_firanka.11 [triggered by barrad_firanka.1]
+--------------------------------------------------------------------------------
+Title: "Shattered Star"
+Description: ""Wait!" Viira shouted, just as Silver Star was about to disappear into his secret chamber. "There's one more thing I have to tell you, something important." She approached him slowly, subtly wiggling her eyebrows.
+
+She reached out and grabbed his robe. "'It's something I should have done a long time ago," said Viira, coming face to face with him. Time seemed to slow, and sweat dripped down Silver Star's muzzle. "Goodbye." His eyes went wide, but before he had time to process what had happened, he was already dead. Viira removed the dagger from his back and shoved Silver Star's lifeless body to the ground. "One less to worry about," she muttered."
+
+Option A: "Good riddance."

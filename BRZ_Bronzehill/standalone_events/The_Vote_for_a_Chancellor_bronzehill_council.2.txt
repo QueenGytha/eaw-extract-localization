@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: bronzehill_council.2
+
+TRIGGERED BY:
+  [DECISION] BRZ_bronzehill_council_cat "Powerstruggle in the Bronzehill Council"
+           from: BRZ_decisions.txt
+  [DECISION] BRZ_bronzehill_council_cat "Powerstruggle in the Bronzehill Council"
+           from: BRZ_decisions.txt
+  [DECISION] BRZ_council_timeout_mission "Ongoing Powerstruggle"
+           from: BRZ_decisions.txt
+  [DECISION] BRZ_council_timeout_mission "Ongoing Powerstruggle"
+           from: BRZ_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: BRZ_decisions.txt
+
+Events in chain: bronzehill_council.2, bronzehill_news.1
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_council.2
+--------------------------------------------------------------------------------
+Title: "The Vote for a Chancellor"
+Description: "Over time, the pressure on the Bronzehill Council grew and grew. As nothing seemed to move forward, Count Ignatius had already tinkered on the idea of disbanding the council and throwing his support behind the regent in Griffenheim. However, now the Council gathered together and finally ended the deadlock. The chair of the council, Crown Prince Barnaby, announced a vote on who should be recommended to Count Ignatius to serve as "Chancellor" of the nation, a new position that would serve as head of government. This chancellor would then likely get to implement their vision for Bronzehill – if the loosing factions would let it happen. After the votes were counted, the winner was announced:"
+
+Option A: "Winston Copperhill"
+  - add_ideas = BRZ_unruly_nobility
+  - add_ideas = BRZ_disloyal_army
+  - Grants Idea: "Disloyal Army"
+  - Grants Idea: "Unruly Nobility"
+
+Option B: "Rufus Loudbark"
+  - add_ideas = BRZ_unruly_nobility
+  - Grants Idea: "Socialist Agitation"
+  - Grants Idea: "Unruly Nobility"
+
+Option C: "Rosey Softfur"
+  - add_ideas = BRZ_hostile_ignatius
+  - add_ideas = BRZ_unruly_nobility
+  - add_ideas = BRZ_disloyal_army
+  - remove_ideas = BRZ_the_socialist_laws
+  - Grants Idea: "Disloyal Army"
+  - Grants Idea: "Hostile Ignatius"
+  - Grants Idea: "Unruly Nobility"
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_news.1 [triggered by bronzehill_council.2]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Breaks with Griffenheim"
+Description: "[This.GetNewspaperHeader]In a shocking move, Bronzehill has refused to back either claimants to the regency of the Griffonian Empire. [BRZ.GetLeader] has announced this morning that while they remain loyal to the Emperor, they cannot sit by and watch him be fought over like a prize by greedy griffons who seek to only advance their own objectives and wealth. [BRZ.GetLeader] went so far as to suggest that Bronzehill should take the regency, claiming that the only beings who could truly rule the Empire justly in the name of the Emperor are those whose loyalty to the Emperor is unquestionable.
+
+Griffenheim and Strawberry have denounced the move as a great betrayal to the Empire."
+
+Option A: "We will save the Emperor!"
+
+Option B: "Their loyalty will be tested."
+
+Option C: "How do they think they are?"

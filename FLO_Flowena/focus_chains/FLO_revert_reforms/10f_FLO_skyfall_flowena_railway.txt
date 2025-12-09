@@ -1,0 +1,150 @@
+================================================================================
+FOCUS: FLO_skyfall_flowena_railway
+================================================================================
+Name: "Flowena-Skyfall Railway"
+Description: "Bruno has proposed an intriguing idea to the Seigneurie. He says that to foster closer ties with Skyfall, we should build a railway between our nations. This would, of course, require the consent of the countries between us but if successful, the new railroad would become a vital and profitable trade route."
+
+Prerequisites: FLO_side_skyfall
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.54
+  - triggers: flowena.55
+  - triggers: flowena.53
+  - triggers: flowena.51
+
+--------------------------------------------------------------------------------
+EVENT: flowena.54
+--------------------------------------------------------------------------------
+Title: "The Skyfall-Flowena Railway"
+Description: "Flowenan patricians have recently informed us of their ambitious project to build a railroad between us and their tiny city-state. Because of their location on the Erne, an important river route between Aquileia and Empire, we now have another way to access markets inland. Their project is nearing completion, so all we have to do is connect it to our own railroad network. Great profits await us!"
+
+Option A: "Let's get down to business!"
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.55
+--------------------------------------------------------------------------------
+Title: "Railway Project Successful"
+Description: "Our griffons have returned to their home city after their journeys to the lands between us and Skyfall. They have received permission from locals to build railroads on their lands and have put our workers to work, and now we have been connected to Skyfall. The first train has already left on its journey, carrying many tonnes of coal from Westkeep. This has tied us much closer to our western partners."
+
+Option A: "Let's get down to business!"
+  - add_political_power = 50
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.53
+--------------------------------------------------------------------------------
+Title: "The Railway Project"
+Description: "Envoys from Flowena have come and told us they wish to finish their ambitious railway project, which would connect their small city with the Skyfall Trade Federation. The railway built so far barely has any traffic as no one wishes to use it, but if finished it would have very high traffic and be potentially profitable, not only for them but for us as well."
+
+Option A: "Let's finish it, then."
+  - add_political_power = 50
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+  - triggers: flowena.54
+  - triggers: flowena.55
+
+Option B: "We're not interested."
+  - triggers: flowena.52
+
+--------------------------------------------------------------------------------
+EVENT: flowena.54 [triggered by flowena.53]
+--------------------------------------------------------------------------------
+Title: "The Skyfall-Flowena Railway"
+Description: "Flowenan patricians have recently informed us of their ambitious project to build a railroad between us and their tiny city-state. Because of their location on the Erne, an important river route between Aquileia and Empire, we now have another way to access markets inland. Their project is nearing completion, so all we have to do is connect it to our own railroad network. Great profits await us!"
+
+Option A: "Let's get down to business!"
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.55 [triggered by flowena.54]
+--------------------------------------------------------------------------------
+Title: "Railway Project Successful"
+Description: "Our griffons have returned to their home city after their journeys to the lands between us and Skyfall. They have received permission from locals to build railroads on their lands and have put our workers to work, and now we have been connected to Skyfall. The first train has already left on its journey, carrying many tonnes of coal from Westkeep. This has tied us much closer to our western partners."
+
+Option A: "Let's get down to business!"
+  - add_political_power = 50
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.52 [triggered by flowena.55]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our envoys have returned unhappy. [From.GetNameDefCap] had no desire to give us permission to build a railroad through their land. Any alternative routes going around their country would be far too unprofitable, so sadly our ambitious project had to be abandoned."
+
+Option A: "It seems they lack business sense..."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.51
+--------------------------------------------------------------------------------
+Title: "A Proposal From Flowena"
+Description: "Envoys have arrived from the small city-state of Flowena. They told us of their grand plans for a railroad connecting them with the Skyfall Trade Federation. This would create a busy trade route that goes through our lands. They predicted high profits and said we could gain a substantial amount of income from tolls. All we needed to do was give them permission to invest in building the railway through our lands."
+
+Option A: "A wonderful idea!"
+  - add_political_power = 50
+  - triggers: flowena.54
+  - triggers: flowena.55
+  - triggers: flowena.53
+
+Option B: "We're not interested."
+  - triggers: flowena.52
+
+--------------------------------------------------------------------------------
+EVENT: flowena.54 [triggered by flowena.51]
+--------------------------------------------------------------------------------
+Title: "The Skyfall-Flowena Railway"
+Description: "Flowenan patricians have recently informed us of their ambitious project to build a railroad between us and their tiny city-state. Because of their location on the Erne, an important river route between Aquileia and Empire, we now have another way to access markets inland. Their project is nearing completion, so all we have to do is connect it to our own railroad network. Great profits await us!"
+
+Option A: "Let's get down to business!"
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.55 [triggered by flowena.54]
+--------------------------------------------------------------------------------
+Title: "Railway Project Successful"
+Description: "Our griffons have returned to their home city after their journeys to the lands between us and Skyfall. They have received permission from locals to build railroads on their lands and have put our workers to work, and now we have been connected to Skyfall. The first train has already left on its journey, carrying many tonnes of coal from Westkeep. This has tied us much closer to our western partners."
+
+Option A: "Let's get down to business!"
+  - add_political_power = 50
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+
+--------------------------------------------------------------------------------
+EVENT: flowena.53 [triggered by flowena.55]
+--------------------------------------------------------------------------------
+Title: "The Railway Project"
+Description: "Envoys from Flowena have come and told us they wish to finish their ambitious railway project, which would connect their small city with the Skyfall Trade Federation. The railway built so far barely has any traffic as no one wishes to use it, but if finished it would have very high traffic and be potentially profitable, not only for them but for us as well."
+
+Option A: "Let's finish it, then."
+  - add_political_power = 50
+  - add_ideas = FLO_skyfall_flowena_railway_idea
+  - Grants Idea: "Flowena-Skyfall Railway"
+    Description: "A new railroad has successfully been constructed between Flowena and Skyfall. It is a busy trade route and extends Skyfall's influence further inland."
+  - triggers: flowena.54
+  - triggers: flowena.55
+
+Option B: "We're not interested."
+  - triggers: flowena.52
+
+--------------------------------------------------------------------------------
+EVENT: flowena.52 [triggered by flowena.53]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Our envoys have returned unhappy. [From.GetNameDefCap] had no desire to give us permission to build a railroad through their land. Any alternative routes going around their country would be far too unprofitable, so sadly our ambitious project had to be abandoned."
+
+Option A: "It seems they lack business sense..."
+  - add_political_power = -50

@@ -1,0 +1,341 @@
+================================================================================
+EVENT CHAIN: diamond_mountain_balrog.0
+
+TRIGGERED BY:
+  [EVENT] diamond_mountain_balrog.0
+
+Events in chain: diamond_mountain_balrog.0, diamond_mountain_balrog.1, diamond_mountain_balrog.2, diamond_mountain_balrog.3, diamond_mountain_balrog.5, diamond_mountain_balrog.6, diamond_mountain_balrog.10, diamond_mountain_balrog.13, diamond_mountain_balrog.14, diamond_mountain_balrog.15, diamond_mountain_balrog.17, diamond_mountain_balrog.18, diamond_mountain_balrog.16, diamond_mountain_balrog.19, diamond_mountain_balrog.21, diamond_mountain_balrog.22, diamond_mountain_balrog.20, diamond_mountain_balrog.12, diamond_mountain_balrog.11, diamond_mountain_balrog.4
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.0
+--------------------------------------------------------------------------------
+Title: "Whispers of the Shadows"
+Description: "The new mines deep under Kaza-ar-Bark are turning an excellent profit. Veins of the most precious ores and stores of diamonds have been found since we decided to access the deepest parts of the underground. However, the overseers report that lately the productivity of the slave miners has been going down. They talk of a huge shadow stalking them and of terrible, undoglike roars echoing through the caverns. The slaves whisper about the old childhood legends of a terrible monster. Of course, the overseers found no evidence for anything like that existing. These tales are just excuses for the slaves to be lazy and a few whiplashes will certainly make these shadows disappear."
+
+Option A: "Keep working!"
+  - add_stability = -0.01
+  - triggers: diamond_mountain_balrog.1
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.1 [triggered by diamond_mountain_balrog.0]
+--------------------------------------------------------------------------------
+Title: "The Disappearance"
+Description: "The strange reports have continued to come in from our new mines. The sightings of shadows increased and some slaves even claimed to see floating, blood red eyes watch them from the shadows. Of course, we dismissed those claims as superstition, excuses and cowardice. It seems that we may have been wrong, as tonight the slaves nor their overseers reported to their quarters at the end of the work day. A search party was sent out to determine why the slaves didn't return.
+
+The dogs were heavily armed, presuming the slaves had revolted and had overpowered their masters. However, when the party arrived at the scene of the disappearance, they could not find any bodies nor signs of a struggle. They searched much of the known parts of the mines, but to no avail. Just before the search party was ready to give up, the captain of the party heard faint muttering from a crevice in the cave wall. Inside he found one of the missing slaves, who was quickly pulled out from his hiding spot. The poor dog seemed completely in shock, sitting down with his tail between his legs and shivering uncontrollably. The slave didn't look anydog in the eyes and only murmured strange things about a monster that had taken away all his friends. If these maddog's ravings were true, this monster might be a terrible danger and more search parties should be sent out. However, it might just be an elaborate trick by the slaves, in which case it would be smarter to just let it be and bring in fresh bodies for the mines."
+
+Option A: "Who cares? Get more slaves."
+  - add_manpower = -666
+  - triggers: diamond_mountain_balrog.2
+
+Option B: "Find those dogs!"
+  - add_political_power = -50
+  - add_manpower = -666
+  - triggers: diamond_mountain_balrog.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.2 [triggered by diamond_mountain_balrog.1]
+--------------------------------------------------------------------------------
+Title: "More Resources Found!"
+Description: "The new slaves went to work, diligently opening up new pathways and caverns. With the sturdiest tools and driven by tenacious slavemasters, the labourers started to uncover ever more riches. A vein of quality iron ore was uncovered first. The concentration of ore was so huge it could supply the warforges for years to come. Caves lit by the magical lights of crystals were also found. These rare stones were in high demand, especially by the magic using ponies of the Riverlands. Even chromium deposits were discovered in the deepest underground. The stream of wealth flowing from the new mines grows larger with every passing day..."
+
+Option A: "You can never have too many resources."
+  - triggers: diamond_mountain_balrog.3
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.3 [triggered by diamond_mountain_balrog.2]
+--------------------------------------------------------------------------------
+Title: "The Terror in the Deep"
+Description: "Karak Kamloduhr had been a small city in dog terms, but recent developments had increased its fortunes. Laying at the entry point to the new mines, the Karak attracted many hopeful fortune seekers. Additionally, the city had to house an entire contingent of slaves for the harsh work of extracting the new riches. The ancient defences of the city had been demolished recently, the building material and space used for new residences. The bustling city had calmed down for the night, with only a few lights on for the city watch.
+
+The resting dogs of the Karak would soon be stirred from their sleeps as the Great Nameless Terror fell upon the city. The Beast materialised from the shadows at the outskirts of the city, wielding his flaming sword and many-tongued whip. The shabby cabins which housed the slaves were set aflame by a single swing of the monster's blade as the Demon started his attack. Fear petrified most who gazed the monster in its glowing red eyes and those who were brave of heart found their weapons didn't harm the 20-foot monstrosity in the slightest. The shadow's enflamed sword cleaved through the inhabitants of the Karak with terrible purpose, the flames and chaos causing mass panic. Its whip scorched anydog who tried to flee from the Demon. For hours, the Terror stalked the streets of the city, killing any dog it could find and laying waste to the once prospering city. When, at daybreak, the Demon finally retreated into the shadows, Karak Kamloduhr was a smouldering ruin and a tomb for thousands of souls. The warning was clear. The dogs had stepped into the realm of a power far beyond their understanding."
+
+Option A: "We have awakened a nightmare..."
+  - add_stability = -0.1
+  - add_manpower = -68750
+  - triggers: diamond_mountain_balrog.5
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.5 [triggered by diamond_mountain_balrog.3]
+--------------------------------------------------------------------------------
+Title: "The Next Step"
+Description: "In the ornate palace of Diamond Mountain, King Rover Diamondshield consulted with his advisors. The dogs were divided on what to do next. The Engineers of Clan Azar-Dun proposed sealing the caves most susceptible to attack and moving the population outside the reach of the monster. If it was stirred by the mines, then it would go back to sleep if left alone.
+
+The clans of the warhounds did not agree. They argued that the army could easily take care of what was in fact, just one enemy. Finally, the King's daughter, Princess Molly, had another idea. The ponies of Pònaidhean were legendary demonslayers. They had fought great evil like the Fiery Terror that stalked the deep before. She was adamant that if the King asked their help, the ponies would come."
+
+Option A: "Seal the area. We don't go there anymore."
+  - add_political_power = -200
+  - add_stability = -0.2
+  - triggers: diamond_mountain_balrog.6
+
+Option B: "Let slip the dogs of war!"
+  - set_country_flag = DMT_fight_the_demon
+
+Option C: "Ask Pònaidhean for help."
+  - triggers: diamond_mountain_balrog.10
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.6 [triggered by diamond_mountain_balrog.5]
+--------------------------------------------------------------------------------
+Title: "Let the Demon Sleep"
+Description: "Carts and bags laden with everything a dog could imagine filled the halls leading out of the newly uncovered mines, carried by a stream of refugees. Pups joyously ran through the crowd, playing games in the slowly moving crowd of people. The rest of the refugees were almost silent as they travelled away from danger. Guards watched the procession, with warlocks already diligently preparing runes of sealing on the impenetrable stone doors which would hold back the monster. It left a lasting scar in the soul of dog society, when a part of the underground had to be given up, and the victory of the Beast over Diamond Mountain would certainly be forever remembered in the many pillared halls of dog-kind."
+
+Option A: "Our greed was too much."
+  - add_manpower = -300000
+  - add_manpower = 100000
+  - add_manpower = 100000
+  - add_manpower = 100000
+  - add_manpower = -10000
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.10 [triggered by diamond_mountain_balrog.5]
+--------------------------------------------------------------------------------
+Title: "A Demon Beneath Diamond Mountain"
+Description: "Strange visitors arrived at the secluded Ard Fitheach Monastery, nestled in the secluded highlands which made up the interior of Pònaidhean. A group of Diamond Dogs, delivering a letter with their King's Seal, had travelled all the way from Diamond Mountain. They were tasked to deliver the letter to Grand Master Raven nic Call. In it, King Rover Diamondshield explains that their mining operations beneath the mountain had awakened a Great Demon. A shadowy monster, as tall as 5 dogs, with red eyes, a flaming sword and unending rage. He has heard about our expertise in fighting extra-planar evil and requests our help for the common good of all living beings.
+
+A monster as described in the letter would certainly be a massive danger to the dogs, who were ill-equipped to fight such an evil. The journey and time it would take to slay the Fiend would leave Pònaidhean vulnerable in the meantime. On the other paw, such a Demon could not be allowed to stay unopposed."
+
+Option A: "Gather my entourage, we leave at once!"
+  - add_political_power = 25
+  - triggers: diamond_mountain_balrog.13
+  - triggers: diamond_mountain_balrog.12
+
+Option B: "We cannot abandon our duties in Pònaidhean."
+  - add_political_power = -25
+  - triggers: diamond_mountain_balrog.11
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.13 [triggered by diamond_mountain_balrog.10]
+--------------------------------------------------------------------------------
+Title: "The Underground Kingdom"
+Description: "The journey across the Riverlands was astonishing, the wonders of the modern age being almost indistinguishable from magic. Their small group moved mostly unnoticed through the Riverlands, travelling quickly, by rail if possible. But of all the wonders Raven nic Call had encountered on the way, nothing could compare to the underground Kingdom of the Dogs. Although the Grand Master kept her face in check, her friends could not help but openly marvel at the grandiose halls hewn out of stone, the impressive defensive works and the elaborate ornaments decorating the underground wonderland. The amount of labour and dedication it must have took to carve out entire cities in the underground, caused even Raven to be impressed.
+
+Through the capital city, located in an immense cave which was home to countless dogs, the group of monks made their way up to the King's palace. The building blew the rest of the city out of the water. Silver, gold, gems and precious stones wherever one looked, with lifelike statues of Kings of days past adorning the entry hall. Raven entered the Throne room on her own, leaving the rest of the group behind. There, she found the King to be like she expected. Large, imposing and comfortable in a position of power. Intriguingly, a smaller dog was sitting next to him, her eyes curiously inspecting the pony, but her smile gentle and well meaning.
+
+The conversation with the King was to the point. He would provide all the information he could and give the monks access to everything they would need. Raven was pleased by this, the King was more cooperative than most Triaths. The Monks would split, gather records and testimonies, while consulting the manuscripts they brought with them. Time was of the essence, as the Demon could strike at any moment."
+
+Option A: "Let us protect this Kingdom from evil."
+  - triggers: diamond_mountain_balrog.14
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.14 [triggered by diamond_mountain_balrog.13]
+--------------------------------------------------------------------------------
+Title: "The Investigation"
+Description: "The week spent underground made Raven nic Call appreciate the surface world even more. She longed for the sun, fresh air and the feeling of a soft breeze caressing her mane. The Grandmaster vowed she would wrap this up quickly, so that she and the rest could go home. The last week the monks' days were spent on interrogation, reading and travelling. The nights were increasingly a struggle. Raven found out that she wasn't the only pony having disturbing dreams about home, red eyes appearing in shadows. Did the Demon do this, or were these just her own fears manifesting themselves as dreams? Raven did not know, but whatever the case, it would not distract her from the task at hoof.
+
+Their findings were clear about the origin of this creature. It was an abomination from the era of myths and legends, a time before written records, of which only ancient tales exist. Somehow, this creature survived all the way up to the present, presumably by locking itself into the deepest part of the Earth. The Diamond Dogs' mining operations must have dug too close to the monster's resting place, stirring it from its sleep. Raven and the other monks concluded that they had two ways to go forward. Seal the mines and give the Demon the sleep it seemed desperate for, and warn the future generations of the danger of breaking the seal. This would be the risk-free alternative, but wasn't it exactly what the monster wanted? Who knew what would happen when it wakes up again in a hundred, a thousand, who knows how many years! Alternatively, Raven could face the Demon on her own. As a Grandmaster of Anam-Teine, she was confident in her abilities. If she went alone, nopony else would risk getting hurt. And if she were to find her match, the other monks would be perfectly able to set up a seal on their own."
+
+Option A: "I will purge this horror myself."
+  - triggers: diamond_mountain_balrog.15
+
+Option B: "We must seal it away."
+  - triggers: diamond_mountain_balrog.19
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.15 [triggered by diamond_mountain_balrog.14]
+--------------------------------------------------------------------------------
+Title: "The Ancient Terror"
+Description: "Raven nic Call trotted determinedly through the dark caverns underneath Diamond Mountain. She could sense the Demon more clearly than before. Was it goading her into a trap? The Grandmaster took a deep breath and steeled herself, a confident smile taking hold of her. Those thoughts did not matter, a great power would be laid to rest today, she could feel it.
+
+After a long walk, Raven finally arrived at the heart of the demon's lair. She stepped in over a stone bridge which crossed a chasm. In the middle of its hideout, sitting on a chair made out of stone, sat the objective of Raven's search. As the survivor she spoke to stated, it appeared almost like a shadow, with its red eyes seeming to be the only part of its body truly in this realm. Without even the slightest hesitation in her step, Raven approached the Demon, who in turn sat still.
+
+"So, they sent one measly soul to fight me. Welcome to my home, pony." The demon's voice echoed through the room, as if a dozen whispering tongues repeated his words.
+
+"Indeed, I have come to end your existence." The Grandmaster's voice was unshaken as she stared right into the demon's red eyes. It was projecting horrible images into Raven's mind, perhaps the cause why many froze in fear while facing it. The mare dismissed the lies those images told her, keeping her gaze defiantly on the Ancient Terror.
+
+"Your nightmares will not shake a warrior of Anam Teine, Fiend," Raven said mockingly. "You will have to do better than that."
+
+"Very well!" With one movement, the Demon stood up, summoned its sword and swung it at Raven. However, the mare had already moved out of the way and with a swit incantation, summoned her soul weapon, the Anamarm. Then she flew towards the Demon with magical speed. Alas, its reflexes were uncanny, giving it just enough time to block the attack. Before it could retaliate, however, Raven had already turned on her axis, retreating away from her opponent's striking range..."
+
+Option A: "Face your doom, Fiend!"
+  - triggers: diamond_mountain_balrog.17
+  - triggers: diamond_mountain_balrog.16
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.17 [triggered by diamond_mountain_balrog.15]
+--------------------------------------------------------------------------------
+Title: "The Flame of the Heart"
+Description: "From the Demon's free hand, a beam of deadly shadow shot towards Raven nic Call. Undaunted, the pegasus used a word of power to summon a shield of fire in front of her. The magical flames flickered when they clashed with the shadow, but the shield held. Raven smirked and went in for another strike. She was fast as a hawk, slashing through the shadows with her sword while evading the Demon's own strikes with elegance, always a hair away from death. Her strikes seemed to hurt the shadowy monster, but not cripple it and soon she was forced away from its body by a dark forcefield.
+
+As Raven recuperated for another strike, the Demon raised its voice; "You cannot hope to win, mortal."
+
+Raven replied coldly, unimpressed; "If your martial skills are as developed as your taunts, I have nothing to fear." Raven launched a barrage of flames at her opponent, who parried the attack with his already flaming sword.
+
+After exchanging blows with her opponent a few more times, Raven began to worry about the Demon's mocking remark. If she was unable to harm the Beast, then perhaps there was truth in its words, since she'd get tired first. Therefore, it was up to her to break her enemy's guard! She flew in again, firing bolts of flame at the Demon's eyes to occupy its sword. Then she dived down, almost hitting the floor before swirling up between the Fiend's legs, striking it in the back. As expected, this hit was as fruitless as the other ones. But it did cause her opponent to turn around to face her. And before the creature could rethink the situation, Raven slammed her Anamarm into its exposed eye.
+
+With a terrible roar, the demon fell onto its knees, The Fiend's eyes dimmed and soon the shadows making up its body dissipated into nothingness. Raven landed on the ground and sent her Soul Sword back towards the otherworld, her heart still pounding in her chest as she trotted back out of the cave. She had defeated the Demon and won the day. For her efforts, she received a dagger from the Dog King, which Raven would keep as a reminder of what had been the hardest fight of her life."
+
+Option A: "It has been done."
+  - add_political_power = 50
+  - triggers: diamond_mountain_balrog.18
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.18 [triggered by diamond_mountain_balrog.17]
+--------------------------------------------------------------------------------
+Title: "The Monster Slayer"
+Description: "King Rover Diamondshield stared at the pony in front of him. "Grandmaster Raven nic Call," he muttered. "You slew the Demon?" For once Rover felt outright admiration for another being.
+
+"That is correct, Your Majesty. It won't harm anydog now. But I would recommend regular patrols to guard the cave, as well as placing several protective runes, in case the Fiend's energy still lingers in the area."
+
+A scribe had noted down the pony's succinct report of the fighting and Rover read through it once more. "This story will be inscribed on a monumental column. Diamond Mountain will not forget your heroism, Raven of Pònaidhean." Rover smiled genuinely. This pony had saved lives and a lot of resources. He nodded at Princess Molly, who revealed something from behind her back.
+
+"Even though you fight with the power of your soul, we insist that you take this as a token of our gratitude." Molly gave an ornamental dagger to Raven. The hilt was decorated with rubies and the blade made out of the finest steel. Raven bowed her head lightly to accept the gift and requested her leave. She explained that she desired to return home swiftly to her monastery as there was always the threat of a monster showing up back home. The King granted her request and sooner than anydog had hoped, the Monster Slayer departed, her name passing into legend... "
+
+Option A: "This tale will be carved into stone!"
+  - add_stability = 0.12
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.16 [triggered by diamond_mountain_balrog.15]
+--------------------------------------------------------------------------------
+Title: "Facing the Demon"
+Description: "Word has reached us that the Pony Grandmaster has ventured into the depths of the mountain by herself, allegedly in search of the Demon. She seemed confident that she could defeat the beast by herself and refused all help, even that of her own associates. Those monks ensure us that 'Cridhe Teine', as they refer to her, is wise and powerful. Nevertheless, we are left to wonder what the true power of this strange monk could be. Could she really harness enough power to go toe to toe with such a Monster? Or did her time underground turn her mad?"
+
+Option A: "Madness, for sure!"
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.19 [triggered by diamond_mountain_balrog.14]
+--------------------------------------------------------------------------------
+Title: "Sealing the Mines"
+Description: "Raven and the other monks diligently worked on setting up the magical seals on the large stone doors which would close the Demon off from the rest of the world. The process caused the Grandmaster's heart to grow cold with sadness. Dogs of all walks of life, both colourful and strong, moved past the ponies, fleeing their home. The refugees looked resigned, already knowing that they would never return again. Their lands would become a distant legend, slowly slipping out of the collective memory of their people. Alas, this was the only way to save these people and the pegasus took comfort in the idea that, at least, those beings would still have their lives and families..."
+
+Option A: "Was this the best we could do?"
+  - add_political_power = -15
+  - triggers: diamond_mountain_balrog.21
+  - triggers: diamond_mountain_balrog.20
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.21 [triggered by diamond_mountain_balrog.19]
+--------------------------------------------------------------------------------
+Title: "The Demon is Sealed Away"
+Description: "The doors were closed and the seals activated. With a soft cyan glow, the magic took effect and not even light escaped from the creaks in the door now. Raven felt relief and even managed a smile. The gates were closed and the Demon was locked inside. Not even a shadow could escape.
+
+After testing the strength of the seals with an array of combat spells, the Grand Master met with King Rover. Even though Raven sensed that he was not entirely pleased, he still rewarded her with a shield bearing the coat of arms of both her monastery and clan. When she returned home, she put the richly decorated artefact above her bed, to remind herself of her time in the wondrous underground kingdom of the dogs."
+
+Option A: "We get to return home, those dogs don't."
+  - triggers: diamond_mountain_balrog.22
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.22 [triggered by diamond_mountain_balrog.21]
+--------------------------------------------------------------------------------
+Title: "The Raven's Departure"
+Description: "King Rover Diamondshield sighed at the pony in front of him. "Grandmaster Raven nic Call," he said, still disappointed that his mines were gone. "These seals will hold?" Rover was unsure what to think of the pegasus's actions, but she seemed sincere.
+
+"Indeed, Your Majesty. The seals are completely impenetrable by any means known to us. However, it won't hurt to be vigilant, Your Grace."
+
+A scribe had noted down the pegasus's succinct report of the seals and Rover read through it once more. "Your actions will be recorded in the Hall of Tales. Diamond Mountain will not forget your stalwartness, Raven of Pònaidhean." Rover smiled weakly. This pony had saved many lives, but the loss of a part of the Kingdom pierced his heart. He nodded at Princess Molly, who gestured to a slave to bring a shield to Raven.
+
+"Even though you protect yourself with powerful flames, we would like you to have this as a gift." The shield, made from steel and lined with silver, showed the heraldry of the Ard Fitheach monastery, along with that of her own clan's weapon. Raven bowed her head lightly to accept the gift and requested her leave. She explained that she desired to return home swiftly to her monastery as there was always the threat of a monster showing up back home. The King granted her request and with a heavy heart, the Grand Master departed, her name to become part of the history of Diamond Mountain... "
+
+Option A: "So it ends."
+  - add_manpower = -300000
+  - add_manpower = 100000
+  - add_manpower = 100000
+  - add_manpower = 100000
+  - add_manpower = -10000
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.20 [triggered by diamond_mountain_balrog.19]
+--------------------------------------------------------------------------------
+Title: "Our Home"
+Description: "It seemed that the threat of the Demon was more serious than we had hoped. The ponies announced that they would seal the Demon in its resting place and that everydog who lived near the mines would have to relocate. Despite furious protests from some officers who came from the area, who pleaded with King Rover that he should dismiss the cowardly ponies and send in an army, the King elected to trust the monks. If even these proud warriors were afraid, a battle could only turn out to be a massacre. Thousands of refugees reached the capital each day and for them a whole tent city was set up outside the walls. This would go down as a defeat for the Diamond Dogs, but perhaps, a worse fate was avoided."
+
+Option A: "We had no choice."
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.12 [triggered by diamond_mountain_balrog.10]
+--------------------------------------------------------------------------------
+Title: "The Grand Master's Arrival"
+Description: "The arrival of a small group of ponies under Diamond Mountain caused quite a stir in the underground, with many dogs going out of their way to catch a glimpse of these foreign warrior-monks. Intriguingly, most of the cloaked ponies appeared unarmed, leaving many to speculate what their true power could be.
+
+When the leader of these monks entered the Throne Room, she introduced herself as Grand Master Raven nic Call. The pegasus mare radiated power and her quiet confidence left an impression that she was more than she seemed. Instead of indulging into the usual ceremony and pleasantries, she cut right to the chase and explained her modus operandi. The monks would split and go all over the Kingdom to investigate any rumours and records about this Demon and cross-reference them with their own sources. After King Rover ensured the mare of the dogs' full cooperation, she nodded, wished the monarch and his daughter a good day and trotted out, leaving the King intrigued on how she'd fight the beast without an army and Princess Molly impressed by her confidence."
+
+Option A: "Let's hope for the best."
+  - add_stability = 0.03
+
+
+========================================
+  PATH 12
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.11 [triggered by diamond_mountain_balrog.10]
+--------------------------------------------------------------------------------
+Title: "Help Denied"
+Description: "It seems that the ponies have decided that we are not worthy of their attention. Grand Master Raven nic Call has responded to our letter with a written apology, explaining that she cannot leave her post. She will hope and pray that the situation will be resolved, however. This leaves us with no choice, we will have to fight the Demon ourselves."
+
+Option A: "Useless ponies. Send the army!"
+  - set_country_flag = DMT_fight_the_demon
+
+
+========================================
+  PATH 13
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: diamond_mountain_balrog.4 [triggered by diamond_mountain_balrog.1]
+--------------------------------------------------------------------------------
+Title: "The Roots of the Earth"
+Description: "Many search parties were sent out to the unknown cave and each group reached further and further down into the earth. Into caverns never before visited by anydog. Into places that were never meant to be seen at all. The rules that govern the mortal world get twisted so far away from reality, where the air was unstirred for untold eons. Yet, the dogs searched on relentlessly.
+
+Were these halls made by something? They looked remarkably well shaped for a natural cave. Why was the monster, if it truly existed, down here and why was it known from old stories? These questions haunted Growl Var Alsas, the leader of one of the search parties. His dogs were lightly equipped, but carried rations and tools to make their survival easier down below. His predecessors had left markings on the cave walls to show which caves were dead ends and which ones were still unexplored. That way each party was able to reach ever deeper into the strange depths they referred to as the 'Roots of the Earth'. Growl led his band down a particularly deep cave when he noticed something. It was getting warmer. It made no sense. He ordered his dogs to hurry towards the warmth.
+
+Growl raised his paw and motioned the others to stop. They had found the source of the heat. In front of them lay a chasm which cut the entrance he came in from off from the rest of an enormous hall. A stone bridge reached to the other side. In the middle of the uncannily square hall, on a throne the size of its massive stature, sat the monster the party had been searching for. It almost seemed like a shadow, existing half in this world and half in another. Even though the 20-foot-tall demon's red eyes looked straight at the dogs, it seemed to not recognise them. Perhaps it could not comprehend that another soul could find this place? Whatever the case, Growl's mission was done. He had found the Beast of Nightmares."
+
+Option A: "Time to get out of here!"
+  - triggers: diamond_mountain_balrog.5

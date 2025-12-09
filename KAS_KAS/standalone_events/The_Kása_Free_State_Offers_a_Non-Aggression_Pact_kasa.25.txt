@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: kasa.25
+
+TRIGGERED BY:
+  [DECISION] ZES_generic_diplomacy "Diplomacy Actions"
+           from: ZES_decisions.txt
+  [DECISION] ZES_diplomacy_gru "Negotiate with Gryphus"
+           from: ZES_decisions.txt
+  [DECISION] FROM FROM
+           from: ZES_decisions.txt
+
+Events in chain: kasa.25, kasa.26, kasa.27
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.25
+--------------------------------------------------------------------------------
+Title: "The Kása Free State Offers a Non-Aggression Pact"
+Description: "The Kása Free State has recently approached us about signing a mutual non-aggression pact. In an increasingly violent world, they say, it would benefit us both to know that at least the border between us is safe and secure."
+
+Option A: "Very well."
+  - triggers: kasa.26
+
+Option B: "No."
+  - triggers: kasa.27
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.26 [triggered by kasa.25]
+--------------------------------------------------------------------------------
+Title: "Gryphus Agrees!"
+Description: "Good news! Our overtures to Gryphus have born fruit, and they have agreed to sign the non-aggression pact between us. Kása is a little bit safer tonight."
+
+Option A: "Good news indeed!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.27 [triggered by kasa.25]
+--------------------------------------------------------------------------------
+Title: "Gryphus Refuses"
+Description: "Sadly, Gryphus has rejected our offer."
+
+Option A: "What a shame..."
+  - add_political_power = 10

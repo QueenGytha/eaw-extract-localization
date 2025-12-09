@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: BAT_cooperate_with_colthage
+================================================================================
+Name: "The Enemy Of My Enemy..."
+Description: "Whoever rules over Colthage matters little to us at this time. Despite their status as heretics with a maddening polytheistic pantheon, they have use to us as potential allies. The Hippogriffs are an imposing force and a danger to our great expansion. Much like how our ancestors fought in the Legions of old, we need somepony alongside us against the enemy."
+
+Prerequisites: BAT_strike_at_tobuck
+Cost: 4 days
+
+Effects:
+  - triggers: bat.67
+
+--------------------------------------------------------------------------------
+EVENT: bat.67
+--------------------------------------------------------------------------------
+Title: "The Chiropterran Offer"
+Description: "Officials from the mysterious land of Chiropterra in the south have arrived today in our capital. Though our two nations had up to now little interactions with each other, especially with tales of Chiropterran slave raids running wild, their ambassadors have come to us with an interesting proposal.
+
+They are very well aware of our hostility toward Hippogriff presence in Zumidia and, as they are preparing themselves for a confrontation with Aris, they propose a temporary alliance to crush the Hippogriff threat and cast them back into the sea. They argue that through our combined armies, we will able to force the Hippogriffs to a quick and advantageous settlement to us. In addition, Chiropterra will grant us Zinder as a "gift", though it's clear they just want to shorten their own frontline.
+
+Debate is already raging within our ranks; on one side, Chiropterran attitudes toward anypony that doesn't follow their peculiar faith is well known, as well their constant slave raids against Zumidia and Warzena, which are Zonician land. On the other hoof, their army is far superior to ours in terms of training and experience, and there's no doubt that their presence will aid us greatly in the coming conflict. Can we really trust them though?"
+
+Option A: "An unlikely but highly useful ally against Hippogriffia!"
+  - add_political_power = -25
+  - triggers: bat.68
+
+Option B: "I don't think they're trustworthy..."
+  - add_political_power = 25
+  - triggers: bat.69
+
+--------------------------------------------------------------------------------
+EVENT: bat.68 [triggered by bat.67]
+--------------------------------------------------------------------------------
+Title: "The Agzhat Pact"
+Description: "Today, representatives from Chiropterra and Colthage met in the recently captured city of Agzhat to officially lay down the terms of our alliance. The discussions were brief and straightforward; they both recognized each other grievances against Aris and agreed on the corresponding territorial gains once victory was achieved, as well as recognizing each other sovereignty over their conquests and agreeing on a rigid policy of non-interference in their respective spheres of influences.
+
+Furthermore, Chiropterran legionnary instructors and new equipment have already started arriving in Colthage so to train their forces according to the much stricter Chiropterran standard. There's no doubt now that Aris oversea territories are truly surrounded."
+
+Option A: "They will be useful allies..."
+
+--------------------------------------------------------------------------------
+EVENT: bat.69 [triggered by bat.68]
+--------------------------------------------------------------------------------
+Title: "A Grave Mistake"
+Description: "Colthage's response has arrived and, unfortunately, it is negative. They have rejected our proposal, either due to lack of trust towards us, or due to some ridiculous assumption that they will manage to break the Hippogriff lines without our assistance. Whatever the reason, the result is the same. Though it won't change our plans in the short term regarding Aris, we have missed the chance on forcing the Hippogriffs to fight on two fronts. On the plus side, however, we won't need to share the spoils of our victory with anypony else."
+
+Option A: "We will need to draft up a new war plan..."
+  - set_country_flag = BAT_CTH_made_a_mistake

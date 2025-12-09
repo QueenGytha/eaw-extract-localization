@@ -1,0 +1,82 @@
+================================================================================
+FOCUS: TBK_warzena_choice
+================================================================================
+Name: "What To Do With Warzena?"
+Description: "For as long as we've been independent and allegedly since Zarantia conquered Tobuck, Warzena has been a stick in the mud. Conflicts over water, over Miharzehir, over alleged smuggling and weapons trafficking. It all needs to stop. And it'll either be with a smile or a bullet. Although Vasile would smile after the bullet too. Multitasking and all that."
+
+Prerequisites: TBK_entry_world_stage
+Cost: 7 days
+
+Effects:
+  - triggers: tobuck_vasile.13
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.13
+--------------------------------------------------------------------------------
+Title: "Plans For Warzena"
+Description: "Decisions, decisions. Most creatures would have considered the choice between declaring war or aligning economic interests to be an easy one, but Vasile was not most creatures. He had to decide on Warzena's future in relation to Tobuck and he was going to make the right call.
+
+There was a lot to gain from kickstarting a war economy, or refreshing whatever they had established in the struggle against Chiropterra. Needless to say that Vasile was interested in whatever money he could earn for both himself and the state, as well as continuing the growth of a new Tobuckian nationalism that was beginning to form. After all, there was nothing better for the popularity of a president and the regime that they headed than winning a war.
+
+On the other claw, an economic union with Warzena would provide the most lasting benefits for the state and its people. The army too, whilst reasonably sized, was not in a particularly strong position and the odds of victory were not entirely in favour of the republic. War would be a significantly worse bet to lose than the proposal of an agreement that Tobuck was flourishing without. Economic cooperation was typically safe and always profitable.
+
+The old bird kicked up his talons and lit a cigar, relaxing as he mulled over his options. Both were viable for the republic, but neither was objectively better than the other. After all, ponies and zebras would die in the event of a war; but economic unions did nothing for the national identity of a people.
+
+Luckily, all dilemmas are eventually solved."
+
+Option A: "Tobuck could do with another war."
+  - declare_war_on
+  - create_wargoal
+
+Option B: "It was better to have friends than enemies."
+  - triggers: tobuck_vasile.140
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.140 [triggered by tobuck_vasile.13]
+--------------------------------------------------------------------------------
+Title: [tobuck_vasile.140.t - not found]
+Description: "Just this morning Vasile cel Tradat approached our administration with a rather curious proposal for a creature of his disposition. Despite himself, he asks us for an alliance both militarily and economically; something that has come as somewhat of a surprise.
+
+Needless to say that an alliance would be immensely beneficial for our people, especially regarding our economic interests and the promise of mutual defence. [TBK.GetNameDef] would be an invaluable asset, despite its less-than-savoury administration and it would thus be somewhat foolish to deny them outright.
+
+However, it is also true that Vasile's regime is almost entirely artificial; a state marred by considerable state corruption and profit motives at various levels. Many have expressed concerns that such practices would slowly seep into our own lands, either incidentally or deliberately on the part of their government.
+
+As an additional consideration, the offer was phrased in a way that made refusing sound particularly dangerous. It would be difficult to call the griffon's admittedly well written overture a demand for cooperation, but denying the offer may very well entail war with [TBK.GetNameDef].
+
+How should the state respond to such a notice?"
+
+Option A: "We shall, tentatively, accept."
+  - triggers: tobuck_vasile.15
+
+Option B: "Reject the ridiculous proposal and prepare for the worst."
+  - triggers: tobuck_vasile.16
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.15 [triggered by tobuck_vasile.140]
+--------------------------------------------------------------------------------
+Title: "Warzena Accepts"
+Description: "Marvellous news has reached the President today! It seems that despite our relatively frosty relations, the Warzenans have accepted our proposal and have already prepared the necessary paperwork to join our alliance in full.
+
+The response came as a surprise to many, given that [TBK.GetNameDef] hasn't the best of international prestiges; but what matters is that we've done it. Needless to say, Vasile has made an address to the nation in an effort to make the transition to full cooperation with our neighbours a little easier. Whatever the public may think of this friendship, the average creature is overjoyed at the security that the alliance will provide.
+
+Upon returning to the capitol building, Vasile additionally decided that he would host a small dinner party for the administration which is understood to have been a pleasant affair. With any luck, he'll be hosting another with [WAR.GetLeader] some time soon."
+
+Option A: "Just think of all the money we'll make!"
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_vasile.16 [triggered by tobuck_vasile.15]
+--------------------------------------------------------------------------------
+Title: "Warzena Rejects"
+Description: "He had been sitting at his desk, twirling a cigar around his digits incessantly for the last two hours now. His previous choice, despite his careful deliberations, had not come to fruition in quite the way he had anticipated; in fact it had now presented Vasile with another question that needed answering.
+
+How would he respond to [WAR.GetNameDef]?
+
+Of course he had successfully avoided saying explicitly that they would declare war if they declined the cooperation proposal, but the President of the republic had certainly implied that he would. After all, threats masked by pleasantries were typically more than enough to get along with most folks; unfortunately, he had clearly underestimated either the potential for idiocy and bravery on the part of [WAR.GetLeader].
+
+It was certainly possible to launch a successful invasion, but victory wasn't guaranteed. In turn, he would have gained nothing from this whole debacle if they didn't do something with this opportunity. It was certainly a conundrum, one that he needed to answer quickly in order to save face before the public."
+
+Option A: "Well, let's call the generals!"
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Let them remain poor and weak."

@@ -1,0 +1,326 @@
+================================================================================
+EVENT CHAIN: FIR.10
+
+TRIGGERED BY:
+  [DECISION] FIR_special_decisions_category "Decisions Of Great Import"
+           from: FIR_decisions.txt
+  [DECISION] FIR_pilgrimage_decision "Go on Pilgrimage To Magehold"
+           from: FIR_decisions.txt
+
+Events in chain: FIR.10, FIR.11, FIR.13, FIR.19, FIR.20, FIR.25, FIR.27, FIR.28, FIR.26, FIR.21, FIR.22, FIR.23, FIR.24, FIR.16, FIR.17, FIR.14, FIR.15, FIR.12, FIR.18
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.10
+--------------------------------------------------------------------------------
+Title: "Gathering To Depart"
+Description: "You have reached the limit of your magical powers - at least, your natural magical powers. Your thoughts have turned to that time, all those years ago, when you sought power from the black-robed sorcerors of Magehold. Oh, how you admired them then! But they did not want you. Now, you will go again, bringing servants, gold, and crystals of magic. This time they will listen to you."
+
+Option A: "We are off!"
+  - set_country_flag = FIR_crystals_5
+  - triggers: FIR.11
+  - triggers: FIR.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.11 [triggered by FIR.10]
+--------------------------------------------------------------------------------
+Title: "Pilgrim's Progress - The Gates of Arcturia"
+Description: "You have now arrived at the first major obstacle in your journey - the Order of Arcturius. Established to keep the Dread League's influence contained within a tiny northern peninsula, they turn away any and all visitors, with the sometime-exception of those who wish to join their vigil. In your youth, you were here alone, and were able to slip by them with the aid of a little magic, but there is no way that your large party will be able to escape notice. As you approach the borders of Arcturia, a number of Griffon Knights approach you, and ask why you are come to Arcturia."
+
+Option A: "Convince them that we are harmless."
+  - triggers: FIR.13
+  - triggers: FIR.16
+  - triggers: FIR.17
+
+Option B: "Use a memory-wiping spell."
+  - set_country_flag = FIR_crystals_4
+  - set_country_flag = FIR_crystals_3
+  - set_country_flag = FIR_crystals_2
+  - set_country_flag = FIR_crystals_1
+  - set_country_flag = FIR_crystals_0
+  - clr_country_flag = FIR_crystals_5
+  - clr_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_3
+  - clr_country_flag = FIR_crystals_2
+  - clr_country_flag = FIR_crystals_1
+  - triggers: FIR.14
+  - triggers: FIR.16
+
+Option C: "Subdue them with force."
+  - add_manpower = -5
+  - triggers: FIR.15
+  - triggers: FIR.16
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.13 [triggered by FIR.11]
+--------------------------------------------------------------------------------
+Title: "Escaped The Guards"
+Description: "Thankfully, the guards seem to believe your story. You are free to go."
+
+Option A: "Phew!"
+  - triggers: FIR.19
+
+--------------------------------------------------------------------------------
+EVENT: FIR.19 [triggered by FIR.13]
+--------------------------------------------------------------------------------
+Title: "Pilgrim's Progress - Drawing The Cabal's Attention"
+Description: "At last, you have arrived in the dim and dark streets of Magehold. This place is teeming with aspirant necromancers from all across the continent. While your entourage earns you more passing glances than most commoners, you still get the feeling that you are far from welcome here. You must earn an audience with the great and the powerful of Magehold if you wish to be taken onboard. How are you going to get the attention of the Cabals?"
+
+Option A: "Bribe someone to get me an audience."
+  - set_country_flag = FIR_crystals_3
+  - set_country_flag = FIR_crystals_2
+  - set_country_flag = FIR_crystals_1
+  - set_country_flag = FIR_crystals_0
+  - clr_country_flag = FIR_crystals_5
+  - clr_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_3
+  - clr_country_flag = FIR_crystals_2
+  - triggers: FIR.20
+
+Option B: "Impress them with a public display of magical talent."
+  - set_country_flag = FIR_crystals_4
+  - set_country_flag = FIR_crystals_3
+  - set_country_flag = FIR_crystals_2
+  - set_country_flag = FIR_crystals_1
+  - set_country_flag = FIR_crystals_0
+  - clr_country_flag = FIR_crystals_5
+  - clr_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_3
+  - clr_country_flag = FIR_crystals_2
+  - clr_country_flag = FIR_crystals_1
+  - triggers: FIR.21
+  - triggers: FIR.22
+
+Option C: "Sneak into the Necromancer Council's meeting chambers by subterfuge."
+  - triggers: FIR.23
+  - triggers: FIR.24
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.20 [triggered by FIR.19]
+--------------------------------------------------------------------------------
+Title: "A Profitable Deal"
+Description: "Your acquaintance proves to be as good as his word. You are ushered quietly into a large, vast chamber, high in the tower of Magehold itself. This must be where the Dread Council meets..."
+
+Option A: "Hello?"
+  - triggers: FIR.25
+
+--------------------------------------------------------------------------------
+EVENT: FIR.25 [triggered by FIR.20]
+--------------------------------------------------------------------------------
+Title: "The Dread Council's Meeting"
+Description: "At last, you stand before the Dread Council. You raise your voice, and their attention turns towards the strange intruder. You plead with them to allow you to speak, and they seem divided. After much murmuring, their leader breaks the deadlock, and decides to hear what you have to say. You plead to be taught the secrets of necromancy, but they ask what you have to offer them in exchange for such power."
+
+Option A: "I will offer you great wealth! See, these crystals I have brought!"
+  - set_country_flag = FIR_crystals_0
+  - set_country_flag = FIR_crystals_0
+  - set_country_flag = FIR_crystals_0
+  - set_country_flag = FIR_crystals_0
+  - clr_country_flag = FIR_crystals_5
+  - clr_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_3
+  - clr_country_flag = FIR_crystals_2
+  - triggers: FIR.27
+  - triggers: FIR.28
+
+Option B: "Beg and Plead."
+  - triggers: FIR.27
+  - triggers: FIR.26
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.27 [triggered by FIR.25]
+--------------------------------------------------------------------------------
+Title: "The Council Relents"
+Description: "The Council has been persuaded. Though the vote was close, they have decided to allow you to learn the secrets of necromancy at Magehold."
+
+Option A: "Finally!"
+  - set_country_flag = FIR_is_necromancer
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.28 [triggered by FIR.25]
+--------------------------------------------------------------------------------
+Title: "A Petty Bauble"
+Description: "The Council has not been impressed by the wealth you have offered. You will have to throw yourself on their good will."
+
+Option A: "Horseapples!"
+  - triggers: FIR.25
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.26 [triggered by FIR.16]
+--------------------------------------------------------------------------------
+Title: "Your Pilgrimage Has Failed"
+Description: "For whatever reason, your pilgrimage has come to an end. Though your powers will eventually help you to escape back to Firtrees, this journey is over. You will have to wait until later to try again."
+
+Option A: "Next time, I swear!"
+  - clr_country_flag = FIR_crystals_5
+  - clr_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_3
+  - clr_country_flag = FIR_crystals_2
+  - clr_country_flag = FIR_crystals_1
+  - clr_country_flag = FIR_crystals_0
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.21 [triggered by FIR.19]
+--------------------------------------------------------------------------------
+Title: "A Once-In-A-Lifetime Performance"
+Description: "Consuming the power of a crystal, you perform a set of impressive magical acts. You levitate several wagons, juggling them in the air. You create an illusion of a large dragon in the sky. You even wrench control of a party of skeletons away from their owner, and make them do a jig. The people are gathering round you, marvelling at your ability. At last, a gaunt pony in a black cloak appears, the crowd parting in fear as he approaches. He indicates to you that you should follow him..."
+
+Option A: "That's it - I'm in!"
+  - triggers: FIR.25
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.22 [triggered by FIR.19]
+--------------------------------------------------------------------------------
+Title: "Parlor Tricks"
+Description: "Despite your best efforts, the jaded ponies of Magehold seem to have seen it all before. Your little show earns no remark from anybody but the homeless."
+
+Option A: "Drat and double drat!"
+  - triggers: FIR.19
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.23 [triggered by FIR.19]
+--------------------------------------------------------------------------------
+Title: "Stealthy As A Fox"
+Description: "Leaving your entourage behind, you slip over walls and through patrolled corridors, teleporting yourself short distances as needed. You evade detection, eventually coming to a large pair of double doors..."
+
+Option A: "This must be it!"
+  - triggers: FIR.25
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.24 [triggered by FIR.19]
+--------------------------------------------------------------------------------
+Title: "Not Exactly As Planned"
+Description: "Sadly, you had not counted on the sheer magnitude of Magehold's defences. You make a good beginning, vaulting over a wall and teleporting past guards, but eventually you slam directly into a large bone golem, who captures you. You are thrown in a foul, dank dungeon."
+
+Option A: "Hello?"
+  - triggers: FIR.26
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.16 [triggered by FIR.11]
+--------------------------------------------------------------------------------
+Title: "Captured By The Guards"
+Description: "Rats! Your efforts have not succeeded. You have been captured by the guards, and your possessions confiscated."
+
+Option A: "Blast!"
+  - triggers: FIR.26
+
+
+========================================
+  PATH 12
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.17 [triggered by FIR.11]
+--------------------------------------------------------------------------------
+Title: "Escaped, but at what Cost?"
+Description: "You have managed to escape... but the Guards are onto you, and you have had to use up one of your limited supply of crystals."
+
+Option A: "It'll all be worth it in the end."
+  - set_country_flag = FIR_crystals_4
+  - clr_country_flag = FIR_crystals_5
+  - triggers: FIR.19
+
+
+========================================
+  PATH 13
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.14 [triggered by FIR.11]
+--------------------------------------------------------------------------------
+Title: "Not The Ponies You're Looking For"
+Description: "You drain one of your crystals for a power-boost. You cannot afford this to fail, or things could get ugly. As you cast your spell, the griffons start to scratch their heads, unsure of what it was they were supposed to be doing. You remind them that they were about to escort you through Arcturia - after all, it's their duty as tour guides, no? They nod enthusiastically, and you cross the border in peace."
+
+Option A: "We'd better move along."
+  - triggers: FIR.19
+
+
+========================================
+  PATH 14
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.15 [triggered by FIR.11]
+--------------------------------------------------------------------------------
+Title: "The Guards Subdued"
+Description: "Your soldiers manage to subdue the Guards quickly, thanks to the element of surprise, but there are still more than half a dozen bodies lying on the ground. You'd better make haste through this country before word catches up with you."
+
+Option A: "By the time they realise, it will be too late."
+  - triggers: FIR.19
+
+
+========================================
+  PATH 15
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.12 [triggered by FIR.10]
+--------------------------------------------------------------------------------
+Title: "Pilgrim's Progress - Arcturia's Ruin"
+Description: "You have arrived at the southern border of what used to be the Holy Knights of Arcturius' territory. The land is scorched and blacked, as the land's new owners take little care for maintaining the border patrols. This is the land you must cross if you are to reach Magehold."
+
+Option A: "Lets' get to it, then."
+  - triggers: FIR.18
+
+--------------------------------------------------------------------------------
+EVENT: FIR.18 [triggered by FIR.12]
+--------------------------------------------------------------------------------
+Title: "Safe Passage"
+Description: "With the fall of the Arcturian Order, a major obstacle to your journey has been removed. The new owners of the land are far less vigilant about preventing travellers from passing through it, and nobody bothers to stop you or ask questions."
+
+Option A: "Well, that's a relief."
+  - triggers: FIR.19

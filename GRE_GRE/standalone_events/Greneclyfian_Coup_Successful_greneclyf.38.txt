@@ -1,0 +1,50 @@
+================================================================================
+EVENT CHAIN: greneclyf.38
+
+TRIGGERED BY:
+  [EVENT] greneclyf.38
+
+Events in chain: greneclyf.38, greneclyf.41, greneclyf.42
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.38
+--------------------------------------------------------------------------------
+Title: "Greneclyfian Coup Successful"
+Description: "Radicals have ceased control of the country. Now all that remains is to decide what to do with it. Should we kneel under the Greneclyfians and join their empire? This will mean that we cease to exist as an independent country."
+
+Option A: "Very well."
+  - annex_country
+  - triggers: greneclyf.41
+
+Option B: "Never!"
+  - create_wargoal
+  - triggers: greneclyf.42
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.41 [triggered by greneclyf.38]
+--------------------------------------------------------------------------------
+Title: "Acceptance"
+Description: "Farbrook has accepted our offer of annexation."
+
+Option A: "The best possible outcome."
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.42 [triggered by greneclyf.38]
+--------------------------------------------------------------------------------
+Title: "Refusal"
+Description: "Farbrook has refused our generous offer"
+
+Option A: "Drat."
+  - create_wargoal

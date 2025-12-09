@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: LUS_bandit_trials
+================================================================================
+Name: "Bandit Trials"
+Description: "One of the major leaders of the bandit peasantry has been captured and awaits trial."
+
+Prerequisites: LUS_peasant_army_focus AND LUS_griffon_militia
+Cost: 10 days
+
+Effects:
+  - triggers: lushi_peasants.6
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.6
+--------------------------------------------------------------------------------
+Title: "Bandit Trials"
+Description: "We've found and captured one of the bandit leaders, Razech Oumont. He will be tried and executed next morning. However, there are concerns that his band extends country-wide, many peasants see him as their leader."
+
+Option A: "We have to kill him, he's a bandit."
+  - triggers: lushi_peasants.7
+  - triggers: lushi_peasants.8
+
+Option B: "Our talons are tied, let him go."
+  - triggers: lushi_peasants.9
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.7 [triggered by lushi_peasants.6]
+--------------------------------------------------------------------------------
+Title: "Peasant Revolt!"
+Description: "Some of the peasants have revolted in an attempt to save Oumont from certain execution, and somehow, against all odds, they've succeeded."
+
+Option A: "No!"
+  - set_country_flag = LUS_bandit_state
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.8 [triggered by lushi_peasants.7]
+--------------------------------------------------------------------------------
+Title: "A Successful Execution"
+Description: "Oumont has been executed post-fair trial, and the populace didn't rise up."
+
+Option A: "That's a relief."
+
+--------------------------------------------------------------------------------
+EVENT: lushi_peasants.9 [triggered by lushi_peasants.8]
+--------------------------------------------------------------------------------
+Title: "Razech Loyalist Revolt"
+Description: "After his daring escape, Oumont has gathered a band and is personally leading a revolution against us!"
+
+Option A: "Comrades, to arms!"
+  - set_country_flag = LUS_bandit_state
+  - create_wargoal

@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: FAT_the_iron_marshal
+================================================================================
+Name: "The Iron Marshal"
+Description: "Our glorious President-Marshal Alexander Kemerskai has declared martial law to stabilize our dying nation, and has expressed his desire to abandon the conquest of Griffonia. Now that stability is assured, our nation can focus on reforming our society, and building a free, independent bastion of order in the North. First, however, we must deal with some "harmonist" traitors."
+
+Prerequisites: None (root focus)
+Cost: 3 days
+
+Effects:
+  - triggers: griffonRepublic.250
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.250
+--------------------------------------------------------------------------------
+Title: "Kemerskai's Purge"
+Description: "After declaring complete martial law, President-Marshal Kemerskai has begun to purge socialist and dissident elements from the nation in an effort not seen since the Skynavian Revolution of 986. Socialists, labour union leaders, and even some harmonists found themselves either exiled from the NRP, exiled from the Republic all together, or even jailed and put on trial for the crime of pro-Skynavian treason.
+
+Perhaps the most egregious anti-government force after the martial law was the Socialist Wing of Kemerskai's very own National Republican Party, who held protest after protest calling for "democracy" and "free elections". Rikard Astler pranced around the streets, gathering hundreds of workers to rally against the Kemerskai regime day after day, and call for the social reform and progress expected of the Republican Revolution from the very beginning were becoming a severe threat to the Griffonian Republic. Although the party itself has not begun to face much of the intended effects of the purges, the great Marshal has viewed it key to deter against possible socialist attacks in the future.
+
+Stern warnings have been given to all members of the Left-NRP on the laws of the Republic and the party they have chosen to assimilate, and more and more police have been seen on the streets of Cloudbury, arresting fascists, socialists, and communists who have shown previous disloyalty to the Republic."
+
+Option A: "Traitors all."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = FAT_we_purged_you
+  - triggers: griffonRepublic.251
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.251 [triggered by griffonRepublic.250]
+--------------------------------------------------------------------------------
+Title: "The Protests"
+Description: "Republican author Cornelius Vinke, a prolific writer and historian who has penned hundreds of works regarding Griffonian republicanism and democracy, has written his newest book - "Kemerskai's Grand Myth", in which he viciously mocks the government of Kemerskai and its actions throughout the past years. "Kemerskai is a babbling buffoon," Vinke writes, "He has no understanding of anything other than war, and he will not even go to war anymore, so now all he is good at is sitting around and having his old, rotting body wither away." His message was met with positive reception, and Vinke's book soon became a bestseller in the Republic.
+
+While our government tried to ban this vile work of fiction, Vinke had created enough unrest to incite mass protests against the President-Marshal, even in the North, where military junta support was strong. Unfortunately, more and more griffons are taking to the streets, with slogans like "Down with Kemerskai" and "Down with Authoritarianism".
+
+Our government will have to deal with this new crisis, or face extinction."
+
+Option A: "Goddamnit."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: griffonRepublic.252
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.252 [triggered by griffonRepublic.251]
+--------------------------------------------------------------------------------
+Title: "Sparrowsbane's Commune"
+Description: "After protests against Alexander Kemerskai began to rock the nation, and Cornelius Vinke took control over the city of Bleakspire along with thousands of his supporters, the North was believed to have been silent. The generals had been crushed, and it was assumed that the North would regain their staunch loyalty to the President-Marshal.
+
+We were wrong.
+
+Pro-Skynavian militant Moe Sparrowsbane, originally loyal to the Republic, has turned tail, and established his own commune in the North of the Republic. There, he is smuggling in more and more Skynavian weapons in hopes of an armed revolution.
+
+With a general of Sparrowsbane's power and influence in the North, and mass protests in Winghagen, Bleakspire, and Cloudbury, we must take action quickly."
+
+Option A: "Now the communists are getting involved?!"
+  - add_political_power = -75

@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: wingbardy_investigation.24
+
+TRIGGERED BY:
+  [DECISION] WNG_murder_investigation_cat "The Murder Investigation"
+           from: WNG_decisions.txt
+  [DECISION] WNG_kidnap_the_killer "Kidnap Ebonwing"
+           from: WNG_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy_investigation.24, wingbardy_investigation.25, wingbardy_investigation.26
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.24
+--------------------------------------------------------------------------------
+Title: "The Wake-Up Call"
+Description: "One minute before three. An entire team of Wingbardians were standing at the ready outside one of the many buildings in Griffenheim, this one being home to the officers' quarters. The mission was simple; get in, grab Erich Ebonwing, get out, and bring the target back to Karthin. Failure was not an option. All of them were armed with pistols, specially designed with silencers for covert missions. The leader of the operation put his claw up, waiting for the exact time to strike.
+
+And as soon as his watch struck three, he brought his claw down.
+
+The door burst open, and the entire squadron of agents rushing into the room, shooting down any armed soldiers they saw. Fanning out, each took a section of the building to search, half the group rushing up the stairs to the second floor. In less than a minute, one of them had located Ebonwing's quarters, knocked him out with the butt of their pistol, and dragged them out into the hallway. Smashing a window, three Wingbardians grabbed onto the limp body and carried him back outside, flying as fast as possible to a nearby safehouse. The rest of the team quickly made their escape, leaving no evidence behind.
+
+By the time the Griffenheim police arrived, the entire building was deserted. None of the officers save for the missing Ebonwing had been seriously injured, though all the guards had been killed. A lockdown was sent out to find the field marshal, but by then it was too late. He was tied up and driven out of the city in an unmarked truck, going south straight back to Karthin."
+
+Option A: "Ladies and gentlegriffs, we got him."
+  - triggers: wingbardy_investigation.25
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.25 [triggered by wingbardy_investigation.24]
+--------------------------------------------------------------------------------
+Title: "Crime and Punishment"
+Description: ""Erich Ebonwing. You have been found guilty of murdering King Gumberto I of Wingbardy, plunging all of Griffonia into chaos. Your act has caused the deaths of thousands upon thousands of griffons. What have you to say for yourself?"\n\nThe courtroom was packed with griffons from all over Wingbardy, there to see the griffon behind it all. Many had booed and jeered at him when he had first been dragged to his seat, only barely kept in line by the guards present and the judge calling for order. The former field marshal refused to meet anygriff in the eyes, especially King Garibald who was staring emotionlessly at him from above in his seat.\n\n"Very well, then. I defer your sentence to the Sovereign of Wingbardy, King Garibald Talonuel III."\n\nAll eyes were on the King as he rose from his seat, keeping his own pair of eyes trained on the murderer of his father. "For your crimes against the Kingdom of Wingbardy, the murder of its King, and my father, I hereby sentence you to...""
+
+Option A: ""...Immediate execution.""
+  - triggers: wingbardy_investigation.26
+
+Option B: ""...Life Imprisonment.""
+  - set_country_flag = WNG_investigation_imprisoned_killer_flag
+  - triggers: wingbardy_investigation.26
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.26 [triggered by wingbardy_investigation.25]
+--------------------------------------------------------------------------------
+Title: "Last Thoughts"
+Description: "And that was that. With the sentencing, his father had finally been given justice. The griffon behind his death was given his rightful punishment, and the great wrong that had cursed Garibald for his entire reign was righted. Perhaps now he could finally feel at peace. Perhaps Gumberto would finally feel peace.\n\nBut something still nagged at Garibald. Yes, he was certain that Erich had done the deed. Everything lined up with it, at least. But what was his motive? What could he possibly stand to gain from killing Wingbardy's king? At the time they were still loyal to Griffenheim and it was obvious that he had no personal disagreements or grudges with him or his father, so why would he commit such an act?\n\nKing Garibald Talonuel III did not know the answer to that question, and it bothered him."
+
+Option A: "It is nothing, I just need some rest now."
+  - add_ideas = WNG_investigation_1
+  - clr_country_flag = WNG_begins_the_investigation
+  - Grants Idea: "Justice for Gumberto"
+
+Option B: "There must be something deeper here."
+  - set_country_flag = WNG_investigation_delve_deeper_flag

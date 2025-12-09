@@ -1,0 +1,98 @@
+================================================================================
+FOCUS: FAT_the_first_griffonian_elections
+================================================================================
+Name: "The First Pan-Griffonian Elections"
+Description: "Now that our conquests across Griffonia have ended, it is imperative that we announce a second election for the Republic, in which candidates from Skynavia to Griffonstone will be allowed to compete. Social democrats, liberals, harmonists, conservatives, and socialists have all announced their candidacies. For the first time in history, over 50% of the Griffonian people will be able to vote in free elections."
+
+Prerequisites: (FAT_core_south OR FAT_leave_it_to_them) AND (FAT_core_frontier OR FAT_leave_it_to_them)
+Cost: 5 days
+
+Effects:
+  - triggers: griffonRepublic.2251
+  - triggers: griffonRepublic.225
+  - triggers: griffonRepublic.694
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.2251
+--------------------------------------------------------------------------------
+Title: "The NRP Party Primaries"
+Description: "With elections coming up that will include all of our new Griffonian territories and include politicians from hundreds of different cities, provinces, and towns, the NRP must decide which candidate it needs to run in the next election. The Left-NRP has already rallied around the Griffonian Socialist Party led by Gerben Kogchel, and has left the party establishment.
+
+The two candidates are the social-democratic Republican revolutionary Théodore Vérany, who hails from the land of Aquileia. The second candidate, who is more authoritarian but arguably more populist, is Alexander Kemerskai Jr., the son of the great leader Alexander Kemerskai, who led both the Revolution of 978 and the Second Revolution in the 1010s. Both candidates support Kemerskai's vision, but they each have their own views on executive power, the constitution, and the people. Of course, there is already the obvious candidate - our current president, who united all of Griffonia under the National Republican Party. Although another term would spark more fears of authoritarianism, it would be a clear coast to victory, and would ensure that a future dominated by republicanism, stability, and the people."
+
+Option A: "Théodore Vérany will give our party life."
+  - set_country_flag = candidate_verany
+
+Option B: "Alexander Kemerskai Jr. will restore faith in the Republic!"
+  - set_country_flag = candidate_kemerskai_jr
+
+Option C: "Let's just go with the administration...."
+  - add_stability = 0.05
+  - set_country_flag = candidate_admin
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.225
+--------------------------------------------------------------------------------
+Title: "The First Pan-Griffonian Elections"
+Description (variant 1): "The first pan-griffonian elections have been the most contested in the history of the Republic - with parties other than the National Republican Party allowed to participate, many candidates have created new parties and cast their lot in to become the next President of the Republic.
+
+The most left-wing groups have attracted major support from labour unions, workers, and the unemployed. With a democratic socialist policy, they advocate for major welfare reforms, expansion of cooperatives, and industrial democracy. Rikard Astler espouses these same values while being a member of the NRP, but there is also Gerben Kogchel - whose life in the Grand Duchy of Feathisia has given him a devotion to democratic values, though his connections with anarchists and revolutionary socialists during the Empire's regency crisis have not been overlooked.
+
+The social democrats, led by Genevieve Guildedwing, a Skyfall-based social democrat and populist, have also gained critical support from the workers. Her experiences with the unregulated capitalism of Skyfall's oligarchy will make her a candidate who understands the plight of the common folk. She will no doubt establish progressive taxes and transform the Republic into a welfare state, although if she is already ruling Skyfall, there is a low chance she will actually come close to the presidency.
+
+The Centre-NRP is led by Théodore Vérany and Schnabel Sunglider, both griffons very similar to the President-Marshal. An Aquileian revolutionary who fought in multiple revolutions against the corrupt Discret dynasty, Vérany is dedicated to the principles of republicanism and harmony, and Schnabel, the famed general and idealist of the Republic, is perhaps as well-renowned. 
+
+Of course, there are always those of the centralist parties and the Right-NRP. Giovanni De Gaspwingi, a Wingbardian reformer who supports laissez-faire economics, strong social support for the poor, and friendship with Equestria, has taken a stand as a prominent liberal-democrat, while Heinrich Kingfeather, a member of the Right-NRP, has staunchly aligned himself with Giovanni's new movement.
+
+The final group of politicians, the Militarists, are led by Kemerskai's own son, Alexander Kemerskai Jr., a staunch Republican. Alexander supports centralizing the Republic, strengthening the positions of the president, and making sure that the government is efficient and populist. Opponents say his government would be dictatorial, though he laughs off those accusations."
+Description (variant 2): "Gerben Kogchel was born as the son of a bank clerk in De Vleugels, the Feathisian capital. Even though his father died when he was young, Gerben would initially follow his lead, working for a local bank. From studying finances, he quickly learned that the Feathisian state could do better. Many griffons were living in poverty or uncertainty, only a bad illness away from hunger. Distressed by the lack of protection for everygriffon, Kogchel joined the PvdA to fight for worker protection. His genuine empathy and drive to make Feathisia a better place saw him grow popular on the local level, where he became the first PvdA mayor for de Vleugels, which saw the city improving care for the poorest.\n\nHis newfound popularity reached across party lines and it was said that Kogchel had a longstanding correspondence with the Grand Duke of Feathisia. When Kogchel entered parliament after winning a leadership election in the labour party, opposition to his plans stiffened. Both the Liberal Democrats and the ducal party resisted his plans and there was even less of a chance the FNV would cooperate. Still, Kogchel laboured on without resenting his political opponents, trying ever so hard to change Feathisia for the better.\n\nThe social democrat's effort all seemed to crash down in the chaos following the fall of the Empire, as more violent and pessimistic forces overtook Feathisia. However, with Kogchel at the helm, the more moderate griffons never lost hope for a better tomorrow. Kogchel's briefcase full of social reforms became a symbol of hope all on its own, as the politician refused to part with them under any circumstances, to remind himself what he was fighting for. Now after so much death and destruction, it is time to rebuild. Gerben Kogchel hopes to breathe new life into Herzland; to implement working democracy and mend Herzland's unstable society. However, some are worried that the idealistic griffon will leave an already battered region vulnerable in this uncertain age."
+Description (variant 3): "Alexander Kemerskai Jr. was born when his father was still the knight Alexander Kemerskai, a Prince of Vinnin and marshal of the Imperial Army.
+
+Alexander was only 4 when his father launched the revolution that would change the course of world history. He was sheltered by his mother in Griffenheim, and Kemerskai, fearful of losing them, arranged for them to take a boat from a recently-captured Feathisian port up to the peaceful Kingdom of Vedina. When Kemerskai eventually arrived at Cloudbury after his failed revolution, he asked for his son to come with him, and in 981 ALB, they were re-united, Alexander Jr. only 7.
+
+Alexander, like his father, joined the military once he became 18 and served with dignity, rising the ranks to become a general of the Republic, like his father before him."
+
+Option A: "Gerben Kogchel, the socialist!"
+  - set_country_flag = FAT_kogchel
+
+Option B: "Genevieve Guildedwing, the progressive!"
+  - set_country_flag = FAT_guildedwing
+
+Option C: "Théodore Vérany, the populist!"
+  - set_country_flag = FAT_verany
+
+Option D: "Giovanni De Gaspwingi, the centralist!"
+  - set_country_flag = FAT_de_gaspwingi
+
+Option E: "Alexander Kemerskai Jr., son of the great leader!"
+  - set_country_flag = FAT_kemerskai_jr
+
+Option F: "Schnabel Sunglider, the veteran!"
+  - add_political_power = 100
+  - set_country_flag = FAT_sunglider_again
+
+Option G: "Heinrich Kingfeather, the pragmatist!"
+  - add_political_power = 100
+  - set_country_flag = FAT_kingfeather_again
+
+Option H: "Rikard Astler, the idealist!"
+  - add_political_power = 100
+  - set_country_flag = FAT_astler_again
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.694
+--------------------------------------------------------------------------------
+Title: "The Elections of [GetYear]"
+Description: "Four years after our previous election, the Republic is once again in a state of campaigning for the next, which will be held today. Incumbent President [Root.GetLeader] has expressed their desire to run yet again for the position of President, due to the lack of current term limits in the constitution and confidence in their policies from many in the public.
+
+The left, represented by the [Root.GetCommunistParty], has made it their goal in this election to propose broad and sweeping welfare reforms, along with encouraging worker's self-management through cooperatives and limited market socialism.
+
+The liberals and social democrats, united under the wing of numerous liberal parties, have proposed many of the welfare reforms of the communists, but in moderation, rejecting socialist economic theories for classic Clawnesian economics. The social democrats would be sure to reach across to both the right and the left to forge a centrist Republic.
+
+The right-wing, represented by the [Root.GetNeutralParty], has put forth a mandate of continuing capitalism, although the militarists under their banner have more centrally planned theories. Supporting a free Republic under the principles of Liberty, Democracy, and Prosperity, the Right has put forth broad non-interventionist economic plans and a focus on centralizing the Republic."
+
+Option A: "The Right-Wing!"
+
+Option B: "The Liberals!"
+
+Option C: "The Socialists!"

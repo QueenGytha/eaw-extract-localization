@@ -1,0 +1,139 @@
+================================================================================
+DECISION: HIP_patrol_the_deepest_depths
+================================================================================
+Name: "Patrol the Deepest Depths"
+Description: "The Mareiana Trench is the deepest oceanic trench in the world, going so far into the planet that even we do not know how far down it goes. Due to its relatively unexplored nature from such harsh conditions, it has been the target of countless speculation and rumors over the years, from simple odd sounds to sea monsters. Even if such an expedition may be expensive in the short term, sending a team to explore it further may put many seaponies' minds at ease."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - hippogriff_abyss.1
+  - hippogriff_abyss.2
+  - hippogriff_abyss.3
+  - hippogriff_abyss.4
+  - hippogriff_abyss.5
+  - hippogriff_abyss.6
+  - hippogriff_abyss.7
+  - mareland.8
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.1
+--------------------------------------------------------------------------------
+Title: "The Mareiana Report"
+Description: "A minor incident has arisen lately in the AHAC, involving the recent patrolling of the Mareiana Trench outside of Seaquestria. While the small detachment sent to the depths initially reported everything as normal, we soon lost contact with them hours later. Initially this was not alarming itself, as the depths have been known to block out communications, but worries began to rise when team did not return upon the scheduled time. It was only a day later, right as a search party was ready to look for them that they appeared from the trench, looking a little worse for wear but otherwise unharmed.\n\nUpon being questioned for their extended absence, they repeatedly insisted that nothing happened during the time in the trench, and that they simply lost track of the time. A minor report on the incident has been filed, and the guards are being sent for further questioning, but other than that the AHAC has seen no need to take further action. Officials are putting this down as just another rookie mistake by fresh recruits, and though a few seaponies are worried at the development, this event will likely forgotten within a few days at most."
+
+Option A: "Still, perhaps we should hold off on more expeditions for the time being."
+  - add_stability = -0.05
+  - triggers: hippogriff_abyss.2
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.2 [triggered by hippogriff_abyss.1]
+--------------------------------------------------------------------------------
+Title: "The Underwater Societies"
+Description: "More troubling news is coming out of Seaquestria as of late, this time involving issues of a more serious nature. Multiple officials stationed around the underwater nation have reported the formation of what seem to be secret societies all over Seaquestria, each being eerily similar to each other. And yet, despite our best efforts we have been unable to discern their intention, or even what kind of threat they may pose to both seaponies and hippogriffs. What we do know is that they are rapidly growing in number, and while currently constrained beneath the waves some on Mount Aris are afraid that it may spread to the mainland.\n\nEven more worrying is that evidence points to the seaponies sent to the Mareiana Trench as responsible for starting the societies, and we have been unable to find them since only a few short weeks after their return. Fearful whispers speak of a plot growing against Hippogriffia itself, but for now they remained consigned to just that; rumors. All we can do at the moment is wait and see what these societies will do."
+
+Option A: "Let us hope that the situation does not escalate..."
+  - add_stability = -0.05
+  - triggers: hippogriff_abyss.3
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.3 [triggered by hippogriff_abyss.2]
+--------------------------------------------------------------------------------
+Title: "Breakdown Of Order"
+Description: "Just as we feared, the situation has escalated in Seaquestria. Only a few days ago, violence broke out all across the underwater realm, plunging large parts of it into chaos. Small feuds that normally would be resolved with simple words, like running into one another and different tastes in music have all incited physical assaults, seapony fighting seapony until broken up by others. The societies were our initial suspects, but it seems that the phenomenon has affected even them as some in their ranks were sighted engaging in blows. The rest continue to meet in secluded places, unhindered by the crisis.\n\nNo matter the cause, the situation is untenable and something must now be done. A possible solution would be to send in more hippogriff soldiers underwater to enforce peace until the seaponies regain their wits. While it would prove immensely unpopular with some and may take a while, we would at least minimize the damage and spread of the violent outbreak.\n\nAnother option proposed by the cabinet is to seek help from Equestria and the Elements of Harmony. Foul magic seems to be at play here, and the ponies have aided us before in our time of need. With their help, whatever is causing this will surely be caught and order restored quickly, as long as the Equestrians actually agree to help.\n\nOf course, we could also always just wait out the chaos and hope that the seaponies regain their sanity on their own."
+
+Option A: "We can deal with this ourselves."
+  - add_timed_idea
+  - Grants Idea: "Seaquestrian Policing"
+    Description: "With Seaquestria in chaos, resources are being diverted from the armed forces to ensure that the situation does not grow out of claw. However, the action is still immensely unpopular with the native seapony population."
+  - triggers: hippogriff_abyss.4
+
+Option B: "The Elements saved us once; we must ask for their aid again."
+  - triggers: hippogriff_abyss.5
+
+Option C: "This chaos is simply temporary, we just have to wait it out."
+  - add_political_power = 200
+  - set_country_flag = HIP_cultists_actions
+  - set_country_flag = HIP_block_political_paths
+  - triggers: mareland.8
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.4 [triggered by hippogriff_abyss.3]
+--------------------------------------------------------------------------------
+Title: "Seaquestrian Order Restored"
+Description: "After many painstaking months of work by our forces, Seaquestria has finally recovered from its brief period of chaos and the seaponies have returned to their normal friendly state. The initial weeks were the hardest, as at first those affected were incredibly difficult to subdue, constantly struggling and fighting if a single other seapony was nearby. Only isolated did they become docile. This tactic, although slow was used throughout all of Seaquestria, ensuring peace bit by bit. Fortunately, whatever seemed to be possessing them weakened the further we progressed.\n\nThe hidden societies did cause some trouble initially as well, attempting to stop our forces from interferring in the violence. They too were subdued, and after order was completely restored they seem to have regained their senses as well. All of them have disbanded, though just as before when questioned they stated that they had no memory of the meetings or of what was discussed.\n\nWhat caused this terrible incident we may never know, but at least it is over. The Mareiana Trench has also been put on an indefinite ban of travel for the time being."
+
+Option A: "At least we got that finally sorted."
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.5 [triggered by hippogriff_abyss.3]
+--------------------------------------------------------------------------------
+Title: "A Plea From Hippogriffia"
+Description: "Trouble seems to be stirring in Zebrica, for a recent message has arrived from our old friends in Hippogriffia. Seeming to be in a rush, the hippogriff hurriedly explained that Seaquestria has fallen into chaos, and that the aid of the Elements of Harmony were needed. Believing that dark magic was behind it, they hope that as friends the Element Bearers will agree to travel back to Mount Aris temporarily and restore order to the aquatic realm.\n\nThere is no doubt that if asked, Princess Twilight and her friends will agree to help the hippogriffs once more. The question is whether we can afford to send them at the moment. The world is only growing more turbulent, and it is quite possible that we need the Elements here and now. However, denying expected help would sour relations with our old friends, and could result in further chaos in Hippogriffia."
+
+Option A: "Of course we will help, assemble the Elements!"
+  - add_political_power = -25
+  - triggers: hippogriff_abyss.6
+
+Option B: "Sorry, but we need them here and now."
+  - triggers: hippogriff_abyss.7
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.6 [triggered by hippogriff_abyss.5]
+--------------------------------------------------------------------------------
+Title: "A Quick Wrap-up"
+Description: ""So the freed cultists have no memory of what started it? No information? Nothing?"\n"I'm afraid so, Queen Novo," replied Twilight Sparkle, "Only fragments of dreams. Once we used the Elements to stop the music, there was nothing left of whatever strange instruments the cultists were playing, and none of them even remembered what they were doing in the last month, or how they got there. I wish we had more to go off of, but we just don't have enough data."\n"It's a terrible shame we couldn't stay here longer," commented Rarity, "I do so love my seapony form, and by the sound of it Skystar and Pinkie have just gotten started on their reunion party."\n"You can feel free to stay a little longer. I'm just glad it's over without too many of us getting hurt. I'm honestly not sure what we would have done without you."\n"Oh it's nothing, really! You're our friends, and besides it was your idea to use a deafening spell before sending us in. Without that, we'd have been helpless against it."\n\nNovo sighed. "I do hate not knowing what almost destroyed my kingdom. But oh well, all's well that ends well. I'll have my magical researchers look over all the data we can find, and share it with you if anything comes up. In the meantime, let's join Pinkie and Skystar out there. It looks like half of Seaquestria's getting in on their party, so let's not miss it.""
+
+Option A: "We may not know what caused it, but at least it's behind us now."
+  - add_political_power = 25
+  - add_stability = 0.1
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.7 [triggered by hippogriff_abyss.5]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Betrayal"
+Description: "Terrible news! The Equestrians have, against our every hope and wish, decided not to send the Elements to aid us in our troubles in Seaquestria! We have not been made aware of the reasoning, but it seems highly unlikely that Princess Twilight herself decided not to aid us. More likely the Equestrian government simply ignored our calls for help for their own gain. This is a severe betrayal that we will not be forgetting anytime soon, but for now we have much more pressing matters to deal with.\n\nWith the Elements no longer an option, we are forced back to our original two ideas; either enforcing law and order in Seaquestria or doing nothing. The time spent wasted waiting on the Equestrian response has only worsened the situation, and no matter what we choose there will be repercussions across the nation. Word has already spread about the Equestrian debacle, and there are some calling us fools for ever relying on a foreign power."
+
+Option A: "Fine, we don't need their help to solve our problems."
+  - add_stability = -0.05
+  - add_timed_idea
+  - Grants Idea: "Seaquestrian Policing"
+    Description: "With Seaquestria in chaos, resources are being diverted from the armed forces to ensure that the situation does not grow out of claw. However, the action is still immensely unpopular with the native seapony population."
+  - triggers: hippogriff_abyss.4
+
+Option B: "This chaos is simply temporary, we just have to wait it out."
+  - add_political_power = 200
+  - set_country_flag = HIP_cultists_actions
+  - set_country_flag = HIP_block_political_paths
+  - triggers: mareland.8
+
+--------------------------------------------------------------------------------
+EVENT: mareland.8 [triggered by hippogriff_abyss.3]
+--------------------------------------------------------------------------------
+Title: "Something in the Deep"
+Description: "A month ago, the SS Sunny Hauler, a [EQC.GetAdjective] cargo ship, vanished in the mid-Celestial Sea. While the search was extensive, it was deemed that the ship had sunk with all lives lost. That is, until this morning.\n\nA lifeboat washed up on the shores of the Great Cross. Inside was a pony identified as a crew member of the SS Sunny Hauler. He was highly agitated and lashed out at his rescuers. Eventually, they calmed down enough to recount their chilling tell.\n\nIt turns out that the SS Sunny Hauler had found themselves trapped in thick fog at night, in the middle of the ocean. From there his account turned into one of incoherent ramblings about \"something in the water\" and \"the sweetest music ever heard\". Eventually, the crew of the ship turned on their crew mates and fought each other, letting the ship crash into rocks and leaving no other survivors.\n\nThe crewpony found themselves thrown overboard, adrift in the lifeboat. It was there they witnessed the something they could only describe as \"them\" rise from the waves before dragging the ship below the sea. When asked for more they could only answer with, \"they have returned.\""
+
+Option A: "We should watch the waters..."
+

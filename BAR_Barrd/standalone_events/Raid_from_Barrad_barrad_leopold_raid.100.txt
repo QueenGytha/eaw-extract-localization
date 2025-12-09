@@ -1,0 +1,64 @@
+================================================================================
+EVENT CHAIN: barrad_leopold_raid.100
+
+TRIGGERED BY:
+  [DECISION] BAR_leopold_smash "Leopold's Urge to Destroy"
+           from: BAR_decisions.txt
+  [DECISION] BAR_leopold_war_raid "Leopold Launches a Raid"
+           from: BAR_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: BAR_decisions.txt
+  [DECISION] FROM FROM
+           from: BAR_decisions.txt
+
+Events in chain: barrad_leopold_raid.100, barrad_leopold_raid.1, barrad_leopold_raid.7
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_leopold_raid.100
+--------------------------------------------------------------------------------
+Title: "Raid from Barrad"
+Description: "It seems the fiends of Barrad are not content to confine their activities to within their corrupted lands, and have chosen to launch an attack against us. More disturbingly, locals report sighting bizarre mechanical war constructs among the enemy forces, and as a result some of our troops are frightened at the prospect of facing these clockwork machines in battle. What should we do?"
+
+Option A: "Stand and fight!"
+
+Option B: "Pray for mercy!"
+  - triggers: barrad_leopold_raid.1
+  - triggers: barrad_leopold_raid.7
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_leopold_raid.1 [triggered by barrad_leopold_raid.100]
+--------------------------------------------------------------------------------
+Title: "Successful Raid"
+Description: "Our foes did not stand a chance against our might! The raid went off without a hitch, and in the process we have recovered valuable materials that will be very helpful in advancing our quest for knowledge. Long live the genius Leopold!"
+
+Option A: "Excellent."
+  - clr_country_flag = raid_in_progress
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: barrad_leopold_raid.7 [triggered by barrad_leopold_raid.100]
+--------------------------------------------------------------------------------
+Title: "Press the Advantage?"
+Description: "Now that we have reaped the rewards of our successful raid, it is time to consider our options. Having proved definitively the weakness of our foe, what is stopping us from attacking them again, with all our might? It would be quick, it would be easy, and it would result in us gaining even more wealth and resources..."
+
+Option A: "We will annihilate them!"
+  - declare_war_on
+
+Option B: "We will annihilate them... when the time is right."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - create_wargoal
+
+Option C: "Let's not push our luck."
+  - add_political_power = -100
+  - add_stability = -0.1

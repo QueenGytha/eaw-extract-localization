@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: YAK_form_anti_chrysalis_pact
+================================================================================
+Name: "Anti-Chrysalis Pact"
+Description: "Chrysalis most evil creature on whole continent, and existential threat to great [ROOT.GetName]. But even while [ROOT.GetName] great, Changeling Hegemony greater for now. We need allies to stop get SMASHed by bugs. If allies good or bad not matter. Allies better than Chrysalis, and that good enough."
+
+Prerequisites: YAK_northern_comintern_branch
+Cost: 7 days
+
+Effects:
+  - add_ideas = YAK_anti_chrysalis_pact
+  - Grants Idea: "Anti-Chrysalis Pact"
+    Description: "The Anti-Chrysalis Pact mandates all members oppose Changeling aggression diplomatically, and may pave the way towards closer cooperation against Chrysalis's imperialist ambitions."
+  - triggers: newyaks.38
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.38
+--------------------------------------------------------------------------------
+Title: "Yaks Propose Anti-Chrysalis Pact"
+Description: "The Yaks, while currently under a brutal communist military dictatorship, have proposed a continent-wide Anti-Chrysalis Pact to oppose Chrysalis's imperialist ambitions and have invited us. It lays out the diplomatic denouncements each of us would have to make should any signatory be attacked by the Changeling Hegemony. This pact will not force us to take any specific military action should Chrysalis invade, but the Yaks have made it clear through back channels that we would share intelligence on the Changeling threat and coordinate together more efficiently."
+
+Option A: "Of course, we have no desire to be Chrysalis's next target."
+  - add_ideas = YAK_anti_chrysalis_pact
+  - Grants Idea: "Anti-Chrysalis Pact"
+    Description: "The Anti-Chrysalis Pact mandates all members oppose Changeling aggression diplomatically, and may pave the way towards closer cooperation against Chrysalis's imperialist ambitions."
+  - triggers: newyaks.39
+
+Option B: "We can't risk provoking Chrysalis further."
+  - triggers: newyaks.40
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.39 [triggered by newyaks.38]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Signs!"
+Description: "Happy news! Despite some differences, [FROM.GetNameDef] knows it is stupid to fight Chrysalis alone. We have already traded intel reports, and promised to denounce any further offensive action by Chrysalis against any signatory of the Pact."
+
+Option A: "We strong together!"
+
+--------------------------------------------------------------------------------
+EVENT: newyaks.40 [triggered by newyaks.39]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Does Not Sign"
+Description: "Unfortunately, while [FROM.GetNameDef] fears an invasion by the Changelings, they think formally joining a pact opposed to her would endanger themselves even more by provoking her to target them."
+
+Option A: "We need to be together to be safe!"

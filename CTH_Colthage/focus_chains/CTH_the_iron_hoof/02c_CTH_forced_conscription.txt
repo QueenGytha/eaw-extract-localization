@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: CTH_forced_conscription
+================================================================================
+Name: "Mass Conscription"
+Description: "Many of the soldiers within Colthage's armed forces defected to the Constitutionalist and Coltvan remnants following Zerutra's rise to power in an attempt to prop up the failed regimes. Unfortunately, this has left a mark on our army, with our rank and file and officer corps gutted. To fill these vacancies, we will implement the mass conscription of various lower class Zebras to take back the nation."
+
+Prerequisites: CTH_the_iron_hoof
+Cost: 2 days
+
+Effects:
+  - add_stability = -0.1
+  - add_ideas = service_by_requirement
+  - triggers: colthage_other.103
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.103
+--------------------------------------------------------------------------------
+Title: "Desertion"
+Description: "Sufrit Zerutra was laying on a soft paper mattress resting upon a bed of tropical wood, staring at the starry heavens and the crystal sun. Somewhere under his flank was a report which had troubled him an hour ago, or was it two? Many citizens had been conscripted into the military earlier, to defend the Republic against corrupt elements, but a significant portion of them had deserted the cause, some even joining the rebel forces. It did not matter, what use did Bezelshazzar have for traitors in any case? He smiled, relaxing. The Sufrit turned his gaze downwards, and the painting on the wall began to move with memories. Spears turned to rifles and mountain tops to red flames. The stares of soldiers turned to wicked grins as screams filled his ears. The scene of the Second Zonic War changed to his own crimes. Ransacking bandit camps in the west during Zamilcar's centralisation, and burning villages unwilling to help the Zarcids during the Storm King's reign.
+
+Zerutra started sweating, his body tensing up. "Not again!", he cried out, rolling off the desk, taking cover behind it and drawing his revolver in one motion. The images and the screams did not stop, however. Zalathel and Zamilcar Zarca stood above the flames, staring at the new Sufrit with empty eyes. The Sufrit shouted back, "No, you did this! I was following your orders! I am cleaning up your mess!" With a shaky hoof, he aimed his weapon at the painting, pulling the trigger.
+
+The ring of the gunshot cleansed Zerutra's ears of the screams, and the world returned to normal, a bullet lodged in ancient general Zanzazall's head. The Sufrit slumped down on the floor, leaning on the desk, panting rapidly. "This is for me and for Colthage. They did this. The Zarca's made me do it. This is just necessary, can't they see?" He grabbed the desertion report from the desk, tearing it apart. "I'll show them.""
+
+Option A: "Traitors!"
+  - add_war_support = -0.1
+  - add_manpower = -25000
+  - triggers: colthage_other.104
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.104 [triggered by colthage_other.103]
+--------------------------------------------------------------------------------
+Title: "Zerutrid Deserters"
+Description: "Since seizing power, Bezelshazzar Zerutra has been busy militarising Colthage to an even greater extent than it already was. The illegitimate Sufrit is trying to greatly increase the size of his army, but raising the needed number of soldiers proved impossible with volunteers, since zebras are naturally reluctant to fight for such a ruthless dictator. As a result, his army has been forced to resort to forced conscription.
+
+In contrast, our own revolutionary forces have had no problem finding willing volunteers. The vast majority of Colthaginians are avoiding conscription by the Zerutra regime at all costs, and the ones forced into service are clearly reluctant to fight. His conscripts are deserting by the thousands, with many deciding to join our ranks. Clearly, fighting for freedom is a much more appealing prospect than defending tyranny."
+
+Option A: "Down with the dictator, long live the Revolution!"
+  - add_war_support = 0.05
+  - add_manpower = 25000

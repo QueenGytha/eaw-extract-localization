@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: STW_voluentary_loyalty
+================================================================================
+Name: "Secret Talks"
+Description: "Gabriela is misguided, attempting to take action against the rightful regent of the empire. While, Julius loves his niece greatly he must do what his faith and morals oblige him. As such, he will attempt to make contact with the Archon and pledge assistance in the upcoming conflict."
+
+Prerequisites: STW_pope_boy
+Cost: 5 days
+
+Effects:
+  - triggers: strawberry.19
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.19
+--------------------------------------------------------------------------------
+Title: "Secret Talks"
+Description: "We are preparing to officially join the Archon's cause, but there are still many nobles loyal to Gabriela across the Strawberry Duchy. These could spoil our efforts in countless different ways, from trying to coup us to simply alerting Griffenheim. We must decide what we are going to do to do about them, and proposals range from rooting out and "disappearing" those who are an active threat to us to using political pressure and propaganda to convince them of the righteousness of our cause. Alternatively, maybe the best option is to not stir up too much conflict and attempt to slip under the radar. If we do not escalate, maybe they won't either?"
+
+Option A: "Root out the dissidents!"
+  - add_political_power = 50
+  - set_country_flag = STW_archon_harsh_treatement
+  - Grants Idea: "Rooted Out Opposition"
+
+Option B: "Sway them to our side."
+  - set_country_flag = STW_archon_conversion_therapy
+  - Grants Idea: "Converted Opposition"
+
+Option C: "We will be fine, surely."
+  - add_stability = 0.05

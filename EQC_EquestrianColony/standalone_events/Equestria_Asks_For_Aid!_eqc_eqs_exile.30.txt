@@ -1,0 +1,70 @@
+================================================================================
+EVENT CHAIN: eqc_eqs_exile.30
+
+TRIGGERED BY:
+  [DECISION] EQC_EQS_in_exile "Equestria in Exile"
+           from: EQC_decisions.txt
+  [DECISION] EQC_AES_help "Ask For Help From Aestlonia"
+           from: EQC_decisions.txt
+  [DECISION] AES "Aestlonia"
+           from: EQC_decisions.txt
+
+Events in chain: eqc_eqs_exile.30, eqc_eqs_exile.31, eqc_eqs_exile.32, eqc_eqs_exile.33
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: eqc_eqs_exile.30
+--------------------------------------------------------------------------------
+Title: "Equestria Asks For Aid!"
+Description: "Early this morning, ambassadors from the Equestrian government in exile arrived at our capital. The diplomatic party urgently pleaded for our nation to send them some form of support to try and assist them in their efforts to reclaim their homeland from the changeling menace.
+
+Given our harmonic policies, and Equestria's role and position as the heart and home of harmony in our world, surely we should do something to support them?"
+
+Option A: "Send them guns."
+  - triggers: eqc_eqs_exile.31
+
+Option B: "Send them volunteers."
+  - add_manpower = -500
+  - triggers: eqc_eqs_exile.32
+
+Option C: "We will send them nothing."
+  - triggers: eqc_eqs_exile.33
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: eqc_eqs_exile.31 [triggered by eqc_eqs_exile.30]
+--------------------------------------------------------------------------------
+Title: "Aestlonia Sends Us Aid!"
+Description: "Following our recent request for aid, several shipments of rifles, artillery equipment, grenades and ammunition from Aestlonia have arrived in our ports. These deliveries were followed by a message of support from our friends abroad, combined with remorseful apologies that they cannot do more to help us at this present time."
+
+Option A: "Thank you, friends."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: eqc_eqs_exile.32 [triggered by eqc_eqs_exile.30]
+--------------------------------------------------------------------------------
+Title: "Aestlonia Sends Us Volunteers!"
+Description: "Following our recent request for aid, several shipments of rifles, artillery equipment, grenades and ammunition from Aestlonia have arrived in our ports, alongside a division of 'volunteers' from our allies. They are motivated and prepared to help defend friendship and harmony, no matter what the cost may be."
+
+Option A: "For Harmony."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: eqc_eqs_exile.33 [triggered by eqc_eqs_exile.30]
+--------------------------------------------------------------------------------
+Title: "Aestlonia Refuses To Help!"
+Description: "Our recent diplomatic mission to our allies has come back empty hooved. It seems that our friends, hard pressed by their own issues, are in no position to help us against the Changeling threat."
+
+Option A: "Regrettable."

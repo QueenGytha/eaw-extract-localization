@@ -1,0 +1,56 @@
+================================================================================
+DECISION: DED_shinespark
+================================================================================
+Name: "Demand Fealty From [From.GetLeader]"
+Description: "[From.GetLeader] is a talented necromancer that has convinced the Dread Council to share their knowledge with her. We shall send a message, demanding she recognises [Root.GetLeader] as her sovereign. [From.GetLeader] will surely join us on our quest... or perish like the rest of them."
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - deadempire.56
+  - deadempire.57
+  - deadempire.58
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.56
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Demands Fealty"
+Description: "[From.GetLeader] has demanded our obedience as the Ruler of Necromancers. As her Black Crusade rages on, we could join our fellows in their quest... or stand our ground."
+
+Option A: "Necromancers should stick together."
+  - triggers: deadempire.57
+
+Option B: "[Root.GetLeader] bows to no one!"
+  - add_political_power = 100
+  - declare_war_on
+  - triggers: deadempire.58
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.57 [triggered by deadempire.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Submits to Us"
+Description: "[From.GetLeader] has recognised [Root.GetLeader] as her sovereign and promised to aid us in our quest."
+
+Option A: "As it should be."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: deadempire.58 [triggered by deadempire.56]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Refuses to Bow!"
+Description: "[From.GetLeader] has refused to recognise [Root.GetLeader] as her sovereign, and chose to stand their ground!"
+
+Option A: "Foolishness."
+  - declare_war_on
+  - create_wargoal
+

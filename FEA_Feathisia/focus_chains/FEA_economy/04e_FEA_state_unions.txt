@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: FEA_state_unions
+================================================================================
+Name: "Establish the Staatsvakbond"
+Description: "Prior to the FNV coming to power, Feathisia's unions were numerous, covering a wide range of professions and politics. This created a system where so-called 'unions' were actually run by politically motivated individuals who pilfered from their employees. To fix this corrupt system, the FNV has called for the consolidation of all unions into a single, politically neutral, Staatsvakbond, or state union."
+
+Prerequisites: FEA_labour_battalions
+Cost: 7 days
+
+Effects:
+  - add_ideas = FEA_state_union
+  - Grants Idea: "Staatsvakbond"
+    Description: "The State Union is a way to finally stop the influence of the meddling labour unions. By having labour under state control, we have made more straightforward regulations and wage contracts that favour us. This has increased our production, with only an acceptable loss in labour conditions."
+  - triggers: feat.16
+
+--------------------------------------------------------------------------------
+EVENT: feat.16
+--------------------------------------------------------------------------------
+Title: "Union Protests"
+Description: "Leaders of local unions have called for protests against our administration. Workers have taken to the streets, causing minor political upheaval in the areas they're functioning."
+
+Option A: "Who cares about what they think?"
+  - add_political_power = -25
+  - add_stability = -0.02

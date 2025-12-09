@@ -1,0 +1,99 @@
+================================================================================
+FOCUS: NIM_New_Nimbusia
+================================================================================
+Name: "The New Nimbusia"
+Description: "With the last of the critical problems facing our nation dealt with, the time has come to deal with the other members of the River Coalition. Whatever they may decide to do, our victory can never be erased from the annals of history.
+
+Glory to the Helots, slaves no more!"
+
+Prerequisites: NIM_Open_For_Business AND NIM_Hold_Elections AND NIM_Strong_United
+Cost: 10 days
+
+Effects:
+  - triggers: nimbusia_revolt.5
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.5
+--------------------------------------------------------------------------------
+Title: "The Conference Regarding The Nimbusian Issue"
+Description: "It seems that the River Coalition has finally decided to react to our revolution, as a letter from the leaders of the Coalition arrived by envoy yesterday. The letter reads as follows:
+
+"To the new leaders of Nimbusia
+
+The recent events in Nimbusia have created a large upheaval, both in Nimbusia and in the wider Coalition. Lawlessness and poverty seem ready to consume the Nimbusian region, and as such an official conference has been scheduled to deal with this matter. Be advised that this warning is only a matter of politeness, as Nimbusias representatives within the Coalition have yet to be determined, and as such you will not be provided with the privilege of attending. We hope that this warning will encourage you to establish the rule of law as soon as possible, lest drastic measures are taken.
+
+Best regards
+-The Council of the River Coalition"
+
+There is little we can do at this point, we are at the mercy of the vultures of the River Coalition that now circle the cadaver of Nimbusia. We can only hope that we have pleased them."
+
+Option A: "Horsefeathers."
+  - triggers: nimbusia_revolt.6
+  - triggers: nimbusia_revolt.7
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.6 [triggered by nimbusia_revolt.5]
+--------------------------------------------------------------------------------
+Title: "Invitation To The Conference Regarding Nimbusia"
+Description: "Due to the recent upheavals that have gripped Nimbusia, an emergency conference has been called to determine the River Coalition's reaction to the Nimbusian issue. As a member of the Coalition, we are entitled to attend the conference. If the Nimbusians can't get their act together a policing action may be required."
+
+Option A: "Interesting."
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.7 [triggered by nimbusia_revolt.6]
+--------------------------------------------------------------------------------
+Title: "The Conference Begins"
+Description: "The date of our judgement seems to have arrived, as various officials from the River Coalition gathered to discuss the so-called "Nimbusian problem" We have previously been threatened with direct military intervention if the Coalition is not satisfied with our progress, and we have received frustratingly little feedback on what we are actually supposed to do. In the end, we can only wait and hope for a merciful judgment."
+
+Option A: "What will their consensus be I wonder?"
+  - triggers: nimbusia_revolt.9
+  - triggers: nimbusia_revolt.8
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.9 [triggered by nimbusia_revolt.7]
+--------------------------------------------------------------------------------
+Title: "The Nimbusian Reconstruction Authority"
+Description: "It seems that we have managed to please the vague whims of the Coalition, and our government has been declared legitimate. Although they insist on creating a Nimbusian Reconstruction Authority, which will oversee our every action, effectively turning us into a protectorate of the Coalition, but the fact remains that we have earned our freedom. Shipments of food and water, along with soldiers to help secure the country are already arriving. We made it, we are finally free to return to our homes."
+
+Option A: "The road was long and hard."
+  - triggers: nimbusia_revolt.11
+
+Option B: "But those conditions... they are a sham!"
+  - create_wargoal
+  - triggers: nimbusia_revolt.12
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.11 [triggered by nimbusia_revolt.9]
+--------------------------------------------------------------------------------
+Title: "Order Restored In Nimbusia"
+Description: "The new Helot government has wisely decided to accept our terms, and our troops are now preparing to move in to help them secure the country. Additionally, our advisers will be present at most levels of government to help them manage the country. Massive shipments of food, water, and other essentials are ready to be delivered to distribution centers across Nimbusia. Nimsuaia was ravaged by the war and the specter of a possible famine still looms over the country. Rebuilding Nimbusia will certainly be a herculean task."
+
+Option A: "Great!"
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.12 [triggered by nimbusia_revolt.11]
+--------------------------------------------------------------------------------
+Title: "The Helot Reply"
+Description: "It seems that the Helots have not taken our offer of aid very well, claiming that our offer was nothing more than "Naked Imperialism". This has come as a rather large surprise to our government, as most ponies assumed that the Helots had little chance of surviving without external aid. Well, if they want to die on their little hill, we will be happy to assist them."
+
+Option A: "Those fools."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.8 [triggered by nimbusia_revolt.12]
+--------------------------------------------------------------------------------
+Title: "The Nimbusian Policing Action"
+Description: "After the conference concluded the River Coalition has officially declared our government a "Detestable gathering of bandits and warlords", the various militaries of the Coalition are now surging across the border, and we seem hopelessly outgunned. It would take a military genius to save us from this mess. But we Helots have faced impossible odds and triumphed, to arms comrades. Perhaps we will die, but if we do it will be as free ponies, glory to the Helots!"
+
+Option A: "I have lived as a slave, and I have lived as a free pony, but I will die a Helot!"
+  - create_wargoal
+  - triggers: nimbusia_revolt.13
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.13 [triggered by nimbusia_revolt.8]
+--------------------------------------------------------------------------------
+Title: "The Nimbusian Policing Action"
+Description: "After a thorough review of their policies and recent actions, we have determined that the current "government" of Nimbusia is little more than a collection of petty warlords and bandits. If we are to save any shred of Nimbusia, we will have to remove them from power. While it might seem like their army is weak and untrained, we cannot get overconfident. Hubris killed the Citizens of Nimbusia, it shall not defeat us."
+
+Option A: "We will restore order."
+  - create_wargoal

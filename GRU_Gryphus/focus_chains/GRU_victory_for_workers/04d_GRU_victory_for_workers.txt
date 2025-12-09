@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: GRU_victory_for_workers
+================================================================================
+Name: "A Victory For The Proletariat"
+Description: "We did it! Against the mercenaries of the Gryps-Süd GmbH and the fanatics of the Order of Opinicus we fought and we triumphed! Yet, we must not get too drunk on our victory. This is not the end, rather it is a beginning."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_political_power = 100
+  - add_stability = 0.05
+  - triggers: gryps.53
+
+--------------------------------------------------------------------------------
+EVENT: gryps.53
+--------------------------------------------------------------------------------
+Title: "First Rada of the Union"
+Description: "As the dust finally settles, emerges a nation free from the three tyrannies of the Council, the Order and the Company. Unfortunately, the rushed nature of our revolution means our provisional government has focused almost solely on the fight and the new Gryphussian state apparel is virtually non-existent. Many griffons have fought for us, not out of an informed adhesion to the socialist ideal but out of hatred for the old order. In a way, we found ourselves in the same situation as the free Gryphussians of old.
+
+To remedy the situation, the provisional government under has unanimously agreed to disband itself and call for a general Rada of all Gryphus. All villages, tribes, sicz, old knightly estates and urban districts have been called to send a freely elected representative. The few trade unions of Gryphus and revolutionary military units have also been allowed to send their own elected representatives.
+
+Sadly, despite the great expectations over the first people's Rada, the debates over the construction of our revolutionary state has boiled down to a binary choice for leadership. The first is Aniela Gryfoń, the heroine of the revolution, who led our troops to victory. She's tremendously popular among the army and the interior's representatives, especially the former Order's serfs. Her grasp of socialist ideals is however a little vague and she seems primarily focused on securing the country against any return of the griffonian knights. The second choice is Edward Piórowski, an intellectual who organized and presided the provisional government. Very popular in the coastal cities in which he organized the workers against the Company, he has lost a lot of support during the Rada. His ideological speeches in favor of mutualism has fallen on deaf ears among many countryside. He also underwhelmed the crowd by calling for reconciliation and open claws approach to the foreign minorities. The union workers have however kept their unanimous support for him and he was applauded for Sicameonese and Herzlander citizens who worry about Aniela's Gryphussianocentric views.
+
+After lengthy debates, a leadership vote was called. Whatever the result is, the race promises to be very close."
+
+Option A: "War heroine Aniela and the Workers' Party!"
+  - set_country_flag = GRU_thotalism
+  - triggers: gryps.67
+
+Option B: "Activist and intellectual Edward and the Solidarity movement!"
+  - set_country_flag = GRU_confederacy
+  - triggers: gryps.67
+
+--------------------------------------------------------------------------------
+EVENT: gryps.67 [triggered by gryps.53]
+--------------------------------------------------------------------------------
+Title: "Sunrise in Gryfów"
+Description: "The city now to be known as Gryfów - formerly Grypsburg - was once a bustling market town deep within the Gryphussian interior before the crusaders arrived. With their religious zeal they occupied the town as their base of operations, bestowing it with a proper Herzlander name and cementing its status as a stronghold of the Opinicus Order. Campaigns of terror and intimidation against the local population ground them into submission as their native culture, language, and traditions were systematically repressed - actions taken with the best interests of the natives in mind, you understand; only the superior Herzlander culture and martial spirit of the knights could protect Gryphus against the Riverlander threat.
+
+Our colonisers now lie defeated by the people of Gryphus, and the stranglehold of the Opinicus Order over the Gryphussian interior has finally been broken. As celebrations erupt all over the new country, the native people of Gryfów have now found the courage to reclaim their city for themselves. A new age dawns over Gryphus, and the people of Gryfów shall be the vanguard of this Brave New World."
+
+Option A: "To a People's Gryphus!"
+  - add_political_power = 30

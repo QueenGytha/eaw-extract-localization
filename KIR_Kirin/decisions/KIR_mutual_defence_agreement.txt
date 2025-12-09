@@ -1,0 +1,22 @@
+================================================================================
+DECISION: KIR_mutual_defence_agreement
+================================================================================
+Name: "Propose [FROM.GetAdjective] Mutual Defence Pact"
+Description: "Propose a Mutual Defence Pact between the Realm of Kiria and [FROM.GetNameDef]."
+
+Cost: 75 political power
+
+Triggered Events:
+  - kirin.500
+
+--------------------------------------------------------------------------------
+EVENT: kirin.500
+--------------------------------------------------------------------------------
+Title: "[From.GetName] proposes Mutual Defence Pact with [Root.GetName]"
+Description: "[From.GetNameDefCap] has proposed that a Mutual Defence Pact be signed between our two nations.\n\nUnder the terms of the pact, we would be obliged to come to each other's defence if one of us is attacked by a third-party belligerent.\n\nThere would also be the enactment of close military cooperative ties between us, including military access and naval docking rights, to facilitate our mutual defence.\n\nFinally, a non-aggression pact will be enacted, ensuring that there will be no war between our two nations."
+
+Option A: "They are trustworthy allies. We say yes."
+  - set_country_flag = has_mutual_defence_agreement_with_KIR
+
+Option B: "This is not in our best interests. We say no, for now."
+

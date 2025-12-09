@@ -1,0 +1,184 @@
+================================================================================
+FOCUS: CTL_no_mercy_for_the_axis
+================================================================================
+Name: "The Axis of Evil"
+Description: "The Axis of Chital was not merely an axis of resistance, but one of evil - bent on destroying the very foundations of orderly Chitali society. Even more worrying, Arad the Karkadanni has given us concrete evidence that Hira, not Bhushan, was the true mastermind behind the Axis. We may have underestimated the spymistress, but now, we will right all these past wrongs, and crush this great evil."
+
+Prerequisites: (CTL_strict_traditionalism OR CTL_purge_the_puppetmasters) AND CTL_a_new_spymaster
+Cost: 2 days
+
+Effects:
+  - remove_ideas = CTL_axis_of_chital
+  - triggers: chital.100
+
+--------------------------------------------------------------------------------
+EVENT: chital.100
+--------------------------------------------------------------------------------
+Title: "Mission Accomplished?"
+Description: "The council was assembled. Every military leader that Jakob trusted, alongside Arad of course was sitting at the round table, remaining at attention for the word of the Diwan. "Report," Jakob ordered. "What have you all found on Hira?"
+
+"Too much," one of the officers responded. "We've searched and found multiple files linking the entire Axis to obstructing various projects in the South, intentionally forcing them to fail to make Ostkranbi look weak. It seemed that Hira was willing to go to any cost to force concessions from the Yaril."
+
+They all nodded. "Hira was also sending military information to the rebels," another general said. "Giving away all our troop movements, leading them into ambushes or warning them into incoming attacks. Was it not for her, I doubt they'd have lasted long?"
+
+"They wouldn't have existed at all." A third deer slammed a file onto the table, pushing it over for Jakob to look at. "Arad was right; she was behind the whole communist plot the entire time. It started and was funded by her. The Yaril seemed to have caught a bit onto it, but even he did not find the full extensive support Hira gave."
+
+Jakob nodded; this was good. While these plots were insidious, at least they could finally end with the inevitable death of Hira soon. "And what about you?" he asked the last stag present. "Do you have anything to report?"
+
+"Other than that Hira was behind that one time the Yaril got sick from eating the wrong dinner, no." Somedeer in the room snickered; the event had been rather humorous at the time, at least for some.
+
+"Then it's decided." Jakob got up and stared at each of his military leaders in the eyes, his expression resolute. "It's time to end this farce. We will go south, and bring an end to the final threat of Chital. There will be no mercy this time.""
+
+Option A: "How could they not see it?"
+  - add_stability = -0.05
+  - triggers: chital.101
+
+--------------------------------------------------------------------------------
+EVENT: chital.101 [triggered by chital.100]
+--------------------------------------------------------------------------------
+Title: "Catching The Chameleon"
+Description: "Ivar Hoversholm, usually not one for emotions such as fear, was downright terrified.
+
+Jakob first taking power was bad enough. The military deer had never liked the politician, nor the political ways that he had used to get ahead in the council. As he consolidated himself more and more, however, the writing on the wall was clear. Ivar frequently had nightmares of what could happen; himself tied up, being sacrificed in some elaborate viking ritual to the old Olenian gods, Jakob overseeing the entire event. So instead, he had quietly left Ostkranbi back to his home estate in Hamaholm and done not much else since. A few words of support to the country's economics and political system, and he hoped that eventually he would be forgotten about and this would all be over.
+
+That idea was shattered with a rude awakening by the Chitali military.
+
+Ivar opened the door to see the last deer he was hoping to even meet again leading the armed group. "Jakob!" he said, trying to put on a friendly face. "It's very good to see you again, what brings you to my estate?"
+
+"You're under arrest for conspiring against Chital and treason," he responded, his soldiers already moving to grab Ivar. "You've been implicated in multiple proxy wars orchestrated by Hira, and thus will stand trial. Your schemes are over."
+
+"I... but you..." the republican sputtered, trying to find a defence. "You can't do this to me! I've been nothing but loyal to Chital!"
+
+"Your words might have worked on the Yaril, but not today." He gave a motion to his soldiers. "Take him away. We have bigger problems to deal with now.""
+
+Option A: "Looks like this one wasn't as traditionalist as he claimed..."
+  - set_country_flag = CTL_ivar_is_marginalized_smh
+  - clr_country_flag = CTL_ivar_is_neutral_smh
+  - triggers: chital.102
+
+--------------------------------------------------------------------------------
+EVENT: chital.102 [triggered by chital.101]
+--------------------------------------------------------------------------------
+Title: "The March South"
+Description: "Haarihus, overnight, had been transformed. What was once a minor city in the south had been turned into a forward military base, the outskirts of the city home to an entire army's worth of soldiers armed with the most modern weaponry Chital could offer. In the command tent, three deer stood looking over the maps on the table; Pensha Rashanth, Ieffri Huddarnen, and of course Jakob himself.
+
+"The Axis is cornered," Ieffri reported, pointing his hoof at various points on the map near Mahorna. "They have nowhere to run, and we've confirmed they're all that's left now. Bhushan's sister, Marsha has taken his place as leader of the Tuya; while being even more radical than him, she has none of his charisma and should pose little threat. Hira is our primary target."
+
+Jakob slowly nodded, his hooves a bit shaky. Back in Ostkranbi, he had been so ready for another fight, to win yet more battles for glory, but the trip to the south had taken its toll. He felt more tired than ever, even though he had gotten plenty of sleep.
+
+"Sir?" Jakob snapped back to attention to see Pensha looking concerned at him. "Are you sure you want to do this? I or Ieffri could easily go in your stead to defeat the rebels if you need more time to recover-"
+
+"No," the old viking replied quickly. "No, that won't be necessary. I need to do this. One last battle for House Kudlinen, to defend Chital and the bloodline." He raised a hoof as if to single his imminent triumph. "Let this be my final victory in service of the country, to end the rebellion and bring stability to all Chitali people!"
+
+Both of the other two generals looked at each other with worried expressions, but they slowly nodded along. "Of course, Diwan," Ieffri responded. "Let Ukko bring you victory.""
+
+Option A: "Marsha and Hira shall be crushed!"
+  - triggers: chital.103
+
+--------------------------------------------------------------------------------
+EVENT: chital.103 [triggered by chital.102]
+--------------------------------------------------------------------------------
+Title: "The Battle Of Mahorna"
+Description: "It was a chaotic thing, war. Countless deer fought in the fields and the hills, pushing back and forth inch by inch as this was not some protracted war of trenches and artillery, but a bloody free-for-all between warriors. There was still gunfire, of course, but countless Tuya and Chitali soldiers had given up their firearms to draw their war axes and charge headfirst into the fray. Jakob was right at the front, feeling the old rush of battle course through his veins.
+
+It was a complete rout. Without Bhushan, the forces of the Tuya were disorganized and completely unready for an assault. Countless bodies were littered on the ground, blood soaking the grass and dirt. In fact, the entire affair was much faster than Jakob had anticipated; Hira and Marsha were already dead, and the battle seemed to be drawing to a close.
+
+With a mighty swing of his waraxe, Jakob expertly parried a strike from a revolutionary before delivering a deep blow to the stag's shoulder, than turning to strike another fatal wound at the other deer who had just grabbed his weapon. It brought back old memories of his glory days, when he and his brother or even Aatto would be fighting side by side, bringing glory to Chital no matter where they went...
+
+Jakob stumbled. One of his hind legs was weak, too weak. The tiredness had returned in full force; even the battle was not enough to keep him going anymore. His brain woozy, he stepped backwards, trying to get a bearing on things. It was just battle-weariness, he told himself. He was getting a little old, and that was it. Once he got back to camp, everything would be fine.
+
+Everything would be just fine..."
+
+Option A: "At least we eliminated the Gurats..."
+  - add_stability = 0.05
+  - add_manpower = -5000
+  - set_country_flag = CTL_hira_is_dead_smh
+  - clr_country_flag = CTL_hira_is_unhappy_smh
+  - triggers: chital.104
+
+--------------------------------------------------------------------------------
+EVENT: chital.104 [triggered by chital.103]
+--------------------------------------------------------------------------------
+Title: "Sight"
+Description: "It was dark. So dark. The absence of light was oppressive, beating down on Jakob and making him weak. He couldn't see anything, or perhaps there was nothing to be seen. Was this death? Was this what awaited the future of all warriors, nothing but the black void?
+
+And then, there was something. He saw himself, but it was not him. He was much younger, much happier, much more himself. He saw his brother, a deer he had not seen in a long time, and his wife. He saw Aatto, still a young stag, looking curiously at everything around him. It was his old family, everyone he had lost over the years, all the people that he had been forced to see taken from him one by one. But what did it mean?
+
+But soon, he saw him. Benjen V, his nephew. The newborn is still blissfully unaware of the world around him. Jakob saw himself take the child in his hooves, hold him like he was his own child, saw his own self smile with his family as Aatto kept watching his younger brother and Benjen IV laughed at his brother going soft. Back when things were better, back when things made sense.
+
+That was when it finally hit him. How could he be so blind? Benjen was his family, and he had gotten so caught up in saving Chital that he had neglected his own nephew. Benjen would always be Benjen, and he was the Yaril that Jakob, as his uncle, was supposed to guide and support, not control. It was not his son that Benjen IV and Aatto would be ashamed of, but himself.
+
+Things became brighter. The child Benjen stared at Jakob, the real Jakob, light coming from his eyes. And when things finally became unbearable, the old deer jolted back awake, finding himself on the floor in the palace of Ostkranbi. His mind was still in pain; a stroke was what he suffered.
+
+There was no doubts now; Jakob the Grey did not have much time left for this world."
+
+Option A: "Ukko save me..."
+  - add_stability = -0.1
+  - triggers: chital.195
+
+--------------------------------------------------------------------------------
+EVENT: chital.195 [triggered by chital.104]
+--------------------------------------------------------------------------------
+Title: "The Succession of the Diwan"
+Description: "An emergency meeting had been called immediately. As it turned out, a servant of the palace had discovered Jakob's body while he was unconscious and had reported it immediately, fortunately to the military council. Panic had not yet set in, but news of the Diwan's ailing state was sure to spread sooner or later, and something had to be done. They could only keep the staff silent for so long.
+
+"...Is it true?" Pensha Rashanth asked the Diwan as he slowly sat down in his chair, having barely recovered from his stroke. "Are you..."
+
+Jakob nodded. "It seems Ukko finally calls for me. I fear I may not have much time left."
+
+The council immediately went up in uproar. Chaos reigned as deer turned against deer, arguing over who's fault it was and who did what that could have caused Jakob's strength to fail so. The noise was maddening, and eventually, Jakob slammed a hoof onto the table as hard as his body allowed him to. "Silence!"
+
+"This has been approaching for a long time. Now we must turn to the future of Chital, one without me. I will be appointing a successor as Diwan soon, and until then I expect all of you to run Chital while I am absent. The Chitali people may know of this, but ensure that peace and stability remain in the realm above all else. I trust you to perform the tasks I have assigned with the utmost importance."
+
+"And what about you?" Pensha questioned. "What are you going to do?"
+
+The ageing deer sighed. "I... I must speak to the Yaril, prepare him for my passing. We will have much to discuss.""
+
+Option A: "It has been a long time coming."
+  - triggers: chital.196
+
+--------------------------------------------------------------------------------
+EVENT: chital.196 [triggered by chital.195]
+--------------------------------------------------------------------------------
+Title: "The Hard Truth"
+Description (variant 1): "When Jakob the Grey had called for the Yaril, he had responded almost immediately, taking time off for a meeting with him within hours. It had been a slow day, with little for him to attend to personally, and he was looking forward to speaking with his uncle again. After all, he still had not told him how the war in the south had gone; all that had been relayed back was that it was a stunning success, with Jakob once again proving his great skill in battle. Benjen was never a warrior, but he had great respect for Jakob and his many stories of war both on land and at sea.
+
+"So uncle, what's so important today?" he asked, pouring two glasses of brandy. "Another lecture? A meeting with the council? You do still need to tell me about the battle at Mahorna, I do want to hear your tale of victory from it sooner or later-"
+
+"I'm dying, Benjen."
+
+Everything stopped. Benjen froze, the glass he had in his hoof falling and shattering on the floor. He saw his uncle give a grunt; even now, he left little room for mistakes such as that. "I... what? What do you mean, uncle?"
+
+"I had a stroke hours ago," Jakob explained, his voice softer than it had been in years. "Ukko calls, Benjen. There is not much time left for me here."
+
+"No, no, you can't die now!" Benjen struggled to maintain his composure in front of his uncle, his hooves shaking even more now. "I've already lost father and Aatto, I can't lose you too! Not now! I... I..."
+
+Jakob watched his nephew as tears began to form. It was difficult to watch others go, it was true. Jakob had wept for his brother, and for his other nephew when they had moved on. But what was hardest of all, was seeing the suffering your own passing brought, for you were powerless to stop it. "I have complete trust in you to rule without me. You have learned from your mistakes, and you will continue learning. It will be up to you to carry on the legacy, just as it is up to me to spend the time I have left as best I can."
+
+The Yaril was unable to respond. Jakob did not expect him to. "I will be choosing a successor as Diwan soon," he continued. "They will advise you as I have, and help you in ruling Chital. They will also take over much of the duties I currently perform, which I will soon become too weak to do. Until then..." Jakob offered a hoof to his nephew. "Can you join me in spending the time I still have? As family?"
+
+Benjen looked at his uncle's outstretched hoof before wiping his own tears and pulling Jakob into an embrace. "Of course, uncle," he said, holding him tight. "Of course.""
+Description (variant 2): "Jakob the Grey had few regrets in his long and storied life. He had driven off fleets of sea-kings, led armies to victory in battle, and remained forever loyal to the House of Kudlinen in its reign over the Yarildom. He was one of the greatest heroes of the realm, a name many in the military sung in praise of his exploits, wishing to one day be like the great Jakob.
+
+And yet, nothing weighed quite as much on his heart as how he had treated the deer before him.
+
+Benjen V made his annoyance at being summoned clear as he took a seat opposite from his Diwan, taking the chance to speak first. "What is it this time, uncle? Here to berate me again? Banish more of my friends away? Or are you here to teach a lesson now that the Axis is gone, and tell me I was wrong to form the council in the first place?"
+
+"No." Jakob's voice was soft, softer than it had been in years. It betrayed his weakness, something he had tried for years to keep hidden except in private moments. "I'm here to apologize. For everything."
+
+The Yaril scoffed. "A bit late for that, don't you think? And what brought on the change of heart this time? Does one of your advisors finally need me for something? Are you hiding a speech you need me to read again?"
+
+"I'm dying, Benjen."
+
+The monarch froze, his anger fading away to shock. His hooves dropped and he stared at his uncle, who refused to meet him in the eyes. "I had a stroke. There is not much time for left for me, and I have realized... you will soon have to rule without me. It is my fault for being short-sighted, for trying to sideline my own family. It will be up to you alone to carry on the legacy. And it is up to me to make the most of the time I have left."
+
+The two were silent. "So, what will happen then?" Benjen asked, once again back to his timid self. "If you can not be Diwan soon anymore..."
+
+"I will be appointed a successor soon. They will help you in ruling the country. I put my faith in them to rule well. And I put my faith in you-" he said putting a hoof weakly on his nephew "-not to rule as I would want, but as you believe you should."
+
+"I..." Benjen pulled Jakob into an embrace. "I will do my best."
+
+"That's all I ask, Benjen.""
+
+Option A: "There is always an ending to every story."
+  - set_country_flag = CTL_jakob_health_scare

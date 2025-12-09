@@ -1,0 +1,32 @@
+================================================================================
+EVENT CHAIN: war_justification.5
+
+TRIGGERED BY:
+  [EVENT] war_justification.5
+
+Events in chain: war_justification.5, war_justification.205
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.5
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Brings Revolution to [From.GetName]"
+Description: "'While we have consolidated the socialist society in [Root.GetName], many nations still suffer under the despots of old. The workers of [From.GetName] have no voice, no means to organize, and any attempts to institute socialism will be crushed savagely by the [From.GetLeader] regime. We cannot wait for the gears of the international revolution to turn for the [From.GetAdjective] people. With the revolution we have proven that we could crush the capitalist oppressors here, and we will crush the oppressors in [From.Capital.GetName] as well!'
+
+[Root.GetLeader] has abandoned all attempts at diplomatic rhetoric towards [From.GetRulingParty]-controlled [From.GetName]. The quest to eradicate all borders is now strictly focused on eradicating their borders."
+
+Option A: "[From.GetAdjective] workers, your liberation is near!"
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.205
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.205 [triggered by war_justification.5]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Bring Revolution to [Root.GetName]"
+Description: "'While we have consolidated the socialist society in [From.GetName], many nations still suffer under the despots of old. The workers of [Root.GetName] have no voice, no means to organize, and any attempts to institute socialism will be crushed savagely by the [Root.GetLeader] regime. We cannot wait for the gears of the international revolution to turn for the [Root.GetAdjective] people. We have proven that we could crush the capitalist oppressors here, and we will crush the oppressors in [Root.Capital.GetName] as well!'\n\n[From.GetLeader] has abandoned all attempts at diplomacy with our government. The communist task of eradicating all borders is now strictly focused on eradicating our borders."
+
+Option A: "[Root.GetLeader] is a better ruler than any revolutionary opportunist!"

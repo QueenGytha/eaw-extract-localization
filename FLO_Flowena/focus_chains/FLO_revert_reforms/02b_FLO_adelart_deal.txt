@@ -1,0 +1,87 @@
+================================================================================
+FOCUS: FLO_adelart_deal
+================================================================================
+Name: "A Deal With Adelart"
+Description: "Like us, Adelart have seceded from a nation of oppressive feudal lords. It is therefore our obligation to help them -- especially because out of desperation they might sign a deal that is profitable for us."
+
+Prerequisites: FLO_encourage_patrician_investment
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.33
+
+--------------------------------------------------------------------------------
+EVENT: flowena.33
+--------------------------------------------------------------------------------
+Title: "A Proposal To Adelart"
+Description: "Today Bruno met with the Seigneurie and discussed the possibilty of sending an offer to the wayward land of Adelart. The area has very large deposits of oil underground, but oil drilling operations are nowhere near as expansive as they could be, primarily because the rogue state lacks capital funds. Bruno suggested they could all invest in Adelart in exchange for a share of the profits gained from selling the petroleum.
+
+However, that wasn't the only idea he had in mind. Greifwald has no desire to recognize their independence, just like Pomovarra refuses to recognize our own. It is clear Adelart wishes to find an ally to aid them, and we could be such an ally. On one condition however: They give us complete control of half their oil production.
+
+It was up to the patricians of the council to decide what kind of offer Adelart would receive."
+
+Option A: "Offer to guarantee their independence."
+  - triggers: flowena.34
+
+Option B: "Offer to invest in their production."
+  - triggers: flowena.37
+
+--------------------------------------------------------------------------------
+EVENT: flowena.34 [triggered by flowena.33]
+--------------------------------------------------------------------------------
+Title: "Flowena Offers A Deal"
+Description: "Surprising visitors arrived in [Root.Capital.GetName] today. A group of envoys had been sent by the patricians of the tiny city-state of Flowena to propose us a deal.
+
+[Root.GetLeader] received them and met them in person. They said Flowena, as a fellow nation that had freed itself from feudal oppression, offered to guarantee our independence and hire mercenaries to defend us if we were ever attacked. In return, however, they requested payment. When [Root.GetLeader] asked them to elaborate, they said their employers did not wish gold, but black gold. The patricians desired control of half of our oil drilling operations.
+
+It would be a heavy price to pay, but perhaps it would be worth it?"
+
+Option A: "Let them have their black gold."
+  - triggers: flowena.35
+
+Option B: "We can survive on our own."
+  - triggers: flowena.36
+
+--------------------------------------------------------------------------------
+EVENT: flowena.35 [triggered by flowena.34]
+--------------------------------------------------------------------------------
+Title: "Adelart Accepted The Offer"
+Description: "Good news! Our envoys have returned from Adelart with a signed contract. The forest griffons have agreed to cede control of half their oil drilling operations in exchange for a guarantee of independence."
+
+Option A: "Most excellent."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.36 [triggered by flowena.35]
+--------------------------------------------------------------------------------
+Title: "Adelart Refused The Offer"
+Description: "Unfortunate news! Our envoys have returned from Adelart with an unsigned contract. The forest griffons had no interest in our offer and said they will do fine on their own, without our aid."
+
+Option A: "Bon sang!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.37 [triggered by flowena.36]
+--------------------------------------------------------------------------------
+Title: "A Proposal From Flowena"
+Description: "Surprising visitors arrived in [Root.Capital.GetName] today. A group of envoys had been sent by the patricians of the tiny city-state of Flowena to propose us a deal.
+
+[Root.GetLeader] received them and met them in person. They said Flowena was interested in investing in our nascent petroleum industry and help us expand our drilling operations. In return, they would receive a share of the resulting profits. It is a tempting offer, but do we truly need their help? Perhaps we would profit more from refusing their proposal."
+
+Option A: "Let us work together!"
+  - triggers: flowena.38
+
+Option B: "We don't need their gold."
+  - triggers: flowena.36
+
+--------------------------------------------------------------------------------
+EVENT: flowena.38 [triggered by flowena.37]
+--------------------------------------------------------------------------------
+Title: "Adelart Accepted The Offer"
+Description: "Good news! Our envoys have returned from Adelart with a signed contract. The forest griffons have accepted our investments in return for a share of their oil profits. The first shipments of gold will arrive shortly."
+
+Option A: "Merveilleux!"
+  - add_political_power = 50
+  - add_ideas = FLO_oil_profits
+  - Grants Idea: "Oil Profits From Adelart"
+    Description: "We have invested in Adelart's oil drilling operations and in return have received a share of the profits."

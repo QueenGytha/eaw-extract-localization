@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: imperial.117
+
+TRIGGERED BY:
+  [DECISION] GRI_attache_decisions "The Changeling-Griffonian Attaché"
+           from: GRI_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: GRI_decisions.txt
+  [DECISION] CHN "Changelingia"
+           from: GRI_decisions.txt
+
+Events in chain: imperial.117, imperial.118, imperial.119
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.117
+--------------------------------------------------------------------------------
+Title: "The Military Exchange Program"
+Description: "The griffons have once again approached us with an offer of expanding our mutual cooperation. This time they propose an army exchange program, which would further expand upon the activities of the attaché. We would share military doctrine, formations, organizations, tactics and more, and adopt the ones that seem beneficial to us.
+
+While the griffon way of war can continue to augment our own, this also means revealing everything we know about warfare to them. This might prove to be unwise in the long run, after Equestria is defeated and the Empire reunited."
+
+Option A: "For now, we need their aid and experience."
+  - triggers: imperial.118
+
+Option B: "This is a foolish idea."
+  - triggers: imperial.119
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.118 [triggered by imperial.117]
+--------------------------------------------------------------------------------
+Title: "The Changelings Accept"
+Description: "[From.GetLeader] continues to express interest in expanding our mutual cooperation. They have approved our proposal for a military exchange program and are willing to share all of their doctrines, formations and tactics. By sharing our strengths, we will grow even stronger, and no one will be able to stop us!"
+
+Option A: "Wunderbar!"
+  - set_country_flag = GRI_proposal_accepted
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.119 [triggered by imperial.117]
+--------------------------------------------------------------------------------
+Title: "The Changelings Decline"
+Description: "Sadly, [From.GetLeader] has denied our offer for now. Sharing even more of our military tactics and doctrine would cross the line, apparently, and the current level of cooperation is enough and does not require expansion. It seems they jealously guard their military secrets and do not want to share them with anyone, even their closest allies.
+
+However, if we continue to reason and appeal to them, perhaps they will understand that cooperation could only be beneficial for both of us. That will take time and effort, however, as [From.GetLeader] can be very stubborn sometimes."
+
+Option A: "...Do they even consider us allies?"

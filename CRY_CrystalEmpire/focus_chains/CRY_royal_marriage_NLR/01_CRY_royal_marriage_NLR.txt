@@ -1,0 +1,75 @@
+================================================================================
+FOCUS: CRY_royal_marriage_NLR
+================================================================================
+Name: "Lunar Marriage"
+Description: ""Nightmare Moon. A fitting name, when you think about it. And now it's come to this. An old enemy made into my wife. Never let it be said that I don't have a sense of humour.""
+
+Prerequisites: CRY_nlralliance
+Cost: 10 days
+
+Effects:
+  - triggers: crysom.35
+
+--------------------------------------------------------------------------------
+EVENT: crysom.35
+--------------------------------------------------------------------------------
+Title: "Marriage with [NLR.GetLeader]"
+Description: "Today King Sombra publicly announced that he wishes to marry [NLR.GetLeader] of the Lunar Empire. This will of course significantly strengthen the relationship between [CRY.GetName] and [NLR.GetName]. However, we are yet to hear [NLR.GetLeader]'s reply."
+
+Option A: "Oh boy."
+  - triggers: lunas.27
+  - triggers: news.36
+
+--------------------------------------------------------------------------------
+EVENT: lunas.27 [triggered by crysom.35]
+--------------------------------------------------------------------------------
+Title: "King Sombra Proposes to Nightmare Moon"
+Description: "At our headquarters today arrived a letter addressed to the Queen of the Night herself from King Sombra of the Crystal Empire. It was a love letter, and a proposal. Sombra laid out his feelings for all to see, and spoke very highly of Nightmare Moon and her nation. It seems that he wants to marry her, and in so doing create an alliance to shake the world. However, some aides remind Her Majesty of the rumours that Sombra once courted Celestia, and they ask if she really wants to risk ending up with her sister's leftovers."
+
+Option A: "Rumour and slander! Sombra will make a fine husband."
+  - add_political_power = 20
+  - triggers: crysom.36
+
+Option B: "He's doesn't even have that many divisions, so no."
+  - triggers: crysom.36
+
+--------------------------------------------------------------------------------
+EVENT: crysom.36 [triggered by lunas.27]
+--------------------------------------------------------------------------------
+Title: "Marriage with [NLR.GetLeader]"
+Description (variant 1): "Today, a letter from [NLR.GetLeader] finally arrived at King Sombra's Palace. Less than an hour after it arrived, he publicly informed his subjects of the "great news". [NLR.GetLeader] has accepted his offer and will become his spouse. Organisation for the wedding has already begun, and it will take place in several weeks."
+Description (variant 2): "Today, a letter from [NLR.GetLeader] finally arrived at King Sombra's Palace. Several hours after it arrived, a generic government spokesmare informed the public of the "disappointing turn of events". [NLR.GetLeader] has rejected Sombra's offer of marriage. Will King Sombra be lonely after all?"
+
+Option A: "Marriage!"
+  - set_country_flag = sombra_is_married
+  - triggers: news.37
+
+Option B: "He deserves better anyway!"
+  - add_political_power = -150
+
+--------------------------------------------------------------------------------
+EVENT: news.37 [triggered by crysom.36]
+--------------------------------------------------------------------------------
+Title: "The Assassination of Leon Trotsky"
+Description (variant 1): "[This.GetNewspaperHeader]Leon Trotsky, once the top lieutenant and heir presumptive of Vladimir Ilyich Lenin, died today in a Mexico City hospital. He was attacked in his home with an ice axe by a Spanish national believed to have been in the employ of the NKVD.
+
+After a failed power struggle with Joseph Stalin and his allies for control of the Communist Party of the Soviet Union, Trotsky spent the thirties in exile, living in Turkey, France and Norway before finally settling in Mexico. 
+
+He remained a constant critic of Stalin and the 'degenerated 'workers' state' of the Soviet Union"
+Description (variant 2): [news.37.d_no_celestia - not found]
+
+Option A: "Barbaric."
+
+--------------------------------------------------------------------------------
+EVENT: news.36 [triggered by news.37]
+--------------------------------------------------------------------------------
+Title: "The Anschluss of Austria"
+Description: "[This.GetNewspaperHeader]After a successful coup d'état by the local Nazi party in Vienna, German troops have crossed the Austrian border and taken control of the country. 
+
+No fighting has been reported, and the German soldiers were greeted by cheering crowds in the cities.
+
+In a speech before a massive crowd at the Heldenplatz in Vienna, Hitler announced the Anschluss of Austria, annexing the country into Germany:
+
+'The oldest eastern province of the German people shall be, from this point on, the newest bastion of the German Reich!'"
+
+Option A: "If that is what they wish..."

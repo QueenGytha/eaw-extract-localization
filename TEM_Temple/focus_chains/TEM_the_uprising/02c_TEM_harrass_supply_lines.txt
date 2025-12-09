@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: TEM_harrass_supply_lines
+================================================================================
+Name: "Harass The Supply Lines"
+Description: "The communists' centres of power are largely in urban areas, heavily reliant on a fragile system of supply routes that run across the jungles. We will take advantage of this fact to cut their lines and deprive them of necessities both for their war effort and their survival."
+
+Prerequisites: TEM_the_uprising
+Cost: 2 days
+
+Effects:
+  - triggers: temple.3
+
+--------------------------------------------------------------------------------
+EVENT: temple.3
+--------------------------------------------------------------------------------
+Title: "Alone In The Jungle"
+Description: "The jungle is thick, constantly vying to reclaim the paths burned through it by the machines of industry. Maintenance crews must go forth regularly to reforge the roads, braving the jungle heat to ensure the way is clear for supply trains and travelers. 
+
+Today, they stopped coming back. 
+
+No calls for reinforcements are received. The radios remain silent. The crews go forth and are simply swallowed up by the jungle, no matter how large their escort is. The roads, the arteries carrying vital supplies to the front, are being squeezed of life. 
+
+The only way through is with speed and force. Supply truck drivers are given simple instructions: drive. Do not stop, no matter what you see. Do not slow down. Any hesitation could be your end. 
+
+Even still, some don't make it through."
+
+Option A: "Things just went from bad to worse..."
+  - add_manpower = -1000
+  - add_manpower = -10000
+  - add_timed_idea
+  - Grants Idea: "Supply Lines Cut"
+    Description: "The troops are doing as best as they can, but the rebels are continuously harrassing our supply routes and plundering our depots. Until we can restore proper control over the affected areas, the soldiers will have to work with what they have."

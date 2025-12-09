@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: SIC_minotaurian_bridge
+================================================================================
+Name: "The Eryth-Ketta Bridge Project"
+Description: "The idea of a bridge across the closest points between our peninsular mainland and the largest minotaur island is an old one, but only recently become both technologically and politically possible. Such a project would test the industrial strength and ingenuity of both our nations, but would result in a monument that would quite literally tether our destinies... Not to mention the economic benefit."
+
+Prerequisites: SIC_minotaurian_arms AND SIC_minotaurian_industry
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.45
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.45
+--------------------------------------------------------------------------------
+Title: "The Construction Begins"
+Description: "The idea of a bridge to connect the Asterionese main island and the maintland in Sicameon has long been a dream of many politicians in both nations, but we now finally have the resources to make it happen. It is time to get to work!"
+
+Option A: "Time to start building!"
+  - add_political_power = 50
+  - set_country_flag = SIC_MIT_bridge_project
+  - triggers: sicameon.46
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.46 [triggered by sicameon.45]
+--------------------------------------------------------------------------------
+Title: "The Eryth-Ketta Bridge Project"
+Description: "The idea of a bridge to connect the Asterionese main island and the maintland in Sicameon has long been a dream of many politicians in both nations, but we now finally have the resources to make it happen. It is time to get to work!"
+
+Option A: "Time to start building!"
+  - add_political_power = 50
+  - set_country_flag = MIT_SIC_bridge_project

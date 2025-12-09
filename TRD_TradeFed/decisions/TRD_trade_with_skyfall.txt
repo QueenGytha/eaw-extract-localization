@@ -1,0 +1,64 @@
+================================================================================
+DECISION: TRD_trade_with_skyfall
+================================================================================
+Name: "Trade With Skyfall"
+Description: "Skyfall, despite its size, is an economic juggernaut. Through some investments and establishing lobbying operations there, we can reap many economic benefits. However, it won't come cheap and Skyfall may not welcome our attempts at increasing trade relations with them."
+
+Grants Ideas:
+  - Grants Idea: "Trading With Skyfall"
+    Description: ""
+  - Grants Idea: "Trading With Skyfall"
+    Description: ""
+
+Cost: 100 political power
+
+Triggered Events:
+  - tradefed.7
+  - tradefed.8
+  - tradefed.9
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.7
+--------------------------------------------------------------------------------
+Title: "[From.GetName]'s Proposal"
+Description: "Recently we have been approached by ambassadors from [From.GetName] wishing to engage in free trade with Skyfall merchants and in Skyfall ports. And they offer us the same rights in their ports as well. This could be another lucrative deal, but if it threatens our foreign policy we may not wish to strengthen future enemies."
+
+Option A: "We accept."
+  - triggers: tradefed.8
+
+Option B: "No."
+  - triggers: tradefed.9
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.8 [triggered by tradefed.7]
+--------------------------------------------------------------------------------
+Title: "Skyfall Accepts"
+Description: "News from the great city of Skyfall, our offer has been accepted! New wealth should begin to flow into our nation soon."
+
+Option A: "Stonks!"
+  - add_ideas = TRD_trading_with_skyfall_2
+  - add_ideas = TRD_trading_with_skyfall_1
+  - Grants Idea: "Trading With Skyfall"
+    Description: ""
+  - Grants Idea: "Trading With Skyfall"
+    Description: ""
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.9 [triggered by tradefed.7]
+--------------------------------------------------------------------------------
+Title: "Skyfall Declines"
+Description: "Upsettingly it seems the traders of Skyfall do not wish to engage us in trade. Come back when you're a little- mmmm... -richer!"
+
+Option A: "Their loss..."
+  - add_political_power = 100
+

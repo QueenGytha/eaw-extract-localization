@@ -1,0 +1,73 @@
+================================================================================
+DECISION: GRF_GFF_war_crisis
+================================================================================
+Name: "War Weariness"
+Description: "Unless we quickly deal with [GFF.GetLeader] and his rebels, our populace will quickly get restless. We may even be forced to sign a truce, legitimising [GFF.GetName]'s existence. We must crush them before that happens!"
+
+One-time decision
+
+Triggered Events:
+  - griffons.28
+  - frontier.8
+  - griffons.281
+  - griffons.282
+
+--------------------------------------------------------------------------------
+EVENT: griffons.28
+--------------------------------------------------------------------------------
+Title: "Demands for Peace"
+Description: "After months of making practically no progress in ridding the Frontier of Virgil and his bandits the support for our war has hit an all-time low. Many of our populace are demanding we withdraw and stop wasting griffon lives on a useless piece of land."
+
+Option A: "We've got no other option..."
+  - add_stability = -0.05
+  - add_war_support = -0.1
+  - triggers: frontier.8
+
+Option B: "Faithless cowards! We'll win this war or die trying!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - add_war_support = -0.15
+
+--------------------------------------------------------------------------------
+EVENT: frontier.8 [triggered by frontier.8]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Proposes a Truce"
+Description: "Teafeather and his cronies have been trying to put us down for months, but his troops can't compare to our experienced raiders. We've been pushing them back for a while, and soon after a messenger had arrived, asking to discuss terms of truce. On first sight, it seems pretty great for us - peace, independence, recognition and all of our territory, but on the other claw, why would they ask for truce if they weren't close to losing? The boss thinks we should take all of Nova Griffonia right now, but the other bandit leaders believe it would be more wiser to take the deal so we can build up for the next confrontation."
+
+Option A: "You can have your damned peace, Teafeather."
+  - add_political_power = 100
+  - triggers: griffons.281
+
+Option B: "No peace, no rest - fight to the end!"
+  - triggers: griffons.282
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.281 [triggered by frontier.8]
+--------------------------------------------------------------------------------
+Title: "The Frontier Accepts Truce"
+Description: "In a somewhat surprising move, the thugs leading the Frontier have decided to agree on an armistice, although there's little doubt it is a temporary one. Governor Teafeather has assured the concerned griffons that Virgil and his band will be dealt with, eventually. For now we must focus on rebuilding ourselves."
+
+Option A: "Your time will come, Virgil."
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.282 [triggered by frontier.8]
+--------------------------------------------------------------------------------
+Title: "The Frontier Declines Truce"
+Description: "Regrettably, the bandits and other miscreants of the Frontier have laughed off our offer of peace! Thankfully the envoy was left unharmed, but now we must fight to the bitter end against these vicious raiders... Public support for this war is already very low, so we must finish this up before our people rise up against us, or even worse, join these rebels. The general staff has drawn up plans for a new plan of attack."
+
+Option A: "I'll see your head on a pike, Virgil!"
+  - add_political_power = -30
+  - add_stability = -0.05
+  - add_war_support = -0.07
+

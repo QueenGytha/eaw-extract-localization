@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: NIM_silver_mines
+================================================================================
+Name: "Speaking of Silver"
+Description: "Recently, the Gods have blessed us with the discovery of a large vein of silver. These riches sit unused, however, since the Boule cannot decide what to do with our newfound wealth. Although some want to keep the silver for hard times, the reformists and purists seek to invest the silver to strengthen their preferred parts of Nimbusia."
+
+Prerequisites: NIM_boule_deliberates
+Cost: 4 days
+
+Effects:
+  - triggers: nimbusia.8
+  - triggers: nimbusia.2
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.8
+--------------------------------------------------------------------------------
+Title: [nimbusia.8.t - not found]
+Description (variant 1): "The Boule was baffled by Ponetagoras, the orator hired by the reformist faction. On the silver debate, he presented a lengthy story to prove his point. In it, when asked to keep their master's money safe as he leaves to fight, two slaves handle the question very differently. One buries his master's possessions, hiring guards to keep it all safe. The other slave, used the funds to invest in the polis. When the master comes back, he scolds the slave who buried his silver while praising the one that invested the money and turned a profit.
+
+The Boule applauded Ponetagoras, who graciously bowed. Without even mentioning the actual events once, the orator managed to swing the Boule to the reformist position."
+Description (variant 2): "Speaking slowly and deliberately, Demarescios, the philosopher of the traditionalist faction, gave a moving statement to the Boule. Recalling many tumultuous events in our history, the old pegasus asked at the end of every historical retelling; "How much of this would have been avoided if our ancestors had silver for emergencies?"
+
+At the end the Boule's members almost unanimously agreed with Demarescios that the silver should be saved. However, the issue was still up for a vote in the Ecclesia, the citizens' assembly."
+Description (variant 3): "Speushippos addressed the Boule with great confidence. Completely foregoing rhetoric about saving or investing, the pegasus instead focused on a battle he knew he could win. Speushippos talked at length about the many conversations he had with soldiers and even generals about bravery. Bravery, then, was a virtue naturally in the middle between foolhardiness and cowardice. Of course Nimbusia's soldiers could never be accused of cowardice, but what of foolhardiness? Was going in to battle with outdated guns and without modern equipment foolhardy? Speushippos left it to the others to contemplate that question.
+
+When the philosopher was done, the Boule voted to recommend the Ecclesia to vote for a military investment program!"
+
+Option A: "That's why I hired you!"
+  - add_political_power = 10
+
+Option B: "[Root.GetNimbusia8ABad]"
+  - add_political_power = -15
+
+Option C: "Demarescios speaks wisely!"
+  - add_political_power = 10
+
+Option D: "[Root.GetNimbusia8BBad]"
+  - add_political_power = -15
+
+Option E: "Speushippos knows what matters!"
+  - add_political_power = 10
+
+Option F: "[Root.GetNimbusia8CBad]"
+  - add_political_power = -15
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.2
+--------------------------------------------------------------------------------
+Title: "The Blessing Of Wealth"
+Description: "After a passionate debate on ethics, where the actual question was often out of sight due to lengthy allegories and examples, it is up to the Ecclesia to determine what to do with the silver. The Treasurer was seen honouring the Gods of the city to grant the people the wisdom to save the funds. However, as always, many citizens thought of the immediate benefits of expanding industry and creating more jobs."
+
+Option A: "The people choose to invest into the civilian economy."
+
+Option B: "The people choose to save the silver."
+  - add_stability = 0.05
+
+Option C: "The people choose to expand the military industry."

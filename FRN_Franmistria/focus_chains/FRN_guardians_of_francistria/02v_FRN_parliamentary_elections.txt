@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: FRN_parliamentary_elections
+================================================================================
+Name: "Hold Parliamentary Elections"
+Description: "The Order deems the transition period to be over and is now ready to hold democratic elections for the [Root.GetAdjective] parliament. These will be the first ones held since the drafting of the new constitution and the establishment of the Guardian Council. That council will remain in place, guiding the nation, but the parliament will gather to propose their own legislation as well."
+
+Prerequisites: (FRN_cultural_revival OR FRN_liberation_ethos)
+Cost: 7 days
+
+Effects:
+  - triggers: francistria.125
+
+--------------------------------------------------------------------------------
+EVENT: francistria.125
+--------------------------------------------------------------------------------
+Title: "Election Day"
+Description: "The Order of the Trinity had made a promise to hold elections a long time ago. Such a long time, that some were even doubting if they would hold them at all, and accused the Order of authoritarian practices. However, the knights would never dare to break their promises, and sure enough parliamentary elections were announced, and campaigning began.
+
+During the time between the knights coming to power and the elections being held, citizens had become increasingly politically conscious and had formed new political parties, similar in organization to those in Talouse and Wingbardy. Two of the prominent ones, most likely to win the upcoming elections, were the Faith and Tradition party and the Religious Socialist party.
+
+The former was led by none other than Marco Martlewing, claimant to the now-defunct throne of [Root.GetFrancistriaName]. The Order's rise to power did not dissuade him from pursuing his ambitions and he quickly adapted to the new democratic regime, using his wealth to fund political campaigning. He offers a more conservative and moderate political platform, claiming that religion and tradition both should be the foundational pillars of [Root.GetAdjective] societies, and that his party would make sure the Order's Guardian Council would not stray too far away from traditions. The latter party is led by the Archonist Prelate of [Root.GetFrancistriaName], Pietra. Any restrictions on religious figures participating in politics had been lifted, so she had eagerly joined the political scene. Her party is in some ways more radical than the knights, wishing to create a blend of religious values and socialism. Pietra's skills at appeasement however means that she'd unlikely allow her party to push for any drastic changes.
+
+Once the election day comes, voter turnout is impressively high, with ballots across the nation being filled with votes. On the following day, the results are announced, revealing which party would gain majority seats in the parliament."
+
+Option A: "Faith and Tradition wins!"
+  - add_political_power = 25
+  - Grants Idea: "Faith And Tradition"
+
+Option B: "Religious Socialist Party wins!"
+  - add_political_power = 75
+  - Grants Idea: "Religious Socialism"

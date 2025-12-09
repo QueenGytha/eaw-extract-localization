@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: fantasyflavor.5
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 400 days)
+           from: eaw_on_startup_general_on_actions.txt
+
+Events in chain: fantasyflavor.5, fantasyflavor.6, fantasyflavor.7
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.5
+--------------------------------------------------------------------------------
+Title: "A Curious Discovery"
+Description: "Word has spread quickly in the country about unique creatures that were found in the outskirts of [Root.Capital.GetName]. They are small, colourful and round creatures with insect wings as well as large, endearing eyes. The locals who discovered them have been enamoured with them and told about them to their neighbours, which is how the news began to spread.
+
+Now many individuals are flocking to the place where the creatures were found to take a look at them. The discoverers are apparently giving them out as pets in exchange for valuables. It is uncertain how they captured so many of them, but it seems like the creatures are easily tameable. Some, however, have already noticed how the creatures have a voracious appetite for food.
+
+The yet unnamed creatures are becoming a countrywide craze, but it will likely blow over soon, once the discoverers have traded off all of them."
+
+Option A: "They do seem like nice pets."
+  - add_stability = 0.01
+  - triggers: fantasyflavor.6
+
+Option B: "They might be dangerous, confiscate all of them at once!"
+  - add_political_power = -25
+  - add_stability = -0.01
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.6 [triggered by fantasyflavor.5]
+--------------------------------------------------------------------------------
+Title: "The Infestation"
+Description: "Apparently, the craze surrounding the strange new creatures, now commonly known as Parasprites, has not died down. In fact, they seem to be everywhere now, and their hunger has no limit. It has been reported that they reproduce asexually and rapidly, consuming everything edible they can. In one isolated case, a parasprite was locked up in a cage and given no food, which resulted in the creature simply consuming the cage. They are truly omnivorous, though seem to prefer regular food when possible.
+
+It is estimated there are thousands of parasprites on the loose, raiding pantries and even emptying public food stores. The commoners are doing everything they can to deal with the pests, killing them with tools or even using fire, but the parasprites reproduce too rapidly. This seemingly harmless fad has become a threat to our homeland!"
+
+Option A: "We have to do something!"
+  - add_stability = -0.05
+  - add_ideas = GRW_risk_of_famine
+  - Grants Idea: "Risk of Famine"
+    Description: "With our current state of affairs, we might soon run out of food to eat."
+  - triggers: fantasyflavor.7
+
+--------------------------------------------------------------------------------
+EVENT: fantasyflavor.7 [triggered by fantasyflavor.6]
+--------------------------------------------------------------------------------
+Title: "An Unexpected Salvation"
+Description: "Despite our best efforts, it seemed like we were unable to save our food stores as the parasprites simply ate their way through any walls or doors no matter the material. Any pesticides have been proven useless as well. Famine seemed inevitable as our citizens lost hope.
+
+Then, a wandering band of musicians arrived, and hearing of the plight of our country, decided to play a mournful song in the middle of our capital. They gathered quite the crowd of gloomy commoners, but also parasprites, who seemed to be enthralled by the music. Realizing this, the band of musicians began marching around, attracting more and more parasprites, and soon our citizens made their own improvised musical bands to attract parasprites from as many places as possible. The pests were then led outside of settled areas to the edge of wilderness where they could feast as much as they wanted.
+
+The country was saved and the band of musicians were regarded as heroes, but they left our country as soon as the parasprite problem had been dealt with, refusing any awards or accolades. Despite our best efforts to track down these mysterious minstrels, we have been unable to do so."
+
+Option A: "Well, it's finally over."
+  - add_stability = 0.05
+  - remove_ideas = GRW_risk_of_famine

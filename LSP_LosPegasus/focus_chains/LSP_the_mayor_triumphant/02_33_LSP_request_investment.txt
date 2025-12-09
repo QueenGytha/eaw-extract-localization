@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LSP_request_investment
+================================================================================
+Name: "Request Investments"
+Description: "Though ravaged by civil war, the Equestrian economy is still flowering. Certainly they have a little bit of spare profit to invest into Las Pegasus. After all, a few bit of investments could go a long way, and can only work to further bridge the gap between us. Not to mention, you know, money."
+
+Prerequisites: LSP_equestrian_science_is_the_greatest_in_the_world
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.114
+
+--------------------------------------------------------------------------------
+EVENT: lsp.114
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Requests Our Help"
+Description: "The mayor of Las Pegasus has passed away and has been succeeded by one of his assistants, a mare named Sugar Quill. She seems to want to continue his policies for the most part, but to do that she is requesting our help. Las Pegasus is short of modern industrial equipment, machines of many sorts and the tools to operate them safely. Should we help out the new mayor, who styles herself president now? Or will we leave the ponies of Las Pegasus to fend for themselves."
+
+Option A: "We will help all our friends!"
+  - triggers: lsp.115
+
+Option B: "We can't spare it right now."
+  - triggers: lsp.116
+
+--------------------------------------------------------------------------------
+EVENT: lsp.115 [triggered by lsp.114]
+--------------------------------------------------------------------------------
+Title: "Assistance!"
+Description: "Equestria has heard our request and has accepted! Machinery and tools are on their way to our city, which should provide a massive boon to our productivity and create many jobs as well! The future is bright for our young state."
+
+Option A: "Thanks Equestria!"
+
+--------------------------------------------------------------------------------
+EVENT: lsp.116 [triggered by lsp.115]
+--------------------------------------------------------------------------------
+Title: "Rejection"
+Description: "Equestria has rejected our request and won't give us any industrial assistance, which will leave our industry to struggle by itself."
+
+Option A: "That's a shame."

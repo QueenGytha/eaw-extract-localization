@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: NIM_rein_in_the_military
+================================================================================
+Name: "Rein in the Military"
+Description: "We will need to spend time and effort to curtail pegasi-superiority extremism in our military. Rather than being our guardians, these warmongers are the worst threat to peace. A combination of soft-spoken persuasion and harsh punishment will make the pegasi fall in line and march to the drumbeat of progress instead."
+
+Prerequisites: NIM_harmonia
+Cost: 8 days
+
+Effects:
+  - add_political_power = -50
+  - add_stability = 0.05
+  - triggers: nimbusia.57
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.57
+--------------------------------------------------------------------------------
+Title: "Exiles From Nimbusia"
+Description: "A group of pegasi came flying up to one of our most secluded monasteries. The ponies requested entry, they were tired and almost out of rations. The monks let the group in, giving them food, which the pegasi gratefully accepted. After their hunger had been satisfied, the small band of pegasi told their story. These "purists" had been exiled from Nimbusia, our eastern neighbour. The purists explained their crime had been against democracy. When their citizens refused to accept the purist way of seeing things, the pegasi tried to force the issue by launching a coup. That had failed and now the pegasi were in exile.
+
+Stripped of their status and their weapons, these once proud Nimbusian soldiers seemed broken. However, a monastery of Anam-Teine could mend even the most broken soul, if the monks would be given enough time."
+
+Option A: "They have much to learn."
+  - triggers: nimbusia.59
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.59 [triggered by nimbusia.57]
+--------------------------------------------------------------------------------
+Title: "The Exiles Go Home"
+Description: "It took a long time for the pegasi exiles from Nimbusia to step over the shadow of their pride and to accept our help. But a combination of solemn meditation and a harsh training regimen help to clean their mind from the foul thoughts that plagued them. The hatred and anger melted away from the Nimbusians' soul, leaving only that which was good. However, the Nimbusians still desired to go back to their homeland, counting the days until their exile would be over. When that day arrived, changed mares and stallions left the monastery tucked deep in the highlands of Pònaidhean. The headmaster had great faith that these pegasi would now use their martial prowess in the pursuit of good."
+
+Option A: "They have been taught well."
+  - triggers: nimbusia.58
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.58 [triggered by nimbusia.59]
+--------------------------------------------------------------------------------
+Title: "Return Of The Purists"
+Description: "The purists, who were ostracised and banished from Nimbusia have returned from their exile. Those who met them have found that they have fundamentally changed. Where before they were full of energy, arrogant and easily worked up, they have become calm, speaking only after careful consideration. After a public apology for their past deeds, the military welcomed back her lost sons and daughters. It seemed that time away from home really helped the young soldiers to mature."
+
+Option A: "They really changed?"
+  - add_stability = 0.02

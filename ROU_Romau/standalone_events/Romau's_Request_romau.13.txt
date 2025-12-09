@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: romau.13
+
+TRIGGERED BY:
+  [EVENT] romau.13
+
+Events in chain: romau.13, romau.14, romau.15
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.13
+--------------------------------------------------------------------------------
+Title: "Romau's Request"
+Description: "The syndicalists of the small city-state of Romau within the Empire's borders has approached us with a plea for help. They ask for weapon deliveries, as well as political cooperation to further expand the Revolution."
+
+Option A: "Send them help."
+  - add_political_power = -25
+  - add_manpower = -3000
+  - triggers: romau.14
+
+Option B: "We're a bit busy at the moment!"
+  - triggers: romau.15
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.14 [triggered by romau.13]
+--------------------------------------------------------------------------------
+Title: "Prywhenian Assistance"
+Description: "The leaders of the Prywhen Communist Party have agreed to our request for help, and will try and send us aid as soon as possible."
+
+Option A: "A toast to our griffon comrades!"
+  - add_political_power = 25
+  - add_manpower = 3000
+  - set_country_flag = ROU_GRW_helping_ROU
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.15 [triggered by romau.13]
+--------------------------------------------------------------------------------
+Title: "Prywhen Declines"
+Description: "Despite our common ideological bonds, the government of Prywhen has refused our request for help. We are on our own."
+
+Option A: "But what about worker solidarity?"
+  - add_political_power = -25

@@ -1,0 +1,56 @@
+================================================================================
+EVENT CHAIN: romau.32
+
+TRIGGERED BY:
+  [DECISION] ROU_land_requisition "Land Requisition"
+           from: ROU_decisions.txt
+  [DECISION] ROU_request_rima "Request Rima"
+           from: ROU_decisions.txt
+  [DECISION] FROM FROM
+           from: ROU_decisions.txt
+
+Events in chain: romau.32, romau.35, romau.38
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.32
+--------------------------------------------------------------------------------
+Title: "Romau Requests Rima"
+Description: "Although sounding rather unusual, [From.GetName] requests that they be gifted the surrounding territory of Rima. Seeing as how this piece of land falls under our jurisdiction, it is up to us to decide whether we want to reward the Romauans for their loyalty or not."
+
+Option A: "Very well, let them have it."
+  - add_political_power = 50
+  - add_stability = 0.02
+  - add_war_support = 0.02
+  - triggers: romau.35
+
+Option B: "Most certainly not."
+  - triggers: romau.38
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.35 [triggered by romau.32]
+--------------------------------------------------------------------------------
+Title: "The Transfer of Rima"
+Description: "The Imperials have decided in favour of us, today, and decided to return the province of Rima back under our control. After a long time, Rima is ours once more, without a single bit of bloodshed."
+
+Option A: "Great!"
+  - add_political_power = -50
+  - add_stability = 0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: romau.38 [triggered by romau.32]
+--------------------------------------------------------------------------------
+Title: "The Empire Refuses"
+Description: "Our request has been "politely declined" by the Imperials. This is most disappointing, and might indicate a lack of trust and gratitude from the Empire."
+
+Option A: "I'm sure they'll accept next time..."

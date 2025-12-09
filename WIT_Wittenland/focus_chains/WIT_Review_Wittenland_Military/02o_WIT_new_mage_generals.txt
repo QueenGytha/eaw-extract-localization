@@ -1,0 +1,50 @@
+================================================================================
+FOCUS: WIT_new_mage_generals
+================================================================================
+Name: "Nimbusian Military Advisors"
+Description: "It is without doubt that Wittenlandic ingenuity can overcome any obstacle, but sometimes, we must seek help from our pony kin. The Nimbusians are famed for their martial skill and prowess, and it would be in our best interest to seek their assistance in improving our armed forces. As long as civility is maintained, of course."
+
+Prerequisites: WIT_crystal_crafting_mastery
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.103
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.103
+--------------------------------------------------------------------------------
+Title: "Wittenland Requests Advisors"
+Description: "From our mountain bound friends to the south comes a request: [WIT.GetNameDef] wishes to learn the fighting methods of the Nimbusian elite, while offering in exchange their secrets for experimental magical based firearms. It is no surprise that others seek to learn from the Riverlands' finest, and many times have we brought the Coalition's forces to a higher standard of waging war. Already has the xenophiliac, Iódis Avgí, offered to provide herself and a chosen entourage as advisors to Wittenland. The question remains if [NIM.GetLeader] is willing to send their commanders to teach haughty unicorns how to fight properly."
+
+Option A: "A mutually beneficial agreement. We agree."
+  - triggers: wittenland.8
+
+Option B: "Wittenlanders are too soft to learn from us."
+  - triggers: wittenland.104
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.8 [triggered by wittenland.103]
+--------------------------------------------------------------------------------
+Title: "The Nimbusians Arrive"
+Description (variant 1): "The palace in Wittenburgh was filled with excitement, for today marked the arrival of the Nimbusian pegasi. Invited as a part of continued initiative to foster military cooperation between the Riverpony nations, their presence has instilled a sense of trepidation within the Excubitors, who've been busy practicing their drills and cleaning their uniforms. The Nimbusians are known to be particularly strict with their standards, and nopony wants to be singled out as a disorganised slouch. Notably, [WIT.GetLeader] insisted on having the meeting room refurbished and cleaned up, just to be certain that nothing will disappoint the valued guests.
+
+The herald announced the names of the Nimbusian commanders, led by the experienced Iódis Avgí, and her entourage consisting of Grígoroi Ánemoi, Maínetai Tyfónas and Schíma Sýnnefou. Wittenland's leader warmly welcomed the pegasi, followed by an invitation for a banquet of honour scheduled for the next day. The Nimbusians took it all in great stride, seemingly uninterested in the splendour surrounding them, and were concerned more with fulfilling their obligations. [WIT.GetLeader] asked for patience, promising that the Wittenlandic officer corps will be working in splendid harmony with the advisors in soon time.
+
+Indeed, these platitudes were confirmed to be true after only a week, with the Wittenlandic generals becoming quick friends with their Nimbusian colleagues, particularly between the leader of the advisors and Snowy Smarty. This professional respect can only result in continued improval of our armed forces."
+Description (variant 2): "The palace in Wittenburgh was filled with excitement, for today marked the arrival of the Nimbusian pegasi. Invited as a part of continued initiative to foster military cooperation between the Riverpony nations, their presence has instilled a sense of trepidation within the Excubitors, who've been busy practicing their drills and cleaning their uniforms. The Nimbusians are known to be particularly strict with their standards, and nopony wants to be singled out as a disorganised slouch. Notably, [WIT.GetLeader] insisted on having the meeting room refurbished and cleaned up, just to be certain that nothing will disappoint the valued guests.
+
+The herald announced the names of the Nimbusian commanders, led by the experienced Iódis Avgí, and her entourage consisting of Grígoroi Ánemoi, Maínetai Tyfónas and Schíma Sýnnefou. Wittenland's leader warmly welcomed the pegasi, followed by an invitation for a banquet of honour scheduled for the next day. The Nimbusians took it all in great stride, seemingly uninterested in the splendour surrounding them, and were concerned more with fulfilling their obligations. [WIT.GetLeader] asked for patience, promising that the Wittenlandic officer corps will be working in splendid harmony with the advisors in soon time."
+
+Option A: "Ensure our valued guests feel like at home."
+  - add_ideas = WIT_nimbusian_training
+  - Grants Idea: "Nimbusian Training"
+    Description: "Necessity has required us to focus on improving the fighting capabilities of our army. Fortunately, through diplomacy we've secured the assistance of Nimbusian martial experts, led by a seasoned veteran called Iódis Avgí. They will train our special forces through their grueling exercise regiment, not unlike their so-called Trial of the Cyclone."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.104 [triggered by wittenland.8]
+--------------------------------------------------------------------------------
+Title: "Nimbusia Rejects Proposal"
+Description: "Despite it being mutually beneficial for us, the pegasi of Nimbusia have decided to reject our proposal on an exchange of military knowledge. Whatever the reason for it, it seems they do not want to cooperate with us on military matters."
+
+Option A: "Shame."
+  - add_political_power = -15

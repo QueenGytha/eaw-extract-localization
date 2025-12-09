@@ -1,0 +1,106 @@
+================================================================================
+FOCUS: end_food_problem1
+================================================================================
+Name: "Established Collectives"
+Description: "With these collectives, our food shortage will be but a memory."
+
+Prerequisites: strenghten_collectivization
+Cost: 10 days
+
+Effects:
+  - triggers: stalliongrad.44
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.44
+--------------------------------------------------------------------------------
+Title: "Collective Effort!"
+Description: "Most ponies are happy that state officials have finally decided to support the wide-spread collectivisation movement to deprive the old land-lords and wealthy peasants from owning the rich cultivated soil. Collective farms are being established on the taken land to which modern farming equipment is currently being delivered."
+
+Option A: "Peace, land and bread!"
+  - add_political_power = 50
+  - Grants Idea: "Food Shortages"
+    Description: "Food shortages in Stalliongradian Republic have been a serious problem for quite a while now. After being cut off from Equestrian trade, rapid and unprepared collectivisation attempts, and several harsh winters, Stalliongrad is beginning to run out of food. If the situation gets out of control, the ponies are likely to lose their confidence in the current government."
+  - triggers: stalliongrad.81
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.81 [triggered by stalliongrad.44]
+--------------------------------------------------------------------------------
+Title: "Food stabilisation"
+Description: "The collectivisation is doing its job, we have reached a stable harvest. However, our farmers will need more time to fertilise the long-abandoned fields."
+
+Option A: "Right."
+  - Grants Idea: "Food Shortages"
+  - triggers: stalliongrad.82
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.82 [triggered by stalliongrad.81]
+--------------------------------------------------------------------------------
+Title: "Farmers need support"
+Description: "The collective farms are established, however farming is still hard labour. We need to concentrate our research on modern farming technologies, if we want the farms to expand."
+
+Option A: "Yasno."
+  - add_political_power = -50
+  - Grants Idea: "Collectivisation Effort"
+  - Grants Idea: "Food Shortages"
+  - triggers: stalliongrad.8222
+  - triggers: stalliongrad.83
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.8222 [triggered by stalliongrad.82]
+--------------------------------------------------------------------------------
+Title: "Wealthy Peasants"
+Description: "Several wealthy peasants in their attempts to protect their land tried to set barn with collective farm stock on fire. The traitor was arrested. However the problem of sabotage remains."
+
+Option A: "Find them all."
+  - add_political_power = -60
+  - add_manpower = -3573
+
+Option B: "We're fine."
+  - add_political_power = -20
+  - add_stability = -0.02
+  - add_ideas = kulak_sabotage
+  - Grants Idea: "Anti-Collectivisation Sabotage"
+    Description: "Wealthy peasants do not like when their land is seized."
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.83 [triggered by stalliongrad.8222]
+--------------------------------------------------------------------------------
+Title: "More Goods, Every Day!"
+Description: "After the lands of the landlords were taken, the farmers are efficiently cultivating much more land in the newly established collective farms, funded by government. That means more stock flows into the cities in exchange for modern farming equipment. The amount of goods is not enough to feed a big family yet, but life is getting better day after day. The ponies are acquiring higher spirits and are enjoying their new opportunities."
+
+Option A: "Good."
+  - Grants Idea: "Collectivisation Effort"
+    Description: "Collectivisation means seizing the land of wealthy peasants, landlords, and companies from private hooves and into the possession of the society as a whole. The government gives the farmers their needed tools, equipment, education, healthcare, and all the other necessities, and the farmers provide food for the country. Of course, not everypony will be happy about such things, like those who would rather sell their bread for higher prices during a famine."
+  - Grants Idea: "Lack of goods"
+  - triggers: stalliongrad.84
+  - triggers: stalliongrad.8444
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.84 [triggered by stalliongrad.83]
+--------------------------------------------------------------------------------
+Title: "Significant Improvement"
+Description: "In the period of time since the new policies of collectivisation were enacted, we've improved our production growth up to 150% compared to previous years."
+
+Option A: "Very well."
+  - Grants Idea: "Lack of goods"
+  - triggers: stalliongrad.85
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.85 [triggered by stalliongrad.84]
+--------------------------------------------------------------------------------
+Title: "At Last!"
+Description: "The time has come, when the dreams of all fillies and colts in Stalliongrad are coming true, the stores are plentiful with food of various kinds, including their almost never seen ice cream, cakes and cupcakes. Families no longer need to work overtime to feed their foals. The public is thankful to the party and [STG.GetLeader] for all they have done for them. It is time to forget the hunger days!"
+
+Option A: "To the better future!"
+  - remove_ideas = severe_famine6
+  - remove_ideas = kulak_sabotage
+  - Grants Idea: "Collectivisation"
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.8444 [triggered by stalliongrad.85]
+--------------------------------------------------------------------------------
+Title: "Sabotage"
+Description: "The angriest of the wealthy peasants are going wild. In latest news reports there were several hoof fights in the villages around Konzan, when a commission came to examine a wealthy peasant's portion of land. While in one of the seashore villages, a good portion of collectively farmed seaweed was thrown back into the sea."
+
+Option A: "For Pete's sake."
+  - add_political_power = -70

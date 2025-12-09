@@ -1,0 +1,70 @@
+================================================================================
+DECISION: SIC_TRD_electronics_purchase
+================================================================================
+Name: "Hire Out Electronics Engineers"
+Description: ""
+
+Cost: 50 political power
+
+Triggered Events:
+  - sicameon.55
+  - sicameon.52
+  - sicameon.62
+  - sicameon.53
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.55
+--------------------------------------------------------------------------------
+Title: "Sicameon Wishes To Purchase Electronics"
+Description: "Our agents in the city report that Sicameon is trying to hire electronics specialist and buy equipment relating to electronics from sellers in the city. We know who they are trying to contact and that we can disrupt it without them being any wiser. Our agents await only our command"
+
+Option A: "Let it go ahead."
+  - add_timed_idea
+  - Grants Idea: "Hired Out Electronics Engineers to Sicameon"
+    Description: ""
+  - triggers: sicameon.52
+
+Option B: "Arrange a distraction."
+  - triggers: sicameon.53
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.52 [triggered by sicameon.52]
+--------------------------------------------------------------------------------
+Title: "Skyfall Accepted The Deal"
+Description: "Good news everyone! Skyfall has been most helpful in facilitating the right meetings to set up our trade deal. They did take a sizable commission, so while we have the knowledge we came for, the budget is dry for now, not to mention our contacts need a while to get new people in their book to exploit and use."
+
+Option A: "Excellent"
+  - set_country_flag = SIC_TRD_made_purchase
+  - add_timed_idea
+  - Grants Idea: "Making Payments to Skyfall"
+    Description: ""
+  - triggers: sicameon.62
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.62 [triggered by sicameon.52]
+--------------------------------------------------------------------------------
+Title: "The coffers are replenished"
+Description: "The budget for our trade delegation in Skyfall has been replenished, and we should be able to once more make a purchase in Skyfall's market of technology."
+
+Option A: "Excellent news."
+  - clr_country_flag = SIC_TRD_made_purchase
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.53 [triggered by sicameon.53]
+--------------------------------------------------------------------------------
+Title: "Skyfall Refused The Deal"
+Description: "Terrible news! Our contacts in Skyfall, despite the active aid of the government have not been able to obtain the necessary deals. Rumours are swirling already that powers within the Skyfall government were behind this."
+
+Option A: "Damn and blast!"
+  - add_political_power = -25
+

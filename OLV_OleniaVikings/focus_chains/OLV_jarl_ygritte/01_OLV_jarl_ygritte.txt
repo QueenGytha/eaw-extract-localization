@@ -1,0 +1,299 @@
+================================================================================
+FOCUS: OLV_jarl_ygritte
+================================================================================
+Name: "Our Jarl"
+Description: "The Jarl of Austurland is somewhat of an reclusive figure, her past known to few. Perhaps it would be the ideal course to share her story, to better relate with her subjects? The disposition of a leader often reflects on their nation."
+
+Prerequisites: None (root focus)
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.1
+
+--------------------------------------------------------------------------------
+EVENT: austurland.1
+--------------------------------------------------------------------------------
+Title: "On The Matters Of Family"
+Description: "Ygritte counted herself as a fortunate doe, for not everydeer could rise to the challenge and become the Jarl of Austurland. But she also knew that her path to the top was shrouded in mystery, and she didn't care much to share the story. However, if a growing legacy is to be cemented, it needs to be recorded properly. A scribe was needed to properly organise the contents of her life, in a fashion that is simple for everydeer to understand. Ygritte knew just the right doe for the job.
+
+"Gestheiður, it's been too long since we last met. How have you been holding up?", Ygritte courteously offered the aging deer her welcome.
+"I've had better years, my jarl. But I am not getting any younger. What is the purpose of your summons?", the elder deer retorted, carefully taking a seat across Ygritte. Her hold was warm and comfortable, and it would be a shame to miss out on it.
+"You are to use your talents as my official biographer, so that all across the realm may hear of my story."
+Gestheiður hid her puzzlement well, and decided not to press for details. She was obligated to provide her jarl with whatever she wished, but hoped there would be enough ink and parchment for the task. With a decent compensation, of course.
+
+"As you wish, my jarl. Shall we start, then? From the beginning, yes?"
+Ygritte reclined back in her seat and thoughtfully stroked her hoof over the aged oaken table.
+"My memory can be spotty at times, but I clearly remember that...""
+
+Option A: "...I was born to a lowly family of §RThralls§!."
+  - set_country_flag = OLV_thrall_family
+  - triggers: austurland.2
+
+Option B: "...I was the daughter of a fierce §YBandit§! lord."
+  - set_country_flag = OLV_criminal_family
+  - triggers: austurland.5
+
+Option C: "...I was born to a family of well-off §CMerchants§!."
+  - set_country_flag = OLV_merchant_family
+  - triggers: austurland.10
+
+Option D: "...I was born the heir to one of the most prestigious §GNoble§! houses of Austurland."
+  - set_country_flag = OLV_noble_family
+  - triggers: austurland.10
+
+--------------------------------------------------------------------------------
+EVENT: austurland.2 [triggered by austurland.1]
+--------------------------------------------------------------------------------
+Title: "A Peculiar Child"
+Description: ""Of course. Everydeer knows about the Jarl who rose from the gutters of society.", exclaimed Gestheiður, "But what about your fawnhood? What did you do to stand out from the rest?"
+
+Ygritte appeared to contemplate for a moment. "Like most fawns, I was carefree and thought myself to be immune to all dangers. Yet, as much as my parents tried to make it easy for me, I still had to join them in the endless chores. As most deer would say, it was good, honest work, but without real reward. Thus, when I had the chance...""
+
+Option A: "...I spent my time caring for the other Thralls."
+  - set_country_flag = OLV_kind
+  - triggers: austurland.3
+
+Option B: "...I spent my time sneaking about and stealing what she could."
+  - set_country_flag = OLV_cunning
+  - triggers: austurland.3
+
+Option C: "...I spent my time working the fields."
+  - set_country_flag = OLV_hardy
+  - triggers: austurland.3
+
+--------------------------------------------------------------------------------
+EVENT: austurland.3 [triggered by austurland.2]
+--------------------------------------------------------------------------------
+Title: "Time Marches On"
+Description: ""It seems that your fawnhood wasn't all that bad, my Jarl." Gestheiður wrote down several notes while waiting for Ygritte to continue.
+
+"I could honestly say that it was decent, as it prepared me for the hardships of life. Eventually, my parents bought their freedom and we became one of the many commondeer that dot the land. Our survival became only slightly more easier, though."
+
+"What happened afterward?"
+
+"My parents grew old and tired, and passed away. After getting them the most respectable burial I could afford, taking what remained of our fortune for myself, I settled into the role of...""
+
+Option A: "...a hardened criminal."
+  - set_country_flag = OLV_criminal
+  - triggers: austurland.4
+
+Option B: "...an honest trader."
+  - set_country_flag = OLV_trade_ties
+  - triggers: austurland.4
+
+Option C: "...a Berserker."
+  - set_country_flag = OLV_berserker
+  - triggers: austurland.4
+
+--------------------------------------------------------------------------------
+EVENT: austurland.4 [triggered by austurland.3]
+--------------------------------------------------------------------------------
+Title: "The Takeover"
+Description: ""I did not expect that, my Jarl. I don't think anydeer knows what exactly you were doing before that day."
+
+"And why should they? I was but one of the many ordinary folk, living a quiet life with myself and a few friends I could find. However, I could not forget the hardships thralldom brought to me and my family. Why should it be fair for honest, upright deer to end up as slaves, not too different from the kind we decry southward, over misfortune? I knew I had to do something about it."
+
+"What happened afterward has become a tale of great invigoration for the downtrodden, my Jarl."
+
+"Which was certainly my intention. Over the coming months, I gathered many thralls and encouraged them to do something about their station in life. The previous Jarl in particular was known for his displays of wanton cruelty, and it didn't take long before we all marched together to Hornavík, where we cast down the tyrant, throwing him out of the highest window in the hold."
+
+"Something taverngoers are fond of reminiscing in songs. But, thralldom did not end?"
+
+"No. I thought it would be simple and straightforward when I took up the mantle of Jarl. Century old social structures will not change from a single uprising, I'm afraid, but eventually, all deer will live in freedom. Or so I hope." Ygritte paused for a moment to grasp her head in hooves, staring at the dark table, candlelights slowly burning out. "Will this be enough for you to write a coherent storyline, Gestheiður?"
+
+"It will suffice, although I expect to be compensated for my time." With that, the old scribe gathered her many parchments, storing them in her saddlebag and slowly made her way to the exit."
+
+Option A: "Farewell, my Jarl. And good luck."
+  - add_political_power = -100
+  - add_stability = -0.10
+  - set_country_flag = OLV_violent_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+--------------------------------------------------------------------------------
+EVENT: austurland.5 [triggered by austurland.4]
+--------------------------------------------------------------------------------
+Title: "A Peculiar Child"
+Description: ""Who could forget the terror that was Bylgjas? His warbands plundered many villages and killed dozens, and even became notorious among our neighbours. But I did not know you were his offspring, my Jarl." Gestheiður appeared intimidated.
+
+"I could say that he felt the same way. My father was a gruff, no-nonsense stag who had little consideration for his family, always looking for new targets to pillage, only caring for us when he had to lay low to evade justice. My mother, bless her kind heart, tried to protect me from the worst, but in truth, Bylgjas was the iron authority that could not be defied."
+
+"It doesn't sound like a particularly positive fawnhood, my Jarl."
+
+"It certainly was not. However, in time my father gained a soft spot for his daughter, teaching me harsh life lessons. The intention was for me to inherit his criminal schemes, but ultimately, I..."
+
+Option A: "...spend my time learning proper things."
+  - set_country_flag = OLV_well_read
+  - triggers: austurland.6
+
+Option B: "...became an image of my father."
+  - set_country_flag = OLV_brave
+  - triggers: austurland.6
+
+Option C: "...was swept away by my mother in a grand escape."
+  - set_country_flag = OLV_cunning
+  - triggers: austurland.7
+
+--------------------------------------------------------------------------------
+EVENT: austurland.6 [triggered by austurland.5]
+--------------------------------------------------------------------------------
+Title: "Time Marches On"
+Description: ""I can't imagine what it was like. Were you happy like that, my Jarl?", Gestheiður asked, aiming to get a larger picture.
+
+"I didn't know any better. All I wanted was to receive my father's affection, which was perennially out of reach. I don't think he ever felt more than a cold approval, as I tried to become closer to him. Eventually, my mother disappeared one day. I never found out how any why, and my father never spoke again of her."
+
+Gestheiður placed down her quill. "I am sorry, my Jarl."
+
+"I appreciate that, but there was nothing that could have been done. Bylgjas met his end a few years later, attempting to rob a griffon merchant convoy that was stranded on the coasts. What he didn't see coming, was merchants fighting back with rifles and submachine guns. I like to think that his last thoughts were how he mistreated his family. In the end, having inherited his ill-gotten gains and the loyalty of his deer, I...""
+
+Option A: "...used my wits to create a "legitimate" business."
+  - set_country_flag = OLV_criminal
+  - triggers: austurland.8
+
+Option B: "...continued in my father's hoofsteps."
+  - set_country_flag = OLV_bandit
+  - triggers: austurland.8
+
+Option C: "...reformed the marauding band into mercenaries."
+  - set_country_flag = OLV_merc
+  - triggers: austurland.8
+
+--------------------------------------------------------------------------------
+EVENT: austurland.8 [triggered by austurland.6]
+--------------------------------------------------------------------------------
+Title: "The Takeover"
+Description: ""I can't say I am too surprised, my Jarl. You were always adaptable to changing circumstances."
+
+"Quite so. But even this venture became... unsatisfying to me. I started thinking, wouldn't it be better to achieve something more grander? Thus I set my sights on Austurland itself. If the previous Jarl couldn't stop a single band of thieves from becoming a credible threat to the state, then he was unfit to rule. I knew I would do a far greater job than he did."
+
+"But how did you take over? I've heard various stories, that mostly contradict each other."
+
+"You can't trust drunken beggars to give you the truth, Gestheiður. It was very simple, for I...""
+
+Option A: "...used my army to take over Austurland."
+  - add_political_power = -100
+  - add_stability = -0.10
+  - set_country_flag = OLV_violent_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+Option B: "...spent my wealth to climb to the top."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = OLV_bribery
+  - set_country_flag = OLV_character_creation_finished
+
+Option C: "...blackmailed the Jarl into stepping down."
+  - add_political_power = -25
+  - set_country_flag = OLV_blackmail_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+--------------------------------------------------------------------------------
+EVENT: austurland.7 [triggered by austurland.8]
+--------------------------------------------------------------------------------
+Title: "Time Marches On"
+Description: ""Bylgjas must have been greatly angered by this affront, my Jarl."
+
+"I've heard that he shattered a deer's hoof when he heard the news. My mother did everything she could to keep me safe. We never stayed anywhere for too long, and avoided interacting with other deer. A few months later in this exile, we heard that my father died from overindulging on mediocre mead. Some say his heart was heavy with grief, but I don't believe that. If he really cared, he would have reformed."
+
+"Fitting end for a terrible deer.", Gestheiður spoke while taking a fresh parchment.
+
+"Perhaps. It didn't bring us peace, however, as his loyal second-in-command took over the bandits. Gunnar was easily even worse than my father, intensifying his efforts on plundering the countryside, and finding us. He believed we were to blame for Bylgjas's death, and wanted our heads on a pike. Eventually, Gunnar grew bold and powerful enough to threaten Hornavík, and I knew I had to something to prevent further bloodshed. I gathered many deer who were personally slighted by the bandits, and took them to my father's old hideout. I knew Gunnar would be there, the sentimental fool."
+
+Gestheiður seemed to be entranced. "What happened next, my Jarl?""
+
+Option A: "I killed him with my bare hooves."
+  - set_country_flag = OLV_hero
+  - triggers: austurland.9
+
+--------------------------------------------------------------------------------
+EVENT: austurland.9 [triggered by austurland.7]
+--------------------------------------------------------------------------------
+Title: "The Ascension"
+Description: ""You must have been very brave, my Jarl.", Gestheiður nodded in respectful approval.
+
+"If Gunnar didn't die begging for mercy like a squealing fawn, perhaps I'd consider myself heroic. But we both know what happened next. Gunnar's death didn't stop the bandits from swooping down on Hornavík, like a kettle of vultures flying over a single corpse. Before I could arrive with my own followers, they burned down most of the noble district and killed the Jarl. To this day, I still blame myself for not arriving any quicker."
+
+"You've done all you could, Ygritte."
+
+"I wish that. The bandits did not expect to be interrupted, and we made short work of them. In the end, I was hailed as a hero, and everydeer begged me to take up the mantle of Jarl. As I felt the situation was partially of my doing, I accepted, to make up for my mistakes, and return Austurland to peaceful prosperity." Ygritte paused for a moment to grasp her head in hooves, staring at the dark table, candlelights slowly burning out. "Will this be enough for you to write a coherent storyline, Gestheiður?"
+
+"It will suffice, although I expect to be compensated for my time." With that, the old scribe gathered her many parchments, storing them in her saddlebag and slowly made her way to the exit."
+
+Option A: "Farewell, my Jarl. Our hero."
+  - add_stability = 0.05
+  - set_country_flag = OLV_peaceful_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+--------------------------------------------------------------------------------
+EVENT: austurland.10 [triggered by austurland.9]
+--------------------------------------------------------------------------------
+Title: "A Peculiar Child"
+Description: ""Your family has always been notable in Hornavík, my Jarl. Some felt you've been destined for greatness."
+
+"Destiny is a fickle thing, Gestheiður. The Gods rarely divulge their plans, and the seers don't always know how to interpret them. However, my fawnhood is best described as carefree and untroubled. My parents ensured I had everything I could ask for, and whenever I could, I...""
+
+Option A: "...spent my time reading and studying."
+  - set_country_flag = OLV_well_read
+  - triggers: austurland.11
+
+Option B: "...spent my time memorising maps and trade routes."
+  - set_country_flag = OLV_cartographer
+  - triggers: austurland.11
+
+Option C: "...spent my time mingling with the nobility."
+  - set_country_flag = OLV_sociable
+  - triggers: austurland.11
+
+Option D: "...spent my time socialising with the commoners."
+  - set_country_flag = OLV_sociable
+  - triggers: austurland.11
+
+--------------------------------------------------------------------------------
+EVENT: austurland.11 [triggered by austurland.10]
+--------------------------------------------------------------------------------
+Title: "Time Marches On"
+Description: ""Even from early days, you've been making great choices, my Jarl.", Gestheiður spared little praise.
+
+"Nonsense, I merely did what seemed best to me at that time. The fact that it served me well later is merely a coincidence. As I matured, still full of youthful energy, I wanted to do something productive, something remarkable. My parents wanted me to wed some jumped-up stag, but I had none of that. I was not yet ready to settle down, so the first thing I did was...""
+
+Option A: "...travel to the distant lands of the western ponies."
+  - set_country_flag = OLV_bold
+  - triggers: austurland.12
+
+Option B: "...spend my time bartering and trading in the ports."
+  - set_country_flag = OLV_trade_ties
+  - triggers: austurland.12
+
+Option C: "...become notable within Austurland."
+  - set_country_flag = OLV_cunning
+  - triggers: austurland.12
+
+Option D: "...joining the fierce Víkingur warriors!"
+  - set_country_flag = OLV_viking
+  - triggers: austurland.12
+
+--------------------------------------------------------------------------------
+EVENT: austurland.12 [triggered by austurland.11]
+--------------------------------------------------------------------------------
+Title: "The Ascension"
+Description: ""The tales of your prowess are still popular in taverns, my Jarl."
+
+"I always strived to excel, Gestheiður. That's what my parents taught me - to settle for nothing than the best, and I think I came close to that ideal. Naturally, when the old Jarl died before he could designate a successor, I leaped at the opportunity. I knew no other deer could come close to my talents, and it was a foregone conclusion I would be the next ruler of Austurland."
+
+"But how did you convince the nobles? They're a stubborn lot."
+
+Ygritte leaned back in her chair and clapped her forehooves together. "Quite simple. I was chosen because...""
+
+Option A: "...of my wealth."
+  - add_stability = 0.05
+  - set_country_flag = OLV_peaceful_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+Option B: "...of my influence."
+  - add_stability = 0.05
+  - set_country_flag = OLV_peaceful_takeover
+  - set_country_flag = OLV_character_creation_finished
+
+Option C: "...of my acts of valour."
+  - add_stability = 0.05
+  - set_country_flag = OLV_peaceful_takeover
+  - set_country_flag = OLV_character_creation_finished

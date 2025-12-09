@@ -1,0 +1,24 @@
+================================================================================
+FOCUS: GRF_the_end
+================================================================================
+Name: "Victory!"
+Description: "It is done! The civil war is over, and order has been restored! Huzzah!"
+
+Prerequisites: GRF_communist_begone AND GRF_democrats_begone AND GRF_deal_with_skeiron
+Cost: 5 days
+
+Effects:
+  - triggers: griffons.58
+
+--------------------------------------------------------------------------------
+EVENT: griffons.58
+--------------------------------------------------------------------------------
+Title: "The End of the Civil War"
+Description: "After many months, and plenty of skirmishes and battles, we have come out on top and defeated those who wished to depose our rightful government. We have restored order and justice in Nova Griffonia, and it is now time to march onwards! A new government will be formed under the watchful eye of Erwin Highhill, the hero of the conflict. He will ensure it will be a strong and united one, free from deviant and destabilising communism and democracy. However, Reyhard Ironclaw proved himself to be a charismatic and fierce leader during the fighting, gaining popular support in the process and swelling the ranks of his party. None can also deny that Skeiron Goldfeather's industries fueled the war effort and enabled us to gain victory. Now there are whispers that Ironclaw is planning to seize power and Skeiron seeks to bribe Highhill and become the leader of a truly free Nova Griffonia. Whatever the case, a new government must be organized soon, lest Nova Griffonia falls into chaos again."
+
+Option A: "Let none question our rule!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = -0.05
+  - remove_ideas = GRF_doused_flames
+  - clr_country_flag = GRF_civil_war_flag

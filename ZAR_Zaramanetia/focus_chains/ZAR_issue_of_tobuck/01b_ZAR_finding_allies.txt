@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: ZAR_finding_allies
+================================================================================
+Name: "Finding Allies"
+Description: "Between our strategic position and the wealth that rests beneath the desert, we are not only strong, but we are also wealthy. Zarantia is a friend that many nations would be happy to have, and we're more than happy to formalise this."
+
+Prerequisites: ZAR_masters_of_the_desert
+Cost: 5 days
+
+Effects:
+  - triggers: zarantia.80
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.80
+--------------------------------------------------------------------------------
+Title: "Allies for Zarantia"
+Description: "[Zarantia_alliance_talk]"
+
+Option A: "Our bond with Colthage has always been strong."
+  - set_country_flag = ZAR_approached_CTH
+  - triggers: zarantia.81
+
+Option B: "Maregypt has always been a profitable partner."
+  - set_country_flag = ZAR_approached_MGY
+  - triggers: zarantia.81
+
+Option C: "The Hippogriffs are alien, but powerful."
+  - set_country_flag = ZAR_approached_HIP
+  - triggers: zarantia.81
+
+Option D: "Zarantia has stood alone, and shall continue to do so."
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.81 [triggered by zarantia.80]
+--------------------------------------------------------------------------------
+Title: "An Offer From Zarantia"
+Description: "The Zarantians did not fare much better than we did under the Storm King's reign, and it has taken a long time for them to pick themselves up again. Yet, the desert zebras' state is as strong as it ever has been, and its leader has sent [ROOT.GetLeader] a gift of beautiful jewellery along with an offer of alliance between our two states."
+
+Option A: "They sure know how to sweettalk you, we accept!"
+  - triggers: zarantia.82
+
+Option B: "A lovely offer, but we are not interested."
+  - triggers: zarantia.80
+
+--------------------------------------------------------------------------------
+EVENT: zarantia.82 [triggered by zarantia.81]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetName] Accepts!"
+Description: "It took some effort, but [FROM.GetName] has accepted our offer of an alliance. We now stand together, a mutual assurance of protection, peace and prosperity!"
+
+Option A: "Fantastic!"

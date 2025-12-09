@@ -1,0 +1,61 @@
+================================================================================
+EVENT CHAIN: wingbardy.90
+
+TRIGGERED BY:
+  [DECISION] WNG_reunifying_the_republic_category "Reunifying the Republic"
+           from: WNG_decisions.txt
+  [DECISION] WNG_offer_associate_status_to_TAG "Offer Associate Status to [From.GetNameDef]"
+           from: WNG_decisions.txt
+  [DECISION] FROM FROM
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy.90, wingbardy.91, wingbardy.143
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.90
+--------------------------------------------------------------------------------
+Title: "Karthinia Offers us Associate Status in the Republic"
+Description: "The new Republic of Karthinia has approached us with an offer recently, an offer for a so-called "Associate Status" in their nation. While they insist that it is purely a move to help bring the South together peacefully against certain shared threats to democracy, we can see beyond their thin facade. In purpose, to agree would be to sign away our independence, and eventually our status as a nation itself as many stipulations would see our land slowly absorbed into Karthinia. We of course believe in our sovereignty and the importance of our nation in the world, and yet perhaps joining their fledgling republic could prove to be better off for our citizens anyway? After all they do fervently espouse democracy and freedom as core values of the Griffonian South..."
+
+Option A: "We will join the Republic!"
+  - add_ideas = WNG_intergration
+  - Grants Idea: "Integration"
+    Description: "We are nothing but puppets to Wingbardy. Soon, we shall have every ounce of independence we want."
+  - triggers: wingbardy.91
+
+Option B: "No, we will never sign away our nation!"
+  - triggers: wingbardy.143
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.91 [triggered by wingbardy.90]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Associate Status with the Republic"
+Description: "Truly excellent news, for [From.GetNameDef] has agreed to take official Associate Status in our nation. Our administrators are already arriving at their capitol to aid in their affairs, and slowly help tie their economy, people and eventually nation with our own. Soon they will take their rightful place as a full part of our glorious republic and bask in our shared destiny!"
+
+Option A: "Excellent!"
+  - add_ideas = WNG_intergration
+  - Grants Idea: "Integration"
+    Description: "We are nothing but puppets to Wingbardy. Soon, we shall have every ounce of independence we want."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.143 [triggered by wingbardy.143]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Expels Our Representatives"
+Description: "In a surprising move, [From.GetName] has expelled the advisors we had sent. It seems that they value their independence enough to openly reject our influence over them. If we want to assert our control over their land and nation, we will have to do so by force."
+
+Option A: "We shall crush them."
+  - create_wargoal
+
+Option B: "Perhaps we should let them go, for now."
+  - add_political_power = -50

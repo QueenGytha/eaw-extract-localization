@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: aquileia.46
+
+TRIGGERED BY:
+  [DECISION] JER_revolution_category "The Second Revolution"
+           from: JER_decisions.txt
+  [DECISION] JER_revolution_mission "The Fire Rises"
+           from: JER_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: JER_decisions.txt
+  [DECISION] else_if else_if
+           from: JER_decisions.txt
+  [DECISION] JER "Aquileia"
+           from: JER_decisions.txt
+
+Events in chain: aquileia.46, aquileia_news.1
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.46
+--------------------------------------------------------------------------------
+Title: "The Second Revolution"
+Description: "The worst has come to pass! Despite all our efforts, the revolutionaries have risen up against the crown. Armed militants are in the streets, garrisons have been bombed and the royal palace itself was assaulted by a force of disloyal soldiers.
+
+The revolutionaries' first attack was beaten back by the valiant Royal Guard, but now the nation is aflame as chaos reigns everywhere. We must rally our forces and strike back at these traitors before they have a chance to achieve their goals."
+
+Option A: "We shall crush them once again!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.15
+  - add_manpower = 30000
+  - clr_country_flag = JER_cant_do_war_focuses
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+  - triggers: aquileia_news.1
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.1 [triggered by aquileia.46]
+--------------------------------------------------------------------------------
+Title: "The Second Aquileian Revolution"
+Description: "[This.GetNewspaperHeader]The Kingdom of Aquileia, for the second time in recent history, is embroiled in revolutionary turmoil, the so called Second Aquileian Revolution. Republican and communist supporters have managed to quickly overwhelm, apprehend or eliminate loyalist forces in several regions, throwing the country into chaos.\n\nThe Republic is fiercely opposed by the monarchist supporters, who have sworn to destroy the revolutionary spirit once and for all. The Republic braces itself for the coming storm, ready to defend their ideals and values to the death."
+
+Option A: "The Republic has returned."
+
+Option B: "Maar, curse the traitors!"
+
+Option C: "Republicanism ruins our traditions."
+
+Option D: "The people of Aquileia are tired of oppression!"

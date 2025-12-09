@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: CTH_new_colthage_focus
+================================================================================
+Name: "Refounding Of New Colthage"
+Description: "1500 years ago, the colony of New Colthage was founded on Scarlet Island. Shortly afterwards, a massive war erupted with Karthinia, which Colthage eventually lost, along with our overseas colonies. In light of our newfound dominance over the Middle Sea, some zebras are suggesting that the time has come to resurrect the idea of New Colthage."
+
+Prerequisites: CTH_operation_bullfighter AND CTH_operation_trident
+Cost: 6 days
+
+Effects:
+  - triggers: colthage_other.129
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.129
+--------------------------------------------------------------------------------
+Title: "Masters Of The Middle Sea"
+Description: "Thanks to the brilliant leadership of [Root.GetLeader], Colthage has reached new heights of power that few would have even dared to dream of during the dark days of chaos and upheaval. Rapid buildup and modernisation bolstered our navy, allowing it to win glorious victories and securing for us unquestioned naval supremacy: we now rule the waves between Zebrica and Griffonia. As a result of these triumphs, the Colthaginian flag now flies proudly from São Penário to Aster's Landing! These rich cities, alongside a myriad of lucrative and strategically priceless islands, have fallen into our hooves.
+
+However, this great victory leaves us in a predicament. We must decide how exactly to administer these far-flung territories. The simple reality is permanent occupation would be an extremely difficult prospect. Maintaining control over such vast and diverse lands is a challenge all on its own. In addition, there is no doubt that local creatures would not be happy about being ruled over directly by the very zebras who invaded their homelands.
+
+As an alternative, some in the government—inspired by the history of ancient Colthage—have proposed consolidating these territories into a newly-reestablished colony of New Colthage. The colony would be led by one of our zebras at the top, but managed by willing creatures empowered to rule their local communities in our stead. This solution would definitely be better at keeping the native populations in check. However, ensuring the loyalty of our partners might be a problem. When it comes to extracting what we need from the territory, can our proxies really be trusted not to place their own interests over those of Colthage?
+
+Clearly neither option is ideal—any restructuring poses new problems of its own. On the other hoof, we could just leave things as they are and continue on the current course."
+
+Option A: "Direct rule from Colthage!"
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+
+Option B: "We will establish a colonial subject state."
+  - add_ideas = poverty2
+  - add_ideas = outdated_industry
+  - add_ideas = lack_of_scientists2
+  - add_ideas = big_science_base
+  - add_ideas = generic_race_idea
+  - annex_country
+  - annex_country
+  - annex_country
+  - annex_country
+  - Grants Idea: "Substantial Science Base"
+    Description: "Scholars in this country have embraced the Equestrian scientific revolution, abandoning the ways of the past. However, they face much obscurantism or even outright hostility from wider society. Not only that, but they also lack resources and personnel to conduct any large-scale research."
+  - Grants Idea: "Unspecified Race"
+  - Grants Idea: "Modest Illiteracy"
+    Description: "Despite continued efforts, about half of the populace in this country remains illiterate, with many being unable to attain any education. However, the foundation for the education of the entire population exists and simply needs to be expanded upon."
+  - Grants Idea: "Newly Industrialised Society"
+    Description: "Despite industrialising, this nation has not yet caught up to more advanced nations. Some traditional institutions still do all they can to stop the seemingly inevitable march of progress. Yet their efforts appear increasingly futile as the society around them continues to change rapidly. A majority of the population is already living in cities and working in the industrial sector, while communication and transportation technologies are being used to connect the growing capital to all corners of the nation, as well as the larger world beyond. Soon enough, this society can call itself modern by any definition of the word."
+  - Grants Idea: "High Poverty"
+    Description: "This country has serious economic issues, with masses of destitute citizens living in sprawling slums and crumbling rural shacks. They own nothing, and no matter how hard they work, they don't earn enough to get by. As such, many of them become criminals or join radical movements."
+
+Option C: "The current arrangement is fine."
+  - add_political_power = 50

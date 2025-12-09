@@ -1,0 +1,184 @@
+================================================================================
+FOCUS: KIR_POST_BOU_X
+================================================================================
+Name: "The South Sea Venture"
+Description: "Riches and plenty await us in the jungles of Talarayi, if only we have the boldness to seek our fortunes there! With the NAKP's military assets dissolved, the party has the funding to begin a completely new enterprise - the South Sea Venture Company."
+
+Prerequisites: KIR_POST_BOU_3B
+Cost: 4 days
+
+Effects:
+  - set_country_flag = KIR_SSVC_available
+  - triggers: kirin.301
+
+--------------------------------------------------------------------------------
+EVENT: kirin.301
+--------------------------------------------------------------------------------
+Title: "The Riches of the Far South"
+Description: "With the NAKP having sold off much of its military assets, it has found itself flush with cash and chosen to invest in foreign trade. In the pre-Silence era, Kiria's grasp on the southern trade routs was near total, and the NAKP's newest subsidiary - the South Sea Venture Company - has been tasked with restoring some of these old routes.
+
+Seeking to tap into the riches of the Zebrican Far South, the SSVC has begun to build a series of trade ports along the coastline. These free trade ports are setting up connections - careful such - with the local tribes. The tribes of [DEL.GetNameDef] especially are infamously hostile to outsiders, in no small part thanks to the legends of the great Golden City hidden deep in their jungles and the adventures this has attracted.
+
+Yet for now the outposts have remained untouched, and the tribes are slowly making contact with the ports where everything they could ever dream of is available at a reasonable price. Not just goods either, but technology and training. Long term, the tribes open to trade will be offered contracts to develop their regions economically, which in turn will offer them unmatched prosperity and access to lucrative markets in Kiria and beyond."
+
+Option A: "Don't worry, it is all peaceful."
+  - triggers: kirin.302
+
+--------------------------------------------------------------------------------
+EVENT: kirin.302 [triggered by kirin.301]
+--------------------------------------------------------------------------------
+Title: "Boomtimes in the South"
+Description: "Times are good for the South Sea Venture Company. After their initial hesitation, the tribes have discovered a hunger for modern goods, and several tribes in the region have established closer bonds with the company. Firearms in particular have been of great interest, and the tribes are willing to let large tracts of land to the SSVC in exchange for them. This land is now being used to plant the first rubber plantations in the region, with the natives able to buy goods at reduced rates in exchange for their labours there.
+
+To capitalise on the boomtimes, the SSVC is planning the construction of outposts up the rivers in order to reach more tribes. Riverboats are being brought in to take an expedition up the rivers to convince the inland tribes to let the SSVC establish itself, and the company is currently courting investors."
+
+Option A: "It's quite the opportunity!"
+  - add_political_power = 15
+  - triggers: kirin.303
+
+--------------------------------------------------------------------------------
+EVENT: kirin.303 [triggered by kirin.302]
+--------------------------------------------------------------------------------
+Title: "The Heart of the Jungle"
+Description: ""Matriarch Superior, Premier Autumn Blaze, members of the Morning Secretariat. It is my pleasure to report that our endeavours in the Far South have started to bear fruit. With the increased security, we have managed to crack down on banditry and stabilise the coastal regions. Our construction efforts are proceeding on schedule, and every day we are offloading more materiel and staff. The South Sea Venture Company is at the moment preparing an expedition towards the Golden City along with our local allies in order to stabilise the region more permanently."
+
+"Forgive my interruption," Fern Flare spoke up. "But as far as I know, the kind of expedition that you are speaking of has been attempted repeatedly, with few if any successes. The griffons attempted it a century or so ago. It ended in the complete destruction of the expedition and became enough of a fiasco that they refused to enter the jungles again. Are we planning to add ourselves to that list?"
+
+"Technology has advanced since then, and that expedition you speak of was ostensibly destroyed by some magical monster in the jungles. The griffons are infamously arrogant, and having to admit that they were defeated by tribeszebras with spears and bows was not acceptable to them. Thus, they conjured up stories of giant monsters to save face. As for other expeditions, they were mostly private ventures with a fraction of the resources we will be deploying here. In fact, to those who are interested, the SSVC is courting additional investors at this time. Those who worry about the expedition's safety are more than welcome to invest in it to improve their chances. To those who don't doubt the SSVC's ability to properly prepare for what awaits, we are expecting great returns on these efforts.""
+
+Option A: ""We remind the honorable co-chairkirin not to hawk company shares in Secretariat.""
+  - triggers: kirin.304
+
+--------------------------------------------------------------------------------
+EVENT: kirin.304 [triggered by kirin.303]
+--------------------------------------------------------------------------------
+Title: "Down the Artery of the Interior"
+Description: "The lone riverboat that steamed downriver was in a miserable state, struggling to stay afloat even as its crew - what few of them still remained - did all they could to keep it going. The jungle seemed to reach out for them, the cacophony of birds and insects and animals gone to leave only the weak coughing of their engine and - far behind them - the sound of horns.
+
+"Come on, come on, come on," the mechanic coaxed the engine frantically. "Come on sweetie, you can do it, don't die on me now, please!" Her voice broke as she looked out of the engine room towards the back of the ship where two guards hunched behind the boat's armored gunwale. They were both clutching their rifles with shaking hooves, occasionally peeking out from behind it. "Is it still after us!?"
+
+"I don't know, I don't know!" They had been so brave at first. Not now though. Now nokirin was brave. "I think the horns are coming closer though. Can't this thing go faster?!"
+
+"I'm doing the best I can! There's hardly anything of the engine left!"
+
+"Well if you don't-" Whatever he was going to say died in his throat, courtesy of the spear that burst through it, pinning his body down to the deck. The other guard squealed in fear, raising his rifle and firing it towards the tree from which it had come. Crack after crack ripped through the air, only to them be drowned out by the ear-splitting, roaring crash of thunder as the wind picked up from behind the boat. From breeze to gust to gale it rose as a fog poured out among the trees.
+
+"Oh Concord..." Far behind them, where the river vanished into the jungles, two burning eyes appeared in the thick fog, eyes that rapidly approached as the wind rose to a fever pitch. "No, no, no no no!" Their screams were drowned out by another roar as the fog crashed over them.
+
+The last thing they heard was the thunder, the last thing they saw was the lightning, and two days later the charred husk that once was the boat came drifting out of the jungle."
+
+Option A: "Woe betide those who try to reach the heart of the jungle."
+  - add_political_power = -15
+  - triggers: kirin.305
+
+--------------------------------------------------------------------------------
+EVENT: kirin.305 [triggered by kirin.304]
+--------------------------------------------------------------------------------
+Title: "The Kirin's Burden"
+Description: ""Matriarch Superior, Premier Autumn Blaze, members of the Morning Secretariat," Cypress Snow addressed the chamber. "It is with regret that I stand here before you today. As you know, the situation in the Far South has turned dire. Our outposts are under attack from local tribes. These are no mere raids either, but full sieges by an aggressor determined to drive us into the sea. In our efforts to bring the NAKP in line with the Kirian Constitution, we have disbanded most of our military assets. Consequently, we are as of now unable to protect these outposts, and I must request that the Kirian Army intervene to protect these outposts and bring the hostilities to an end."
+
+"As much as we sympathise with your plight, these outposts are in foreign land, are they not?" Fern Flare asked. "An intervention like what you are requesting would constitute an invasion of a land that has stated clearly it does not desire your presence. I would understand if you asked for aid in evacuating the region, but aggression of the kind you are proposing would be unprecedented."
+
+"When Kiria came out of the Silence, it was forced to advance quickly, and there is not one kirin present who cannot testify to how hard this time was." Cypress Snow looked out across the chamber. "Yet we persevered, and we stand as a great modernising power in Zebrica. For these tribes who have lived trapped in the past for centuries, who should give them the tools of modernity if not us? We know the challenges that it offers better than anykirin else, and what greater purpose can Kiria have than to take on this burden of elevating these tribes abandoned by time and craving our instruction? Should we instead abandon them to be dragged back into barbarism by their mistrustful kin? Or should we let the world know that Kiria is a tutor that does not abandon its students?""
+
+Option A: "The Morning Secretariat votes against intervention."
+  - triggers: kirin.306
+
+Option B: "The Morning Secretariat votes for intervention."
+  - triggers: kirin.307
+
+--------------------------------------------------------------------------------
+EVENT: kirin.306 [triggered by kirin.305]
+--------------------------------------------------------------------------------
+Title: "Venture's End"
+Description: "Autumn Blaze stared down at the report that had come in on the evacuation of the SSVC's holdings. Thankfully, the larger majority of the kirin had been evacuated, and the half-finished constructions sites and harbours had been left as spoils of war for the natives. The SSVC was in financial ruin, and the NAKP was left with a mountain of debts after this entire fiasco. The politician in her knew that at least this would at least weaken them politically, and the next time they started going on about these kinds of ventures, kirin would remember the slaughter in the south. A decent enough political gain... for how many lives?
+
+She wondered what it all had been to the natives, what the kirin arriving on their shores had seemed like. Had they seemed like foreign demons who brought pain and death to their homeland, who trampled their sacred places and sought to subjugate them? Like the griffons a century ago, so had the kirin trespassed on their homeland, and so the natives had beaten them back. And what of that supposed guardian of the sacred city? Had there been any truth to it, or was it just an excuse for supposed 'civilised' creatures to explain away the fury with which those they deemed 'lesser' protected their homeland?
+
+She didn't know, all she knew that this entire affair had been humiliating and disgraceful in equal measure, and that she would resign before she let Kiria embark on another venture like this."
+
+Option A: "A pitiable waste."
+  - set_country_flag = KIR_SSVC_1_available
+
+--------------------------------------------------------------------------------
+EVENT: kirin.307 [triggered by kirin.306]
+--------------------------------------------------------------------------------
+Title: "The Far South Expeditionary Force"
+Description: "With a slim majority, the Morning Secretariat voted for intervention, and now Kiria's armed forces was being scrambled to intervene in the Far South. Time is of the essence, and Autumn Blaze looked down at the two dossiers given to her. Two different plans had been put forth, the question was what should be done.
+
+General Hyssop Garnet had proposed a full scale intervention. Battle lines were fluid in the jungle, and the tribes knew the latter inside out. In response, General Garnet suggested that Kiria leveraged its full force to shock the tribes into surrendering. Heavy artillery, mechanised assets and air power would all be deployed to ensure that the tribals would be faced with an overwhelming force, far beyond what they could hope to defeat. Faced with full understanding of the dragon they had awoken, the tribes would realize that their only option was surrendering. This would make the war bloody, but short.
+
+In contrast, General Coral River argued for a more limited intervention where the goal was not to cow the tribes into submission, but to tire them out and reach accord with their local leaders. Having studied the zebra tribes of the Far South, General River posited that each tribe should be understood as a nation unto itself, and therefore the goal had to be to placate or pacify them one after one to dissolve their coalition. It would be a drawn out intervention, one that would place restrictions on our armed forces, but General River was confident it would be best way to avoid a bloodbath.
+
+Autumn Blaze stared down at the dossiers, wondering how it had gone so horribly wrong that this was Kiria's first great foreign venture. it sickened her, but she had no choice... or rather she did have a choice, one she had to make here and now, and that was what made her so queasy."
+
+Option A: "General Garnet will be able to end the bloodshed fast."
+  - set_country_flag = KIR_FS_WAR_Flag
+  - set_country_flag = KIR_FS_WAR_Hyssop_Garnet
+
+Option B: "I trust Coral River's expertise."
+  - set_country_flag = KIR_FS_WAR_Flag
+  - set_country_flag = KIR_FS_WAR_Coral_River
+
+--------------------------------------------------------------------------------
+EVENT: kirin.3700 [triggered by kirin.307]
+--------------------------------------------------------------------------------
+Title: "The Kirian Invasion!"
+Description: "They lay claim to our shores, pollute our waters, despoil our living environment, seize our natural resources and pillage our riches. The brutality and venality of the Kirian invaders know no bounds. And they call themselves "harmonists"!
+
+But time is on our side. Our informants and scryers tell us that their own hypocritical political system and its pretensions to harmonic democracy will be their downfall. In Kiria those who retain a shred of conscience or decency are already agitating against this unjust invasion of our sacred homeland.
+
+We estimate that the Kirian will to continue this invasion will §Rrun out after a year, give or take several months.§! After that, they will withdraw. We must hold on!"
+
+Option A: "We must resist until they leave."
+  - add_political_power = 150
+  - add_stability = 0.1
+  - add_war_support = 0.25
+  - add_manpower = 7500
+
+--------------------------------------------------------------------------------
+EVENT: kirin.308 [triggered by kirin.3700]
+--------------------------------------------------------------------------------
+Title: "Re: Impending Rebellion in Secretariat"
+Description: "To: Autumn Blaze
+From: Fern Flare
+
+Dear Autumn Blaze,
+
+The situation in the Morning Secretariat is increasingly untenable. Sources tell me that a cross-caucus alliance led by KA, along with the Progress Bloc and rebels from the RaHP, will very soon table a motion to impose further restrictions on the Realm's intervention in the Far South.
+
+Their proposal will place a time limit on our operations and that opposition will only mount as time passes. Pine Fire tells me that that increasing numbers of our own delegates will revolt against party discipline the longer we are bogged down in the Far South. What we have left to fall back on are corporate interests and increasingly nebulous appeals to nationalism against nothing but natives that the public is increasingly in favour of.
+
+We must, I emphasize, must, reach some sort of acceptable resolution to the Far South situation until the year is up, or we will be forced by the Secretariat to withdraw, regardless of whether the terms thereof are preferable or not.
+
+Yours Truly,"
+
+Option A: "Delegate-Speaker Fern Flare MMS."
+  - triggers: kirin.3080
+
+--------------------------------------------------------------------------------
+EVENT: kirin.3080 [triggered by kirin.308]
+--------------------------------------------------------------------------------
+Title: "The Supreme Commander Speaks"
+Description (variant 1): ""Honourable Members! General Hyssop Garnet!" the doorkeeper shouted into the chamber as Hyssop Garnet bestrode the podium, uniform and medals shining in the light. He coughed to catch his breath, and looked onwards out on the assembled delegates.
+
+"Members of the Secretariat and Honourable Ministers.
+
+I am disappointed in this vote. As a proud bannerkirin of the Realm, I consider it my prime duty to ensure the realisation of an honourable peace in the Far South by the conclusion of the military intervention. And that, my dear friends, requires resources and kirinpower. Without kirin, without materiel or discretion, it is impossible to win any kind of war.
+
+And this is what you all have done. You have sabotaged any chance for a quick resolution of this campaign out of your own fear of bad publicity. You are all so scared for your own reputations and careers that you would rather sacrifice more sons and daughters of the Realm on your own altar of respectability.
+
+For my part, I will not let such attitudes become a hindrance to my command and my mandate. I enjoy the backing of the Ministers and the military. I will see this war through to the end, so help me Concord!""
+Description (variant 2): ""Honourable Members! General Coral River!" the doorkeeper shouted into the chamber as Coral River bestrode the podium, uniform and medals shining in the light. She coughed to catch her breath, and looked onwards out on the assembled delegates.
+
+"Members of the Secretariat and Honourable Ministers.
+
+I acknowledge the outcome of this vote. As a general of the Vermilion and Kirian Army, I consider it my prime duty to finish our mission in the Far South in as clean and quick a manner as possible. However, I acknowledge the need for our mission to be a limited one. I consider the recent vote to be a backing of this course of action and I will work to implement this.
+
+I ask, however, that the Morning Secretariat abstain from interference in the day-to-day decision making of Kirian Forces South, and to concern themselves instead with the overarching political considerations. I will continue to work to find alternate solutions to the current crisis, and to keep the Morning Secretariat fully informed of any developments that might arise."
+
+"Thank you for your time.""
+
+Option A: "Are we sure he's sane?"
+
+Option B: "And hopefully she does."

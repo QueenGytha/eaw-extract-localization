@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: CHN_post_war_4_h
+================================================================================
+Name: "Fall Gelb"
+Description: "[CHN_scripted_loc_string_fall_gelb]"
+
+Prerequisites: CHN_post_war_4_f
+Cost: 1 days
+
+Effects:
+  - triggers: changelings_paxchrysalia.408
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.408
+--------------------------------------------------------------------------------
+Title: "Projekt Königinglocke"
+Description: "REPORT FROM OBERPHYSIKER DR. FYLIFA TO HEER HIGH COMMAND:
+
+QUEEN'S BELL PERFORMANCE TRIALS AN UTMOST SUCCESS. DEVICE IS CAPABLE OF NEUTERING MAGICAL ENERGIES WITHIN UTILIZATION RADIUS OF 2 KILOMETRES. ADDITIONAL COBALT DISPERSIVE PLATING CAPABLE OF SUSTAINING ANTI-THAUMATIC EFFECTS THROUGHOUT SURROUNDING AREA FOR ESTIMATES UPWARDS OF 24 MONTHS. PERMANENT DAMAGE TO SURROUNDING ORGANIC MATTER TO BE EXPECTED. SHOCKWAVE RESULTANT IN PROJECTED 70KPA BLAST FORCE. SEVERE IRREPARABLE DAMAGE TO SURROUNDING AREA TO BE EXPECTED.
+
+QUEEN'S BELL READY FOR DEPLOYMENT AT 0600 HOURS. ORIGINAL TARGET OF CASTLE OF THE TWO SISTERS RECOMMENDED DUE TO PARTISAN CONCENTRATION. DIRECTIVE FROM GREAT QUEEN CHRYSALIS DEMANDS TARGET BE SHIFTED TO DENSE WOODLANDS FIFTEEN KILOMETRES SOUTH-BY-SOUTHWEST FOR THE PRESERVATION OF THIS STRUCTURE, AS PER DIRECTIVE 15-0A1L, DETAILING THE REFURBISHMENT OF STRUCTURE INTO POSTWAR MUSEUM. QUEEN'S BELL EFFECT LIKELY TO BE REDUCED BY 63%. REQUESTING IMMEDIATE CONFIRMATION OF COURSE OF ACTION BY HEER HIGH COMMAND."
+
+Option A: "Target the Castle of the Two Sisters."
+  - set_country_flag = CHN_event_408_right_option_chosen_flag
+  - triggers: changelings_paxchrysalia.409
+
+Option B: "Target the adjusted coordinates."
+  - set_country_flag = CHN_event_408_bad_option_chosen_flag
+  - triggers: changelings_paxchrysalia.409
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.409 [triggered by changelings_paxchrysalia.408]
+--------------------------------------------------------------------------------
+Title: "Nuclear Strike on the Everfree Forest"
+Description: "[This.GetNewspaperHeader]It appears today that the Changeling Hegemony has detonated a thaumato-nuclear device at the epicentre of the infamous Everfree Forest, situated in central Equus. This does not seem to have been a test, as the chosen location would make the observation of a nuclear weapon difficult to perform. Rather, this looks to have been a military response to the ongoing insurgency originating from the Everfree Forest, whilst other sources suggest that the detonation was intended as a particularly extravagant means of defoliation to combat the Everfree's supernatural, exponential growth spurt that threatens to engulf the Royal Changeling Heer's holdings in the region. Though the Great War is over, Equestria itself is far from pacified, if this recent development is any indication of the Hegemony's determination — or desperation — to continue their imperial rule over Equus."
+
+Option A: "Nuking a bunch of plants? How absurd."

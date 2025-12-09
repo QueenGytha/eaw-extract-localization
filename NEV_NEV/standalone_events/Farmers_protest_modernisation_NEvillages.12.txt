@@ -1,0 +1,28 @@
+================================================================================
+EVENT CHAIN: NEvillages.12
+
+TRIGGERED BY:
+  [EVENT] NEvillages.12
+
+Events in chain: NEvillages.12, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.12
+--------------------------------------------------------------------------------
+Title: "Farmers protest modernisation"
+Description: "Most of our population are farmers, and so when they complain, it is advisable to listen. Right now, they are dissatisfied with the agricultural reforms that we are trying to push onto our nation. They claim that these new ways of doing things are expensive, do more harm than good, and are not needed in the first place, since they were doing perfectly fine without them."
+
+Option A: "We will press ahead regardless."
+  - add_stability = -0.03
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "We should halt our modernisation efforts for now."
+  - add_stability = 0.05
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"
+
+Option C: "Send the Army in to take care of them!"
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22

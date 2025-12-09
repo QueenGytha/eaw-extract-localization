@@ -1,0 +1,37 @@
+================================================================================
+EVENT CHAIN: tobuck_wallnut.83
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: TBK_decisions.txt
+  [DECISION] TBK_peace_out_for_zum_states "Sue For Peace In Zumidia"
+           from: TBK_decisions.txt
+  [DECISION] else_if else_if
+           from: TBK_decisions.txt
+  [DECISION] FROM FROM
+           from: TBK_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.83
+--------------------------------------------------------------------------------
+Title: "Peace In Zumidia?"
+Description: "To observers it was unthinkable that this federation, a successor state to a miniscule sham republic, could possibly have driven [Root.GetNameDef] out of Zumidia. Unfortunately, it seems that the universe has a particular knack for making the impossible mind-bogglingly plausible.
+
+Just today the administration received a humiliating and blunt offer from the leadership within [TBK.GetNameDef], signed off by [TBK.GetLeader]. It reads as follows:
+
+'To all those it may concern within the administration,
+
+With the liberation of Zumidia, [TBK.GetNameDef] has achieved its strategic and ideological objectives. Further conflict between our nations and peoples will needlessly create further destruction for both parties, exasperating existing issues and tensions.
+
+To that end, our administration has seen it fit to propose an offer for peace. The offer is simple; cede the territory of Zumidia in its entirety along with national assets in the region to [TBK.GetNameDef]. Should this proposal be accepted, fighting will immediately cease.'
+
+Though not spelled out for us, the alternative of total war is clear."
+
+Option A: "We should accept their demands, the war need not continue."
+  - clr_country_flag = TBK_in_war_for_zum
+
+Option B: "We cannot concede defeat!"
+  - add_stability = -0.1
+  - add_war_support = -0.1

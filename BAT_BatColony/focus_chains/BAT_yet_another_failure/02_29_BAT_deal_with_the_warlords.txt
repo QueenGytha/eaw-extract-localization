@@ -1,0 +1,228 @@
+================================================================================
+FOCUS: BAT_deal_with_the_warlords
+================================================================================
+Name: "Woe To the Vanquished"
+Description: "The rogue warlords of the desert have been captured by our forces, now all that matters is to decide what to do with them. While there have been talks of simply executing the lot of them, the Legionary Council has met to decide their fate. The debate is expected to take several sessions and require many interrogations, but the Nightmare is a just mistress; so we shall follow her example."
+
+Prerequisites: BAT_strike_at_tobuck
+Cost: 5 days
+
+Effects:
+  - triggers: bat.57
+
+--------------------------------------------------------------------------------
+EVENT: bat.57
+--------------------------------------------------------------------------------
+Title: "The Fate Of A Traitor"
+Description: "Choosing a method of execution was hardly Auburn Leaf's area of expertise, but unfortunately her other skills simply weren't needed in this particular case. She was responsible for 'handling' the Tobuckian warlords and thus Wallnut Drive fell under her jurisdiction; even so, there could be no saving an apostate and a traitor such as him. He was compromising to Chiropterra in every conceivable way.\n\nWhilst deliberating, her father entered the study and inspected the litany of papers on her desk over her shoulder. "Ah, so they finally caught him."\n\n"No easy feat, so I hear. The legionnaires that captured him reported that he was mere minutes away from escaping again by sea." She returned, leaning back in the comfortable office chair.\n\nWallnut was somewhat infamous amongst the upper echelons for surviving his initial flight from the homeland and subsequent anti-Chiropterran efforts in Tobuck. Needless to say, Autumn Breeze seemed mighty pleased that they had finally caught such a troublesome traitor who had so marred their otherwise spotless record of state security.\n\n"So long as he's in competent hooves now, I doubt he'll cause trouble again. Have you decided yet?" He asked, knowing all but the specifics of the apostate's fate already.\n\nShe frowned, for once a little indecisive. "I think it would be best to...""
+
+Option A: ""...Have him hanged.""
+  - add_war_support = 0.03
+  - triggers: bat.58
+
+Option B: ""...Have him brought before a firing squad and shot.""
+  - add_political_power = 30
+  - triggers: bat.59
+
+--------------------------------------------------------------------------------
+EVENT: bat.58 [triggered by bat.57]
+--------------------------------------------------------------------------------
+Title: "At The Gallows"
+Description: "Zakon was twenty-two years old, and by the now the stallion had probably seen more hangings than most ponies had in a lifetime. Not that he had much choice in the matter; garrison duty in Tobuck was a bore and the Auxiliary unit he was in had been assigned to cart away the bodies once the rope had done its work. And by the Nightmare, there were a lot of bodies to dispose of; local rebel and bandits mostly.\n\nStill, today was different. Zakon could feel it, as he watched a new prisoner being escorted into the courtyard and up the wooden steps of the gallows. He turned to his sergeant. "Hey sarge. Who's that?"\n\nThe mare lifted her eyes from her cards only for a moment, scowling. "A deserter. Wallnut Drive, that's his name. Heard he abandoned his legion some years ago to come here in Tobuck, of all places. Probably thought he could have some sort of vengeance, apostate and traitor that he is."\n\nZakon let out a soft whistle. A Legionnaire deserter? He'd never heard of such a thing before. The stallion, his hooves and wings bound, climbed carefully up the wooden steps, possessing some remnant of strength despite his stay in a cell. There was something fierce to his face, Zakon could tell. At this point, most would either start crying, begging or raging against their captors. Wallnut did nothing of the sort. His face a mask of calm over what must have been solemn acceptance as the rope was placed around his neck, followed by a black bag over his head.\n\nAn officer by his side pulled out a piece of paper, beginning to read the sentence, and Zakon decided he had seen enough. He knew already how it was going to end anyway. "You're up for a game, sarge?" he called. He almost missed the noise of the trapdoor swinging open."
+
+Option A: "One less loose end."
+  - triggers: bat.126
+  - triggers: bat.60
+
+--------------------------------------------------------------------------------
+EVENT: bat.126 [triggered by bat.58]
+--------------------------------------------------------------------------------
+Title: "The Fate Of The Prince"
+Description: "In the waning days of our conflict with Tobuck, one of our commanders on the ground reported the capture of the claimant to Warzena's throne. Though the news was at first greeted with great elation from High Command, it's quickly becoming apparent that our prize is a lot less impressive than we initially thought.\n\nThe stallion known as Baragzen is indeed a claimant to Warzena, that is before he was expelled due to some misdeeds. Not even the thorough Nightmare's Hoof gathered much on him, which itself speak volumes about his importance or capacity to present a real threat to us. His presence has however sparked a debate within the council.\n\nIt's true that the last thing we need is some figure the people of Warzena can rally behind after our conquest is done, no matter how unlikely he is. On the other hoof, imprisonment is the most obvious option, as he doesn't have much in the way of foreign or local support and poses no danger to us at the moment. There is of course the possibility of using him to rally the Warzenan expats to us, and then install him on the throne once the dust settles. His usefulness as a puppet is admittedly debatable.\n\nUltimately, the decision rests upon the Legionary Council."
+
+Option A: "Just shoot the useless twat and be done with it."
+  - add_stability = 0.03
+  - add_war_support = 0.03
+  - triggers: bat.127
+
+Option B: "Just leave him in a cell somewhere."
+  - add_political_power = 50
+  - triggers: bat.127
+
+Option C: "I do have an experiment in mind..."
+  - add_political_power = -30
+  - set_country_flag = BAT_WLA_established
+  - triggers: bat.127
+
+--------------------------------------------------------------------------------
+EVENT: bat.127 [triggered by bat.126]
+--------------------------------------------------------------------------------
+Title: "The Fate Of The Expat"
+Description: "Alesia Snezhnaya is the kind of mare that manages to stand out, even within the mass of mercenaries, bandits, and warlords that leeched off from the now-defunct Tobuck experiment. The Nightmare's Hoof has been thorough as always, but the information they managed to dig up on her is nothing short of surprising.\n\nPutting aside her previous military service in Severyana against the red scourge, her family's tree can in fact vaunt many Nightmare's Moon worshippers; that fact alone has been enough to scrap any plan for her possible execution. Still, the matter of her fate remains.\n\nThe most obvious path would be house arrest, although certain privileges would have to be accorded given her ancestry. A gilded cage treatment, of sorts. Amongst the hardliners within the Council however, her lack of faith and outright disinterest toward the Nightmare is source of concern, and insist that her faith must be absolutely strengthened before she starts harbouring heretical thoughts.\n\nThe moderate elements had instead requested for her immediate reintegration within the Legions. They argue that the war against Aris is approaching, and every stallion and mare with military experience must be called upon if we are to triumph in this titanic struggle. Thought their arguments are sensible, the Legionary Council has final saying on the matter."
+
+Option A: "She will need to be reeducated."
+  - add_political_power = 30
+  - triggers: bat.128
+
+Option B: "House arrest will do."
+  - add_stability = 0.03
+  - add_war_support = 0.03
+  - triggers: bat.128
+
+Option C: "Welcome her back to the Legions with open hooves!"
+  - add_manpower = 10000
+  - triggers: bat.128
+
+--------------------------------------------------------------------------------
+EVENT: bat.128 [triggered by bat.127]
+--------------------------------------------------------------------------------
+Title: "The Matter Of Administration"
+Description: "The expansion of Chiropterra's territories has come with its share of bonuses, such as new resources to exploit and masses of natives to add to the Labourers' ranks; regrettably, it has also come with its fair share of headaches, specifically with the unfortunate realization that Chiropterra's bureaucratic system is ill suited to manage the new territories. As such, a fierce debate now rages within the Legionary Council.\n\nOn one side, Lady Commander Lightning Charm has laid down the hard-line approach, which would involve full-on military occupation of the new territories in order to pacify them. It will consist of splitting the lands into several military-led governorships and granting local commanders ample autonomy in how to deal with resistance in their assigned zones. Such method would allow us to keep a tight grip on the newly acquired resources.\n\nOn the other hoof, Lord Commander Eclipse is pioneering a completely different view. He argues that his colleague's methods would divert considerable military assets from more pressing matters, especially as we still prepare other campaign of conquest in the immediate future. Therefore, he suggests a laxer approach, relying on local authorities and elites that are easy to coopt to our advantage. That way, local resistance would be easier to deal with over the long term.\n\nBoth plans have their merits and downsides but, as the Legionary Council is conveyed once more to discuss the subject, only one approach can in the end prevail."
+
+Option A: "A military governorship will suit the territories the best."
+  - add_political_power = 50
+  - add_war_support = 0.05
+  - triggers: bat.129
+
+Option B: "A civilian administration would be for the best."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: bat.129
+
+--------------------------------------------------------------------------------
+EVENT: bat.129 [triggered by bat.128]
+--------------------------------------------------------------------------------
+Title: "The Desert Kingdom"
+Description: "Lightning Charm was frowning. That by itself was not a surprise and was universally regarded as a bad sign. She tapped her hoof a couple of times on the desk, thoughtfully. "I disapprove of this," she finally said. "You are asking me to entrust a tribal with the authority to rule a wild land that we have only recently conquered. Our forces still have troubles dealing with those nomadic tribes, and you also want me to entrust your nephew with more direct military oversight?"\n\nEternal Eclipse shrugged. "I've taught Lucent everything I know. I wouldn't be proposing him for such an assignment if I wasn't sure of his capabilities. Besides, he possesses something that many of us simply lack."\n\n"Is that so? Pray tell then, what is such incredible skill that an entire room of skilled and experienced legionnaires do not possess?" Eclipse chuckled for a moment, evidently finding some amusement in that.\n\n"He knows when to embrace ideas that may appear unorthodox at a first glance and, in that regard, he does share that similarity with you. However, the task will also be a good introduction into a proper role of command. I don't have any intention to hold my title forever, and I will eventually need a successor at the head of the Ursa Legion."\n\nLightning Charm's displeased frown did not abate, only increasing in fact. To her credit, however, she knew how to recognize a sound argument when it was presented to her."
+
+Option A: "The first of many subjects to come."
+  - add_manpower = 20000
+  - remove_ideas = ZAR_umalez_idea
+  - remove_ideas = ZAR_umalez_idea
+  - set_country_flag = BAT_finished_reoorganization
+  - set_country_flag = BAT_puppet_flag
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - retire_country_leader
+  - retire_country_leader
+
+Option B: "Oh how I long for the golden dunes of Zarantia..."
+  - add_manpower = 20000
+  - remove_ideas = ZAR_umalez_idea
+  - remove_ideas = ZAR_umalez_idea
+  - set_country_flag = BAT_finished_reoorganization
+  - set_country_flag = BAT_puppet_flag
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - retire_country_leader
+  - retire_country_leader
+
+--------------------------------------------------------------------------------
+EVENT: bat.60 [triggered by bat.129]
+--------------------------------------------------------------------------------
+Title: "The Exiled Prince"
+Description: "Auburn Leaf had hardly finished with her last set of notes when she asked her next question. "And, if I may take a shot in the dark, you intended to use Tobuck as a springboard to reclaim your 'birthright' in Warzena?"\n\nShe could see the stallion becoming more irritated as she pried into what must have been a touchy subject. Luckily for Baragzen she wasn't here to give him therapy; and luckily for her he was being very cooperative in the interrogation. She would have considered him rather brave given his calmness, if it wasn't for the fact that he was clearly unaware of the danger he was currently in. After all, she could decide to have him shot.\n\n"That's correct madam. I apologise if my efforts to achieve that goal inadvertently put me at odds with your regime." He managed in response, still calm in spite of his convictions.\n\nAs she finalised one page's worth of notebook scribbles and turned to the next page, a thought crossed her mind. He was trying this hard for a reason, wasn't he? He really thought, or at least hoped, that they would release him so that he could run off and cause trouble with whatever remained of the fortune he had apparently smuggled out of Warzena.\n\nShe put her pen down, clasped her hooves together and leaned back. "If we could promise you such a thing ourselves, would you be willing to cooperate with us?"\n\nThe question got the response she was looking for, one of surprise, even though he did seem intelligent enough to realise that there was likely a catch.\n\nThe Zebra's wide eyes returned to normal as he nodded, "I would.""
+
+Option A: "He wasn't entirely useless."
+  - triggers: bat.61
+
+--------------------------------------------------------------------------------
+EVENT: bat.61 [triggered by bat.60]
+--------------------------------------------------------------------------------
+Title: "The Fate Of The Prince"
+Description: "Autumn Breeze scoured the notes that his daughter had just presented, "Fascinating. Not the individual of course, he seems to be something between an imbecile and a child, but this little part here is certainly something."\n\n"Why thank you!" She gave out, beaming all the while. "He was reportedly a semi-competent general so he should be able to cause some trouble at least, though how effective he can really be in Warzena remains to be seen. It might be better not to vest our resources in this little project, lest it becomes more trouble than it's worth." The mare admitted, cocking her head as her father read the notes over again.\n\nAuburn certainly had a point there. Warlords were only proficient under certain circumstances and making the assumption that this Baragzen fellow would be loyal, let alone competent, would be a considerable gamble. All the same, 'Leopardist' zebras that soaked up fire and casualties so that the legionnaires didn't have to was an appealing prospect. Even idiots could be useful so long as you gave them simple directions and a good enough justification.\n\nShe chuckled lightly and turned to trot into the kitchen, "Tea whilst you think?"\n\n"Mmm... yes, please. I believe this is a proposition that requires a beverage to mull over." He returned with similar nonchalance.\n\nBy the time the kettle had boiled and the tea was ready, the old stallion was sitting down on the settee with his mind made up. The mare carefully placed the cup on a small central table and took a seat herself as her father made to speak."
+
+Option A: ""Perhaps it would be best if we simply disposed of him.""
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - triggers: bat.62
+
+Option B: ""We should just leave him in his cell.""
+  - add_political_power = 50
+  - triggers: bat.62
+
+Option C: ""Let's make the preparations for that idea of yours, hmm?""
+  - add_political_power = -30
+  - set_country_flag = BAT_WLA_established
+  - triggers: bat.62
+
+--------------------------------------------------------------------------------
+EVENT: bat.62 [triggered by bat.61]
+--------------------------------------------------------------------------------
+Title: "The Severyanian Expat"
+Description: ""...so, with my family forced into exile in Equestria I saw only one way to make a real difference. Leave and go abroad to make some money doing the only thing I know how to do, then send the bits back to my relatives in the hopes of starting a counter revolution in Severyana to restore what was lost. To my knowledge nothing has happened in spite of the funds I have provided and the majority of my immediate family have passed in my absence, save my brother Maksim and my aunt Karina."\n\nThough this was supposed to be an interrogation, Auburn Leaf was nothing short of enthralled by the tale told by Alesia Snezhnaya. Her family's history of Nightmare worship afforded her some luxuries with regard to her treatment as a prisoner and admittedly a little bias from her warden who had been here for several hours now.\n\nThe thestral hummed to herself, "If I may, how much did you send?"\n\n"Just over two million bits in raw funds, last I checked. That and whatever historical artefacts I could get my hooves on since I assumed they would sell at home. Had to really work for some of those." She admitted with a slight chuckle.\n\nDespite being a captee, the exile was incredibly personable. Unfortunately that didn't take away from the fact that she had seemingly avoided discussing the matter of faith, which was the main reason that Auburn was still here. She needed to know if Alesia could be allowed a position in the armed forces or if measures needed to be taken to ensure her loyalty, but had received no concrete answer.\n\nOnce the shock at the amount of money that the mare had willingly given away subsided, she excused herself for the day. Perhaps her father would have something to say."
+
+Option A: "A fascinating pony, truly."
+  - triggers: bat.63
+
+--------------------------------------------------------------------------------
+EVENT: bat.63 [triggered by bat.62]
+--------------------------------------------------------------------------------
+Title: "The Fate Of The Expat"
+Description: "As it happened, his first reaction was to laugh haughtily; a fairly uncommon display for Autumn Breeze as emotions went. His daughter rolled her eyes and allowed herself to flop onto the settee, having spent the rest of her day on paperwork and now being completely exhausted.\n\n"I fail to see what's so entertaining about this." Auburn managed after a long sigh.\n\nHer father clutched a hoof to his stomach and guffawed for a good half minute before he managed to get any words out of his mouth, "Ahah! Oh, goodness... Hah... That's marvellous, that is. She managed to keep you occupied for three hours without divulging her personal thoughts on the faith? If I didn't know any better I would say that you avoided the subject yourself; look at what you've done to your old stallion!"\n\nShe let through a grin, having only seen him like this a few times in recent years. "Well yes, she's a smart mare; smart enough to prove her own intellect by simply holding a conversation interesting enough to captivate me." Auburn admitted, "Unfortunately, that still leaves us with the question of what to do with her; an issue only exacerbated by her success, in this case."\n\nThe pair looked at one another, silently communicating their thoughts. He could tell that she wanted to give her a chance, and she could tell that he considered her a threat to internal security in spite of his admiration for her apparent charisma. In the end it was up to Autumn to make a verdict."
+
+Option A: ""She will need to be reeducated, in spite of my second-hoof fondness.""
+  - add_political_power = 30
+  - triggers: bat.64
+
+Option B: ""We can compromise on house arrest.""
+  - add_stability = 0.03
+  - add_war_support = 0.03
+  - triggers: bat.64
+
+Option C: ""Bah, she is clearly talented. Let her be and welcome her in!""
+  - add_manpower = 10000
+  - triggers: bat.64
+
+--------------------------------------------------------------------------------
+EVENT: bat.64 [triggered by bat.63]
+--------------------------------------------------------------------------------
+Title: "What Of The Natives?"
+Description: "With greater swathes of Zarantian land now under our control, our Legions have been encountering more and more of the locals, the natives, the great unwashed. Initial reports indicate that they have not yet dared to interfere with the might of our Legions. However, we now face a crossroads of choice in how we deal with the locals. A report has been delivered to the Legionary Council suggesting a potentially viable course of action. General standing orders indicate that the locals should be pacified, forcibly, in preparation for their distribution to various services as labor and test subjects.\n\nHowever, the report suggests a more relaxed approach, and goes as far as suggesting we might endear ourselves and the Goddess to the locals by treating them with a softer hoof, perhaps even giving them some token recognition. Sparing the rod, as an example. Whilst not a practice we have yet made much use of, it may however serve as a useful experiment - a sign of Her mercy."
+
+Option A: "We have more bullets than they have creatures to spare."
+  - add_political_power = 100
+  - add_stability = -0.05
+  - triggers: bat.65
+
+Option B: "Fine, we'll give them some legal protection..."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - triggers: bat.65
+
+--------------------------------------------------------------------------------
+EVENT: bat.65 [triggered by bat.64]
+--------------------------------------------------------------------------------
+Title: "War Is A Racket"
+Description: "When our forces breached Tobuck's last line of defence, sending the mercenary rabble into a full-on rout, they were surprised to find large warehouses filled to the brim with weapons and ammunition. Our Legionnaires worked quickly to secure them, preventing those vast arsenals from falling into civilian hooves, as the mercenaries themselves showed little interest about keeping on defending the city.\n\nEven more surprising however, was the presence of weapon workshops and other manufacturing facilities, which were too left unattended. Apparently, Tobuck was once a substantial supply deposit for the Storm King's army during his rampage across North Zebrica and, following his defeat, the mercenaries in the city inherited the still-present infrastructure. With some superficial repairs, these old weapon factories can be recalibrated to aid our war effort."
+
+Option A: "At least Tobuck had something going for it..."
+  - triggers: bat.129
+  - triggers: bat.66
+
+--------------------------------------------------------------------------------
+EVENT: bat.66 [triggered by bat.65]
+--------------------------------------------------------------------------------
+Title: "The Desert Kingdom"
+Description: "Lightning Charm was frowning. That by itself was not a surprise and was universally regarded as a bad sign. She tapped her hoof a couple of times on the desk, thoughtfully. "I disapprove of this," she finally said. "You are asking me to entrust a tribal with the authority to rule a wild land that we have only recently conquered. Our forces still have troubles dealing with those nomadic tribes, and you also want me to entrust your nephew with more direct military oversight?"\n\nEternal Eclipse shrugged. "I've taught Lucent everything I know. I wouldn't be proposing him for such an assignment if I wasn't sure of his capabilities. Besides, he possesses something that many of us simply lack."\n\n"Is that so? Pray tell then, what is such incredible skill that an entire room of skilled and experienced legionnaires do not possess?" Eclipse chuckled for a moment, evidently finding some amusement in that.\n\n"He knows when to embrace ideas that may appear unorthodox at a first glance and, in that regard, he does share that similarity with you. However, the task will also be a good introduction into a proper role of command. I don't have any intention to hold my title forever, and I will eventually need a successor at the head of the Ursa Legion."\n\nLightning Charm's displeased frown did not abate, only increasing in fact. To her credit, however, she knew how to recognize a sound argument when it was presented to her."
+
+Option A: "Let us see what the pup can do."
+  - add_manpower = 20000
+  - remove_ideas = ZAR_umalez_idea
+  - remove_ideas = ZAR_umalez_idea
+  - set_country_flag = BAT_finished_reoorganization
+  - set_country_flag = BAT_puppet_flag
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - set_country_flag = ZAR_disabled_Umalez_advisor
+  - retire_country_leader
+  - retire_country_leader
+
+--------------------------------------------------------------------------------
+EVENT: bat.59 [triggered by bat.66]
+--------------------------------------------------------------------------------
+Title: "The Wall"
+Description: "As the hoofsteps of the approaching guards heralded the coming of his inevitable demise, Wallnut Drive felt the lingering dread that had been circling his mind cease. A mare marked with a band indicating her medical service confirmed his identity and then he was led by two guards from the cell, their hoofsteps soon merging with the increasing drum beat of his heart. Barely taking any notice of the firing squad that had been positioned opposite, Wallnut was ushered swiftly towards the wall and clapped in irons. Grim and stone faced, the officer held up a sheet of paper, cleared her throat and read in a loud, clear and purposeful voice.\n\n"The condemned, one Wallnut Drive, has been found guilty of apostacy and treason. Henceforth, having been long stripped of rank and purpose within the Legions, he is subsequently stripped of name and sentenced to death. The sentence is to be immediately carried out by firing squad." Another stallion approached him and threw a black sack over his head.\n\n"Detail!" The officer called out. The second last word Wallnut would hear, he realised silently. Across from the doomed stallion, the officer pushed her spectacles up her snout, raised her hoof in the air and signalled for the firing squad to ready. As their rifles were brought upwards, the officer raised her hoof more, indicating for them to aim. \n\n"Fire!" she shouted, bringing her hoof down in one fell movement. The rifles roared to life, and something struck Wallnut. He felt a sudden jolt, a calmness and then a gradual slipping away. In that moment, Wallnut expired, just a dead traitor to be buried in an unmarked grave; despite his incredible luck. His limp body was examined by the medical mare, who confirmed to the officer that he was infact, deceased. With no ceremony, the officer dismissed the firing squad and signalled for the traitor's corpse to be taken away."
+
+Option A: "One less loose end."
+  - triggers: bat.126
+  - triggers: bat.60

@@ -1,0 +1,61 @@
+================================================================================
+DECISION: SCS_fight_for_hoofington
+================================================================================
+Name: [SCS_fight_for_hoofington]
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - scs.70
+  - scs.74
+  - scs.75
+
+--------------------------------------------------------------------------------
+EVENT: scs.70
+--------------------------------------------------------------------------------
+Title: "Struggle for the Hoof"
+Description: "In Hoofington, rioting ponies pour into the streets, building barricades across the city's thoroughfares. Soldiers assault them, and the rebels force them back down into the street. The day drags on, and soon some of the less motivated of the rebels begin to fall away. Morale on both sides is low, and now the charges have become bitter, drawn out brawls where ponies with no ammunition or weapons bite and kick in the bloody streets. But at last, the day ends as one side breaks."
+
+Option A: "The rebels hold on."
+  - triggers: scs.74
+
+Option B: "The Confederates break the barricades."
+  - triggers: scs.75
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.74 [triggered by scs.70]
+--------------------------------------------------------------------------------
+Title: "A Brotherhood Broken"
+Description: "It was hard fought, but the rebels have failed to take any government strongholds, and their own have been overrun or torched. Initial gains and enthusiasm for the royalist cause evaporated, and their leaders were either slain or fled.\n\nBraeburn himself, that traitor to the South, fled the country and crossed the border to Equestria proper. The Royalist cause is lost, though pockets of resistance will live on for years, mourning their lost cause. The rebels are our countryponies again."
+
+Option A: "We are vindicated."
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.75 [triggered by scs.70]
+--------------------------------------------------------------------------------
+Title: "The Sun Rises"
+Description: "It was hard fought, but our early setbacks were overcome. The weakness of the corrupt and traitorous confederate regime has been exposed in its swift defeat, and the valor of our arms is clear for all to see. A new transitional government is being put together for the interim, but we are determined that our second chance at loyalty will not be wasted.\n\nThe South shall be a beacon of light and hope against the darkness of betrayal, secession, nightmares, and even Chrsyalis herself."
+
+Option A: "Towards a Greater Dawn!"
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_loyalist_win
+

@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: BAK_rehabilitation_and_cooperation
+================================================================================
+Name: "Mercy, Rehabilitation and Cooperation"
+Description: "Although members of the more moderate parties opposed us during the election, they are not our true enemies. Many of them share our aim of improving conditions for the working class. There is no reason why we can not work with them in government to improve society."
+
+Prerequisites: BAK_dealing_with_reactonaries
+Cost: 5 days
+
+Effects:
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = hide_surpress_communism
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = hide_censor_press
+  - add_timed_idea
+  - Grants Idea: "Governmental Rehabilitation"
+    Description: "Despite the recent turbulence which has occurred under its watch, we must not allow the citizens to lose faith in the Bakaran government. It is the only institution capable of implementing socialism, and under our stewardship will serve as an unyielding bulwark protecting the working class!"
+  - triggers: bakara.33
+
+--------------------------------------------------------------------------------
+EVENT: bakara.33
+--------------------------------------------------------------------------------
+Title: "The New Ministers"
+Description: "A highly anticipated scene took place this morning in the Capitol Building, as members from the SDH and BSP at last officially joined the government. The arriving ponies were warmly welcomed by the already seated representatives of the ZDS, marking the end of an uncertain interregnum which has been plagued by mistrust and mutual suspicion. Some within the ZDS called for an extensive purge to bar anypony with suspected ties to Cobalt Wind's insurrection from participating, but ultimately these voices were not heeded. Bray Foam's policy is one of forgiveness and reconciliation.
+
+The addition of respected ministers Star Chaser, Sunshine Carrack, and Ebony Wing is sure to bolster the credibility of the new administration. The ministers have indicated that they are excited to get down to business, and each expressed their total confidence in Bray Foam's leadership. In response, many ponies who were initially skeptical of the new government have already become cautiously optimistic. They hope that this will signal the end of the contentious bickering which recently immobilised Bakara, and the start of cooperation in which the differing parties work together to solve the challenges facing the nation."
+
+Option A: "Welcome aboard!"
+  - set_country_flag = BAK_rehabilitation_and_cooperation_flag

@@ -1,0 +1,131 @@
+================================================================================
+EVENT CHAIN: francistria.78
+
+TRIGGERED BY:
+  [DECISION] political_actions political_actions
+           from: FRN_decisions.txt
+  [DECISION] FRN_burning_baguette "Imminent FLNT Uprising!"
+           from: FRN_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: FRN_decisions.txt
+  [ON_ACTION] on_actions (after 1 days)
+           from: eaw_on_actions.txt
+
+Events in chain: francistria.78, francistria.81, francistria_news.1, tarrin.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.78
+--------------------------------------------------------------------------------
+Title: "Uprising In Tarrin"
+Description (variant 1): "At first, it was more quiet in Tarrin than usual. FLNT activity had suddenly dropped, with the only attacks being reported seemingly caused by lone wolf groups unaffiliated with the larger independence movement. The local garrison was hoping they could have a day of rest for once, but it turned out to be the opposite. For many of them, it would be the final day of their lives.
+
+It all started on 12 o'clock. A strange message was broadcast multiple times on public radio channels, which appeared like a codeword: "Libertat". Soon after, reports arrived from all across Tarrin. The locals had taken up arms and were surrounding [Root.GetAdjective] barracks and police stations. Any military convoys and patrols who were not inside the safety of buildings were ambushed on the road. Homes of [Root.GetAdjective] settlers were set aflame and their occupants driven out and often beaten to death. Explosions echoed in every major settlement, and soon enough thousands of armed FLNT militants swarmed the region.
+
+It was a complete disaster. In a quick and efficient operation, FLNT had all but secured control of Tarrin. The garrison was isolated into small pockets and soon enough [Root.GetAdjective] soldiers surrendered in droves, but could expect little mercy from furious Tarrinians. Aside from thousands of prisoners being taken, there were also hundreds of deaths.
+
+The remnants of [Root.GetAdjective] administration of the region had no choice but to flee. Colonists, soldiers and officials soon flooded across the regional border into [Root.GetNameDef] proper, along with Governor-General Vittorio Felice. Even he saw the hopelessness of the situation, and decided it was wiser to retreat and regroup. However, he had no intention of giving up Tarrin so easily.
+
+As only few points of resistance to FLNT remained in Tarrin, the resistance fighters were in control of the region, and were ready to issue a formal declaration of independence. Tarrinians celebrated on the streets, shooting their rifles into the air and singing local songs. Blood of [Root.GetAdjective] colonists covered the pavement, and they happily danced around their corpses.
+
+Tarrin was lost. At least for now."
+Description (variant 2): "At first, it was more quiet in Tarrin than usual. FLNT activity had suddenly dropped, with the only attacks being reported seemingly caused by lone wolf groups unaffiliated with the larger independence movement. The local garrison was hoping they could have a day of rest for once, but it turned out to be the opposite. For many of them, it would be the final day of their lives.
+
+It all started on 12 o'clock. A strange message was broadcast multiple times on public radio channels, which appeared like a codeword: "Libertat". Soon after, reports arrived from all across Tarrin. The locals had taken up arms and were surrounding [Root.GetAdjective] barracks and police stations. Any military convoys and patrols who were not inside the safety of buildings were ambushed on the road. Homes of [Root.GetAdjective] settlers were set aflame and their occupants driven out and often beaten to death. Explosions echoed in every major settlement, and soon enough thousands of armed FLNT militants swarmed the region.
+
+It was a complete disaster. In a quick and efficient operation, FLNT had all but secured control of Tarrin. The garrison was isolated into small pockets and soon enough [Root.GetAdjective] soldiers surrendered in droves, but could expect little mercy from furious Tarrinians. Aside from thousands of prisoners being taken, there were also hundreds of deaths.
+
+The remnants of [Root.GetAdjective] administration of the region had no choice but to flee. Colonists, soldiers and officials soon flooded across the regional border into [Root.GetNameDef] proper.
+
+As only few points of resistance to FLNT remained in Tarrin, the resistance fighters were in control of the region, and were ready to issue a formal declaration of independence. Tarrinians celebrated on the streets, shooting their rifles into the air and singing local songs. Blood of [Root.GetAdjective] colonists covered the pavement, and they happily danced around their corpses.
+
+Tarrin was lost. At least for now."
+
+Option A: "This is a catastrophe!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - add_war_support = 0.05
+  - add_manpower = -2500
+  - triggers: francistria.81
+  - triggers: francistria_news.1
+
+Option B: "Vive le Tarrin!"
+  - add_political_power = -100
+  - add_stability = -0.1
+  - add_war_support = 0.05
+  - add_manpower = -2500
+  - triggers: tarrin.5
+  - triggers: francistria.81
+  - triggers: francistria_news.1
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.81 [triggered by francistria.78]
+--------------------------------------------------------------------------------
+Title: "The Tarrin Problem"
+Description: "There is no denying it, we have completely lost control of Tarrin and it is now in the claws of FLNT, who have now established an independent Republic. However, while their soldiers are skilled guerrilla fighters, they are poor frontline soldiers, and their hastily established army is relatively weak. If we order our standing army to retake Tarrin, the task should be accomplished relatively easily. We will not need the aid of our allies for this.
+
+Unfortunately, Tarrin might receive protection from the west. Tarrin was once a subject of the crown of Aquileia, and later an Aquileian-aligned republic. There is also no denying that many members of FLNT are Aquileian republicans. This means that if we were to use military force to end the independence of Tarrin, Aquileia or some other power might intervene, refusing to let the region slip from their grasp once again.
+
+The course of action is now left for [Root.GetLeader] to decide. There is the possibility that action against Tarrin might escalate into a large-scale war, but inaction will mean giving up Tarrin for good. It is a difficult choice, but such is the burden of leadership."
+
+Option A: "Leave them be... for now, at least."
+  - add_political_power = -50
+
+Option B: "Mobilize the army, we are going to war!"
+  - declare_war_on
+  - add_timed_idea
+  - add_timed_idea
+  - Grants Idea: "Tarrin Insurgency"
+    Description: "Don't worry folks, this is just a minor uprising, everything is under control.
+
+Francistria will be §Runable§! to call in allies while this national spirit is active."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria_news.1 [triggered by francistria.78]
+--------------------------------------------------------------------------------
+Title: "Republic Of Tarrin Declares Independence"
+Description: "[This.GetNewspaperHeader]After the collapse of the Griffonian Empire and the Aquileian Revolution, many countries had declared independence, with the last one being the Free Territory of Adelart which broke off from the County of Greifwald in 987 ALB. In the years since, the number of nations on Griffonia had not grown, until now.
+
+The Republic of Tarrin, the western half of [FRN.GetNameDef], has now declared independence. The region has long been in turmoil, with the resistance movement of FLNT fighting against the [FRN.GetAdjective] garrison. Now they have won, but it remains to be seen how long their newborn nation will last in these tumultuous times."
+
+Option A: "Vive le Tarrin!"
+
+Option B: "Their independence won't last long."
+
+Option C: "Yet another tiny state on Griffonia..."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.5 [triggered by francistria.78]
+--------------------------------------------------------------------------------
+Title: "Reunion"
+Description: "It was wise for the three leading figures of FLNT to never gather together in one place, so the leadership of the movement could never be eliminated in a single ambush. Therefore they almost never met each other, communicating exclusively with encrypted letters and telegrams, staying hidden and separate for as long as was needed.
+
+Now, they no longer had to hide like rats, or fear Francistrian agents spying their moves. They could meet freely, though just in case they still met in their secret underground headquarters. Meinard Nocère was already waiting there as Leontina Pandionne and Corina Trasviraire arrived, peacefully smoking a pipe and observing drafted military plans on the table. Leontina came first. The young freedom fighter bowed in respect.
+"Ah, little Leontina, good to see you!" Meinard said with a smile. "You've become a true adult since we last met."
+"It's been a while, hasn't it?" She replied. "My entire life I've spent fighting against the barbarians. To think it could soon be over..."
+"Let us not be so optimistic just yet. We still have to secure our independence."
+Next Corina entered the room, saluting Meinard like a soldier, her face stone-cold and serious.
+"You can drop the act, Corina, it's just the three of us here."
+Corina's expression became warmer and she let out a hearty chuckle, then sat down. "I wish I could drop the act when I am around my soldiers. There is no reason to be serious when we should rejoice instead!"
+"Not yet. It would be premature."
+Corina smirked. "And here I thought you were the optimist. What's the matter?"
+"Francistria may yet send their army to 'pacify' Tarrin. Aquileia may not recognize our independence. And to the north, stormclouds gather. We must make contingency plans for every scenario. We have gained our freedom, but we must continue to fight for it. Let us not rest on our laurels just yet."
+Corina and Leontina nodded, and the three began to plan together."
+
+Option A: "The fight for Tarrin has only begun."
+  - add_political_power = 25

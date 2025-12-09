@@ -1,0 +1,70 @@
+================================================================================
+DECISION: SIC_SESC_field_tests
+================================================================================
+Name: "Begin Field Testing"
+Description: "This will be the longest stage as our scientists work with our federal economists to test the SESC in real world conditions. If we are lucky, all will be well and it will usher in a year of fortune, but there may still be a few major bugs."
+
+Grants Ideas:
+  - Grants Idea: "S.E.S.C. Project Field Testing Phase"
+    Description: ""
+
+One-time decision
+
+Triggered Events:
+  - sicameon.4
+  - sicameon.5
+  - sicameon.6
+  - sicameon.7
+  - sicameon.8
+  - sicameon.9
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.4
+--------------------------------------------------------------------------------
+Title: "Conclusion of the SESC Project"
+Description: "It has finally come, the conclusion of the great SESC initiative. With all of our testing and our trial and error we can finally boast that our machine will work... most of the time. But at this point this is a greater feat then any other nation can boast. We are the leaders in the financial world!"
+
+Option A: "Time to get investing..."
+  - add_ideas = SIC_SESC
+  - Grants Idea: "The S.E.S.C."
+    Description: ""
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.6 [triggered by sicameon.5]
+--------------------------------------------------------------------------------
+Title: "Very Good Reports"
+Description: "Fantasic reports are coming out of the SESC, predicting only good things for the future and causing a boom in short term investment in the country. We are booming!"
+
+Option A: "Money money money!"
+  - add_ideas = SIC_SESC_verygood
+  - remove_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_bad
+  - Grants Idea: "Very Accurate Computational Prediction"
+    Description: ""
+  - triggers: sicameon.5
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.7 [triggered by sicameon.5]
+--------------------------------------------------------------------------------
+Title: "Good Reports"
+Description: "New reports are coming in from the SESC, they predict a period of growth in our economy which is causing us to be favored by international business and gain some new investors."
+
+Option A: "Happy times ahead!"
+  - add_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_verygood
+  - remove_ideas = SIC_SESC_good
+  - remove_ideas = SIC_SESC_bad
+  - Grants Idea: "Accurate Computational Prediction"
+    Description: ""
+  - triggers: sicameon.5
+

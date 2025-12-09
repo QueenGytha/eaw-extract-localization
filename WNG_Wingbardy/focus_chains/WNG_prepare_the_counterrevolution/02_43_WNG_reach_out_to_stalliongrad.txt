@@ -1,0 +1,52 @@
+================================================================================
+FOCUS: WNG_reach_out_to_stalliongrad
+================================================================================
+Name: "Reach out to Stalliongrad"
+Description: "'Friends, I have some contacts across the ocean in Stalliongrad, the pony workers' republic. The Marksists there are well armed and with luck, their support could reach us in time. Please give me the order, and I will make arrangements with their government. No griffon wants to rely on foreign support, but the reactionaries leave us little choice.'"
+
+Prerequisites: WNG_mobilise_the_trade_unions
+Cost: 2 days
+
+Effects:
+  - triggers: wingbardy.71
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.71
+--------------------------------------------------------------------------------
+Title: "Wingbardian Communists Ask For Support"
+Description: "News from Wingbardy recently has been nothing but alarming. It appears that the country is on the brink of being taken over by fascists under the leadership of Beakolini. Fortunately for the griffons there, an alliance of leftwing forces has been preparing to stop the fascists' rise to power by force. The Partito Communista Wingbardo, the Wingbardian Communist Party, has managed to use its connections here in Stalliongrad to sneak in a request for aid. The rebels are going to need guns and whatever else we can spare, but there is no guarantee that if we do this, the communists will be strong enough to take power themselves."
+
+Option A: "We will help our griffon comrades."
+  - set_country_flag = STG_WNG_help
+  - triggers: wingbardy.74
+  - triggers: wingbardy.72
+
+Option B: "We cannot get involved in griffon affairs."
+  - triggers: wingbardy.73
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.74 [triggered by wingbardy.71]
+--------------------------------------------------------------------------------
+Title: "Equipment from Stalliongrad Arrives"
+Description: "At nine in the morning yesterday, the huge cargo freighter 'Vechnokrasnyy' steamed into Wrobert harbour and crews of dockers with red armbands rushed aboard to help the ponies unload its invaluable cargo. They carried crates of munitions of all calibres, along with rifles, sidearms and grenades. Then came crates full of medical supplies, tents and everything else needed. Lastly, twenty-five artillery pieces, which took a dozen griffons to roll off the ship safely. The Stalliongradians surely provided for the revolution!
+
+Sadly, as the ship left the harbour, it managed to get lodged sideways at the harbour's entrance, unable to move and blocking all traffic in and out. Workers are currently working on pushing the ship back into the water and send the Vechnokrasnyy back on her way to Stalliongrad."
+
+Option A: "These will help us crush the fascists!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.72 [triggered by wingbardy.74]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Offers Help"
+Description: "The PCW's connection in Stalliongrad has paid off. Currently a captain from the comrades on Equus has reported that tomorrow he will depart with a container ship full of Stalliongradian weapons and supplies. They are not quite sure when they will reach Karthin, but their help will be priceless in the upcoming conflict."
+
+Option A: "This will be useful."
+  - set_country_flag = STG_WNG_help
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.73 [triggered by wingbardy.72]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Refuses to Help"
+Description: "It seems the PCW has either overestimated its own influence in Stalliongrad or the ponies' commitment to the ideal of international revolution. Either way, we cannot expect help from the communists at this time, an embarrassment for Proletarino, to be sure."
+
+Option A: "Are they truly communists?"

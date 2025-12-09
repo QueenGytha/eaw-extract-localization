@@ -1,0 +1,90 @@
+================================================================================
+EVENT CHAIN: colthaginian_federation_2.32
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: CVA_decisions.txt
+  [DECISION] CVA_CTH_negotiation_1 "Negotiate The Return Of §YKar-Alpaka§!"
+           from: CVA_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: CVA_decisions.txt
+  [DECISION] LMB "Llambet"
+           from: CVA_decisions.txt
+
+Events in chain: colthaginian_federation_2.32, colthaginian_federation_2.33, colthaginian_federation_2.34, colthaginian_federation_2.35
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.32
+--------------------------------------------------------------------------------
+Title: "The Kar-Alpaka Deal"
+Description: "The Zonician Federation has sent us a request that the Kar-Alpaka region is returned to them. Though the message makes no mention of it, we can likely assume that they will be ready to fight over the region considering the irredentist sentiments expressed by the Zeirutid regime. Our generals have drafted up plans for the defense of the region, yet others have taken note of the Colthaginians' offer of economic support in exchange for it. Giving up some worthless territory filled with ornery Zonicians for a boost to our industrial base is not the worst idea."
+
+Option A: "Kar-Alpaka is an integral part of Llambet."
+  - triggers: colthaginian_federation_2.33
+
+Option B: "Sure, they can have it - It's useless anyway."
+  - add_timed_idea
+  - Grants Idea: "Zonician Economic Assistance"
+    Description: ""
+  - triggers: colthaginian_federation_2.34
+
+Option C: "I think we can do the Colthaginians one better..."
+  - add_timed_idea
+  - Grants Idea: "Zonician Economic Assistance"
+    Description: ""
+  - triggers: colthaginian_federation_2.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.33 [triggered by colthaginian_federation_2.32]
+--------------------------------------------------------------------------------
+Title: "The Llambetan Refusal"
+Description: ""Well crud." Zeshmunazash sighed deeply as he put down the Llambetan response. "They're not relenting." Maybe it was foolish to have hoped that the Llambetans would have seen reason. The territory was not theirs, the people living there were Zonicians, and yet they were insistent on maintaining their grip over it. "I guess that means war," he told the gathered representatives.
+
+"Their loss," Monzano spoke up before anyone else. When the others gave her strange looks she raised an eyebrow. "What? We crushed Zarca, I'm pretty sure we can handle a bunch of furballs on a mountain top.""
+
+Option A: "You are an absolute delight, you know..."
+  - add_war_support = 0.05
+  - declare_war_on
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.34 [triggered by colthaginian_federation_2.32]
+--------------------------------------------------------------------------------
+Title: "The Return Of Kar-Alpaka"
+Description: "The villages and towns of Kar-Alpaka were boiling with zebras out in the streets to celebrate the news of the Llambetans relinquishing control of the region back to Colthage. The news had come suddenly, and the response had been explosive. Larders were opened and barrels of drink rolled out, impromptu tables and stages set up in the street for food and musicians. In some areas, zebras took to digging out paint and draw the flag of the federation on the walls or the roads.
+
+Kar-Alpaka is once again part of Colthage, and not a drop of blood was spilled to achieve it."
+
+Option A: "This is a great triumph."
+  - add_stability = 0.05
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.35 [triggered by colthaginian_federation_2.32]
+--------------------------------------------------------------------------------
+Title: "A Newfound Ally"
+Description: ""Eh?" The Llambetan diplomat looked around the room, thinking to himself that now he knew what a herd of flummoxed zebras looked like.
+
+"Well, as I said, my government wishes to pledge themselves to your cause, and join your alliance." The words made them look between each other, one of them speaking out in disbelief.
+
+"You... you're a monarchy..."
+
+"That would indeed be our system of governance, but our offer remains."
+
+"Well let nobody say we'll be too precious for your aid, deal!" Zeshmunazash Zeirutid rose from his seat and walked over to shake the diplomat's hoof. "You need anything special from us here and now, or can we open up the a bottle to celebrate at once?""
+
+Option A: "A toast to a new alliance!"

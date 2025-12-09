@@ -1,0 +1,61 @@
+================================================================================
+EVENT CHAIN: imperial.152
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: GRI_decisions.txt
+  [DECISION] GRI_offer_peace "Offer Peace"
+           from: GRI_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: GRI_decisions.txt
+  [DECISION] FROM FROM
+           from: GRI_decisions.txt
+
+Events in chain: imperial.152, imperial.154, imperial.153
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.152
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Offers Peace"
+Description: "Our war with the [From.GetName] has not gone well, and their forces have begun to penetrate into our heartland. Because of this many were relieved when we received a message from [From.Capital.GetName] offering us peace. However, the conditions were harsh: We would need to cede all griffon-majority territories they had previously demanded. Some members of our government find this outrageous and believe a single counter-offensive will break the [From.GetAdjective] army, but most admit this is unlikely. Unless we want the futile war to continue, we must accept this demand."
+
+Option A: "Lives are more valuable than land."
+  - add_political_power = -50
+  - add_stability = 0.05
+  - triggers: imperial.154
+
+Option B: "We shall never surrender!"
+  - add_political_power = 50
+  - add_stability = -0.1
+  - add_war_support = -0.2
+  - triggers: imperial.153
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.154 [triggered by imperial.152]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "We have received a response to our reasonable and merciful offer of peace: A whole-hearted acceptance. It seems the [From.GetAdjective] government has realized that they have no chances of winning against us and have wisely decided to accept our offer, thus saving the lives of their soldiers and civilians. All of our claimed territory has been ceded to us, and the local griffons celebrate and welcome us as liberators."
+
+Option A: "Glorious victory!"
+  - add_political_power = 100
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: imperial.153 [triggered by imperial.152]
+--------------------------------------------------------------------------------
+Title: "The Stubborn [From.GetAdjective] Refusal"
+Description: "We have received a response to our reasonable and merciful offer of peace: A blunt rejection. It seems our enemies have delusions of victory being possible and have decided to continue resisting us. Perhaps they'll come back to their senses if we beat them up a little more?"
+
+Option A: "The war continues."
+  - add_stability = -0.1
+  - add_war_support = 0.05

@@ -1,0 +1,165 @@
+================================================================================
+FOCUS: TBK_new_tobuck
+================================================================================
+Name: "Death Of Tobuck"
+Description: "The Republic of Tobuck was a sham state from the start. Few marked its passing, and fewer still will mourn it. It is time to formally bury the republic, so that our new order can begin in earnest."
+
+Prerequisites: (TBK_full_war_economy OR TBK_pay_troops)
+Cost: 5 days
+
+Effects:
+  - remove_ideas = TBK_destroyed_republic
+  - triggers: tobuck_wallnut.3
+  - triggers: tobuck_baragzen.5
+  - triggers: tobuck_alesia.5
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.3
+--------------------------------------------------------------------------------
+Title: "Victory's Reward"
+Description (variant 1): ""As you can see Generalissimo, the legionnaires of Chiropterra have fled into... uh, sir? Should we come back later?"
+
+Wallnut stood still as his tailor was measuring him for a new uniform. "Nonsense! Continue, please." He insisted with a grin. He'd been hearing nothing but good things about his forces lately, and so he had decided to get a snazzy new outfit to celebrate his inevitable triumph. His lieutenants couldn't help but wonder why he had decided to do this in the war room of all places.
+
+Said lieutenants briefly exchanged looks, then one of them continued, "Well sir, the remainder of Chiropterra's forces have fled into the countryside. Their leadership and command structure collapsed when we took their cities, and for the most part the cities themselves are fully intact. However, the majority of the armouries and arms silos were demolished before we could get to them, and-"
+
+"Hold that thought," interrupted Wallnut. He frowned, looking at the map of Chiropterra on the central table. A moment later, his eyes brightened up and he flashed a smile towards his lieutenants. "Is that one big hotel in the capital still intact? I think it was called the Dreamscape."
+
+"Uh, it should be? New Ayacachtli is relatively untouched. But I don't see how that's-"
+
+"Secure it immediately." Wallnut clasped his hooves together in excitement, much to the annoyance of his tailor who was still trying to get measurements.
+
+If his lieutenants were confused before, they were now completely befuddled. "With all due respect, sir... why?"
+
+Wallnut's grin grew wider and wider as his imagination went wild, "Because all victories need to be celebrated, of course. I have just the plan for it too...""
+Description (variant 2): "§YBorn§!: 29th of May 980 in Firstport
+
+§YBiography§!: There are few that have the guts to disobey orders in Chiropterra and even fewer that live to tell the tale, but there is one thestral that has managed both. Wallnut Drive has always been both a famous and infamous individual, the former amongst his large circle of friends and the latter amongst his equally large group of enemies. Though he is incredibly personable and a delight to be around in general, his escape from Chiropterra during his brief stint in service with the legionnaires has left a particularly large target on his back. If the legions got their hooves on him now, he'd be on the chopping block.
+
+Lucky for 'the tricky thestral' then that he has many friends that are willing to harbour and protect him, like Pea Shooter who was more than happy to hire a warlord with a distaste for one of the biggest security threats to his operation. His characteristic smile and capacity to converse even in matters far beyond his intellectual capacity make him a truly loveable pony, despite his typically accidental aloofness.
+
+He's well known for his rousing speeches, capacity to command, his love of drink and partying and his hatred of Chiropterra, something that drives him to do great things to this very day. A common joke amongst his ranks is that the only thing their general can't do is talk to mares which - though some speculate on what would be a very sweet relationship between him and his secretary - is entirely accurate.
+
+He may be a great leader of a brand-spanking new federal state in North Zebrica, but Wallnut Drive is never one to shy away from a fight; nor is he one to pass up an opportunity to party, even at the most inconvenient of times. He is most of all a rebel with a big heart.
+
+§YPortrait By§!: Tofuslied"
+
+Option A: ""I'll host a party!""
+  - set_country_flag = TBK_wallnut_bat_victory
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_baragzen.5
+--------------------------------------------------------------------------------
+Title: "Ill News"
+Description (variant 1): "Izzaddeen was, to put it mildly, panicking. Just minutes ago he had been informed that the front page of their tabloid was going to be horribly incorrect; which had resulted in him getting out of bed and rushing down to their offices along with some of his night-owl employees who had been awake when he tried their doors. The pony he'd assigned to reporting on the conflict had been doing such a great job so far, but neither of them had anticipated that the soldiers would simply retreat and return home after such a hard-fought war.
+
+He'd have to call the printer operators and have them stop immediately at least, but then what would he replace the pages with?
+
+Another of his employees burst into the room, gripping a pencil with a near-mad look in her tired eyes. "I have it sir! We've got something to put on the cover!" She blurted, dashing over to his desk and laying out some scrawled plans.
+
+"Thank goodness," He returned, sighing in relief and scouring the sheets he had been presented with. "What have you got for me?"
+
+Blunt Lead realised he probably couldn't read half of it and began to explain, "We tried to focus on how our troops are bringing vast amounts of wealth back to Tobuck rather than spend too much time on the treaty itself, you know what they'll do if we make it too negative."
+
+"Good, good. That's good. I'll send it off to print." The stallion gave out, stuffing the documents into a briefcase which he would soon run down to their warehouses.
+
+"Wait, wait! We didn't decide on a headline; here, choose between these on the way over!"
+
+She frantically scribbled a note which he took between his teeth as he galloped out of his office, only getting a chance to look at the options once he was down three flights of stairs."
+Description (variant 2): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+Description (variant 3): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+
+Option A: "'GLORIOUS VICTORY'"
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = TBK_baragzen_bat_victory
+  - set_country_flag = BAT_took_BAT_states
+  - set_country_flag = hide_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_triarchy_formed
+  - set_country_flag = BAT_paying_with_party_popularity
+  - add_timed_idea
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Vast Chiropterran Loot"
+    Description: "If one were to ask a hoofsoldier what good the occupation of Chiropterra has done for the country, they would likely show you a rucksack full of valuables instead of giving a verbal response. Our brave soldiery are bringing back immense wealth for themselves, the country and their families, at the expense of the Chiropterrans of course."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+
+Option B: "'CHIROPTERRA IS NOT YET LOST'"
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = hide_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_triarchy_formed
+  - set_country_flag = BAT_paying_with_party_popularity
+  - set_country_flag = TBK_baragzen_bat_victory
+  - set_country_flag = BAT_took_BAT_states
+  - add_timed_idea
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Vast Chiropterran Loot"
+    Description: "If one were to ask a hoofsoldier what good the occupation of Chiropterra has done for the country, they would likely show you a rucksack full of valuables instead of giving a verbal response. Our brave soldiery are bringing back immense wealth for themselves, the country and their families, at the expense of the Chiropterrans of course."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_alesia.5
+--------------------------------------------------------------------------------
+Title: "Victory Over Chiropterra"
+Description: "The reports were grim. The financial and materiel cost of the war against Chiropterra had been high, but the occupation was quickly becoming even more expensive. Raids, terror attacks and all manner of resistance activity were rampant; but if they retreated from the territory then their regime of zealots would simply return under new leadership, one that would also wish see Tobuck annihilated. What choice did they have but to stay?
+
+"Good evening ma'am," An unfamiliar voice gave out from behind her.
+
+Alesia stopped and started. She knew all of her servants personally; whoever this was, they were an intruder that had slipped past her guards. Instinctively she drew her pistol and wheeled about, pointing the weapon squarely at the forehead of the interloper.
+
+Without hesitation or stutter she demanded an explanation, "Who are you and why didn't you take the opportunity to kill me whilst my back was turned?"
+
+"Because I, a loyal servant of the Chiropterran Moonspeakers, was not ordered to take your life. I have been tasked with delivering this to you and nothing more." The hooded zebra replied, hardly batting an eye.
+
+He raised a hoof slowly into one of his robes' pockets and drew out a small scroll, which he then placed on a cabinet. Alesia marched forward and took it, keeping her gaze firmly planted on her uninvited guest all the while.
+
+She turned to the still-open door and called out, "Guards! Take this stallion away!"
+
+The zebra nodded slowly, before sitting on the floor and starting to pray in a language she didn't understand. Recognising that he wasn't a threat, Alesia holstered her weapon and read the note as a cacophony of friendly hooves thundered down the hallway to her quarters.
+
+It was an invitation."
+
+Option A: "She was on the phone to Entin within minutes."
+  - add_ideas = TBK_bat_resistance
+  - Grants Idea: "Chiropterran Resistance"
+    Description: "Surprising nopony, the Chiropterrans are not in the least bit pleased with our policy of integration. Whilst our citizens will be happy to embrace a nationalism and identity that they never had, Her Majesty's new subjects are proving far harder to convince."
+  - triggers: tobuck_alesia.6
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_alesia.6 [triggered by tobuck_alesia.5]
+--------------------------------------------------------------------------------
+Title: "Blessed Of The Moon"
+Description: "Entin was pacing back and forth, his boots clacking against the stone of this abandoned house's courtyard. He was convinced that this was a trap, which was a reasonable assumption to make all things considered. His commanding officer on the other hoof thought this would be the precursor to some kind of ceasefire or conditional surrender. If the Chiropterran Moonspeakers wanted her dead, they would have killed her already by now.
+
+A collection of hooftsteps grabbed their attention. As promised, a group of moonspeakers headed by one just ahead of the rest approached them. Alesia waited for one in their number to speak.
+
+"Alesia Snezhnaya, I assume?"
+
+She nodded, "And you are?"
+
+The figure stepped into better view and smiled, "Lunar Hail; I am the representative for all Moonspeakers in Chiropterra." She returned, stopping and bowing deeply before the warlord.
+
+Then the rest bowed too, following their leader's example. They both knew of her, one of the most zealous and renowned authorities of their faith. Why was she here and, more importantly, why were they bowing?
+
+Alesia smiled, mostly out of surprise. "I see. Am I not your enemy, thanks to recent events?"
+
+"On the contrary, you deserve the utmost respect for your achievements. Only a worthy individual, one with the blessing of the Nightmare could defeat Her Imperial Majesty's legions and-"
+
+"These kind words are appreciated, but the longer this takes the more of my soldiers die fighting yours. What is the point of all this?" The pony cordially demanded.
+
+For a moment Lunar looked displeased, but remembered then that her legion too was suffering. "Of course. To be blunt, we wish for you to rule over Chiropterra; the Nightmare blessed you with gifts and us with you, we shall not waste that opportunity.""
+
+Option A: "Entin and Alesia stared at one another, dumbfounded."
+  - set_country_flag = TBK_alesia_bat_victory

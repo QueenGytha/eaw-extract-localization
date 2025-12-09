@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: ANG_educate_the_people
+================================================================================
+Name: "Educating the People"
+Description: "If we are to acquire a truly modern economy, the plague of illiteracy that has infested Angriver since time immemorial must be eradicated. We shall expand the educational system by providing generous benefits to schools, be they public or private, and by creating night schools for workers that desire to learn how to read."
+
+Prerequisites: ANG_dierhoven_steel_mills AND ANG_griffing_industry
+Cost: 4 days
+
+Effects:
+  - triggers: angriver.4
+
+--------------------------------------------------------------------------------
+EVENT: angriver.4
+--------------------------------------------------------------------------------
+Title: "Education Campaign"
+Description: "Illiteracy has long plagued the people of Angriver, as for a long time being literate provided no real benefit to the common griffon. But as modernity encroaches upon Angriver, the problem has become too large to ignore. The state has started a large programme aimed at eliminating illiteracy once and for all, and the fruits of this labor have begun to make themselves apparent. Mandatory schooling has finally been introduced, and night schools are provided at a low expense to workers willing to achieve literacy. This has proven to be a great benefit to our industrial sector as well as our research and development programs, as literate griffons are much more valuable workers than illiterate ones."
+
+Option A: "The fight continues."
+  - add_political_power = 25
+  - triggers: angriver.5
+
+--------------------------------------------------------------------------------
+EVENT: angriver.5 [triggered by angriver.4]
+--------------------------------------------------------------------------------
+Title: "Education Campaign Finished"
+Description: "Angriver has truly been transformed, as for the first time in the history of the region the majority of the population can safely be called literate. The battle was long and hard, requiring a large investment from the government. But the literacy programme has succeeded beyond our wildest dreams, and the boons to the industrial and scientific sectors have been massive as well. The specter of illiteracy no linger hangs above Angriver, and it is a day for celebration."
+
+Option A: "Finally!"
+  - add_political_power = 25

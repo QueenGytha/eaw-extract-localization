@@ -1,0 +1,40 @@
+================================================================================
+FOCUS: GRY_speak_with_LUS
+================================================================================
+Name: "Deal With Lushi"
+Description: "[Root.allyLUSdesc]"
+
+Prerequisites: GRY_the_between_rivers_concept
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - triggers: gryphianhost.114
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.114
+--------------------------------------------------------------------------------
+Title: "The Gryphians Offer A Union"
+Description: "Representatives from the [From.GetName] arrived at government buildings today, in a manner which we've never seen them before. Up until now, the Gryphians had been known as fierce raiders, and we didn't much like meeting them, despite our distant ancestral connection. However, in recent years they have reformed their government into a more peaceful one, and have proclaimed interest in forming a "brotherhood of Zaphzans", which will encompass every Griffon of Zaphzan ancestry, including us. Though we haven't called ourselves Zaphzans for over a thousand years, some within our country think the offer is tempting. How shall we respond?"
+
+Option A: "We will gladly join this initiative."
+  - triggers: gryphianhost.127
+
+Option B: "We'd rather not commit to something like that."
+  - triggers: gryphianhost.128
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.127 [triggered by gryphianhost.114]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] joins us"
+Description: "Diplomats from [From.GetName] have arrived at government headquarters today, to formally sign a Treaty admitting them to our alliance. Gifts have been exchanged, and it is hoped that this is the first sign of many years of peace and prosperity for both our peoples."
+
+Option A: "May our friendship last a thousand years!"
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.128 [triggered by gryphianhost.127]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] turns us down"
+Description: "Diplomats from [From.GetName] have arrived at government headquarters today, bearing sad news. The leaders of their country have decided against joining together with us in an alliance of mutual defense and trade."
+
+Option A: "What a disappointment."

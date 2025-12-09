@@ -1,0 +1,102 @@
+================================================================================
+DECISION: CES_the_chiropterrans_subject
+================================================================================
+Name: "Vengeance upon the Chiropterrans"
+Description: "For unto the nonbelievers we say: Yea, thou who shelter the wicked shall be made to suffer as they do. Behold, through Her power may we reap many great and terrible miracles over thee."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - daring_solar.7
+  - bat.1004
+  - daring_solar.8
+  - daring_solar.9
+
+--------------------------------------------------------------------------------
+EVENT: daring_solar.7
+--------------------------------------------------------------------------------
+Title: "An Ultimatum From [CES.GetNameDef]"
+Description (variant 1): "Just recently, we received a very ferociously worded message from one of the Solar Empire's puppet states. Written by their self-proclaimed prophet, Good Word, it demands that we are to immediately hoof over Chiropterra's original territories to them so that they might receive "righteous judgment." Should we fail to do so, they will try to take their land from us by force.\n\nJudging from what we know about Good Word, [CES.GetNameDef], and the rest of the Solar Empire, it seems that whatever fate awaits Chiropterra should we release them is likely not a happy one. It falls to us to decide whether or not we want to defend our hold on Nightmare Moon's followers."
+Description (variant 2): "Just recently, we received a very ferociously worded message from one of the Solar Empire's puppet states. Written by their self-proclaimed prophet, Good Word, it demands that we are to immediately hoof over Chiropterra's original territories to them so that they might receive "righteous judgment." Should we fail to do so, they will try to take their land from us by force.\n\nJudging from what we know about Good Word, [CES.GetNameDef], and the rest of the Solar Empire, it seems that whatever fate awaits Chiropterra should we release them is likely not a happy one. It falls to us to decide whether or not we want to defend our hold on Nightmare Moon's followers."
+
+Option A: "We will release our hold on Chiropterra and leave them to their fate."
+  - triggers: bat.1004
+
+Option B: "We will release our hold on Chiropterra and leave them to their fate."
+  - triggers: daring_solar.8
+
+Option C: "Let them come! We will fight to defend our hold on Chiropterra!"
+  - triggers: daring_solar.9
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.1004 [triggered by daring_solar.7]
+--------------------------------------------------------------------------------
+Title: "The Withdrawal"
+Description (variant 1): ""
+Description (variant 2): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+Description (variant 3): "§YBorn§!: 15th of November, 972 in Firstport\n\n§YRank§!: Brigadier General\n\n§YBiography§!:\n\n§YPortrait by§!: Bunnyshrubby"
+
+Option A: "Goodbye, Chiropterra."
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = cant_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_neutrality_victory
+  - set_country_flag = BAT_aris_first_pullout
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+  - triggers: daring_solar.8
+
+Option B: "Goodbye, [Root.GetName]."
+  - add_ideas = disarmed_nation
+  - add_ideas = closed_economy
+  - add_ideas = BAT_collapsed_economy
+  - add_ideas = modern_society
+  - set_country_flag = cant_surpress_communism
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = BAT_national_catastrophe
+  - set_country_flag = BAT_neutrality_victory
+  - set_country_flag = BAT_aris_first_pullout
+  - Grants Idea: "Economic Devastation"
+    Description: "Our economy has been utterly devastated following the war. We must take efforts to rebuild, or we will fail to recover."
+  - Grants Idea: "Modern Society"
+    Description: "A modern society has tamed and taken control of the natural world. While this might not mean complete management of weather like in Equestria, it does mean the nation has organized into an extremely complex, interconnected entity with robust institutions and efficient mass-scale industrial production. Sprawling urban conglomerations are supported by all the necessary infrastructure to maintain their massive populations. Due to increased automation and global trade, more and more citizens work in the service sector. At this rate, the country will eventually advance beyond modernity."
+  - triggers: daring_solar.8
+
+--------------------------------------------------------------------------------
+EVENT: daring_solar.8 [triggered by daring_solar.7]
+--------------------------------------------------------------------------------
+Title: "Chiropterra's Release"
+Description: "The former owners of Chiropterra have elected to cede to our demands and their occupational forces are withdrawing as we speak. Unfortunately, it would appear that the Chiropterrans have caught wind of who exactly was going to be ruling over them and are mounting a last-ditch defense in order to preserve their way of life.\n\nIt matters not in the end, for they shall suffer the fate of all those who hide from the sun."
+
+Option A: "We will show them the same mercy that their goddess would have showed us."
+  - declare_war_on
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: daring_solar.9 [triggered by daring_solar.7]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDef] Refuses To Release Chiropterra"
+Description: "Good Word nodded as his aide delivered a message from [FROM.GetNameDef]. The letter was brief, but firm. They would not relinquish their hold over the Chiropterrans.\n\nThe earth pony closed his eyes. This was not the ideal outcome. He supposed that he shouldn't have been surprised that nonbelievers would harbor sinners, but to go so far as to protect them...\n\nHe put a hoof to his forehead. Backing down was not an option; the wicked needed to be brought to justice. This would mean another war, possibly a very difficult one. Many righteous souls would perish in the process, but it had to be done.\n\nGood Word bowed his head as he offered a prayer for strength, then began to draft a formal declaration of war."
+
+Option A: "They will reap what they have sown."
+  - declare_war_on
+
+Option B: "We will make preperations, and then they will reap what they have sown."
+  - set_country_flag = CES_hold_off_on_chiropterran_invasion
+

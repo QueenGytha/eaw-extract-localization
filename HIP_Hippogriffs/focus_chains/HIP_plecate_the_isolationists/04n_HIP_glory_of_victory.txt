@@ -1,0 +1,80 @@
+================================================================================
+FOCUS: HIP_glory_of_victory
+================================================================================
+Name: "The Glory Of Victory"
+Description: "Victory has been won through blood, iron, and will. Now we shall reap the spoils of conquest, and let the glory of Aris soar ever higher!"
+
+Prerequisites: (HIP_phalanx_assault_sections OR HIP_zebrican_auxiliaries OR HIP_great_counter_attack)
+Cost: 3 days
+
+Effects:
+  - triggers: arisfirst.71
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.71
+--------------------------------------------------------------------------------
+Title: "The Warzenan Question"
+Description (variant 1): "Crack Lightning had always had a special place in his heart for the Warzenans. They were religious dualists, much like Arisians, and indeed Crack believed most of the best parts of their culture could be traced back to Arisian influence. They were civilised, and despite what Pan-Zonician posturers said, they were wholly different in blood and spirit from the ungrateful Zumidians and the vile Colthaginians.
+
+Indeed, Crack Lightning has big plans for the Warzenan role within the Hegemony. They are to be local administrators, shopkeeps and overseers keeping the Hegemony running smoothly and keeping the other zebras in line. A privileged position, but every Warzenan will know that their prosperity is granted by the Hippogriffs, and should the Hegemony fall, they would surely perish with it as their savage neighbours turn on the most visible enforcers of Hippogriff rule.
+
+There is only one question. Will the Warzenan homeland be incorporated as an administrative division of the mainland territories, or will Crack Lightning grant them their own state? Not an independent state of course, but something to be proud of. A flag to swear allegiance to, a leader to put their trust in."
+Description (variant 2): "Crack Lightning had always had a special place in his heart for the Warzenans. They were religious dualists, much like Arisians, and indeed Crack believed most of the best parts of their culture could be traced back to Arisian influence. They were civilised, and despite what Pan-Zonician posturers said, they were wholly different in blood and spirit from the ungrateful Zumidians and the vile Colthaginians.
+
+Indeed, Crack Lightning has big plans for the Warzenan role within the Hegemony. They are to be local administrators, shopkeeps and overseers keeping the Hegemony running smoothly and keeping the other zebras in line. A privileged position, but every Warzenan will know that their prosperity is granted by the Hippogriffs, and should the Hegemony fall, they would surely perish with it as their savage neighbours turn on the most visible enforcers of Hippogriff rule.
+
+With Hippogriff ascendancy rising over North Zebrica, it was time to bring these noble creatures into the fold. Crack was confident they would accept their place, and if not... well, their pride might be well-deserved, but it had limits. They were to be a cornerstone of The Hegemony, and Crack would not allow that cornerstone to refuse its role."
+Description (variant 3): "Crack Lightning had always had a special place in his heart for the Warzenans. They were religious dualists, much like Arisians, and indeed Crack believed most of the best parts of their culture could be traced back to Arisian influence. They were civilised, and despite what Pan-Zonician posturers said, they were wholly different in blood and spirit from the ungrateful Zumidians and the vile Colthaginians.
+
+Indeed, Crack Lightning has big plans for the Warzenan role within the Hegemony. They are to be local administrators, shopkeeps and overseers keeping the Hegemony running smoothly and keeping the other zebras in line. A privileged position, but every Warzenan will know that their prosperity is granted by the Hippogriffs, and should the Hegemony fall, they would surely perish with it as their savage neighbours turn on the most visible enforcers of Hippogriff rule.
+
+With Hippogriff ascendancy rising over North Zebrica and the Warzenans languishing under foreign tyranny, The Ace has begun agitating to liberate "our [WAR.GetAdjective] friends." He has even managed to convince their deposed king to form a government in exile within Aris, ready for a grand restoration once the savages had been dealt with."
+
+Option A: "If they can govern the other zebras, they can govern themselves."
+  - add_stability = -0.05
+  - add_ideas = fascist_influence
+  - triggers: arisfirst.712
+
+Option B: "They are our subjects by right of conquest."
+  - add_political_power = -50
+  - add_stability = -0.05
+
+Option C: "They will see reason."
+  - triggers: arisfirst.711
+
+Option D: "We will crush them soon enough."
+
+--------------------------------------------------------------------------------
+EVENT: warzena.20 [triggered by arisfirst.71]
+--------------------------------------------------------------------------------
+Title: "An Absolute Outrage"
+Description: "Tension had been building in Warzena ever since the king's controversial decision to submit to Aris. While the Warzenans have since enjoyed unprecedented prosperity and privilege within the Hippogriff Hegemony, personal freedoms are nonexistant and independence is a bad joke. Fed a steady diet of propaganda about Warzenan superiority to other zebras by Arisian media, many ironically flocked to the anti-hippogriff CAMO ultranationalists.
+
+These contradictions were bound to explode. [WAR.GetLeader], though little more than a figurehead, had become a symbol of both harmonist intransigence and hippogriff collaboration. On a hot day in a visit to a small village, three shots rang out.
+
+The King was only hit once, but it was days before anycreature knew he would survive his wound, and weeks before he was let out of the Arisian hospital he was treated at. When he returned, he no longer recognized Warzena.
+
+Outrage at the would-be assassin and other CAMO ultranationalists was channeled into a ruthless purge. Family members denounced each other for anti-Arisian activity. The syncretist religious movement promoted by the hippogriffs -which saw the Warzenan and hippogriff gods as one and the same- finally gained traction, as service after service was held praying for the King.
+
+[WAR.GetLeader] had been transformed into a symbol of faith and national endurance, but in the interests of his protection he was not to leave the palace again except under heavy hippogriff guard."
+
+Option A: "The King danced on The Ace's strings, to thunderous applause."
+  - remove_ideas = fascist_influence
+
+Option B: "The King danced on The Ace's strings, to thunderous applause."
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.711 [triggered by warzena.20]
+--------------------------------------------------------------------------------
+Title: "The Hippogriff Threat"
+Description: "We have received a letter from [HIP.GetNameDEF]. It is full of honeyed words and poetic turns-of-phrase, but their message is clear: we are to submit to [HIP.GetAdjective] protection. [WAR.GetLeader] is to remain in power, nominally, but to be "assisted" by hippogriff advisors. We are to occupy a privileged place in their "Hippogriff Hegemony" over North Zebrica, acting as interpreters, bureaucrats, and magistrates over the "lesser zebras."
+
+Accepting would mean the end of our independence, and becoming collaborators in a system of fascistic tyranny over the rest of the mainland, but refusal... We have little way of resisting the [HIP.GetAdjective] army, so there is little doubt refusal would mean being violently conquered."
+
+Option A: "Very well. We have little choice."
+  - add_stability = -0.05
+  - add_ideas = fascist_influence
+  - triggers: arisfirst.712
+
+Option B: "Never. Independence or death!"
+  - create_wargoal

@@ -1,0 +1,29 @@
+================================================================================
+FOCUS: MAN_republic_2_a
+================================================================================
+Name: "Soldier-Settler Hive-Colonies"
+Description: "Now that we have secured our regime's continued existence, we should encourage immigrants from the homeland to form settler colonies in the lands of the Federation. They will prove very useful as soldiers and as a way to shift the demographics of the region in our favour."
+
+Prerequisites: MAN_republic_2
+Cost: 2 days
+
+Effects:
+  - add_ideas = MAN_hive_colony_settlement
+  - set_country_flag = MAN_rations_for_settlers_unlocked_flag
+  - Grants Idea: "Changeling Hive-Colony Settlers"
+  - triggers: MAN_ELF.102
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.102
+--------------------------------------------------------------------------------
+Title: "Notes on Manehattanite Immigration Policy"
+Description: "Manehattan has seen a wave of immigrant drones arriving from the homeland in the hopes of finding new opportunities and receiving better love rations. Officials reported some difficulties in handling the large numbers of mostly unskilled labourers but clarified that such issues were primarily administrative.
+Many of these changelings expressed surprise and disbelief at the favourable conditions present in the Protectorate, from the improved love rationing system, to the factory floors, and to the weather itself. Many local Manehattians watched in amusement as a group of the new arrivals bathed in the bay's waters. When asked why they had done so, a drone replied: "Back home, outdoors bathing is unthinkable. There's something about diving into a large pool of water, and a bathtub just doesn't cut it."
+Another drone was impressed at the efficiency of the Weather Service and applauded the climate. "Sunny skies, warm weather, and just an overall great place to be in," she said, adding jokingly that their old homes could make use of similar services. "There are a lot of bugs back home who are more than a little stir-crazy. They could do with importing the weather from these nice pegasi."
+The immigrants are quickly integrating according to official reports, and are expected to provide a significant boost to local production in almost every sector."
+
+Option A: "Dispatch these Changeling immigrants to those regions where our grasp is the most tenuous."
+  - set_country_flag = MAN_unlocked_decision_MAN_state_uprising_decision_recore_lost_states
+
+Option B: "Evenly distribute the settlers across our realm."
+  - add_political_power = 50

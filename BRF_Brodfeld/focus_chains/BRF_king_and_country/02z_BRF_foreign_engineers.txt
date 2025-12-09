@@ -1,0 +1,61 @@
+================================================================================
+FOCUS: BRF_foreign_engineers
+================================================================================
+Name: "Foreign Engineers"
+Description: "Most of our highly educated griffons have fled the country to Wingbardy, Sicameon or Gryphus. They are unlikely to return any time soon, so we need foreign replacements."
+
+Prerequisites: BRF_foreign_industrial_aid
+Cost: 2 days
+
+Effects:
+  - triggers: brodfeld.10
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.10
+--------------------------------------------------------------------------------
+Title: "Foreign Engineers?"
+Description: "After several years of brain-drain we lack educated engineers. Without them, our industry does not operate at full capacity. Any engineers of ours who fled the country will certainly not return until the war is over, so perhaps we should attempt to replace them with foreign ones. Out of all the nearby nations, only the Kingdom of Griffonstone and the Free Towns of Gryphus are civilized enough to have spare engineers, so we should send messages to them."
+
+Option A: "Let us hope their answer will be positive."
+  - set_country_flag = GRU_engineer_ref
+  - set_country_flag = BOI_engineer_ref
+  - triggers: brodfeld.11
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.11 [triggered by brodfeld.10]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Requests Our Engineers!"
+Description: "A message has arrived from Kivessin, requesting the help of our talented engineers. They would assist with their civilian economy only and return once the conflict has ended and Brodfeld's own refugee engineers come back home."
+
+Option A: "Seems like a reasonable request."
+  - add_political_power = -50
+  - add_political_power = -50
+  - set_country_flag = BOI_engineer
+  - set_country_flag = GRU_engineer
+  - triggers: brodfeld.12
+
+Option B: "We will not send our most talented minds to a war zone!"
+  - set_country_flag = BOI_engineer_ref
+  - set_country_flag = GRU_engineer_ref
+  - triggers: brodfeld.12
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.12 [triggered by brodfeld.11]
+--------------------------------------------------------------------------------
+Title: "Foreign Engineers Arrive!"
+Description (variant 1): "After a long trip, foreign engineers have arrived in Sydia, eager to work for us and aid our ailing industrial sector. Their expertise will be a boon to our war effort!"
+Description (variant 2): "The responses, sadly, were both negative. Neither Griffonstone nor Gryphus wish to send their engineers to us, stating that it is too dangerous for them to go to a country embroiled in a civil war. They are not wrong, of course, for that is the reason our own engineers left..."
+
+Option A: "Thank you Griffonstone!"
+  - add_ideas = BRF_foregin_engineers_BOI
+  - Grants Idea: "Griffonstone Engineers"
+
+Option B: "Thank you Gryphus!"
+  - add_ideas = BRF_foregin_engineers_GRU
+  - Grants Idea: "Gryphus Engineers"
+
+Option C: "Thank you both!"
+  - add_ideas = BRF_foregin_engineers_2
+  - Grants Idea: "Foreign Engineers"
+
+Option D: "Curse them both!"

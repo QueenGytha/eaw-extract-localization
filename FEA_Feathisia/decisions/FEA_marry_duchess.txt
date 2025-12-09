@@ -1,0 +1,84 @@
+================================================================================
+DECISION: FEA_marry_duchess
+================================================================================
+Name: "Marry the Duchess"
+Description: "For a long time now, Duke Gerlach has had his eyes on the charming Duchess of Strawberry. Now, as the situation in Feathisia has stabilised, he might finally have the time to confess his love to her."
+
+Cost: 300 political power
+One-time decision
+
+Triggered Events:
+  - feat.62
+  - feat.63
+  - feat.64
+  - feat.61
+
+--------------------------------------------------------------------------------
+EVENT: feat.62
+--------------------------------------------------------------------------------
+Title: "The Feathisian Marriage"
+Description: "Duchess Gabriela, this is a happy day! The Grand Duke of Feathisia, Gerlach the fourth, has asked you for a royal marriage! The request was brought to your castle by him and his guard personally while you were gone.\n\nGerlach is still here, and he eagerly awaits your response to his request. Your majesty, will you marry this old but soft-hearted Griffon?"
+
+Option A: "Yes!"
+  - set_country_flag = FEA_STW_marriage
+  - set_country_flag = FEA_STW_union
+  - set_country_flag = was_in_faction_with_
+  - clr_country_flag = was_in_faction_with_
+  - annex_country
+  - triggers: feat.63
+
+Option B: "One-eyed Griffons aren't my types..."
+  - add_political_power = 150
+  - triggers: feat.64
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: feat.63 [triggered by feat.61]
+--------------------------------------------------------------------------------
+Title: "The Duchess Accepts!"
+Description: "After much consideration, Duchess Gabriela Eagleclaw and Grand Duke Gerlach met in a long, dimly-lit hallway, staring each other down. Gerlach, nervous at her response, began shaking mildly.\n\nHis nervousness was for nothing though, as the Duchess approached him and grabbed his claws, proudly and happily exclaiming "Yes! Yes!".\n\nThis is a great day for the Duke, and a great day for all of us!"
+
+Option A: "This is a glorious day!"
+  - set_country_flag = FEA_STW_marriage
+  - set_country_flag = FEA_STW_union
+  - annex_country
+
+Option B: "This is a glorious day!"
+  - add_ideas = GRI_grover_vi
+  - set_country_flag = FEA_STW_marriage
+  - annex_country
+  - annex_country
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: feat.64 [triggered by feat.61]
+--------------------------------------------------------------------------------
+Title: "Rejected"
+Description: "With a heavy heart and tears in his eyes, the Grand Duke returns to his home. The Duchess, whom he had secretly loved for quite some time now, was apparently very vocal that she did not share the same affection. The Duke has wished to be left alone for the remainder of the day, trying to process the happenings of today."
+
+Option A: "There are plenty more fish in the sea..."
+
+--------------------------------------------------------------------------------
+EVENT: feat.61
+--------------------------------------------------------------------------------
+Title: "The Feathisian Marriage"
+Description: "Duchess Gabriela, this is a happy day! The Grand Duke of Feathisia, Gerlach the fourth, has asked you for a royal marriage! The request was brought to the imperial palace by him and his guard personally, during your last session of the imperial council.\n\nGerlach is still here, and he eagerly awaits your response to his request. Your majesty, will you marry this old but soft-hearted Griffon?"
+
+Option A: "Yes!"
+  - set_country_flag = was_in_faction_with_
+  - clr_country_flag = was_in_faction_with_
+  - annex_country
+  - triggers: feat.63
+
+Option B: "One-eyed Griffons aren't my types..."
+  - add_political_power = 150
+  - triggers: feat.64
+

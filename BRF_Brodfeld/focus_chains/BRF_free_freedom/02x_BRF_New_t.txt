@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: BRF_New_t
+================================================================================
+Name: "The Fourth Principality"
+Description: "Lushians do not share our culture and language and the Whitecrests were bitter rivals of the de Kissaus for centuries. Now that Kloseu is King, they must finally recognize his authority and bend their knees in vassalage! If they do not, they clearly want to remain our enemies, in which case we will utterly destroy them."
+
+Prerequisites: BRF_project_horizons
+Cost: 8 days
+
+Effects:
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: brodfeld_rework.109
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.109
+--------------------------------------------------------------------------------
+Title: "King Kloseu Demands Submission"
+Description: "An envoy from Brodfeld came to [Root.Capital.GetName] today and requested a meeting with [Root.GetLeader]. He brought us a message from the King himself, which demanded we bend the knee and recognize King Kloseu as our de jure liege. If we do not recognize the King's authority, the envoy warned that he might subjugate us with force."
+
+Option A: "We are too weak to say no..."
+  - triggers: brodfeld_rework.110
+
+Option B: "We do not kneel."
+  - triggers: brodfeld_rework.111
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.110 [triggered by brodfeld_rework.109]
+--------------------------------------------------------------------------------
+Title: "Lushi Bends The Knee"
+Description: "The envoy we sent to [From.Capital.GetName] has arrived back home with good news. [From.GetLeader] has given in to our demand and has vowed to swear an oath of vassalage to our King, turning the Principality into our subject. At last, the four Principalities west of Evi have been united."
+
+Option A: "They shall serve us well."
+  - add_political_power = 150
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.111 [triggered by brodfeld_rework.110]
+--------------------------------------------------------------------------------
+Title: "Lushi Stands Defiant"
+Description: "An envoy from [From.Capital.GetName] came to Kivessin today, when we were expecting the return of our own diplomat. He delivered a "gift" from [From.GetLeader] which was held in a wooden box. Soon after bringing it to the Royal Palace he hastily left the city. Inside the box was the decapitated head of the envoy we had sent! It seems Lushi will not swear fealty willingly. They may possibly even plot to destroy our nation and enslave our griffons! It is clear our army needs to teach them a lesson."
+
+Option A: "Arrogant bastards! They will regret this!"
+  - add_stability = -0.05
+  - add_war_support = 0.05
+  - create_wargoal

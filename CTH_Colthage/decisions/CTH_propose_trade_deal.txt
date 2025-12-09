@@ -1,0 +1,62 @@
+================================================================================
+DECISION: CTH_propose_trade_deal
+================================================================================
+Name: "Propose A Trade Deal To [From.GetNameDef]"
+Description: "Who can say no to more profit?"
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - colthage_other.33
+  - colthage_other.34
+  - colthage_other.35
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.33
+--------------------------------------------------------------------------------
+Title: "Trade Offer From Colthage"
+Description: "Representatives from Colthage have come to us proposing a trade treaty between our two nations. This agreement would remove all barriers to mutual trade, paving the way for increased cooperation and economic relations. Colthage has traditionally been known as the gateway of Zebrica, being an important nexus between east-west trade and an entrepot for goods coming across countless Zebrican trade routes. Although devastated by the Storm King's invasion in recent years, at this point they seem to have fully recovered.\n\nSigning the treaty would fully open up Colthaginian markets to us, giving us access to valuable goods such as coffee, pearls, porcelain, ivory, and sugar, to name just a few. However, it also might result in economic disruption for us in the short term, and increased interdependence with Colthage in the longer term. Shall we accept their proposal?"
+
+Option A: "Yes, who turns down more wealth?"
+  - add_ideas = CTH_trading_with_colthage
+  - add_ideas = TRO_CTH_trading_with_colthage
+  - Grants Idea: "Trading With Colthage"
+    Description: ""
+  - Grants Idea: "Trading With Colthage"
+    Description: ""
+  - triggers: colthage_other.34
+
+Option B: "No, those zebras cannot be trusted!"
+  - set_country_flag = CTH_refused_offer
+  - triggers: colthage_other.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.34 [triggered by colthage_other.33]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Signs Commercial Treaty"
+Description: "Seeing the merits of removing troublesome barriers to trade between our nations, the [FROM.GetAdjective] government has wisely decided to sign our proposed trade treaty. Their acceptance gains us a valuable economic partner, and will pave the way for future cooperation between us as we both reap the benefits of increased trade. This is sure to be the start of a long and profitable friendship."
+
+Option A: "To peace and prosperity!"
+  - clr_country_flag = CTH_proposal_made
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.35 [triggered by colthage_other.33]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses Proposal"
+Description: "Failing to see the merits of removing the barriers to trade between our nations, the [FROM.GetAdjective] government has decided to reject our proposed trade treaty. Their foolish refusal means neither of us will be able to reap the benefits that greater cooperation would bring. In any case, we will have to look elsewhere for trade partners."
+
+Option A: "A minor inconvenience."
+  - add_political_power = 25
+  - clr_country_flag = CTH_proposal_made
+

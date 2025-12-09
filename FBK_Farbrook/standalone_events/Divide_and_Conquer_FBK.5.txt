@@ -1,0 +1,51 @@
+================================================================================
+EVENT CHAIN: FBK.5
+
+TRIGGERED BY:
+  [EVENT] FBK.5
+
+Events in chain: FBK.5, FBK.10, FBK.11
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.5
+--------------------------------------------------------------------------------
+Title: "Divide and Conquer"
+Description: "A messenger came from the frigid North today. He claimed to speak on behalf of Hermane Gering, Chieftain of the hillponies of Farbrook. Chieftain Gering is offering us a simple deal: agree to go to war with the Federation alongside Gering, and we will be granted a large chunk of the spoils, gaining access to the rich floodplains and farmlands of the River Valleys. What will our response be?"
+
+Option A: "The lands are fertile...tell him we accept."
+  - set_country_flag = accepted_river_pact
+  - triggers: FBK.10
+
+Option B: "This isn't in our best interest."
+  - triggers: FBK.11
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.10 [triggered by FBK.5]
+--------------------------------------------------------------------------------
+Title: "The Zebras sign the River Pact"
+Description: "An envoy arrived this morning, bring word from the Zebra nation that they have accepted our deal. In return for land, they will help us to defeat the River Ponies."
+
+Option A: "They may look odd, but they will be useful nonetheless."
+  - set_country_flag = zebra_yes
+  - clr_country_flag = FBK_waiting
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.11 [triggered by FBK.5]
+--------------------------------------------------------------------------------
+Title: "The Zebras turn their muzzles down at us"
+Description: "Unfortunately, the Zebras have sent a messenger telling us that they have no interest in our pact to partition the River Federation."
+
+Option A: "We should've known they were cowards."
+  - set_country_flag = zebra_no
+  - clr_country_flag = FBK_waiting

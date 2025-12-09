@@ -1,0 +1,112 @@
+================================================================================
+EVENT CHAIN: yale.1
+
+TRIGGERED BY:
+  [DECISION] YAL_archive_building "Building the Archives"
+           from: YAL_decisions.txt
+  [DECISION] YAL_archive_building "Building the Archives"
+           from: YAL_decisions.txt
+  [DECISION] YAL_archive_building "Building the Archives"
+           from: YAL_decisions.txt
+  [DECISION] YAL_archive_building "Building the Archives"
+           from: YAL_decisions.txt
+  [DECISION] YAL_start_building_part_1 "The Foundation"
+           from: YAL_decisions.txt
+  [DECISION] random_list random_list
+           from: YAL_decisions.txt
+  [DECISION] YAL_start_building_part_2 "The Framework"
+           from: YAL_decisions.txt
+  [DECISION] random_list random_list
+           from: YAL_decisions.txt
+  [DECISION] YAL_start_building_part_3 "The Structure"
+           from: YAL_decisions.txt
+  [DECISION] random_list random_list
+           from: YAL_decisions.txt
+  [DECISION] YAL_start_building_part_4 "The Interior"
+           from: YAL_decisions.txt
+  [DECISION] random_list random_list
+           from: YAL_decisions.txt
+
+Events in chain: yale.1, yale.134, yale.2, yale.3, yale.4, yale.5, yale.6
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.1
+--------------------------------------------------------------------------------
+Title: "Project Delays"
+Description: "Things have been rough at the Great Archives' construction site. Deliveries of supplies not arriving on time, unusually bad weather, and plain bad luck have come together and caused serious delays. No griffon in particular is to blame, but the project will take significantly longer now."
+
+Option A: "Recalculate the timetables. Again."
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.2 [triggered by yale.2]
+--------------------------------------------------------------------------------
+Title: "Demand for more Funding"
+Description: ""What do you mean, you forgot to put a zero behind that price? You incompetent son of a pony!"
+The head administrator of the Archives' project raged uncontrollably at one of his clerks. Of course, the poor griffon could not magically summon a sack of gold, so there was little use. The fact remained. The project had gone way over its already ridiculously high budget. He had to ask the government to increase funding again, or risk further delays."
+
+Option A: "Increase funding!"
+  - add_political_power = -100
+
+Option B: "Not a penny more."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.3 [triggered by yale.3]
+--------------------------------------------------------------------------------
+Title: "Precious Materials Lost"
+Description: "The marble used for the statues and pillars of the Archives comes from all over Griffonia, and sadly, even transport for such a noble project isn't always safe from the many dangers and nuisances that cloud Boreas's realm. Several transports of marble, and other valuable materials, have been lost to banditry or held up due to red tape at one of the many border crossings. The problem has become so profound that some of our artists and construction workers lack the materials to continue construction on schedule. We will have to take additional time before the Archives can be opened."
+
+Option A: "If only we griffons could cooperate for the common good."
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.4 [triggered by yale.4]
+--------------------------------------------------------------------------------
+Title: "A Touch of Genius, A Hint of Madness"
+Description: "The designs left by the great visionary, Borean Wiedergreiff, are both ingenious and cryptic. It is clear that the architect-scholar had accounted for many of the problems we now face, but sometimes it is hard to decipher the griffon's notoriously bad clawwriting and ambiguous use of terms.
+However, with careful study, the architects have managed to decipher a key part of the building plans, which would drastically decrease the needed strength for the Archives' support structure. The project carries on, with significant savings in both material and time."
+
+Option A: "He truly thought of everything."
+  - triggers: yale.134
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.5 [triggered by yale.5]
+--------------------------------------------------------------------------------
+Title: "To Err on the Side of Caution"
+Description: "Although construction projects are notoriously optimistic, when it comes to their projections of the cost and timetables, it seems that for once, the foregriffs and architects have been too cautious. Work has been going smoothly, helped by good weather and a lack of sick absentees. We can confidently shave some weeks off the construction time."
+
+Option A: "Let us not waste our good fortunes."
+  - triggers: yale.134
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: yale.6 [triggered by yale.6]
+--------------------------------------------------------------------------------
+Title: "A Most Welcome Donation"
+Description: "A well-known historian, once a student of the famous Borean Wiedergreiff, has given a donation to the construction effort. Although the donation includes some much needed funds, the real treasure is a bundle of texts from the master himself, describing his architectural visions, along with some unique sketches and plans for the Archives. With another perspective on the project, we may be able to increase our construction speed substantially!"
+
+Option A: "Great news!"
+  - triggers: yale.134

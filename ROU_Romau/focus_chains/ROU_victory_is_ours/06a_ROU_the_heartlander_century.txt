@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: ROU_the_heartlander_century
+================================================================================
+Name: "The Herzlander Century"
+Description: "The influence of Herzland stretches far beyond its borders as it becomes the torchbearer of the socialist cause. It inspires revolutionaries across the world and supports them generously. Indeed, Herzland is quickly becoming dominant in global politics, with some even predicting that the first century of the second millennium will be a Herzlander one."
+
+Prerequisites: ROU_root_out_the_monarchists AND ROU_large_scale_urbanization AND ROU_envoys_across_the_sea
+Cost: 7 days
+
+Effects:
+  - triggers: angriver.57
+
+--------------------------------------------------------------------------------
+EVENT: angriver.57
+--------------------------------------------------------------------------------
+Title: "The Herzlander Century"
+Description: "Long has Herzland been influencing other nations of the world by supporting local revolutionaries with arms and supplies, and the Grand Congress has functioned as a meeting place for leftists worldwide where their ideas are refined and revolutions are planned. But now Ehrhardt wants to take the next step to global revolution which will grow Herzland's influence even further. He and his party, HSP, have met with prominent revolutionaries and leftist intellectuals from all around the world who all gathered in Griffenheim, and together laid the foundations for the International. It is a massive international organization seeking to unite all the various socialists, anarchists and communists under one red banner. Thousands of griffons joined it during the first day and its membership continued to soar soon after. Together, Ehrhardt said, they would bring revolution to all continents."
+
+Option A: "Socialism shall save the world!"
+  - add_political_power = 150
+  - set_country_flag = ANG_post_herzland_diplomacy
+  - triggers: angriver_news.2
+
+--------------------------------------------------------------------------------
+EVENT: angriver_news.2 [triggered by angriver.57]
+--------------------------------------------------------------------------------
+Title: "The Birth of the International"
+Description: "[This.GetNewspaperHeader]Yesterday, a massive international meeting took place in Griffenheim, attended by socialists, anarchists and communists from all around the world. Together, they founded a new organisation known as the International Workers' Association, or simply the International. It would seek to unite the disparate ideas of all left-wing movements under one cause, the cause of revolution and the overthrowing of capitalism."
+
+Option A: "Interesting..."

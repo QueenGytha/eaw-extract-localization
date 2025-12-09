@@ -1,0 +1,92 @@
+================================================================================
+FOCUS: eqs_removesombra
+================================================================================
+Name: "Strike at Sombra's Supporters"
+Description: "The return of Sombra cannot be allowed to happen. Not with our current situation. Against such a foe, no squad of soldiers can hope to prevail. Therefore, we must do our best to make sure he does not return in the first place. We shall send in advisors and agents into the Crystal Empire, so that they can help the Crystal government with tracking down anypony involved with the Dark King."
+
+Prerequisites: crystalcity_university
+Cost: 10 days
+
+Effects:
+  - add_stability = -0.05
+  - remove_ideas = sombra_threat
+  - triggers: crystalemp.26
+  - triggers: crystalemp.27
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.26
+--------------------------------------------------------------------------------
+Title: "Equestria Proposes a Plan to Deal With Sombra"
+Description: "The Princess has received special guests from Equestria today. As the unofficial meeting began, grim looking ponies in suits and military officers explained how Sombra cultists have infiltrated the Crystal society, and even the upper echelons of the government, while the present Crystal officials and soldiers could only silently nod. As the guests explained, [From.GetLeader] has been extremely concerned about the possibility of King Sombra's return, and that the threat posed by his return has been underestimated for far too long. Finally, the pony in a uniform of a Colonel of Equestrian Royal Guard outlined the plan of a joint operation between Equestrian and Crystal agencies that would finally get rid of the threat once and for all. The ponies were ready and in position - the only thing required was the approval of [Root.GetLeader]."
+
+Option A: "We cannot say no - the operation has our approval."
+  - add_stability = -0.05
+  - remove_ideas = sombra_threat
+  - triggers: crystalemp.25
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.25 [triggered by crystalemp.26]
+--------------------------------------------------------------------------------
+Title: "Sombra's Cultists Arrested"
+Description: "[This.GetNewspaperHeader]The quiet of the early morning was shattered today when explosions rang out across multiple towns and cities in the Crystal Empire, including the capital itself. Witnesses report seeing Crystal Royal Guardponies in full uniforms breaking down the doors of homes, firefights in the street, and several bombs going off. When reached for comment, [Root.GetLeader] was quoted as saying, 'A cult that we have been watching for some time has recently crossed the line into terrorism. Rather than let our subjects be hurt by them we ordered the Royal Guard to apprehend them. It is regretful that there was violence, but rest assured that those who remain will be given the best medical care possible and fair trials when they are fit.' After that statement a poster appeared near the Crystal Palace that King Sombra's return is nigh - however, the perpetrator was found and arrested shortly after. It seems that at last, the threat of Sombra's return is over."
+
+Option A: "Thank goodness!"
+
+Option B: "I see."
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.27
+--------------------------------------------------------------------------------
+Title: "Just another day"
+Description: "You've been going to meet your friends more and more lately, often for no reason other than to enjoy their company. Such is the case today.
+However, as you trot down the familiar streets leading to the Club, something feels....different. You can't quite put your hoof on it. You feel an urge to look over your shoulder, but see nothing of note. Perturbed, you continue onwards.
+As you climb the stairs, the itch doesn't go away. You knock on the door, and it opens to reveal the familiar face of Peyote. The huge Stallion smiles down at you, murmuring a greeting. You reply and scurry inside, still feeling spooked. The gentle giant does not fail to notice, concern creasing the corners of his eyes. He opens his mouth to say something, but is interrupted as the unmistakable crack of breaking glass shatters the silence first. Cold winds blow into the apartment, bringing with them a small metal object. It bounces across the floor before exploding with a tremendous flash, no more than a meter away. Your ears feel like they are burning and you stumble about blindly, smashing your shin on a table and folding into a pile of limbs."
+
+Option A: "Run!"
+  - triggers: crystalemp.28
+
+Option B: "Fight!"
+  - triggers: crystalemp.29
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.28 [triggered by crystalemp.27]
+--------------------------------------------------------------------------------
+Title: "Flight"
+Description: "You scramble to your hooves, or try to. Animal instinct overwhelms you, and all you can think of is escape.
+You stumble towards the front door, but it explodes off its hinges. You see it impact the dazed form of Dust with a sickening crack, audible even over the screams filling the room. You swerve to the left, ducking through the closest open door. Your eyes still hurt more than you can describe, but raw adrenaline keeps them open. You lunge for a window, fumbling with the lock. As you crawl out and try to balance on the windowsill, black figures pour into the room behind you, shouting demands. They advance, guns raised.
+You try to shuffle to the side but only succeed in losing your grip. You totter on the edge, forelegs flailing. A feeling of vertigo runs down your spine and you try to lean back towards the window, but it's no use. One of the figures drops his weapon and dives. Time seems to slow as he rushes forward, forelegs outstretched. Your eyes meet his as his hooves brush against your fur, but it's too late. You tilt backwards..."
+
+Option A: "So this is what it's like to fly?"
+  - add_stability = -0.05
+  - remove_ideas = sombra_threat
+  - triggers: crystalemp.25
+
+Option B: "I never told her that I..."
+  - add_stability = -0.05
+  - remove_ideas = sombra_threat
+  - triggers: crystalemp.25
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.25 [triggered by crystalemp.28]
+--------------------------------------------------------------------------------
+Title: "Sombra's Cultists Arrested"
+Description: "[This.GetNewspaperHeader]The quiet of the early morning was shattered today when explosions rang out across multiple towns and cities in the Crystal Empire, including the capital itself. Witnesses report seeing Crystal Royal Guardponies in full uniforms breaking down the doors of homes, firefights in the street, and several bombs going off. When reached for comment, [Root.GetLeader] was quoted as saying, 'A cult that we have been watching for some time has recently crossed the line into terrorism. Rather than let our subjects be hurt by them we ordered the Royal Guard to apprehend them. It is regretful that there was violence, but rest assured that those who remain will be given the best medical care possible and fair trials when they are fit.' After that statement a poster appeared near the Crystal Palace that King Sombra's return is nigh - however, the perpetrator was found and arrested shortly after. It seems that at last, the threat of Sombra's return is over."
+
+Option A: "Thank goodness!"
+
+Option B: "I see."
+
+--------------------------------------------------------------------------------
+EVENT: crystalemp.29 [triggered by crystalemp.25]
+--------------------------------------------------------------------------------
+Title: "Resistance"
+Description: "You scramble to your hooves, or try to. A burst of spiteful defiance swells up from deep in your chest. These people think they can just barge in here, ruin all the work everyone has spent so much sweat and blood on? How dare they!
+You half-run, half-stumble your way to the kitchen, and wrench open the cupboard beneath the sink.
+You shove your hoof deep inside, and soon feel the cold steel of a Cabaret pistol in your grip. You pray to whatever god is listening that it is loaded, before standing back to your full height, pistol at the ready in your mouth. Your eyes dart around, searching for enemies. Seconds later, a heavily armed figure dressed in black swoops through a nearby window. You hear the front door being blasted off it's hinges and the loud shouts of the intruders, but have no time to look. You snap your weapon onto the target, and fire.
+*click* 
+Or try to, anyway. You pull the trigger several more times, but nothing happens. You don't have time to be confused for long, as a rapid *brrrp* emanates from his machinepistol. You are lying on the ground now...when did that happen? Everything feels so heavy....screams continue from the rest of the apartment, but they are fainter now...why is that? You want to lift your head to look, but can't muster the strength..."
+
+Option A: "I think i'll just take a nap..."
+  - add_stability = -0.05
+  - remove_ideas = sombra_threat
+  - triggers: crystalemp.25

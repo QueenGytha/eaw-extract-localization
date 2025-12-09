@@ -1,0 +1,138 @@
+================================================================================
+FOCUS: ELF_middle_4
+================================================================================
+Name: "Equestria Reclaimed"
+Description: "Our rebel army has done the impossible: It has reclaimed Equestria, driven the changelings back from whence they came and delivered Equestria from the darkness! Equestria stands and Equestria remembers what she is, now and forever!"
+
+Prerequisites: ELF_middle_3_a AND ELF_middle_3_b
+Cost: 7 days
+
+Effects:
+  - triggers: MAN_ELF_new.222
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.222
+--------------------------------------------------------------------------------
+Title: "The Congress of Canterlot"
+Description: "[This.GetNewspaperHeader]After a long and hard struggle, the Equestrian Liberation Front has finally not only achieved its goals of driving out the changeling occupiers out of their homeland, but also turn the tables on them by outright breaking their former overlords. Equestria stands free once again not thanks to alicorn princesses or by revered heroes, but by the blood, sweat and tears of countless regular ponies to whom war for a thousand years has been a foreign concept.
+As peace settles over the ravaged land of Equestria, its liberators now gather in the old capitol of Canterlot to decide what the future of their homeland will now be. Equestria is back, there is no doubt of that, but there is still much to be done, and during this congress the many issues that now face the battered nation."
+
+Option A: "We aren't done yet."
+  - triggers: MAN_ELF_new.223
+  - triggers: MAN_ELF_new.224
+  - triggers: MAN_ELF_new.225
+  - triggers: MAN_ELF_new.226
+  - triggers: MAN_ELF_new.227
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.223 [triggered by MAN_ELF_new.222]
+--------------------------------------------------------------------------------
+Title: "Our Old Conquerors"
+Description: ""I cannot believe that any other option would even be indulged!" the representative slammed his hoof into the table, for the first time raising his voice. "This is no debate of whether to forgive a schoolyard bully or a troubled neighbor who harassed you, this is about the murderous beasts who, without provocation and to sate their own gluttony, invaded our homeland and killed countless! There is neither debate nor nuance here, and to imagine that we would treat them as anything but a hostile entity to be kept under control is madness!"
+"And for how long are we going to do that?" the representative on the other side of the chamber asked. "The last time the changelings were defeated they came back not because they were militarily powerful, but because they were resentful and humiliated. Queen Chrysalis built on that, and if we truly wish to make sure there is peace between our people, we need to encourage them to take another path. If we can win their hearts and minds we can turn them into friends in the long run."
+"They can do all those without an army and without the industrial capacity to build up one! What message will that send the world, if all we do is to give them a slap on the hoof and let them carry on?!"
+"They can't change without a functioning economy, which is what your plan will lead to! This isn't about making them "pay". And who would pay, by the way? Queen Chrysalis is gone. Are we going to extract revenge from the changeling children who will grow up in poverty?! What will that teach them!?"
+"Okay that's enough!" Twilight snapped, bringing the shouting match to an end. "Either everypony sits down and acts like an adult, or I am sending you to your rooms like the fillies you behave like. What has been the committee's decision on occupation policy?""
+
+Option A: "The Changeling Hives will be disarmed and under direct military control for now."
+  - add_manpower = -99999999
+  - set_country_flag = demilitarized
+  - annex_country
+  - add_timed_idea
+  - Grants Idea: "Rapid Demobilisation"
+
+Option B: "We should encourage and cooperate with local sympathetic Changelings."
+
+Option C: "Nothing needs to change."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.224 [triggered by MAN_ELF_new.223]
+--------------------------------------------------------------------------------
+Title: "Farewell to the Brave"
+Description: "[This.GetNewspaperHeader]To all the brave ponies who - throughout this conflict - fought in defense of Equestria. To those partisans who rose up deep in enemy territory when called upon, no matter how dangerous it was. To those volunteers who rushed to grab your weapons and gird yourself for war. To everypony: Thank You.
+There is little else that can be said, because nothing can truly encapsulate how fortunate and blessed Equestria has been to have ponies like you. It is fair to say that this war would not have been won without you. Now that the war has ended, though, it is finally time for you to go home. Equestria won't ask anything more of you, what more could we ask for, except for you to remember what you accomplished as we once again are blessed with peace. Yet again everypony, thank you for all that you did.
+-Twilight Sparkle"
+
+Option A: "Time to go home."
+  - add_political_power = 150
+  - add_ideas = civilian_economy
+  - set_country_flag = ELF_state_scripted_gui_disabled
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.225 [triggered by MAN_ELF_new.224]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Commonwealth"
+Description: "[This.GetNewspaperHeader]The ratification of recent governance reforms by the Princess of Equestria, Twilight Sparkle, has meant that Equestria shall remain a Principality, but one that is headed by a constitutional monarchy, with locally-elected leaders represented within a democratic parliament - the Equestrian Assembly - with the Princess sitting as the Head of State.
+The Assembly and the Princess have issued a joint statement, declaring their intent to work together in a new era where the ponies of Equestria are given the responsibilities they more than proved themselves ready for during the War of Liberation. A new era dawns for Equestria, but it will be an Equestria that all ponies, regardless of class and tribe, can still feel at home in."
+
+Option A: "Something old, something new."
+  - add_political_power = 150
+  - set_country_flag = ELF_has_declared_the_commonwealth
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.226 [triggered by MAN_ELF_new.225]
+--------------------------------------------------------------------------------
+Title: "From the Ashes, Soaring High!"
+Description: "[This.GetNewspaperHeader]Everypony, it is over! After all these years, years that nopony asked for, it is finally over! Despite defeat, occupation, trials and torments, you were not broken, and you refused to yield! Now we have triumphed against all the odds, and Equestria is free once more!
+This, though, is not yet the end. The Equestria we all wish to once again was not just free. It was a place where we had shelter and food aplenty, where our fillies could play in the fields and go to school, where we worked hard together and spent our evenings with our friends and families. Some things may have changed, but our desire for that Equestria has not. The road ahead to reach it will be long, but so was the road from Manehattan to Vanhoover, and as you marched that road, we now do what ponies do best. We shall work, we shall rebuild, and we shall take care of one another.
+-Twilight Sparkle"
+
+Option A: "Equestria will return, better than ever!"
+  - triggers: MAN_ELF_new.238
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.238 [triggered by MAN_ELF_new.226]
+--------------------------------------------------------------------------------
+Title: "The Equestrian Parties"
+Description: "With the affirmation of the right of all Equestrians to organize themselves and stand in the parliament as the elected voice of the nation, parties have begun to spring up all over. In the future, there may well be no telling what coalitions arise, but as it stands, four major factions have emerged.
+The first is the "All-Equestrian Caucus of Democratic Socialist Parties". Unlike their fellow Stalliongradian socialists, this party has solemnly sworn to respect and stand by the democratic process. They are led by Golden Delicious, a veteran of the Baltimare Socialist scene who has insisted on not being titled "party leader", but simply "speaker". They are still committed to transforming society along socialist lines, but it will be done by ballot and not bullet.
+Secondly stands the "Alliance for the Revival of Order, Tradition, and Prosperity", headed by Fancy Pants. With strong support amongst the upper class in particular, they are arguing for restoring and maintaining the old social hierarchy. While their popular support is minor, they nevertheless hold a lot of influence. A smaller, more radical faction under Chancellor Neighsay has also risen within the party, though for now the two ponies' ideals are in harmony.
+Between these two groups stands "Her Majesty's Most Loyal Coalition for Progress and Harmony", which is made up from the core of the Liberation Front's Unity Government. With the war having ended, the unity government has split down the middle, with two factions vying for dominance. Starlight Glimmer has stated her intent to stand as Prime Minister in the new government, and they has received Golden Delicious' backing in this as well as the support of her former co-Duumviir Trixie Lulamoon, who has chosen to not enter the leadership race. On the other end, Prince Blueblood has made his own bid for the position of leadership. While he does not have Starlight's immense credibility from the war, his position, dignified rhetoric and contacts among the upper crust of Equestria along with Fancy Pants' backing has nevertheless made him a potential contender.
+For now, the two ponies will co-lead the party, and the Princess chosen to not appoint one by decree. Instead she has suggested that they cooperate within parliament, bringing forth their policies and letting the parliament judge which is the most beneficial to Equestria."
+
+Option A: "These coming months will shape Equestria's future."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.227 [triggered by MAN_ELF_new.238]
+--------------------------------------------------------------------------------
+Title: "What Peace is Worth"
+Description: "The war was over, and across Equestria peace was slowly settling in again. To millions, the world has changed in the last years, in most cases for the worst, but now, slowly, hope dared to peek out of its hiding place.
+In Baltimare, Spring Morning was focusing on breathing properly. She was nervous, strangely enough more nervous than she even had been during the war. Knocking on the door in front her, she did her best to not 'eep' and leap out of the window when Spirited Charge finally opened the door. She stuttered a bit, but asked if she could come inside and that she wanted to talk with him and that it was okay if he couldn't right now and she could come back later if... Thankfully, Spirited Charge stopped her and stepped to the side so she could come in.
+Some distance outside Hoof City, a discussion between a group of McColt and Blumenbach fillies had ended - somehow - with the former putting together an improvised catapult into which they were now busy loading Blumenbach friends. Reasoning that the thestral fillies could use their wings to glide, they wanted to see if it was possible to reach all the way to their Hoofield neighbors without flapping their wings once. And if Big Daddy McColt hadn't come barreling out of the house and given the fillies a thunderous dressing down, they might even have seen if it worked.
+Meanwhile in Ponyville, a small group of ponies stepped into the Carousel Boutique and, when greeted by Rarity, they gave her a small package. It was from their friend and sister in arms, Scarlet Wool, they said, and she had dreamed of being able to show her work in high fashion. If it was not too much effort, they asked, could Rarity look at them? Rarity obliged, taking out several beautiful, patterned scarves from the package, scarves that left her smiling widely and letting the group know that they were beautiful.
+Back in his village, Blue Skies sighed with relief as he scarfed down the daisy sandwich and knocked back half the mug of cider. When Sugar Glaze came over and asked him if he wanted some more he thanked her, telling her he was done. She didn't leave though, instead remaining at his table and asking him what he was going to do now. He was a hero after all. She was leaning in awful close... Blue Skies only grinned though, answering that he was planning to become an useless layabout again before rolling off his seat and bolting out the door without paying.
+They had all struggled though the pain, the misery and the death, but now they had come out on the other end. They were done killing, and now it was time for them all to live."
+
+Option A: "Things will be fine."
+  - triggers: MAN_ELF_new.2270
+  - triggers: MAN_ELF_new.228
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.2270 [triggered by MAN_ELF_new.227]
+--------------------------------------------------------------------------------
+Title: "Where the Wolves Go"
+Description: "Duty Price sipped his tea calmly, even as he was on edge and had been so from the beginning. Glancing to the side, he noticed how Red Anjou seemed half ready to leap out of the window and Shimmerswirl was nervously adding piece after piece of sugar to her tea.
+"You don't need to be scared," the pony across the table told them. "I didn't bring you here to scare you all."
+"Well you didn't bring us here just for tea Princess, so care to tell us what it is about?" Duty Price asked Twilight Sparkle, his blunt question leaving his fellow soldiers to stare at him in shock. Yet, Twilight seemed to take it in stride.
+"I heard from Starlight Glimmer how important you were in finding me," she told them, "and I wanted to thank you in person. If there is anything this war has taught me, it is how many Equestrians have the potential to be true heroes. Also..." she hesitated at this and Duty Price tensed up. "...what are you going to do now? Are you going back to your old lives?"
+"Excuse my bluntness here," Duty Price drawled as he put down his cup. "I'm guessing you've dug up what that 'old life' was. Am I right?" Before the war, his old life had consisted of bouncing in and out of jail, getting involved in stupid fights and petty crime. He had never been at home there, and yet where else could he go? And now the Princess knew of that as well.
+"I have," Twilight responded gently. "And it only further confirmed my feeling that Equestria hasn't only changed, but that it has to change. In order to do so, we will need ponies like you. I am creating a special group to investigate threats to the nation, the Special Threats Assessment Reconnaissance of Equestria. If something threatens Equestria, I want to be able to deal with it early. It'll be a tough job though, you'll be staying in monster-filled forests and deep mountains as much as in the city, and it'll be..."
+"Where do I sign?" Duty Price asked directly. He had expected to be offered a desk job, and yet this was better than he ever could have hoped for. Maybe there was a place for him in peacetime Equestria after all?"
+
+Option A: "Everypony has their place, somewhere."
+  - set_country_flag = ELF_duty_price_as_advisor
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF_new.228 [triggered by MAN_ELF_new.2270]
+--------------------------------------------------------------------------------
+Title: "The Sun and the Moon Sets"
+Description: "The news that Celestia and Luna had returned to Canterlot had caused a massive uproar, and as the two princesses had asked to address the nation, nopony knew what to expect. Were the old princesses coming back? But Princess Twilight had been crowned as the new princess, hadn't she? But Celestia and Luna had always been there, right? Didn't that count for anything? But what about the fact that the duumviirs themselves had worked to elevate Princess Twilight? In the end, as the three princesses came out together to address the nation from the palace balcony, things were not only uncertain, but outright tense.
+"Ponies of Equestria," Celestia began. "I would like to make you all privy to an old plan of mine, one that had been in the works for decades. When I created my School for Gifted Unicorns I wanted in part to develop the talents of unicorns across Equestria, but I was also looking for a successor." The revelation left the entire crowd murmuring, as if they hadn't quiet believed what they heard.
+"It may come as a shock, but I had long suspected that I was no longer the ruler Equestria needed. The world has changed much since olden times, and I feared that the more the ponies of Equestria grew in knowledge and in ability, the more unsuited I - later on my sister and I - would be to be their caretaker and leader. Had it not been for Chrysalis' invasion, this plan would have come to fruition, and we would already have abdicated in favor of our more than worthy successor."
+"And yet, splendidly," Luna took over, looking out over the crowd. "Equestria rose up after its devastating defeat. It threw off the shackles of slavery and chose the hero they wanted for their princess. Any hesitation we have had regarding our initial plans are wiped away, and Equestria has proven it no longer relies on us. Rather, it stands on its own four hooves under their own, chosen leader."
+"And we could not be more proud," Celestia smiled, "Both of Equestria, and of you, your highness." Both Celestia and Luna stepped to the side, kneeling before Twilight as their horns lit up. Magic swirled around the three of them, lighting up the entire balcony as Twilight was invested with their powers. As it slowly faded and Twilight Sparkle came into view again, she was now truly the Princess of Harmony, the Sun and the Moon as one, different but united. One Princess for all of Equestria."
+
+Option A: "It's the end of an era."
+
+Option B: "It's the end of an era."
+  - remove_ideas = celestia_exile

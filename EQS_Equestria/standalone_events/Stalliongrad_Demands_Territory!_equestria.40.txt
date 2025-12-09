@@ -1,0 +1,55 @@
+================================================================================
+EVENT CHAIN: equestria.40
+
+TRIGGERED BY:
+  [DECISION] STG_foreign_affairs "Foreign Affairs"
+           from: STG_decisions.txt
+  [DECISION] STG_claim_EQS_cores "Demand Southern Lands"
+           from: STG_decisions.txt
+  [DECISION] FROM FROM
+           from: STG_decisions.txt
+
+Events in chain: equestria.40, stalliongrad.70, stalliongrad.71
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: equestria.40
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Demands Territory!"
+Description: "Stalliongrad's ambassador stationed at Canterlot has informed the Princesses of the demand his nation is pushing forward. They claim that after providing their help in the recent terrible war, they have the right to the territories they consider integral to their lands, south of the river border. Shall we grant their request? Stalliongrad has shown to be a reliable ally when we needed them most."
+
+Option A: "Let them have their land."
+  - triggers: stalliongrad.70
+
+Option B: "We cannot let them spread."
+  - create_wargoal
+  - triggers: stalliongrad.71
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.70 [triggered by equestria.40]
+--------------------------------------------------------------------------------
+Title: "The Return of Southern Lands"
+Description: "We have helped [eqs_event.GetName] win this war - and [eqs_event.GetLeader] has agreed to hold up their end of the deal. Our rightful territories have been returned."
+
+Option A: "As it should be."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.71 [triggered by equestria.40]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses!"
+Description: "[From.GetName] refused to give our territories back!"
+
+Option A: "This may only mean one thing!"
+  - add_political_power = -100
+  - add_war_support = 0.1
+  - create_wargoal

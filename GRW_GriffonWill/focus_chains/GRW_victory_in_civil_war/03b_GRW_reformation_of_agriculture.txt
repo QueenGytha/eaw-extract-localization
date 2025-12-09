@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: GRW_reformation_of_agriculture
+================================================================================
+Name: "Agricultural Rise"
+Description: "While we've made a couple decent strides towards not starving ourselves, we must still overhaul our agricultural industry, before we once again balance on a knife's edge in regards to our food situation. As such, we must provide incentives to farmers, and make farming itself a more appealing job."
+
+Prerequisites: GRW_industrial_buildup
+Cost: 5 days
+
+Effects:
+  - add_political_power = 20
+  - add_ideas = GRW_agriculture
+  - remove_ideas = GRW_risk_of_famine
+  - remove_ideas = GRW_famine
+  - Grants Idea: "Agricultural Rise"
+    Description: "If we want to avoid a nationwide famine, we must swiftly overhaul our agricultural system. Food for the people!"
+  - triggers: prywhen.12
+  - triggers: prywhen.45
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.12
+--------------------------------------------------------------------------------
+Title: "Civil War Effect Fades Off"
+Description: "Our nation is finally starting to recover from the civil war that tore the country asunder."
+
+Option A: "Do you ever have that feeling of deja-vu?"
+  - triggers: prywhen.13
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.13 [triggered by prywhen.12]
+--------------------------------------------------------------------------------
+Title: "Civil War Effect Fades Off"
+Description: "Our nation is finally starting to recover from the civil war that tore the country asunder."
+
+Option A: "Great."
+  - triggers: prywhen.14
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.14 [triggered by prywhen.13]
+--------------------------------------------------------------------------------
+Title: "Civil War Recovery Complete"
+Description: "We have finally managed to fully rebuild Prywhen and recover from the effects of the civil war."
+
+Option A: "At last!"
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.45
+--------------------------------------------------------------------------------
+Title: "The Famine Is Over!"
+Description: "With our agriculture finally modernised, we are now able to centralise our food production and distribute it equally among the citizens. This will finally end this famine, but its effects will likely be felt for decades still."
+
+Option A: "Good but...bad..."
+  - remove_ideas = GRW_famine_start
+  - remove_ideas = GRW_risk_of_famine

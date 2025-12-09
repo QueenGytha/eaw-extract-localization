@@ -1,0 +1,55 @@
+================================================================================
+DECISION: JES_FRN_war_timer
+================================================================================
+Name: "The War Of Independence"
+Description: "Francistrian propaganda, public statements and military strategies all predict a swift victory in Tarrin and a quick collapse of our "disorganized and decentralized" resistance. Should the conflict with Tarrin drag on, it will become clear to all that it is a war between nation-states instead of a counter-insurgency operation. At that point, public opinion and military leadership will demand the war in Tarrin to end."
+
+One-time decision
+
+Triggered Events:
+  - francistria.84
+  - tarrin.46
+  - tarrin.4
+
+--------------------------------------------------------------------------------
+EVENT: francistria.84
+--------------------------------------------------------------------------------
+Title: "Calls For Peace"
+Description: "When we sent our forces into Tarrin, it was done with the promise and assumption that it would be a swift affair, and that the weak forces of FLNT would be crushed without issues. But as the conflict dragged on, it became clear to all that this wasn't some pacification campaign, but a proper war between national armies. FLNT's forces have turned out to be more difficult to defeat than expected and the resistance has been fiercer than ever before.\n\nWith mounting casualties and the war dragging on, pressure from the army and the public has made it necessary to negotiate a cease-fire with Tarrin. This will practically recognize them as an independent nation, but we have no choice but to abandon Tarrin for now and regroup. Perhaps later we can try to reclaim the region again, and this time we will not give up so easily."
+
+Option A: "We will be back."
+  - add_political_power = -50
+  - triggers: tarrin.46
+  - triggers: tarrin.4
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.46 [triggered by francistria.84]
+--------------------------------------------------------------------------------
+Title: "Francistria Makes Peace With Tarrin"
+Description: "After a short but brutal conflict, Francistria has finally agreed to a cease-fire and entered peace negotiations with Tarrin. The Tarrinian demands were simple: Recognition of national independence and sovereignty. Francistria had no choice but to accept, as they could no longer militarily win the conflict.\n\nHostilities have ended and Tarrin has secured its newly gained independence. Countries around the world are impressed by the valiant struggle of the small nation, while Aquileia is already rushing to establish diplomatic connections with Tarrin's government."
+
+Option A: "Peace for our time."
+  - add_political_power = 100
+  - add_war_support = -0.05
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.4 [triggered by francistria.84]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Retreats From Tarrin!"
+Description: "After months of bloodshed and desperate fighting, it seems the [FRN.GetAdjective] forces are pulling out of Tarrin. They expected a quick campaign and were unprepared for a full-scale war that lasted for this long. As such, they've had to retreat and enter the negotiation table with us. A cease-fire has been signed, and our independence secured, at least for now. The crisis is over and democratic elections for who shall lead the nation will soon be held.\n\nThe time for nation-wide celebration has come as we have boldly defeated our former oppressors! Tarrinians will never again be slaves to any foreign despot!"
+
+Option A: "Vive le Tarrin! Vive la liberté!"
+  - add_political_power = 150
+  - add_stability = 0.1
+  - add_war_support = -0.25
+

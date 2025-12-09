@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: LCT_pony_on_throne
+================================================================================
+Name: "A Pony on the Griffon Throne"
+Description: "With the Griffon Emperor's defeat, his title now lies within our hooves. The burden of picking his successor now falls upon us, and we can think of no better candidate than our own beloved Grand Prince. While the idea of a Pony Emperor, of a Griffon Empire, might seem strange, our Griffon subjects will soon come to love and respect His Majesty."
+
+Prerequisites: LCT_strike_at_the_source
+Cost: 20 days
+
+Effects:
+  - add_political_power = -200
+  - add_stability = -0.1
+  - triggers: lakecity_news.7
+  - triggers: lakecity.90
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_news.7
+--------------------------------------------------------------------------------
+Title: "The Holy Pony Empire"
+Description: "[This.GetNewspaperHeader]In the still smoldering streets of Griffenheim, a military parade was organized to honour the annexation of the imperial city into the nation of Lake City. This ceremony ended with Grand Prince Heavenly Snow assuming the title of Griffon Emperor and proclaiming the Holy Pony Empire, an entity which will unite all of Griffonia under the administration of Jezeragrad. This move has been heavily criticized by all Griffon nations, who call it an upfront to the most cherished of Griffon institutions."
+
+Option A: "This is going too far..."
+
+Option B: "Long Live the Emperor!"
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.90
+--------------------------------------------------------------------------------
+Title: "The Pony Threat"
+Description: "A Pony now sits upon the imperial throne, claiming lordship over the once sacred Griffon Empire. This is an insult to every Griffon, and an upfront to our most cherised and important of institutions. We can not allow this bastardization to remain.
+
+We must band together with all remaining free Griffon nations and launch a crusade to reclaim Griffenheim from its Equine occupants. A Griffon will sit upon this throne when the struggle ends and Lake City will be little more than ruins."
+
+Option A: "To Griffenheim!"
+  - create_wargoal
+
+Option B: "Let's just leave them alone..."

@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: PYT_teach_the_people
+================================================================================
+Name: "Begin the War Against Illiteracy"
+Description: "The stereotype of an uneducated, superstitious and illiterate peasant is unfortunately true for our citizens. If we wish to modernize our nation, we must teach the griffons to read, for it is the foundation for everything modern. Our literacy programs must begin as soon as possible."
+
+Prerequisites: (PYT_agrarianism OR PYT_industrialisation)
+Cost: 5 days
+
+Effects:
+  - triggers: marschen.8
+
+--------------------------------------------------------------------------------
+EVENT: marschen.8
+--------------------------------------------------------------------------------
+Title: "Illiteracy Rates Drop"
+Description: "Our recently started effort to increase the dreadfully low literacy rate is starting to yield results. Priests in local temples are very active in teaching both young and old to read holy texts, and new schools are being founded across the nation where our griffons can learn without paying too much. Much work remains to be done, but already many peasants are finally becoming literate."
+
+Option A: "Good."
+  - add_political_power = 25
+  - triggers: marschen.9
+
+--------------------------------------------------------------------------------
+EVENT: marschen.9 [triggered by marschen.8]
+--------------------------------------------------------------------------------
+Title: "Illiteracy Rates Continue Dropping"
+Description (variant 1): "In a recent survey many griffons proved that they were now able to read relatively fluently. Book stores and printing presses are also reporting that their number of customers has grown greatly in recent months. However, the poorest and busiest griffons who are unable to afford even basic education either because of a lack of funds or time remain illiterate. Several council members have proposed making basic education cost nothing, and the proposal will likely pass."
+Description (variant 2): "In a recent survey many griffons proved that they were now able to read relatively fluently. Book stores and printing presses are also reporting that their number of customers has grown greatly in recent months. However, the poorest and busiest griffons who are unable to afford even basic education either because of a lack of funds or time remain illiterate. [Root.GetLeader] proposed making basic education cost nothing, and party members are already at work implementing new legislation for it."
+
+Option A: "Let us hope this trend continues."
+  - add_political_power = 25
+  - triggers: marschen.10
+
+--------------------------------------------------------------------------------
+EVENT: marschen.10 [triggered by marschen.9]
+--------------------------------------------------------------------------------
+Title: "Illiteracy At An All Time Low"
+Description: "Another survey has been conducted and we can proudly say our country is more literate than ever. Books are now appearing in every household both urban and rural and newspapers are more popular than ever. With increased literacy more experts graduate and enter the workforce every month, boosting our economy."
+
+Option A: "We're almost there!"
+  - add_political_power = 25
+  - triggers: marschen.11
+
+--------------------------------------------------------------------------------
+EVENT: marschen.11 [triggered by marschen.10]
+--------------------------------------------------------------------------------
+Title: "Illiteracy Eradicated"
+Description: "The literacy rate of our populace has now officially reached 95%! Even the poor can now read basic texts without difficulty. Foreign nobles will be baffled when they witness our fluent and educated peasants reading as skillfully as them!"
+
+Option A: "Magnificent!"
+  - add_political_power = 25

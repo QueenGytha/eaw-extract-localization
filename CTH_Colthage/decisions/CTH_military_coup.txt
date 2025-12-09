@@ -1,0 +1,39 @@
+================================================================================
+DECISION: CTH_military_coup
+================================================================================
+Name: "Imminent Military Coup!"
+Description: ""
+
+One-time decision
+
+Triggered Events:
+  - colthage_other.38
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.38
+--------------------------------------------------------------------------------
+Title: "Military Coup!"
+Description (variant 1): "Tensions between the government and the military had been growing for a while. Officers had begun to meddle more and more in politics, protesting when policies they disliked were implemented, while the government repeatedly reminded them that the military is supposed to serve the state. Eventually, these tensions reached a dangerous boiling point. Rumours began to spread of a conspiracy to overthrow [Root.GetLeader] and impose military rule upon Colthage. The Sufrit urged citizens to remain calm, while secretly trying to brace for the inevitable.\n\nIt all began before the sun rose. In the capital, all roads leading out of the city were blocked by army barricades and all communication lines were cut. Meanwhile, the navy sent ships out into the gulf to stop any maritime traffic from entering or leaving the city. Soldiers marched out of the barracks and swiftly occupied post offices, newspaper printing presses, train stations and the Byrza citadel. By dawn, most of the city was already in military control and a curfew had been imposed. The Senate attempted to gather in an emergency session, but it was too late. Batrun Zaryes, prominent leader of the army, confidently led a column of soldiers towards the Senate building. Rather than oppose them, the zebras guarding the Senate surrendered without a fight, allowing Batrun to enter and arrest any dissident senators.\n\nWithin a few hours, an official proclamation was made that emergency military rule would be instated and martial law was in full effect. The deposed Sufrit, [Root.GetLeader], tried to escape the capital but was captured and placed under house arrest. Some loyalists to the old regime tried to resist, but were swiftly crushed, and the capital soon became eerily quiet. The news spread across the country and the military secured its control of all major settlements and strategic locations.\n\nWithin one day, the military had taken complete control of the [Root.GetName]. The future was uncertain, as nozebra really knew what they were planning to do. But already, some were fleeing the country while they could, fearing what would soon happen."
+Description (variant 2): "If there was one zebra who could've challenged Zamilcar Zarca head-on, it was Batrun Zaryes. He was a military stallion who rose through the ranks during Zamilcar's reign, thanks to the Sufrit's patronage. Eventually Zamilcar gave him a position in the government, and Batrun quickly proved to be a capable administrator as well.\n\nHe used the opportunity to build up his power base, forging alliances with other generals, earning the popularity of the commoners and building his personal army. His power grew quickly, much to the dismay of the Scientifids. They were concerned and advised Zamilcar to turn on Batrun. The old Sufrit saw the general's growing influence as a threat to his regime and agreed to do so: He disbanded Batrun's private army and arrested many of his supporters.\n\nSome years later, Zamilcar perished during the Storm King's invasion. Batrun re-established his army to fight off the invaders and reluctantly worked together with Zamilcar's eldest son, Zalathel Zarca. Thus he was able to take advantage of the chaos and rebuild his diminished power base. After the restoration of peace and order, Batrun stood as the second most powerful zebra in Colthage.\n\nBatrun is a counterweight to the Scientifids, and is very popular both among soldiers and citizens. Over the years, he earned the personal loyalty of many generals and admirals and in practice is the true head of the military. He opposed the state-directed economic policies of Zamilcar and is a proponent of free economy and business interests. It is clear that he has aspirations to "save" Colthage, so anyone who opposes him must tread carefully. They must remember that in the end, true political power grows out of the barrel of a gun."
+
+Option A: "A successful coup isn't treason."
+  - add_political_power = -100
+  - add_stability = -0.15
+  - add_ideas = CTH_political_instability
+  - add_ideas = CTH_no_co_sufrit
+  - set_country_flag = CTH_colthage_militarists
+  - set_country_flag = CTH_no_co_sufrit_flag
+  - clr_country_flag = CTH_colthage_zarcaid
+  - clr_country_flag = CTH_colthage_constitutionalist
+  - clr_country_flag = CTH_colthage_scientifids
+  - clr_country_flag = CTH_colthage_harmonite
+  - clr_country_flag = CTH_baltazar_zakbar_flag
+  - clr_country_flag = CTH_zaron_zorrel_flag
+  - clr_country_flag = CTH_batrun_zaryes_flag
+  - clr_country_flag = CTH_cosufrit_zaphod_flag
+  - clr_country_flag = CTH_cosufrit_zarvad_flag
+  - Grants Idea: "No Co-Sufrit"
+    Description: "The Colthaginian Constitution demands that the First Sufrit, elected by the people, chooses a Co-Sufrit. Since ancient times, this dual executive has stabilised the government and not adhering to this tradition is frowned upon."
+  - Grants Idea: "Political Instability"
+    Description: "The Colthaginian Republic has been plagued by political instability since its establishment. A civil war was fought between Centralists and Federalists and Zamilcar Zarca practically abolished the constitution, making Colthage into an oligarchic dictatorship. Yet successful economic reforms managed to calm the populace and the situation finally seemed stable.\n\nThen the Storm King arrived.\n\nNow Zamilcar is dead and [Root.GetLeader]'s hold over the country is tenuous at best. Something must be done about the dissenting voices within the elite of Colthage so order can be restored."
+

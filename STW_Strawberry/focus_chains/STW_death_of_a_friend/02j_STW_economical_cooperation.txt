@@ -1,0 +1,56 @@
+================================================================================
+FOCUS: STW_economical_cooperation
+================================================================================
+Name: "Economic Cooperation"
+Description: "Strawberry is a land rich in raw resources but poor in industry. Meanwhile, Griffenheim is poor in resources but rich in industry. By unifying our economies, we not only take a necessary step in tying together our regimes but also offer a lucrative trade arrangement which can benefit both of our nations."
+
+Prerequisites: STW_closer_cooperation
+Cost: 10 days
+
+Effects:
+  - add_stability = 0.10
+  - triggers: strawberry.13
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.13
+--------------------------------------------------------------------------------
+Title: "Rally to the Duchess' Side"
+Description: "The Duchess is fighting on the behalf of the entire empire in Griffenheim and while many felt disappointed that she did not return, neither she nor the empire need petulant children or selfish schemers right now. Rather, we must prove ourselves loyal citizens and servants of the crown in a time where there's all too few of those. Fortunately we have just the way to achieve this. Griffenheim and the Strawberry Duchy together has the industry and the resources to be of immense service to the throne, and a proposal has been drafted up where the Duchess will be informed that we are prepared to coordinate with the imperial industries for greater efficiency. We are sure that in these times more than ever Gabriela will make sure to reward service, she always has after all.
+
+Voices has been raised against this though, asking if we truly should be so meek, and whether we should count less on her famed charity and instead make a deal between nobles."
+
+Option A: "We are her faithful servants."
+  - set_country_flag = STW_giving_and_nice
+  - triggers: strawberry.14
+
+Option B: "We will demand reciprocity!"
+  - set_country_flag = STW_cold_and_demanding
+  - triggers: strawberry.14
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.14 [triggered by strawberry.13]
+--------------------------------------------------------------------------------
+Title: "The Loyal Duchy"
+Description: "Gabriela kept a perfectly dignified face while listening to the news from the Strawberry Duchy, even as she felt like she wanted to smile like a fool. She could not deny that with all that had happened she had been neglectful towards her realm, and yet the news from Readewetter had brought her pride and joy of a kind that was a rare treat even for the finest of leaders.
+
+The Strawberry Duchy had just informed Griffenheim that they were preparing to send a huge delivery of industrial equipment to help build up the empire's industrial capacity. As if they were aiming to play on her romantic streak, her dear, neglected duchy had even addressed the official message to "our beloved Duchess, now and forever."
+
+Contemplating the message, Gabriela had to consider what to do with it. She was still their rightful Duchess, and indeed this was not that much more than what was expected in a way. And yet, had politics rendered her so heartless? She was a neglectful Duchess, duty or not, and maybe she should make sure that the Empire rewarded these diligent subjects? Indeed... maybe she could even make sure that they were not just recognized, but that she paid her subjects back for her long absence?"
+
+Option A: "Thank you for your service."
+  - set_country_flag = STW_flag_gri_rewards_none
+  - triggers: strawberry.163
+
+Option B: "You give willingly, you shall receive too."
+  - set_country_flag = STW_flag_gri_rewards_medium
+
+Option C: "I have neglected you, and I should reward your patience."
+  - set_country_flag = STW_flag_gri_rewards_large
+
+--------------------------------------------------------------------------------
+EVENT: strawberry.163 [triggered by strawberry.14]
+--------------------------------------------------------------------------------
+Title: [strawberry.163.t - not found]
+Description: "Our delivery of industrial equipment to the Empire has been sent, and from the reports it has been most welcome both in the press and from the court. An official press release in the local papers has praised out action, and we are held up as exemplary subjects to the crown. Beyond praise though, our reward for the effort put in is a job well done, it seems. Maybe we were naive to imagine Gabriela would divert efforts to us..."
+
+Option A: "We did our duty, that's what matters..."

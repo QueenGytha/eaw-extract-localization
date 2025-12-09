@@ -1,0 +1,34 @@
+================================================================================
+FOCUS: LNS_root_out_traitors
+================================================================================
+Name: "Reorganise Civilian Administration"
+Description: "The obstructive bureaucrats have been a thorn in our side since the beginning! They need to be swiftly replaced with our own griffons, who shall follow our orders to the letter."
+
+Prerequisites: LNS_public_executions AND LNS_investigate_the_military
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.68
+
+--------------------------------------------------------------------------------
+EVENT: longsword.68
+--------------------------------------------------------------------------------
+Title: "Bureaucratic Cleanup"
+Description: "Much like the army, the bureaucracy is littered with vile ponies and equine sympathizing Longswordians. If not for the Reformisten, the entirety of Longsword's government would be overrun with these traitors in the span of a decade! If we're going to undo the damage done, we'll need to work fast. There are plentiful pure-bred griffons willing to serve the country in its best interest, and there are still plenty traitors to replace. For a pure future we'll need a pure government!"
+
+Option A: "With the traitors gone, we can finally run this nation properly!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: longsword.69
+
+--------------------------------------------------------------------------------
+EVENT: longsword.69 [triggered by longsword.68]
+--------------------------------------------------------------------------------
+Title: "Bureaucratic Collapse"
+Description: "Astonishingly... Governmental efficiency has taken a complete downturn. Tax collectors are collecting for themselves and not the Government. Governors are propping up ridiculous laws on a whim with no grounding in reality. The Foreign Relations Department is in complete collapse. Newly placed town officials have directed government money into their own bank accounts and if they haven't; they have not a clue as to what to do. Nearly every recently replaced position has been filled by a Reformisten member that either has little experience for the job, ill-intents for their duty, or... Both of those issues! Did nobody do a screening process for this!?"
+
+Option A: "That wasn't meant to happen..."
+  - add_political_power = -75
+  - add_timed_idea
+  - Grants Idea: "Collapsed Bureaucracy"
+    Description: "Perhaps it wasn't the best idea to swap out the established bureaucracy with our own members..."

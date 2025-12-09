@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: fezera.8
+
+TRIGGERED BY:
+  [DECISION] FEZ_skyfall_category "The Spoils of Skyfall"
+           from: FEZ_decisions.txt
+  [DECISION] Skyfall_sabotage "Raid Skyfall Armouries"
+           from: FEZ_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: FEZ_decisions.txt
+  [DECISION] random_list random_list
+           from: FEZ_decisions.txt
+
+Events in chain: fezera.8, fezera.10
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: fezera.8
+--------------------------------------------------------------------------------
+Title: "Raid Repulsed!"
+Description: "Boreas curse it all! Despite weeks of preparations and our best equipment, our hired mercenaries have utterly failed to cause any damage to Skyfall. Not only did most of them end up dead, but their equipment was lost. The few survivors have made themselves scarce and haven't been seen in Fezera lately. This sets back our plans considerably. We can only hope they won't end up squealing..."
+
+Option A: "What are we paying you for?!"
+  - add_manpower = -1000
+  - triggers: fezera.10
+
+--------------------------------------------------------------------------------
+EVENT: fezera.10 [triggered by fezera.8]
+--------------------------------------------------------------------------------
+Title: "Raiders Arrested"
+Description: "Our soldiers have done a great service to Skyfall last night, as they have intercepted and defeated a large raiding group of griffons who tried to pillage one of our armouries. Most of them were killed, with very few losses on our side, and the survivors have been incarcerated.¨Our attempts in interrogating them have been unsuccessful so far, but we are certain these griffons were mercenaries hired by our enemies to weaken Skyfall. They must be paying them very well if they are tight beaked like this, but we'll find out who sent them."
+
+Option A: "We have ways of making you talk..."

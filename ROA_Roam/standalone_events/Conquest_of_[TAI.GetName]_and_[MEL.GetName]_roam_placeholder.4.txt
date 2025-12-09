@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: roam_placeholder.4
+
+TRIGGERED BY:
+  [EVENT] roam_placeholder.4
+
+Events in chain: roam_placeholder.4, roam_placeholder.100
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: roam_placeholder.4
+--------------------------------------------------------------------------------
+Title: "Conquest of [TAI.GetName] and [MEL.GetName]"
+Description: "The time has come.
+
+We will conquer [TAI.GetName] and [MEL.GetName] for [ROOT.GetNameDef].
+
+Long Live [ROOT.GetNameDef]!"
+
+Option A: "They will be crushed beneath our hooves."
+  - set_country_flag = I_have_been_very_bad_KIR
+  - create_wargoal
+  - create_wargoal
+  - create_wargoal
+  - triggers: roam_placeholder.100
+
+--------------------------------------------------------------------------------
+EVENT: roam_placeholder.100 [triggered by roam_placeholder.4]
+--------------------------------------------------------------------------------
+Title: "[FROM.GetNameDefCap] Threatens War!"
+Description: "[FROM.GetNameDefCap] is massing troops on our border. We must prepare to defend ourselves against their invasion!"
+
+Option A: "To arms!"
+  - add_war_support = 0.01

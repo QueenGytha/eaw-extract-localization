@@ -1,0 +1,78 @@
+================================================================================
+FOCUS: FAT_reform_the_military
+================================================================================
+Name: "Reform the Military"
+Description: "Our Military has held onto too much local power for long enough. No more! An effort to reform and rehabilitate our military staff will hopefully stop these practices and prevent further escalation."
+
+Prerequisites: FAT_chaos_in_the_countryside
+Cost: 2 days
+
+Effects:
+  - add_political_power = -40
+  - add_war_support = 0.04
+  - triggers: griffonRepublic.10
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.10
+--------------------------------------------------------------------------------
+Title: "Rosewing and Suntail Plot To Oppose Kemerskai"
+Description: "Reinhard Suntail, a charismatic and vicious veteran who has been training his forces in the countryside and engaging in banditry, along with Claus Rosewing, one of Kemerskai's major officers in the Revolution who has been keen to usurp power ever since Kemerskai's revolution failed, have begun to plot against our government. It is unknown what their plans are, but government agents think they oppose the reforms of the military and are plotting a coup to prevent any check on their banditry and scandalous military practices. Reinhard Suntail has been alleged to be part of the Griffonian National Revolutionary Front, an underground nationalist group that opposes both democracy and monarchy, believing a strong, powerful leader can guide the Republic to glory. But if we want to encourage this behavior, maybe we should do nothing..."
+
+Option A: "We cannot harm our own citizens."
+  - triggers: griffonRepublic.11
+
+Option B: "Send in the military and hold back their plans!"
+  - add_political_power = -25
+  - add_manpower = -250
+  - triggers: griffonRepublic.11
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.11 [triggered by griffonRepublic.10]
+--------------------------------------------------------------------------------
+Title: "Soldiers Desert to Rosewing and Suntail's Divisions!"
+Description: "Soldiers are refusing orders from Marshal Kemerskai, and even begun to desert to divisions led by warlords Claus Rosweing and Reinhard Suntail. Many are drawn in by promises of looting and banditry, and are fed up with the consistent low pay from the chaotic government in Cloudbury. This could easily prove problematic for our government, as if Rosewing and Suntail ever revolt against the government, they will have the power of many once-loyal troops on their side."
+
+Option A: "They're just begging for more pay. Let them rebel all they want."
+  - add_timed_idea
+  - Grants Idea: "Desertions"
+    Description: "Although morale has been bad for a while, our soldiers now completely refuse orders, demanding a hefty raise we simply can't afford right now. We can only hope that others don't find out our weakness while we get our griffons back in line."
+  - triggers: griffonRepublic.12
+
+Option B: "Send in our loyal troops to take care of these traitors!"
+  - add_political_power = -25
+  - add_manpower = -250
+  - add_timed_idea
+  - Grants Idea: "Desertions"
+    Description: "Although morale has been bad for a while, our soldiers now completely refuse orders, demanding a hefty raise we simply can't afford right now. We can only hope that others don't find out our weakness while we get our griffons back in line."
+  - triggers: griffonRepublic.12
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.12 [triggered by griffonRepublic.11]
+--------------------------------------------------------------------------------
+Title: "The Edge of the Abyss"
+Description: "We are on the brink of collapse. The mutiny in the army has spread, and even officials of the government are now starting to rebel and ignore our instructions. Citizens, seeing all of this, are starting to arm themselves, and already there have been clashes between militias and disloyal soldiers in the streets. This is our last chance to break this rebellion apart, or our Nation could very well fall apart."
+
+Option A: "Perfect. The coup will commence soon, and we will overthrow this decadent government."
+  - triggers: griffonRepublic.13
+
+Option B: "Rally our loyalist troops and crack down on these traitors, once and for all!"
+  - add_political_power = -25
+  - add_manpower = -250
+  - triggers: griffonRepublic.13
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.13 [triggered by griffonRepublic.12]
+--------------------------------------------------------------------------------
+Title: "The Nation In Flames"
+Description: "It's too late. The mutineers, deserters and protesters have gathered under the banner and command of our old guard generals. They demand much, but most importantly hate our regime, Republic and our Leader. Our government only controls the area of Cloudbury and the surrounding urban territory, but we will not falter! We will not lose to the traitors! We will preserve the Republic, or die trying. It shouldn't have come to this... but it's time to fight, once again. Time to fight for our liberty!"
+
+Option A: "For the Republic!"
+  - add_political_power = -200
+  - start_civil_war
+  - triggers: griffonRepublic.14
+
+Option B: "For the True Principles!"
+  - add_political_power = -200
+  - set_country_flag = i_support_rebels
+  - start_civil_war
+  - triggers: griffonRepublic.14

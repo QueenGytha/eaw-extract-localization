@@ -1,0 +1,35 @@
+================================================================================
+EVENT CHAIN: abyssinia.49
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: abyssinia.49, abyssinia.50
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.49
+--------------------------------------------------------------------------------
+Title: "Manedalusia Has Been Secured"
+Description: "Lulit Molly took up her position in front of the governor's palace in Coltoba, and aimed her rifle at one of the windows in the building. "Does anyone have visual contact with the stragglers?" she shouted to her fellow soldiers.
+"Negative," one of them answered, then turned to look at the squad leader. "Sir, what are your orders?"
+The grey old cat frowned. "Private Molly, Private Gib and Private Tom will storm the building. The rest of you provide cover and suppress the enemy firing positions if necessary."
+Molly nodded, then advanced towards the front door, moving nimbly with her paws and accompanied by two of her squadmates. Still, no one appeared in the windows. To her surprise, the door was not locked. But she first quietly took out a grenade and cooked it. After three seconds she quickly opened the door and threw it inside. She caught a glimpse of a pony mare with her rifle aimed at the door, eyes wide open as the grenade flew towards her. Lulit then slammed the door shut right before a loud and violent explosion rocked the interior.
+"I saw someone in there, good thinking!" Private Gib told her. The mare's terrified eyes flashed in Lulit's mind as she opened the door again and saw the smoking corpse in the entrance, a broken portable radio transceiver on its back."
+
+Option A: "That should teach them a lesson."
+  - add_political_power = 100
+  - add_stability = 0.05
+  - set_country_flag = ABY_MDL_crushed
+  - annex_country
+  - triggers: abyssinia.50
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.50 [triggered by abyssinia.49]
+--------------------------------------------------------------------------------
+Title: "Manedalusia Has Fallen"
+Description: "The conflict in Manedalusia has not developed to the exact wishes of our leaders. Unfortunately, our [MDL.GetAdjective] allies have fallen and now [ABY.GetNameDef] is in full control of their land. Further pursuit of our goals is untenable: there are no sizeable forces remaining in Manedalusia and the populace is largely compliant with their new overlords. There is little choice now but to pursue an elegant way out of this war, as escalation would not be warmly received by our citizens."
+
+Option A: "We can have peace... for now."
+  - add_political_power = -50

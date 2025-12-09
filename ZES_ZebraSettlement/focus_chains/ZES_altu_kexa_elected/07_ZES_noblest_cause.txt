@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: ZES_noblest_cause
+================================================================================
+Name: "Na Causa Sagrada di Liberdade"
+Description: "All the preparations are finally done and the time has come to liberate Barrad. Now all must do their part and arise to the task ahead for it is what Kása stands for! Fear our wrath, fear our just anger! The liberation comes."
+
+Prerequisites: ZES_contact_barrad_civilians AND ZES_monument_to_be_fallen AND ZES_prepare_for_war
+Cost: 3 days
+
+Effects:
+  - add_ideas = ZES_barrad_partisans
+  - add_ideas = ZES_barrad_propaganda
+  - set_country_flag = ZES_altu_barrad_war
+  - declare_war_on
+  - create_wargoal
+  - Grants Idea: "Kásan Aided Partisans"
+    Description: "The mountains rumble, and not due to the corrupting magic. It is the people of Barrad, and they are now out for blood of those who've caused them great strife, robbed them of their homes and loved ones."
+  - Grants Idea: "Traga-os à Djustisa!"
+    Description: "All Kásans know what must be done; the tyrants of Barrad must be brought to justice — and it is our duty to do so!"
+  - triggers: altukasa.18
+
+--------------------------------------------------------------------------------
+EVENT: altukasa.18
+--------------------------------------------------------------------------------
+Title: "Change of Pace"
+Description: "Almost overnight, like a change in the wind, the Pentarchy of Barrad fell. With them ends one of the greatest burden that laid on Kása's shoulders. And while we may rejoice, there is still a bitterness. A sense of failure in that once again, we are forced out of our part in our future while the decisions of others decide our fate. Yet, we can hope that this was for the best, that maybe it is a change of direction in eastern Griffonia, one towards a greater liberty rather than more oppression.
+
+Despite this, we have still more to do. The mountains remain uninhabitable for the most part and our duty to the refugees does not change for we will never force them out. And while this is a victory, much remains to secure freedom and peace for all creatures in this part of the world."
+
+Option A: "Our duty for harmony must continue on."
+  - set_country_flag = ZES_altu_barrad_conquered

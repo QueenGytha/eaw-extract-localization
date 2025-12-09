@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: MAN_beginning_5f
+================================================================================
+Name: "Horse Tranquilizers"
+Description: "Isn't all this fuss and discontent so... tiring? Relax. Have some water! Your compliance is mandatory, but its also beneficial. Our burden is easy, and our yoke is always light."
+
+Prerequisites: (MAN_beginning_5c OR MAN_beginning_5e)
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.42
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.42
+--------------------------------------------------------------------------------
+Title: "Fear and Loathing in Changeling Manehattan"
+Description: "Manehattan and the surrounding districts once had a severe problem regarding the trade of valerian, an herb with psychoactive properties when adequately prepared. While in controlled doses the plant has medicinal uses, it's often used instead for as a calming and euphoric-inducing drug. Previously the underground market was squashed under Princess Celestia's rule, and even legitimate use of the herb was all but prohibited.
+With the Equestrian government gone, however, a new black market of valerian has formed. It's still in its early stages, barely covering a few neighbourhoods of downtown Manehattan, and can be stopped quickly enough. Interestingly enough, these same neighbourhoods showed a sharp decline in noncompliance and resistance from the residents. Further investigation revealed that valerian is likely inducing many potential troublemakers into a state of calm and reduced stress.
+In an unorthodox move, the local chief of police has launched an initiative to legitimatise the market by supporting the efforts of the criminals. Our goal would be to 'sling' as much of the drug within the pony residents of Manehattan. We could perhaps spread its use beyond the city and elsewhere.
+Of course, we should reward those who are willing to cooperate. A certain mob boss, who goes by the name of Zubenko, is one such candidate who could go far..."
+
+Option A: "It's just a stronger chamomile!"
+  - set_country_flag = MAN_unlocked_zubenko
+  - triggers: MAN_ELF.43
+
+Option B: "Have the MO-oPS regulate the drug trade."
+  - add_political_power = -50
+  - set_country_flag = MAN_unlocked_zubenko
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.43 [triggered by MAN_ELF.42]
+--------------------------------------------------------------------------------
+Title: "Druggie Cops Assault Changeling Checkpoint!"
+Description: "[This.GetNewspaperHeader]The morning stillness was shattered by a surreal display of violence, when a Constabulary truck drove into a changeling checkpoint, with the resulting crash spilling psychedelics across the road. Exposed to the sunlight, the fumes from the spilt drugs suffused the lungs of those soldiers who were trying to restrain the frenzied Constabulary officers from the truck - later confirmed in autopsies to have imbibed lethal amounts of the psychedelic. By the time military police arrived, both parties were engaged in a confused, drug-addled brawl, to bewildered stares from passersby. Order was swiftly restored after gunshots punctuated the air, where the changeling reinforcements gunned down a pony officer who had foolishly drawn his pistol. Do the Ost-Kommando have a hoof in the drug epidemic currently engulfing Manehattan? Who knows."
+
+Option A: "Damn those Collaborationist Idiots!"
+  - add_political_power = -50

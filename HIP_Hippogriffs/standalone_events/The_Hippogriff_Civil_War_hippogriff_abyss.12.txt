@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: hippogriff_abyss.12
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_daily_on_actions.txt
+
+Events in chain: hippogriff_abyss.12, hippogriff_news.5
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.12
+--------------------------------------------------------------------------------
+Title: "The Hippogriff Civil War"
+Description: "With tensions continuously rising between cultist and loyalist, it was only a matter of time until it blew into the open. Unfortunately, that moment of time is now, as the government has declared us a danger to the Kingdom and started mass arrests. Now, we have no choice but to fight back, and with force. As the army is sent in, we have armed ourselves to prepare for the civil war.
+
+The areas that we have already secured have already formed into makeshift divisions, but sources say that those loyal to Queen Novo have done the same. We can only hope now that our efforts beforehoof were enough to prevail now."
+
+Option A: "So it has come to this."
+  - set_country_flag = HIP_cultist_civil_war
+  - triggers: hippogriff_news.5
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.5 [triggered by hippogriff_abyss.12]
+--------------------------------------------------------------------------------
+Title: "Civil War In Hippogriffia"
+Description: "[This.GetNewspaperHeader]Concerning news has come out of the island nation of Hippogriffia in Zebrica, as out of nowhere civil war has erupted in the once stable nation. Hippogriffs, calling themselves the "Cultists of the Abyss" have taken up arms against Queen Novo and the rest of the country, who in turn have rallied against the cultists. The aims of the revolutionaries are not yet clear, though their tendencies of violence and conflict remain unnerving to many both in the country and region."
+
+Option A: "What is going on over there?"
+
+Option B: "For the true masters of Hippogriffia!"
+
+Option C: "I hope Novo and Skystar will be okay..."

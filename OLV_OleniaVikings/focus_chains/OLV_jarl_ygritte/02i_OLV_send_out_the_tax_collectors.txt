@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: OLV_send_out_the_tax_collectors
+================================================================================
+Name: "Send Out The Taxdeer"
+Description: "Jarls of the past have once personally handled their rightful dues, but over time the collection of taxes has become muddled and unclear. The Jarl needs to have a proper, unbiased perspective on the matter in order to resolve the issues of collecting funds for the state, which would undoubtedly prove useful in the future."
+
+Prerequisites: OLV_tour_the_land
+Cost: 0 days
+
+Effects:
+  - triggers: austurland.30
+
+--------------------------------------------------------------------------------
+EVENT: austurland.30
+--------------------------------------------------------------------------------
+Title: "The Report"
+Description: "Taxation in Austurland, like most other things, differed from the norm across Griffonia. There are very few direct tax obligations, with most lords collecting income through private contracts with freedeer in exchange for their labor and support during the Althing. In turn, the lords provide a tithe to the Jarl in exchange for her approval of their rule. But taxation is not the only source of income for Austurland.
+
+Should a deer commit a crime against another, that crime is punished with a corresponding fine, the right to collect which is awarded to the victim. The victim may then sell the right to collect this fine to a stronger party if they are unable to collect on the debt. Many warriors make a living collecting on small debts in exchange for fees, but large ones are most often sold to the local lord.
+
+In recent years, a number of nobles had the bright idea to grant their tithe to the Jarl in the form of debts due to be collected. Allowing them to skirt by on direct payment, and it seems like the previous Jarls had all decided to delay collecting these debts. The result of this scheme has caused no small headache for Ygritte, as she now had to send out taxdeer to figure out how and where and to collect on them.
+
+Worse still, many of the debts were of questionable validity, and the commondeer would no doubt react badly to armed warriors coming to collect on debts that might not even be valid in the first place. There were other methods of collection, such as allowing them to pay the debts piecemeal, or even through a blood tax. Alternatively, she could just forgive the debts, but that would necessitate holding the nobles accountable for several years of unpaid tithes, which would no doubt not go over very well."
+
+Option A: "You decide to be merciful and forgive their debts."
+  - add_political_power = -75
+
+Option B: "You decide to send in your warriors to teach them a lesson."
+  - add_political_power = 100
+  - add_stability = -0.05
+
+Option C: "You decide to offer them a blood tax."
+  - add_political_power = -25
+  - add_stability = 0.025
+  - add_war_support = 0.025
+
+Option D: "You decide to shift the numbers a bit and allow them to pay the taxes piecemeal."
+  - add_political_power = 50
+  - add_stability = 0.025

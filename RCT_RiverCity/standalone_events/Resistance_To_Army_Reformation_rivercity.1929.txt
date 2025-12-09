@@ -1,0 +1,33 @@
+================================================================================
+EVENT CHAIN: rivercity.1929
+
+TRIGGERED BY:
+  [DECISION] RCT_deal_with_crash "A More Perfect Union"
+           from: RCT_decisions.txt
+  [DECISION] RCT_integrate_armies "Unite The Armies"
+           from: RCT_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: RCT_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: RCT_decisions.txt
+
+Events in chain: rivercity.1929, rivercity.19291
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1929
+--------------------------------------------------------------------------------
+Title: "Resistance To Army Reformation"
+Description: "Before our glorious union sprawled across the Riverlands, the armed forces of the nations now under our control were vestiges of national pride. The Nimbusian hoplite, the Monks from Pònaidhean and the army of Lake City were an integral part of their countries' cultures, but their time has come. However, it has proven to be a huge undertaking to mould all these martial traditions into our own Union Army. Soldiers and officers from multiple provinces refuse our instructions, training their ancient doctrines or in some cases, refuse to train at all until the central government promises to preserve their military tradition. Do we concede to the soldiers' demand, or do we whip them into shape?"
+
+Option A: "Discipline these deviants."
+  - add_political_power = -35
+  - add_war_support = -0.02
+  - triggers: rivercity.19291
+
+Option B: "Let's give them some time to get used to us."
+  - add_political_power = 50
+  - add_war_support = 0.02
+  - Grants Idea: "Completely Disintegrated Military Structure"
+  - Grants Idea: "Moderately Disintegrated Military Structure"
+  - triggers: rivercity.19291

@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: NMS_the_third_position
+================================================================================
+Name: "Reject The Nightmare"
+Description: "If this bloodshed is our future, then we want no part of it. The bat ponies might be Luna's favoured, but she is not our creator or our ruler, nor are we her thralls to wage battles for. We must take our future into our own hooves, for the good of all ponies in the south-east."
+
+Prerequisites: None (root focus)
+Cost: 1 days
+
+Effects:
+  - set_country_flag = hide_surpress_democratic
+  - set_country_flag = hide_surpress_communism
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = hide_censor_press
+  - triggers: supporters.24
+
+--------------------------------------------------------------------------------
+EVENT: supporters.24
+--------------------------------------------------------------------------------
+Title: "Expect The Unexpected"
+Description: "Stars Whirl didn't know what to expect when she was rousted from her bed at gunpoint by the tribal bat ponies she'd been given as guards. Blinking the sleep out of her eyes as she was led to a nondescript courtyard out in the middle of Baltimare, recently secured from the communists that had taken control of the port city. Others from her rebellion- comrades in arms and political allies- were lined up with her along the brick wall closing off the square. Whirl continued to blink the sleep from her eyes, as she looked around in mute shock, watching the natives guarding her with fear and confusion. Had she not done right by the Thestrals of the South-East? Had she not brought them victory against the Solar Terror, and the hated Communists? Yet it seemed that it would not be so. A pair of bat ponies- one whom seemed to be in charge, the other she belatedly recognized as Light Narrative, discussed things, before the Revolutionary Officer nodded his acceptance of something, and wandered off towards the way they'd been led. Probably back towards the City Hall they were using as their capitol building. The members of Whirl's group were blindfolded, asked if they wished for a cigarette, and left to their fate. With her final thoughts, Whirl pondered to herself; where, exactly, had it all gone so wrong?"
+
+Option A: "Independence is ours."
+  - Grants Idea: "Neighua Resistance"
+    Description: "Despite the severed connections with the Nightmare, some natives still refuse to cooperate with thestrals. The largest tribe is the Neighua, who scorn and fear the bat ponies. Considerable effort will be required to make amends."
+  - triggers: supporters.25
+
+--------------------------------------------------------------------------------
+EVENT: supporters.25 [triggered by supporters.24]
+--------------------------------------------------------------------------------
+Title: "The Treacherous South-East"
+Description: "An unexpected setback occurred in southeastern Equestria. Although the forces marshaled by Stars Whirl have been successful in pacifying the region and beating other insurrectionists, the native jungle thestrals have turned on us and forced the removal of all Lunar forces in the area. Greatly outnumbered and surrounded, they had no choice but to leave.
+
+The Empress is most displeased with this outcome and swears to bring the renegade bat ponies to order. Their time of reckoning will come soon enough, after we deal with more pressing matters. Thestrals are meant to all stand together, not turn on each other! Has the past thousand years of discrimination taught them nothing?"
+
+Option A: "Traitors everywhere!"
+  - add_political_power = -25
+  - set_country_flag = NLR_betrayed_by_NMS

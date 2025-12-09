@@ -1,0 +1,28 @@
+================================================================================
+EVENT CHAIN: NEvillages.17
+
+TRIGGERED BY:
+  [EVENT] NEvillages.17
+
+Events in chain: NEvillages.17, NEvillages.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: NEvillages.17
+--------------------------------------------------------------------------------
+Title: "Army strongly protests modernisation"
+Description: "Our armed forces are very unhappy with the way that we've handled our modernisation program. The changes have made a lot of powerful people uncomfortable, and there is widespread talk of dissent, even mutiny in some corners. Soldiers of both high and low rank speak out against our reforms, and nobody tries to stop them. It seems we may have a mutiny on our hooves if we can't stabilise the situation soon..."
+
+Option A: "Let them groan, the reforms will go ahead."
+  - add_manpower = -5000
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22
+
+Option B: "Order the reforms temporarily frozen."
+  - add_timed_idea
+  - Grants Idea: "Modernisation Halted"
+
+Option C: "Root out those traitors! I don't care what it takes!"
+  - add_manpower = -10000
+  - set_country_flag = modernisation_event_happened
+  - triggers: NEvillages.22

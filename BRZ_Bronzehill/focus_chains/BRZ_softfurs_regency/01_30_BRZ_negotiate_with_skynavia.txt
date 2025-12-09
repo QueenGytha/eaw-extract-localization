@@ -1,0 +1,60 @@
+================================================================================
+FOCUS: BRZ_negotiate_with_skynavia
+================================================================================
+Name: "[BRZ_negotiate_with_skynavia_dyn]"
+Description: "Skynavia is special. Located at the very top of Griffonia, the hold-out of socialist revolutionaries hangs in a precarious balance. But we share many goals, and maybe there is no need to let the army march just yet— or one can certainly hope."
+
+Prerequisites: BRZ_promote_cooperatives AND BRZ_reconcile_the_republican_remnants
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: bronzehill_softfur.10
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.10
+--------------------------------------------------------------------------------
+Title: "An Envoy To Skynavia"
+Description: "New Skynavia, home of the exiles.
+
+Of course, they are republicans, and some might call them radicals. Some might call this whole endeavour at negotiating with them useless or dangerous to our vision. But Rosey Softfur would disagree. A socialist should not stand against another socialist unless it is really needed. More so, the socialist vision of Skynavia is not so far from her own – a grand, democratic, socialist state for all griffons. Why should it matter that we disagree on the head of state?
+
+And also, they cannot ignore the geopolitical realities. The Empire has been reborn like a phoenix, but this time, as a socialist state. We offer to embrace them with open paws, but the alternative is clear. If they decide to die on a hill of ideological stubbornness, we are ready for that too."
+
+Option A: "Send the offer."
+  - triggers: bronzehill_softfur.11
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.11 [triggered by bronzehill_softfur.10]
+--------------------------------------------------------------------------------
+Title: "An Envoy From Griffenheim"
+Description: "We truly live in the most strangest of times. Our founders have fled Griffenheim long ago, driven out by reactionaries and monarchists. We marched north, to the very tip of what is the Griffonian continent, and build ourselves an outpost, in the hopes that better times would come for the socialist dream.
+
+And now, an offer. The Empire has regained much strength, but it also underwent a radical transformation. The new regent, Rosey Softfur, claims to be a socialist, despite her continued support for the monarchy, and she now send us this envoy to ask us if we would peacefully reintegrate into the Empire. Our autonomy would be guaranteed, for now at least, and all she demands, so she states, is our pledge of loyalty to the Emperor.
+
+Truth be told, our strategic situation is questionable at best, and despite its friendly façade the envoy makes plenty clear that the alternative to submission would be war. But we have never backed down from a fight, as the world revolution is our goal. And so the question ultimately is whether we find her vision of socialism acceptable. When we join this Empire, are we furthering or betraying the world revolution?"
+
+Option A: "The Empire has changed. What is a single crown in the light of the worker's liberation?"
+  - triggers: bronzehill_softfur.12
+
+Option B: "Not in a thousand years will we accept this inherently reactionary institution. Begone!"
+  - triggers: bronzehill_softfur.13
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.12 [triggered by bronzehill_softfur.11]
+--------------------------------------------------------------------------------
+Title: "Skynavia Submits"
+Description: "Our envoy returned with good news. After a heated debate, the socialist congress of New Skynavia has accepted our offer. While they still differ with us on questions of theory, so they write, they see us as part of the world revolution, and therefore are willing to stand by our side. Their letter goes on to meander around ideological considerations, and to an attentive reader it is plenty clear that this has been the result of precarious compromises. But be that as it will – while this might not be the endorsement some had hoped for, it still means we have one enemy less to fight, and one more friend made."
+
+Option A: "Workers of the world, unite!"
+  - set_country_flag = BRZ_skynavia_peacefully_submitted
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.13 [triggered by bronzehill_softfur.12]
+--------------------------------------------------------------------------------
+Title: "Skynavia Stands Defiant"
+Description: "Our envoy has returned, but the news they bring are disheartening. The socialists in New Skynavia have refused to work with us. Even more, they had the gull to state that they consider the monarchy – our monarchy – an inherently reactionary institution. As it stands, the unity of the worker's movement will remain a pipe dream, held up in ideological bickering. But in this case, we might have the better argument – if they want to go down fighting, so they will!"
+
+Option A: "Republican stubbornness, as per usual."
+  - create_wargoal

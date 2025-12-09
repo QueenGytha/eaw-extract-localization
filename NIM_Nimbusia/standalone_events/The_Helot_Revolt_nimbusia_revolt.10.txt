@@ -1,0 +1,41 @@
+================================================================================
+EVENT CHAIN: nimbusia_revolt.10
+
+TRIGGERED BY:
+  [DECISION] NIM_slave_crisis "Disgruntled Helots"
+           from: NIM_decisions.txt
+  [DECISION] NIM_slave_crisis_mission "Helot Uprising!"
+           from: NIM_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: NIM_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_revolt.10
+--------------------------------------------------------------------------------
+Title: "The Helot Revolt"
+Description: "Nimbusia is a society shaped by fear, the fear of a helot revolt. The helots greatly outnumber the citizens of Nimbusia, and a revolt would be disastrous for Nimbusia. But there was never a real danger of a revolt, with the Nimbusians making sure to prevent any such thoughts in the Helots. But the recent massive shifts in Nimbusian society have pushed the Helots to the breaking point. 
+
+This all began when the Helots, to the immense surprise of many, declared a strike. It seems that they had managed to organize themselves under the command of a Helot named Dialusides. Demanding immediate recognition of their rights as ponies, and their complete freedom from servitude. When the Nimbusians responded, they did so through the only method they knew, force.
+
+But this was not unexpected, the Nimbusians had always made it clear that they would not hesitate to attack the Helots should they rebel. But when the attacks came, they met stiff resistance. The Helots had been hoarding weapons for years, all in preparation for this one chance at freedom. Multiple groups have managed to organize themselves into military units, and now make their way to the capital. Nimbusia is now in a state of civil war, and the old fears of the Citizens are now given shape."
+
+Option A: "For Nimbusia!"
+  - add_stability = -0.2
+  - add_war_support = -0.3
+  - add_manpower = 20000
+  - add_ideas = NIM_helot_rebellion_nim_idea
+  - start_civil_war
+  - Grants Idea: "Helot Rebellion!"
+    Description: "The traitorous helots have broken away from us, citing our oppression of them as a trigger for all out war. This has sadly deprived us of our essential workforce- we must crush this rebellion if we are to be productive any more."
+
+Option B: "For freedom!"
+  - add_stability = -0.2
+  - add_war_support = -0.3
+  - add_manpower = 20000
+  - add_ideas = NIM_helot_rebellion_nim_idea
+  - start_civil_war
+  - start_civil_war
+  - Grants Idea: "Helot Rebellion!"
+    Description: "The traitorous helots have broken away from us, citing our oppression of them as a trigger for all out war. This has sadly deprived us of our essential workforce- we must crush this rebellion if we are to be productive any more."

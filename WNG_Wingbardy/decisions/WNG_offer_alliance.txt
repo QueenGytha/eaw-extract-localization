@@ -1,0 +1,51 @@
+================================================================================
+DECISION: WNG_offer_alliance
+================================================================================
+Name: "Offer an Alliance to [From.GetName]"
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - wingbardy.120
+  - wingbardy.121
+  - wingbardy.122
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.120
+--------------------------------------------------------------------------------
+Title: "A Wingbardian Alliance Offer"
+Description: "A Wingbardian delegation has arrived at our capital, coming with an invitation for our nation to join their alliance, [From.GetFactionName]. They say that we can only oppose Herzlander aggression together and that alone we are doomed.\n\nWingbardy would indeed be a powerful ally, but we must question if we wish to allow them to expand their influence. Besides, can [From.GetLeader] truly be trusted?"
+
+Option A: "We accept!"
+  - triggers: wingbardy.121
+
+Option B: "We have no interest in such things."
+  - triggers: wingbardy.122
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.121 [triggered by wingbardy.120]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts"
+Description: "After some delay, our diplomatic mission to [From.Capital.GetName] has returned bearing news of success. [From.GetNameDefCap] has accepted our invitation and formally joins [Root.GetFactionName]. Our alliance grows ever stronger!"
+
+Option A: "Excellent."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.122 [triggered by wingbardy.120]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "After a significant delay, our diplomats have returned from [From.Capital.GetName] with empty talons: [From.GetNameDef] is unfortunately not interested in joining [Root.GetFactionName]. Whatever the reason, we must now reconsider our plans for them."
+
+Option A: "Unfortunate."
+

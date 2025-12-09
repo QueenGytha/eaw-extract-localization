@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: WIT_renegotiate_relations
+================================================================================
+Name: "Renegotiate Our Relationships"
+Description: ""Perhaps, I was a bit too hasty with my judgement. Showing my strength was a good idea, but the rest was sloppy. Wittenland does not need to burden itself with protecting the weaklings, but what it does need is a stable trading economy. Shrewd negotiations will convince the other ponies that Wittenland has much to offer, and they're better off making trade deals with us than looking elsewhere.""
+
+Prerequisites: WIT_denounce_river_coalition
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.77
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.77
+--------------------------------------------------------------------------------
+Title: "Wittenland Wishes To Negotiate"
+Description: "A representative of Queen Honoria of Wittenland has contacted us and expressed their interest in renegotiating our relationship, now that Wittenland is no longer part of the River Coalition. They are proposing a mutual treaty of non-aggression as well as several trade agreements which would benefit us both.
+
+While this is an intriguing offer, we need to think if we can really trust Wittenland and if we should have any relations to their government at all."
+
+Option A: "Let us prosper in peace."
+  - triggers: wittenland.78
+
+Option B: "We cannot trust them!"
+  - triggers: wittenland.79
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.78 [triggered by wittenland.77]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Signs New Treaty"
+Description: "One of our dignitaries, who was sent to [From.Capital.GetName], has returned. After a lengthy discussion, she managed to convince [From.GetLeader] to sign a new treaty that would redefine our relationship. It includes a pact of mutual non-aggression as well as several trade agreements. This is the best Honoria could've hoped for, and she has recognized the diplomat's exceptional negotiating skills by promoting her."
+
+Option A: "Excellent!"
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.79 [triggered by wittenland.78]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Negotiate"
+Description: "One of our dignitaries, who was sent to [From.Capital.GetName], has returned. Even after a lengthy discussion, he failed to convince [From.GetLeader] to sign a new treaty that would redefine our relationship. Even our swear to not attack them and our offer of a mutually beneficial trade agreement did not make them change their mind. Honoria is disappointed with the diplomat's lack of ability and has demoted him for incompetence."
+
+Option A: "Unfortunate."
+  - add_political_power = -10

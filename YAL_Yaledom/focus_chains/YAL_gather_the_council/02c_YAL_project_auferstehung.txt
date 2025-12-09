@@ -1,0 +1,114 @@
+================================================================================
+FOCUS: YAL_project_auferstehung
+================================================================================
+Name: "Project Auferstehung"
+Description: "Life, as it is commonly understood, has a definitive end. However, science may yet pierce the veil that separates the living from the dead and retrieve a soul lost to our world. Imagine the implications!"
+
+Prerequisites: YAL_delve_deeper
+Cost: 20 days
+
+Effects:
+  - triggers: yale.27
+
+--------------------------------------------------------------------------------
+EVENT: yale.27
+--------------------------------------------------------------------------------
+Title: "The Ambitions of Auferstehung"
+Description: "Our scientists report that the theories of Auferstehung have been proven in practice. After tapping the electricity from the entire university, performing the necessary enchantments on the body and via an extremely stressful procedure, we have managed to bring a small rodent back to life.
+The animal remains in good health, with full mental capabilities, were it not for the loss of most of its skin in the process, which is nothing some magic can't hide. The possibilities are endless, but the revival of a sapient being will require much more power and would risk damaging the machinery or perhaps even angering the gods.
+But, Gamia's Board of Directors has approved an ambitious project to ensure the most is made from our singular opportunity to achieve Lazarus's dream. They hope to revive the griffon who is considered by some to be the mightiest warrior to have ever lived and by many more as a brutal tyrant, Grover II. The life of the Empire's second greatest leader ended tragically at the hooves of the riverponies. While the burial place of his more legendary father, Grover I, is unknown, his remains are interned in a tomb in Griffonstone.
+If we were able to retrieve them, they could hypothetically be brought back to Yale, and it is possible, that they could be reanimated, allowing us access to one of the greatest military minds in Griffonia's history."
+
+Option A: "Locate these bones, they will be the ultimate test of our project."
+  - triggers: yale.28
+
+--------------------------------------------------------------------------------
+EVENT: yale.28 [triggered by yale.27]
+--------------------------------------------------------------------------------
+Title: "The Remains of Grover II"
+Description: "The tomb to the Griffonian Empire's second greatest leader is located in Griffonstone, and its size and grandeur is only rivaled by the mausoleum of his father, Grover I. However, the tomb is in a pitiful state of disrepair, having been neglected for decades. Like the Empire, it is but a shadow of its former self.
+In the dead of night, our team of researchers broke into the tomb and extracted the remains of Grover II. While evading capture at the claws of Griffonstone authorities, they managed to return the bones to Gamia, where they have now become the focus of Project Auferstehung."
+
+Option A: "May Grover finally return to the Empire."
+  - triggers: yale.30
+
+--------------------------------------------------------------------------------
+EVENT: yale.30 [triggered by yale.28]
+--------------------------------------------------------------------------------
+Title: "Return of the Emperor"
+Description: "Ancient bones are placed upon a metal slab, hovering over a noxious syrup of chemicals and magical compounds. All around it, scientists, engineers, and enchanters rush, checking instruments and calculations before rechecking them. After all, this experiment demands perfection. One little flaw, one missing calculation, one wrong glyph, any of these could forever destroy the bones of Grover II.
+When the project's head is satisfied that all necessary precautions have been met, he gestures with a talon. At once, every griffon takes up position. A grad student pulls the fateful lever and the metal slab begins to lower into the stew.
+Soon the bones are submerged. A moment passes, then electricity is applied and other chemicals are injected. Outside, the lights of all of Gamia flicker off as the Yalish power supply is taxed to its limits.
+The demand for energy mounts, and soon the lights begin to flicker. A young engineer screams as the glass of a nearby dial shatters, showering them in debris. A minor wound in the name of progress.
+"Just a little longer," the project head mutters.
+This was the culmination of centuries of slow progress, it must succeed.
+Finally, the electricity the dials show the satisfactory amount of energy and the flow of electricity ceases. Then, the slab is slowly raised.
+Dozens of eyes widen and somegriffon gasps at the sight before him. Knees hit the floor as everygriffon in the room bows before who they have awakened. A figure who was previously only known from paintings and legends. An unmatched general and feared ruler. Before them is-"
+
+Option A: "Grover II."
+  - add_political_power = 100
+  - set_country_flag = YAL_Grover_Lord_of_Yale
+  - set_country_flag = herzland_diplomacy_blocked
+  - set_country_flag = YAL_grover_resurrected
+  - clr_country_flag = have_regular_puppets
+  - triggers: nimbusia.66
+  - triggers: yale.52
+  - triggers: yale.56
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.66 [triggered by yale.30]
+--------------------------------------------------------------------------------
+Title: "Return Of Grover II"
+Description: "Foul griffon magic and unholy machinations have brought back Nimbusia's greatest foe. The one who so mercilessly crusaded against the Riverponies, Grover II. The ancient Emperor subjugated even more of Griffonia under his claw, and even launched a campaign to annex the Riverlands. He was only stopped by our valiant ancestors after the brute was killed in battle himself. It appears that the panicked scholars of Yale abused their knowledge of Griffon magic to resurrect the tyrant from the dead. Whatever Gods guarded their afterlife must have been sleeping on the job if they let slip their most evil prisoner. It remains to be seen whether griffonkind is obscene enough to allow a corpse to straddle their throne, but should Grover II prevail in his homeland he will certainly again try to subjugate the Riverponies.
+
+The return of the tyrant became known to our country from a friendly pony merchant warning of the threats and tirades the Emperor allegedly made to Nimbusia. In a letter to [Root.GetLeader], she remarked: "If his armies cross into your lands he will destroy your cities, raze your farms and wipe your civilization from Griffonia's collective memory." [Root.GetLeader] did not waste much ink in response, replying:"
+
+Option A: "Aika."
+  - add_war_support = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: yale.52 [triggered by nimbusia.66]
+--------------------------------------------------------------------------------
+Title: "[YAL.GetSecessionReason]"
+Description (variant 1): "Something impossible has happened in the Yale Rectorate, if the Yalish are to be believed. Scientists of Gamia's university have allegedly resurrected Grover II, the most dreaded emperor of the Grover dynasty. A strange combination of technology and magic has supposedly animated the old Kaiser. It shows the desperation of the Yalish government to find something to unite them, and it shows the gullibility of the populace that they buy it. Either way, this Grover is marshalling his forces to take what he beliefs is his by birth right.
+Griffenheim. "
+Description (variant 2): "A strange figure has been gaining popularity in Yale at an astonishing rate. Known only as the Herald of Boreas, this griffon claims to be in communion with Boreas himself. It seems that, supported by the universities of Gamia and Bruma, and by the desperation of the Yalish people to latch on to any sort of meaning, this Herald has managed to take control of the country. Naturally, the Triarchy has condemned the Herald and his followers as heretics, but it seems that that has not stopped the growth of his movement so far.
+We must stop him before the Temple shakes to its core."
+Description (variant 3): "Angry commoners have overthrown the Yalish government in a revolution. We'd decry these peasants as bloody anarchists, but it seems that this is what they style themselves as. The bandits have fought the government all the way to Yale, causing a great loss in life and property. The commoners have broken their oaths towards the Empire and have declared the start of some sort of global revolution."
+
+Option A: "He can't be back, can he?"
+
+Option B: "Outrageous blasphemy!"
+
+Option C: "We will restore order soon."
+
+--------------------------------------------------------------------------------
+EVENT: yale.56 [triggered by yale.52]
+--------------------------------------------------------------------------------
+Title: "The Return of the Emperor?"
+Description: "A peculiar letter has arrived today from a diamond dog student studying at Yale university speaking of strange occurrences across the nation. If the message is to be believed, it seems the savior of our entire race, the great Emperor Grover II has somehow returned to life and intends to liberate his heir from the clatches of those he calls corrupt. This griffon is the reason we have our home in Bronzehill as he accepted those who had to flee from slavery with open arms and granted us this fief. We are clearly indebted to him and must at once return to serve again!
+But many among us question how this has occurred? There is a rumor that this is not truly the great emperor but instead a fraud who trembles on this great griffon's legacy. Who are we to believe?"
+
+Option A: "Long live our savior! Long live the Emperor!"
+  - triggers: yale.561
+
+Option B: "This griff is a fraud!"
+
+--------------------------------------------------------------------------------
+EVENT: yale.561 [triggered by yale.56]
+--------------------------------------------------------------------------------
+Title: "Bronzehill Submits to Us!"
+Description: "Flurries of letters have arrived in the capital today from hordes and hordes of loyal diamond dogs who wish for the great Emperor to return the nation to glory. They seem to be repaying the gift that Grover II had granted them under his reign and want to serve him once again in majesty. We have no real reason to refuse, but the Emperor is a spitefull griff, and he may be upset by the dog's lack of action during the regency crisis."
+
+Option A: "Welcome home, my friends."
+
+Option B: "We do not need them anymore."
+  - triggers: yale.562
+
+--------------------------------------------------------------------------------
+EVENT: yale.562 [triggered by yale.561]
+--------------------------------------------------------------------------------
+Title: "Grover II Rejects Us!"
+Description: "Travesty! The greatest travesty has befallen us, my brothers and sisters! The great Emperor Grover II has seen fit to reject our services to him for our failures to project his lineage over time! This is the greatest shame ever to befall our nation, and the sheer sadness we feel outweighs anything thought ever possible! Bronzehill may never be happy again..."
+
+Option A: "Whimper..."

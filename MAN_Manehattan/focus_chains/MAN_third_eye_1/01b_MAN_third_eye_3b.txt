@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: MAN_third_eye_3b
+================================================================================
+Name: "The Secret Societies"
+Description: "Secret societies in Manehattan have been present long before the fall of Equestria. The Ost-Kommando has launched an intel operation to identify and profile these organisations, but we already know that as it stands, they are no friends of either the Changeling regime or the old order. The question at hoof is the following: should we seek to crush them, or bring them to our side?"
+
+Prerequisites: MAN_third_eye_1
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.75
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.75
+--------------------------------------------------------------------------------
+Title: "Intelligence Report on the Secret Societies of Manehattan"
+Description: "CLASSIFIED REPORT TO PROTECTRESS LILAC
+While acquiring the requested information has been an extremely difficult task due to the secretive nature of the organizations in question, the operation has been a success, and the information about the most notable and prominent secret societies operating within the [MAN.GetName] has been compiled in the dossier accompanying this message.
+However, if a short summary is required, it will be presented here. The most notable groups present within the territories under our control are as follows: the "Order of Discordant Chaos", the "Sol Invictas Cult" and "Disciples of Nightmare Moon". Though working towards radically different ends, the means employed by these groups are similar, as all of them desire the triumph of their ideology and/or faith over Equestria. Of course, they posses many differences: the Cult and the Disciples both desire a strong and united Equestria, however, the main difference is in the leanings of faith as, as seen in the names, they worship divinities of sun and moon respectively. Another difference is that among the nightmare cultists there is a great number of rural bats, which does give them an advantage in the countryside. However, this means that if their Chapterhouses in the cities are lost, the group would be left without a leadership. The Cult is an inverse, with a great amount of their members being unicorn urbanites. The order is the strangest of these groups as while we have discovered their Chapterhouses, how influential they are in the society and even their military capabilities in potential engagements, their ideological beliefs and goals are still somewhat of a mystery.
+While of course, with the data known to us, it seems that if we crack down on these groups with force, they would not be a threat or dangerous in any way, they also seem to be far more pragmatic and mentally able than most of would be anti-state movements. Thus, while potentially we can easily snuff them out, maybe trying to negotiate with these secret societies would be a better and more beneficial solution."
+
+Option A: "We should at least attempt a cooperative approach."
+  - add_political_power = -50
+  - triggers: MAN_ELF.76
+
+Option B: "There can be no subversions of our rule over Manehattan!"
+  - triggers: MAN_ELF.77
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.76 [triggered by MAN_ELF.75]
+--------------------------------------------------------------------------------
+Title: "A Small Horse That Casts a Big Shadow"
+Description: "For all the rumours doing the rounds of Manehattanite society, and even within the ranks of the Ost-Kommando, the secret societies - at least those whom Lilac had met - weren't all that impressive. She was forced to meet these "headmasters" in an old abandoned warehouse in one of the poorest and borderline abandoned parts of Manehattan itself. Even the somewhat luxurious or exotic clothing the leaders of these secret societies wore weren't something that impressive by itself, and it didn't help that most of these stallions and mares were rather elderly and seemingly lacking in spirit and devotion. But that was to be expected, considering they accepted the idea of negotiations for an alliance, something a true idealist or fanatic would never do.
+The following conversation didn't help as these great leaders and manipulators who have been, allegedly, conspiring behind the scenes to create their own "New World Order", very quickly yielded when confronted with the fact that Lilac and the Ost-Kommando were fully aware of their capabilities, hideouts and spheres of influence, and could snuff them out in an instant. Confronted with their own insignificance, the deal that Lilac proposed was quickly agreed upon, and the Lady Protectress was soon initiated as a honourary member of these secret societies."
+
+Option A: "And so the players become the pawns"
+  - add_political_power = 50
+  - add_ideas = MAN_secret_societies_tolerated
+  - Grants Idea: "Collaborationist Manehattanite Secret Societies"
+    Description: "Manehattan's secret societies maintain useful networks of informants and spies. Although the power of such secret societies have been on the decline since the new millennium, they are still useful to keeping the peace within the [MAN.GetName]."
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.77 [triggered by MAN_ELF.76]
+--------------------------------------------------------------------------------
+Title: "Thousands Arrested in Anti-Crime Crackdown"
+Description: "[This.GetNewspaperHeader]In a scene replayed all over Manehattan today, officers from the Constabulary alongside personnel from the Changeling garrison arrested the Supreme Council of the city's Lunarist Chapterhouse on suspicions of criminal and seditionist activity. Elsewhere, other clandestine sectlets such as the "Order of Discordant Chaos" and the "Sol Invictas Cult", received similar attention from the authorities. Today's mass arrests, with over three thousand ponies incarcerated, are part of the Changeling Administration's efforts to root out "undesirable" and "subversive" elements, which have been intensified with the formation of the Bilateral Commission, alongside the Lady Protectress' recent initiatives to achieve a higher degree of autonomy for Manehattan. When asked for comment, Lilac said that she was only doing her duty to "keep my little ponies safe"."
+
+Option A: "My little ponies, huh."
+  - add_political_power = 50
+  - add_stability = 0.025
+  - add_manpower = -3000

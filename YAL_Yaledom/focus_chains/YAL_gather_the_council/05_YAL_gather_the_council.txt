@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: YAL_gather_the_council
+================================================================================
+Name: "Gather the Council"
+Description: "With the events in Griffenheim unravelling fast, Yale can no longer sit idle. Decisive action has to be taken, but the universities disagree on which course of action to take. Rector Magnificus Mikusian will convene the council to force a decision on the future of the Rectorate."
+
+Prerequisites: None (root focus)
+Cost: 2 days
+
+Effects:
+  - add_political_power = 120
+  - triggers: yale.51
+
+--------------------------------------------------------------------------------
+EVENT: yale.51
+--------------------------------------------------------------------------------
+Title: "Mikusian's Deliberation"
+Description: "Yet again the Council of Rectors has met in Yale to discuss the growing internal and external problems. Popular dissent has become an ever more pressing issue, as the old societal attachment to the Empire faded away with the current academic government offering little in the way of legitimacy to Yale. Rector Magnificus Mikusian was not a social scientist, nor was he a terribly cunning politician, but he did have a talent for logical arguments and problem solving. He saw three valid approaches.
+Firstly, funds could be made available to support Gamia and Bruma, two universities which had traditionally received a lot of Triarchy funding from Romau and still held strong ties to the clergy. Perhaps their religious connections could appeal to the general populace, but this could come at the price of scientific integrity. Legitimacy through divine sanction. Secondly, he could try and broadly maintain the academic course of Yale, but free more funds for projects that would increase the quality of life in Yale. Legitimacy through results. Thirdly, and perhaps most radically, he could give discretionary funds to the university of Cyrusval. Socialism had recently won over many states and according to the academics of this university, many more states would follow soon. Perhaps by empowering this university, they could reach a compromise position to help the proletariat while avoiding violence. Legitimacy through popular will.
+Ringing a little bell to call attention to himself, Mikusian spoke up to announce his decision:"
+
+Option A: "Gamia and Bruma must take the lead."
+  - add_political_power = 50
+  - set_country_flag = YAL_fascist_universities
+
+Option B: "We shall stay the course."
+  - set_country_flag = YAL_central_unis
+
+Option C: "Cyrusval will calm the masses."
+  - add_political_power = 50
+  - set_country_flag = YAL_cyrusval

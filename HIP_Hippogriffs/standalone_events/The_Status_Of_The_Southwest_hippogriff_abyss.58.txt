@@ -1,0 +1,99 @@
+================================================================================
+EVENT CHAIN: hippogriff_abyss.58
+
+TRIGGERED BY:
+  [DECISION] HIP_SIR_changeling_negotiations "Changeling Negotiations"
+           from: HIP_decisions.txt
+  [DECISION] HIP_SIR_the_status_of_the_southwest "The Status of the Southwest"
+           from: HIP_decisions.txt
+
+Events in chain: hippogriff_abyss.58, hippogriff_abyss.59, hippogriff_abyss.64, hippogriff_abyss.65, changelings_paxchrysalia.1000
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.58
+--------------------------------------------------------------------------------
+Title: "The Status Of The Southwest"
+Description: "Equestrian Region: Southwest
+
+Primary Cities: Las Pegasus, Rockville
+
+Secondary Cities: Hoofington, Dodge City, Hoof City, Trotgaron
+
+Strategic Importance: Large oil deposits currently both being extracted and still undeveloped within the region. Also contains the major port in the Pegasi Gulf and the west coast of former Equestria.
+
+Notes: The Southwest region is valuable for exactly one reason, and that is the oil it contains within the desert. The city of Las Pegasus is also a notable bonus, as one of the few major ports of Equus. The Changelings are eager to gain both to fuel their transport of material to garrison forces and their war machine as a whole. They will not give up such a prize easily, though the proximity to our secured Southeast region does prove a point of contention. Shrewd diplomacy may still win us the day if we have a definitive advantage in the region.
+
+Addendum: The Southeast is an individual and independent piece from the rest of Equestria in negotiations, and thus can be ignored if necessary to focus efforts on more critical regions in the east and north."
+
+Option A: "It's already ours, let's just make it official."
+  - set_country_flag = HIP_SIR_siren_southwest
+  - set_country_flag = HIP_SIR_southwest_negotiated
+
+Option B: "We might have to do a little convincing here..."
+  - triggers: hippogriff_abyss.59
+
+Option C: "Just let the Changelings have it."
+  - set_country_flag = HIP_SIR_changeling_southwest
+  - set_country_flag = HIP_SIR_southwest_negotiated
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.59 [triggered by hippogriff_abyss.58]
+--------------------------------------------------------------------------------
+Title: "Siren Demands: The Southwest"
+Description: "One of the more important regions of interest in Equestria was the Southwest, for a multitude of reasons. It has large deposits of oil, which will be necessary to feed our war machine for the foreseeable future. It contains the port of Las Pegasus, which is critical for supplying our forces across all of further Equestria. And finally, its geographical location is important in securing our flank in all the rest of western Equestria. This is why, to our annoyance, our so-called partners are making demands for the region.
+
+Saying no is a simple option. We get to keep our current valuable holdings. But should we already not have much of a grasp on it, it may be... prudent to give it up to them, at least at the moment. A distinct advantage here is that letting them take it here will not let them press any further, for northwest Equestria is already guaranteed to be ours with no negotiation.
+
+Still, that oil is quite the prize to behold..."
+
+Option A: "These demands are agreeable... for now."
+  - set_country_flag = HIP_CHN_gave_up_southwest
+  - set_country_flag = HIP_SIR_siren_southwest
+  - set_country_flag = HIP_SIR_southwest_negotiated
+  - triggers: hippogriff_abyss.64
+
+Option B: "We will not be taken advantage of by some upstarts!"
+  - triggers: hippogriff_abyss.65
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.64 [triggered by hippogriff_abyss.59]
+--------------------------------------------------------------------------------
+Title: "Demands Successful"
+Description: "Fortunately for both us and them, the changelings have wisely chosen to accede to our demands and have handed over the region of Equestria to us. Our hold over it has been completely secured, and we can trust to remain in possession of it for the future. However, this will also likely make the changelings far less compliant in any future demands made against them, so we should remain careful not to overstep our bounds should we wish to remain on friendly terms with them."
+
+Option A: "Good for us."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss.65 [triggered by hippogriff_abyss.59]
+--------------------------------------------------------------------------------
+Title: "Demands Rejected"
+Description: "Unfortunately for both of us, the changelings have refused our demand for one of the regions of Equestria. Furthermore, they have ceased all negotiations with us, and are refusing to participate in any further discussion of the partition of Equestria. It appears that we have overstepped our bounds, and that we will be getting no more from our agreements with them. While this matters little in the grand scheme of things, it is also unfortunate that our opportunities to gain from any further cooperation with them have ended."
+
+Option A: "At least we got what we could."
+  - set_country_flag = HIP_SIR_negotiations_finished
+  - set_country_flag = HIP_CHN_negotiations_ended
+  - clr_country_flag = HIP_SIR_equestria_partition_start
+  - triggers: changelings_paxchrysalia.1000
+
+--------------------------------------------------------------------------------
+EVENT: changelings_paxchrysalia.1000 [triggered by changelings_paxchrysalia.1000]
+--------------------------------------------------------------------------------
+Title: "The End of the Great War"
+Description: "It is finally over.\n\nAfter countless months of bloody struggle, Equestria has finally succumbed to our victorious armies. On every battlefield in every theatre, the pony armies have been routed, crushed, and scattered to the winds. The enemy's organized resistance has been put to an end, and its leaders - those who haven't fled into exile, at least - have formally surrendered in Canterlot. The Great War is over.\n\nBut while the changelings back home pour into the streets in celebration from Vraks to Vesalipolis, those 'lings tasked with garrisoning our new gains are far from jovial. For while Equestria's armed forces lie in ruin, the fighting spirit of the ponies now under changeling rule will be much harder to pacify. As former soldiers melt back into their hometowns with fresh scars and painful memories of the bitter fighting on the front, the civilian population is beginning to mobilize in a way it hadn't during the war. There is much work to be done if we want to guarantee our hold over Equestria will stand the test of time.\n\nQueen Chrysalis has proclaimed this new era the "Pax Chrysalia", but those words are as hollow as the bells that toll our victory.\n\nConquering Equestria was the easy part. Holding on to it will be a much harder task."
+
+Option A: "The "Pax Chrysalia" is anything but."
+  - add_ideas = CHN_equestria_chaos3
+  - set_country_flag = CHN_pax_chrysalia_begun
+  - Grants Idea: "Anti-Changeling Insurgency: §RUtter Chaos§!"
+    Description: "\nForce of valour and arms may have crushed the pony armies, but that hasn't convinced the civilian population to stand down and cease their resistance. Only a delusional changeling would have anticipated a complacent conquered nation, yet the current situation is becoming untenable in long run. Not a day passes without reports of disappeared soldiers, sabotaged railroads or civil disobedience. The changeling administration has an immense effort ahead of them, which may prove costlier than the Great War itself."

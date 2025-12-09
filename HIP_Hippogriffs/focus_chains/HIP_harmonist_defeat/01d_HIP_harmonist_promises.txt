@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: HIP_harmonist_promises
+================================================================================
+Name: "Skystar's Six Promises"
+Description: "Princess Skystar has proposed a set of six promises, each representing a point of action with the aim of restoring trust between us and our subjects, as well as between hippogriffs and seaponies."
+
+Prerequisites: HIP_stay_harmonist
+Cost: 4 days
+
+Effects:
+  - remove_ideas = HIP_royal_legion_of_aris_idea
+  - add_timed_idea
+  - Grants Idea: "The Six Promises"
+    Description: "The Queen has announced a program downscaling the military, providing aid to those affected by the North Zebrican War, and restoring friendship between hippogriffs and seaponies. This campaign is summarized in the Six Promises made by her daughter Princess Skystar to the citizens of Hippogriffia."
+  - triggers: hippogriff.121
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.121
+--------------------------------------------------------------------------------
+Title: "The Six Promises"
+Description: "On behalf of her mother, Princess Skystar has unveiled a set of six initiatives the government promises to fulfill. They each target a source of discontent in [HIP.GetAdjective] society and aim to heal the wounds opened by our recent defeat. Specifically, the Princess is proposing:
+
+1. A reduction in conscription terms, a decrease in draft lottery draws, and increased draft exemptions.
+2. An aid package for veterans, giving them access to subsidized healthcare, low interest loans, and tuition-free higher education.
+3. Compensation for those whose property was lost or destroyed and increased reconstruction aid.
+4. Increased popular input on and oversight of [Root.GetNameDef]'s foreign policy.
+5. The creation of a government commission to promote peace and friendship between hippogriffs and seaponies.
+6. The creation of a Department of Refugee Relief and Resettlement.
+
+The Princess preempted criticisms that the promises are too expensive and will decrease our military's combat readiness, arguing that the resulting economic growth will pay for the measures and that the Army should transition into a smaller but more professional force. Despite these assurances, many are still skeptical. Some think the promises are currently beyond our government's means, while others believe they are insufficient to bridge the divides in our country. However, Skystar is adamant that these promises represent the best chance we have to keep [Root.GetNameDef] safe and united."
+
+Option A: "Ambitious promises, can we deliver?"
+  - add_ideas = extensive_conscription

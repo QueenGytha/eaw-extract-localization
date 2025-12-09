@@ -1,0 +1,52 @@
+================================================================================
+EVENT CHAIN: hellquill.43
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: HLQ_decisions.txt
+  [DECISION] HLQ_call_the_empire_for_aid "Call the Empire for Aid"
+           from: HLQ_decisions.txt
+  [DECISION] FROM FROM
+           from: HLQ_decisions.txt
+
+Events in chain: hellquill.43, griffonian.1, hellquill.44, hellquill.45
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.43
+--------------------------------------------------------------------------------
+Title: "A Plea From [From.GetNameDef]"
+Description: "An envoy has arrived in great haste today at the Imperial Palace, begging [Root.GetLeader] for help. After we've got the griffon to calm down and explain his issue, he has revealed that the [From.GetName] is under grave threat, and require immediate assistance lest the Empire's eastern borders become threatened. While we regard the eastern lands as our rightful territory, we might not be able to properly cover the front, given the current situation in the rest of Griffonia. How do we respond to the envoy?"
+
+Option A: "Give them aid, but demand vassalage!"
+  - triggers: griffonian.1
+  - triggers: hellquill.44
+
+Option B: "We cannot offer them help in these difficult times."
+  - triggers: hellquill.45
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.44 [triggered by hellquill.43]
+--------------------------------------------------------------------------------
+Title: "The Empire Accepts Our Plea"
+Description: "The Empire has decided to bring us aid in our darkest hour. While we will have to recognise their sovereignty over us, it is preferable to total destruction."
+
+Option A: "Better to live on our knees than die standing!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hellquill.45 [triggered by hellquill.43]
+--------------------------------------------------------------------------------
+Title: "The Empire Rejects Our Plea"
+Description: "Unfortunately, the Empire has declined to bring us aid in our darkest hour. The envoy brought the bad news while barely suppressing his tears. We are left on our own against the invader..."
+
+Option A: "Boreas, preserve us..."

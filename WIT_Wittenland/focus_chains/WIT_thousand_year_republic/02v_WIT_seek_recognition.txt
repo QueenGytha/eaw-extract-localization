@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: WIT_seek_recognition
+================================================================================
+Name: "Seek Recognition"
+Description: "Now that our young republic has been stabilized, it is time we send ambassadors to other countries in the River Coalition, asking them to recognize our republican government as the legitimate one. Foreign support would dampen the spirits of the monarchists and increase citizenry's confidence in us."
+
+Prerequisites: WIT_fate_of_nobles AND WIT_fate_of_loyalists
+Cost: 4 days
+
+Effects:
+  - triggers: wittenland.123
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.123
+--------------------------------------------------------------------------------
+Title: "The Republic Of Wittenland Asks For Recognition"
+Description: "An ambassador from Wittenburgh has arrived, representing the new republican government that recently seized power in Wittenland. They are now requesting us to officially recognize them as the legitimate rulers of the country.
+
+Doing so would improve our diplomatic relations and strengthen their government, but the legality of their rise to power can be disputed. Some degree of support for the now-dismantled monarchy still exists in the country. Should we recognize the Republic as the rightful governing body of Wittenland?"
+
+Option A: "We recognize the Republic."
+  - triggers: wittenland.124
+
+Option B: "We will not recognize that band of rabble."
+  - triggers: wittenland.125
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.124 [triggered by wittenland.123]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Recognizes Us"
+Description: "Our ambassador has returned from [From.Capital.GetName], carrying a signed diplomatic document where the [From.GetAdjective] government recognizes us as the rightful leaders of Wittenland, no longer supporting the legitimacy of the monarchists. This should greatly improve our relations and pave the way for further cooperation."
+
+Option A: "Thank you!"
+  - add_political_power = 50
+  - add_stability = 0.01
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.125 [triggered by wittenland.124]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Recognize Us"
+Description: "The ambassador we sent to [From.GetName] has arrived back home, but empty-hooved. The [From.GetAdjective] government refused to recognize us as legitimate and will continue to maintain diplomatic relations with monarchists in our country. By siding with the enemies of the republic, we should no longer consider them our friends."
+
+Option A: "A shame."
+  - add_political_power = -25
+  - add_stability = -0.01

@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: strike_GRF
+================================================================================
+Name: "Griffon Colony Intervention"
+Description: "The Griffon Colony is without its imperial overlord to protect them. They're ripe for the picking!"
+
+Prerequisites: take_down_STL
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: stalliongrad.76
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.76
+--------------------------------------------------------------------------------
+Title: "Strike Griffons!"
+Description: "General Secretary Sinister address the Party in the Supreme Soviet today. The backwards capitalist Griffon Colony is going through a terrible crisis. He says that we should help the proletariat of the colony free themselves from the oppressors. This expansionist rhetoric was not well met in the Soviet, however the last word the Secretary's."
+
+Option A: "Send a peaceful offer."
+  - triggers: griffons.11
+
+Option B: "Forwards."
+  - create_wargoal
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffons.11 [triggered by stalliongrad.76]
+--------------------------------------------------------------------------------
+Title: "Stalliongradian Pressure"
+Description: "Stalliongrad is trying to puppet you!"
+
+Option A: "Why not?"
+  - triggers: stalliongrad.78
+
+Option B: "Sod off!"
+  - triggers: stalliongrad.77
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.78 [triggered by griffons.11]
+--------------------------------------------------------------------------------
+Title: "Griffons respond"
+Description: "The Griffon Colony bends and is ready to accept our demands. The current government will flee the country back to eastern homeland. We are free to manage the colony as we please."
+
+Option A: "Puppet the Griffons."
+  - annex_country
+
+Option B: "Annex the Griffons."
+  - annex_country
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.77 [triggered by stalliongrad.78]
+--------------------------------------------------------------------------------
+Title: "Griffon Colony Refused our Offer"
+Description: "The workers should be liberated. This means war!"
+
+Option A: "Attack."
+  - create_wargoal

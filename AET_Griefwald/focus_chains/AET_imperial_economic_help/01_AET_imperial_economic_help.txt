@@ -1,0 +1,30 @@
+================================================================================
+FOCUS: AET_imperial_economic_help
+================================================================================
+Name: "Request Imperial Economic Aid"
+Description: "Although the Greifwaldian economy has improved thanks to our Imperial friends, there is still a lot of room for improvement. The Empire may be willing to provide significant economic relief to us if we increase our diplomatic efforts and pledge to support the Empire in the future."
+
+Prerequisites: AET_imperial_industry
+Cost: 8 days
+
+Effects:
+  - triggers: greifwald.9
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.9
+--------------------------------------------------------------------------------
+Title: "Imperial Economic Relief"
+Description: "Our close economic ties with the Empire have lead to our economy slowly recovering. However many Greifwaldians believe that this cooperation with the Empire might impeach upon their independence."
+
+Option A: "As long as the money is good..."
+  - triggers: greifwald.9
+  - triggers: greifwald.10
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.10 [triggered by greifwald.9]
+--------------------------------------------------------------------------------
+Title: "The Economy Reborn"
+Description: "After much effort on the part of the entire Greifwaldian nation and our Imperial compatriots, poverty within our realm has become a thing of the past, and the future looks bright!"
+
+Option A: "Finally."
+  - add_political_power = 50

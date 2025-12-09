@@ -1,0 +1,57 @@
+================================================================================
+DECISION: FLO_buy_gold
+================================================================================
+Name: "Buy Gold"
+Description: "Countries at war often gain gold from looting and desire liquid cash so they can buy weapons and strategic resources. We can take advantage of this and potentially gain £coin_text §Y1 million§! flowins."
+
+Cost: 25 political power
+
+Triggered Events:
+  - flowena.26
+  - flowena.27
+  - flowena.28
+
+--------------------------------------------------------------------------------
+EVENT: flowena.26
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Offers To Buy Gold"
+Description: "A messenger from [From.GetNameDef] managed to get to [Root.Capital.GetName] tonight while avoiding the active warzone. He delivered us a secret offer from the wealthy banking families of his home city. They would buy gold from our treasury, no matter how we acquired it, and pay in liquid cash which we could then invest in our war economy. It is an interesting offer which we should consider accepting."
+
+Option A: "We do need cash for the war effort."
+  - add_political_power = -50
+  - set_country_flag = FLO_gold_sold
+  - add_timed_idea
+  - Grants Idea: "Sold Gold To Flowenan Bankers"
+    Description: "We have sold a large amount of looted gold to Flowena in exchange for liquid cash which we can now invest into our war economy."
+  - triggers: flowena.27
+
+Option B: "Keep your greedy claws away from our gold!"
+  - triggers: flowena.28
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.27 [triggered by flowena.26]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Sell Gold"
+Description: "Our messenger returned from [From.Capital.GetName], bringing us good news. [From.GetNameDefCap] accepted our offer and wishes to sell a substantial amount of gold. Some of it has, of course, been gained via looting during their war but gold is gold. Once we receive it and pay them, we can store some of it in our vaults and sell the rest to distant countries for a profit."
+
+Option A: "Sweet, sweet gold..."
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: flowena.28 [triggered by flowena.26]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Sell Gold"
+Description: "Our messenger returned from [From.Capital.GetName] with unfortunate news. [From.GetNameDefCap] has refused our most generous offer and showed no interest in selling their gold."
+
+Option A: "Curses!"
+

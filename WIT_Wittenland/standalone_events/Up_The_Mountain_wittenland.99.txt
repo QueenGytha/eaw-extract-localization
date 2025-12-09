@@ -1,0 +1,48 @@
+================================================================================
+EVENT CHAIN: wittenland.99
+
+TRIGGERED BY:
+  [DECISION] WIT_insurgency_cat "The Insurgency"
+           from: WIT_decisions.txt
+  [DECISION] WIT_crush_southern_insurgents "Crush The Southern Rebels"
+           from: WIT_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: WIT_decisions.txt
+
+Events in chain: wittenland.99, wittenland.102
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.99
+--------------------------------------------------------------------------------
+Title: "Up The Mountain"
+Description: "After their defeat at Hoofcester, the remaining rebels in the south abandoned Papaglia and pulled back to the mountains in the west. They quickly endeavoured to turn the region into a death trap, with Wintershorn being turned into a true stronghold. The insurgents knew their chances of victory were slim, but were determined to take down as many royalists as they could with them.
+
+Marigold gathered her forces to pacify the south-west. She knew that a direct attack on the region would be suicide, as the rough terrain provided a clear advantage to the rebels who could harry and ambush them at will. So instead, she decided not to attack at all. She ordered her troops to set up defences around the region, boxing the rebels in their mountains. Any transport of supplies into the region was forbidden. Marigold knew well that the region had little food to provide, so the rebels couldn't hold out forever. As long as they were contained, they would not be a threat to the Kingdom.
+
+After several days, the rebels realized what was happening. They were blockaded, and so now they were the ones who had to go on the offensive if they wished to accomplish anything. Plans were changed and rebel units reorganized. They would concentrate their forces into a single breakthrough attempt. It was desperate, but they had no other option.
+
+When the attack came, Marigold and her soldiers were ready. The rebels were equipped for guerrilla warfare, not direct combat, and lacked the firepower to weaken their defences. Once the initial assault had been broken, Marigold's units went on a counter-attack and took hundreds of prisoners. She then used these as a bargaining chip, threatening to execute them if the remaining rebels did not capitulate. The insurgents reluctantly agreed to their demands and capitulated. The south was back in King Wulfric's control."
+
+Option A: "Excellent work."
+  - add_stability = 0.025
+  - add_manpower = -2500
+  - set_country_flag = WIT_insurgency_south_over
+  - triggers: wittenland.102
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.102 [triggered by wittenland.99]
+--------------------------------------------------------------------------------
+Title: "The Insurgency Is Crushed"
+Description: "Monarchist forces have successfully defeated the rebels of the United Republican Front who rose up in various regions. Thousands upon thousands of merchants, peasants and soldiers have been taken prisoner, among them some of the leaders of the revolt. Most shockingly, Sigeweard Spellshield had betrayed his king and country, and would now face justice along with his comrades. It remained unclear if the suspected leader of the resistance, Voliare Gingerbeard, was among the prisoners.\n\nThose ponies who were the likely candidates to be Voliare were gathered before the Royal Palace, to face the King himself. A crowd of loyalists had gathered there to mock the prisoners, with some of them throwing rotten vegetables at them. Without the Excubitors, it is likely the crowd would've beaten the prisoners to death, such was their fury. They went silent when the King appeared on a balcony above.\n\n"Rebel fools," he said. "You thought you could overthrow a monarchy that has lasted for centuries? That you could bring an end to ancient magocratic rule so easily? What imbecile convinced you that your pitiful rebellion would've been able to accomplish such a miraculous feat?"\n\nThe prisoners remained silent.\n\n"All of you deserve punishment, that much is certain. But death will teach you nothing. No, the punishment of death is reserved to the head of the snake, the treacherous and vile plotter who organized this entire ordeal. If you do not admit to me which one of you is this 'Voliare', then I will have no choice but to impose his punishment on somepony else. More specifically, on Sigeweard Spellshield, the arch-traitor." The marshal was dragged onto the balcony by a hooded executioner. "Reveal yourself, Voliare, and your friend here will not perish needlessly!"\n\nThe prisoners remained silent. Then, one of them stepped forth. "I am Voliare!" they shouted. Wulfric seemed pleased at first, but then another one rose up. "I am Voliare," they repeated. More and more rebels stood up and claimed to be Voliare. Even Sigeweard grinned and said "I am Voliare."\nWulfric's lips twisted into an angry grimace. "You dare mock me, your King? Fine then. If all of you are Voliare, then all of you will die."\n"Death is preferable to life under your reign, Wulfric," Sigeweard spat out. The executioner's horn shone brightly and the marshal turned to dust."
+
+Option A: "Such a waste."
+  - add_political_power = 100
+  - add_stability = 0.1
+  - clr_country_flag = WIT_insurgency_active
+  - clr_country_flag = WIT_insurgency_north_lose
+  - clr_country_flag = WIT_insurgency_north_over
+  - clr_country_flag = WIT_insurgency_north_win
+  - clr_country_flag = WIT_insurgency_south_over
+  - clr_country_flag = WIT_insurgency_south_lose
+  - clr_country_flag = WIT_insurgency_south_win

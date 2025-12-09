@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: CTL_deal_with_sambar
+================================================================================
+Name: "The Subject of Sambar"
+Description: "Sambar, the other state born of Olenian subjugation, remains an oppressive Yarildom under a tyrannical regent who refuses to give its bloodline the throne. The Iron Regency must come to an end, and the nation absorbed into Hindia; Manfred will submit whether he wants to or not."
+
+Prerequisites: CTL_hindia_united
+Cost: 5 days
+
+Effects:
+  - declare_war_on
+  - triggers: chital.148
+
+--------------------------------------------------------------------------------
+EVENT: chital.148
+--------------------------------------------------------------------------------
+Title: "In Jakob's Spiky Hoof"
+Description: "We have received a formal notice from Jakob, current head of the Chitali council. He has demanded our "immediate and formal surrender and the acceptance of annexation into the Chitali republic."
+
+There are also reports of military exercises taking place on our border, this is more than just an idle threat. Has the old fool taken leave of his senses?!"
+
+Option A: "We must accept, or risk elimination!"
+  - triggers: chital.149
+
+Option B: "Let his armies come, and let us crush them!"
+  - triggers: chital.150
+
+--------------------------------------------------------------------------------
+EVENT: chital.149 [triggered by chital.148]
+--------------------------------------------------------------------------------
+Title: "Sambar Chooses Integration"
+Description: "Sambar has wisely chosen to stand down and accept formal annexation into Chital. Whether they saw the wisdom of our shared values and culture or simply feared being crushed under the heels of our boots makes little difference. Chital is one step closer to becoming the dominant power in the region and reuniting Hindia under one banner. With Jakob at the helm, it's only a matter of time."
+
+Option A: "They will survive within our folds."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: chital.150 [triggered by chital.149]
+--------------------------------------------------------------------------------
+Title: "Sambar Chooses War"
+Description: "Our request to Sambar was a work of diplomatic genius. Through careful wording, subtle influence and military exercises we have made our position clear, emphasising all the benefits of uniting our nations whilst warning of the consequences should our proposal be rejected and now we have received the formal reply.
+
+"Get stuffed.""
+
+Option A: "Then war they shall receive!"
+  - declare_war_on

@@ -1,0 +1,90 @@
+================================================================================
+EVENT CHAIN: arisfirst.11
+
+TRIGGERED BY:
+  [EVENT] arisfirst.3
+  [EVENT] arisfirst.11
+
+Events in chain: arisfirst.11, arisfirst.5, arisfirst.16, arisfirst.17, arisfirst.18
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.11
+--------------------------------------------------------------------------------
+Title: "Aris First Protests Against Imported Cars"
+Description: "Aris First has sprung into action after a sensational news story broke in the Aris Times. A Wingbardian-made car from Lucky Break's Auto Dealership suffered a brake malfunction, sending a family of three careening into a telephone pole, leaving no survivors. In the wake of the tragedy, nearly two hundred protestors gathered outside Lucky Break's car dealership, picketing the entrance and refusing to leave even when day turned to night and a rainstorm swept across their hastily-erected camp. Lucky Break was nowhere to be found, but protest organiser and AF founder Raft Wood told reporters that his followers would not leave until Lucky Break promised to stop buying Wingbardian and New Marelander automobiles.
+
+"It's a disgrace!" he exclaimed, "Lucky Break knows we produce perfectly good cars here, and yet she insists on bringing in products from halfway across the world, damaging our economy and putting more and more of these foreign deathtraps on the road. Everygriff knows that the Wingbardian and New Mareland governments are subsidizing their companies, everygriff knows they don't play fair. Well we've had enough, and we won't leave until something is done about this!"
+
+While the police managed to disperse the protestors after the third day, numerous newspaper editorials have come out supporting them, and with Lucky Break and other industry leaders refusing to answer the protestors' demands, they have turned to the government in hopes of getting a ban on the import of foreign cars."
+
+Option A: "We will not ban imports."
+  - triggers: arisfirst.5
+
+Option B: "They've got a point. Ban them."
+  - add_political_power = -75
+  - triggers: arisfirst.16
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.5 [triggered by arisfirst.5]
+--------------------------------------------------------------------------------
+Title: "Fire at Lucky Break's Car Dealership!"
+Description: "Shock shook Aris today, as a trio of arsonists set fire to Lucky Break's car dealership in the small hours of the night. The three griffs were all members of Aris First, and have expressed no regrets over their actions, which caused over a million bits worth of damage to the building and the vehicles within. When questioned, the perpetrators said they were only doing what the government refused to by "striking at the greedy Lucky Break who is endangering our lives and our livelihoods."
+
+Aris First spokespony Raft Wood has condemned their actions, although he says he sympathizes with their situation, and has urged them to plead guilty and the prosecution to show a little mercy to three hippogriffs down on their luck."
+
+Option A: "We cannot have harmony if we cannot accept others."
+
+Option B: "Say nothing. They will be judged fairly."
+
+Option C: "They were only doing what they thought was best."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.16 [triggered by arisfirst.11]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Bans Imports of Our Cars"
+Description: "The Hippogriff government has banned the import of our cars following a much-publicized accident involving a foreign car, a brake malfunction and a lamp post which left three dead. They have accused us of producing unsafe vehicles, and shut down all imports of our cars. Our cars were quite popular in Hippogriffia, and the sudden loss of that entire market is crippling our auto industry. Our industry leaders have denied the accusations that their cars are unsafe, and have demanded that we take action to get the Hippogriffs to reopen their market at once."
+
+Option A: "Issue a diplomatic protest!"
+  - triggers: arisfirst.17
+
+Option B: "We shall react with equivalent bans."
+  - add_political_power = 25
+  - triggers: arisfirst.18
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.17 [triggered by arisfirst.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Issues a Diplomatic Protest"
+Description: "[From.GetNameDefCap] has protested our ban on their cars, saying that our accusations of unfair subsidies and unsafe vehicles are baseless and urging us to repeal the ban. No retaliatory economic action has been taken, in the interests of preventing a trade war. Still, they have warned us that they will respond to any further bans with economic retaliation."
+
+Option A: "Sad."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.18 [triggered by arisfirst.16]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Issues Sanctions On our Car Industry"
+Description: "[From.GetNameDefCap] has responded to our ban on their cars with by banning ours. Industry leaders are decrying the "escalating trade war" and urging us to work out a compromise with them. The ban has sent ripple effects through our economy, leading to many auto workers losing their jobs. Curiously, those most affected by the ban seem most supportive of pursuing further retaliatory actions, blaming the government of [From.GetNameDef] for what Aris First leader Raft Wood has called an unfair response. He and his supporters insist that our cars, unlike those manufactured in [From.GetNameDef], are safe for the road and that our companies compete honestly, and thus that this retaliation is yet another example of foreign countries not playing fair with Hippogriffia."
+
+Option A: "Well that's unfortunate."
+  - add_political_power = -50

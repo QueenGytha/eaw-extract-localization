@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: MIT_final_pact
+================================================================================
+Name: "Operation Gambler"
+Description: "We've given the Pact enough time to come over to our way of thinking. At this point they are either with us, or against us. Those who support democracy we will shake the claw of, and those who support collectivism we will strike down."
+
+Prerequisites: MIT_align_pact
+Cost: 8 days
+
+Effects:
+  - triggers: asterion.60
+
+--------------------------------------------------------------------------------
+EVENT: asterion.60
+--------------------------------------------------------------------------------
+Title: "Alliance With Asterion"
+Description: "The proud nation of Asterion in inviting us to join their alliance of the free in the south. Do we take this opportunity?"
+
+Option A: "Yes! We stand together!"
+  - triggers: asterion.61
+
+Option B: "No... our interests do not match."
+  - triggers: asterion.62
+
+--------------------------------------------------------------------------------
+EVENT: asterion.61 [triggered by asterion.60]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees"
+Description: "Glorious news! [From.GetNameDef] has agreed to join our alliance! This is truly a great day!"
+
+Option A: "A toast to our new friends!"
+  - triggers: news_mit.1
+
+[EVENT news_mit.1 - not found in index]
+
+--------------------------------------------------------------------------------
+EVENT: asterion.62 [triggered by asterion.61]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "Unfortunate news, [From.GetNameDef] has rejected our offer to join our pact. We must go on without them."
+
+Option A: "Drat."

@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: SIC_quench_blackrock
+================================================================================
+Name: "Quenching Blackrock's Ambition"
+Description: "If we are to carry out our big plan, the Bandit Queen in Blackhollow must be brought under our control, or at least, influence. There are some very strongly worded letters in the works, but we are also getting some more... direct support in order to convince her that our plan really is for the better. For her, the alternative will of course be unthinkable."
+
+Prerequisites: SIC_align_other_bandits
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.146
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.146
+--------------------------------------------------------------------------------
+Title: "A Demand From Midoria"
+Description: "The Swordfish sent us a demand today. The griff that sits there has the gall to demand that we work with him in all matters outside our own territory so that we can put our strength behind "something greater than plunder". Madness. That being said, Blackrock is quite amused by the courage that Don Espadarte had to send this. She is currently dictating her reply to one of the scribes."
+
+Option A: "Of course we will join you."
+  - add_political_power = -50
+  - triggers: sicameon.147
+
+Option B: "A Thousand Times No."
+  - add_political_power = 50
+  - triggers: sicameon.148
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.147 [triggered by sicameon.146]
+--------------------------------------------------------------------------------
+Title: "Blackrock Accepts Our Demand"
+Description: "The bandit Blackrock has wisely chosen to see the light and has joined us on our future expeditions and exploits. She has pledged her full loyalty in all matters outside her borders to us and has agreed to provide soldiers, as long as she gets to rule over her own domain."
+
+Option A: "Marvelous."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.148 [triggered by sicameon.147]
+--------------------------------------------------------------------------------
+Title: "Blackrock Defiant"
+Description: "That scoundrel Blackrock has chosen to defy our will and stand on her own against us. She has launched new scouting raids into our territory and is reportedly planning something worse. Very well. If she will not learn by the pen, then we shall force her to learn by the sword."
+
+Option A: "Rally the Troops."
+  - add_political_power = -50
+  - create_wargoal

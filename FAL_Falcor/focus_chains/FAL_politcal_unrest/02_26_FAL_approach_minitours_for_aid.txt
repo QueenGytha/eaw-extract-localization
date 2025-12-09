@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: FAL_approach_minitours_for_aid
+================================================================================
+Name: "The Staunch Bovines"
+Description: "The minotaurs of the Asterionese archipelago are renowned for their martial strength and morally righteous behaviour. Although they have issues of their own to handle, it could be possible to convince them that an alliance with Falcor has more benefits than it seems. Jointly, we shall safeguard against Wingbardian aggression."
+
+Prerequisites: FAL_seek_aid_to_rebuild
+Cost: 6 days
+
+Effects:
+  - remove_ideas = FAL_shattered2
+  - triggers: falcor.10
+
+--------------------------------------------------------------------------------
+EVENT: falcor.10
+--------------------------------------------------------------------------------
+Title: "[FAL.GetNameDefCap] Seeks Aid and Alliance"
+Description: "A most curious request arrived to our foreign ministry on this day - [FAL.GetNameDefCap], a somewhat distant nation seeks to align with our interests. It is known to all that the griffons have been suffering ever since their war against Wingbardy ended 18 years ago, and they fear they would finish the job in the near future. We do not suffer lightly griffon imperialism, but the Falcorian motives are suspect. What makes them better than Wingbardians? They would do the same actions in their place.
+
+Their primary argument for an alliance rests on the potential threat [WNG.GetName] would pose to us should they overrun Falcor. While we are not blind to the possibility, is it a wise idea to expand resources on a weak state? Falcor is not known for its strength of arms or multitude of factories, regardless of their ferocious fighting spirit. [MIT.GetLeader] and his cabinet will have to discuss the matter thoroughly."
+
+Option A: "The Wingbardian threat must be contained."
+  - set_country_flag = FAL_minitars_like_us
+  - triggers: falcor.7
+
+Option B: "Our concerns are more pressing, and we cannot offer help."
+  - triggers: falcor.8
+
+--------------------------------------------------------------------------------
+EVENT: falcor.7 [triggered by falcor.10]
+--------------------------------------------------------------------------------
+Title: "[MIT.GetNameDefCap] Accepts Proposal"
+Description: "To our great relief, the minotaurs of Asterion heard our pleas loud and clear. They too are concerned about Wingbardian expansionist, and believe that together we can hold them off. They're expecting concrete reforms and modernisation from our side before they will commit to any large scale support, however."
+
+Option A: "We are safe now."
+
+--------------------------------------------------------------------------------
+EVENT: falcor.8 [triggered by falcor.7]
+--------------------------------------------------------------------------------
+Title: "[MIT.GetNameDefCap] Rejects Proposal"
+Description: "Unfortunately, the minotaurs have not responded kindly to our words. We've used all our persuasion and cajolery, but stone-faced bulls would have none of it. They do not consider us to be worth protecting, and we'll need to stand on our own."
+
+Option A: "Spurned again, just like eighteen years ago."

@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: GRY_back_to_the_empire
+================================================================================
+Name: "Seek Imperial Protection"
+Description: "In dangerous times, such as these, we should seek help from the strongest. An emissary will be sent to Griffenheim to discuss the renewal of our Imperial March status, and with it, bring back Imperial protection and benefits."
+
+Prerequisites: (GRY_the_hetman_alone OR GRY_retain_democratic_tradition)
+Cost: 8 days
+
+Effects:
+  - triggers: gryphianhost.131
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.131
+--------------------------------------------------------------------------------
+Title: "The Hetman Request The Restoration of the Border March"
+Description: "Long ago, Grover I, the august founder of the Empire, made a deal with the Cossacks of the far eastern Riverbank. He would protect them from the predations of the hostile riverponies, in exchange for their loyalty and a cut of the profits from their frequent raids on enemy territory. This agreement was followed for centuries, but in recent decades we have been too weak to enforce payment of the tribute or to prevent minor raids on our nominal subjects. Today, however, seeing our increased strength, the Hetman of the Host has sent an envoy to Griffenheim, asking for the restoration of his people's status as an Imperial March. They will defend the Empire's borders and attack our enemies, in exchange for funding and promises of protection should they be attacked by hostile forces."
+
+Option A: "So the Cossacks have finally come home, have they? Reinstate the March!"
+  - set_country_flag = GRY_has_imperial_patronage
+  - triggers: gryphianhost.132
+
+Option B: "We don't care about that land anymore."
+  - triggers: gryphianhost.133
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.132 [triggered by gryphianhost.131]
+--------------------------------------------------------------------------------
+Title: "The Emperor Protects"
+Description: "To our joy, the Emperor has accepted our request to become an Imperial March. So long as we do not transgress upon the Empire's rightful domain (including territories currently held by disloyal rulers), we should be okay. (NB: Your war declaration screen will warn you if you are about to declare war on someone you're not allowed to)."
+
+Option A: "Hail the Emperor!"
+  - set_country_flag = GRY_has_imperial_patronage
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.133 [triggered by gryphianhost.132]
+--------------------------------------------------------------------------------
+Title: "The Emperor's Scorn"
+Description: "Sadly, the Emperor has expressed no interest in restoring our status as a border march. It seems he does not care about us, or about the riverland anymore."
+
+Option A: "How unfortunate."

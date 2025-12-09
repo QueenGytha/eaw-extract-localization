@@ -1,0 +1,66 @@
+================================================================================
+DECISION: BRF_invite
+================================================================================
+Name: "Invite To League of Nations"
+Description: "The benefits from cooperation are bountiful, so we should seek closer relations with our neighbour and invite them to our League. Our organizations can spread their activities to them and improve the lives of their citizens.
+
+If our invitation is accepted, they will receive §Ynational spirits§! for all international organizations we have founded."
+
+Cost: 75 political power
+
+Triggered Events:
+  - brodfeld_rework.161
+  - brodfeld_rework.162
+  - brodfeld_rework.163
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.161
+--------------------------------------------------------------------------------
+Title: "An Invitation From Prywhen"
+Description: "An envoy from Prywhen arrived in our capital today and met with our leaders. He presented us an invitation into the League of Nations, a loose cooperative organization with many agencies specializing in aiding the economy and improving the lives of common citizenry. It could be very beneficial for us to say yes to this offer, though it means we must also sign a pact of non-aggression with Prywhen."
+
+Option A: "We accept the generous offer."
+  - add_ideas = BRF_found_isco_idea
+  - add_ideas = BRF_found_iho_idea
+  - add_ideas = BRF_found_ito_idea
+  - add_ideas = BRF_found_iff_idea
+  - set_country_flag = BRF_lon_member
+  - Grants Idea: "IFF"
+    Description: "International Financial Fund"
+  - Grants Idea: "IHO"
+    Description: "International Health Organization"
+  - Grants Idea: "ISCO"
+    Description: "International Scientific and Cultural Organization"
+  - Grants Idea: "ITO"
+    Description: "International Trade Organization"
+  - triggers: brodfeld_rework.162
+
+Option B: "No thank you, we have... other plans for Prywhen."
+  - triggers: brodfeld_rework.163
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.162 [triggered by brodfeld_rework.161]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Has Joined The League"
+Description: "Good news from [From.Capital.GetName]! [From.GetNameDefCap] has accepted our offer and has signed several treaties which make them a member of the League of Nations. Our agencies and organizations can now begin operating within their borders and improving the lives of all."
+
+Option A: "We are fulfilling the Gods' Deep Plan."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.163 [triggered by brodfeld_rework.161]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refused To Join"
+Description: "Bad news from [From.Capital.GetName]! [From.GetNameDefCap] has refused our offer, claiming they have no need to grow the size of their bureaucratic apparatus. This nonsense can be translated to "We have other plans for you." It might be wise to prepare our defences. We can of course continue the negotiations and attempt to invite them again later, as long as they don't attack us first."
+
+Option A: "We will not give up yet."
+

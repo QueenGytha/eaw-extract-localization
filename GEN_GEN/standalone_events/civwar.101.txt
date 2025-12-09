@@ -1,0 +1,62 @@
+================================================================================
+EVENT CHAIN: civwar.101
+
+TRIGGERED BY:
+  [EVENT] civwar.100
+  [EVENT] civwar.101
+
+Events in chain: civwar.101, civwar.102, civwar.103, civwar.104
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.101
+--------------------------------------------------------------------------------
+Title: [civwar.101.t - not found]
+Description: [civwar.101.d - not found]
+
+Option A: [civwar.101.a]
+  - triggers: civwar.102
+
+Option B: [civwar.101.b]
+  - add_political_power = -100
+  - triggers: civwar.103
+
+Option C: [civwar.101.c]
+  - set_country_flag = refused_eqs_ceasefire
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.102 [triggered by civwar.101]
+--------------------------------------------------------------------------------
+Title: [civwar.102.t - not found]
+Description: [civwar.102.d - not found]
+
+Option A: [civwar.102.a]
+  - set_country_flag = eqs_ceasefire
+
+Option B: [civwar.102.b]
+  - set_country_flag = refused_eqs_ceasefire
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: civwar.103 [triggered by civwar.101]
+--------------------------------------------------------------------------------
+Title: [civwar.103.t - not found]
+Description: [civwar.103.d - not found]
+
+Option A: [civwar.103.a]
+  - triggers: civwar.104
+
+Option B: [civwar.103.b]
+  - set_country_flag = eqs_ceasefire
+
+Option C: [civwar.103.c]
+  - set_country_flag = refused_eqs_ceasefire

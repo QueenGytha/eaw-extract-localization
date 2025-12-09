@@ -1,0 +1,100 @@
+================================================================================
+FOCUS: BRF_military_aid
+================================================================================
+Name: "Foreign Military Aid"
+Description: "While most countries see the war as our internal matter, we can convince them that a communist victory would be a major problem for them, and thus persuade them to aid us militarily."
+
+Prerequisites: BRF_foreign_industrial_aid
+Cost: 2 days
+
+Effects:
+  - triggers: brodfeld.1
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.1
+--------------------------------------------------------------------------------
+Title: "Foreign Military Aid?"
+Description: "While none of our neighbours wish to directly intervene in the conflict which in their eyes is an internal matter, perhaps we can gain indirect aid from them. After all, if the communists win, they will spread their wicked revolution and bring ruin to their fair countries."
+
+Option A: "Yes, send messengers to all of our neighbours!"
+  - set_country_flag = LUS_replied_BRF
+  - set_country_flag = CYA_replied_BRF
+  - set_country_flag = GRY_replied_BRF
+  - set_country_flag = GRU_replied_BRF
+  - set_country_flag = BOI_replied_BRF
+  - triggers: brodfeld.2
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.2 [triggered by brodfeld.1]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Requests Military Aid!"
+Description: "Another request for aid arrived from Brodfeld today. They urgently ask for military aid of any kind and describe in detail what atrocities the communists have committed, saying they must be stopped at all costs. They also say that if the red revolution succeeds, it will spread like cancer to us as well. Should we assist the King?"
+
+Option A: "Send support! The reds must be stopped!"
+  - add_political_power = -20
+  - add_manpower = -1000
+  - set_country_flag = LUS_replied_BRF
+  - triggers: brodfeld.3
+
+Option B: "Send support! The reds must be stopped!"
+  - add_political_power = -20
+  - add_manpower = -1000
+  - set_country_flag = CYA_replied_BRF
+  - triggers: brodfeld.3
+
+Option C: "Send support! The reds must be stopped!"
+  - add_political_power = -20
+  - add_manpower = -1000
+  - set_country_flag = BOI_replied_BRF
+  - triggers: brodfeld.3
+
+Option D: "Send support! The reds must be stopped!"
+  - add_political_power = -20
+  - add_manpower = -1000
+  - set_country_flag = GRU_replied_BRF
+  - triggers: brodfeld.3
+
+Option E: "Send support! The reds must be stopped!"
+  - add_political_power = -20
+  - add_manpower = -1000
+  - set_country_flag = GRY_replied_BRF
+  - triggers: brodfeld.3
+
+Option F: "It's their problem."
+  - set_country_flag = LUS_replied_BRF
+  - set_country_flag = CYA_replied_BRF
+  - set_country_flag = GRU_replied_BRF
+  - set_country_flag = BOI_replied_BRF
+  - set_country_flag = GRY_replied_BRF
+  - triggers: brodfeld.3
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.3 [triggered by brodfeld.2]
+--------------------------------------------------------------------------------
+Title: "Foreign Military Advisors Arrive!"
+Description (variant 1): "Foreign advisors and volunteers have arrived to support us! The advisors are veterans with extensive knowledge of tactics and strategy while the volunteers are eager to fight for our cause. We stand united against the Red Menace which seeks to undo all that we hold dear."
+Description (variant 2): "Out of all our neighbours, nobody provided any help to us! They are too foolish to recognize the threat posed by Redglad's bandits."
+
+Option A: "Great!"
+  - add_political_power = 50
+  - add_political_power = 40
+  - add_political_power = 30
+  - add_political_power = 20
+  - add_political_power = 10
+  - add_manpower = 5000
+  - add_manpower = 4000
+  - add_manpower = 3000
+  - add_manpower = 2000
+  - add_manpower = 1000
+  - add_ideas = BRF_military_support_5_5
+  - add_ideas = BRF_military_support_4_5
+  - add_ideas = BRF_military_support_3_5
+  - add_ideas = BRF_military_support_2_5
+  - add_ideas = BRF_military_support_1_5
+  - Grants Idea: "Few Foreign Military Advisors"
+  - Grants Idea: "Several Foreign Military Advisors"
+  - Grants Idea: "Foreign Military Advisors"
+  - Grants Idea: "Numerous Foreign Military Advisors"
+  - Grants Idea: "A Legion Of Foreign Military Advisors"
+
+Option B: "All of you will regret this!"

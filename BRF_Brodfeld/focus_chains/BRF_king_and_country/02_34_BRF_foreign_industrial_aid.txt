@@ -1,0 +1,94 @@
+================================================================================
+FOCUS: BRF_foreign_industrial_aid
+================================================================================
+Name: "Foreign Economic Aid"
+Description: "Asking for economic aid will surely be considered a reasonable request, for our griffons suffer from our shattered economy. We won't tell them that some of the funds will be used to fight the war."
+
+Prerequisites: BRF_deep_plan
+Cost: 2 days
+
+Effects:
+  - triggers: brodfeld.4
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.4
+--------------------------------------------------------------------------------
+Title: "Foreign Economic Aid?"
+Description: "One of our few advantages over the communists in the war is our control of the two major cities in Prywhen, Sydia and Kivessin. Yet we are unable to fully tap into this industrial potential, for our economy has crumbled and we lack the funds to support our industry. We will now ask our neighbours to provide economic aid, emphasizing that it will help the suffering griffons of Prywhen. This is not a lie, of course, but it will also help with the war effort."
+
+Option A: "The telegraph wires will be busy tonight..."
+  - set_country_flag = LUS_replied_BRF2
+  - set_country_flag = CYA_replied_BRF2
+  - set_country_flag = GRY_replied_BRF2
+  - set_country_flag = GRU_replied_BRF2
+  - set_country_flag = BOI_replied_BRF2
+  - triggers: brodfeld.5
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.5 [triggered by brodfeld.4]
+--------------------------------------------------------------------------------
+Title: "Brodfeld Requests Economical Help"
+Description: "The Kingdom of Brodfeld is fighting a bloody civil war against communist peasant rebels. The leaders of the Kingdom beg us to help the suffering economy of the country, which has been almost completely devastated by the conflict and has left thousands languishing in poverty."
+
+Option A: "Of course! We must help the poor griffons!"
+  - add_political_power = -40
+  - set_country_flag = LUS_replied_BRF2
+  - set_country_flag = agreed_to_helpBRF
+  - triggers: brodfeld.6
+
+Option B: "Of course! We must help the poor griffons!"
+  - add_political_power = -40
+  - set_country_flag = CYA_replied_BRF2
+  - set_country_flag = agreed_to_helpBRF
+  - triggers: brodfeld.6
+
+Option C: "Of course! We must help the poor griffons!"
+  - add_political_power = -40
+  - set_country_flag = BOI_replied_BRF2
+  - set_country_flag = agreed_to_helpBRF
+  - triggers: brodfeld.6
+
+Option D: "Of course! We must help the poor griffons!"
+  - add_political_power = -40
+  - set_country_flag = GRU_replied_BRF2
+  - triggers: brodfeld.6
+
+Option E: "Of course! We must help the poor griffons!"
+  - add_political_power = -40
+  - set_country_flag = GRY_replied_BRF2
+  - set_country_flag = agreed_to_helpBRF
+  - triggers: brodfeld.6
+
+Option F: "They just want help against the rebels, don't they..."
+  - set_country_flag = LUS_replied_BRF2
+  - set_country_flag = CYA_replied_BRF2
+  - set_country_flag = GRU_replied_BRF2
+  - set_country_flag = BOI_replied_BRF2
+  - set_country_flag = GRY_replied_BRF2
+  - triggers: brodfeld.6
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld.6 [triggered by brodfeld.5]
+--------------------------------------------------------------------------------
+Title: "Foreign Economic Aid Arrives!"
+Description (variant 1): "Today we have thankfully received funds from abroad, brought by heavily guarded ships and caravans. We must invest these coins in our industry and hire more workers and researchers to our civilian and military factories."
+Description (variant 2): "It seems even trying to evoke pity did not help, for our neighbours refuse to send any funds to us."
+
+Option A: "The King will be in debt... of gratitude!"
+  - add_political_power = 50
+  - add_political_power = 40
+  - add_political_power = 30
+  - add_political_power = 20
+  - add_political_power = 10
+  - add_ideas = BRF_industry_support_5_5
+  - add_ideas = BRF_industry_support_4_5
+  - add_ideas = BRF_industry_support_3_5
+  - add_ideas = BRF_industry_support_2_5
+  - add_ideas = BRF_industry_support_1_5
+  - Grants Idea: "Minimal Foreign Funding"
+  - Grants Idea: "Minor Foreign Funding"
+  - Grants Idea: "Foreign Funding"
+  - Grants Idea: "Generous Foreign Funding"
+  - Grants Idea: "Abundant Foreign Funding"
+
+Option B: "You greedy bastards!"

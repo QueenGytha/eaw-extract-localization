@@ -1,0 +1,31 @@
+================================================================================
+FOCUS: AET_welfare_program
+================================================================================
+Name: "Economic Relief Effort"
+Description: "Our economy is in shambles and there is widespread poverty among the people. Now that we have invited foreign industrialists into Greifwald, we are in a position to actually do something about it."
+
+Prerequisites: AET_appease_both AND (AET_aquileian_industry OR AET_imperial_industry)
+Cost: 8 days
+
+Effects:
+  - triggers: greifwald.7
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.7
+--------------------------------------------------------------------------------
+Title: "Economic Relief"
+Description: "Our open trade agreements with our neighbours have steadily bore fruit, as we have used the profits from these agreements to gradually save our people from the oppressive claw of poverty."
+
+Option A: "We still have a long way to go..."
+  - triggers: greifwald.7
+  - triggers: greifwald.8
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.8 [triggered by greifwald.7]
+--------------------------------------------------------------------------------
+Title: "The Economy Reborn"
+Description: "After much effort on the part of the entire Greifwaldian nation, poverty within our realm has become a thing of the past, and the future looks bright!"
+
+Option A: "Finally."
+  - add_political_power = 50
+  - add_stability = 0.05

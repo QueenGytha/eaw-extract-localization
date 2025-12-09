@@ -1,0 +1,71 @@
+================================================================================
+FOCUS: MIT_core_thym
+================================================================================
+Name: "The Nest of Vipers"
+Description: "Thymíaushafen was the capital of the Imperial occupation, and much was done to "griffonise" it. Temples of the old pantheon were torn down, Actualist philosophers were imprisoned or executed. Hundreds of thousands of griffons immigrated into the city and its surrounding area from all across the Empire. The scars of Néachóra, as it was once known, are the deepest ones. Healing them will be difficult..."
+
+Prerequisites: MIT_core_cannabia
+Cost: 4 days
+
+Effects:
+  - triggers: asterion.35
+
+--------------------------------------------------------------------------------
+EVENT: asterion.35
+--------------------------------------------------------------------------------
+Title: "The Fate of Thymíaushafen"
+Description: "As we have been working to reestablish our administration in the former lands of the oppressors, we have come across an unexpected issue. The fact is that the former capital of Kyanoia, now called Thymíaushafen, has been much more griffonized them we had originally expected, and now the griffons constitute a cultural majority. A cabinet meeting has been called to decide what to do.
+
+The simplest option is to let them be and force the griffons there to deal with Minotaur rule, but this means it will never be fully integrated.
+
+Option two speaks of exiling almost every griffon from the city to reestablish a minotaur majority.
+
+A third option, advocated by a small but vocal minority is to reach an agreement with the griffon administration in the city, and establishing a new "Free-State" government as a puppet regime."
+
+Option A: "The griffons can become second-class citizens."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: asterion.66
+
+Option B: "Expel them all! Néachóra belongs to the minotaurs!"
+  - add_manpower = -1000000
+  - triggers: asterion.36
+
+Option C: "Perhaps a special arrangement is in order..."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - triggers: cyanews.2
+
+--------------------------------------------------------------------------------
+EVENT: asterion.66 [triggered by asterion.35]
+--------------------------------------------------------------------------------
+Title: "A Better Tomorrow"
+Description: ""Friendship." Was such a thing possible after all that had happened? After the cruel legacy of Cyanolisia, the countless battles in the war-torn city of Thymíaustadt, could we really move past our history?
+A small group of minotaurs and griffons sat by one another on the coast as they waited for the sunrise. Among them were former soldiers, peacekeepers, and warriors. Some even knew each other from long ago, some even fought on opposing sides. There was a celebration of some kind the night before, but none had felt like attending it. Perhaps they would attend the next one. One among them whistled as the first glimpse of light appeared over the grand sea of Minogulf. "I hope that the sun will always be this beautiful," said another.
+They sat in silence for some time as the night turned to day. In another time, they would have tried to kill each other, but now... perhaps there was a future for them after all. And if not for them, then the generations that followed would surely deserve that future."
+
+Option A: "In time, all can be healed."
+
+--------------------------------------------------------------------------------
+EVENT: asterion.36 [triggered by asterion.66]
+--------------------------------------------------------------------------------
+Title: "Refugees From Thymíaushafen"
+Description: "News has come along with the flood of Griffons from the former lands of Cyanolisia! The Minotaurs have expelled almost every griffon from the only griffonized section of the nation, Thymíaushafen, which the Minotaurs call Néachóra. We must now deal with this new population in our nation, and find some place to put them all."
+
+Option A: "I guess we'll have to take care of those poor folk now..."
+  - add_stability = -0.05
+  - add_manpower = 200000
+
+--------------------------------------------------------------------------------
+EVENT: cyanews.2 [triggered by asterion.36]
+--------------------------------------------------------------------------------
+Title: "The Free City of Neu Thymíau"
+Description: "[This.GetNewspaperHeader]On [GetMonth] [GetYear], the minotaurs of Asterion have finally decided what to do with the only griffon-majority region in Cyanolisia: They have established a small autonomous region, with [CYA.GetLeader] at its helm.
+
+The re-established Cyanolisian government has renounced all claims on their former territory, except the area around Thymíaustadt. The minotaurs expect the vassal state to serve them during war, but otherwise have promised to leave them be."
+
+Option A: "Cyanolisians never die!"
+
+Option B: "We will be watching."
+
+Option C: "The minotaurs were merciful."

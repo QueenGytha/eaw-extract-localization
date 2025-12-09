@@ -1,0 +1,96 @@
+================================================================================
+EVENT CHAIN: aquileia.16
+
+TRIGGERED BY:
+  [DECISION] JER_revolution_category "The Second Revolution"
+           from: JER_decisions.txt
+  [DECISION] JER_revolution_mission "The Fire Rises"
+           from: JER_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: JER_decisions.txt
+  [DECISION] else_if else_if
+           from: JER_decisions.txt
+  [DECISION] JER "Aquileia"
+           from: JER_decisions.txt
+
+Events in chain: aquileia.16, aquileia.31, aquileia.32, aquileia_news.1
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.16
+--------------------------------------------------------------------------------
+Title: "The Revolution"
+Description (variant 1): "In a stunning display of boldness and élan, former exile Théodore Vérany returned to Aquileia, an army of Aquileian peasantry and formerly hidden supporters at his back, and stormed the Royal Palace, capturing the King and proclaiming the creation of the Second Aquileian Republic, as both the Aquileian Republican Army and Socialists fought the Aquileian military in the streets themselves. Time will tell what this means for the country, as it falls once again into bloodshed."
+Description (variant 2): "Chimère Oncrena was born in the first Aquileian republic to a family of minor nobles who fell from grace during the first revolution. Though her family were nobility, they were bankrupted during the revolution as they bowed their heads and surrendered their lands instead of risking the republicans' wrath. Wise investments kept them from starvation, but it meant that Hímír grew up among commoners during the first years of her life.
+
+After the Discret restoration, the Oncrena family regained their old holdings and status, leaving Hímír to rise from running on the streets with her friends playing to the high-society life of the resurgent nobility. Though she learned and adapted to her new surroundings, she never quite forgot her childhood friends and never quite felt at home among the nobility. As she grew up and joined the royal military academy, she outwardly appeared to be the perfect noble daughter of the resurgent Oncrena family. In secret though, she joined the underground republican movement the very day she entered the academy as well."
+
+Option A: "Long live the Republic!"
+  - add_ideas = JER_MER_vivienne_fled
+  - set_country_flag = JER_democracy_established
+  - set_country_flag = have_regular_puppets
+  - clr_country_flag = JER_is_monarchist
+  - clr_country_flag = JER_cant_do_war_focuses
+  - Grants Idea: "Vivienne in Exile"
+    Description: "With the success of the Second Aquileian Revolution, the Discret family has once again been forced into exile, the prospect of which has driven Princess Vivienne to act. Without the wisdom of Marshal Berthelot, she's now forced to formulate her own plans of reconquest. Whether this planned second counter-revolution will be successful or not remains to be seen, but in the meantime, life in Les Meridiennes will scarecly resemble what it once was."
+  - Grants Idea: "The Second Revolution"
+    Description: "Long live the Revolution!"
+  - triggers: aquileia.31
+  - triggers: aquileia.32
+  - triggers: aquileia_news.1
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.31 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Royal Execution"
+Description: "The Republic claimed its grandest prize yet today with the capture and swift execution of the hated King Moriset. A daring raid last night saw the royal palace seized just before the break of day, and King Moriset was captured before he could slip out of a hidden passage in his bedroom. The King was immediately taken to his throne room in irons, where the Council had set up a court to try him from the room where he once condemned thousands of Revolutionaries to their deaths with his words alone. Today, however, the King seemed less interested in defending himself from his crimes, instead spewing insults at Théodore Vérany, the Republic, and the griffons of Aquileia who had brought him to justice. He was swiftly found guilty by unanimous decision of the court, and was dragged to the town square to meet the guillotine that had claimed so many of our comrades. The royal continued to spit forth vile slander against the Republic, threatening his unending wrath were he not released, up until the moment the blade removed his head from his body. He had very little to say after that.
+
+Unfortunately, the King's daughter, Vivienne, did not meet the same fate as her father. It seems there may have been a secret monarchist guarding her cell; either that, or the harlot used her charms to seduce a weak-willed comrade and convinced him to let her go free. Whatever the case may be, the hated Discret dynasty lives on, though with the king dead, Vivienne is likely to see her friends and supporters abandon her in the coming weeks. It is only a matter of time now."
+
+Option A: "Thus unto tyrants."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = JER_king_captured
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.32 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Flight Of The King"
+Description: "Just before the dawn, a team of experienced revolutionaries, veterans from the glorious first revolution, assaulted the royal palace in unison with the uprisings throughout the capital. One team was tasked with breaching the walls with a wagon full of dynamite. A second was to land on the highest spires and fight their way inside, sealing the palace from the top down. A third was to surround the palace and make sure no griffon fled into the night.
+
+Of course, no plans go off without a hitch. The first team struggled to set off the wagon full of powder owing to the morning drizzle, costing valuable time. The second team was discovered circling above the palace waiting for the explosion, and the resulting shootout alerted the soldiers on the grounds to the attempt. By the time the first two teams successfully secured the palace, King Moriset and his family was nowhere to be found, and the third team fell for a diversion meant to draw their attention away from the fleeing king. King Moriset has vanished into the night, and our chance to end the vile Discret line in one fell swoop is gone."
+
+Option A: "Damn it all!"
+  - add_political_power = -50
+  - add_stability = -0.05
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: aquileia_news.1 [triggered by aquileia.16]
+--------------------------------------------------------------------------------
+Title: "The Second Aquileian Revolution"
+Description: "[This.GetNewspaperHeader]The Kingdom of Aquileia, for the second time in recent history, is embroiled in revolutionary turmoil, the so called Second Aquileian Revolution. Republican and communist supporters have managed to quickly overwhelm, apprehend or eliminate loyalist forces in several regions, throwing the country into chaos.
+
+The Republic is fiercely opposed by the monarchist supporters, who have sworn to destroy the revolutionary spirit once and for all. The Republic braces itself for the coming storm, ready to defend their ideals and values to the death."
+
+Option A: "The Republic has returned."
+
+Option B: "Maar, curse the traitors!"
+
+Option C: "Republicanism ruins our traditions."
+
+Option D: "The people of Aquileia are tired of oppression!"

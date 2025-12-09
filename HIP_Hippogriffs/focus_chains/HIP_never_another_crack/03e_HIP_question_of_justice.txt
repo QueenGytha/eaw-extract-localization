@@ -1,0 +1,98 @@
+================================================================================
+FOCUS: HIP_question_of_justice
+================================================================================
+Name: "The Question Of Justice"
+Description: "The time has come. The trial date of Crack Lightning fast approaches, and Princess Skystar must make a choice between her promise of mercy to the dictator, and the demands of the bereaved for justice."
+
+Prerequisites: HIP_moral_failure
+Cost: 5 days
+
+Effects:
+  - triggers: antifa.9
+
+--------------------------------------------------------------------------------
+EVENT: antifa.9
+--------------------------------------------------------------------------------
+Title: "The Sword of Justice"
+Description: "After months of preparations, the trials of Razorbeak and Crack Lightning were finally conducted. Razorbeak's was, mercifully, an open-and-shut case. During Crack Lightning's rule she had tried to be precise and measured, but time and again her brutal nature had won out. There were four provable murders she had ordered alongside dozens of kidnappings and blackmails.
+
+She had even personally tortured one hippogriff to within an inch of his life when he'd tried to warn Raft Wood of the details of Crack Lightning's planned takeover. Throughout her trial she perfectly fit the image of Lightning's mad dog, denouncing the court and having to be physically restrained. For her, the firing squad was never in doubt.
+
+Crack Lightning's demeanour could not have been more different. He spoke eloquently, relying on his attorney at times and at others taking the stand in his own defence. None of his public confessions could be used in court, as they were made quite literally at gunpoint. And so every kidnapping, every beating, every violation of creature rights had to be painstakingly traced back to him.
+
+He hadn't personally ordered Hard Line tortured, or at least it couldn't be proven. He hadn't personally ordered Starry Eyes abducted, so he could not be convicted of the most famous murder of his regime.
+
+If it hadn't been for the Phalangist testimonies, he might have gotten off with a moderate prison sentence. On the third day of the trial his cronies were brought to the witness stand. Phalangist after Phalangist gave their testimony, painting a consistent picture where they all knew what Lightning wanted, even when he didn't say it. And then a few of them produced tapes and documents contradicting the alibis Crack had carefully constructed for himself, explaining that they had kept those pieces of evidence despite orders to destroy them, either as mementos or as insurance.
+
+At that, Crack Lightning finally lost his cool, calling them traitors and liars. After a 128-hour trial, Crack Lightning was sentenced to die."
+
+Option A: "His fate is in Skystar's claws now."
+  - triggers: antifa.10
+
+--------------------------------------------------------------------------------
+EVENT: antifa.10 [triggered by antifa.9]
+--------------------------------------------------------------------------------
+Title: "The Pen of Mercy"
+Description: "Normally, discussions between Skystar and her two closest advisors were joyful affairs, full of joking and tangents. Not today. Today, Posada and Silverstream sat next to her, Posada averting her eyes, Silverstream glaring at the paper on Skystar's desk.
+
+The paper was a commutation order: Crack Lightning, the tyrant of Aris, was to have his death sentence for the murder of Starry Eyes and the kidnapping and assault of so many others commuted to a lifetime prison sentence. All it required now was Skystar's royal signature. On the other side of the room was a roaring fireplace. Skystar hadn't picked up her pen yet when she glanced side-to-side at her advisors.
+
+Posada opened her beak first: "I know that you've received a petition, mostly signed by Blues, to not commute Crack's sentence. As their representative in your cabinet I... I have to remind you of that. But I think you should spare him."
+
+Silverstream snapped: "I say throw it into the fire and let the bastard die!"
+
+Skystar shook her head. "Most of the other Harmonists have been clear that I should keep my promise."
+"Yeah well I don't care! You never should have made that promise and this would be like sparing the Storm King!"
+Posada raised her voice: "Crack Lightning is not the Storm King! I would know!"
+"Yeah, you were tortured by the Storm King, and Starry Eyes was tortured TO DEATH by Lightning! He spared you because you were his friend, and now you're gonna repay the favour, is that it?"
+"Don't you dare!" snarled Posada.
+
+"Stop it!" shouted Skystar, silencing them both. "I haven't made up my mind, and insulting each other won't help me. On the one claw, I promised Crack I'd spare him. On the other claw, maybe I shouldn't have. Maybe justice is more important than mercy, or my word."
+"Justice for Starry Eyes!" declared Silverstream, as so many had done before.
+Posada whispered: "Starry Eyes wouldn't have seen it that way.""
+
+Option A: "Skystar signs the commutation."
+  - set_country_flag = HIP_Spared_Lightning
+  - triggers: antifa.11
+
+Option B: "Skystar throws it into the fire."
+  - set_country_flag = HIP_Killed_Lightning
+  - triggers: antifa.12
+
+--------------------------------------------------------------------------------
+EVENT: antifa.11 [triggered by antifa.10]
+--------------------------------------------------------------------------------
+Title: "The Prison Visit"
+Description: "Posada walked slowly down the hallway of the high-security prison. They had rarely been used, as few criminals were heinous enough for long-term imprisonment. But one prisoner would be spending the rest of his life here for his deeds.
+
+Crack Lightning looked up bleakly from the newspaper at his former friend. "Come to gloat?" he asked, bitterly. "To crow over me?"
+
+"No." Posada stared deep into his eyes. "To ask you--why? Why did you kill Starry Eyes, who was no threat? Why did you have your own citizens tortured? Why did you act so evilly towards your own people?"
+
+"I was trying to help Aris," Crack replied. "To make us strong and feared."
+
+"Is that the truth?" Posada demanded. "Or the excuse you use to sleep at night?"
+
+Crack swallowed. "Posada, I only wanted to make sure we never suffered again like we did under the Storm King."
+
+"And so you decided to become almost as bad as him," Posada said coldly. "I can't believe I used to call you my friend. Were you always this horrible, or did power corrupt you?"
+
+Crack averted his eyes. "I..."
+
+"I hope power did corrupt you. Maybe losing it will bring my old friend back." She turned to leave. "But I doubt it.""
+
+Option A: "Crack opened the newspaper again, hiding his tears."
+  - remove_ideas = HIP_lightning_question
+
+--------------------------------------------------------------------------------
+EVENT: antifa.12 [triggered by antifa.11]
+--------------------------------------------------------------------------------
+Title: "The Execution"
+Description: "The scheduled day for Crack Lightning's execution arrived, and he was led to the post. Although some had demanded he be beheaded in the old style, Skystar believed that the firing squad was more ethical, and less humiliating. Posada decided to take his last confession personally--though an atheist, she felt she owed it to the griff she once called friend to try to give him some closure.
+
+He turned down a blindfold, wanting to look his killers in the eye. With the rattle of five rifles, his life ended.
+
+Crack Lightning's last words put a firm close to an epoch of Hippogriffia's history."
+
+Option A: ""Aris Eternal.""
+  - remove_ideas = HIP_lightning_question

@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: FEA_new_government
+================================================================================
+Name: "The New Government"
+Description: "A new coalition has formed from the ashes, and our nation's path has been chosen. Whatever that path may be, at the very least there is stability and unity once more."
+
+Prerequisites: (FEA_the_dukes_trust OR FEA_weird_fucking_coalition OR FEA_another_weird_coalition)
+Cost: 4 days
+
+Effects:
+  - remove_ideas = FEA_unfunctional_government_2
+  - triggers: feat.26
+  - triggers: feat.27
+  - triggers: feat.28
+
+--------------------------------------------------------------------------------
+EVENT: feat.26
+--------------------------------------------------------------------------------
+Title: "The New Government"
+Description: "A new bipartisan coalition has been formed, but the question of which party shall take a dominant role still remains. The situation is still uneasy, as resentment between the aristocratic upper classes and the proletariat leading the PvdA has brought into question the longevity of this new coalition. However, both of the groups have managed to keep things calm for now, for the sake of their respective goals. The peace is uneasy and possibly fragile, but it is unlikely to be broken soon."
+
+Option A: "The FHP takes the lead!"
+  - set_country_flag = FEA_FHP_led_coalition
+  - set_country_flag = FEA_PvdA_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "The PvdA takes the lead!"
+  - set_country_flag = FEA_PvdA_led_coalition
+  - set_country_flag = FEA_FHP_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: feat.27
+--------------------------------------------------------------------------------
+Title: "The New Government"
+Description: "A new bipartisan coalition has been formed, but the question of which party shall take a dominant role still remains. The supporters of the old government- among them both liberals and nobility- can breath a sigh of relief. The status quo has been restored, and Feathisia is once again in the claws of a capable coalition. The mood of the government is confident and assured that things will soon return to normalcy, with the extremists defeated."
+
+Option A: "The FHP takes the lead!"
+  - set_country_flag = FEA_FHP_led_coalition
+  - set_country_flag = FEA_LDP_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "The LDP takes the lead!"
+  - set_country_flag = FEA_LDP_led_coalition
+  - set_country_flag = FEA_FHP_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: feat.28
+--------------------------------------------------------------------------------
+Title: "The New Government"
+Description: "A new bipartisan coalition has been formed, but the question of which party shall take a dominant role still remains. Despite their ideological differences, the liberals and nationalists have come together for the sake of Feathisia and her people. There is still conflict within the coalition over how to achieve prosperity and maintain the well being of the nation's citizens, but their common goal unites them. However long this unity will last, however, is unknown."
+
+Option A: "The FNV takes the lead!"
+  - set_country_flag = FEA_FNV_led_coalition
+  - set_country_flag = FEA_LDP_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "The LDP takes the lead!"
+  - set_country_flag = FEA_LDP_led_coalition
+  - set_country_flag = FEA_FNV_junior_coalition
+  - clr_country_flag = herzland_diplomacy_blocked

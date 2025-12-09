@@ -1,0 +1,79 @@
+================================================================================
+EVENT CHAIN: abyssinia.38
+
+TRIGGERED BY:
+  [EVENT] abyssinia.38
+
+Events in chain: abyssinia.38, abyssinia.39, abyssinia.43, abyssinia.64, abyssinia.65
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.38
+--------------------------------------------------------------------------------
+Title: "Drought"
+Description: "It was the middle of January, the height of the summer wet season called Kiremt, yet the irrigation channels were completely dry and the sky was clear. The Farmer Cat looked at her dead crops and sighed. She walked to her pig pen and numerous oinking sounds soon approached her, expecting her to fill the empty troughs. Yet she had nothing to give. "Sorry little ones, I'll have to make meals out of you... even if y'all are rather skinny."
+Her kittens heard this and ran up to her. "Mommy, are we finally gonna have something to eat?"
+She smiled. "Yes, lil' ones."
+Then her husband heard the excitement of the kittens and ran up to ask the same. He was followed by her aunts, uncles, grandparents, cousins and farmpaws. Her smile faded. They'd have to butcher all her pigs to feed everycat.
+
+She turned to look across the empty irrigation channels to the neighbouring farm, which was owned by a local noble. She felt jealous for the slaves working there, because at least their owner could afford to buy food if necessary. Unlike her. Once pig meat would run out, she worried her family might have to resort to hunting birds and rats like some wild cats."
+
+Option A: "..."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.39 [triggered by abyssinia.38]
+--------------------------------------------------------------------------------
+Title: "A Fateful Moment"
+Description (variant 1): ""This drought was the last thing we needed," Gomez said and slumped on his throne. "Is there nothing we could've done about it?"
+Dejen shook his head. "No, unless you would've wanted us to gather all pegasi slaves owned by the nobles to change the weather. Even then, I doubt it would've been enough. Our realm is large, and we would've needed thousands of pegasi working full time to prevent this. Either that or a full-fledged weather factory staffed by Equestrian experts."
+"Don't worry, my darling," Morticia said and caressed Gomez's arm. "I'm sure we've done everything we can to ensure food prices remain low, so no cat goes starving."
+Gomez sighed. "I hope so too. I really do.""
+Description (variant 2): "Dejen Rees-Moggy, the Minister of the Pen, breathed in slowly and wearily, his paw on the handle of a door. He stared at it for a good while before finally pushing the door open. Inside the room, the Queen was waiting, seated behind a large table and filing her sharp claws.
+"Ah, there you are," she said, barely looking up at him. "How uncharacteristic of you to be late for an important meeting."
+Dejen bowed slightly. "Apologies your majesty, I was interrupted on the way here." He sat down and raised a suitcase on the table, then took out papers from it.
+Catrina sighed. "Just get to the point. Don't read out the full inventory report."
+He froze. "...As you wish, your majesty." The papers went back into the suitcase. "The recent drought will impact this year's harvest heavily, reducing production substantially."
+"I said, get to the point. I know everything about the drought. Do we have enough food in storage to distribute to the public market and keep the food prices low? I planned a series of reforms to ensure this would be the case. A simple yes or no answer will suffice." The whole time she was speaking, her gaze remained focused on her claws as she filed them."
+Description (variant 3): "[ROOT.ABY_queen_loc_cap] Morticia let out a long, drawn out sigh. "When the Storm King pillaged our vaults, I told him that we needed that wealth to import food and other goods from abroad. But he didn't care. The fact that he died does little to comfort me, now that my subjects are in danger of starving."
+"The drought was unexpected," Dejen said, "just like the Storm King. And there was little we could've done about either threat. To prevent the drought, we would've needed to gather all pegasi slaves owned by the nobles to change the weather. Even then, I doubt it would've been enough. Our realm is large, and we would've needed thousands of pegasi working full time to prevent this. Either that or a full-fledged weather factory staffed by Equestrian experts."
+"Thank you, that's enough, Dejen," Morticia replied. "The past is behind us and there is nothing we can do about it now. However, I am sure we've done everything we can to ensure food prices remain low, so no cat goes starving. Right?""
+
+Option A: "Dejen's face remained emotionless."
+  - add_political_power = 150
+  - Grants Idea: "Apocalyptic Famine"
+    Description: "The price of food, especially meat products consumed by cats, has risen to absurd numbers recently. This is due to the drought of the 1008 wet season. With no government intervention, millions of cats are unable to acquire food and many are resorting to hunting rats and birds or even outright cannibalism of other cats or slaves. Rural cats are fleeing the countryside into cities, hoping to find food, only to end up starving to death on the streets. There are so many corpses that mass graves are being dug all across Abyssinia."
+  - Grants Idea: "Famine"
+    Description: "The price of food, especially meat products consumed by cats, has risen exponentially recently. This is due to the drought of the 1008 wet season. Despite some government intervention, hundreds of thousands of cats are unable to acquire food and some are even resorting to hunting rats and birds. Rural cats are fleeing the countryside into cities, hoping to find food, only to end up starving to death on the streets."
+  - Grants Idea: "Food Shortages"
+    Description: "The price of food, especially meat products consumed by cats, has risen greatly recently. This is due to the drought of the 1008 wet season. However, government intervention has ensured that food doesn't completely run out and that the hungry are able to get at least something to survive the difficult times."
+  - triggers: abyssinia.43
+  - triggers: abyssinia.64
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.64 [triggered by abyssinia.39]
+--------------------------------------------------------------------------------
+Title: "Famine In Abyssinia!"
+Description: "Our merchants and dignitaries who reside in Abyssinia have for a while reported about the looming famine there. Now, thousands of famished feline refugees are pouring across our border, desperately looking for affordable food. It is clear that the Abyssinian government has failed to avoid famine conditions after a devastating drought.
+
+While civilian organizations are already helping refugees in border villages, some citizens are petitioning [Root.GetLeader] to send official state-sponsored famine relief to Abyssinia. Even if our relations with the cats aren't the best, it might be considered a moral obligation to help those in need. Of course, this would require us to expend some of our own food stocks, but the Abyssinians would surely be grateful for any help they might receive."
+
+Option A: "We must send any surplus food we have!"
+  - add_political_power = -75
+  - triggers: abyssinia.65
+
+Option B: "They don't deserve our help."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.65 [triggered by abyssinia.64]
+--------------------------------------------------------------------------------
+Title: "Famine Relief From [From.GetNameDefCap]"
+Description: "The border with [From.GetNameDef] was usually quiet, but with the recent famine, a tide of refugees had fled Abyssinia and crossed the border abroad. Not long after, traffic arrived from the opposite direction. It seems [From.GetLeader] has decided to organize a relief operation to help starving Abyssinians. Hundreds of wagons, trucks and other vehicles are entering the country, delivering tonnes of food for those who need it most.
+
+While it is unclear if the [From.GetAdjective] famine relief has any ulterior motives, it is clear that their aid has arrived just in time."
+
+Option A: "How can we ever repay them?"

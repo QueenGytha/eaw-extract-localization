@@ -1,0 +1,49 @@
+================================================================================
+FOCUS: NCH_contact_our_kind
+================================================================================
+Name: "Contact our Kind"
+Description: "Our expedition has revealed something surprising: there are changelings on this other continent! Being closely related, they may be more inclined to assist us than other races. Be warned, however: there's something different about these changelings..."
+
+Prerequisites: NCH_beyond_the_continent
+Cost: 3 days
+
+Effects:
+  - add_ideas = civilian_economy
+  - triggers: greneclyf.57
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.57
+--------------------------------------------------------------------------------
+Title: "Contact with the Changeling Lands"
+Description: "Our trade convoy to the foreign continent of Equestria has met representatives of the Changeling Lands. They have been invited back to their capital for their leader to recieve them."
+
+Option A: "Interesting."
+  - triggers: greneclyf.58
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.58 [triggered by greneclyf.57]
+--------------------------------------------------------------------------------
+Title: "Greneclyfian Changelings"
+Description: "Greneclyfian Changelings have appeared on our shores. They come from a hive who are not hostile, and they wish to negotiate trade with foreign lands. How should we respond?"
+
+Option A: "Lets be friends."
+  - triggers: greneclyf.59
+
+Option B: "Tell them to get lost."
+  - triggers: greneclyf.60
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.59 [triggered by greneclyf.58]
+--------------------------------------------------------------------------------
+Title: "Friends with Changelings"
+Description: "The foreign changelings have accepted our friendship and our trade."
+
+Option A: "We're relieved."
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.60 [triggered by greneclyf.59]
+--------------------------------------------------------------------------------
+Title: "An Icy Reception"
+Description: "Our formal request for trade relations was rejected by our changeling cousins. It seems they're not as eager for friendship as we are."
+
+Option A: "This does not bode well."

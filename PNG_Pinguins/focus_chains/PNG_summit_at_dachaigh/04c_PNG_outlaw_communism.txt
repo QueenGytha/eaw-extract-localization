@@ -1,0 +1,25 @@
+================================================================================
+FOCUS: PNG_outlaw_communism
+================================================================================
+Name: "Outlaw Communism"
+Description: "Even with the support of the army our new king is troubled by communists. They aren't too popular as of now, but now with his new radical laws in place they could easily sway our less patriotic citizens, and turn them to their cause. We cannot let that happen, so we should outlaw any communist party and organisation that operates in our land, and make sure that we catch all of their current members too."
+
+Prerequisites: PNG_secure_military_support
+Cost: 10 days
+
+Effects:
+  - add_ideas = PNG_communism_outlawed
+  - Grants Idea: "Communism Outlawed"
+    Description: "Communism has been banned from the nation, no communist or socialist parties are allowed within the nation, and communist politicians are jailed."
+  - triggers: penguin.21
+
+--------------------------------------------------------------------------------
+EVENT: penguin.21
+--------------------------------------------------------------------------------
+Title: "A Communist Uprising!"
+Description: "Reports of revolts have been popping up all around the city of Dachaigh, the rebels calling for a revolution! What should we do?"
+
+Option A: "Crush them."
+
+Option B: "Ignore them, they're unimportant."
+  - set_country_flag = PNG_commie

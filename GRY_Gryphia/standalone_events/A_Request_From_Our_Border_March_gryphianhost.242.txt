@@ -1,0 +1,53 @@
+================================================================================
+EVENT CHAIN: gryphianhost.242
+
+TRIGGERED BY:
+  [DECISION] GRY_gun_exchange_program "Trade Soldiers For Guns"
+           from: GRY_decisions.txt
+  [DECISION] GRY_50k_weapons_for_manpower "Offer 50,000 Soldiers"
+           from: GRY_decisions.txt
+  [DECISION] FROM FROM
+           from: GRY_decisions.txt
+
+Events in chain: gryphianhost.242, gryphianhost.243, gryphianhost.244
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.242
+--------------------------------------------------------------------------------
+Title: "A Request From Our Border March"
+Description: "The administrator of the Reichskommissariat Kosakenland has sent us an appeal today, offering an extravagant amount of capable griffons to serve in our armed forces, in exchange for a cache of firearms. They cite the need for arming their domestic peacekeepers, but do we currently require such a trade?"
+
+Option A: "Request granted."
+  - add_manpower = 50000
+  - add_manpower = -50000
+  - triggers: gryphianhost.243
+
+Option B: "We cannot spare any firearms at the moment."
+  - triggers: gryphianhost.244
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.243 [triggered by gryphianhost.242]
+--------------------------------------------------------------------------------
+Title: "Firearms Delivered!"
+Description: "The Lord Protector has understood our need, and agreed with the trade. Trucks containing valuable firearms will be arriving in the following days."
+
+Option A: "Excellent."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryphianhost.244 [triggered by gryphianhost.242]
+--------------------------------------------------------------------------------
+Title: "Request Denied!"
+Description: "Unfortunately, the Lord Protector has declined our request. He states that currently, all weapons are required for the warfront and cannot be spared for pacified border marches."
+
+Option A: "A pity."

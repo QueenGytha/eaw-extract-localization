@@ -1,0 +1,70 @@
+================================================================================
+FOCUS: LCT_curtail_the_militery
+================================================================================
+Name: "Curtail the Military"
+Description: "After the events of February 4th, the military's role within Lake City's affairs has come into question. For too long, the Lake City council has been in service of the military, rather than the military in the service of the council. Action must be taken to rectify this issue and neuter the military's political presence."
+
+Prerequisites: LCT_democracy_prevails
+Cost: 20 days
+
+Effects:
+  - add_ideas = LCT_civilian_government
+  - remove_ideas = LCT_rising_militarism
+  - Grants Idea: "Civilian Government"
+    Description: "In the aftermath of February 4th, Wavebreaker and the SDP have moved towards rooting out the military's influence within Lake City's politics. While this move has ensured the loyalty of Lake City's bureaucrats, it has also brought the new administration into direct conflict with the military, an organization known to react violently to such confrontations."
+  - triggers: lakecity.23
+  - triggers: lakecity.24
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.23
+--------------------------------------------------------------------------------
+Title: "Anti-Military Actions in Lake City"
+Description: "In recent years, the army of Lake City has been projecting an increasing amount of influence within the society and politics of its nation. They have orchestrated politically motivated assassinations, created border feuds with Griffon nations, and have made their presence obvious in every aspect of life.
+
+This has been very worrisome for our administration, as more extremist branches of the Lake City army have been pushing for a Lake City independent of the River Coalition. This would greatly weaken the Coltstream Accord and open up our lands to further invasion and raids.
+
+However, the recent election of Wavebreaker, and his harmony-aligned Social Democrats, have seen the civilian government adopt a comprehensive platform to curtail the military's influence.
+
+This military will not take this lying down however, and we can expect a new era of political violence. Yet, by offering military and security assistance to Wavebreaker's government, we can help them in this transitional period."
+
+Option A: "We must ensure that this movement succeeds."
+
+Option B: "We should leave them to their own devices."
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.25
+--------------------------------------------------------------------------------
+Title: "Assassinatinon Attempt on Wavebreaker"
+Description: "A gunshot rang out through the streets of Jezeragrad today, followed immediately by the rapid rattle of machine gun fire. Then a pause, an explosion, and a few more gunshots. After this brief tremor of violence all was silent.
+
+In the aftermath, four junior officers of the Lake City army were dead, along with five Ponies of Grand Mayor Wavebreaker's personal entourage. An attempt had been made on his life but through quick thinking the mayor managed to avoid his demise.
+
+While today's council meeting has been cancelled, the vigour of the SDP to curtail the military has only been strengthened. It is expected that the coming days will see a series of new anti-military legislations drafted and voted into law."
+
+Option A: "Harmony will not be stopped!"
+  - add_stability = -0.05
+
+--------------------------------------------------------------------------------
+EVENT: lakecity.26 [triggered by lakecity.25]
+--------------------------------------------------------------------------------
+Title: "Wavebreaker Assassinated!"
+Description: "A gunshot rang out through the streets of Jezeragrad today, followed immediately by the rapid rattle of machine gun fire. Then a pause, an explosion, and a few more gunshots. After this brief tremor of violence all was silent.
+
+In the aftermath, two junior officers of the Lake City army were dead, along with eight Ponies of Grand Mayor Wavebreaker's personal entourage. During the fighting, the Grand Mayor caught a piece of shrapnel to his leg, severing an artery. He bled out mere blocks from the ambush.
+
+In his place, the military has put in power Westerly Leeward, mandating that he will finish Wavebreaker's term. It is expected that Leeward will reverse many of the anti-military measures put in place by the Wavebreaker administration."
+
+Option A: "The horror!"
+  - add_stability = -0.10
+
+--------------------------------------------------------------------------------
+EVENT: lakecity_news.9 [triggered by lakecity.26]
+--------------------------------------------------------------------------------
+Title: "Grand Mayor Wavebraker Assassinated"
+Description: "[This.GetNewspaperHeader]Gundfire erupted in the streets of Jezeragrad today, between officers of the Lake City army and the personal entourage of Grand Mayor Wavebreaker. During the ambush, Wavebreak was injuried by an exploding grenade which severed one of his arteries.
+
+He died mere minutes after the injury was sustained. In the aftermath, the Lake City army has put in power Westerly Leeward to run the affairs of state. He is expected to reverse many of the anti-military legislations made by the Wavebreaker government."
+
+Option A: "Time to put things right."
+
+Option B: "How horrible!"

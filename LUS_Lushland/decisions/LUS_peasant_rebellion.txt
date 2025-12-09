@@ -1,0 +1,33 @@
+================================================================================
+DECISION: LUS_peasant_rebellion
+================================================================================
+Name: "Peasant Rebellion"
+
+One-time decision
+
+Triggered Events:
+  - lushi.15
+
+--------------------------------------------------------------------------------
+EVENT: lushi.15
+--------------------------------------------------------------------------------
+Title: "The Peasants War!"
+Description: "A mass revolt has occurred throughout the countryside. Peasants occupied towns and villages, armed with firearms and sometimes just pitchforks and torches. Many soldiers are sympathetic to them and have rallied to their side. The mob is now marching towards the last remaining aristocratic strongholds, determined to earn their freedom by force!"
+
+Option A: "Fight the mob!"
+  - add_ideas = LUS_army_of_nobles
+  - add_ideas = LUS_peasant_army
+  - start_civil_war
+  - Grants Idea: "Army of Nobles"
+  - Grants Idea: "Peasant Army"
+
+Option B: "Join the revolution!"
+  - add_ideas = LUS_peasant_army
+  - add_ideas = lack_of_scientists1
+  - add_ideas = LUS_army_of_nobles
+  - start_civil_war
+  - Grants Idea: "Army of Nobles"
+  - Grants Idea: "Peasant Army"
+  - Grants Idea: "Broad Illiteracy"
+    Description: "A clear majority of the population in this nation is completely unable to read or write, though the number of literate citizens is by no means small. There is some basic education whose availability is limited. Skilled workers capable of understanding complex written instructions are in high demand."
+

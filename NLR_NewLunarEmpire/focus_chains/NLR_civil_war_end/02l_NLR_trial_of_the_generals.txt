@@ -1,0 +1,112 @@
+================================================================================
+FOCUS: NLR_trial_of_the_generals
+================================================================================
+Name: "Justice Above All Else"
+Description: "Alongside many captured prisoners of war are their war-leaders. Celestia herself has already been dealt with in an unspecified manner, but there still remains the need to give these rabblerousers a fair and honest trial. If they show proper reverence to the new rule, and forsake their past oaths, the punishment may be more lenient."
+
+Prerequisites: NLR_the_matter_of_religion
+Cost: 4 days
+
+Effects:
+  - triggers: lunas.19
+
+--------------------------------------------------------------------------------
+EVENT: lunas.19
+--------------------------------------------------------------------------------
+Title: "The Solarist Trials"
+Description: "Celestia has been banished, but we've managed to capture most of the Solarist generals and leaders. Though it is within our Empress' right and ability to simply banish them, she has chosen to put them on trial. The mewling of the populace has demanded attention, and the Empress has chosen to give the accused at least the chance to plead their case before her. Their guilt may be beyond doubt, but the display will serve to reinforce Her absolute power over her subjects, and maybe there are even those who can be turned to serve Her?"
+
+Option A: "This would be so much quicker if we could just shoot them."
+  - add_political_power = 25
+  - triggers: lunas.20
+
+--------------------------------------------------------------------------------
+EVENT: lunas.20 [triggered by lunas.19]
+--------------------------------------------------------------------------------
+Title: "The Trial of Commander Fast Clip"
+Description: "Commander Fast Clip served in the Wonderbolts as a drill sergeant as well as Captain Spitfire's second in command. Many of his duties were administrative and he helped with organizing the Equestrian military during the civil war, not the least when it came to training soldiers. Yet at the same time, our reports indicate that he always has been loyal to Equestria, not to its ruler, and maybe this can offer an alternative. If presented with a choice between a lifetime rotting away in prison, and one serving Equestria's new ruler, maybe he will be open to bowing to the Night? Converting one of Celestia's vaunted Wonderbolts to Her service would be a fine trophy. "
+
+Option A: "Throw him in a dungeon."
+  - add_political_power = -25
+  - add_stability = 0.025
+  - triggers: lunas.21
+
+Option B: "Make him an offer."
+  - add_political_power = 25
+  - add_stability = -0.025
+  - triggers: lunas.21
+
+--------------------------------------------------------------------------------
+EVENT: lunas.21 [triggered by lunas.20]
+--------------------------------------------------------------------------------
+Title: "The Trial of Commander Whiplash"
+Description: "Commander Whiplash is not a very famous Wonderbolt, but he has been a long-serving and relentless Solarist ever since he joined, and there is no hope of convincing him to bow before the Night. At the same time, there are few crimes against the Night that can actually be pinned on him. His execution would cause too much of a stir, especially since he has offered to swear an oath to never raise a hoof against the Night if that is what it takes. Clemency is out of the question, but maybe he could be given exile instead? Throwing him out of the Empire would be one form of mercy, after all. "
+
+Option A: "Imprison him."
+  - add_political_power = -25
+  - add_stability = 0.025
+  - triggers: lunas.22
+
+Option B: "Exile him."
+  - add_political_power = 25
+  - add_war_support = -0.025
+  - triggers: lunas.7
+  - triggers: lunas.22
+
+--------------------------------------------------------------------------------
+EVENT: lunas.22 [triggered by lunas.21]
+--------------------------------------------------------------------------------
+Title: "The Trial of Commander Soarin"
+Description: "Commander Soarin was, to say the least, one of the most popular commanders in the Solarists' army, mostly because of his fame as a Wonderbolt. However, he has declined any and all offers we've made him in an effort to convince him to serve the Empress, and thus She has been left in a situation where there are no easy options. Imprisonment and banishment would cause equal stir, yet her judgement must pass."
+
+Option A: "Imprison him and throw away the key."
+  - add_political_power = -25
+  - add_stability = 0.025
+  - triggers: lunas.23
+
+Option B: "Exile him to Yakyakistan."
+  - add_political_power = 25
+  - add_stability = -0.025
+  - triggers: lunas.7
+  - triggers: lunas.23
+
+--------------------------------------------------------------------------------
+EVENT: lunas.23 [triggered by lunas.22]
+--------------------------------------------------------------------------------
+Title: "The Trial of Prince Blueblood"
+Description: "The Blueblood that lived before the Civil War might as well be a completely different pony from the stallion that served as one of the Solarists' top commanders during the civil war. The respect he commanded in this role as well as his high status among the nobility meant that converting him was one of Her Majesty's premier goals, and she presented him with the offer before the trial. Blueblood's answer, as it turned out, came within the hour.
+
+"To Her Highness Princess Luna (I have no intent of acknowledging your new, absurd name)
+
+Thank you for your letter regarding a general's commission in your forces. Under no circumstances do I consent to this kind of obscene bribe, and ask that I am presented with no further offers of this nature. Disregarding the treason it would entail, the oath about "Serving the Night" is as absurd as it is pointless, and it is my firm intent to not take any position in Equestria until lady cretin and criminal traitor have ceased appointing generals, and preferably ceased everything else as well. There is nothing you or your slaves can offer me, for my one desire at the moment is that the fires of Tartarus may wipe clean the world in which these kinds of deranged lunacies are bred out of villains' degenerated couplings with traitors. 
+
+Yours
+Prince Blueblood."
+
+Her Majesty was enraged enough that she almost had him summarily executed, yet the realization that this was likely the intent in order to forment unrest among her subjects calmed her. Blueblood will stand trial like all others, even if mercy has long since passed from Her Majesty's mind."
+
+Option A: "Let him rot in house arrest!"
+  - add_stability = 0.05
+  - triggers: lunas.24
+
+Option B: "Let him see how haughty he'll be in exile!"
+  - add_political_power = 50
+  - triggers: lunas.7
+  - triggers: lunas.24
+
+--------------------------------------------------------------------------------
+EVENT: lunas.24 [triggered by lunas.23]
+--------------------------------------------------------------------------------
+Title: "The Trials Are Over"
+Description: "With Prince Blueblood's trial over, the so called "Solarist Trials" are finally finished, and the enemy leaders have been properly dealt with. The fact that they were given actual trials have surprised many, and undercut some of the more fervent rabble rousers. Though the Empress is the final word in the Lunar Empire, the law nevertheless hold sway, and those who claim that the ponies of Equestria will be left in anarchy and at her whims have no leg to stand on. It is clear to her closest servants that the process - not the least Blueblood's reply to her offer - vexed her greatly, but in return, her grip on Equestria has tightened as she showed her subjects that contrary to the rabble-rousers doomsday prophecies, there would still be rule of law under her."
+
+Option A: "Back to business."
+  - set_country_flag = NLR_trials_over
+
+--------------------------------------------------------------------------------
+EVENT: lunas.7 [triggered by lunas.24]
+--------------------------------------------------------------------------------
+Title: "An Exile From The Lunar Empire"
+Description: "Rumours have spread that the Lunar Empire is currently holding trials for captured generals from the opposing side. Princess Celestia's loyalists seem to receive little mercy and are either imprisoned or exiled. One such banished pony has now arrived in our country, offering us his services as an officer in the army. He swears loyalty to us and seems trustworthy enough."
+
+Option A: "He can be useful to us."

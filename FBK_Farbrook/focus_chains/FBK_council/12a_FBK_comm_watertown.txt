@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: FBK_comm_watertown
+================================================================================
+Name: "[Root.WATCommieOrNotTitle]"
+Description: "[Root.WATCommieOrNotDesc]"
+
+Prerequisites: FBK_looking_outward
+Cost: 8 days
+
+Effects:
+  - create_wargoal
+  - triggers: FBK.33
+
+--------------------------------------------------------------------------------
+EVENT: FBK.33
+--------------------------------------------------------------------------------
+Title: "Farbrook Commune requests that we join N.E.S.U"
+Description: "The newly-installed Communist government of Farbrook has emerged from the turmoil of revolution and is now looking outwards to spread their revolution. They have come forward with a proposal that we join together in revolutionary fellowship, and join a socialist economic and military union of the Northeastern states."
+
+Option A: "Of course, Comrades!"
+  - triggers: FBK.34
+
+Option B: "This sounds too reactionary for us..."
+  - triggers: FBK.35
+
+--------------------------------------------------------------------------------
+EVENT: FBK.34 [triggered by FBK.33]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Joins N.E.S.U!"
+Description: "Excellent news, Comrade-Secretary! [From.GetName] has seen the value in socialist brotherhood, and has agreed to join N.E.S.U."
+
+Option A: "Wonderful!"
+
+--------------------------------------------------------------------------------
+EVENT: FBK.35 [triggered by FBK.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Rejects Us!"
+Description: "Dire news, Comrade! [From.GetName] has foolishly spurned our offer of socialist friendship and has refused to take part in N.E.S.U!"
+
+Option A: "Revisionists! Class traitors! The workers must unite, or they will be enslaved again!"
+  - create_wargoal
+
+Option B: "It would not be very socialist of us to force them to unite by violence."

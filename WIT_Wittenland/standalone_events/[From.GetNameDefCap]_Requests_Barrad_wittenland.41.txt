@@ -1,0 +1,117 @@
+================================================================================
+EVENT CHAIN: wittenland.41
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: WIT_decisions.txt
+  [DECISION] WIT_request_barrad_state "Request Barradian Regions"
+           from: WIT_decisions.txt
+  [DECISION] FROM FROM
+           from: WIT_decisions.txt
+
+Events in chain: wittenland.41, wittenland.42, wittenland.43, wittenland.44, wittenland.45, wittenland.46
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.41
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Requests Barrad"
+Description: "An envoy has arrived in [Root.Capital.GetName] from Wittenland, delivering us a message from their leader [From.GetLeader]. While they are pleased that the Pentarchy has been overthrown, they are now formally requesting us to cede the unlawfully occupied Barradian territories to them. The Barrad Magocracy never formally seceded from the Kingdom, meaning they consider Barrad to be their rightful land.
+
+We could simply accept the request and vacate the area, allowing the Wittenlanders to reclaim the magically corrupted wasteland. The Barradian ponies wholeheartedly wish to rejoin their homeland, and would be happy if we do this. Alternatively, we could refuse. This will worsen our relations and anger the local populace, but perhaps they will try to offer something in return. This way we could profit from the ceding of land."
+
+Option A: "Let them have the wasteland."
+  - add_political_power = -50
+  - triggers: wittenland.42
+
+Option B: "Politely refuse."
+  - triggers: wittenland.43
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.42 [triggered by wittenland.41]
+--------------------------------------------------------------------------------
+Title: "Barrad Returned To Us"
+Description: "The envoy we sent to [From.Capital.GetName] has returned back home, carrying a response from their leader [From.GetLeader]. Thankfully, they have wisely decided to accept our request and have ordered their garrisons to vacate Barrad immediately, allowing us to reclaim the area for Wittenland. Today is a day of celebration, as after all these decades Barrad is finally free!"
+
+Option A: "Rejoice!"
+  - add_political_power = 50
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.43 [triggered by wittenland.41]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses"
+Description: "The envoy we sent to [From.Capital.GetName] has returned back home, carrying a response from their leader [From.GetLeader]. Unfortunately, they have refused our requests and continue to unlawfully occupy Barradian territory. However, they mentioned in their response that they are open to further talks, and might be willing to cede Barrad for a price."
+
+Option A: "I think they'll take good care of Barrad."
+  - add_political_power = -50
+  - add_stability = -0.1
+  - set_country_flag = WIT_barrad_abandoned
+
+Option B: "Offer payment."
+  - triggers: wittenland.44
+
+Option C: "How dare they! Prepare for war."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.44 [triggered by wittenland.43]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Offers Payment"
+Description: "Once again an envoy has come from Wittenland, with another offer from [From.GetLeader]. Now they are willing to pay a substantial amount of gold for the period of one year, if we in return allow them to reclaim Barrad. It is a good offer, but some commanders in the military grumble that we shouldn't simply sell land which was bought with blood and steel."
+
+Option A: "We shall sell Barrad to them."
+  - add_political_power = 25
+  - add_timed_idea
+  - Grants Idea: "Payment For Land"
+    Description: "In the interest of avoiding further tension, [WIT.GetNameDef] has agreed to provide us a monetary concession in exchange for the territory they have claimed."
+  - triggers: wittenland.45
+
+Option B: "They must pay the iron price for Barrad."
+  - add_stability = -0.05
+  - triggers: wittenland.46
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.45 [triggered by wittenland.44]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Agrees To Pay"
+Description: "Our envoy has once again come back from [From.Capital.GetName]. He brings good news: [From.GetLeader] has agreed to cede Barrad in return for one year of regular payments of gold and other precious metals. It's a high price to pay for such damaged and scarred land, but the ponies of Barrad rejoice and are eager to rejoin their homeland once more."
+
+Option A: "Wonderful."
+  - add_political_power = 25
+  - add_timed_idea
+  - Grants Idea: "Paying For Land"
+    Description: "Diplomatic successes have given us our lands, but the cost is high, giving Wittenland much less breathing room with its budget. Nonetheless, everypony can agree that it is a joyous moment for Wittenland's history to have its rightful territory once more."
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.46 [triggered by wittenland.44]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refuses To Pay"
+Description: "Our envoy has once again come back from [From.Capital.GetName]. He brings bad news: [From.GetLeader] has refused to cede Barrad, despite us offering generous payments of gold for one year. It seems we cannot reclaim Barrad with diplomacy. In this case, the sword might be mightier than the pen."
+
+Option A: "Enough talk. Barrad won't liberate itself."
+  - add_political_power = -25
+  - add_war_support = 0.1
+  - declare_war_on
+
+Option B: "We cannot attack our ally, so let them have Barrad."
+  - add_political_power = -50

@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: LSP_what_friends_remain
+================================================================================
+Name: "Anypony Out There?"
+Description: "There were many other small states cast adrift in the Civil War. We must band together under a common banner if we are to survive the oncoming storm."
+
+Prerequisites: LSP_out_in_the_cold
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.79
+
+--------------------------------------------------------------------------------
+EVENT: lsp.79
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Proposes Defensive Pact"
+Description: "Harmony is swiftly vanishing from the continent, but we are not the only bright spot in Equus. Las Pegasus, once one of Equestria's major cities, broke away when the civil war started and now is one of the last vestiges of free harmony. To protect what is left, Las Pegasus has suggested that we sign a mutual defensive pact, to hopefully deter any attackers. And if that fails... to fight for what is good and right in the world."
+
+Option A: "We must defend what is left."
+  - triggers: lsp.80
+
+Option B: "We cannot afford it."
+  - triggers: lsp.81
+
+--------------------------------------------------------------------------------
+EVENT: lsp.80 [triggered by lsp.79]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Signs!"
+Description: "[From.GetName] has graciously accepted our offer of a mutual defensive pact to defend harmony on Equus. Both of our nations are a little saver from today onwards."
+
+Option A: "There is still hope."
+
+--------------------------------------------------------------------------------
+EVENT: lsp.81 [triggered by lsp.80]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses to Sign!"
+Description: "[From.GetName] has refused to sign our defensive treaty, keeping harmonic forces on Equus divided and an easy target to those that would do us harm. We must update our defensive plans and hope that we will be able to stand on our hooves."
+
+Option A: "We will perish alone."

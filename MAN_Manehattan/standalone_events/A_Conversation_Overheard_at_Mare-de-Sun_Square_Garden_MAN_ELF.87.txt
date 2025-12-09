@@ -1,0 +1,54 @@
+================================================================================
+EVENT CHAIN: MAN_ELF.87
+
+TRIGGERED BY:
+  [EVENT] MAN_ELF.87
+
+Events in chain: MAN_ELF.87, MAN_ELF.88, MAN_ELF.89
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.87
+--------------------------------------------------------------------------------
+Title: "A Conversation Overheard at Mare-de-Sun Square Garden"
+Description: "\"We can't afford to slip up before we've even gotten started! Don't you understand?\"
+\"It's going to be fine! Security there is lax, and the great and powerful T-\"
+\"Ahem.\"
+\"Right. Anyway, it's too late to call it off now. Our team is en route and it will strike tonight! Their production capabilities will be set back for weeks, if not more! Isn't it worth the risk?\"
+\"Look, if you really believe this will work then I trust you. But to strike at the capitol- wait, who's that pony?\"
+This is where our transmission cuts off. It seems we have lost one of our infiltrator moles in the resistance. No matter; we must act fast. The Harmonic Resistance is attacking one of our production centres, which could mean either the military dockyards of Bronclyn or the Manehattan Arsenal at the heart of the megalopolis. We only have one unit of jaegers in reserve, and time is of the essence. There's simply neither the personnel nor resources to secure both locations. We'll just have to guess where to go."
+
+Option A: "The dockyards are the target."
+  - triggers: MAN_ELF.88
+
+Option B: "I think it's the arms factory."
+  - triggers: MAN_ELF.89
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.88 [triggered by MAN_ELF.87]
+--------------------------------------------------------------------------------
+Title: "Manehattan Resistance Sabotages Factory"
+Description: "[This.GetNewspaperHeader]Late last night, a group of alleged Resistance members attacked an arms factory - the Manehattan Arsenal - at the heart of the capitol. The culprits had approached the target under the cover of darkness and broken into it through an unsecured window, damaging expensive equipment and destroying stock, making their escape before the night guards had a chance to apprehend them. The Lady Protectress Lilac has assured the population that the attack was a lone wolf terrorist act and that the pony terrorists would be found soon, but the attack has hampered the Protectorate's armament production capabilities and humiliated the security forces that were stationed in the dockyards in anticipation of another attack. Anonymous sources even allege that the attack is part of a greater plot to overthrow Changeling rule in the region."
+
+Option A: "Damn it... damn it! Damn it all!"
+  - add_political_power = -50
+  - add_stability = -0.025
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.89 [triggered by MAN_ELF.87]
+--------------------------------------------------------------------------------
+Title: "Manehattan Resistance Plot Foiled"
+Description: "[This.GetNewspaperHeader]Late last night, a group of Harmonic Resistance operatives were arrested in a foiled attack on the Manehattan Arsenal - an arms factory at the heart of the capitol. Under the cover of darkness, the culprits had approached their target unseen by law enforcement patrols, but authorities had intercepted the plans and set up an ambush unit in the path of the would-be saboteurs. As soon as the ponies approached, the changeling soldiers took them by surprise and a fierce firefight broke out. Within minutes, the Resistance attack team had been subdued and all its members had been apprehended and taken in for interrogation. The Lady Protectress Lilac has hailed the incident as a victory against criminals and subversives and has promised to continue keeping the population of the East Coast safe from terrorism."
+
+Option A: "That should teach them a lesson."
+  - add_political_power = 50

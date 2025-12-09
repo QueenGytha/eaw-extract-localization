@@ -1,0 +1,43 @@
+================================================================================
+FOCUS: WIT_food_problem
+================================================================================
+Name: "The Food Problem"
+Description: "As population grows, so does the need for more produce. Wittenland itself is sparse on suitable land, however. While the simple solution would be to increase food imports, it would be costlier in the long run and subject to the whims of our trading partners. Alternatively, we could expand traditional Wittenlandic terrace farms, which would be time consuming, yet effective. The choice is on [WIT.GetLeader]."
+
+Prerequisites: (WIT_hire_diamond_dogs OR WIT_ivanhorn_dam)
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.10
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.10
+--------------------------------------------------------------------------------
+Title: "Question of Food Security"
+Description: "As Wittenland continues to develop, the issue of food security becomes ever more important. If we want our population and cities to keep growing, we will need to secure our supply of food. Currently, because of Wittenland's mountainous terrain, infertile soil and lack of pegasi to manage weather, we are reliant on limited food imports from neighbouring countries, primarily Lake City and River Republic. At the present, the price of food is high because there isn't enough of it produced and imported. Something must be done about the matter before malnourishment becomes a problem.
+
+The leading advisors in our government have proposed two solutions to [Root.GetLeader]. First, we could sign additional trade agreements with other nations to increase our imports of food even further. This is a quick and easy solution that is, however, quite expensive, as we'll have to buy food from abroad. The other solution is to seek self-reliance on food with new farming methods. We could, for example, invest in terrace farming, which has traditionally been used in eastern Zebrica. This would allow our farmers to increase crop yields by exploiting marginal lands that are currently unused. However, it is a large-scale project that will require several years and thousands of workers to complete.
+
+It is now up to [Root.GetLeader] to decide which solution to implement. The decision must be made soon, as the demand for food keeps growing."
+
+Option A: "We will increase our food imports."
+  - add_ideas = WIT_food_imports
+  - Grants Idea: "Increased Food Imports"
+    Description: "Wittenland's mountainous terrain has never been conductive for agriculture, and what was suitable was harried by Cossack raiders. Although their raids are no longer a daily worry, the exponential population growth caused by influx of industry requires a solution, lest starvation breaks out. This is settled by importing various grains from the other Riverpony nations."
+
+Option B: "We will construct terrace farms."
+  - triggers: wittenland.11
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.11 [triggered by wittenland.10]
+--------------------------------------------------------------------------------
+Title: "Terrace Farms Complete"
+Description: "After several years of hard work, the nationwide project of clearing additional farmland is complete. Mountain slopes have been cut into series of flat steps, with stairs and channels connecting them. These will allow efficient use of shallow soil and makes irrigation of crops easy. We now have thousands of additional hectares of farmland ready to be used by our farmers, who have been educated on managing terrace farms so they can minimize soil erosion and maintain the channels and terraces in good condition.
+
+The first harvest will be ready within a year, and it is expected our harvest will have almost doubled in size. With this, we can hopefully stop relying so heavily on food imports, and have more than enough affordable domestic food to feed every hungry mouth in our nation."
+
+Option A: "We can now feed ourselves."
+  - add_political_power = 75
+  - add_ideas = WIT_terrace_farms
+  - Grants Idea: "Terrace Farming"
+    Description: "Resembling steps cut into slopes, terracing is the innovative solution for Wittenland's lack of fertile plains. Not only are they safely located, near mountain strongholds, but they are also ecologically friendly. The time required to properly transform slopes into terraces is not an issue when it comes to solving the problem of food. Everypony will have enough for their plate."

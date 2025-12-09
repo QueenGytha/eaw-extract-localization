@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: MAN_republic_1_d
+================================================================================
+Name: "Promises of Stability"
+Description: "Lady Lilac believes that the average pony will be content with giving up some freedoms in exchange for a return to normalcy after years of war and insurrection. The Ost-Kommando has drafted an ambitious programme to increase the access of civilian and luxury goods to our citizens, granting them the much-needed comfort and freedom to pursue their interests - instead of pursuing us."
+
+Prerequisites: (MAN_republic_1_a OR MAN_republic_3) AND MAN_republic_1_c
+Cost: 2 days
+
+Effects:
+  - add_stability = 0.05
+  - remove_ideas = MAN_collaborator_power_2
+  - set_country_flag = MAN_only_three_divisions_to_put_down_uprisings_flag
+  - Grants Idea: "Public Hostility - Serious"
+    Description: "Stage §Y2§! of 3.\nThere is no denying that Lilac's Changeling soldiers are an unwelcome host of foreign occupiers. The ponies of Manehattan and the eastern cities, cosmopolitan as they may be, bear a great deal of resentment towards our regime. Their lack of cooperation means that vital organs of government and industry are crippled without their willing collaboration."
+  - Grants Idea: "Public Hostility - Manageable"
+    Description: "Stage §Y3§! of 3.
+There is no denying that Lilac's Changeling soldiers are an unwelcome host of foreign occupiers. The ponies of Manehattan and the eastern cities, cosmopolitan as they may be, bear a great deal of resentment towards our regime. Their lack of cooperation means that vital organs of government and industry are crippled without their willing collaboration."
+  - triggers: MAN_ELF.103
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.103
+--------------------------------------------------------------------------------
+Title: "And Now, A Special Broadcast."
+Description: "Have you been suffering under the recent events?
+Have you been taking the sad pill?
+Have you been in the bad mood lately?
+Why not indulge in the new Prosperity Program? For all ponies of Manehattan, if you are eligible for love donations, the Kommando will give you 100 bits for every unit of love that you donate, that you will then be able to spend on the new luxuries imported from Griffonia and Vesalipolis! The Kommando will provide for all citizens, as long as they have the money to spend. But money is enough to go around. So take out a mortgage on your home and indulge in the pleasures of a modern society. The new society awaits!"
+
+Option A: "Who said money couldn't buy happiness?"
+  - add_political_power = 50
+  - Grants Idea: "The Bilateral Commission for the Betterment and Progress of Manehattan"

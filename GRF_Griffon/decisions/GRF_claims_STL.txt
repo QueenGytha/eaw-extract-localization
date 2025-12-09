@@ -1,0 +1,30 @@
+================================================================================
+DECISION: GRF_claims_STL
+================================================================================
+Name: "Formally Claim the Mountain Commune"
+
+Cost: 25 political power
+One-time decision
+
+Triggered Events:
+  - griffons.97
+  - griffons.99
+
+--------------------------------------------------------------------------------
+EVENT: griffons.97
+--------------------------------------------------------------------------------
+Title: "Our Town Is Ours!"
+Description: "The bartender fiddled with the radio, tuning it this way and that as he tried to find the colonial broadcast channel. "When's the last time we listened to that?: he asked himself. He was met with a battery of replies from the patrons huddled around him, mostly telling him to hurry up and pour them a drink. Finally, static sputtered from the speaker, and a warbled voice came into focus.\n\n"-And what's this 'Our Town' business anyway?!" The marshal's voice came out, clear as day. "We let Severyana have that land out of honour! We let Stalliongrad keep it because we're not a bunch of warmongers! But now they have the gall to- to use that little outpost to plot against us? Well, to that I say: TARTARUS NO!"\n\n"That's OUR territory! That's OUR land! That's OUR town!"\n\nThe bartender blinked in shock. In fact, the whole bar had gone silent from the brash declaration against that little pony commune in the south. Suddenly, a very drunk griffon from the back of the bar spoke- well, slurred. "He has a point, y'know!"
+
+Option A: "This town is our town~ This town is our town~"
+  - triggers: griffons.99
+
+--------------------------------------------------------------------------------
+EVENT: griffons.99 [triggered by griffons.97]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Claims [STL.GetName]!"
+Description: "After a fiery radio broadcast by Marshal Erwin Highhill, Nova Griffonia has formally denounced the legitimacy of [STL.GetName]! Among many things, they cited growing tensions between them and Stalliongrad, as well to the widespread rumours of our territory serving as supply hubs for Soviet forces. While we have vehemently denied these claims, they have fallen on deaf ears, and now the future of [STL.GetName] is cast into shadow."
+
+Option A: "We're just surprised it took this long..."
+  - add_war_support = 0.05
+

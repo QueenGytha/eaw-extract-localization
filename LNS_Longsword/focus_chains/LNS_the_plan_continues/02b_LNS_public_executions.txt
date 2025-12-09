@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: LNS_public_executions
+================================================================================
+Name: "Public Executions"
+Description: "Clearly, the traitors haven't learned their lesson yet. A public display of what happens to those who oppose us will cow them. Let the corpses hang for a while, too, so that it is perfectly clear what it means to cross the Count."
+
+Prerequisites: LNS_the_plan_continues
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.65
+
+--------------------------------------------------------------------------------
+EVENT: longsword.65
+--------------------------------------------------------------------------------
+Title: "Public Executions"
+Description: "The Army has been purged and we call the shots now, literally. After a tedious month in waiting the time has arrived for our brand new pure minded Longsword military to roll out into the open public and begin a social purification of our enemies! Communist, pony, any other brand of traitor... All will be purged one way or another. From the public hourly hangings in the Capital, to the numerous executions happening in the countryside. There are plenty of mass graves to be filled, and there is more than enough ammunition for such a task. There are no shortages of treasonous rats here, nor a shortage of Reformisten warriors!"
+
+Option A: "Death to the cancer of our country!"
+  - add_stability = 0.07
+  - add_manpower = -2500
+  - add_manpower = -3000
+  - triggers: longsword.66
+
+--------------------------------------------------------------------------------
+EVENT: longsword.66 [triggered by longsword.65]
+--------------------------------------------------------------------------------
+Title: "Partisan Reprisals"
+Description: "Well... We underestimated the strength of the resistance and it seems they were waiting for this moment to strike out. Barely a week has passed since we began our social cleansing, and already there has been numerous organised retaliations across the more disloyal provinces of the country. Town squares being overrun outright with any government workers or Reformisten members getting shot, hanged, or worse. These Partisan animals have struck hard in our moment of glory, we'll need to regroup and plan another string or executions lest we lose control of the situation.
+
+The Resistance is a very, very real threat..."
+
+Option A: "...Wait, just a..."
+  - add_political_power = -25
+  - add_stability = -0.02
+  - add_manpower = -750
+  - set_country_flag = LNS_stronger_partisans
+  - triggers: longsword.67
+
+--------------------------------------------------------------------------------
+EVENT: longsword.67 [triggered by longsword.66]
+--------------------------------------------------------------------------------
+Title: ""Mysterious" Disappearances"
+Description: "Things just went from bad to worse, as reports are now coming in from across the country of multiple key personnel going missing for any array of reasons. Apparent abandonment of station, tall tales of pursuing forbidden love, anti-partisan operations going wrong... The list goes on! There's far too many of these reports to even count off as genuine too... it's... almost as if...
+
+That's it! The military is still compromised! Our previous month's purges were not enough to contain this cancer, there is no other solution then for another round! There is no other explanation for these numerous "disappearances" than to proclaim we have not been thorough enough...
+
+We must act quickly, in fact quickly is an understatement! We must act now!"
+
+Option A: "...Moment."
+  - add_political_power = -25
+  - add_stability = -0.02
+  - add_manpower = -800
+  - set_country_flag = LNS_military_government_pony_units

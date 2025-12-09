@@ -1,0 +1,173 @@
+================================================================================
+FOCUS: ABY_fate_of_old_order
+================================================================================
+Name: "The Fate Of The Old Order"
+Description: "Though the monarchs themselves managed to escape abroad, alongside many nobles, our brave soldiers did manage to capture quite a few leading figures of the ancient regime. Some ex-slaves are very... vocal about giving them the ultimate punishment, while others call for moderation. The transitional government will have to decide what to do with them."
+
+Prerequisites: ABY_trans_rights_government
+Cost: 4 days
+
+Effects:
+  - triggers: abyssinia.164
+  - triggers: abyssinia.173
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.164
+--------------------------------------------------------------------------------
+Title: "Day Of Judgement"
+Description: "The central hall of the former royal palace emptied after the meeting of the transitional government concluded. Only a few creatures stayed behind: the head of the nation, Sharp Spear, who brooded in her seat, her feline advisor, Dejen Rees-Moggy, who shuffled some paperwork, and her trusted donkey general, Sennacherib, who glared at the others as they left.
+
+"Well that was a waste of time," Sharp snarled. "Why is it so hard for everyone to agree on something?"
+"Such is the nature of deliberative decision-making," Dejen explained and put his papers aside. "It seems you'll have the final say on the matter, as the head of state."
+"I thought I could take it easy after all my hard work organizing the revolution, but I guess not." She sighed. "To be fair, it is a tough decision to make."
+"No it's not," Sennacherib said with a snort filled with contempt. "Kill 'em all and be done with it."
+Dejen never glared at anyone, except now.
+"We have shed enough blood already," Sharp replied. "At least I have. But it is true that they are a potential threat to our security-"
+The grey cat was quick to interrupt. "They could be useful to us. I can act as an intermediary and ensure only those without strong loyalties to the monarchy will serve you."
+Sennacherib gnarled. "Are you serious? You should be grateful we spared you, and instead you just want to save your friends from justice!"
+"I assure you, I only have friends outside of work, and they are all civilians. I am not acting out of self-interest, I am simply trying to ensure a smooth transition to a new form of government."
+Sharp groaned. This was turning into a repetition of the meeting that had just ended. She'd have to make a decision or the arguing would never end."
+
+Option A: "We need any help we can get."
+  - add_political_power = -50
+  - add_stability = -0.1
+  - set_country_flag = ABY_com_integrate_cats
+  - triggers: abyssinia.169
+
+Option B: "Let them rot behind bars."
+  - add_stability = -0.05
+
+Option C: "Toss them into the ocean!"
+  - add_political_power = 100
+  - add_stability = -0.1
+  - add_manpower = -3000
+  - triggers: abyssinia.169
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.169 [triggered by abyssinia.164]
+--------------------------------------------------------------------------------
+Title: "The Patriotic Revolt"
+Description (variant 1): "Sharp Spear slammed the door open and rushed inside the headquarters of the Liberation Army. She witnessed complete chaos as all manner of creatures shouted over each other as they communicated with radio and telephone. Only one person was silent: Sennacherib. She rushed up to him and put a hoof on his shoulder. "What the buck is happening? It's four in the morning!"\nThe donkey calmly turned to face her. "A massive uprising, ma'am. We have lost contact with garrison units in multiple provinces. All we're getting are scattered reports from all over the country about armed cats attacking strategic locations. We're completely overwhelmed," he said calmly with no sign of worry or panic.\nSharp's breathing sharpened and quickened. "H-how did this happen? We had no warning or intel about this!"\nSennacherib shrugged. "You seemed pretty relaxed about things, so most of the army has been demobilized. We don't have an intelligence service and our garrisons are spread thin across the country. This was only a matter of time."\nSharp covered her face with her hoof and spoke with a quiet and weary voice. "By the gods, I'm sorry, I didn't expect such widespread resistance against us... we promised them nothing but good things, that we wanted to make Abyssinia a better place for everycreature. I guess... they didn't like that idea."\nThe donkey finally displayed emotion by snorting with contempt. "What did you expect from those feline fleabags? You can't save them, Sharp. The entire race is bent on enslaving others so they can be lazy and do nothing all day."\nShe stared at him in shock. "I... I know we've all had bad experiences with them, but you can't condemn all of them due to the actions of a small minority!"\n"This uprising is no small minority. The entire nation is up in arms against us. Against you. And what are you going to do? Apologize and surrender?"\nThe purple mare said nothing for a moment. Then, she said:"
+Description (variant 2): "No one really knows who the Patriot is. His identity is a well-kept secret and he spends much of his time in hiding, refusing to make any public appearances. Somehow, he became the supreme leader of the Abyssinian Patriotic Front, a devout nationalist resistance movement, yet only the higher ranking members of the organization know how or why. Theories and rumours about him spread like wildfire. Some theorize he is in fact King Gomez, a few claim King Mawkonnen has risen from the dead, while others say he is a former notorious bandit and murderer turned freedom fighter. Whatever the truth is, it is clear the Patriot will use any methods possible to liberate Abyssinia and enact brutal vengeance upon the enemies of felinekind."
+
+Option A: ""I will fight. Like I always have.""
+  - add_political_power = 100
+  - add_stability = -0.25
+  - add_war_support = 0.5
+  - set_country_flag = ABY_uprising_puppet
+  - clr_country_flag = ABY_slave_dec_unlocked
+  - declare_war_on
+  - start_civil_war
+  - triggers: abyssinia.170
+  - triggers: abyssinia.171
+  - triggers: abyssinia.177
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.170 [triggered by abyssinia.169]
+--------------------------------------------------------------------------------
+Title: "The Manedalusian Secession"
+Description: "The representative of the Manedalusian National Association, a pony just like Sharp Spear, presented to her a message. "A formal declaration of our secession, as promised."\n"Yes, yes, let's make it quick," she said with an exasperated sigh and took the document. "I'm supposed to be in a meeting with Sennacherib right now, though he is absent for some reason."\nThe pony put on a surface-level smile. "We apologize for the timing and wish for no hard feelings between Abyssinia and Manedalusia."\n"I'd call you opportunists, but then I'd be hypocritical. You are not interested in aiding us?"\n"Unfortunately, we have to secure control of our newly freed homeland first."\n"Right... well, as a Maregyptian mare I hope Maregypt respects your decision like I am forced to do now." She, too, stretched out her lips in a smile that was hardly friendly.\n"We shall see what happens. In any case, we will continue to fight for our independence as long as it takes."\n"You know, I can respect that attitude. My determination is what ultimately led to our triumph over the slavers."\n"It is a shame that triumph did not last long," the pony said with a sympathetic nod. "Good luck with your own struggles."\n"Yeah, whatever... now if you may excuse me, I have to find where my general went," Sharp said and without any further words trotted down a hallway. When the Manedalusian was out of sight, she crumpled the paper and tossed it away."
+
+Option A: "Everyone's fighting their own battles."
+  - triggers: abyssinia.46
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.46 [triggered by abyssinia.170]
+--------------------------------------------------------------------------------
+Title: "Uprising In Manedalusia"
+Description: "[ABY.GetNameDefCap] has had designs on Manedalusia as part of their foreign policy for several decades, and it seemed that they would do their utmost to maintain a stranglehold on the region. Said designs have all gone down in flames for a revolt broke out, chasing the cats out of Manedalusia, with the rebels declaring a free and independent state.\n\nThis presents an opportunity for our own interests. Manedalusia is not expected to last long on its own, with no significant allies to speak of. We could either prop them up to serve as our buffer state, or simply disregard their ideas of "freedom" and annex the entirety of the region through force."
+
+Option A: "We must protect Manedalusia!"
+
+Option B: "Now is our chance to take all of Manedalusia!"
+  - declare_war_on
+  - create_wargoal
+
+Option C: "Sometimes it is best to do nothing."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.171 [triggered by abyssinia.46]
+--------------------------------------------------------------------------------
+Title: "Betrayal"
+Description (variant 1): "Sharp shook her head and gulped. "Fahd, please tell me this is one of your jokes. Please."\nThe horse stallion gazed at the ground. "Sorry, Sharp. The reports all say the same thing. The donkeys are running rampant in the south and shooting everyone who isn't one of them. I don't understand why Sennacherib would do this..."\nThe pony mare gnashed her teeth. "No, I... I understand. The signs were there, I just refused to see them. Gods, how could I have been so stupid!" She let out a pathetic whine and almost started crying.\nFahd looked up, saw this and instinctively hugged her. While Sharp initially tried to squirm out of it, she could do little against Fahd's strength and gave up, clinging onto him and crying onto his chest.\n\nThe soldiers around them tried to act like nothing was happening, though many of them quickly glanced at their commanders.\n"Sharp..." Fahd whispered. "You have to calm down. Our guys will think you've given up when you act like this, and think they should give up too. They don't know you like I do. I know you'd never ever give up."\nSharp snorted and wiped her cheek. "Sorry, I just... had to get that out of my system. You're right, I'm stronger than this." She firmly pushed herself out of Fahd's embrace and put on a confident face as she turned to speak to her fighters. "Soldiers!" she said, her voice still strained, "I know everything seems bleak with the recent news, but I have no plans to surrender, lie down, and die! We didn't come this far to lose everything we fought for!" She looked at each and every soldier around her in the eyes, and finally at Fahd. "We will fight together, no matter what, until the bitter end!""
+Description (variant 2): "A proud Asstyrian donkey and a former soldier, who in his youth got into a heated argument that escalated into a hooffight. Afterwards he was sentenced into slavery for his crimes and was eventually sold abroad to an Abyssinian noble to work on their coffee plantation. Despite spending several decades in slavery, he never submitted and endured harsh physical and psychological punishments for his disobedience. He attempted to escape several times, was recaptured, was punished, was sold off to another noble, and so on, over and over again.\n\nWhen a group of slave rebels under Sharp Spear's command rescued him alongside many other slaves, he showed little gratitude, claiming that he had planned to escape again anyways. Yet soon enough, his determined and confident attitude had earned the respect of his fellow slaves. His military experience meant that he often complained about the incompetence of other slaves and asserted himself in a commanding role during several raids. One day, Sharp Spear recognized his talents and promoted him to one of the commanding officers of the slave liberation army. This proved to be controversial, as many soldiers under his command complained of his harsh discipline and unyielding attitude."
+
+Option A: "May the gods save Abyssinia, for no one else can."
+  - add_political_power = 100
+  - add_war_support = 0.5
+  - set_country_flag = ABY_uprising_puppet
+  - declare_war_on
+  - start_civil_war
+  - triggers: abyssinia_news.7
+  - triggers: abyssinia.185
+  - triggers: abyssinia.188
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia_news.7 [triggered by abyssinia.171]
+--------------------------------------------------------------------------------
+Title: "Chaos In Abyssinia!"
+Description: "[This.GetNewspaperHeader]After a slave uprising that resulted in the collapse of the Abyssinian monarchy, a transitional government was formed to lay the groundwork for the foundation of a socialist democratic republic. These plans have failed, however, with massive revolts that have engulfed the entire country in recent weeks. The transitional government is completely outnumbered by the feline Patriotic Front and the nationalist donkeys of the Neo-Asstyrian State, but has proclaimed it will continue to fight until peace and order are restored in the country. It remains to be seen if they can accomplish this daunting task."
+
+Option A: "Abyssinia is pulled into the abyss."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.185 [triggered by abyssinia_news.7]
+--------------------------------------------------------------------------------
+Title: "A Flood of Refugees"
+Description: "Civilians had started fleeing the fighting as soon as the first shots were fired. But now, everything had escalated.\n\nSharp Spear looked down at a road from atop a hill. Though the road itself was no longer visible, as there was an unending stream of civilians clogging the road. It wasn't wide enough, so many had to walk on the muddy ground next to it. They were almost all cats, pulling carts and wagons full of belongings. There were not just adults, but kittens and elderly cats too. Sharp spotted a few ponies, horses and zebras too.\n\nBut not a single donkey.\n\nShe gritted her teeth and looked south, the direction where all the refugees were coming from. "Sennacherib, what have you done?" she whispered to herself bitterly."
+
+Option A: "That's a lot of mouths to feed."
+  - add_manpower = -150000
+  - add_manpower = 150000
+  - add_manpower = -200000
+  - add_manpower = 200000
+  - add_manpower = -75000
+  - add_manpower = 75000
+  - add_manpower = -50000
+  - add_manpower = 50000
+  - add_manpower = -300000
+  - add_manpower = 300000
+  - add_timed_idea
+  - Grants Idea: "Mass Influx of Refugees"
+    Description: "Hundreds of thousands of cats have fled north, from the so-called Neo-Asstyrian state, leaving behind their homes and former lives."
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.188 [triggered by abyssinia.185]
+--------------------------------------------------------------------------------
+Title: "The Spectre Of Hunger"
+Description: "Two republican cat soldiers, both wearing red armbands, walked on a patrol next to a pasture. One of the two looked at the field and saw dozens of rotting corpses of cows lying there. "Sennacherib's forces did this?" she asked from her companion.\nHe nodded. "No doubt. They killed livestock everywhere down south."\n"But... why? They're non-combatants!"\nShrugging, he replied: "Donkeys don't eat meat. They'd rather deny the feline population their source of food than get any other use out of the cows. It's a plan to starve us out, creating a land where only herbivores can survive."\nShe narrowed her eyes. "Those asses. Don't they know all of Abyssinia is having a food crisis? Not just the lands they claim are 'theirs'."\nHe had a pained grin on his lips. "That's the thing, isn't it? They don't care. It's collective punishment for the crimes of our ancestors. These nationalists see all Abyssinians as enemies, so they won't shed a single tear if a kitten starves to death. Or a hundred kittens, for that matter."\n"I'm glad I have a bayonet," she muttered.\n"You want to sink to their level? Restrain yourself and let justice take its course. We need to proudly display our morality, as the soldiers of the Free Republic.""
+
+Option A: "More suffering to endure."
+  - Grants Idea: "Famine"
+    Description: "The price of food, especially meat products consumed by cats, has risen exponentially recently. This is due to the drought of the 1008 wet season. Despite some government intervention, hundreds of thousands of cats are unable to acquire food and some are even resorting to hunting rats and birds. Rural cats are fleeing the countryside into cities, hoping to find food, only to end up starving to death on the streets."
+  - triggers: abyssinia.43
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.177 [triggered by abyssinia.188]
+--------------------------------------------------------------------------------
+Title: "Whetstone Of The Mind"
+Description: "Fahd Al-Kasaar walked towards the command tent, one of his hooves holding a cup of honey wine. The tent, of course, had no door to knock on, so Fahd carefully lifted the flap at its entrance and peeked inside. "Sharp? Can I bother you a little?"\nHe saw that the purple mare was seated behind her desk, engrossed in a book she was reading. Without lifting her gaze, she replied: "Sure. Come in."\nFahd entered, having to lower his head to fit through the entrance. "I brought you something to drink."\n"Not coffee, I hope."\nFahd shook his head before realizing it was pointless as she wasn't looking at him. "No, your favourite. Honey wine!" He placed the cup next to a stack of books on her desk.\nFinally, Sharp looked up. "Oh, thank you!" She nodded gratefully and took a sip from the cup. "You came here just to bring me this?"\n"Well, yes, but now I am curious about what you're reading. They don't look like reports from the frontline."\n"These are books about politics and history, from the library at the former royal palace. I've realized that I need to learn more about this whole 'running a country' thing."\nFahd frowned. "You're no longer planning to resign and leave back home?"\n"I can't do that until I've cleaned up this mess I've made," she said with a pained, forced smile.\n"I see. I hope you'll learn much, then."\n"Say, Fahd... you uh, you're still illiterate, right?"\n"Always have been. No one ever taught me how to read, and I haven't had time to learn myself."\n"Right. How about I'll teach you then? I can do it while reading."\nFahd's ears perked up and his eyes widened. "I... I would be very thankful! But I'm afraid we won't have much time for that during this war."\n"Then help me win it, and we'll have all the time in the world," Sharp said with a wink."
+
+Option A: "So many books, so little time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: abyssinia.173
+--------------------------------------------------------------------------------
+Title: "The Flag Debate"
+Description: "Sharp found herself in a yet another prolonged session of the transitional government. She struggled to keep herself from dying of boredom, as the subject matter was completely unimportant: the design of the Abyssinian flag.
+
+"The current flag is clearly meant to be temporary," a representative of the Popular League said. "It is simply the monarchist flag with symbols removed and colors changed. That is why I propose we adopt the republican tricolour, in honor of the Griffonian revolution that inspired our own efforts."
+"It's not even a tricolour!" the representative of the Abyssinian Socialist Party exclaimed. "It is, by definition, a bicolour triband!"
+"If Kemerskai says it's a tricolour, then it is a tricolour!" the republicanist cat replied.
+"See how subservient he is to his capitalist dictator?" the socialist cat said to the other creatures in the room. "I do, however, agree that the current flag is too similar to the monarchist flag. That is why I propose a flag representing our socialist values: a blue star on a red background!"
+
+As the hall devolved into arguing, Sharp Spear realized there would be no end to this debate until she made a decision of her own."
+
+Option A: ""We shall honour republican ideals.""
+
+Option B: ""The current flag is fine.""
+
+Option C: ""We shall wave the red banner of socialism.""
+
+Option D: ""How about a compromise?""

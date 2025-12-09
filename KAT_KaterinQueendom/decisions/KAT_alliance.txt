@@ -1,0 +1,53 @@
+================================================================================
+DECISION: KAT_alliance
+================================================================================
+Name: "Propose An Alliance To [From.GetNameDef]"
+Description: "We cannot stand alone against the Empire. If we do not cooperate with other secessionists, we will be broken by the Empire's might! Therefore we must seek allies who are ready to stand by our side against [GRI.GetLeader] and their lackeys."
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - griffonian.10
+  - griffonian.11
+  - griffonian.12
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.10
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Proposes Alliance"
+Description: "An envoy has arrived from the now-independent nation of the [From.GetName]. They are proposing a defensive alliance against the resurgent Empire and its illegitimate regent, [GRI.GetLeader]. Divided and alone, the Empire can destroy us one by one, but united we may stand a chance against the might of the Reichsarmee. We would guarantee each other's newly gained independence until the threat of the Empire has been dealt with."
+
+Option A: "The envoy is right. We accept."
+  - triggers: griffonian.11
+
+Option B: "We cannot trust them."
+  - triggers: griffonian.12
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.11 [triggered by griffonian.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepts Alliance"
+Description: "Our envoy has returned from [From.Capital.GetName] with a smile on her face, for the [From.GetName] has accepted our proposal for a defensive alliance and have formally guaranteed our independence, promising to come to our aid if we are attacked. We shall do the same for them in return, so we may face the might of the Empire together."
+
+Option A: "United we stand!"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffonian.12 [triggered by griffonian.10]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Rejects Alliance"
+Description: "Our envoy has returned from [From.Capital.GetName] with a frown on her face, for the [From.GetName] has refused our proposal for a defensive alliance and have not agreed to formally guarantee our independence, leaving us to face the threat of the Empire on our own. We will therefore not come to their aid either. It remains to be seen if this stubborn foolishness will bring doom for both of us."
+
+Option A: "Unfortunate."
+  - add_political_power = -25
+

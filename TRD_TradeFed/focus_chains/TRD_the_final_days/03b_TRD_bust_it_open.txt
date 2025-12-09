@@ -1,0 +1,35 @@
+================================================================================
+FOCUS: TRD_bust_it_open
+================================================================================
+Name: "Deal With the Ringleaders"
+Description: "The left screeches for the want of equality, the right screeches for the want of Boreas. Two chickens playing a dangerous game that ruins all it touches, but no more. Cut their heads, deal with the ringleaders. Let them become headless chickens until they finally lose steam and drop dead in the ground."
+
+Prerequisites: TRD_hunt_syndie_cells AND TRD_question_the_cabinet
+Cost: 5 days
+
+Effects:
+  - triggers: tradefed.41
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.41
+--------------------------------------------------------------------------------
+Title: "An End at Midnight"
+Description: "For years now, the Vakbonden had been a cancer to Skyfall, growing and festering. Oh, for sure, they had always tried to sell themselves as moderates and open to dialogue but Guichard knew best. Behind close doors, they would chant their stupid slogans. "Bosses beware — when we're screwed, we multiply", they would say... They were no different from the Republicans. And now, with the Wildcat strikes, they had shown their true colours: beating up so-called "scabs" for just wanting to work, sabotaging equipment or throwing stones at policegriffs and soldiers sent to disband the picket lines. Well, the Iron chancellor was not impressed and he would do the same to them as he had to the Republicans.
+
+He sent his agents into the evening, tracking down all the Vakbonden's ringleaders and one especially: Gaubert Girard. And for all the syndies' talk, they were poor preys. The assassination had been carried out without any problem. Guichard simply nodded as his agents relayed the news- the deed was done, and Skyfall was a more peaceful place- Girard was dead."
+
+Option A: "Beware of your bosses. Beware of me."
+  - add_political_power = 75
+  - add_stability = -0.025
+  - triggers: tradefed.42
+
+--------------------------------------------------------------------------------
+EVENT: tradefed.42 [triggered by tradefed.41]
+--------------------------------------------------------------------------------
+Title: "Arms Shipments"
+Description: "Guichard's informants brought papers detailing strange arms deals surrounding the city- even stranger than smuggling would entail. Agents inside Haukland or Fezera contacted by telegram had no intel on the information. While it is hard to grasp the details, Guichard ordered increased security and further investigation into the matter- whatever it is, he should likely keep an eye on it..."
+
+Option A: "That's rather odd..."
+  - add_political_power = -25
+  - add_stability = -0.025
+  - add_war_support = 0.05

@@ -1,0 +1,431 @@
+================================================================================
+EVENT CHAIN: north_war.13
+
+TRIGGERED BY:
+  [DECISION] north_zebrican_war "The North Zebrican War"
+           from: northern_zebrican_war_decisions.txt
+  [DECISION] northern_war_BAT_CTH "The Trotgouirat Treaty"
+           from: northern_zebrican_war_decisions.txt
+  [DECISION] timeout_effect timeout_effect
+           from: northern_zebrican_war_decisions.txt
+  [DECISION] hidden_effect hidden_effect
+           from: northern_zebrican_war_decisions.txt
+  [DECISION] HIP "Hippogriffia"
+           from: northern_zebrican_war_decisions.txt
+
+Events in chain: north_war.13, north_war.15, north_war.14, north_war.21, bat.81, bat.79, north_war.33, hippogriff.1002, hippogriff.25, hippogriff.28, hippogriff.251, hippogriff.26, arisfirst.60, arisfirst.61, antifa.1, antifa.2, hippogriff_news.10, commander.1, commander.11, hippogriff_news.9, hippocommie.68, hippogriff.66, north_war.16
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: north_war.13
+--------------------------------------------------------------------------------
+Title: "The Peace With Honour"
+Description: "Our enemies have sent us an envoy, demanding the surrender of our mainland Zebrican holdings, several of our outer islands, and the establishment of a treaty port in the city of Winggarden in exchange for peace and the release of our Prisoners of War. They say that it is pointless to continue fighting, as our armies are no match for theirs, but that they have no desire to invade our home islands.
+
+Our generals are urging us to accept the offer, as we have made no progress on land in the last six months, and the Wingbardian navy rivals our own meaning that refusal could very well result in a full scale invasion of Aris. Our population is also growing weary and exhausted by the war, and news of our refusal could cause popular protest against continuing a war which many believe we cannot win."
+
+Option A: "We have no choice but to accept defeat..."
+  - triggers: north_war.15
+  - triggers: north_war.33
+  - triggers: hippogriff.1002
+
+Option B: "We will never surrender!"
+  - add_stability = -0.10
+  - add_war_support = -0.10
+  - triggers: hippogriff.66
+  - triggers: north_war.16
+
+--------------------------------------------------------------------------------
+EVENT: north_war.14 [triggered by north_war.14]
+--------------------------------------------------------------------------------
+Title: "Victory"
+Description: "Excellent news! [HIP.GetName] has accepted our terms, and signed an armistice officially ending the North Zebrican War. No longer shall they be the dominant power in North Zebrica, and if our intelligence reports are to be believed a national crisis is already brewing inside the country which will prevent them from interfering with our plans for some time."
+
+Option A: "Praise the Nightmare"
+  - set_country_flag = BAT_HIP_defeated
+  - clr_country_flag = north_zebrican_war_participant
+  - clr_country_flag = partial_war
+  - triggers: north_war.21
+  - triggers: bat.81
+  - triggers: bat.79
+
+Option B: "At long last, we have defeated Hippogriff Imperialism!"
+  - set_country_flag = BAT_HIP_defeated
+  - clr_country_flag = north_zebrican_war_participant
+  - clr_country_flag = partial_war
+  - triggers: north_war.21
+
+Option C: "The Wingbardian Empire grows!"
+  - set_country_flag = BAT_HIP_defeated
+  - clr_country_flag = north_zebrican_war_participant
+  - clr_country_flag = partial_war
+  - triggers: north_war.21
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: north_war.21 [triggered by north_war.14]
+--------------------------------------------------------------------------------
+Title: "The Legation City"
+Description: "By official memorandum signed on [GetDate] by delegates of [BAT.GetName], [WNG.GetName], [CTH.GetName] and [HIP.GetName], the International Mandate for the Concessions, Settlements and Legations in Winggarden has been established as part of the Twelve Concessions. The city will be governed under a shared administration of the first three signatories, called the Legation Council. Legally, the city will remain as part of [HIP.GetNameDef], although Hippogriff military forces shall be forbidden from entering it. A strip of land surrounding the city, averaging around 30 kilometers in width, will be completely demilitarized and made into a neutral zone to guarantee the safety of the mandate territory, while remaining under administration of Mount Aris. In case of breach of the peace treaty that ended the North Zebrican War, the first three signatories will intervene with military force if necessary to guarantee the continued existence of the mandate. Winggarden will be a tax-free zone and economic enterprises are to be freely established by the first three signatories. The fourth signatory will not be permitted to impose tariffs on imports and exports passing through Winggarden. Rather, this responsibility will be delegated to the mandate administration. Permanent diplomatic legations will be established by the first three signatories. With the signing of this memorandum, all signatories wish for lasting peace in North Zebrica."
+
+Option A: "This will keep the Hippogriffs in line."
+  - add_political_power = 5
+
+Option B: "Pack my bags, we're going to Winggarden!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.81 [triggered by bat.81]
+--------------------------------------------------------------------------------
+Title: "The Chiropterran Commonwealth"
+Description: "The North Zebrica War is over. Blood and sweat have been shed in quantities never seen before, as modern armies clashed against each other in a veritable struggle between titans. In the end however, our enemies simply could not face our iron discipline and unshakable faith to the Nightmare. All those who dared oppose us now lay broken, their once proud people now cowed into submission. \n\nWell, most of them. \n\nAll across the newly established Chiropterran Commonwealth, many armed groups have arisen against us. Our forces, overstretched and exhausted after a long campaign, now must deal with constant attacks and harassment by local militias and former enemy personnel, determined to carry out the struggle to the bitter end. Even worse, their defiance is inspiring even more of those within our newly conquered territories to rise against us in open rebellion. Such defiance cannot be allowed to stand any longer; our forces must move quickly if the Commonwealth is to survive the new struggle."
+
+Option A: "The true war has just begun."
+  - add_political_power = 100
+  - add_ideas = BAT_territorial_resistance_1
+  - add_ideas = BAT_integration_issues
+  - set_country_flag = BAT_commonwealth_established
+  - Grants Idea: "Integration Woes"
+    Description: "Our administrative apparatus is now stretched to the breaking point in an effort to keep control of the recently acquired territories. This visible weakness has however breathed new life into dozens of different resistance groups seeking to undermine our authority."
+  - Grants Idea: "Native Resistance - §ROverwhelming§!"
+    Description: "The situation is critical! Roads and bridges are deathtraps and our patrols refuse to operate outside major avenues, leaving resistance groups to operate with impunity. Something must be done to deal with such embarrassment!"
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: bat.79 [triggered by bat.79]
+--------------------------------------------------------------------------------
+Title: "Sweeping the Remainder"
+Description: "After defeating the Hippogriffs, there are only a few small states in our way to securing control over North Zebrica. We will invade them immediately, wasting no time in sweeping up these pathetic remnants."
+
+Option A: "They won't know what hit them."
+  - declare_war_on
+  - declare_war_on
+  - declare_war_on
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: north_war.33 [triggered by north_war.13]
+--------------------------------------------------------------------------------
+Title: "The Hippogriffs Surrender!"
+Description: "News has reached us that the Hippogriff foe has signed a treaty giving over their possessions on the mainland to their enemies. Whatever designs we had on those territories, we will no longer be able to achieve them by fighting against the Hippogriffs. Their government appears to be entering a crisis as the remnants of their army withdraws to the island, and they have sent us a telegram suing for peace, saying that there is no longer any reason to continue fighting."
+
+Option A: "We agree."
+
+Option B: "This simply makes our job easier."
+  - add_war_support = 0.05
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.25 [triggered by hippogriff.25]
+--------------------------------------------------------------------------------
+Title: "The Articles of Surrender"
+Description: "Rather than continue a losing battle, [HIP.GetLeader] has signed away our Zebrican territories in exchange for an armistice. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.\n\nSo very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them unpatriotic and cowardly. The seaponies blame the hippogriffs for being foolish. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.\n\n[HIP.GetLeader] has convened the cabinet to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Hippogriffia is to survive."
+  - add_stability = 0.10
+  - add_ideas = HIP_crisis_2
+  - add_ideas = HIP_crisis_1
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+  - triggers: hippogriff.28
+  - triggers: hippogriff.251
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.28 [triggered by hippogriff.25]
+--------------------------------------------------------------------------------
+Title: "No Good Options"
+Description: "[HIP.GetLeader] didn't want to aggravate the national unity situation, but unfortunately today we must do just that. With the country in chaos, only one capitol can be sufficiently secured to function as a seat of government, so until the crisis has passed, all government directives will have to come from either Aris or Seaquestria, rather than both as was our practice before. Whichever we choose, either seaponies or hippogriffs will see it as a betrayal."
+
+Option A: "We will govern from Seaquestria."
+  - Grants Idea: "Divided Society - Seapony Total Control"
+    Description: "Seaquestria is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing seapony interests. Unrest is brewing among the hippogriffs, and may soon boil over."
+
+Option B: "We will govern from Mount Aris."
+  - set_country_flag = HIP_offended_seaponies
+  - Grants Idea: "Divided Society - Hippogriff Total Control"
+    Description: "Mount Aris is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing hippogriff interests. Unrest is brewing among the seaponies, and may soon boil over."
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.251 [triggered by hippogriff.25]
+--------------------------------------------------------------------------------
+Title: "Falling On His Sword"
+Description: "Raft Wood glanced back and forth between the two seaponies he'd brought together. Novo was stern, but Skystar was staring daggers at him.\n\nHe knew she would gloat over what he was about to say, but he wasn't about to give her the satisfaction of losing his cool in front of her. "As you are aware," Raft began, "The war has turned out not necessarily to Aris' advantage."\n\nSkystar scoffed, but Novo raised a flipper and quieted her impetuous daughter. "Therefore, I have decided to preempt what I am sure you two are thinking, and offer my resignation as Chief Advisor. Before you accept it however, I have one last piece of advice to give you."\n\n"Go on," said Novo, her mind racing with how to salvage the rapidly-deteriorating situation in Aris.\n\nRaft Wood presented two laminated folders full of documents. He mustered all his stoicism and continued: "This will help you deal with the present crisis. I made a copy for each of you. It includes a number of my more controversial acts, which you could repeal in order to assuage the populace. It also contains lists of my appointments, outlining which were appointed on merit and which were appointed on more... political grounds. Feel free to retain or dismiss them as you see fit, with one exception: I would strenuously advise you to keep Violet Facade in your employ."\n\n"So you can keep influencing us from behind the scenes?" Skystar demanded.\n\n"On the contrary. Ms. Facade is the main reason we were able to stop Crack Lightning from turning Aris into a dictatorship, and she has worked tirelessly to protect it. She is no puppet of mine. Feel free to disparage me in any way you want; I know I will not be well-remembered. My only wishes now are that Aris survives, and I am able to fade into the twilight years of retirement.""
+
+Option A: "With that, he departed."
+  - remove_ideas = HIP_figurehead_novo
+  - set_country_flag = HIP_raft_resigned
+  - clr_country_flag = HIP_arisfirst_government
+
+
+========================================
+  PATH 10
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.26 [triggered by hippogriff.26]
+--------------------------------------------------------------------------------
+Title: "The Intolerable Surrender"
+Description: "Rather than continue a losing battle, [HIP.GetLeader] has signed away our Zebrican territories in exchange for an armistice. Worse still, we allowed our enemies to set up a treaty port on Arisian soil, giving over the thriving port of Winggarden to the Chiropterran zealots, the Colthaginian despots and the Wingbardian fascists. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.\n\nSo very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them unpatriotic and cowardly. The seaponies blame the hippogriffs for being foolish, and everywhere looms the shadow of our friends and fellow citizens, trapped in Winggarden and left at the mercy of our foes. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.\n\n[HIP.GetLeader] has convened the cabinet to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Hippogriffia is to survive."
+  - add_stability = 0.10
+  - add_ideas = HIP_crisis_3
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+  - triggers: hippogriff.28
+  - triggers: hippogriff.251
+
+
+========================================
+  PATH 11
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.60 [triggered by hippogriff.1002]
+--------------------------------------------------------------------------------
+Title: "The Phalanx Revolt"
+Description: "Crack Lightning staggered into his war room. It wasn't his regular one; this one was a glorified storage closet, tucked away in a small bunker. But it sufficed. The single incandescent bulb in the room flickering, he read through the reports.\n\nOf course this had happened. He'd known the Phalanx wouldn't take his surrender well; he'd known they were two-bit thugs who'd turn on him at the first sign of weakness. At least a few units were still loyal. He almost thought he could hear the distant gunfire: Razorbeak's army units reminding his erstwhile enforcers that The Ace was still in charge. He didn't need them, in the end. Now that the Phalanx were an outlaw organization, minus a few units he'd pardon, he could use them as a scapegoat. Yes, he could still turn this around. He could still keep control.\n\nThe reports were mostly good: the Phalanx had been cleared out of Mount Aris, their leadership was in disarray after their attempted takeover in Seaquestria had completely fizzled, they still held Starfield but wouldn't for long... he leafed to the section on high-level dissidents. Of course, this would have to be updated. Now that his Phalanx had turned on him, could anygriff really be trusted? Still, the report showed that the high-level dissidents were all accounted for; Hard Line, Silverstream, Starry Eyes... He noticed a line. Crack Lightning's bodyguards rushed in as he sputtered:"
+
+Option A: ""Where in Tartarus is Princess Skystar?!""
+  - add_ideas = HIP_crisis_3
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - triggers: arisfirst.61
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.61 [triggered by arisfirst.60]
+--------------------------------------------------------------------------------
+Title: "Hostage Situation"
+Description (variant 1): "Crack Lightning never thought it would end this way. The palace had been secured, the Phalanx rebellion had been mopped up, the strike leaders had been identified. Everything was going according to plan, and then this. Skystar, a BAR, and a platoon of mutinous soldiers taking him hostage in his own villa. Of course, it wasn't just them. How could two dozen armed hippogriffs make it to him without firing a shot? No, his own guards had deserted him. One of the few loyal ones lay unconscious on the floor, stunned by the strike of a rifle-butt.\n\n"So what's your game, now, hmm?" Crack Lightning asked the Princess, "Do you think you can just take over Aris by killing me?"\n"Nope!" Skystar chimed, "I was more thinking you'd give it over to me."\n"And then everything would just fall into place?"\n"Yep! Face it, nogriff likes you, Crack, and they want Harmony back. Your Phalanx has turned on you, the military doesn't like you because you lost the war, and don't even get me started on the workers! Other than that Razorbeak fellow-"\n"Who has standing orders to storm this compound if she loses contact with me. I have long been aware of the threat of kidnapping, Princess."\n"Oh I know! She should be here in like twenty minutes, at the rate she's driving."\n\n"So what now?"\n"Now, you take that radio on your desk and you tell Razorbeak to stand down. You take that radio, and you broadcast a speech - don't worry, I wrote you one - telling the people of Aris that you are sorry, that you failed them all, and that you are stepping down and immediately releasing all of the political prisoners. All of my friends."\n"And if I don't?"\n"I would cock this gun, but I did that five minutes ago."\n"You wouldn't."\n"I fought the Storm King's retinue. I assure you, I would."\n\nCrack Lightning took the microphone. He knew he was out of options, and one way or another he would never see his dream of a mighty Aris realized. He took a deep breath, then addressed his subordinate."
+Description (variant 2): [HIP_skystar_desc - not found]
+Description (variant 3): "§YBorn§!: 1st of December, 971 in Winggarden.\n\nA harsh and demanding officer, Colonel Razorbeak has spent most of her career as an instructor at Hippogriffia's military academies, attempting to weed out weakness among future officers. Her involvement in the Phalanx, once considered a career-limiting move, led her into Crack Lightning's inner circle during his brief rule as dictator of Aris. Even when the rest of the Phalanx turned on him, Razorbeak remained loyal.\n\nLightning's assassination and the bloody fighting which followed has seen Razorbeak take over as Supreme Commander of Aris, unleashing her signature cold-hearted violence on those who failed The Ace. She now rules with an iron claw, seeking to weed out weakness among the entire Hippogriff race in the same way she once did to cadets at the academy, now completely unrestrained by law and oversight. The people of Aris once called Crack Lightning a tyrant, but Razorbeak is determined to show them real tyranny, and to mould the next generation into a nation of fanatics who will succeed where their parents failed.\n\n§YPortrait By§!: Egil"
+
+Option A: ""Razorbeak, stand down.""
+  - add_stability = -0.10
+  - clr_country_flag = HIP_arisfirst_government
+  - triggers: antifa.1
+
+Option B: ""Razorbeak, storm the compound. Skystar is--""
+  - clr_country_flag = HIP_arisfirst_government
+  - kill_country_leader
+  - triggers: commander.1
+
+
+========================================
+  PATH 12
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: antifa.1 [triggered by arisfirst.61]
+--------------------------------------------------------------------------------
+Title: "The Aftermath"
+Description: "The orders went out. Razorbeak's troops were quickly placed under arrest as more and more army and police units declared their loyalty to Skystar. Teams went searching into the crags of Mount Aris for the seven hidden prisons Crack Lightning had identified. After three hours, all that was left to do was for the once-dictator of Aris to read the speech Skystar had prepared. But after reading it over, he refused.\n\n"What do you mean you refuse?" demanded Skystar.\n"Half of this isn't true."\nSkystar laughed. "You're defending yourself? Now?"\n"No, not defending myself. For instance, the Phalanx torturing Hard Line to extract information about the RWP? True. Holding Novo as a glorified hostage? True. Falsifying charges against Raft Wood to have him executed? True. But I never had Posada disappeared or laid a single claw on her despite knowing where she was hiding during my rule, I never blackmailed Stratus Skyranger, and so on."\n\nSkystar blinked. "Well... alright. You have thirty minutes. Make your edits."\n\nSkystar looked over the speech one last time. "No," she declared, "You are not cutting the part about betraying Aris and all it stands for."\n"I never betrayed Aris."\n"You did!" Skystar shouted, "You betrayed Aris when you oppressed its people! You betrayed Aris when you lied to them all, over and over and over again! You manipulated us, you terrorized us, you took my mom hostage! You are a traitor and you will say those words!"\n"I don't see it like that. All I did, I did for Aris."\n\nSkystar collected herself, and her voice grew cold. "I don't care what you believe. I have the power now, and you will confess to treason. I let you edit out the things which I didn't know weren't true before. I will not let my enemy write his own story."\n\nCrack Lightning blinked.\n\n"You... you are stronger than Novo. Very well.""
+
+Option A: ""Citizens of Aris and Seaquestria, I am sorry...""
+  - add_ideas = HIP_lightning_question
+  - Grants Idea: "The Lightning Question"
+    Description: "The former dictator, Crack Lightning, is still alive and has not faced trial. Even in prison he forms a rallying point for the remnants of Aris' far-right and a sore spot for the military. Disputes over his crimes and what to do with him frequently descend into vicious insults and fights."
+  - triggers: antifa.2
+  - triggers: hippogriff_news.10
+
+
+========================================
+  PATH 13
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: antifa.2 [triggered by antifa.1]
+--------------------------------------------------------------------------------
+Title: "Mother to Daughter"
+Description: "Seeing her daughter again, Novo smiled for the first time in months. Skystar was tense, seemed to be worried about something, but Novo embraced her without reservation.\n\n"Skystar," she said, "It's really you. It's really over."\n"Yes, mom. It's me."\n\nThey held the embrace for a long time. Finally, Novo let her daughter go. "When I heard Crack Lightning's confession I, I honestly couldn't believe it was happening. I thought it was another one of his horrible schemes, somehow. I thought I'd never see you again until the moment you walked into this room."\n\nNovo looked like she'd aged ten years. Skystar smiled a little, still holding something back. Finally, Novo collected herself and reassumed a small fraction of her normal regality.\n\n"Do you hate me, Skystar?"\n"What?! Mom, no!"\n"It's okay if you hate me. Even just a little. I gave Crack Lightning the reigns of power, I know I did. I didn't know at the time how bad things would become, but you and Silverstream, you warned me. Told me not to give into fear. And I didn't listen. I'm sorry."\n\nSkystar threw her arms around her mother, sobbing into her shoulder.\n\nAfter what felt like forever, Novo let go of Skystar, resting a claw on her shoulder. "I know the other reason you've come here. I bet everygriff who helped you thought that after it was all done, you'd be queen and not me. Well... they're right. I've made so many mistakes, and Hippogriffia needs you now. And I think you're ready. The courage you've shown, the conviction... you will make a wonderful queen.""
+
+Option A: ""I won't let you down, mom.""
+  - add_ideas = HIP_queen_mother_novo
+  - Grants Idea: "Queen-Mother Novo"
+    Description: "Queen-Mother Novo abdicated the throne to her daughter Skystar, but the younger monarch still turns to her mother for guidance and advice. The close relationship between the two is seen as a point of continuity and stability, despite Skystar's chaotic personality."
+  - Grants Idea: "The Royal Line of Novo"
+    Description: "Novo's royal lineage dates back over half a milennium to the ancient Novo I, and her daughter Skystar will succeed her. To the hippogriffs and seaponies, this is simply how things are. Any change from this predictable formula will be a major shock to the people of Aris."
+
+
+========================================
+  PATH 14
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.10 [triggered by antifa.1]
+--------------------------------------------------------------------------------
+Title: "Antifascist Coup in Aris!"
+Description: "[This.GetNewspaperHeader]Chaos has overtaken Mount Aris after their defeat in the North Zebrican War. Following an uprising by Phalangist hardliners, Crack Lightning was deposed by former-princess Skystar, who has set up a provisional antifascist government. Crack Lightning confessed to numerous violations against the Arisian people and is awaiting trial.\n\nQueen Novo, who was little more than a hostage during Lightning's reign, has been freed. While Skystar is currently acting as de facto monarch, there is no word on whether Queen Novo will resume her royal duties or abdicate in favour of her daughter. No word either on whether Skystar plans to respect the Trotgourait treaty or to start a second North Zebrican War."
+
+Option A: "Typical Hippogriff idealism."
+
+Option B: "Long Live Skystar!"
+
+Option C: "Oh thank goodness..."
+
+Option D: "This will not save them."
+
+Option E: "This doesn't bode well..."
+
+
+========================================
+  PATH 15
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: commander.1 [triggered by arisfirst.61]
+--------------------------------------------------------------------------------
+Title: "The Aftermath"
+Description: "Razorbeak looked down at the Ace's body. Crack Lightning was barely recognizable. The damned princess had shot him, probably at least a half dozen times from the look of it. There was simply no way he was alive. Such a pity. With him died the hope of a strong Aris.\n\nShe had driven off Skystar and the traitors, but it was too late. Nogriff could lead like Crack Lightning did, not even Razorbeak. Still, she knew he would approve of her taking power after his assassination. Yes, assassination. That is what had befallen her mentor, her hero, her Ace. Vile assassination. Murdered in his own home. Could Aris sink any lower?\n\nOf course it could. Degeneracy knew no limits. Crack Lightning had tried to save Aris from its decadence, had tried to lead them to glory, and they had repaid him with cowardice, betrayal and murder. But Razorbeak held the power now. If she acted quickly, she could finish off Skystar's traitors, finish off the disloyal Phalanx, secure control over the army. She had all of Crack's files, all his information on every officer, every dissident, every traitor within Aris.\n\nThey called Crack Lightning a tyrant. Cursed him for trying to make them strong. Well, Razorbeak would show them true tyranny. She would avenge Crack Lightning on the pathetic population of Aris, and then mould the next generation into a nation worthy of carrying on Crack Lightning's legacy."
+
+Option A: "The commander takes the helm..."
+  - add_political_power = -25
+  - add_stability = -0.05
+  - remove_ideas = HIP_hostage_novo
+  - remove_ideas = HIP_royal_line_of_novo_2
+  - clr_country_flag = HIP_has_last_warband
+  - triggers: commander.11
+  - triggers: hippogriff_news.9
+
+
+========================================
+  PATH 16
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: commander.11 [triggered by commander.1]
+--------------------------------------------------------------------------------
+Title: "Riots In Seaquestria!"
+Description: "Following our takeover, riots and protests have broken out across Seaquestria. Razorbeak has always had disdain for seapony cowardice, but it seems this was the final straw. Going on the radio, she railed against the seaponies for being cowards, weaklings, pathetic Harmonists who had failed their country and failed The Ace.\n\n"You were given so many chances", she concluded, "You were coddled, protected, nurtured by us hippogriffs. But you have repaid our leadership with failure and now with rebellion. It seems you need a firm claw from now on. I am hereby declaring curfew and martial law in Seaquestria. All terrorists, separatists, and defeatists shall be dealt with in the harshest manner. Those who surrender themselves will be spared."\n\nAfter her address, Razorbeak pondered her orders. No doubt, the seaponies would try to resist. No doubt, many in the army would refuse to do what was necessary. This would help her separate the wheat from the chaff: those hippogriffs who "went native" while suppressing the seaponies, those who refused to carry out her orders, those who expressed sympathies with the separatists, they would be discharged or court-martialled. The violence she would unleash upon Seaquestria would bring the seaponies to heel, but it would also purify the Hippogriffs. Just as The Ace would want."
+
+Option A: "The seaponies have underestimated our resolve."
+  - set_country_flag = HIP_razorbeak_hates_seaponies
+  - Grants Idea: "Divided Society - Hippogriff Total Control"
+    Description: "Mount Aris is solidifying into the permanent seat of government, with many seeing [HIP.GetLeader] as only representing hippogriff interests. Unrest is brewing among the seaponies, and may soon boil over."
+
+
+========================================
+  PATH 17
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_news.9 [triggered by commander.1]
+--------------------------------------------------------------------------------
+Title: "Military Coup in Aris!"
+Description: "[This.GetNewspaperHeader]Chaos has overtaken Mount Aris after their defeat in the North Zebrican War. Following an uprising by Phalangist hardliners, Crack Lightning was assassinated by Princess Skystar. In the aftermath, Lightning's loyal subordinate Razorbeak has seized power and is now enacting bloody reprisals against her enemies.\n\nRazorbeak has promised to respect the Trotgourait Treaty, while simultaneously declaring that the defeat was only due to "Equestrian-backed Harmonist-Skystarist traitors." She is remaking Aris into a fortress, with the methods of her predecessor abandoned in favour of indiscriminate terror, all with the goal of purging Arisian society of all weakness."
+
+Option A: "What a loon..."
+
+Option B: "One day they may be as ruthless as us..."
+
+Option C: "Revere the Ace! Destroy the traitors!"
+
+Option D: "This will not save them."
+
+
+========================================
+  PATH 18
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippocommie.68 [triggered by hippogriff.1002]
+--------------------------------------------------------------------------------
+Title: "The Temporary Victory of Reaction"
+Description: "Rather than continue a losing battle, the Revolutionary Workers' Party has signed away our mainland comrades in exchange for an armistice. In every city and town, mourners flood the streets of Aris and the coves of Seaquestria, carrying the photographs of their loved ones, whose blood was spilt in a war we could not win.\n\nSo very quickly, the grief turns to anger and recrimination. Claws and fins are pointed everywhere. The hippogriffs blame the seaponies for shirking their duties, calling them crypto-reactionaries and isolationists. The seaponies blame the hippogriffs for being foolish and adventurist. Although our leaders work overtime to try to keep the situation under control, they cannot stand against the tide of bitterness, pain and anger which our defeat has unleashed.\n\n[HIP.GetLeader] has convened the Supreme Workers' Council to come up with a course of action, but one thing is clear."
+
+Option A: "We need to act quickly if Revolutionary North Zebrica is to survive."
+  - add_ideas = HIP_crisis_2
+  - set_country_flag = BAT_HIP_defeated
+  - set_country_flag = HIP_once_united
+  - Grants Idea: "Postwar Crisis"
+    Description: "Defeat in the North Zebrican War has caused a crisis of faith in the government."
+  - Grants Idea: "Divided Society - Seapony Leaning"
+    Description: "Recent decisions by the government are seen as favouring the seaponies over the hippogriffs."
+
+
+========================================
+  PATH 19
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff.66 [triggered by hippogriff.66]
+--------------------------------------------------------------------------------
+Title: "Defeatism On The Rise"
+Description: "Admiral Seaspray was no stranger to difficult situations, but he'd never had to fight a war his own people didn't seem to want to win. The situation was bad: protests, editorials, petitions, everywhere seemed to be sending a message of defeatism. Since the loss of Zumidia, the people of [HIP.GetName] had lost faith in their government's ability to win the war, and the news of [HIP.GetLeader]'s rejection of peace had opened the floodgates.\n\nThree months, the Joint Chiefs of Staff had been given. Three months to retake Ain Trotgourait before the general feeling that defeat was inevitable turned into nation-paralyzing certainty. At that point, he could expect factory strikes, draft-dodging, and a breakdown of the Hippogriff war economy. They had promised [HIP.GetLeader] that they could do it, but Seaspray himself couldn't shake the feeling that he was fighting a lost war."
+
+Option A: "We need to turn this around, and fast."
+
+
+========================================
+  PATH 20
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: north_war.16 [triggered by north_war.13]
+--------------------------------------------------------------------------------
+Title: "The Hippogriffs Refuse"
+Description: "[HIP.GetLeader] has sent back a perfunctory telegram, indicating that they have no intention of surrendering and will "Go on till the end." They also included a host of insults towards our leader, both diplomatic and not so diplomatic. This marks a turning point in the war, as it seems rather than simply having to defeat their ground forces, we will have to find some way to crack the heavily-defended Hippogriff home islands.
+
+However, some good news has reached us. It seems that with their defeat in Zumidia and with news of our peace offer being leaked, popular discontent and defeatism are on the rise in Hippogriffia. This discontent will get worse and worse the longer they fail to take Ain Trotgourait, eventually leaving the country ripe for invasion."
+
+Option A: "As was expected"
+  - add_war_support = 0.10
+  - set_country_flag = permenant_total_war
+  - clr_country_flag = partial_war
+
+Option B: "Then they have chosen death!"
+  - add_war_support = 0.10
+  - set_country_flag = permenant_total_war
+  - clr_country_flag = partial_war
+
+Option C: "We shall defeat them on their little isle!"
+  - add_war_support = 0.10
+  - set_country_flag = permenant_total_war
+  - clr_country_flag = partial_war

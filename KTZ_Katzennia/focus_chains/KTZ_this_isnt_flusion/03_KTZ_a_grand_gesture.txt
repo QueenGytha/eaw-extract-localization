@@ -1,0 +1,66 @@
+================================================================================
+FOCUS: KTZ_a_grand_gesture
+================================================================================
+Name: "A Grand Gesture"
+Description: "From sea to shining sea? Not exactly, but the Kaiser has done a great deal in such short time. This world's power blocs will surely realise that the Katzens are here to stay. They will surely send their best to stop us. To that, we say:
+
+Bring it."
+
+Prerequisites: KTZ_the_zebtropa_plan AND KTZ_katzenfication_take_one AND KTZ_strongarm_wingbardy
+Cost: 3 days
+
+Effects:
+  - set_country_flag = KTZ_midgame_start_flag
+  - triggers: katzen_AF.654
+  - triggers: katzen_AF.643
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.654
+--------------------------------------------------------------------------------
+Title: "Rooting Out The Problem"
+Description: "With his empire spread sufficiently far, and most of his planned at last decently implemented, it was time for Kattail to tackle the beloathed remnants of Zebrican slavery which yet lingered within his realm. Indeed, while slavery was formally phased-out right after his takeover of Abyssinia, the practice was simply too ingrained within numerous West Zebrican societies for it to be simply evicted and forgotten about without major societal upheaval. As such, he has implemented a number of slow reforms and programs to progressively emancipate slaves in conquered territories and transition towards a fully slavery-free society.
+
+But it didn't suffice. While this worked to tremendously reduce the amount of 'official' slaves within [KTZ.GetNameDef], oftentimes the practice had simply morphed into other, more subtle forms. Some slaves were freed immediately, only to be re-hired under harsh worker contracts providing so little salary that it made little actual difference. Those who refused were more often than not coerced into acceptance by local mafias or paramilitary groups.
+
+Worse still! Some outright managed to retain slaves by obfuscating their administrative records. The still-lacking communications and transportation networks throughout much of Kattail's empire meant that Katzen authorities simply could not exert the vigilance and crackdowns necessary against these sneaky perpetrators.
+
+With Kattail looking outwards, the time had come to take action. In front of him, laid out across his ornate desk, were two possible plans of actions drafted up by Dejen and Loris. The first plan was merely a continuation of current policies, aiming to covertly weed out slavery through political and societal pressure rather than outright coercion as to avoid conflict... but it would take several more years to be complete. Did Kattail really have that time? His delicately-attuned societal model was running on a tight schedule, after all.
+
+He eyed the second dossier, which proposed complete crackdowns upon any and all slavery and slavery-adjacent practices. Slave-owners would completely give up their slaves, now, or be shot. No in-between. Given his past reforms have had some time to take root, this could be undertaken without literally tearing society apart, but is nonetheless likely to cause a minor civil conflict across the nation.
+
+Kattail ponders."
+
+Option A: "There is time! Better be safe."
+  - remove_ideas = KTZ_progressive_emancipation
+  - add_timed_idea
+  - Grants Idea: "Progressive Slavery Phase-Out"
+
+Option B: "Starting tomorrow there shan't be a single slave in my domain!"
+  - add_political_power = 300
+  - add_stability = 0.15
+  - remove_ideas = KTZ_progressive_emancipation
+  - remove_ideas = KTZ_progressive_emancipation
+  - start_civil_war
+
+--------------------------------------------------------------------------------
+EVENT: katzen_AF.643
+--------------------------------------------------------------------------------
+Title: "The Old-Abyssinian Front"
+Description: "Much to Kattail's dismay, the jubilation associated with the reclamation of Purrsia and Katren is already waning as the newly-reclaimed provinces, which were not subjected to Katzenification owing to being under a foreign power, are struggling to find their place within the new Katzen order.
+
+While the Ras of Purrsia himself is as cooperative as one can be, the actual populations of the states are not so easily swayed, demonstrating only lukewarm enthusiasm towards the new culture and society which Kattail prepared for them.
+
+Worse still, their plight is evidently shared by parts of Katzennia proper as these provinces have organized alongside the somewhat neglected northern mountainous reaches of Katkat, Jirati and Meowtekel into a movement known as the Old-Abyssinian Front.
+
+Supporters of this movement include farmers, priests, former low-nobility and slave-owners who find themselves disillusioned by Kattail's promises, claiming that his centralist and expansionist policies left them as little more than an underdeveloped and irrelevant periphery, all while nonetheless robbing them of their lifestyle and culture.
+
+Why then, should they follow Kattail, if all it will bring them is erasure into a collective which doesn't care about them? In blatant defiance, many of the movement's members have already renounced their Katzen names and in some places re-established pre-Kattail societal customs and orders.
+
+Local law enforcement officers are currently waiting for orders from Kattail, as many are worried that taking too stern action may taint Kattail's image and shatter the impression of societal harmony which he had so painstakingly created. But this movement cannot be allowed to spread either, as much of Katzennia still consists of 'proud' Katzens who, mere years prior, were proud to be Abyssinian.
+
+While Kattail's policies certainly brought them glory, many nonetheless lost family members or friends during recent conquests, or have been forced out of their ancestral lifestyle for the sake of productivity. Is this really what they want?
+
+Some in Kattail's entourage are concerned that this may indicate a deeper fault within Kattail's delicately-crafted societal order. Who knows how fragile his 'Katzen' culture really is?"
+
+Option A: "We must guide them back into civilisation."
+  - set_country_flag = KTZ_old_abyssinian_front_active

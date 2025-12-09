@@ -1,0 +1,31 @@
+================================================================================
+DECISION: RCT_integrate_economies
+================================================================================
+Name: "Integrate Economies"
+
+Grants Ideas:
+  - Grants Idea: "Somewhat Disparate Economies"
+  - Grants Idea: "Barely Disparate Economies"
+
+Cost: 50 political power
+
+Triggered Events:
+  - rivercity.1930
+  - rivercity.19301
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.1930
+--------------------------------------------------------------------------------
+Title: "Resistance To Economic Reorganisation"
+Description: "The road to a socialist economy is long and arduous. Some clans in the highlands of Pònaidhean still used bartering, while the dogs of Diamond Mountain have a hard time to build a slave-free economy. The abolishment of private property and sometimes moves against slavery and serfdom have led to a lack of some goods the people have grown accustomed to. This has led to complaints from our local governments, who say that they cannot explain to their citizens that socialism is not yet providing for everypony, unlike what the propaganda claims. We could give local governments some leeway to introduce some temporary privatisation to relieve the pressure, but doing so will set back our progress. Alternatively, we could use central government resources to support local collectivisation efforts and provide the most basic needs."
+
+Option A: "Continue collectivisation!"
+  - add_political_power = -75
+  - triggers: rivercity.19301
+
+Option B: "We can allow some capitalism for now..."
+  - add_political_power = 75
+  - Grants Idea: "Extremely Disparate Economies"
+  - Grants Idea: "Somewhat Disparate Economies"
+  - triggers: rivercity.19301
+

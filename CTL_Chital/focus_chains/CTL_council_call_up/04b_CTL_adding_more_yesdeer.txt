@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: CTL_adding_more_yesdeer
+================================================================================
+Name: "A New Face"
+Description: "Currently Benjen lacks a comfortable power base where it matters in Chitali politics and appointing a new advisor to court the favour of one of the many factions in Chital would shore up his support in crucial ways. The only question that remains is who to appoint for such an important task..."
+
+Prerequisites: CTL_call_up_the_nobles
+Cost: 3 days
+
+Effects:
+  - triggers: chital.12
+
+--------------------------------------------------------------------------------
+EVENT: chital.12
+--------------------------------------------------------------------------------
+Title: "The Joys of Red Tape"
+Description: ""...Revoking the 994 statutes which replaced the 983 statutes on the allowances given to members within the local authority who were granted their positions with the 998 elections. This is to, in effect, revert the allowances to the 975 standard which, allowing for inflation, requires updating to-" The financial advisor was cut off by a loud bang as Benjen's head slid from his hoof and collided with the table; his snoring immediately ceased before he shot bolt upright, rubbing his forehead.
+
+"Ah! You - Nearly broke an antler," he seethed. "Why do I have to sit here and listen to this piddling nonsense? There must be somedeer else that can do this."
+
+"I'm sorry Yaril, but most of the government is paperwork, as you well know."
+
+"Wait, didn't Hira say yesterday we should be expanding support for the council? I remember it being on the agenda."
+
+"Yes, item eight if I correctly remember, Yaril. The proposal to hire an advisor to support council business and alleviate the administrative burden."
+
+"Yeah, to do the boring jobs. Let's do that instead of this."
+
+"Very well, Yaril." The advisor reached for a briefcase he had with him and pulled out four different folders, each with the picture of a deer attached. "There are 4 candidates. The first is Katarina Hoversholm, Ivar's sister. A bit hasty in her idealism, but ideologically she is much closer to and works better with Davirtannen."
+
+"Next is Ieffri Huddarnen, a general and old friend of Jakob's. He would certainly know what is expected of him even if he is a bit more... nationalistic than one would expect of an advisor."
+
+"Then there's Caarlit Samara, recommended by Eva. He's got a more grounded view on these matters if a bit inexperienced in serving as a government figure."
+
+Finally there's Marsha Gurat, Bhushan's sister. As the suggestion to support the council originally came from Hira, she also proposed and supports this candidate. It would certainly placate the Axis, though Marsha is not exactly a supporter of the Yarildom...""
+
+Option A: "Katarina Hoversholm, the progressive choice."
+  - add_political_power = 50
+  - add_ideas = CTL_influence_of_katarina
+  - set_country_flag = chose_davirt_advisor
+  - Grants Idea: "Abrasive Progressivism"
+
+Option B: "Ieffri Huddarnen, the traditional choice."
+  - add_political_power = 50
+  - add_ideas = CTL_influence_of_huddarnen
+  - set_country_flag = chose_jakub_advisor
+  - Grants Idea: "Nationalistic Fervour"
+
+Option C: "Caarlit Samara, the pragmatic choice."
+  - add_political_power = 50
+  - add_ideas = CTL_influence_of_samara
+  - set_country_flag = chose_eva_advisor
+  - Grants Idea: "Bumbling Pragmatism"
+
+Option D: "We have no choice - send Marsha Gurat in!"
+  - add_political_power = -50
+  - add_ideas = CTL_influence_of_gurat
+  - set_country_flag = chose_axis_advisor
+  - Grants Idea: "Hostile Obstructionism"

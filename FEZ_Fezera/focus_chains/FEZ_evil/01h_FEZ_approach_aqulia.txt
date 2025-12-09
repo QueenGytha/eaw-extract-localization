@@ -1,0 +1,48 @@
+================================================================================
+FOCUS: FEZ_approach_aqulia
+================================================================================
+Name: "Appeal to Aquileia's Lower Instincts"
+Description: "We've done it, Skyfall is ours. While we are eager to expand our money making operations, first we must secure ourselves against an invasion. We shall approach the Aquileians in hopes of obtaining their protection. We know how high and mighty they like to present themselves but we'll make them an offer that can't refuse. Their very own slush fund, all safe and secret. We already got a name: Beakstream."
+
+Prerequisites: FEZ_skyfall_war
+Cost: 8 days
+
+Effects:
+  - triggers: fezera.13
+
+--------------------------------------------------------------------------------
+EVENT: fezera.13
+--------------------------------------------------------------------------------
+Title: "[FEZ.GetNameDefCap] Has An Offer"
+Description: "For years now, Fezera has actively fought to maintain their independence. Their foreign policy has seen some up and downs, especially after their economy crashed. However, in recent years, their diplomats have gradually become much more professional and accommodating.
+
+Today, their ambassador has requested a private meeting with our foreign affair minister, a griff with who he has formed a close relationship. The meeting saw the ambassador put forward a deeply unorthodox offer. He has requested a formal guarantee of Fezera's independence. Nothing surprising ever since the Free City decided to try their claws at nation building but now, he has offered a true compensation for it. He has offered that Fezera would set up a financial system that would be able to launder money on a massive scale to our discretion. Funds could be freely available with absolute protection from Fezera against any enquiries. Fezera would essentially create the perfect slush fund.
+
+The minister has not been in contact with anyone since the meeting so should we decide to go forward with it, we would be safe to do so. The proposal is almost hilariously corrupt but then again, so is the world nowadays."
+
+Option A: "Let us discuss this further."
+  - set_country_flag = FEZ_aqulia_lies
+  - triggers: fezera.34
+
+Option B: "We will not be bought."
+  - triggers: fezera.14
+
+--------------------------------------------------------------------------------
+EVENT: fezera.34 [triggered by fezera.13]
+--------------------------------------------------------------------------------
+Title: "[JER.GetName] Agrees To Beakstream"
+Description: "Our ambassador to Aquila has reported back to us. The plan for Beakstream has been approved by the Aquileians. It looks like everygriff has indeed a price and the price of Aquileia was a country-backed slush fund...
+
+We'll get the financial eggheads in a closed room to design the best slush fund the world has ever seen. Nothing will be too deliciously complex and lavish if it guarantees us that Aquileian guns will meet anyone threatening us..."
+
+Option A: "Let's get to work!"
+
+--------------------------------------------------------------------------------
+EVENT: fezera.14 [triggered by fezera.34]
+--------------------------------------------------------------------------------
+Title: "[JER.GetName] Rejects!"
+Description: "Our ambassador came back from Aquila with bad news. The Aquileians have rejected our offer of creating and operating their slush fund. Either they don't trust us - something that would be reasonable should one be in the business of honesty - or they still think that you can rule without getting your claws dirty. It's disappointing but we have no time for petty grudges or entertaining naivety. We need to attend to our defenses.
+
+Considering the meeting was private and no documents even mentioning the word Beakstream were ever produced, we have maintained deniability. Even if the authorities in [JER.GetNameDef] were to accuse us of money laundering, they would have no proof. Though, we still should consider the possibility that the Aquileians will go through with some of their plans to unite the old Aquileia..."
+
+Option A: "We'll need an another plan..."

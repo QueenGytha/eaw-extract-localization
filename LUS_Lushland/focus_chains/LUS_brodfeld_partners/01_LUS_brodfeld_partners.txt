@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: LUS_brodfeld_partners
+================================================================================
+Name: "Partners in Brodfeld"
+Description: "We have many associates and friends in Brodfeld. They could get us into contact with their King in their hour of need. With a timely intervention, we can still stop the spread of communism in our vicinity."
+
+Prerequisites: None (root focus)
+Cost: 5 days
+
+Effects:
+  - triggers: lushi_brodfeld.30
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.30
+--------------------------------------------------------------------------------
+Title: "War for Brodfeld"
+Description: "The war of the Prywhen peasants against the King of Brodfeld has taken a turn for the worse, with the communists advancing on the last loyalist strongholds. If we are to take advantage of the situation and save our friends, we must intervene now. We could either ask for compensation, or fight the communists for free."
+
+Option A: "A price must be paid."
+  - set_country_flag = LUS_wants_payment_for_help
+  - triggers: lushi_brodfeld.29
+
+Option B: "We need no reparation for doing the right thing."
+  - triggers: lushi_brodfeld.29
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.29 [triggered by lushi_brodfeld.30]
+--------------------------------------------------------------------------------
+Title: [lushi_brodfeld.29.t - not found]
+Description (variant 1): "A letter came from [LUS.GetLeader], announcing that he has stationed his armies on the border with Prywhen. The Prince of Lushi says that he is ready to strike at any time. However, he reminds us that the war is costly and that Brodfeld should share some of its wealth with [LUS.GetNameDef] after our victory. [BRF.GetLeader] surely doesn't have any intentions of working with the nasty [LUS.GetLeader], but we are in dire situation right now. Shall we accept this alliance?"
+Description (variant 2): "A letter came from [LUS.GetLeader], announcing that he has stationed his armies on the border with Prywhen. The Prince of Lushi says that he is ready to strike at any time. He offers his help freely, stating that it is any Boreas-loving griffon's duty to fight the red threat. It seems that [LUS.GetLeader] is truly a noble griffon! [BRF.GetLeader], however, has doubts about lushian honesty, but we are in dire situation right now. Shall we accept this alliance?"
+
+Option A: "We accept this alliance."
+  - add_political_power = 10
+  - set_country_flag = BRF_accepted_LUS_pay_demand
+  - triggers: lushi_brodfeld.31
+
+Option B: "Griffon nature, eh? No deal."
+  - add_political_power = 10
+  - triggers: lushi_brodfeld.32
+
+Option C: "No way."
+  - add_political_power = 10
+  - triggers: lushi_brodfeld.32
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.31 [triggered by lushi_brodfeld.29]
+--------------------------------------------------------------------------------
+Title: "[BRF.GetLeader] accepted the deal and we go to war!"
+Description: "The wise ruler of Brodfeld has decided to rely on our help. The knights and the levies have been rallied at the border, ready to squash our enemies. The priests of Arcturius have held fiery sermons denouncing communism as a godless empty ideology. The rebels will be crushed in glorious battle!"
+
+Option A: "Hurray!"
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: lushi_brodfeld.32 [triggered by lushi_brodfeld.31]
+--------------------------------------------------------------------------------
+Title: "[BRF.GetLeader] refused our help"
+Description: "[BRF.GetLeader] refused our generous offer to help him fight the communists. It seems he didn't trust us after all. We will see if he can handle this revolt on his own. For now, we stand on the sidelines."
+
+Option A: "Oh well."

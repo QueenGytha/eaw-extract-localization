@@ -1,0 +1,158 @@
+================================================================================
+EVENT CHAIN: FIR.5
+
+TRIGGERED BY:
+  [DECISION] FIR_special_decisions_category "Decisions Of Great Import"
+           from: FIR_decisions.txt
+  [DECISION] FIR_spiritual_journey "Embark on a Spirital Journey"
+           from: FIR_decisions.txt
+
+Events in chain: FIR.5, FIR.6, FIR.49, FIR.47, FIR.48, FIR.7, FIR.8, FIR.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.5
+--------------------------------------------------------------------------------
+Title: "Entering The Infinite"
+Description: "Your mind fills with mist as the ceremonial incense fills your nostrils. The world fades away as you find yourself transported to the Spirit World. Images swim before your vision, until at last you find yourself standing at a crossroads. You see three paths - one, leading into a deep forest lit with tiny, moving lights, another leading to a well, and a third tapering off into a walled castle in the far distance."
+
+Option A: "Head into the Woods."
+  - triggers: FIR.6
+  - triggers: FIR.7
+
+Option B: "Go towards the Well."
+  - triggers: FIR.8
+
+Option C: "Walk towards the Castle."
+  - triggers: FIR.9
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.6 [triggered by FIR.5]
+--------------------------------------------------------------------------------
+Title: "The Forest of Lights"
+Description: "You follow the path into the Forest, watching as the small light flicker by. At last you come to a shrine, or altar, deep in the heart of a grove. Before you stands a great and tall spirit, one you know to be the Ancient Spirit of the Woods. It turns to you, and speaks. "You are the first mortal to have been able to reach me" it says. "Let us join together, and we will live as one. I will lend you my power, and you will lend me your aid.""
+
+Option A: "The Spirit overwhelms you and takes control of your body!"
+  - set_country_flag = FIR_went_to_woods
+  - set_country_flag = FIR_possessed
+  - triggers: FIR.49
+
+Option B: "You wrestle control over the Spirit and become the Avatar of the Woods!"
+  - set_country_flag = FIR_went_to_woods
+  - set_country_flag = FIR_is_avatar
+  - triggers: FIR.47
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.49 [triggered by FIR.6]
+--------------------------------------------------------------------------------
+Title: "The Power Of Your Influence"
+Description: "It is really quite refreshing, being in contact with the mortal world again. After ten milennia in isolation, I had forgotten what it was like to wear a body of flesh. The shivering, the heat, the...feelings. All of these are foreign to me. But, being of a higher order than they, I can see things that they cannot. I can see their spirits, quailing within their frail shells, burning like bright lights. They are so clear to me...I could easily influence them, send lesser spirits into them, to change their attitudes."
+
+Option A: "Espes of Happiness, to keep them content."
+  - add_stability = 0.05
+
+Option B: "Aures of Wrath, to make them warlike."
+  - add_war_support = 0.05
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.47 [triggered by FIR.6]
+--------------------------------------------------------------------------------
+Title: "Practical Elementalism"
+Description: "Ever since Iorweth absorbed the power of the Spirit, he has changed. The elements themselves respond to his call, and they do whatever he asks of them. This has proven extremely useful in solving domestic problems, for there are few issues that cannot be resolved through judicious application of elementalism.\n\nJust yesterday, for instance, a nest of dire badgers has taken up residence just outside the village of Endlessen. These vicious animals can grow up to seven feet long and can weigh up to 500 pounds, and even the warriors of Endlessen have proven unable to shunt them. The ponies call upon Iorweth, as their leader, to do something, and with his new power, he can solve this problem in ways nobody could have imagined..."
+
+Option A: "Pick them up with a tornado and drop them into Hellquill."
+  - add_political_power = 5
+  - triggers: FIR.48
+
+Option B: "Lure them into a single copse, then set the wood on fire."
+  - add_political_power = 5
+
+Option C: "Cave in their burrows and bury them alive."
+  - add_political_power = 5
+
+Option D: "Flood them out of their underground tunnel network"
+  - add_political_power = 5
+
+--------------------------------------------------------------------------------
+EVENT: FIR.48 [triggered by FIR.47]
+--------------------------------------------------------------------------------
+Title: "What the Tartarus?!"
+Description: "Farmers in Wingenburg awoke this morning to a bizarre and horrifying sight - dozens of Dire Badgers, falling from the sky! Many died when they hit the ground, but not all. Given that Dire Badgers can grow up to seven feet long and weigh as much as a small bear, this was a shocking sight. Those beasts which survived immediately set about venting their anger on anything they could get their claws on, tearing up dozens of valuable livestock animals and devouring them swiftly. The army was called in, and managed to eventually subdue the "invasion" before it could get out of claw. Sixteen soldiers and thirty badgers were killed in the process, leading some locals to call this engagement "The Badger War". Despite the regrettable losses, our troops performed commendably against the savage beasts, which has comforted the people somewhat. The question still remains, however, what on earth could have flung so many Dire Badgers into the sky and carried them here? It would take some sort of very powerful storm to do such a thing, and in any case, Dire Badgers are rarely seen this far south. They are more common in the savage woods of the northern ponies. Could they be behind this?"
+
+Option A: "Let's just hope that none of them slipped away and start breeding."
+  - add_stability = 0.01
+  - add_manpower = -16
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.7 [triggered by FIR.5]
+--------------------------------------------------------------------------------
+Title: "Entering The Infinite"
+Description: "Your mind fills with mist as the ceremonial incense fills your nostrils. Your spiritual nature make this transition easy - this is as easy as slipping into the next room. The world fades away as you find yourself transported to the Spirit World. Images swim before your vision, until at last you find yourself standing at a crossroads. You see two paths - one leading to a well, and another tapering off into a walled castle in the far distance."
+
+Option A: "Go towards the Well."
+  - triggers: FIR.8
+
+Option B: "Walk towards the Castle."
+  - triggers: FIR.9
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.8 [triggered by FIR.5]
+--------------------------------------------------------------------------------
+Title: "The Well of Stars"
+Description: "Before you lies the Well from which the sky draws its water, the Well of Stars. Within its deep, clear waters you see bright lights burning. They seem so close, as if you could reach out and grab them..."
+
+Option A: "Bring some of the Water back with you."
+  - add_timed_idea
+  - Grants Idea: "Sacred Waters"
+
+Option B: "Drink in one of the stars."
+  - add_timed_idea
+  - Grants Idea: "Celestial Inspiration"
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FIR.9 [triggered by FIR.5]
+--------------------------------------------------------------------------------
+Title: "The Castle of the Powers"
+Description: "You take the long, winding path to the Castle, and before you have even thought of it, you have arrived. You pass through the gate-house, strange, multicolored servants waving you by or ignoring you. You are stopped, suddenly, when you find yourself face to face with three great beings, seated upon thrones of oak, cherry, and yew, respectively. They introduce themselves as the Avatars of War, Vigor, and Industry, rulers of this land. They have long squabbled over which of them is greatest, and seek a neutral arbiter to decide between them. Of course, each promises a boon in exchange for your favor..."
+
+Option A: "Strength in War is the greatest virtue!"
+  - add_timed_idea
+  - Grants Idea: "Boon of War"
+
+Option B: "Vigor gives life and heart to all things!"
+  - add_timed_idea
+  - Grants Idea: "Boon of Vigor"
+
+Option C: "Without Industry, what would ever get done?"
+  - add_timed_idea
+  - Grants Idea: "Boon of Industry"

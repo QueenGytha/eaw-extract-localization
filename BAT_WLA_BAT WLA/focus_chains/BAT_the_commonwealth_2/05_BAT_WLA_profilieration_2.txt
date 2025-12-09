@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: BAT_WLA_profilieration_2
+================================================================================
+Name: "The WLA Question"
+Description: "The Warzenan Liberation Army failed its purpose as a military unit and as a propaganda piece. The collaborators have proven time and time again to be a failure in the eyes of the Commonwealth. As we finalize our efforts in eliminating organized resistance, the WLA is our final decision; what do we do with them?"
+
+Prerequisites: (BAT_ban_collective_punishment_2 OR BAT_internment_camps_2)
+Cost: 2 days
+
+Effects:
+  - triggers: bat.91
+
+--------------------------------------------------------------------------------
+EVENT: bat.91
+--------------------------------------------------------------------------------
+Title: "The Matter Of The WLA"
+Description: "Lady Commander Auburn Leaf nearly had a stroke when she found the towering pile of documents standing on her desk. She had simply asked any useful material regarding the WLA to be delivered to her, but this? Even worse, a brief skimmer of a couple of those was more than enough to confirm her worries. She immediately sent for the one who had written those reports. Surely, they had to be an exaggeration, right?\n\n"If anything, ma'am, I tried to sugar-coat them as much as possible," the Legionnaire captain reported. "I had the displeasure of being a liaison with the WLA. It's not an experience I would recommend." Auburn nodded, though there was a frown on her face. "The only thing they were somehow useful for was diverting Hippogriff fire away from our regulars. Once in a while, that is."\n\nAuburn shook her head, grimacing. "This is a complete and utter mess. We should have shot that fool when we had the chance." Then, looking up, "You've been with them the longest. Any suggestion on how to deal with those problems?"\n\n"Reorganize the unit completely, ma'am," the captain told her bluntly. "There are some good stallions with them, but they'll amount to nothing as long as the unit stands as it is. The alternative is to put them with our auxiliaries, though even they have a better track record. Or you could follow one of my suggestions and dump them into our workforce. Fresh bodies are always needed there."\n\nAuburn frowned, deeply. By the time her eyes fell one last time onto the thick bundle of disciplinary reports, she had already made up her mind."
+
+Option A: "Sack Baragzen and reform the WLA into a police force."
+  - add_stability = 0.05
+
+Option B: "Sack Baragzen and incorporate the WLA into the reserves."
+  - add_political_power = 50
+  - add_manpower = 20000
+
+Option C: "Forcefully dissolve the WLA and put them to work."
+  - add_stability = -0.05
+  - triggers: bat.92
+
+--------------------------------------------------------------------------------
+EVENT: bat.92 [triggered by bat.91]
+--------------------------------------------------------------------------------
+Title: "The Deserters"
+Description: "Grave news! Our efforts to properly deal with the WLA seems to have backfired.\n\nThe snakes must have caught rumours of their imminent disbanding and have thus decided to act. The Auxiliary formations we sent to disarm them found themselves immediately under intense fire and were beaten back; once proper legionnaires arrived on the scene however, the WLA was already gone, having emptied their barracks of equipment and weapon, scattering across the Warzenan countryside. Though we managed to capture and promptly hang a few as diserters, the Nightmare Hoof believes that the bulk of them have moved to establish contacts with the North Zebrican Liberation Front and other resistance formations. The situation is made all the more dire considering that many of them have actual combat experience and proper training, having fought in the war. Needless to say, our fight to pacify the continent has just become harder."
+
+Option A: "They will suffer for this!"

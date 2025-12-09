@@ -1,0 +1,67 @@
+================================================================================
+FOCUS: JES_expel_the_foreigners
+================================================================================
+Name: "Expel The Foreigners"
+Description: "Already, Tarrin has tolerated foreign presence on her sacred soil for too long. Any remaining Aquileians, Francistrians or other aliens without citizenship shall be expelled immediately from the territory of the Republic, and all of their property will be confiscated and redistributed to the citizenry. Tarrin must be purified of taint."
+
+Prerequisites: JES_organic_unity
+Cost: 6 days
+
+Effects:
+  - triggers: tarrin.37
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.37
+--------------------------------------------------------------------------------
+Title: "Banishing The Barbarians"
+Description: "The President could no longer tolerate the unwanted presence of foreigners without citizenship within the nation. By decree, she ordered the army to forcefully evict any such griffons from their homes and take them to the border, where they could leave the country at once. All valuable property was rightfully seized so it could be given to proper citizens later.
+
+Word of the events spread quickly, and many civilians took part in the acts of expulsion. They believed Aquileians to be crypto-monarchists, especially after the vicious terror attacks of the Burgundy Order, while Francistrians and Wingbardians were universally hated as foreign imperialist oppressors. But without any oversight, there were many acts of violence and theft as Tarrinians lynched foreigners or took away all their belongings. The country was overtaken by a nationalist fervor, a burning desire to avenge all the mistreatment Tarrin had suffered.
+
+Leontina Pandionne eventually sent soldiers to stop the uncontrolled violence, but it was already too late. She was blamed for intentional inaction and accused of approving the violence. She retorted by admitting the accusers were right and saying that if they sympathised with the foreigners they could feel free to leave the country with them. Meinard Nocère, the national hero of Tarrin who was however born in Aquileia, urged her to calm down, expressed his disappointment and apologized to the evicted Aquileians on her behalf. Meanwhile, Corina Trasviraire did not comment on the events."
+
+Option A: "Leave, and never come back!"
+  - add_political_power = 75
+  - add_stability = -0.05
+  - add_manpower = -7500
+  - add_manpower = -2500
+  - add_manpower = -5000
+  - add_manpower = -25000
+  - add_manpower = -12500
+  - add_manpower = -20000
+  - add_ideas = JES_nationalistic_fervor
+  - Grants Idea: "Nationalistic Fervour"
+  - triggers: tarrin.6
+  - triggers: tarrin.19
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.6 [triggered by tarrin.37]
+--------------------------------------------------------------------------------
+Title: "Refugee Crisis"
+Description: "What started as a small stream of refugees has quickly turned into a flood. Thousands upon thousands of [Root.GetAdjective] settlers and Tarrinian collaborators are fleeing into [Root.GetNameDef], carrying what they can with them. Many of them lack food or water, or are either sickly or injured. Long wagon caravans clog up the roads, making it difficult to supply our military forces.
+
+Refugees are reporting about atrocities committed by nationalistic Tarrinians as well as forced expulsions and seizure of property. Those Tarrinians who were sympathetic to either Francistrian or Aquileian rule were treated even worse than the foreign settlers, being regarded as heinous traitors.
+
+Now the government has to do what it can to take care of all these homeless, desperate refugees, straining its resources and distracting from any military efforts."
+
+Option A: "FLNT are nothing but terrorists."
+  - add_manpower = 20000
+  - add_manpower = 10000
+  - add_manpower = 15000
+  - add_manpower = 10000
+  - add_manpower = 2500
+  - add_manpower = 5000
+  - add_timed_idea
+  - Grants Idea: "Refugee Crisis"
+    Description: "Thousands of [Root.GetAdjective] griffons are fleeing Tarrin, clogging up our supply lines and straining our resources as we have to take care of them all."
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.19 [triggered by tarrin.6]
+--------------------------------------------------------------------------------
+Title: "Tarrin Nationalizes Transista Oil Fields"
+Description: "Wingbardian oil companies have issued a complaint to the government that [JES.GetNameDef] has decided to nationalize their oil fields in Transista, meaning the companies lost most of their properties and investments without compensation. [JES.GetLeader] has publicly stated that she wished to secure control of the vital resource and ensure most of the profits would remain inside the nation instead of being funneled abroad.\n\nWe have decided to issue a formal protest to the Tarrinian government, albeit there is no support for further action. We have, however, promised to compensate the oil companies for their losses so they can continue to function normally."
+
+Option A: "How rude."
+  - add_political_power = -25
+
+Option B: "Issue an embargo in protest!"

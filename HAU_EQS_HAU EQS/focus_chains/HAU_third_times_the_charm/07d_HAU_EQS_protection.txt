@@ -1,0 +1,47 @@
+================================================================================
+FOCUS: HAU_EQS_protection
+================================================================================
+Name: "A Deal With Maar"
+Description: "Our dreams of a Griffonian Republic were truly our owns but in this great hour of need, we must come to terms with our need for help and that help comes in the form of Equestria. Despite living under a millenary monarchy, the ponies believe in harmony and may be willing to help us institute a regime unbound by their archaisms and limitations. Hopefully."
+
+Prerequisites: (HAU_disband_the_csr OR HAU_democracy_in_order)
+Cost: 5 days
+
+Effects:
+  - triggers: haukland.36
+
+--------------------------------------------------------------------------------
+EVENT: haukland.36
+--------------------------------------------------------------------------------
+Title: "The Republic In Haukland Requests Guarantee"
+Description: "Following their defeat in Cloudbury, the Griffonians survivors of the National Republican Party have fled to Haukland. There, they managed to oust the infamous warlord Hermann Meyer and establish a third Republic. And now, they are requesting our help to protect themselves from their enemies on the continent.\n\nWhile we have some similar ideals and interests and are immensely grateful for finally bringing peace in the Crossroads, such a promise would be dangerous. Not to mention that the NRP doesn't exactly have the best track record and that in their current state, a very large share of any war effort would have to rest on our shoulders."
+
+Option A: "Let us stand together!"
+  - add_political_power = -20
+  - triggers: haukland.37
+
+Option B: "This is a bit too risky..."
+  - add_political_power = 20
+  - triggers: haukland.38
+
+--------------------------------------------------------------------------------
+EVENT: haukland.37 [triggered by haukland.36]
+--------------------------------------------------------------------------------
+Title: "A Guarantee From [From.GetName]"
+Description: "Our diplomats have returned to Haukhamn with bright smiles. Our newfound partners overseas have agreed to help us and will guarantee our independence. This is a great step toward securing the safety of our republic from any continental threat until we are ready."
+
+Option A: "Excellent."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: haukland.38 [triggered by haukland.37]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses"
+Description: "Our diplomats have returned from their mission overseas. Unfortunately, they came with bad news. There will be no guarantee and while there may be opportunities to trade and exchange pleasantries, we shall stand alone. And we will do so with the bravery that only Griffonian Republicans are capable of!"
+
+Option A: "Oh no."
+  - add_stability = -0.1
+  - add_ideas = HAU_armed_neutrality_idea
+  - Grants Idea: "Alone And Armed"
+    Description: ""

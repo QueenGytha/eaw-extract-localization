@@ -1,0 +1,25 @@
+================================================================================
+FOCUS: FBK_council
+================================================================================
+Name: "The Council Deliberates"
+Description: "Every seven years, the Chieftains of the tribes of Farbrook come together to discuss their plans for the future, as well as who will head the Council until next time. Cenhelm has led us well these last years, but some wonder if he is too soft to save us in the dark times that look to be brewing ahead."
+
+Prerequisites: None (root focus)
+Cost: 8 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: FBK.1
+
+--------------------------------------------------------------------------------
+EVENT: FBK.1
+--------------------------------------------------------------------------------
+Title: "The Council's Decision"
+Description: "After months of deliberation, the Council has finally made up their mind who should lead the Farbrook tribes in this difficult time. Their choice was..."
+
+Option A: "We need stable leadership - no changes."
+  - set_country_flag = FBK_harmony
+
+Option B: "A firm hoof is necessary - Cenhelm must go!"
+  - add_stability = -0.20
+  - set_country_flag = FBK_extremist

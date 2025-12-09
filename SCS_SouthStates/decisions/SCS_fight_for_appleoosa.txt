@@ -1,0 +1,61 @@
+================================================================================
+DECISION: SCS_fight_for_appleoosa
+================================================================================
+Name: [SCS_fight_for_appleoosa]
+
+Cost: 0 political power
+One-time decision
+
+Triggered Events:
+  - scs.72
+  - scs.74
+  - scs.75
+
+--------------------------------------------------------------------------------
+EVENT: scs.72
+--------------------------------------------------------------------------------
+Title: "Appleloosan Fratricide"
+Description: "In Appleloosa, the fighting is perhaps the cruelest and hardest.\n\nThe fighting here is brother against brother, literally, as the town that the Apples becomes a war zone. The town declared early for the Brotherhood, flying the Solar standard and the banner of Flanchard high on the first day of fighting.\n\nConfederate forces attacked in force, relying on a fifth column of turncoats inside the town to help them breach the palisades and overrun the determined Royalists led by Braeburn himself."
+
+Option A: "Appleloosa burns!"
+  - triggers: scs.74
+
+Option B: "Appleloosa stands."
+  - triggers: scs.75
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.74 [triggered by scs.72]
+--------------------------------------------------------------------------------
+Title: "A Brotherhood Broken"
+Description: "It was hard fought, but the rebels have failed to take any government strongholds, and their own have been overrun or torched. Initial gains and enthusiasm for the royalist cause evaporated, and their leaders were either slain or fled.\n\nBraeburn himself, that traitor to the South, fled the country and crossed the border to Equestria proper. The Royalist cause is lost, though pockets of resistance will live on for years, mourning their lost cause. The rebels are our countryponies again."
+
+Option A: "We are vindicated."
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: scs.75 [triggered by scs.72]
+--------------------------------------------------------------------------------
+Title: "The Sun Rises"
+Description: "It was hard fought, but our early setbacks were overcome. The weakness of the corrupt and traitorous confederate regime has been exposed in its swift defeat, and the valor of our arms is clear for all to see. A new transitional government is being put together for the interim, but we are determined that our second chance at loyalty will not be wasted.\n\nThe South shall be a beacon of light and hope against the darkness of betrayal, secession, nightmares, and even Chrsyalis herself."
+
+Option A: "Towards a Greater Dawn!"
+  - add_political_power = 150
+  - add_stability = 0.15
+  - remove_ideas = SCS_royalism_tracker
+  - set_country_flag = SCS_royalist_civil_war_over
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_loyalist_win
+

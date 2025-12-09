@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: brodfeld_rework.168
+
+TRIGGERED BY:
+  [DECISION] BRF_masonic_decisions "Will Of The Gods"
+           from: BRF_decisions.txt
+  [DECISION] BRF_masonic_decisions "Will Of The Gods"
+           from: BRF_decisions.txt
+  [DECISION] BRF_infiltrate "Initiate New Masons"
+           from: BRF_decisions.txt
+  [DECISION] BRF_infiltrate "Initiate New Masons"
+           from: BRF_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: BRF_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: BRF_decisions.txt
+  [DECISION] FROM FROM
+           from: BRF_decisions.txt
+  [DECISION] FROM FROM
+           from: BRF_decisions.txt
+  [DECISION] random_list random_list
+           from: BRF_decisions.txt
+  [DECISION] random_list random_list
+           from: BRF_decisions.txt
+
+Events in chain: brodfeld_rework.168, brodfeld_rework.169
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.168
+--------------------------------------------------------------------------------
+Title: "A Conspiracy Discovered!"
+Description: "Our secret service has unveiled a plot to eradicate our independence and sovereignty. Multiple members of our government have been exposed to belong to Masonic Lodges, strange cults all obeying the orders of the Grand Orient in Prywhen, which desires to integrate us. It seems joining the League of Nations and allowing the Prywhenians to expand their outwardly benevolent organizations into our country was a mistake as the foreigners soon began indoctrinating our officials in secret.
+
+We must arrest any Masons within our borders, leave the League of Nations immediately and break all diplomatic ties with Prywhen, then prepare for war. The Masons have gone too far in their madness."
+
+Option A: "We must depose those cultists!"
+  - add_political_power = -200
+  - add_stability = -0.15
+  - remove_ideas = BRF_found_isco_idea
+  - remove_ideas = BRF_found_iho_idea
+  - remove_ideas = BRF_found_ito_idea
+  - remove_ideas = BRF_found_iff_idea
+  - set_country_flag = BRF_masons_discovered
+  - clr_country_flag = BRF_lon_member
+  - create_wargoal
+  - triggers: brodfeld_rework.169
+
+--------------------------------------------------------------------------------
+EVENT: brodfeld_rework.169 [triggered by brodfeld_rework.168]
+--------------------------------------------------------------------------------
+Title: "Our Plans Foiled"
+Description: "It seems our sacred secrets were not secret enough. The foreigners were too clever and discovered our Plan, much to our dismay. Any Masons in their nation have been arrested and [From.GetNameDef] has officially left the League of Nations. Worst of all, they now seek to invade our fair nation and depose us. They stand against the Will of the Great Architects themselves, and will face their divine wrath."
+
+Option A: "Prepare for war. The Gods are with us."
+  - add_political_power = -50
+  - add_stability = -0.05

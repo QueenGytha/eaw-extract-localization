@@ -1,0 +1,54 @@
+================================================================================
+DECISION: FBK_beg_NCH
+================================================================================
+Name: "Beg For Help From Our Old Friends"
+
+One-time decision
+
+Triggered Events:
+  - FBK.20
+  - FBK.53
+  - FBK.21
+
+--------------------------------------------------------------------------------
+EVENT: FBK.20
+--------------------------------------------------------------------------------
+Title: "Farbrook Begs For Food"
+Description: "A desperate envoy arrived this morning, famished and gaunt, like a skeleton. He told us that Farbrook's leader, Hempstrand, had enacted policies of agrarianism and primtivism that had resulted in a terrible famine that will surely kill thousands of ponies if nothing is done about it. Farbrook begs us to come in and take care of them - all government has collapsed entirely, rioting is commonplace, and the strongest steal and hoard what food remains for themselves. The situation is extremely dire, and only a complete takeover is likely to prove effective at this point."
+
+Option A: "This is a ponyitarian disaster! Taking over their land would be, not imperialism, but mercy."
+  - add_political_power = -200
+  - triggers: FBK.53
+
+Option B: "Sorry, but we simply cannot afford to take on this much responsibility."
+  - set_country_flag = FBK_rejected_
+  - triggers: FBK.21
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.53 [triggered by FBK.20]
+--------------------------------------------------------------------------------
+Title: "Our Appeal Has Been Accepted"
+Description: "Finally, some good news. [From.GetName] has agreed to take over administration of our lands, and most crucially, they will give us food! We will lose our autonomy, but at least we won't have to lose our lives."
+
+Option A: "Thank goodness!"
+  - remove_ideas = FBK_terrible_famine
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: FBK.21 [triggered by FBK.20]
+--------------------------------------------------------------------------------
+Title: "Upon Deaf Ears"
+Description: "Our offer has been rejected. [From.Owner.GetName] is not interested in taking care of us, and we can expect no help from them."
+
+Option A: "Can we ever catch a break?"
+  - clr_country_flag = FBK_waiting
+

@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: TAL_target_ara
+================================================================================
+Name: "The Home of Arantigos"
+Description: "Arantiga is a place of great historical importance, the cradle from which sprang an empire mightier than any which graced the world before or since. Unfortunately, their decline is not one that they will be able to reverse on their own. The reality is that we are heirs to the Arantigan identity, and we are the ones who must bring it back to greatness."
+
+Prerequisites: TAL_get_ready_for_war
+Cost: 5 days
+
+Effects:
+  - triggers: talouse.1000
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1000
+--------------------------------------------------------------------------------
+Title: "An Ultimatum"
+Description: "We have just received an unusual message from the regenerated Talonsian Empire informing us of their wish to absorb our territory into their Empire, by force if necessary. It seems the Talonsians are embarking upon an aggressive expansionist campaign encompassing the entire region, which this highly provocative demand is merely a part of. In any case, they appear more than prepared to back up their threats with military action."
+
+Option A: "We will defend our sovereignty!"
+  - triggers: talouse.1001
+
+Option B: "Hail Talonsia! Arantigos lives again!"
+  - triggers: talouse.1002
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1001 [triggered by talouse.1000]
+--------------------------------------------------------------------------------
+Title: "Our Ultimatum Refused"
+Description: "As expected, [FROM.GetName] has refused our demand for annexation. While unfortunate, this does give us a valid reason to declare war and take the land they would not give over peacefully."
+
+Option A: "To war!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: talouse.1002 [triggered by talouse.1001]
+--------------------------------------------------------------------------------
+Title: "Our Ultimatum Accepted"
+Description: "Surprisingly, [FROM.GetName] has acceded to our demands and ceded total control of their state to us. We now control their entire military, and their leaders are already being integrated into our administration."
+
+Option A: "Praise Boreas-Arantigos!"
+  - annex_country

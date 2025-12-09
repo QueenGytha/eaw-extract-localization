@@ -1,0 +1,64 @@
+================================================================================
+FOCUS: NCH_convene_the_council
+================================================================================
+Name: "Convene the Council"
+Description: "With the Queen refusing to see anyone, the Council of Royals must meet to try and resolve the gap that Gytha has left in her absence.
+
+Perhaps a new Queen is in order?"
+
+Prerequisites: NCH_crisis_of_faith
+Cost: 2 days
+
+Effects:
+  - add_political_power = 50
+  - triggers: greneclyf.30
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.30
+--------------------------------------------------------------------------------
+Title: "The Council of Royals Deliberates"
+Description: "All of the significant members of the Council have convened in Blomsport for the emergency call sent by those closest to the Queen. After several days of intense dialogue and discussion, an urgent matter has to be resolved today, namely what must be done with the Queen.
+
+For past week Queen Gytha has been absent from nearly all affairs of statehood, after having locked herself in her private chambers, and is refusing to see anyone; not even her closest friends and advisors can reach to the Queen. With no one at the throne, Greneclyf risks collapse if it continues to remain empty. The Queen's House does not have a suitable replacement, and thus the Council's is considering to invoke a vote. Of the many candidates, Princess Oiren of House Aurelia is the prominent and plausible alternative.
+
+Being the eldest Royal out of all of the suitable candidates —second only to the Queen— Oiren is a far more reserved Royal compared to Gytha, and has championed a more isolationist policy. This would fly in the face of a tradition that has been followed for centuries, and there are a few in the Council openly questioning Oiren's motives. She has insisted that her priorities are for Greneclyf first and foremost, and that her actions are not motivated by her House's ancient rivalry with House Lepidoptera, the Queen's House. Were the Council to invoke the vote, Oiren is certain to win, as all of the other viable candidates pale in comparison to her experience and popularity.
+
+Some of the Council are still hoping for Queen Gytha to recover from whatever is afflicting her, and that she will soon return to bring back at least some semblance of order. House Lepidoptera has ruled continually for centuries, and both its regents and their philosophies have brought us peace and stability. Perhaps the best course for Greneclyf is to wait for the Queen to come back to us."
+
+Option A: "Queen Gytha isn't wholly lost. We trust in a speedy recovery."
+  - triggers: greneclyf.31
+  - triggers: greneclyf.69
+
+Option B: "Gytha is incapable of leading anymore. Let us hold the vote!"
+  - triggers: greneclyf.68
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.31 [triggered by greneclyf.30]
+--------------------------------------------------------------------------------
+Title: "The Queen Recovers"
+Description: "Fortunately for everyone, Queen Gytha has emerged once more from her private quarters and seems to be shockingly rejuvenated altogether after her initial panic attack some time ago. Many feared that she might have become suicidal in her battle against depression, especially after she had begun to refuse to eat.
+
+ Such worries can now be safely dismissed, though there are still concerns of her convictions. Most will still follow the Queen, though the certainty from just a few months ago has been replaced by an air of trepidation and anxiousness."
+
+Option A: "Where will Gytha take Greneclyf now?"
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.69 [triggered by greneclyf.31]
+--------------------------------------------------------------------------------
+Title: "Queen Gytha Found Dead!"
+Description: "Tradgically, Queen Gytha has decided to end her own life. She could not bear the thought of the world rejecting her and her changelings. Greneclyf is leaderless and the Queen is Dead."
+
+Option A: "Mistakes were made..."
+  - add_stability = -0.10
+  - remove_ideas = NCH_crisis_of_faith_idea
+
+--------------------------------------------------------------------------------
+EVENT: greneclyf.68 [triggered by greneclyf.69]
+--------------------------------------------------------------------------------
+Title: "Princess Oiren Crowned Queen"
+Description: "A vote has been called, and after an hour of deliberation, the Council has declared Oiren of House Aurelia Queen of Greneclyf.
+
+The result was a foregone conclusion, as none of the other candidates were anywhere near as qualified or popular as Princess Oiren, and the vote was merely a formality. Despite the almost trivial proceedings, this is still a profound moment in the history of Greneclyf. After over 800 years of uninterrupted rule, a member of the House of Lepidoptera has been voted out for someone from a different Royal House."
+
+Option A: "May fresh blood steer our country true!"
+  - remove_ideas = NCH_crisis_of_faith_idea

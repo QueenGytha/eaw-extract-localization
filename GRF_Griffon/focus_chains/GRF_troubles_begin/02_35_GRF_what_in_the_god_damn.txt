@@ -1,0 +1,36 @@
+================================================================================
+FOCUS: GRF_what_in_the_god_damn
+================================================================================
+Name: "Wildcard"
+Description: "While many advocate to maintain a authoritarian government, and argue who should lead said government, it would instead be better to relax our grip on the citizens, and let them act freely. Skeiron Goldfeather, one of the richest Griffons in Nova Griffonia and our leading economic advisor, is a true captain of Nova Griffonian industry, and he would be more than willing to lead this new government."
+
+Prerequisites: GRF_the_end
+Cost: 5 days
+
+Effects:
+  - triggers: griffons.60
+
+--------------------------------------------------------------------------------
+EVENT: griffons.60
+--------------------------------------------------------------------------------
+Title: "The Wildcard"
+Description: "The Civil war has ended, but the nation is still undecided on what to do now. Erwin Highhill appears as the obvious answer, having lead us through the civil war, though also having caused the civil war in the first place. Reyhard Ironclaw of the FfIfG is also very keen on seizing power himself, in order to establish a totalitarian state.
+
+Skeiron Goldfeather, the richest Griffon in Nova Griffonia and the leading economic advisor, can only laugh at these two. He knows that true power doesn't come from controlling the citizens of the state, and enforcing ridiculous laws and regulations, but rather the opposite. Goldfeather knows that money is the only thing that can make any Griffon happy, and that with enough money in one's pockets, you could achieve just about anything.
+
+After a few backdoor talks, and a very, very generous donation, Highhill has dissolved the military junta, and has declared Skeiron Goldfeather as the new head of state. The nation now awaits what Goldfeather, a rather unknown dark figure to many, has planned."
+
+Option A: "We're open for business!"
+  - add_political_power = -75
+  - set_country_flag = GRF_has_equipment_market_trade_desire_ai_strategy
+  - triggers: newsg.9
+
+--------------------------------------------------------------------------------
+EVENT: newsg.9 [triggered by griffons.60]
+--------------------------------------------------------------------------------
+Title: "A New Nova Griffonia"
+Description: "[This.GetNewspaperHeader]To great surprise of everyone in Nova Griffonia, Erwin Highhill has dissolved the military junta that had been established following his coup. In his place steps a relatively unknown figure, Skeiron Goldfeather, who, as some rumours say, aims to bring radical changes to Nova Griffonia and its society.
+
+The state, as Goldfeather argues, has had too much control over the life and wealth of the citizens of Nova Griffonia. As such, the state should take a backseat, and allow for a wave of privatisation. For now, it appears that the authoritarian rule in Nova Griffonia has ended. However, it is unclear to the world what exactly Goldfeather and his government have in store."
+
+Option A: "Well... That certainly is interesting."

@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: WNG_expand_into_katkat
+================================================================================
+Name: "Expand into Katkat"
+Description: "When Wingbardy acquired the Katren concession from Abyssinia, the exact agreement on borders was vague. While there were internal issues, the government had been content to just exploit the city. If we want to expand our Zebrican holdings, however, we need to acquire the surrounding Katkat region as a staging ground for military operations."
+
+Prerequisites: (WNG_the_ras_of_meowmeow OR WNG_strengthen_the_southern_military_territory)
+Cost: 8 days
+
+Effects:
+  - triggers: wingbardy.60
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.60
+--------------------------------------------------------------------------------
+Title: "Wingbardy Expands into Katkat"
+Description: "Alarming reports from our long-range patrols describe the construction of a series of Wingbardian forts well within our borders in Katkat, effectively taking over the territory.\n\nIn one instance, one of our patrols engaged in dialogue with the commander of a fort. Despite pointing out the blatant disregard of our sovereignty, our patrol reported that the Wingbardians believe that they are merely staking their claims based on previous treaties.\n\nSo far, there has been no escalation, but our commanders are confident that we can kick the griffons out."
+
+Option A: "We cannot antagonise them."
+  - triggers: wingbardy.61
+  - triggers: news_wingbardy.16
+
+Option B: "They have no right! Force them out!"
+  - declare_war_on
+  - triggers: wingbardy.62
+  - triggers: news_wingbardy.16
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.61 [triggered by wingbardy.60]
+--------------------------------------------------------------------------------
+Title: "Abyssinia Folds"
+Description: "We have received news of our consolidation in the Katkat region. According to our forces on the ground, all Abyssinian troops have withdrawn from our territory. There were a few instances where stand-offs could have broken out into fighting. Luckily, all of our garrisons reported an orderly departure of foreign forces.\n\nNot long after, we have received an official communique from the Abyssinian throne, recognising Katkat as Wingbardian land. Once of news of this declaration spread back in Wingbardy, impromptu celebrations broke out in a number of our cities.\n\nWe can expect no further complications from the Abyssinians as we now begin to develop Katkat."
+
+Option A: "The mewling kitten of Abyssinia flees with its tail between its legs."
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.16 [triggered by wingbardy.61]
+--------------------------------------------------------------------------------
+Title: "The Abyssinian Crisis"
+Description (variant 1): "[This.GetNewspaperHeader]Fears over the Wingbardian border dispute in Abyssinia spilling over into open violence were dashed as Abyssinian forces withdrew from the contested territory of Katkat.\n\nThough most believe that the legal justifications provided by Wingbardy are suspect, Abyssinia did not object to the occupation following some minor confrontations. For now, the resource-rich mountains of Katkat are effectively under the colonial administration of Wingbardy, ready to be exploited by the Wingbardians.\n\nIt is unclear how the locals of Katkat have reacted to this development, though Wingbardian newspapers claim that the inhabitants of Katkat rejoiced at the sight of the foreign forts."
+Description (variant 2): "[This.GetNewspaperHeader]The ongoing border dispute between Wingbardy and Abyssinia has reached crisis point as both sides refuse to step down over the issue. The Wingbardian colony of Katren is seen by the Abyssinian government as an illegal occupation. Recently, it was discovered that Wingbardy had built a fort in the Abyssinian-controlled area of Katkat, located in land Wingbardy claimed to have purchased but previously not occupied. A skirmish broke out between the colonial garrison and Abyssinian armed forces with both sides blaming the other.\n\nThe incident has since spiralled out of control and a build-up of forces on both sides of the border suggests that soon the dispute will escalate into an all-out war."
+
+Option A: "Wingbardy's madness knows no end."
+
+Option B: "Those kittens shall fear the Wingbardian eagle!"
+
+Option C: "We shall push them back into the sea!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.62 [triggered by news_wingbardy.16]
+--------------------------------------------------------------------------------
+Title: "Abyssinia Contests Our Claims"
+Description: "Firefights broke out all along our fortification line in Katkat as confrontations between Abyssinian forces and our garrisons went unresolved. In most cases, our soldiers were not even warned and instead pre-emptively assaulted and besieged by the Abyssinian troops.\n\nSome forts are holding, but most of the garrison had to abandon their positions so as not to be overrun. Every report has been similar: all of the skirmishes were initiated by the Abyssinians. It is clear that the Abyssinian government is intent on kicking us out of Zebrica entirely."
+
+Option A: "This cannot stand! Attack!"

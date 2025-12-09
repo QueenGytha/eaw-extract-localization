@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: griffons.139
+
+TRIGGERED BY:
+  [DECISION] GRF_civil_war_cat "The §RNova Civil War§!"
+           from: GRF_decisions.txt
+  [DECISION] GRF_junta_wanna_deal_with_CHN "Offer Changelings to Split Equestria"
+           from: GRF_decisions.txt
+  [DECISION] CHN "Changelingia"
+           from: GRF_decisions.txt
+
+Events in chain: griffons.139, griffons.141
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.139
+--------------------------------------------------------------------------------
+Title: "The Vultures From Weter"
+Description: "It seems vultures are circling above Equestria as envoys from Weter land in Vesalipolis. The griffons of Nova Griffonia have smelled blood in the water, and are now offering to fight alongside us against the ponies. Of course, this comes with a condition: we must guarantee them portions of Stalliongradian territory when all is said and done. While this would very much be an alliance of opportunity and convenience, the chance to see Equestria surrounded at all sides is certainly a tempting one."
+
+Option A: "They will make a nice ally. For now."
+
+Option B: "As if the Hegemony needs the help of these backwater chickens!"
+  - add_political_power = 50
+  - triggers: griffons.141
+
+--------------------------------------------------------------------------------
+EVENT: griffons.141 [triggered by griffons.139]
+--------------------------------------------------------------------------------
+Title: "A Missed Chance"
+Description: "The despicable, treacherous, conniving Queen Chrysalis has rudely rejected our offer to join her fight against Equestria and Stalliongrad! While it is true that we had little real reason to join the fight, the chance to strike at our communists neighbours while their backs were turned was too tempting to ignore. Not that it matters now. Without an alliance secured with the Changelings, any gains we make on Stalliongrad will be for nothing. Humiliating as it is, it is hard to say that we alone could stand against the might of the Hegemony in the event of a future conflict. It seems we will have to move our dreams of conquest to a later date..."
+
+Option A: "Those insects don't know what they're missing."
+  - add_political_power = -50

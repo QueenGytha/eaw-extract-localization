@@ -1,0 +1,59 @@
+================================================================================
+FOCUS: CYA_the_officers_putsch
+================================================================================
+Name: "The Officers' Putsch"
+Description: "We are confident that we've achieved sufficient support for our cause. Countess Sumpfkiel will have no choice but to abdicate and leave the country once she sees the overwhelming strength of the revolution. Our demands will be presented at the next session of the Countess' court, set to occur in three days..."
+
+Prerequisites: CYA_radicalising_the_troops AND CYA_liasing_with_the_indigenes AND CYA_coordinating_with_the_cadres AND CYA_the_anarchists_and_equalists AND CYA_form_sailors_committees
+Cost: 3 days
+
+Effects:
+  - triggers: cyan.10
+
+--------------------------------------------------------------------------------
+EVENT: cyan.10
+--------------------------------------------------------------------------------
+Title: "Overthrowing The Regime"
+Description: "No more senseless war and violence! Peace must return to Cyanolisia at last, and we must to everything we can to avoid a yet another gruesome conflict on our soil. Our support in the military has grown so large that we are confident they will stand by our side as we demand the Countess and her loyal lackeys to abdicate and leave the country. Some among our ranks warned that we may be mistaken, and that a civil war may be inevitable, but it is better to try and resolve this without bloodshed."
+
+Option A: "The Countess gives in!"
+  - add_manpower = 20000
+  - set_country_flag = CYA_officersputsch
+  - set_country_flag = have_regular_puppets
+
+Option B: "They were right..."
+  - triggers: cyan.11
+
+--------------------------------------------------------------------------------
+EVENT: cyan.11 [triggered by cyan.10]
+--------------------------------------------------------------------------------
+Title: "Civil War Erupts!"
+Description: "The leading officers among us presented an ultimatum to the Countess while our soldiers attempted to occupy all governmental buildings in Thymíaustadt. Unfortunately, the Countess kept delaying the signing of the ultimatum and our troops faced surprisingly stiff resistance... as if they knew the coup was about to take place. Someone had leaked our plot to the enemy, and gave them ample time to prepare! Our officers ultimately had to flee the building as the Countess' reinforcements arrived and her bodyguards opened fire, with some of our brave comrades perishing. The entire country is thrown into confusion as messages are sent, with both revolutionaries and reactionaries taking up arms to annihilate each other."
+
+Option A: "If we cannot avoid bloodshed, let us embrace it."
+  - add_manpower = 15000
+  - add_ideas = CYA_direct_rule_from_evosmoshafen
+  - add_ideas = CYA_minotaurian_outback
+  - add_ideas = CYA_minotaurian_indigenes
+  - add_ideas = CYA_direct_rule_from_evosmoshafen
+  - add_ideas = CYA_minotaurian_outback
+  - add_ideas = CYA_minotaurian_indigenes
+  - set_country_flag = CYA_civilwar
+  - set_country_flag = have_regular_puppets
+  - start_civil_war
+  - start_civil_war
+  - Grants Idea: "Direct Rule from Thymíaustadt"
+    Description: "The County is ruled from the capital by a hierarchy of military governors reporting directly to the Countess' Court. The governorates only have a nominal degree of local autonomy, and decrees from the Court are to be followed without question."
+  - Grants Idea: "Minotaur Indigenes"
+    Description: "When the lands now comprising the County of Cyanolisia were stripped from the Kingdom of Asterion and reorganised into an Imperial colony, the indigenous minotaur population was forcibly displaced from the lucrative coastal trading towns into the undeveloped outback. The result was that outside of the coastal towns the population was minotaur-majority. Barred from entering any of the towns but given free rein over the wild interior, these indigenes scattered, forming various tribes and factions. The outback is a hostile place to any griffon, as the authority of the Imperial court ends at the borders of the coastal towns. Governance is hard because of the suppressed yet unruly minotaur population, which outnumbers the total griffon population ten to one. Many Minotaurs in Cyanolisia long for reunion with the mother country across the channel."
+  - Grants Idea: "The Hostile Outback"
+    Description: "The inland regions of the County are lawless, ruled over by a myriad of minotaur warlords, insurrectionists, and bandits. Only in the well-defended coastal towns are the County's griffon minority safe. Attempts to build infrastructure and make use of the natural resources in the so-called Outback are regularly stymied by fierce raids by indigene partisans. The County's minotaur majority resent the rule of the Imperial Court, and make no secret of it."
+  - triggers: cyan.18
+
+--------------------------------------------------------------------------------
+EVENT: cyan.18 [triggered by cyan.11]
+--------------------------------------------------------------------------------
+Title: "The Navy Defects!"
+Description: "After the civil war began, the navy had retreated to the isle of Espelho Mar and declared themselves neutral. At first, we assumed they reneged on their promise and planned to flee to a foreign nation or even join a pirate flotilla, but in just a few days, they have declared themselves in support of our revolution. The crew has been slightly diminished, as everygriff presumably did not wish to follow our cause, but the warships are still seaworthy and will make a difference in this civil war."
+
+Option A: "Onward to victory!"

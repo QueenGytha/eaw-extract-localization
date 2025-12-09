@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: ROU_FAT_support
+================================================================================
+Name: "Seek Support in Cloudbury"
+Description: "The very foundation of Griffonian Republicanism, the Griffonian Republic, is still very much alive. We must seek closer ties with them and ask them to support us against the Empire, our common foe."
+
+Prerequisites: ROU_outpost_of_republicanism
+Cost: 5 days
+
+Effects:
+  - triggers: romau.16
+
+--------------------------------------------------------------------------------
+EVENT: romau.16
+--------------------------------------------------------------------------------
+Title: "Romau's Request"
+Description: "The small City State of Romau has approached us and asks for help in their struggle against the Empire. They say that they are one of the many bulwarks of Republicanism in Griffonia, and that we must stand together to eventually tear down the Imperial Monster. How do we respond?"
+
+Option A: "Send them help."
+  - add_political_power = -25
+  - add_manpower = -5000
+  - triggers: romau.17
+
+Option B: "We've got our own issues."
+  - triggers: romau.18
+
+--------------------------------------------------------------------------------
+EVENT: romau.17 [triggered by romau.16]
+--------------------------------------------------------------------------------
+Title: "Republican Assistance"
+Description: "The Republic has agreed to our request and has promised to send us everything we asked for."
+
+Option A: "I knew we could count on them!"
+  - add_political_power = 25
+  - add_manpower = 5000
+  - set_country_flag = ROU_FAT_helping_ROU
+
+--------------------------------------------------------------------------------
+EVENT: romau.18 [triggered by romau.17]
+--------------------------------------------------------------------------------
+Title: "The Republic Declines"
+Description: "Despite our Republican ties, the President-Marshal of the Republic has refused to answer our call for help. We are left on our own against the Empire and its Aristocracy."
+
+Option A: "So much for Pan-Griffonism..."
+  - add_political_power = -25

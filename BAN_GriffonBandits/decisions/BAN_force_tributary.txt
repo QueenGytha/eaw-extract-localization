@@ -1,0 +1,33 @@
+================================================================================
+DECISION: BAN_force_tributary
+================================================================================
+Name: "Establish a Tributary State"
+
+Cost: 100 political power
+One-time decision
+
+Triggered Events:
+  - bandit.6
+  - bandit.7
+
+--------------------------------------------------------------------------------
+EVENT: bandit.6
+--------------------------------------------------------------------------------
+Title: "An "Offer" From Blackrock"
+Description: "A letter has arrived today from the neighbouring lawless land of Blackhollow. It would be more accurate to describe it as a open threat than as an offer - the notorious bandit leader Blackrock is demanding that our nation becomes a subservient tributary... Or else her vagabonds will continue to raid our lands."
+
+Option A: "If it keeps them off our backs, fine."
+  - set_country_flag = bandit_tributary
+
+Option B: "We don't negotiate with thugs and cutpurses."
+  - triggers: bandit.7
+
+--------------------------------------------------------------------------------
+EVENT: bandit.7 [triggered by bandit.6]
+--------------------------------------------------------------------------------
+Title: "Our Request, Denied!"
+Description: "Our best attempt to convince our neighbour into accepting a mutually beneficial relationship has been rejected. Blackrock will be furious, undoubtedly. She will likely blow off some steam by raiding the arrogant bastards."
+
+Option A: "Let's get ready for that."
+  - add_political_power = -20
+

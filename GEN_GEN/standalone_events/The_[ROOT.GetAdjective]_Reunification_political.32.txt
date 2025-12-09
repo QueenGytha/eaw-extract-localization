@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: political.32
+
+TRIGGERED BY:
+  [EVENT] political.32
+
+Events in chain: political.32, news.350
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: political.32
+--------------------------------------------------------------------------------
+Title: "The [ROOT.GetAdjective] Reunification"
+Description: "The time has come to re-unite the divided [ROOT.GetRulingIdeology] [ROOT.GetAdjective] that rose after the war. [ROOT.GetNameDefCap] shall be whole again."
+
+Option A: "A re-united [ROOT.GetName]"
+  - clr_country_flag = yes_to_unification_flag
+  - clr_country_flag = unification_request_sent_flag
+  - clr_country_flag = yes_to_unification_flag
+  - annex_country
+  - triggers: news.350
+
+Option B: [political.32.b]
+  - clr_country_flag = yes_to_unification_flag
+  - clr_country_flag = unification_request_sent_flag
+  - clr_country_flag = yes_to_unification_flag
+  - clr_country_flag = yes_to_unification_flag
+  - clr_country_flag = unification_request_sent_flag
+  - clr_country_flag = yes_to_unification_flag
+  - annex_country
+  - annex_country
+  - triggers: news.350
+
+[EVENT news.350 - not found in index]

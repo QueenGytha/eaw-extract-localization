@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: GFF_takeover
+================================================================================
+Name: "Virgil's Takeover"
+Description: "With Muck hiding back in Weter, and what few of soldiers he had keeping order in the Frontier gone, the time has come for the boss to take over."
+
+Prerequisites: GFF_not_funds
+Cost: 7 days
+
+Effects:
+  - triggers: frontier.7
+
+--------------------------------------------------------------------------------
+EVENT: frontier.7
+--------------------------------------------------------------------------------
+Title: "Virgil Makes a Move"
+Description: "In yet another unsurprising move, Virgil's Raider's sensing weakness descended from the mountains and took over practically every town in the Frontier with barely any resistance, taking over the country. Governor Muck has already fled back to Weter to inform the Nova Griffonian authorities of this new development."
+
+Option A: "Let us see how Teafeather responds..."
+  - add_political_power = 100
+  - add_ideas = outlaw_economy
+  - kill_country_leader
+  - Grants Idea: "Virgil's Raiders"
+    Description: "They took over a country, isn't that just grand!"
+  - Grants Idea: "Criminal Economy"
+  - triggers: griffons.20
+
+--------------------------------------------------------------------------------
+EVENT: griffons.20 [triggered by frontier.7]
+--------------------------------------------------------------------------------
+Title: "Muck's Amazing Muck Up"
+Description: "Due to either wilful ignorance or sheer stupidity bandits have taken over the frontier and killed or expelled most of our officials there. How will we proceed?"
+
+Option A: "It is time to settle this the old fashioned way!"
+  - add_war_support = 0.05
+  - declare_war_on
+  - create_wargoal
+  - add_timed_idea
+  - Grants Idea: "Invading the Frontier"
+
+Option B: "They're not worth it."
+  - add_war_support = -0.05

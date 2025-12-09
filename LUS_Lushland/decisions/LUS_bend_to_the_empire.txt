@@ -1,0 +1,50 @@
+================================================================================
+DECISION: LUS_bend_to_the_empire
+================================================================================
+Name: "Bow to the Empire"
+Description: "It is clear that standing up to the might of the Empire alone is a futile effort which will cost many griffons their lives. For the sake of our people, we must bend the knee to Griffenheim."
+
+
+Triggered Events:
+  - lushi.34
+  - lushi.35
+  - lushi.36
+
+--------------------------------------------------------------------------------
+EVENT: lushi.34
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Swears Fealty"
+Description: "[From.GetName] has sent us an official letter. In the longwinded explanation, [From.GetLeader] explains that he has actually always seen the Griffonian Empire as rightful hegemon over the continent. Therefore, this letter should be seen merely as a confirmation of his vassalage to us. He offers his people and his lands to us. What should we reply?"
+
+Option A: "Welcome back into the fold."
+  - triggers: lushi.35
+
+Option B: "Your end is near, cowards."
+  - triggers: lushi.36
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.35 [triggered by lushi.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "The Empire has accepted our vassalage. We will coordinate our military and foreign affairs with Griffenheim and pay a tithe as well. A high price for our lives, but perhaps an unavoidable one."
+
+Option A: "Sic transit gloria mundi."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.36 [triggered by lushi.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Declines"
+Description: " The Empire has declined our vassalage. It seems that if they want anything to do with us, they want to pay the iron price. At least we saved our pride, but time will tell if we will have saved our plumage as well."
+
+Option A: "Lushi is only ours!"
+

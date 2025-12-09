@@ -1,0 +1,54 @@
+================================================================================
+FOCUS: RCT_the_dog_question
+================================================================================
+Name: "The Dog Question"
+Description: "Diamond Mountain is unfortunately a disgrace for the entire Coalition. Their government does not ensure the complete liberty of their people, neither does it advocate for peace and harmony. Quite the opposite. This is something we should not -- and will not -- tolerate. "
+
+Prerequisites: (RCT_golden_curtain OR RCT_ready_the_storm)
+Cost: 5 days
+
+Effects:
+  - triggers: rivercity.300
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.300
+--------------------------------------------------------------------------------
+Title: "The Dog Problem"
+Description (variant 1): "King Rover has long been a bulwark against griffons, but it is fundamentally a relationship of convenience. He is a tyrant who enslaves dogs and ponies alike. They are no different from the Empire, and must be stopped.
+
+There might be a solution. Slaves chafe under King Rover's rule, and his daughter Molly is heartbroken over his cruel behaviour.
+
+If we promise no harm will come to King Rover, we may be able to convince Molly to aid us in fomenting a slave uprising..."
+Description (variant 2): "Our once loyal ally King Rover was overthrown by Clifford the Red and his band of Communist agitators. They call us bourgeois oppressors even as the Griffons threaten us all. They must be brought back into the fold.
+
+The former heir Princess Molly lives in exile with us and speaks wishfully of returning and creating a new Diamond Mountain of harmony, freedom and friendship. With our support, this dream could become reality."
+
+Option A: "We will contact Molly."
+  - triggers: rivercity.301
+  - triggers: rivercity.302
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.301 [triggered by rivercity.300]
+--------------------------------------------------------------------------------
+Title: "Princess Molly Accepts"
+Description (variant 1): "It was not easy, but one of our agents was able to convince Molly, plying her with stories and photographs of the terrible conditions faced by slaves, smuggled out from deep within the mountain. We will provide the equipment and support to key groups within the slave teams. Molly will ensure her father is safely captured with minimal bloodshed."
+Description (variant 2): "Princess Molly has long opposed the Communists and their militaristic, enforced society, and was naturally interested in assisting us.
+
+However, her support comes with conditions - the coup must be nearly bloodless, which increases the risk of failure, both for us and Molly, who will be personally infiltrating the mountain.
+
+Despite the risk, she is resolved to the task."
+
+Option A: "We can proceed when ready."
+  - set_country_flag = RCT_DMT_Coup
+
+--------------------------------------------------------------------------------
+EVENT: rivercity.302 [triggered by rivercity.301]
+--------------------------------------------------------------------------------
+Title: "Princess Molly Refuses"
+Description (variant 1): [rivercity.302.d_fas - not found]
+Description (variant 2): "Princess Molly considered our proposal long and hard, having herself often spoken of a return to Diamond Mountain. But on considering the facts, she has decided that in attempting a coup, the risk of bloodshed is simply too high and that the dogs and ponies of Diamond Mountain must decide their own path.
+
+Having made this choice, she has decided to abandon her political activism and her title as Princess, requesting to live a humble life with friends here in the River Republic."
+
+Option A: "Disappointing."
+  - remove_ideas = DMT_molly_in_exile

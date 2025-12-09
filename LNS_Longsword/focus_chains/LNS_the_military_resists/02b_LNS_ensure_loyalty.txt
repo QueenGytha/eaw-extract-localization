@@ -1,0 +1,68 @@
+================================================================================
+FOCUS: LNS_ensure_loyalty
+================================================================================
+Name: "Cull Reformisten in the Army"
+Description: "The extremist elements in the Rosewood Order need to be removed, otherwise they'll endanger our plans to bring back peace to Longsword. If a few key officers could just be removed by various means, once the fight comes, their lack of presence would be a certain loss for the Count."
+
+Prerequisites: LNS_the_military_resists
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.45
+
+--------------------------------------------------------------------------------
+EVENT: longsword.45
+--------------------------------------------------------------------------------
+Title: "The Reformisten In The Army"
+Description: "Many of the high positions in the Longswordian army have been occupied by Dusktalon's Reformisten goons, and their effect is starting to show. They're nothing but cruel taskmasters, disregarding their responsibilities, murdering innocent civilians and stealing their subordinates' pay checks. 
+
+General Silvertalon and his conspirators have been investigating them and has been coming up with plans to get Dusktalon's sycophants safely out of the way before they can cause too much trouble for the conspiracy. Either quietly kill them and dispose of the bodies somewhere discreetly, or, alternatively, send them on a very special mission to Visaginas and other pony-majority areas where the partisans would probably be more than happy to take quite a lot of potshots at them, solving two problems at once."
+
+Option A: "We'll dispose of them ourselves."
+  - add_manpower = -1000
+
+Option B: "A vacation in Varėna could do them some good."
+  - triggers: longsword.46
+  - triggers: longsword.47
+  - triggers: longsword.48
+
+--------------------------------------------------------------------------------
+EVENT: longsword.46 [triggered by longsword.45]
+--------------------------------------------------------------------------------
+Title: "The Expected Result"
+Description: "This morning, battle reports have slowly trickled in from the countryside. 
+
+The rebellious ponies have struck a heavy blow to the Reformisten force sent to retake Varėna. The complete incompetence of the officers has led to a massive rout, with many wounded griffons returning to Swordsson. Count Dusktalon was furious and will undoubtedly sack the griffons responsible for this failure. 
+
+For all Dusktalon knows, the Army has been nothing but loyal and has evaded the blame for sending the soldiers to Varėna, which has had a good bouquet opened amongst the senior members of the Order to toast to their victory. The Reformisten's defeat has further Silvertalon's plans."
+
+Option A: "The Partisans have their uses."
+  - add_political_power = -50
+  - add_manpower = -1000
+
+--------------------------------------------------------------------------------
+EVENT: longsword.47 [triggered by longsword.46]
+--------------------------------------------------------------------------------
+Title: "A Hard Fought Victory"
+Description: "We've received reports from the military units in Varėna. 
+
+After days of vicious and brutal claw-to-hoof door-to-door combat, the Reformisten forces have retaken Varėna from the ponies. Although both sides have taken heavy casualties, and isolated city sections are still occupied by the Partisans, this is a clear victory for the Reformisten. Count Dusktalon has issued minor rewards to the surviving officers for their courage and bravery and is expected to visit their quarters back in Swordsson personally in a few days. 
+
+The Rosewood Order and General Silvertalon have both begrudgingly expressed praise for the victorious griffons and their valour at arms against the enemies of the state."
+
+Option A: "A loss for both sides."
+  - add_manpower = -500
+  - set_country_flag = LNS_weakened_partisans
+
+--------------------------------------------------------------------------------
+EVENT: longsword.48 [triggered by longsword.47]
+--------------------------------------------------------------------------------
+Title: "An Outstanding Victory!"
+Description: "It is everywhere! Every newspaper and radio broadcast are talking about it! 
+
+Our attempt to send the Reformisten to a suicide mission in Varėna has spectacularly backfired, as they have retaken the city in a surprise night attack from the unprepared ponies. They were forced to give up quickly and flee into the forests, and now the Reformisten flag proudly flies from the town hall's spire. Count Dusktalon has promoted the leading commander of the mission with decorations and medals and hass called him and his unit "Heroes of Longsword". The Prelate has ordered a day of celebration in force of this victory 
+
+Privately, the Rosewood Order and General Silvertalon have been fuming behind the scenes, the gamble on sending them away failing miserably. "
+
+Option A: "The Reformisten are more dangerous than they seem."
+  - set_country_flag = LNS_weakened_partisans

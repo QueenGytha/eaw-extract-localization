@@ -1,0 +1,46 @@
+================================================================================
+FOCUS: FBK_beseech_the_emperor
+================================================================================
+Name: "Beseech The Emperor"
+Description: "The wretched River Federation stands in the way of our ambitions. Despite our rocky history with them, the Griffonian Empire is a strong and rising power that we could use as a means to an end. We shall send a proposition to Griffenheim, offering our loyalty in exchange for aid. The fools..."
+
+Prerequisites: FBK_schooling_for_service AND FBK_griffon_tactics
+Cost: 8 days
+
+Effects:
+  - set_country_flag = FBK_waiting
+  - triggers: FBK.3
+
+--------------------------------------------------------------------------------
+EVENT: FBK.3
+--------------------------------------------------------------------------------
+Title: "A Proposal From The East"
+Description: "An pony envoy sought an audience with the Regent today, and offered a most interesting proposal. She claimed to come from the far east, from a backwards nation called Farbrook. We recognised the name as one of the clans of savages that the Knightly Orders have been charged with guarding our Eastern border from for centuries now. The envoy claimed that Farbrook regrets their history of animosity with us, and claims her leader, Hermane Gering, asks for help. Gering wishes to unite the Ponies of the Eastern Hills and plains, but the River Federation is posing a major obstacle to this, and he asks for our aid in defeating them. In exchange, Gering offers his obedience to the crown, offering the Eastern lands to us if we will but allow him to administrate them."
+
+Option A: "Offer him weapons and technical assistants. We have much to gain and little to lose."
+  - triggers: FBK.6
+
+Option B: "We are not interested in the affairs of savages."
+  - triggers: FBK.7
+
+--------------------------------------------------------------------------------
+EVENT: FBK.6 [triggered by FBK.3]
+--------------------------------------------------------------------------------
+Title: "The Empire is Interested"
+Description: "Our messenger arrived from Griffenheim yesterday, with excellent news - the Empire has accepted our offer. Military advisors, weapons, and personnel will be delivered to us for the war effort, though the Empire is not willing to commit itself personally to a war in the East. Of course, they DO expect our pledge of alleigance in exchange..."
+
+Option A: "Of course, of course, whatever they want."
+  - add_ideas = FBK_imperial_aid
+  - set_country_flag = empire_yes
+  - clr_country_flag = FBK_waiting
+  - Grants Idea: "Imperial Aid"
+
+--------------------------------------------------------------------------------
+EVENT: FBK.7 [triggered by FBK.6]
+--------------------------------------------------------------------------------
+Title: "Imperial Scorn"
+Description: "Ill news has returned to us this day: the Empire is not interested in helping us against the Federation. They are unwilling to commit themselves to a war in the East without better hope of a profit for themselves."
+
+Option A: "We will have to look elsewhere."
+  - set_country_flag = empire_no
+  - clr_country_flag = FBK_waiting

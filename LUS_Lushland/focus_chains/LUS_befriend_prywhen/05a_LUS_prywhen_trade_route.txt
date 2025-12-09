@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: LUS_prywhen_trade_route
+================================================================================
+Name: "Prywhen Trade Route"
+Description: "Most of the world has closed their markets to Prywhen. This means that we have an opportunity to strike a lucrative trade deal. Surely these communists will not know much of economics, so we should be able to negotiate some favourable terms."
+
+Prerequisites: LUS_non_agression_pact
+Cost: 5 days
+
+Effects:
+  - triggers: lushi_prywhen.6
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.6
+--------------------------------------------------------------------------------
+Title: "Lushi Trade Route"
+Description: "Lushi wants to support our friendship by establishing a trade route between our countries. This deal will be beneficial to both of our countries. But, should we really accept goods made by bourgeois imperialists? Should we really profit of the oppression of others?"
+
+Option A: "We will use these funds for good!"
+  - add_political_power = -40
+  - add_ideas = LUS_GRWs_prywhen_trade
+  - Grants Idea: "Trading with Lushi"
+  - triggers: lushi_prywhen.7
+
+Option B: "No."
+
+--------------------------------------------------------------------------------
+EVENT: lushi_prywhen.7 [triggered by lushi_prywhen.6]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] accepts the deal"
+Description: "The trade routes between our countries are established! The communists have opened their towns to trade with us, giving us an exclusive advantage in selling goods from Prywhen to the world market! This will help our economy tremendously."
+
+Option A: "Great!"
+  - add_ideas = LUS_prywhen_trade3
+  - add_ideas = LUS_prywhen_trade2
+  - add_ideas = LUS_prywhen_trade1
+  - add_ideas = LUS_prywhen_trade
+  - Grants Idea: "Trading with Prywhen"
+  - Grants Idea: "Trading with Prywhen"
+  - Grants Idea: "Trading with Prywhen"
+  - Grants Idea: "Trading with Prywhen"

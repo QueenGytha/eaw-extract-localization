@@ -1,0 +1,246 @@
+================================================================================
+FOCUS: SIC_appeasing_blackrock
+================================================================================
+Name: "Appeasing the Bandit Queen"
+Description: "We have watched the chaos north of the mountains in the County of Blackhollow and witnessed Blackrock's brutality. Some of our diplomats believe that a confrontation should be avoided, and by getting on the Bandit Queen's good graces by offering an embellished olive branch before she comes seeking tribute, we can get in her good graces and use her as a roadblock between us and the chaotic Empire."
+
+Prerequisites: SIC_looking_outward
+Cost: 8 days
+
+Effects:
+  - triggers: sicameon.28
+  - triggers: sicameon.32
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.28
+--------------------------------------------------------------------------------
+Title: "A Question Of Courage"
+Description: "With the raids sent by Blackrock becoming more and more troublesome for our northern population, the tribunes and parrators from these parishes have been more and more vocal about doing something about it. With the militias being busy elsewhere, the topic of a delegation to Murkbeak has been brought up instead. However, Blackrock is unlikely to take any lackeys seriously. Thus, if we are to have a even a small chance of this succeeding, the Dux, [Root.GetLeader] will have to lead them. "
+
+Option A: "The Dux shall lead the delegates!"
+  - triggers: sicameon.29
+
+Option B: "No, that is an absurd idea..."
+  - triggers: sicameon.32
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.29 [triggered by sicameon.28]
+--------------------------------------------------------------------------------
+Title: "The Dux Of Sicameon Visits Murkbeak"
+Description: "A most peculiar sight has turned up today at the court. The Dux of Sicameon himself has turned up at the head of an entourage, ready to negotiate for a treaty to stop the raids. This presents an excellent opportunity to capture the Dux and demand a ransom for his return. On the other claw, we could do with an image that isn't all plunder, even if that is what we always want."
+
+Option A: "Capture the naïve fool! His ransom must be great indeed..."
+  - add_political_power = 50
+  - add_manpower = -500
+  - triggers: sicameon.30
+
+Option B: "Fine, let us do this negotiating thing."
+  - triggers: sicameon.32
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.30 [triggered by sicameon.29]
+--------------------------------------------------------------------------------
+Title: "Our Leader Imprisoned"
+Description: "Catastrophe! When the Dux was leading the delegates, he walked right into a trap set by Blackrock! He was taken captive along with our entire delegation, and they are currently rotting in a humid dungeon below Murkbeak. The Bandit Queen has already sent a demand for a ransom if we want our Dux back in one piece, otherwise she'll be forced to find other measures to send our leader back. And we may not necessarily like them one bit"
+
+Option A: "We must rescue him at once!"
+  - create_wargoal
+
+Option B: "Let's pay his ransom before he gets hurt."
+  - add_political_power = -200
+  - add_timed_idea
+  - Grants Idea: "Paid Blackrock's Ransom"
+    Description: ""
+  - triggers: sicameon.31
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.31 [triggered by sicameon.30]
+--------------------------------------------------------------------------------
+Title: "Sicameon Pays The Ransom"
+Description: "Those fools in Sicameon have wisely decided that the life of their Dux was worth more than mere money, and have paid the ransom demanded. A bag of coins was the first, with a column of various dignitaries following after with their own bags of coins in exchange for them letting their leader go. We are of course square dealers and since they have paid up, we have released him. After all, we might risk another group refusing to pay next time."
+
+Option A: "We're in the money!"
+  - add_political_power = 200
+  - add_timed_idea
+  - Grants Idea: "Received Sicameon's Ransom"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.32 [triggered by sicameon.31]
+--------------------------------------------------------------------------------
+Title: "Preparing For A Dangerous Journey"
+Description: "With Murkbeak having responded favorably to our overtures, we now need to figure out what to do, now that our line of communications has been opened. A few different options have been on the table. Unfortunately, the diplomatic division that worked out these proposals had/ some difficulties grasping the fact that the government in Murkbeak may or may not be hostile and that the proposals therefore might be unrealistic to actually go ahead with.
+
+Nevertheless, they came up with two options, and quoting:
+1. Signing a non-aggression pact to avoid conflict in the future. In the case of the Bandit Queen reigning from Murbeak, this might be preferable to avoid raids and war in the future.
+2. A Guarantee of independence based off the Golden Curtain idea to make sure that if we are dragged into war, that the war will not devastate our own lands but rather the lands of Murkbeak. This would only be possible under a non-bandit government"
+
+Option A: "We should seek peace between each other."
+  - triggers: sicameon.22
+
+Option B: "We shall guarantee their liberty."
+  - triggers: sicameon.36
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.32]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.36 [triggered by sicameon.35]
+--------------------------------------------------------------------------------
+Title: "Sicameon Guarantees Our Freedom"
+Description: "In a show of goodwill, the Sicameonese have guaranteed our independence from any foreign aggression, be it from Prywhen or from the Empire. While they may have ulterior motives, we can rest knowing that they will come to our aid if we need it. Even if the war may happen on our soil, we will not be subjugated to others."
+
+Option A: "How nice of them."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.32
+--------------------------------------------------------------------------------
+Title: "Preparing For A Dangerous Journey"
+Description: "With Murkbeak having responded favorably to our overtures, we now need to figure out what to do, now that our line of communications has been opened. A few different options have been on the table. Unfortunately, the diplomatic division that worked out these proposals had/ some difficulties grasping the fact that the government in Murkbeak may or may not be hostile and that the proposals therefore might be unrealistic to actually go ahead with.\n\nNevertheless, they came up with two options, and quoting:\n1. Signing a non-aggression pact to avoid conflict in the future. In the case of the Bandit Queen reigning from Murbeak, this might be preferable to avoid raids and war in the future.\n2. A Guarantee of independence based off the Golden Curtain idea to make sure that if we are dragged into war, that the war will not devastate our own lands but rather the lands of Murkbeak. This would only be possible under a non-bandit government"
+
+Option A: "We should seek peace between each other."
+  - triggers: sicameon.22
+
+Option B: "We shall guarantee their liberty."
+  - triggers: sicameon.36
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.22 [triggered by sicameon.32]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Seeks Non-Aggression Pact"
+Description: "Today, we received something out of the ordinary from the Parishes of Sicameon. A petition, to be more precise. It asks, in the most diplomatic language they could muster, for a non-aggression pact, for both parties to not take armed action against each other and for this to continue for an undetermined time to be made finite by a later summit.\n\nOf course, this can and will bind us in foreign affairs. Although we can probably find a way to get out of this pact, it will come with consequences. "
+
+Option A: "Sure, we had no plans to attack them anyways."
+  - triggers: sicameon.23
+
+Option B: "Tell them we have other plans for their pitiful "nation"."
+  - triggers: sicameon.21
+
+Option C: "Of course... but only if you pay tribute."
+  - triggers: sicameon.33
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.23 [triggered by sicameon.22]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Accepted"
+Description: "There are good news today from the Foreign Service. Our delegation has returned from [From.GetNameDef] with the news that they have accepted and ratified our proposal for a non-aggression pact. This is excellent news for us."
+
+Option A: "Peace in our time."
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.21 [triggered by sicameon.23]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused"
+Description: "Terrible news! Our delegation to [From.GetNameDef] got the cold shoulder from them. Despite their pleas, skills or diplomatic guile, the alliance proposal is now effectively dead in the water. "
+
+Option A: "Curses!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.33 [triggered by sicameon.21]
+--------------------------------------------------------------------------------
+Title: "Blackrock Demands Tribute"
+Description: "After we sent the offer of a non-aggression pact to Blackrock, we have gotten news back from them, in the form of a counteroffer. They are demanding that "we pay for the 'privilege' of being spared". While they are still agreeing to the non-aggression pact in theory, we would need to continuously pay them to keep them from attacking us. "
+
+Option A: "Forget about it!"
+  - add_political_power = 25
+  - triggers: sicameon.34
+
+Option B: "This may cost us, but it will save many lives."
+  - add_political_power = -50
+  - add_ideas = BAN_tribute_loss
+  - Grants Idea: "Tribute To Blackrock"
+  - triggers: sicameon.35
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.34 [triggered by sicameon.33]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses To Pay Tribute"
+Description: "Unfortunately, the fools in Sicameon have refused our most generous offer of protection from raids. A shame, but what can you do against stupidity? Our raiding parties on the other claw is downright ecstatic about this, with them already polishing their weapons for later"
+
+Option A: "A shame. Prepare the raiders!"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.35 [triggered by sicameon.34]
+--------------------------------------------------------------------------------
+Title: "Sicameon Agrees To Pay Tribute"
+Description: "Good news everyone! The Sicameonese have decided to pay up for protection. The fact that we are behind the raids in their territory nonwithstanding, we will now receive a handsome dividend from them every so often that should relieve the pressure on our own economy. Economy being quite a wide topic."
+
+Option A: "Hah, very well then..."
+  - add_ideas = BAN_tribute_gain
+  - Grants Idea: "Tribute From Abroad"
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.36 [triggered by sicameon.35]
+--------------------------------------------------------------------------------
+Title: "Sicameon Guarantees Our Freedom"
+Description: "In a show of goodwill, the Sicameonese have guaranteed our independence from any foreign aggression, be it from Prywhen or from the Empire. While they may have ulterior motives, we can rest knowing that they will come to our aid if we need it. Even if the war may happen on our soil, we will not be subjugated to others."
+
+Option A: "How nice of them."
+  - add_political_power = 50

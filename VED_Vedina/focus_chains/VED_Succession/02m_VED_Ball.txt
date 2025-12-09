@@ -1,0 +1,98 @@
+================================================================================
+FOCUS: VED_Ball
+================================================================================
+Name: "A Royal Ball"
+Description: "The Princess has been invited to a traditional ball with one of the suitors. There will surely be dancing and all sorts of festivies suitable to the attendees' rank."
+
+Prerequisites: VED_Debunte
+Cost: 2 days
+
+Effects:
+  - triggers: vedina.17
+
+--------------------------------------------------------------------------------
+EVENT: vedina.17
+--------------------------------------------------------------------------------
+Title: "The Ball"
+Description: "It's the start of the Ball! A less traditional Vedinan activity, but it's a fun way to blow off steam and mingle. But which prince shall Sköldsvärd ask to be her partner at the ball?"
+
+Option A: "Princess Lycklig."
+  - triggers: vedina.18
+
+Option B: "Prince Stridande."
+  - triggers: vedina.19
+
+Option C: "Prince Ondska."
+  - triggers: vedina.20
+
+--------------------------------------------------------------------------------
+EVENT: vedina.18 [triggered by vedina.17]
+--------------------------------------------------------------------------------
+Title: "Princess Lycklig Dances with Sköldsvärd"
+Description: "Sköldsvärd takes Lycklig's claws and finds herself floating through the air, guided by a griffon who clearly enjoys dancing and knows how to do it. As they whirl through the hall, Lycklig brings up the subject of the commonfolk of Vedina and their mutters about how if only they could share in this wealth and entertainment. Sköldsvärd listens to Lycklig's ideas about how to bring Vedina out of poverty, many of which are quite well-supported. All the while, they twirl through the air in their own bubble. It's a informative, but intimate moment in time."
+
+Option A: "A great first dance, certainly."
+  - add_political_power = 5
+  - triggers: vedina.21
+
+--------------------------------------------------------------------------------
+EVENT: vedina.21 [triggered by vedina.18]
+--------------------------------------------------------------------------------
+Title: "After the First Dance"
+Description: "The first dance is finished! Now, time to relax, mingle with all the suitors and enjoy snacks served in the grand halls of the palace."
+
+Option A: "Onward!"
+  - triggers: vedina.22
+
+--------------------------------------------------------------------------------
+EVENT: vedina.22 [triggered by vedina.21]
+--------------------------------------------------------------------------------
+Title: "Sköldsvärd's Conversation With Ondska"
+Description: "Ondska takes Sköldsvärd aside to have a quiet conversation. Sköldsvärd listens to him talk about the dangers of Vedina being so weak in the face of the power of the Griffonian Empire. He has a point, but there's an odd light that flickers in his eyes as he goes on and on about how it might makes right, and the weak's destiny is to be subsumed by the strong."
+
+Option A: "Okay..."
+  - triggers: vedina.23
+
+--------------------------------------------------------------------------------
+EVENT: vedina.23 [triggered by vedina.22]
+--------------------------------------------------------------------------------
+Title: "Sköldsvärd's Drink With Stridande"
+Description: "Stridande pulls Sköldsvärd over after her first dance, treating her to a drink. He compliments her on her beauty, and grace, but oddly enough, he also makes a few biting jokes at the expense of some of the attendees. Like how "Countess Räkmacka sends her children to private school, yet she is trying to pay her way to be appointed Minister of Education!" He's clearly got strong opinions about the state of Vedinan nobility."
+
+Option A: "Hmm..."
+  - triggers: vedina.24
+
+--------------------------------------------------------------------------------
+EVENT: vedina.24 [triggered by vedina.23]
+--------------------------------------------------------------------------------
+Title: "Lycklig Dances With Sköldsvärd"
+Description: "Lycklig asks Sköldsvärd for her second dance, and she accepts. They whirl through the ballroom, finding themselves perfectly in sync as they speed up. Lycklig is thoroughly and sincerely reveling the dance and doing her best to try to make sure Sköldsvärd enjoys the dance as well. She frequently and rightfully compliments Sköldsvärd on how much work she has put into appearing the perfect princess."
+
+Option A: "That was nice, wasn't it?"
+  - triggers: vedina.25
+
+--------------------------------------------------------------------------------
+EVENT: vedina.25 [triggered by vedina.24]
+--------------------------------------------------------------------------------
+Title: "A Successful Ball"
+Description: "It's been a nice night, with dancing, revelry and, above all, interesting company. There will be opportunities to get to know the other suitors later, but for now, everyone is heading home to sleep."
+
+Option A: "What next?"
+
+--------------------------------------------------------------------------------
+EVENT: vedina.19 [triggered by vedina.25]
+--------------------------------------------------------------------------------
+Title: "Prince Stridande Dances with Sköldsvärd"
+Description: "Surprisingly enough, Stridande is a very bad dancer. He nearly slams Sköldsvärd into the pillars of the dance hall several times. He does apologize profusely, listens to Sköldsvärd's instructions carefully and keeps trying his best. By the end of the dance, he's... less crash-prone, but by no means a good dancer."
+
+Option A: "At least he tried..."
+  - triggers: vedina.21
+
+--------------------------------------------------------------------------------
+EVENT: vedina.20 [triggered by vedina.19]
+--------------------------------------------------------------------------------
+Title: "Prince Ondska Dances with Sköldsvärd"
+Description: "The prince is striking in his black jacket and decorative pointed steel helmet. His dancing leaves a bit to be desired as he's a bit stiff and prefers to take the lead, but he is competent. As they waltz through the air, he asks if Sköldsvärd has heard of the old myths about the dark magicians. She responds that she has, and when she does, his eyes light up. He muses on how they brought their wielders such power and strength that all feared them, and asks Sköldsvärd if it would be nice for Vedina to be feared for a change, instead of being trampled down by the Griffonian Empire. "After all," he points out, "the Empire is experiencing a period of resurgence. We can industrialize and reform all we want, but can we do so fast enough?" When Sköldsvärd doesn't respond, he says in an off-clawed manner, that he doesn't mean to say that Vedina should immediately embrace... more questionable magic, but that considering how Equestria has magic, the Griffonian Empire has population and industry, they should definitely look at... different ways to apply magic so that they can survive. In this, he seems quite sincere in his belief."
+
+Option A: "Was he really here to dance...?"
+  - triggers: vedina.21

@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: GRW_LUS_infiltration
+================================================================================
+Name: "Infiltration Of Lushi"
+Description: "It is time to send our infiltrators to the Principality of Lushi, so as to begin operations towards the coming revolution."
+
+Prerequisites: GRW_global_revolution
+Cost: 10 days
+
+Effects:
+  - triggers: griffonwill.0
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.0
+--------------------------------------------------------------------------------
+Title: "Infiltration Of Lushi"
+Description: "A clawful of our forces has infiltrated Lushi, carrying with them valuable weapons and equipment. The people of Lushi shall arm themselves and rise up against their oppressors!"
+
+Option A: "For the Revolution!"
+  - add_political_power = -100
+  - add_ideas = GRW_prywhen_communism_support
+  - Grants Idea: "Prywhenian Influence"
+  - triggers: griffonwill.2
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.2 [triggered by griffonwill.0]
+--------------------------------------------------------------------------------
+Title: "Prywhen Revolutionaries!"
+Description: "Communist revolutionaries from Prywhen have infiltrated our nation, and are rapidly spreading dissent amongst our people. We must take decisive action, or we will face a civil war!"
+
+Option A: "Purge them!"
+  - add_political_power = -100
+  - remove_ideas = GRW_prywhen_communism_support
+  - create_wargoal
+  - triggers: griffonwill.5
+
+Option B: "The Revolution will be triumphant!"
+  - set_country_flag = accepted_prywhen_communists
+  - triggers: griffonwill.6
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.5 [triggered by griffonwill.2]
+--------------------------------------------------------------------------------
+Title: "Revolutionaries Purged!"
+Description: "The oppressive ruling class in [From.GetNameDef] have had the audacity to crack down on revolutionary activity, stopping all communist activity in the area. Once again, they show to us their oppressive ways of tyranny."
+
+Option A: "The Revolution cannot be stopped!"
+  - add_political_power = -10
+
+--------------------------------------------------------------------------------
+EVENT: griffonwill.6 [triggered by griffonwill.5]
+--------------------------------------------------------------------------------
+Title: "Revolutionaries successful!"
+Description: "Our communist revolutionaries in [From.GetNameDef] were successful in riling up the population, and the people are rapidly spreading the word. A Change of Government or forceful Revolution seems imminent!"
+
+Option A: "Hoorah!"
+  - add_political_power = 10

@@ -1,0 +1,63 @@
+================================================================================
+FOCUS: NIM_renovate_acropolis
+================================================================================
+Name: "Renovating the Akropolis"
+Description: "The Akropolis of Nimbusi used to be the pride of our people. However, in recent years the temples on it have stood in disrepair. Now, the citizenry demand that something be done. The purists seek to build a new temple to the gods of war, while the traditionalists want a historical renovation. The Reformists, meanwhile, consider the massive building project a waste."
+
+Prerequisites: NIM_boule_deliberates
+Cost: 4 days
+
+Effects:
+  - triggers: nimbusia.10
+  - triggers: nimbusia.4
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.10
+--------------------------------------------------------------------------------
+Title: [nimbusia.10.t - not found]
+Description (variant 1): "The reformists had taken the radical standpoint that the Akropolis should not receive any extra funds. Ponetagoras had the unenviable task to defend this to the Boule, which was mostly in favour of the renovation. When the orator took the stage, he began his talk like he often did, with something seemingly unrelated. Using numbers, he had gathered, Ponetagoras gave a sketch of poverty in the country, even amongst citizens. In fact, the hardships even led to some untimely deaths. With that he came to the Akropolis. Although he praised its beauty and the noble cause of renovation the complex, he had to admit that the state should have other priorities. Now that the Boule knew about the plight of the poorest citizens, could it really justify this prestige project?
+
+Representatives from the other parties cried foul, arguing that Ponetagoras was using emotional arguments, but the damage had been done. Many of the councillors indeed knew poorer ponies who were having difficulty scraping together a living. With those images in their mind, they voted to recommend the Ecclesia to use the money on economic means instead."
+Description (variant 2): "Demarescios's faction had choses to support a restoration of the Akropolis, the ancient complex of temples sitting atop the highest point of the city of Nimbusi. This debate was an easy one for the philosopher, since most of the Boule was already on his hooves. The pony merely recounted the ancient founding of the city and how the Gods themselves were responsible for choosing this site for the city. To worship and respect the Gods then, was to ensure prosperity for the city and the country at large.
+
+When the other philosophers tried to counter his arguments, Demarescios brought out an old document that was recovered from the archives. In it, the architect of the original works, all those years ago, recounted that he asked the Oracle for advice on the Akropolis's construction and that the Oracle answered that the way it is now would please the Gods greatly. With that revelation, the traditionalist arguments won out in the Boule!"
+Description (variant 3): "Speushippos had grand dreams of a state in which everypony was told about a natural order of rulers, soldiers and people. Where everypony would live in harmony and stability. His master Palton taught that to achieve this, the citizens had to be deceived to keep the system in place. Of course lying to the citizenry and instituting a dictatorship weren't the reasons he gave to build a "Temple of War". Instead, Speushippos gave a considered speech where he compared the Gods of Nimbusia and he openly asked the Boule which of them deserved the most reverence by getting a place on the Akropolis.
+
+Of course the philosopher answered his own question by going down the list. The State can only exist, he argued, because of the blessings of the gods of war. Without them, a country would surely be overrun by its enemies. Although the other Gods help make the state what it is, primacy should be given to its protectors. Therefore, the Gods of War deserved the highest spot on the city. Although the other philosophers considered this a thinly veiled attempt to put the military on a pedestal, the Boule was convinced by Speushippos's logic and accepted his proposal."
+
+Option A: "A bit extreme, but accurate."
+  - add_political_power = 20
+
+Option B: "[Root.GetNimbusia10ABad]"
+  - add_political_power = -35
+
+Option C: "The Gods smile upon us."
+  - add_political_power = 20
+
+Option D: "[Root.GetNimbusia10BBad]"
+  - add_political_power = -30
+
+Option E: "Our voices will be heard!"
+  - add_political_power = 20
+
+Option F: "[Root.GetNimbusia10CBad]"
+  - add_political_power = -35
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.4
+--------------------------------------------------------------------------------
+Title: "Past Glory"
+Description: "The deliberations in the Boule invigorated debates about the destiny of the Akropolis of Nimbusi. For a long time, it was the pride of the country, but budget cuts and negligence left the highest point of the city a shadow of its former self. A lot of soldiers support the idea of a temple to the gods of war, while many older citizens seek to restore the Akropolis. Some of the youngsters, however, consider the project a waste of time and would rather see infrastructure be made with the money."
+
+Option A: "The reformist plan wins,
+the Akropolis stays as is."
+
+Option B: "The traditionalists get to restore the Akropolis."
+  - add_ideas = NIM_renovate_acropolis_neutrality
+  - Grants Idea: "Akropolis Renovated"
+    Description: "The old Nimbusi Akropolis has been renovated using ancient designs."
+
+Option C: "The purists get their Temple of War!"
+  - add_ideas = NIM_renovate_acropolis_fascism
+  - Grants Idea: "Martial Akropolis"
+    Description: "The old Nimbusi Akropolis has been renovated to serve as a temple of war and glory."

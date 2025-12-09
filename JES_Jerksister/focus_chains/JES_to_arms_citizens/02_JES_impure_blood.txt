@@ -1,0 +1,32 @@
+================================================================================
+FOCUS: JES_impure_blood
+================================================================================
+Name: "Let An Impure Blood"
+Description: "Francistrian colonists brought in by the despotic Martlewing government have been nothing but parasites and oppressors in Tarrin. They have stolen our lands, imposed their barbaric language upon us and treat us like cattle. Tarrinians, for us, ah! What outrage, what furious action it must arouse!"
+
+Prerequisites: JES_to_arms_citizens AND JES_form_your_battalions
+Cost: 2 days
+
+Effects:
+  - add_political_power = 150
+  - add_manpower = -20000
+  - add_manpower = -10000
+  - add_manpower = -15000
+  - triggers: tarrin.6
+
+--------------------------------------------------------------------------------
+EVENT: tarrin.6
+--------------------------------------------------------------------------------
+Title: "Refugee Crisis"
+Description: "What started as a small stream of refugees has quickly turned into a flood. Thousands upon thousands of [Root.GetAdjective] settlers and Tarrinian collaborators are fleeing into [Root.GetNameDef], carrying what they can with them. Many of them lack food or water, or are either sickly or injured. Long wagon caravans clog up the roads, making it difficult to supply our military forces.\n\nRefugees are reporting about atrocities committed by nationalistic Tarrinians as well as forced expulsions and seizure of property. Those Tarrinians who were sympathetic to either Francistrian or Aquileian rule were treated even worse than the foreign settlers, being regarded as heinous traitors.\n\nNow the government has to do what it can to take care of all these homeless, desperate refugees, straining its resources and distracting from any military efforts."
+
+Option A: "FLNT are nothing but terrorists."
+  - add_manpower = 20000
+  - add_manpower = 10000
+  - add_manpower = 15000
+  - add_manpower = 10000
+  - add_manpower = 2500
+  - add_manpower = 5000
+  - add_timed_idea
+  - Grants Idea: "Refugee Crisis"
+    Description: "Thousands of [Root.GetAdjective] griffons are fleeing Tarrin, clogging up our supply lines and straining our resources as we have to take care of them all."

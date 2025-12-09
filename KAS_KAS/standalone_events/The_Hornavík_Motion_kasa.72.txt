@@ -1,0 +1,48 @@
+================================================================================
+EVENT CHAIN: kasa.72
+
+TRIGGERED BY:
+  [DECISION] ZES_coring_decisions "Commission of New Parishes"
+           from: ZES_decisions.txt
+  [DECISION] ZES_austurland_coring_end "Austurland Committee; Step §CII§! of §GII§!"
+           from: ZES_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: ZES_decisions.txt
+  [DECISION] else_if else_if
+           from: ZES_decisions.txt
+
+Events in chain: kasa.72, kasa.75
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.72
+--------------------------------------------------------------------------------
+Title: "The Hornavík Motion"
+Description: "News has arrived from Hornavík. In a strange decision, its newly elected city council voted to rename itself as the Cape of [ZES.GetLeader] in honor of the First Commander. We've been assured by the garrison commander that the decision was in no way forced on them. According to her, it is actually the opposite. The decision was lobbied for by the wealthy families of the old capital of Austurland. Their motivation appears to curry favor with us and does not seem to be all that popular among the general populace. A few protests were organized in the capital against the motion.
+
+In any case, the damage is done and while our administration isn't exactly open to being bribed like this, it could be a good opportunity to mark the radical change occurring in Austurland. The supporters of such an idea also proposed to change the name to Cape-Akeeku as to prevent any the implication of an authoritarian drift."
+
+Option A: "Hornavík is just fine."
+
+Option B: "Cape-Akeeku would be a better choice."
+  - triggers: kasa.75
+
+Option C: "Cape-Ramedi has a ring to it."
+  - triggers: kasa.75
+
+Option D: "Cape-Pasarinha has a ring to it."
+  - triggers: kasa.75
+
+Option E: "Cape-Yrmthu has a ring to it."
+  - triggers: kasa.75
+
+Option F: "Let us rename the administration region rather than the city."
+
+--------------------------------------------------------------------------------
+EVENT: kasa.75 [triggered by kasa.72]
+--------------------------------------------------------------------------------
+Title: "The Language Protests"
+Description: "We've had reports of protests and acts of vandalism orchestrated by a new group in Austurland. They fashion themselves as the Þjóðmáls aðgerðaráð or Language Action Committee. Their stated goal is the protection of the language of Austurland and the protection of their national culture and traditions. From what we know, they are not an intrinsically violent group, nor do they seek to restore Austurland's independence through the force of arms.\n\nSo far, their biggest actions have been to paint the name Hornavík on as well as filing various complaints about the use of language and proper spelling on administrative documents. While some of their actions have some merits, a lot of them are inane or plain wrong even by their own cultural standards, which seems to indicate that the movement is mostly amateuristic."
+
+Option A: "Let's hope they don't cause too much problems."
+  - add_stability = -0.03

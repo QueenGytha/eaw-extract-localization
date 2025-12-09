@@ -1,0 +1,211 @@
+================================================================================
+EVENT CHAIN: wingbardy_investigation.15
+
+TRIGGERED BY:
+  [DECISION] WNG_murder_investigation_cat "The Murder Investigation"
+           from: WNG_decisions.txt
+  [DECISION] WNG_make_an_accusation "Make the Accusation"
+           from: WNG_decisions.txt
+
+Events in chain: wingbardy_investigation.15, wingbardy_investigation.16, wingbardy_investigation.17, wingbardy_investigation.18, wingbardy_investigation.19, wingbardy_investigation.20, wingbardy_investigation.21, wingbardy_investigation.25, wingbardy_investigation.26, wingbardy_investigation.23, wingbardy_investigation.22
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.15
+--------------------------------------------------------------------------------
+Title: "The Accusation"
+Description: "The time has come to make an accusation. Everything we have done until the point, every action we took from that fateful night in 972 has led to this moment. Here is where we can finally bring peace to Gumberto's name, let our King Garibald take his revenge upon whoever robbed him of his father and Wingbardy of its king, and close this case for good. The SIM are on standby already, with all their evidence ready to be presented in court and get a conviction.
+
+The four suspects, as known by many involved in the case already, are Archon Eros VII, Marie Discret, Marijke Redclaw and Erich Ebonwing. The King is sure that one of these four griffon committed the deed, but we must be very careful. Choosing the wrong griffon, or failing to get a conviction through a lack of evidence could at best make us look like fools and shut the case down, and at worst harm our relations and standing on the international stage. We have one shot at this, so lets not waste it.
+
+With that being said... Who should we choose to accuse in the trial, my King?"
+
+Option A: "Archon Eros VII, he must have done it!"
+  - set_country_flag = WNG_investigation_choose_eros
+  - triggers: wingbardy_investigation.16
+
+Option B: "Marie Discret, those Aquileians are always up to something!"
+  - set_country_flag = WNG_investigation_choose_marie
+  - triggers: wingbardy_investigation.16
+
+Option C: "Marijke Redclaw, the Skyfallians can never be trusted!"
+  - set_country_flag = WNG_investigation_choose_redclaw
+  - triggers: wingbardy_investigation.16
+
+Option D: "Erich Ebonwing, and the blasted Imperials!"
+  - set_country_flag = WNG_investigation_choose_erich
+  - triggers: wingbardy_investigation.16
+  - triggers: wingbardy_investigation.20
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.16 [triggered by wingbardy_investigation.15]
+--------------------------------------------------------------------------------
+Title: "The Result"
+Description: ""That will be enough." The griffon, an official judge of Wingbardy looked down upon the prosecution, glasses tilted downward at the end of his beak. "You have brought forward multiple pieces of evidence that you say point towards the defendant, and wish for them to be brought back to face the judgement of the King. I understand the importance of this situation to all of Wingbardy, but as an official judge I must put my duty over my personal opinions. And so, I say this."
+
+"I can not, in good faith, allow this accusation to go forward. The pieces of evidence you have provided are unsubstantial, inconclusive, and do not lead enough towards the defendant in question. As such, I must find the griffon in question not guilty, and close this case for good."
+
+The bang of the gavel echoed throughout the courtroom, and with it, the end to any chance of catching the killer."
+
+Option A: "I am sorry, father... I have failed you."
+  - triggers: wingbardy_investigation.17
+  - triggers: wingbardy_investigation.18
+  - triggers: wingbardy_investigation.19
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.17 [triggered by wingbardy_investigation.16]
+--------------------------------------------------------------------------------
+Title: "A False Accusation"
+Description: "One of our messengers from Wingbardy has returned with outrageous news. Apparently, they had restarted the investigation into the old King Gumberto's murder, and had accused none other than our own Archon Eros VII of the crime! While he was of course found innocent, the simple fact that they could even assume an honorable griffon like our own Archon could commit such a terrible act is absurd! The Archon himself seemed to take it as a grave insult as well, stating that while he may not have liked the old King, he would never have killed one who had at the time was loyal to the Empire. We shall not forget this act, and the Wingbardians will pay for their insolence!"
+
+Option A: "How dare they?"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.18 [triggered by wingbardy_investigation.16]
+--------------------------------------------------------------------------------
+Title: "A False Accusation"
+Description: "One of our messengers from Wingbardy has returned with outrageous news. Apparently, they had restarted the investigation into the old King Gumberto's murder, and had accused none other than a deceased member of our own royal family, Marie Discret of the crime! While she was of course found innocent, the simple fact that they could even assume a part of our honorable bloodline could commit such a terrible act is absurd! The monarch themself seemed to take it as a grave insult as well, stating that while the Discrets at the time may not have liked the old King, they were above such methods of royal assassination. We shall not forget this act, and the Wingbardians will pay for their insolence!"
+
+Option A: "How dare they?"
+
+
+========================================
+  PATH 4
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.19 [triggered by wingbardy_investigation.16]
+--------------------------------------------------------------------------------
+Title: "A False Accusation"
+Description: "One of our messengers from Wingbardy has returned with outrageous news. Apparently, they had restarted the investigation into the old King Gumberto's murder, and had accused none other than one of our own officers, Erich Ebonwing of the crime! While he was of course found innocent, the simply fact that they could even assume such a distinguished member of our proud Reichsarmee could commit such a terrible act is absurd! Though Erich himself was reported to say little on the matter, many others close to him have seemed to take it as a grave insult as well, stating that Erich is an honorable griffon who could never kill a once-loyal vassal of the Empire. We shall not forget this act, and the Wingbardians will pay for their insolence!"
+
+Option A: "How dare they?"
+
+
+========================================
+  PATH 5
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.20 [triggered by wingbardy_investigation.15]
+--------------------------------------------------------------------------------
+Title: "The Result"
+Description: ""That will be enough." The griffon, an official judge of Wingbardy looked down upon the prosecution, glasses tilted downward at the end of his beak. "You have brought forward multiple pieces of evidence that you say point towards the defendant, Field Marshal Erich Ebonwing, and wish for them to be brought back to face the King's judgement. I understand the importance of this situation to all of Wingbardy, but as an official judge I must put my duty over my personal opinions. Justice must be given to all griffons, no matter what."
+
+"However, everything you have presented points conclusively to Ebonwing's murder of King Gumberto. Therefore, I find the absent defendant guilty of all charges level against him, and am authorizing retrieval of him by the SIM for the King to decide punishment."
+
+The bang of the gavel echoed throughout the courtroom, and with it, a feeling of immense success and relief at finally, after so long, discovering who was behind it all."
+
+Option A: "It is time to bring this griffon to justice."
+  - triggers: wingbardy_investigation.21
+  - triggers: wingbardy_investigation.22
+
+
+========================================
+  PATH 6
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.21 [triggered by wingbardy_investigation.20]
+--------------------------------------------------------------------------------
+Title: "The Wingbardian Demand"
+Description: "A shocking letter has arrived today, addressed to the regent of the Griffonian Empire. In it, the Wingbardians demand to send one of our Field Marshals, Erich Ebonwing, to stand trial for the murder of King Gumberto all the way back in 972. It also contains a listing of evidence collected against Ebonwing, which even we must admit is quite thorough and points towards him being behind it. Erich himself has stayed quiet on the matter, seemingly waiting for our response.
+
+Many are already saying to send him and be done with it. The murder of Gumberto is considered by many to be a major event contributing to the fall of the Empire, and if Ebonwing is behind it then the Wingbardians will punish him enough as it is for that. They also take this matter very seriously, and brushing off their demand would most likely not end well. Of course showing weakness to the Wingbardians is never a good thing, and refusing could help us save face, even if just a bit. Ebonwing is also a talented commander, and losing him could negatively impact the Reichsarmee."
+
+Option A: "Erich will be sent to Wingbardy to pay for his crimes."
+  - triggers: wingbardy_investigation.25
+
+Option B: "We still need him as a commander, he stays!"
+  - triggers: wingbardy_investigation.23
+
+
+========================================
+  PATH 7
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.25 [triggered by wingbardy_investigation.21]
+--------------------------------------------------------------------------------
+Title: "Crime and Punishment"
+Description: ""Erich Ebonwing. You have been found guilty of murdering King Gumberto I of Wingbardy, plunging all of Griffonia into chaos. Your act has caused the deaths of thousands upon thousands of griffons. What have you to say for yourself?"
+
+The courtroom was packed with griffons from all over Wingbardy, there to see the griffon behind it all. Many had booed and jeered at him when he had first been dragged to his seat, only barely kept in line by the guards present and the judge calling for order. The former field marshal refused to meet anygriff in the eyes, especially King Garibald who was staring emotionlessly at him from above in his seat.
+
+"Very well, then. I defer your sentence to the Sovereign of Wingbardy, King Garibald Talonuel III."
+
+All eyes were on the King as he rose from his seat, keeping his own pair of eyes trained on the murderer of his father. "For your crimes against the Kingdom of Wingbardy, the murder of its King, and my father, I hereby sentence you to...""
+
+Option A: ""...Immediate execution.""
+  - triggers: wingbardy_investigation.26
+
+Option B: ""...Life Imprisonment.""
+  - set_country_flag = WNG_investigation_imprisoned_killer_flag
+  - triggers: wingbardy_investigation.26
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.26 [triggered by wingbardy_investigation.25]
+--------------------------------------------------------------------------------
+Title: "Last Thoughts"
+Description: "And that was that. With the sentencing, his father had finally been given justice. The griffon behind his death was given his rightful punishment, and the great wrong that had cursed Garibald for his entire reign was righted. Perhaps now he could finally feel at peace. Perhaps Gumberto would finally feel peace.
+
+But something still nagged at Garibald. Yes, he was certain that Erich had done the deed. Everything lined up with it, at least. But what was his motive? What could he possibly stand to gain from killing Wingbardy's king? At the time they were still loyal to Griffenheim and it was obvious that he had no personal disagreements or grudges with him or his father, so why would he commit such an act?
+
+King Garibald Talonuel III did not know the answer to that question, and it bothered him."
+
+Option A: "It is nothing, I just need some rest now."
+  - add_ideas = WNG_investigation_1
+  - clr_country_flag = WNG_begins_the_investigation
+  - Grants Idea: "Justice for Gumberto"
+
+Option B: "There must be something deeper here."
+  - set_country_flag = WNG_investigation_delve_deeper_flag
+
+
+========================================
+  PATH 8
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.23 [triggered by wingbardy_investigation.21]
+--------------------------------------------------------------------------------
+Title: "The Imperial Denial"
+Description: "Outrageous news! The Imperials have denied our demand of bringing Erich Ebonwing to justice, and refuse to acknowledge our evidence as valid! It seems that once again, the blasted Imperial scum is attempting to deny justice to King Gumberto, just like they did in 972. Well, this time King Garibald will not let them stand in his way. Erich will pay for this, whether they like it or not.
+
+The SIM has already prepared an elite team to kidnap and bring the field marshal to Wingbardy. The Empire has done nothing but delay our fury, but nothing will stop Wingbardy now from receiving her righteous due."
+
+Option A: "If they won't give him to us, then we will take him ourselves."
+  - set_country_flag = WNG_investigation_kidnap_erich_flag
+
+
+========================================
+  PATH 9
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy_investigation.22 [triggered by wingbardy_investigation.20]
+--------------------------------------------------------------------------------
+Title: "Finding Ebonwing"
+Description: "Four griffons stood outside a simple home somewhere in Gryphus, armed with pistols and ready to break in. Two were waiting at opposite windows, and the other two were at the front door waiting for the signal. And at exactly four-fifteen that afternoon, all of them broke their way into the new home of former Marshal Erich Ebonwing, catching him by susprise as he was reading in a chair.
+
+At first he attempted to resist, to reach for his officer's revolver on the desk close by, but his age had caught up with him and eventually he was subdued and then knocked out. After being tied up, the group of griffons carried him out of the house, and to the nearest port where a single Wingbardian ship was waiting to pick them up.
+
+Another successful operation by Gavino Garritano and the SIM."
+
+Option A: "Nogriff can hide forever from their crimes."
+  - triggers: wingbardy_investigation.25

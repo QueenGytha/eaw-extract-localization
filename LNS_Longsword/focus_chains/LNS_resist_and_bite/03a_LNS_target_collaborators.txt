@@ -1,0 +1,62 @@
+================================================================================
+FOCUS: LNS_target_collaborators
+================================================================================
+Name: "Target the Collaborators"
+Description: "It would be a lie to claim that everygriff follows the mad count in his extermination plan, but the majority still supports him either actively or passively. They must be shown that you can't collaborate with murderers, and get away with it."
+
+Prerequisites: LNS_spread_pamphlets AND LNS_our_friends_in_hellquill
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.19
+
+--------------------------------------------------------------------------------
+EVENT: longsword.19
+--------------------------------------------------------------------------------
+Title: "Sending a Message"
+Description: ""Comrades!", Starry Night proclaimed to the ponies and griffons gathered in the forest grove, "The time has come for us to show that our movement is more than simple revolutionary slogans! To show what happens to those who support the tyrant Count and his cronies!" The partisans of both races cheered in response. "We fought against the Black Cloaks and the crusaders in the forests of our homelands for decades, far away from the major cities. This gave the enemy the impression that we are weak, that there would be no repercussion if they chose to support the destruction of the ponykind. The time has come for us to destroy such delusional fantasies!" The cheering of the partisans increased in volume and intensity with every sentence their leader spoke. "We will hunt them down in their cities and strongholds and show everyone what happens to those who choose to align themselves with the tyrants and oppressors!" The cheering turned into something that could be described as roaring. "Who will be our targets, comrade?", one of the revolutionaries asked as the ponies and griffons calmed down."
+
+Option A: "Target only the worst offenders."
+  - triggers: longsword.20
+
+Option B: "Anybody that collaborated is an enemy!"
+  - triggers: longsword.21
+
+--------------------------------------------------------------------------------
+EVENT: longsword.20 [triggered by longsword.19]
+--------------------------------------------------------------------------------
+Title: "A Firm Message"
+Description: "For most griffons, this morning was identical to any other. They woke up from slumber, performed their routines and left their living quarters in order to go to their workplaces, only to lay their eyes on a horrifying sight. Hundreds of griffon bodies were covering the streets and squares of the Longswordian cities. Black Cloaks, knights, military commanders and administrators known for their close connections with the Count, killed by a single cut. On the chest of every slain griffon was one of the symbols related to the partisans and a single word in the language of native ponies - "Revenge". The message from the revolutionaries towards the griffons of Longsword was clear. They had hunted and killed ponies for centuries, and now they would suffer the same fate."
+
+Option A: "Let all know this is what awaits traitors!"
+  - add_political_power = -75
+  - add_manpower = -150
+  - add_manpower = -300
+  - add_manpower = -450
+
+--------------------------------------------------------------------------------
+EVENT: longsword.21 [triggered by longsword.20]
+--------------------------------------------------------------------------------
+Title: "A Harsh Message"
+Description: "For most griffons, this morning was identical to any other. They woke up from slumber, performed their routines and left their living quarters in order to go to their workplaces, only to lay their eyes a horrifying sight. Thousands of griffon bodies were covering the streets and squares of Longswordian cities. Black Cloaks, knights, soldiers were butchered grotesquely. But they weren't the only ones who suffered such gruesome fate. All who had even a remote connection with these groups were treated the same. Family members, friends, even those who worked and owned businesses that the Black Cloaks and knights were known to visit, all were slain in the same manner as the most fanatical supporters of the Count's genocidal policies. There was seemingly no single way of execution, as each victim was brutalized differently and to various extents. While some were simply shot, others were unrecognisable. All the victims shared one similarity, however. In every place where at least one body was located, there would always be a symbol drawn on the closest building, and the symbols would always be connected to one of the partisan groups. The message from the revolutionaries towards the griffons of Longsword was clear. They butchered the ponies for centuries, and now they would suffer the same fate."
+
+Option A: "Let all know this is what awaits murderers!"
+  - add_political_power = -100
+  - add_stability = -0.05
+  - add_manpower = -1200
+  - add_manpower = -1100
+  - add_manpower = -1400
+  - triggers: longsword.22
+
+--------------------------------------------------------------------------------
+EVENT: longsword.22 [triggered by longsword.21]
+--------------------------------------------------------------------------------
+Title: "Unexpected Side Effects"
+Description: ""Comrades.", Starry Night addressed the two ponies that had entered her bunker. "Why did you want to see me?" 
+
+"Comrade, I believe that our campaign to indiscriminately target the collaborators was a great mistake.", Vycolt, the leader of revolutionary forces in the "Great Struggle" district, stated. "It seems that our terror didn't result in the Count and the Black Cloaks losing support from the population. Rather, we seem to have turned them against us." 
+
+"A substantial percentage of the population of the country, even other ponies, don't see us as liberators or freedom fighters anymore. They see us as bloodthirsty butchers.", Arklid, the second in command of "Varėnė" district continued where Vycolt stopped. "The population now either thinks that the Count's policies are justified, or that we are just a reflection of the Count and his Black Cloaks, just a genocidal group of lunatics with too much influence and support. In fact, already, some of our biggest supporters have cut ties with us due to our actions that night and diverted their help towards other groups which oppose Dusktalon and his cronies. If such a trend continues, I fear that our enemies might gather substantial support from the pony population which opposes us due to our actions.""
+
+Option A: "Unfortunate, but we must press on."
+  - set_country_flag = LNS_military_government_pony_units

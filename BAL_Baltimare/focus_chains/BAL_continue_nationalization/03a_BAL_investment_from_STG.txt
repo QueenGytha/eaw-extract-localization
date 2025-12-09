@@ -1,0 +1,45 @@
+================================================================================
+FOCUS: BAL_investment_from_STG
+================================================================================
+Name: "Investment From Stalliongrad"
+Description: "Stalliongrad is an industrial powerhouse, and while their economy is not perfect they can still afford to invest in us, their reliable southern allies. We will guarantee them that their investments will be worthwhile, allowing us to grow and become strong. In return, we are willing to grant them a portion of our rubber production."
+
+Prerequisites: BAL_limited_market_economy
+Cost: 8 days
+
+Effects:
+  - triggers: baltimare.43
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.43
+--------------------------------------------------------------------------------
+Title: "SESR Asks For Investments"
+Description: "A communique from [From.GetLeader] has arrived in [Root.Capital.GetName]. He says the south-east is devastated after the brutal war, and formally requests we send them industrial equipment and funds to boost their ailing economy, promising quick growth and recovery if we do so. It is in our best interest to have a strong ally in the south, he claims. In return, SESR will grant us a portion of their yearly rubber production, a resource which we have very little of.
+
+How shall we respond to our fellow revolutionaries?"
+
+Option A: "Of course we will aid our comrades!"
+  - add_timed_idea
+  - Grants Idea: "Investing In The South-East"
+    Description: "We have invested in the economy of the SESR, and in return have gained rights to some of their rubber production."
+  - triggers: baltimare.44
+
+Option B: "We cannot afford to do so."
+  - triggers: baltimare.45
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.44 [triggered by baltimare.43]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Agrees To Invest"
+Description: "A message has arrived from [From.GetLeader] of Stalliongrad. They say that Stalliongrad will happily do everything they can do aid their allies in the south, so we can prosper together and develop our friendship further. Ships have already been sent, carrying industrial equipment and funds we desperately need. Chafer is already readying the paperwork that grants Stalliongrad a portion of our rubber production. Cooperation is proving to be very beneficial for both of us."
+
+Option A: "Onwards to a prosperous future, comrades!"
+
+--------------------------------------------------------------------------------
+EVENT: baltimare.45 [triggered by baltimare.44]
+--------------------------------------------------------------------------------
+Title: "Stalliongrad Unable To Invest"
+Description: "A message has arrived from [From.GetLeader] of Stalliongrad. They say that Stalliongrad cannot afford to send anything at the present moment or the near future, and possibly the distant future as well. Nothing else is included in the message. This feels like a cold betrayal by those who we thought were our comrades."
+
+Option A: "They act more like griffons than communists..."
+  - add_political_power = -25

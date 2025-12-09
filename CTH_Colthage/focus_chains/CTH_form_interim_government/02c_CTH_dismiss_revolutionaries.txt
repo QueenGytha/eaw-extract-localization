@@ -1,0 +1,453 @@
+================================================================================
+FOCUS: CTH_dismiss_revolutionaries
+================================================================================
+Name: "Disband The Revolutionaries"
+Description: "The revolutionaries did their job in helping to overthrow the Zarcids. Now that our goal has been achieved, we need to restore order: a swarm of armed radicals, most of whom are little better than bandits, should not remain as a destabilising force in the country. The ruffians must step aside and let a more respectable cohort take the reins."
+
+Prerequisites: CTH_form_interim_government
+Cost: 4 days
+
+Effects:
+  - add_stability = 0.05
+  - clr_country_flag = CTC_has_zidon
+  - triggers: colthage_other.50
+  - triggers: colthage_other.51
+  - triggers: colthage_other.52
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.50
+--------------------------------------------------------------------------------
+Title: "The Constitutionalist Demand"
+Description: "With the Constitutionalist victory in Colthage, it was inevitable the new central government would shift its attention to the Liberation Army of the East. A separate armed group was a significant infringement to their authority. Zeshmunazash Zeirutid knew all this, but as he looked around at the faces of his closest compatriots and friends, there were mixed reactions. Zeirutid had just read out the demands of the new government: complete disarmament; the effective dissolution of the LAE. The group had fallen along two lines, the first in favour of negotiation. Many of the proponents of negotiation were tired of actual fighting, of nights beneath the stars and looking over their shoulders. They were hopeful that there was a real difference and a possibility for real change. The second group was more combative, not trusting any Colthaginian government and willing to keep fighting for Coltvan's full independence. It had never been Zeirutid's intention to fully break off, but separatist sentiment had grown with every step forward the LAE took.
+
+Over the next few hours, Zeshmunazash and the more diplomatic faction worked on putting down their demands, mostly based on the Plan of Kizil-Zeb. However, they also demanded the resignation of Benoam Gerza, a general who was known in Coltva for his extreme tactics in suppressing Coltvans as an anti-Storm King insurgent. Zeirutid spent the next of the evening drawing up plans for continued resistance with the combative faction, so that at the end of the night, the Coltvan had two plans of action in front of him. Two ways to respond to the demand from Colthage. Negotiation or war."
+
+Option A: "We agree, but only if they accept our terms."
+  - triggers: colthage_other.51
+
+Option B: "We need our weapons to protect ourselves!"
+  - triggers: colthage_other.52
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.51 [triggered by colthage_other.50]
+--------------------------------------------------------------------------------
+Title: "Zeirutid's Conditions"
+Description: ""It is good that you invited me here, Sufrit Zarra." Zanno Mzelqatid smiled as he sat down in front of the Sufrit in his office. There was a coloured spot on the wall where the portrait of Zamilcar Zarca used to be, which was only partially covered by a painted scene depicting Zinuzel Zidalid's revolt against the Quaggatai almost two hundred years ago. The new Sufrit was a bit more subtle in his choice of decoration at the least.
+Zarra gave a nod. "The leader of the so-called Liberation Army of the East has given us his list of demands, mister Mzelqatid. And before reacting in any official capacity, I wanted to hear your opinion."
+Both zebras knew well that the Sufrit was beholden to the leader of the Constitutionalists, but neither wanted to state the power dynamics explicitly out of respect for the office. So, Zanno just nodded sagely in response, summing up the conditions Zeirutid had set out; "It seems most of the conditions follow the initial declaration of the rebels, the plan of Kizil-Zeb, which calls for a measure of local autonomy for Coltva, along with land reforms. Certain rights would be especially protected in the region, although with our rule, I doubt that would be necessary."
+
+Zarra smiled slightly. "So far the demands seems reasonable, although I had a visit from mister Bodazthart, who claimed this was a dangerous precedent for the landowning class."
+"That is something to consider, but in the end we are not rocking the boat too much, I feel. Although one demand remains."
+Zarra rolled his eyes, realising what the politician was getting at. "The infamous general Gerza, the zebra who never won a battle." With a sigh he shook his head. "It is telling the general staff hasn't complained about the demand that we sack him."
+"Colthage can stand to lose him, even if the demand is a little, unorthodox. But tell me your professional opinion, Zarani." Zanno tapped the papers on the Sufrit's desk. "Would you negotiate further, or will we accept the opening salvo?""
+
+Option A: "We accept!"
+  - add_political_power = -75
+  - triggers: zebra_zapata.6
+
+Option B: "Let us invite Zeirutid to negotiate."
+  - triggers: colthage_other.53
+  - triggers: colthage_other.54
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.6 [triggered by colthage_other.51]
+--------------------------------------------------------------------------------
+Title: "The Revolution's End"
+Description: "Zeshmunazash returned from the negotiations held in Colthage back to the fortress in Kizil-Zeb. He walked into small tent and sat down, holding in his hooves a signed treaty with the central government. He could scarcely believe it. His offer had been entirely accepted by the Constitutionalists. Finally! Zebras he could work with! So many had told him that war was inevitable, that factions within the constitutionalists would never accept what he was offering, that they may even try to kill him! But lo and behold, everything he had ever wanted for Coltva was now in his hooves.
+
+A tear welled up in his eye as he read the document one more time. This was the start of a better Coltva."
+
+Option A: "Finally, a freed Coltva."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.53 [triggered by zebra_zapata.6]
+--------------------------------------------------------------------------------
+Title: "An Invitation"
+Description: ""Don't be such a spoilsport, Ozid, Colthage is lovely this time of year, don't you want to see the Citadel, and the Temple of Za'al?" Zeshmunazash Zeirutid laughed as he and his best friend and comrade, Zenarvo Ozid trotted along the temporary camp of the Liberation Army. The Rebel leader had just received an invitation from the Sufrit of Colthage, to negotiate peace between Coltva and Colthage. 
+"I am serious here Zesh. You will be going into the Snake Pit, the Lion's Den!"
+"Tartarus itself, you could say!" The Coltvan leader brushed off his friend's concerns. "The new Sufrit is a diplomat, and Zanno believes in diplomacy as well, he tried to make overtures to us before, he does not seem the sort of stallion to play dirty like that." The two proceeded into Zeirutid's tent, where he started to pack his saddlebag, while Ozid stood in the entrance, sighing.
+
+"It is not the constitutionalists, you know that, it is the other factions still skulking about. The landowners, the militarists, they have reason to hate you, since you helped push them out of power!"
+Zeirutid put the saddlebag on his desk, nodding. "I suppose it is a leap of faith. But if there is a chance we can resolve this peacefully, are we not obligated to try?"
+"Not at the expense of everything!" Ozid raised his voice, his eyes were pleading with Zeirutid to take his personal wellbeing more seriously, and this made his friend stop in his tracks. Zesh's friends relied on him, and so did many Coltvans. They relied on him to weigh the risks to everyone, not just himself."
+
+Option A: ""I will go to Colthage, we must have peace.""
+  - triggers: colthage_other.54
+
+Option B: ""You are right Ozid, I will stay here.""
+  - triggers: colthage_other.55
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.54 [triggered by colthage_other.53]
+--------------------------------------------------------------------------------
+Title: "The Meeting At Colthage"
+Description (variant 1): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage past all the formalities waiting for them. First up was a firing salute organised by general Orzagid, a religious ceremony at the temple of Za'al, and finally entry into the Sufrit's City Palace, which housed his office. "This courtyard cost more than every plantation we've raided put together." One Coltvan whispered to Zeirutid, as the Sufrit's aides ushered the Coltvan delegation through the mosaicked patio, where a fountain symbolising Zam as God of the Rivers provided a serene calm in the middle of the city.
+
+The long rectangular room the delegates arrived in was no less impressive than the rest of the building, with one long side full of windows letting in light, and the other bearing a painting of a sea battle between the Old Republic and the Karthinian Empire. Many of the Coltvans stood impressed in the doorway, before the Sufrit, already seated next to Zanno Mzelqatid, urged them to take a seat on their side of the table, already marked by little Coltvan flags.
+Soon the negotiations were in full swing, although few Coltvan delegates could match the decorum of their Colthaginian counterparts, who did their best to overlook their lack of formal diplomatic training to focus on results. The zebras present could see another side of Zeirutid on display entirely, however, as he matched wits with Zanno and Zarra, veterans of countless negotiations. Negotiations lasted for two weeks, but eventually wine and rum flowed freely as a treaty was signed. Coltva would retain its autonomy, land reforms would be enacted and the problematic general Gerza would be sacked. Zeirutid would return to celebrations in Kizil-Zeb; another civil war had been avoided!"
+Description (variant 2): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage up the hill into the Citadel, towards the formalities waiting for them. First up was a firing salute, and the Coltvan delegation bunched up behind Zeirutid, looking nervously at the Colthaginian soldiers standing at attention with loaded rifles.
+
+"Wait a minute, wasn't General Orzagid supposed to welcome us here?" One of the delegates whispered, as a Colthaginian general barked orders, showing off the drill of his soldiers. The soldiers aimed their rifles at the sky.
+
+A shout. "No wait, that's Gerza!"
+
+A dozen shots fired at the sky, but one stallion collapsed. There were screams all around as the Coltvans rushed around their Coltvan leader on the ground, and bystanders ran away from the scene.
+
+A dozen soldiers stared at each other, frozen in disbelief.
+
+Zeshmunazash Zeirutid was rushed to the hospital, the Sufrit and Zanno Mzelqatid arriving soon after.
+
+Every zebra present agreed the doctors tried their best to save the Coltvan leader's life, but to no avail, as he died an hour into surgery. From there the story diverged. Official Colthaginian investigation points to a freak accident, with no culprit. However, the Coltvans who were present swear to have seen Benoam Gerza, well known for his cruelty against his fellow Coltvans during the Storm King's reign, present at the firing salute. Cooler voices are drowned out by rhetoric and Coltva and Colthage prepared for war once more, as Zesh's dream of a peaceful solution died with him."
+
+Option A: "Let us never fear to negotiate."
+  - set_country_flag = CVA_allowed_to_keep_army
+  - triggers: zebra_zapata.6
+
+Option B: "We swear, it was an accident!"
+  - add_stability = -0.1
+  - set_country_flag = CTH_zarishat_setup_flag
+  - triggers: zebra_zapata.8
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.8 [triggered by colthage_other.54]
+--------------------------------------------------------------------------------
+Title: "The War Of Vengeance"
+Description: "The silence hung heavy in the room for one heartbeat, followed by a second, then a third.
+
+And then Ozid finally exploded.
+
+"The fool! The damn fool of an idealist!" His voice was no longer a voice. It was a roar, filled with raging fury and deep sorrow in equal measure. A cry of anguish against an unfair world.
+
+"I've told him. I've told him!" he repeated, fighting to keep back tears as he read the dispatch for the fourth time. "I've told him those damn Constitutionalists were not to be trusted. I've told him that they were no better than the Zarcids. He should have listened. Why didn't he listen?!"
+
+None of the zebras present in the room said anything. It was a rhetorical question and, even if it wasn't, none had a sure answer. Maybe Zeshmunazash truly thought that the independence of Coltva could be assured without more bloodshed, that the Constitutionalists would be different from the lackey of the Zarcids. Whatever the reason was, it had died with Zeshmunazash, treacherously murdered by Colthaginian soldiers.
+
+"What now, then?" Jazelid inquired, being the first to break the silence. Ozid drew a deep breath, then shook his head.
+
+"I want all of our forces mobilized. Every stallion and mare, every weapon we have, I want them ready for the campaign. We're marching west and we're not stopping until I see that forsaken city burned to the bloody ground!"
+
+There was some hesitation at first, but eventually all members of the LAE General Staff nodded their approval, some more eagerly than other.
+
+"And another thing," Ozid said just as they made to rise from their chairs. "I need someone to go and find Zarishat for me. I ... I'll personally give her the news."
+
+There were no objections."
+
+Option A: "For Zeirutid!"
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.1 [triggered by zebra_zapata.8]
+--------------------------------------------------------------------------------
+Title: "The Coltvan Revolution"
+Description: "The cries came slowly at first. From creature to creature the message was passed, and they became louder and louder. A ripple into a splash, into a wave, and finally into a storm. The call of revolution has arrived in Coltva, and [CVA.GetLeader] has emerged from hiding to answer it.\n\nRevealing themselves in the center of Kizil-Zeb along with their top general Ozid, the LAE members among the city's population joined them and quickly drove the Colthaginian garrison out of the city. When the fort at the top of the great hill was taken, a new banner was raised. The red horseshoe of the farmer over a yellow banner of hope.\n\nColtva has stood up, and they will not kneel again without bloodshed."
+
+Option A: "Damn Zeirutid and his lackeys!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+Option B: "Long live the Revolution! Long live Coltva!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.55 [triggered by zebra_zapata.1]
+--------------------------------------------------------------------------------
+Title: "Zeirutid Refuses To Negotiate"
+Description: ""To the honourable Interim-Sufrit of The Colthaginian Republic,
+Dear Zarani,
+
+I am honoured by your gracious words. However, it is with a heavy heart that I must refuse your invitation to Colthage at this time, knowing full well the implications of my refusal. Just as the wellbeing of your people drove you to prefer justice over peace, so must I, acknowledging my yearning for the former, prefer the latter. I appreciate the concern the government in Colthage has shown for the people of Coltva, but she cannot bring justice to us. As soon as Colthage accepts that simple fact, we can have peace. I regret that circumstance and concern for my safety and the continued functioning of the Liberation Army of the East prevent me from meeting with you to explain my position further. Nevertheless, I hope this letter serves as a sufficient answer.
+
+Yours Sincerely,
+
+Zeshmunazash Zeirutid."
+
+
+"To the leader of the Coltvan Insurgency,
+Dear Zeshmunazash,
+
+I hope this letter finds you well. I thank you for your swift response to my letter and I have noted with regret that you refused my offer of negotiation. As Sufrit of all of Colthage, I must make you aware of the fact that this state cannot allow an armed group to decide matters on matters of justice by virtue of their strength of arms. The state exercises the sole right to enact violence by leave of the Colthaginian people and their representatives.
+It is in their name that I bid you to stand down and avoid more bloodshed between ourselves. If you do not comply, know that it is the resolve of this government to disarm you by force. I pray the Gods grant you wisdom.
+
+Yours Sincerely,
+
+Zarani Za'alyon Zarra.""
+
+Option A: "We will see this fight through to the end."
+  - triggers: zebra_zapata.7
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.7 [triggered by colthage_other.55]
+--------------------------------------------------------------------------------
+Title: "The War Of Justice"
+Description: "The dust cloud hugged close to the ground as it inexorably crawled forward, making its way along one of the few highways leading eastward and into Coltva. The approach was a predictable one, sneaking amongst barren hills of rocks and old trees; the LAE knew of it, and thus was waiting for them.
+
+Zillos rose tentatively from his foxhole just as he finished the last checks on the machine-gun. It was an old model, pilfered from a Zarcid armoury somewhere, but it would do its job. There was another zebra by his side, acting as impromptu loader. Zillos didn't remember her exact name. Zada? Zeda? Something like that probably. He couldn't even recall where she was from, but that didn't matter right now. Wherever each of them heralded from was inconsequential; they were soldiers of the Liberation Army of the East, just like the other fifty zebras occupying scattered foxholes along the hilltop.
+
+"Here they come," he heard her mutter, and Zillos nodded grimly. So, it would come to this, uh? Revolutionaries against revolutionaries. The new government in Colthage had clearly shed all pretence of 'reconciliation' and 'understanding'. It seemed like the precedent system imposed upon Coltva was bad only because the Zarcids were in charge, instead of them.
+
+Did the Constitutionalists seriously think they could arm the people to fight their war for them, and then just take them back?
+
+Zillos pulled at the weapon's charge handle hard, and was greeted by a satisfying metallic clank. The first enemy units had already begun emerging from behind a nearby hill. They moved in a lose marching formation; they clearly expected trouble at any moment, and they were right.
+
+Zillos shifted the aim of the water-cooled gun toward those further in the back. He exhaled, and then finally pull the trigger. The entire hill erupted with simultaneous gunfire to greet the new invaders."
+
+Option A: "Once more unto the breach!"
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.52 [triggered by zebra_zapata.7]
+--------------------------------------------------------------------------------
+Title: "Zeirutid Refuses To Comply"
+Description: ""It is good that you invited me here, Sufrit Zarra." Zanno Mzelqatid smiled as he sat down in front of the Sufrit in his office. There was a coloured spot on the wall where the portrait of Zamilcar Zarca used to be, which was only partially covered by a painted scene depicting Zinuzel Zidalid's revolt against the Quaggatai almost two hundred years ago. The new Sufrit was a bit more subtle in his choice of decoration at the least.
+Zarra gave a nod. "The leader of the so-called Liberation Army of the East has rejected our call to stand down, mister Mzelqatid. And before retaliating, I wanted to discuss our options."
+Both zebras knew well that the Sufrit was beholden to the leader of the Constitutionalists, but neither wanted to state the power dynamics explicitly out of respect for the office. Zanno sighed. "Regrettable, but that does not mean we should do anything rash."
+
+Zarra smiled slightly. "I figured you would advise against it, but are you not afraid we will look weak?"
+"We would look weak if we would accept no for an answer and rush into conflict with our own citizens. We should invite the stallion to Colthage, and show we are prepared to do our utmost for peace." Mzelqatid rubbed his hoof on his beard. "Zeirutid's aura is positive, although I sense calamity close by, and I would like to meet him in person."
+
+Zarani Zarra smiled and nodded, hiding his slight discomfort at Zanno's final remark. The zebra was a skilled politician, but his spiritualism made him seem aloof. "You make an astute point, although I am wondering if now would not be the best time to strike, and restore national unity. The people do not want more bandits running around, whatever they may call themselves.""
+
+Option A: "Let us invite him to negotiate."
+  - triggers: colthage_other.53
+  - triggers: colthage_other.54
+
+Option B: "We'll have to disarm them by force, then."
+  - triggers: zebra_zapata.7
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.51
+--------------------------------------------------------------------------------
+Title: "Zeirutid's Conditions"
+Description: ""It is good that you invited me here, Sufrit Zarra." Zanno Mzelqatid smiled as he sat down in front of the Sufrit in his office. There was a coloured spot on the wall where the portrait of Zamilcar Zarca used to be, which was only partially covered by a painted scene depicting Zinuzel Zidalid's revolt against the Quaggatai almost two hundred years ago. The new Sufrit was a bit more subtle in his choice of decoration at the least.\nZarra gave a nod. "The leader of the so-called Liberation Army of the East has given us his list of demands, mister Mzelqatid. And before reacting in any official capacity, I wanted to hear your opinion."\nBoth zebras knew well that the Sufrit was beholden to the leader of the Constitutionalists, but neither wanted to state the power dynamics explicitly out of respect for the office. So, Zanno just nodded sagely in response, summing up the conditions Zeirutid had set out; "It seems most of the conditions follow the initial declaration of the rebels, the plan of Kizil-Zeb, which calls for a measure of local autonomy for Coltva, along with land reforms. Certain rights would be especially protected in the region, although with our rule, I doubt that would be necessary."\n\nZarra smiled slightly. "So far the demands seems reasonable, although I had a visit from mister Bodazthart, who claimed this was a dangerous precedent for the landowning class."\n"That is something to consider, but in the end we are not rocking the boat too much, I feel. Although one demand remains."\nZarra rolled his eyes, realising what the politician was getting at. "The infamous general Gerza, the zebra who never won a battle." With a sigh he shook his head. "It is telling the general staff hasn't complained about the demand that we sack him."\n"Colthage can stand to lose him, even if the demand is a little, unorthodox. But tell me your professional opinion, Zarani." Zanno tapped the papers on the Sufrit's desk. "Would you negotiate further, or will we accept the opening salvo?""
+
+Option A: "We accept!"
+  - add_political_power = -75
+  - triggers: zebra_zapata.6
+
+Option B: "Let us invite Zeirutid to negotiate."
+  - triggers: colthage_other.53
+  - triggers: colthage_other.54
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.6 [triggered by colthage_other.51]
+--------------------------------------------------------------------------------
+Title: "The Revolution's End"
+Description: "Zeshmunazash returned from the negotiations held in Colthage back to the fortress in Kizil-Zeb. He walked into small tent and sat down, holding in his hooves a signed treaty with the central government. He could scarcely believe it. His offer had been entirely accepted by the Constitutionalists. Finally! Zebras he could work with! So many had told him that war was inevitable, that factions within the constitutionalists would never accept what he was offering, that they may even try to kill him! But lo and behold, everything he had ever wanted for Coltva was now in his hooves.\n\nA tear welled up in his eye as he read the document one more time. This was the start of a better Coltva."
+
+Option A: "Finally, a freed Coltva."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.53 [triggered by zebra_zapata.6]
+--------------------------------------------------------------------------------
+Title: "An Invitation"
+Description: ""Don't be such a spoilsport, Ozid, Colthage is lovely this time of year, don't you want to see the Citadel, and the Temple of Za'al?" Zeshmunazash Zeirutid laughed as he and his best friend and comrade, Zenarvo Ozid trotted along the temporary camp of the Liberation Army. The Rebel leader had just received an invitation from the Sufrit of Colthage, to negotiate peace between Coltva and Colthage. \n"I am serious here Zesh. You will be going into the Snake Pit, the Lion's Den!"\n"Tartarus itself, you could say!" The Coltvan leader brushed off his friend's concerns. "The new Sufrit is a diplomat, and Zanno believes in diplomacy as well, he tried to make overtures to us before, he does not seem the sort of stallion to play dirty like that." The two proceeded into Zeirutid's tent, where he started to pack his saddlebag, while Ozid stood in the entrance, sighing.\n\n"It is not the constitutionalists, you know that, it is the other factions still skulking about. The landowners, the militarists, they have reason to hate you, since you helped push them out of power!"\nZeirutid put the saddlebag on his desk, nodding. "I suppose it is a leap of faith. But if there is a chance we can resolve this peacefully, are we not obligated to try?"\n"Not at the expense of everything!" Ozid raised his voice, his eyes were pleading with Zeirutid to take his personal wellbeing more seriously, and this made his friend stop in his tracks. Zesh's friends relied on him, and so did many Coltvans. They relied on him to weigh the risks to everyone, not just himself."
+
+Option A: ""I will go to Colthage, we must have peace.""
+  - triggers: colthage_other.54
+
+Option B: ""You are right Ozid, I will stay here.""
+  - triggers: colthage_other.55
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.54 [triggered by colthage_other.53]
+--------------------------------------------------------------------------------
+Title: "The Meeting At Colthage"
+Description (variant 1): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage past all the formalities waiting for them. First up was a firing salute organised by general Orzagid, a religious ceremony at the temple of Za'al, and finally entry into the Sufrit's City Palace, which housed his office. "This courtyard cost more than every plantation we've raided put together." One Coltvan whispered to Zeirutid, as the Sufrit's aides ushered the Coltvan delegation through the mosaicked patio, where a fountain symbolising Zam as God of the Rivers provided a serene calm in the middle of the city.\n\nThe long rectangular room the delegates arrived in was no less impressive than the rest of the building, with one long side full of windows letting in light, and the other bearing a painting of a sea battle between the Old Republic and the Karthinian Empire. Many of the Coltvans stood impressed in the doorway, before the Sufrit, already seated next to Zanno Mzelqatid, urged them to take a seat on their side of the table, already marked by little Coltvan flags.\nSoon the negotiations were in full swing, although few Coltvan delegates could match the decorum of their Colthaginian counterparts, who did their best to overlook their lack of formal diplomatic training to focus on results. The zebras present could see another side of Zeirutid on display entirely, however, as he matched wits with Zanno and Zarra, veterans of countless negotiations. Negotiations lasted for two weeks, but eventually wine and rum flowed freely as a treaty was signed. Coltva would retain its autonomy, land reforms would be enacted and the problematic general Gerza would be sacked. Zeirutid would return to celebrations in Kizil-Zeb; another civil war had been avoided!"
+Description (variant 2): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage up the hill into the Citadel, towards the formalities waiting for them. First up was a firing salute, and the Coltvan delegation bunched up behind Zeirutid, looking nervously at the Colthaginian soldiers standing at attention with loaded rifles.\n\n"Wait a minute, wasn't General Orzagid supposed to welcome us here?" One of the delegates whispered, as a Colthaginian general barked orders, showing off the drill of his soldiers. The soldiers aimed their rifles at the sky.\n\nA shout. "No wait, that's Gerza!"\n\nA dozen shots fired at the sky, but one stallion collapsed. There were screams all around as the Coltvans rushed around their Coltvan leader on the ground, and bystanders ran away from the scene.\n\nA dozen soldiers stared at each other, frozen in disbelief.\n\nZeshmunazash Zeirutid was rushed to the hospital, the Sufrit and Zanno Mzelqatid arriving soon after.\n\nEvery zebra present agreed the doctors tried their best to save the Coltvan leader's life, but to no avail, as he died an hour into surgery. From there the story diverged. Official Colthaginian investigation points to a freak accident, with no culprit. However, the Coltvans who were present swear to have seen Benoam Gerza, well known for his cruelty against his fellow Coltvans during the Storm King's reign, present at the firing salute. Cooler voices are drowned out by rhetoric and Coltva and Colthage prepared for war once more, as Zesh's dream of a peaceful solution died with him."
+
+Option A: "Let us never fear to negotiate."
+  - set_country_flag = CVA_allowed_to_keep_army
+  - triggers: zebra_zapata.6
+
+Option B: "We swear, it was an accident!"
+  - add_stability = -0.1
+  - set_country_flag = CTH_zarishat_setup_flag
+  - triggers: zebra_zapata.8
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.8 [triggered by colthage_other.54]
+--------------------------------------------------------------------------------
+Title: "The War Of Vengeance"
+Description: "The silence hung heavy in the room for one heartbeat, followed by a second, then a third.\n\nAnd then Ozid finally exploded.\n\n"The fool! The damn fool of an idealist!" His voice was no longer a voice. It was a roar, filled with raging fury and deep sorrow in equal measure. A cry of anguish against an unfair world.\n\n"I've told him. I've told him!" he repeated, fighting to keep back tears as he read the dispatch for the fourth time. "I've told him those damn Constitutionalists were not to be trusted. I've told him that they were no better than the Zarcids. He should have listened. Why didn't he listen?!"\n\nNone of the zebras present in the room said anything. It was a rhetorical question and, even if it wasn't, none had a sure answer. Maybe Zeshmunazash truly thought that the independence of Coltva could be assured without more bloodshed, that the Constitutionalists would be different from the lackey of the Zarcids. Whatever the reason was, it had died with Zeshmunazash, treacherously murdered by Colthaginian soldiers.\n\n"What now, then?" Jazelid inquired, being the first to break the silence. Ozid drew a deep breath, then shook his head.\n\n"I want all of our forces mobilized. Every stallion and mare, every weapon we have, I want them ready for the campaign. We're marching west and we're not stopping until I see that forsaken city burned to the bloody ground!"\n\nThere was some hesitation at first, but eventually all members of the LAE General Staff nodded their approval, some more eagerly than other.\n\n"And another thing," Ozid said just as they made to rise from their chairs. "I need someone to go and find Zarishat for me. I ... I'll personally give her the news."\n\nThere were no objections."
+
+Option A: "For Zeirutid!"
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.1 [triggered by zebra_zapata.8]
+--------------------------------------------------------------------------------
+Title: "The Coltvan Revolution"
+Description: "The cries came slowly at first. From creature to creature the message was passed, and they became louder and louder. A ripple into a splash, into a wave, and finally into a storm. The call of revolution has arrived in Coltva, and [CVA.GetLeader] has emerged from hiding to answer it.\n\nRevealing themselves in the center of Kizil-Zeb along with their top general Ozid, the LAE members among the city's population joined them and quickly drove the Colthaginian garrison out of the city. When the fort at the top of the great hill was taken, a new banner was raised. The red horseshoe of the farmer over a yellow banner of hope.\n\nColtva has stood up, and they will not kneel again without bloodshed."
+
+Option A: "Damn Zeirutid and his lackeys!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+Option B: "Long live the Revolution! Long live Coltva!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.55 [triggered by zebra_zapata.1]
+--------------------------------------------------------------------------------
+Title: "Zeirutid Refuses To Negotiate"
+Description: ""To the honourable Interim-Sufrit of The Colthaginian Republic,\nDear Zarani,\n\nI am honoured by your gracious words. However, it is with a heavy heart that I must refuse your invitation to Colthage at this time, knowing full well the implications of my refusal. Just as the wellbeing of your people drove you to prefer justice over peace, so must I, acknowledging my yearning for the former, prefer the latter. I appreciate the concern the government in Colthage has shown for the people of Coltva, but she cannot bring justice to us. As soon as Colthage accepts that simple fact, we can have peace. I regret that circumstance and concern for my safety and the continued functioning of the Liberation Army of the East prevent me from meeting with you to explain my position further. Nevertheless, I hope this letter serves as a sufficient answer.\n\nYours Sincerely,\n\nZeshmunazash Zeirutid."\n\n\n"To the leader of the Coltvan Insurgency,\nDear Zeshmunazash,\n\nI hope this letter finds you well. I thank you for your swift response to my letter and I have noted with regret that you refused my offer of negotiation. As Sufrit of all of Colthage, I must make you aware of the fact that this state cannot allow an armed group to decide matters on matters of justice by virtue of their strength of arms. The state exercises the sole right to enact violence by leave of the Colthaginian people and their representatives.\nIt is in their name that I bid you to stand down and avoid more bloodshed between ourselves. If you do not comply, know that it is the resolve of this government to disarm you by force. I pray the Gods grant you wisdom.\n\nYours Sincerely,\n\nZarani Za'alyon Zarra.""
+
+Option A: "We will see this fight through to the end."
+  - triggers: zebra_zapata.7
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.7 [triggered by colthage_other.55]
+--------------------------------------------------------------------------------
+Title: "The War Of Justice"
+Description: "The dust cloud hugged close to the ground as it inexorably crawled forward, making its way along one of the few highways leading eastward and into Coltva. The approach was a predictable one, sneaking amongst barren hills of rocks and old trees; the LAE knew of it, and thus was waiting for them.\n\nZillos rose tentatively from his foxhole just as he finished the last checks on the machine-gun. It was an old model, pilfered from a Zarcid armoury somewhere, but it would do its job. There was another zebra by his side, acting as impromptu loader. Zillos didn't remember her exact name. Zada? Zeda? Something like that probably. He couldn't even recall where she was from, but that didn't matter right now. Wherever each of them heralded from was inconsequential; they were soldiers of the Liberation Army of the East, just like the other fifty zebras occupying scattered foxholes along the hilltop.\n\n"Here they come," he heard her mutter, and Zillos nodded grimly. So, it would come to this, uh? Revolutionaries against revolutionaries. The new government in Colthage had clearly shed all pretence of 'reconciliation' and 'understanding'. It seemed like the precedent system imposed upon Coltva was bad only because the Zarcids were in charge, instead of them.\n\nDid the Constitutionalists seriously think they could arm the people to fight their war for them, and then just take them back?\n\nZillos pulled at the weapon's charge handle hard, and was greeted by a satisfying metallic clank. The first enemy units had already begun emerging from behind a nearby hill. They moved in a lose marching formation; they clearly expected trouble at any moment, and they were right.\n\nZillos shifted the aim of the water-cooled gun toward those further in the back. He exhaled, and then finally pull the trigger. The entire hill erupted with simultaneous gunfire to greet the new invaders."
+
+Option A: "Once more unto the breach!"
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.52
+--------------------------------------------------------------------------------
+Title: "Zeirutid Refuses To Comply"
+Description: ""It is good that you invited me here, Sufrit Zarra." Zanno Mzelqatid smiled as he sat down in front of the Sufrit in his office. There was a coloured spot on the wall where the portrait of Zamilcar Zarca used to be, which was only partially covered by a painted scene depicting Zinuzel Zidalid's revolt against the Quaggatai almost two hundred years ago. The new Sufrit was a bit more subtle in his choice of decoration at the least.\nZarra gave a nod. "The leader of the so-called Liberation Army of the East has rejected our call to stand down, mister Mzelqatid. And before retaliating, I wanted to discuss our options."\nBoth zebras knew well that the Sufrit was beholden to the leader of the Constitutionalists, but neither wanted to state the power dynamics explicitly out of respect for the office. Zanno sighed. "Regrettable, but that does not mean we should do anything rash."\n\nZarra smiled slightly. "I figured you would advise against it, but are you not afraid we will look weak?"\n"We would look weak if we would accept no for an answer and rush into conflict with our own citizens. We should invite the stallion to Colthage, and show we are prepared to do our utmost for peace." Mzelqatid rubbed his hoof on his beard. "Zeirutid's aura is positive, although I sense calamity close by, and I would like to meet him in person."\n\nZarani Zarra smiled and nodded, hiding his slight discomfort at Zanno's final remark. The zebra was a skilled politician, but his spiritualism made him seem aloof. "You make an astute point, although I am wondering if now would not be the best time to strike, and restore national unity. The people do not want more bandits running around, whatever they may call themselves.""
+
+Option A: "Let us invite him to negotiate."
+  - triggers: colthage_other.53
+  - triggers: colthage_other.54
+
+Option B: "We'll have to disarm them by force, then."
+  - triggers: zebra_zapata.7
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.53 [triggered by colthage_other.52]
+--------------------------------------------------------------------------------
+Title: "An Invitation"
+Description: ""Don't be such a spoilsport, Ozid, Colthage is lovely this time of year, don't you want to see the Citadel, and the Temple of Za'al?" Zeshmunazash Zeirutid laughed as he and his best friend and comrade, Zenarvo Ozid trotted along the temporary camp of the Liberation Army. The Rebel leader had just received an invitation from the Sufrit of Colthage, to negotiate peace between Coltva and Colthage. \n"I am serious here Zesh. You will be going into the Snake Pit, the Lion's Den!"\n"Tartarus itself, you could say!" The Coltvan leader brushed off his friend's concerns. "The new Sufrit is a diplomat, and Zanno believes in diplomacy as well, he tried to make overtures to us before, he does not seem the sort of stallion to play dirty like that." The two proceeded into Zeirutid's tent, where he started to pack his saddlebag, while Ozid stood in the entrance, sighing.\n\n"It is not the constitutionalists, you know that, it is the other factions still skulking about. The landowners, the militarists, they have reason to hate you, since you helped push them out of power!"\nZeirutid put the saddlebag on his desk, nodding. "I suppose it is a leap of faith. But if there is a chance we can resolve this peacefully, are we not obligated to try?"\n"Not at the expense of everything!" Ozid raised his voice, his eyes were pleading with Zeirutid to take his personal wellbeing more seriously, and this made his friend stop in his tracks. Zesh's friends relied on him, and so did many Coltvans. They relied on him to weigh the risks to everyone, not just himself."
+
+Option A: ""I will go to Colthage, we must have peace.""
+  - triggers: colthage_other.54
+
+Option B: ""You are right Ozid, I will stay here.""
+  - triggers: colthage_other.55
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.54 [triggered by colthage_other.53]
+--------------------------------------------------------------------------------
+Title: "The Meeting At Colthage"
+Description (variant 1): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage past all the formalities waiting for them. First up was a firing salute organised by general Orzagid, a religious ceremony at the temple of Za'al, and finally entry into the Sufrit's City Palace, which housed his office. "This courtyard cost more than every plantation we've raided put together." One Coltvan whispered to Zeirutid, as the Sufrit's aides ushered the Coltvan delegation through the mosaicked patio, where a fountain symbolising Zam as God of the Rivers provided a serene calm in the middle of the city.\n\nThe long rectangular room the delegates arrived in was no less impressive than the rest of the building, with one long side full of windows letting in light, and the other bearing a painting of a sea battle between the Old Republic and the Karthinian Empire. Many of the Coltvans stood impressed in the doorway, before the Sufrit, already seated next to Zanno Mzelqatid, urged them to take a seat on their side of the table, already marked by little Coltvan flags.\nSoon the negotiations were in full swing, although few Coltvan delegates could match the decorum of their Colthaginian counterparts, who did their best to overlook their lack of formal diplomatic training to focus on results. The zebras present could see another side of Zeirutid on display entirely, however, as he matched wits with Zanno and Zarra, veterans of countless negotiations. Negotiations lasted for two weeks, but eventually wine and rum flowed freely as a treaty was signed. Coltva would retain its autonomy, land reforms would be enacted and the problematic general Gerza would be sacked. Zeirutid would return to celebrations in Kizil-Zeb; another civil war had been avoided!"
+Description (variant 2): "The grand gate of the Citadel of Colthage was wide open, guarded by two Sacred Band guards, dressed in all white, motionless like statues. Even a Coltvan trying to get their attention by waving her hoof right before a guard's eyes did not cause him to so much as blink. Zeirutid quickly gave his friend a shove. "Excuse my friend, she has never been to the city before. Come on, we have a lot of formalities to go through." Like a teacher on a school trip, the leader of the rebels herded his entourage up the hill into the Citadel, towards the formalities waiting for them. First up was a firing salute, and the Coltvan delegation bunched up behind Zeirutid, looking nervously at the Colthaginian soldiers standing at attention with loaded rifles.\n\n"Wait a minute, wasn't General Orzagid supposed to welcome us here?" One of the delegates whispered, as a Colthaginian general barked orders, showing off the drill of his soldiers. The soldiers aimed their rifles at the sky.\n\nA shout. "No wait, that's Gerza!"\n\nA dozen shots fired at the sky, but one stallion collapsed. There were screams all around as the Coltvans rushed around their Coltvan leader on the ground, and bystanders ran away from the scene.\n\nA dozen soldiers stared at each other, frozen in disbelief.\n\nZeshmunazash Zeirutid was rushed to the hospital, the Sufrit and Zanno Mzelqatid arriving soon after.\n\nEvery zebra present agreed the doctors tried their best to save the Coltvan leader's life, but to no avail, as he died an hour into surgery. From there the story diverged. Official Colthaginian investigation points to a freak accident, with no culprit. However, the Coltvans who were present swear to have seen Benoam Gerza, well known for his cruelty against his fellow Coltvans during the Storm King's reign, present at the firing salute. Cooler voices are drowned out by rhetoric and Coltva and Colthage prepared for war once more, as Zesh's dream of a peaceful solution died with him."
+
+Option A: "Let us never fear to negotiate."
+  - set_country_flag = CVA_allowed_to_keep_army
+  - triggers: zebra_zapata.6
+
+Option B: "We swear, it was an accident!"
+  - add_stability = -0.1
+  - set_country_flag = CTH_zarishat_setup_flag
+  - triggers: zebra_zapata.8
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.6 [triggered by colthage_other.54]
+--------------------------------------------------------------------------------
+Title: "The Revolution's End"
+Description: "Zeshmunazash returned from the negotiations held in Colthage back to the fortress in Kizil-Zeb. He walked into small tent and sat down, holding in his hooves a signed treaty with the central government. He could scarcely believe it. His offer had been entirely accepted by the Constitutionalists. Finally! Zebras he could work with! So many had told him that war was inevitable, that factions within the constitutionalists would never accept what he was offering, that they may even try to kill him! But lo and behold, everything he had ever wanted for Coltva was now in his hooves.\n\nA tear welled up in his eye as he read the document one more time. This was the start of a better Coltva."
+
+Option A: "Finally, a freed Coltva."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - remove_ideas = CVA_the_fight_for_independence
+  - set_country_flag = hide_surpress_neutral
+  - set_country_flag = CVA_finished_the_revolution
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.8 [triggered by zebra_zapata.6]
+--------------------------------------------------------------------------------
+Title: "The War Of Vengeance"
+Description: "The silence hung heavy in the room for one heartbeat, followed by a second, then a third.\n\nAnd then Ozid finally exploded.\n\n"The fool! The damn fool of an idealist!" His voice was no longer a voice. It was a roar, filled with raging fury and deep sorrow in equal measure. A cry of anguish against an unfair world.\n\n"I've told him. I've told him!" he repeated, fighting to keep back tears as he read the dispatch for the fourth time. "I've told him those damn Constitutionalists were not to be trusted. I've told him that they were no better than the Zarcids. He should have listened. Why didn't he listen?!"\n\nNone of the zebras present in the room said anything. It was a rhetorical question and, even if it wasn't, none had a sure answer. Maybe Zeshmunazash truly thought that the independence of Coltva could be assured without more bloodshed, that the Constitutionalists would be different from the lackey of the Zarcids. Whatever the reason was, it had died with Zeshmunazash, treacherously murdered by Colthaginian soldiers.\n\n"What now, then?" Jazelid inquired, being the first to break the silence. Ozid drew a deep breath, then shook his head.\n\n"I want all of our forces mobilized. Every stallion and mare, every weapon we have, I want them ready for the campaign. We're marching west and we're not stopping until I see that forsaken city burned to the bloody ground!"\n\nThere was some hesitation at first, but eventually all members of the LAE General Staff nodded their approval, some more eagerly than other.\n\n"And another thing," Ozid said just as they made to rise from their chairs. "I need someone to go and find Zarishat for me. I ... I'll personally give her the news."\n\nThere were no objections."
+
+Option A: "For Zeirutid!"
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.1 [triggered by zebra_zapata.8]
+--------------------------------------------------------------------------------
+Title: "The Coltvan Revolution"
+Description: "The cries came slowly at first. From creature to creature the message was passed, and they became louder and louder. A ripple into a splash, into a wave, and finally into a storm. The call of revolution has arrived in Coltva, and [CVA.GetLeader] has emerged from hiding to answer it.\n\nRevealing themselves in the center of Kizil-Zeb along with their top general Ozid, the LAE members among the city's population joined them and quickly drove the Colthaginian garrison out of the city. When the fort at the top of the great hill was taken, a new banner was raised. The red horseshoe of the farmer over a yellow banner of hope.\n\nColtva has stood up, and they will not kneel again without bloodshed."
+
+Option A: "Damn Zeirutid and his lackeys!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+Option B: "Long live the Revolution! Long live Coltva!"
+  - set_country_flag = CTH_coltva_revolted
+  - set_country_flag = CVA_zeirutid_assassinated
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.55 [triggered by zebra_zapata.1]
+--------------------------------------------------------------------------------
+Title: "Zeirutid Refuses To Negotiate"
+Description: ""To the honourable Interim-Sufrit of The Colthaginian Republic,\nDear Zarani,\n\nI am honoured by your gracious words. However, it is with a heavy heart that I must refuse your invitation to Colthage at this time, knowing full well the implications of my refusal. Just as the wellbeing of your people drove you to prefer justice over peace, so must I, acknowledging my yearning for the former, prefer the latter. I appreciate the concern the government in Colthage has shown for the people of Coltva, but she cannot bring justice to us. As soon as Colthage accepts that simple fact, we can have peace. I regret that circumstance and concern for my safety and the continued functioning of the Liberation Army of the East prevent me from meeting with you to explain my position further. Nevertheless, I hope this letter serves as a sufficient answer.\n\nYours Sincerely,\n\nZeshmunazash Zeirutid."\n\n\n"To the leader of the Coltvan Insurgency,\nDear Zeshmunazash,\n\nI hope this letter finds you well. I thank you for your swift response to my letter and I have noted with regret that you refused my offer of negotiation. As Sufrit of all of Colthage, I must make you aware of the fact that this state cannot allow an armed group to decide matters on matters of justice by virtue of their strength of arms. The state exercises the sole right to enact violence by leave of the Colthaginian people and their representatives.\nIt is in their name that I bid you to stand down and avoid more bloodshed between ourselves. If you do not comply, know that it is the resolve of this government to disarm you by force. I pray the Gods grant you wisdom.\n\nYours Sincerely,\n\nZarani Za'alyon Zarra.""
+
+Option A: "We will see this fight through to the end."
+  - triggers: zebra_zapata.7
+  - triggers: zebra_zapata.1
+
+--------------------------------------------------------------------------------
+EVENT: zebra_zapata.7 [triggered by colthage_other.55]
+--------------------------------------------------------------------------------
+Title: "The War Of Justice"
+Description: "The dust cloud hugged close to the ground as it inexorably crawled forward, making its way along one of the few highways leading eastward and into Coltva. The approach was a predictable one, sneaking amongst barren hills of rocks and old trees; the LAE knew of it, and thus was waiting for them.\n\nZillos rose tentatively from his foxhole just as he finished the last checks on the machine-gun. It was an old model, pilfered from a Zarcid armoury somewhere, but it would do its job. There was another zebra by his side, acting as impromptu loader. Zillos didn't remember her exact name. Zada? Zeda? Something like that probably. He couldn't even recall where she was from, but that didn't matter right now. Wherever each of them heralded from was inconsequential; they were soldiers of the Liberation Army of the East, just like the other fifty zebras occupying scattered foxholes along the hilltop.\n\n"Here they come," he heard her mutter, and Zillos nodded grimly. So, it would come to this, uh? Revolutionaries against revolutionaries. The new government in Colthage had clearly shed all pretence of 'reconciliation' and 'understanding'. It seemed like the precedent system imposed upon Coltva was bad only because the Zarcids were in charge, instead of them.\n\nDid the Constitutionalists seriously think they could arm the people to fight their war for them, and then just take them back?\n\nZillos pulled at the weapon's charge handle hard, and was greeted by a satisfying metallic clank. The first enemy units had already begun emerging from behind a nearby hill. They moved in a lose marching formation; they clearly expected trouble at any moment, and they were right.\n\nZillos shifted the aim of the water-cooled gun toward those further in the back. He exhaled, and then finally pull the trigger. The entire hill erupted with simultaneous gunfire to greet the new invaders."
+
+Option A: "Once more unto the breach!"
+  - declare_war_on
+  - Grants Idea: "The War Of Independence"
+    Description: "We've been betrayed! The Constitutionalists have proven themselves to be no better than the Zarcid oppressors. For Coltva!"

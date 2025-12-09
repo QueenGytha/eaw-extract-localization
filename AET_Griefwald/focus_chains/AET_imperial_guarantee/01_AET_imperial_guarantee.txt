@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: AET_imperial_guarantee
+================================================================================
+Name: "Friends in the Palace"
+Description: "The Griffonian Empire has done much for our economy, and we have openly stated our political support. Until now however, the Empire has not made any official proclamations of support with Greifwald. It may be time to ask the Imperials to change this, with the Empire officially guaranteeing our independence. "
+
+Prerequisites: (AET_imperial_economic_help OR AET_welfare_program)
+Cost: 5 days
+
+Effects:
+  - triggers: greifwald.16
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.16
+--------------------------------------------------------------------------------
+Title: "The Greifwaldian Agreement"
+Description: "An envoy from the government of Greifwald recently arrived. They ask us for a formal guarantee of independence, in exchange for possible future support. While it may not look as if we will get much out of this deal, binding the Greifwaldians closer to us could help us make them part of our sphere of influence in the future."
+
+Option A: "We will ensure Greifwaldian neutrality!"
+  - triggers: greifwald.17
+
+Option B: "You must be joking..."
+  - triggers: greifwald.18
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.17 [triggered by greifwald.16]
+--------------------------------------------------------------------------------
+Title: "The Imperials Agree"
+Description: "After meeting with our envoy, the Imperial representative stated that the Empire of Griffonia would be delighted to protect Greifwald from any foreign threat!"
+
+Option A: "Wonderful!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: greifwald.18 [triggered by greifwald.17]
+--------------------------------------------------------------------------------
+Title: "The Imperials Decline"
+Description: "After meeting with our envoy, the Imperial representative stated that "a guarantee of independence would not be in the best interest of the Empire at this time", and that they "hope this will not cause our relations to worsen"."
+
+Option A: "You can't win them all sadly..."
+  - add_political_power = -25

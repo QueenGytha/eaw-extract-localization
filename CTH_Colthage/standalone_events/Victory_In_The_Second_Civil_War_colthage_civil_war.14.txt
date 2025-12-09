@@ -1,0 +1,80 @@
+================================================================================
+EVENT CHAIN: colthage_civil_war.14
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: colthage_civil_war.14, colthage_other.130
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthage_civil_war.14
+--------------------------------------------------------------------------------
+Title: "Victory In The Second Civil War"
+Description: "Once thought a forlorn afterthought, the Conventionist Army has now proven to return from near collapse and seize control over the entirety of Colthage. With the Zerutrids either dead or imprisoned, and the Constitutionalists forced underground or abroad once more, only Zidon and his Conventionalists remain. Though we have much to credit the former Coltvan resistance movement, equally as much is due to Zannido Zidon and his crew for whipping the movement into a proper fighting force to take back what is rightfully theirs. Many may see us as being nothing more than petty thugs who rule based on fear and terror, but in truth, we are built upon the principles of justice that so many peasants crave. From land reform to equal treatment before the law, we seek to bring back those unalienable rights others would rather see taken away for their benefit. As we ride across the land to deliver this judgment upon the righteous and guilty zebras, we can only hope that more and more join us along the trail."
+
+Option A: "Time to ride."
+  - add_war_support = -0.25
+  - add_ideas = CTH_no_co_sufrit
+  - Grants Idea: "No Co-Sufrit"
+    Description: "The Colthaginian Constitution demands that the First Sufrit, elected by the people, chooses a Co-Sufrit. Since ancient times, this dual executive has stabilised the government and not adhering to this tradition is frowned upon."
+  - triggers: colthage_other.130
+
+--------------------------------------------------------------------------------
+EVENT: colthage_other.130 [triggered by colthage_civil_war.14]
+--------------------------------------------------------------------------------
+Title: "Bandolier Steps Down"
+Description (variant 1): "The air was calm as Zannido Zidon and Zeshmunazash Zeirutid stood outside the opulent facade of the Sufrit's palace. The building bore scars from previous rounds of fighting, but now the war was finally over. The two friends had achieved the impossible, going from a pair of rebel outlaws to supreme revolutionary leaders. They were victorious: the last zebras standing in the long and brutal fight for national dominance.
+
+"I think it's time I retired from politics," Bandolier said casually. "I'm a simple stallion who would rather roam the hills than be cooped up in an office all day. To be honest, I prefer a military camp to all this luxury and comfort!" He laughed heartily, but Zeirutid was too surprised by what he had heard to laugh along.
+
+"Are you really sure about that, Zannido?" Zeirutid asked, scratching the back of his mane. "There's still a lot left to do." That was underselling it, just thinking of all the intractable problems facing the country was enough to make him dizzy.
+
+"There sure is, but my job is done. Za'al knows I'm not cut out for administration, I can barely read!" Bandolier chuckled. "Being a leader in a time of peace just doesn't suit me. I don't have a plan for this country, but I know you do, Zesh." His tone went from playful to completely serious in a flash. "That's why you'll do a better job running Colthage than I ever could. You're an honest zebra, that alone'll be a change of pace around here. The people deserve you. I know you'll do right by them."
+
+Zeirutid could see the sincerity in his friend's eyes, and appreciated the amount of trust it must have taken to make such a decision. "I am humbled," he said, bowing his head. "Very well, I will agree to take charge of Colthage."
+
+"Good luck." Bandolier smiled and winked. "This is a Revolution for everyzebra, but it hasn't reached everywhere yet. I'm off to hunt down the Zerutra-worshipping landowners still hiding across the country." And so, with one final farewell, he turned and galloped off into the sunset."
+Description (variant 2): "The air was heavy as Zannido Zidon and Jezabzella Zeshmid stood outside the opulent facade of the Sufrit's palace. Although the building bore scars from previous rounds of fighting, the war was finally over. Bandolier had achieved the impossible, going from an obscure rebel outlaw to supreme revolutionary leader. He was victorious: the last zebra standing in the long and brutal fight for national dominance. But to Jezabzella, in that moment he seemed defeated.
+
+"It's time I retired from politics," Bandolier said with a wistful look. "I'm a simple stallion who would rather roam the hills than be cooped up in an office for the rest of my days. To be honest, I prefer a military camp to all this luxury and comfort." The tired zebra gave a weak laugh, but Jezabzella was too surprised by what she had heard to laugh along.
+
+"My, are you sure about that, Mr. Zidon?" Jezabzella was incredulous. "Things aren't exactly... stable at the moment," she said, putting it politely. "I mean, accomplishing such incredible things only to walk away after your moment of triumph? It's an odd decision."
+
+"I'm at the end of my rope," Bandolier sighed. "I'm just not cut out for administration. Za'al, I can barely read!" His exhausted eyes turned downward. "I can't lead this country into the future. I don't have a plan, but I know the Harmonites do—that's why you'll do a better job running Colthage than I ever could." he practically begged Jezabzella. "You're not like the others: you're a zebra with integrity. The people deserve you. I'm sure you'll do right by them."
+
+Jezabzella could see the desperation in Bandolier's eyes, and appreciated the amount of faith in her it must have taken to make such a request. "I am honoured," she said, bowing her head. "Very well, I shall agree to take charge of Colthage. You can rest easy, Mr. Zidon!"
+
+"Thank you." Bandolier smiled, but there was a glimmer of sadness in his eyes. "If you want to know where to find me, I'll be off hunting down the Zerutra-worshipping landowners still hiding across the country." And so, with one final farewell, he turned and trotted off into the sunset."
+
+Option A: "I guess we Coltvans have to clean up this mess now..."
+  - add_ideas = CVA_CTH_collapsed_economy_3
+  - add_ideas = CVA_CTH_the_bleeding_years
+  - add_ideas = pre_industrial_society2
+  - add_ideas = proper_science_base
+  - set_country_flag = CVA_zeeb_zapata_takeover
+  - set_country_flag = hide_surpress_neutral
+  - Grants Idea: "Major Famine"
+    Description: ""
+  - Grants Idea: "The Bleeding Months"
+    Description: ""
+  - Grants Idea: "Industrialising Society"
+    Description: "This society is experiencing an industrial revolution. New machines are imported from abroad and sometimes even manufactured domestically, allowing for far more efficient production of goods. A more extensive bureaucracy and a principle of meritocracy improve governance, economy and healthcare, allowing the population to grow rapidly. With less workers needed on farms, many are migrating to cities looking for work in the newly established factories. While some protest these radical changes, they can only slow down the process."
+  - Grants Idea: "Developed Science Base"
+    Description: "This nation is part of the global community of intellectuals and scholars. As such, the latest inventions are quick to spread here. Some of them might even originate from the country's prestigious modern universities. The scientific method is proficiently used by local researchers to construct an objective view of the magical world around us."
+
+Option B: "Good luck, Bandolier."
+  - add_ideas = CTH_political_instability
+  - add_ideas = CTH_no_co_sufrit
+  - set_country_flag = CTH_colthage_harmonite
+  - set_country_flag = CTH_factions_unlocked_flag
+  - clr_country_flag = CTH_colthage_bandit
+  - Grants Idea: "No Co-Sufrit"
+    Description: "The Colthaginian Constitution demands that the First Sufrit, elected by the people, chooses a Co-Sufrit. Since ancient times, this dual executive has stabilised the government and not adhering to this tradition is frowned upon."
+  - Grants Idea: "Political Instability"
+    Description: "The Colthaginian Republic has been plagued by political instability since its establishment. A civil war was fought between Centralists and Federalists and Zamilcar Zarca practically abolished the constitution, making Colthage into an oligarchic dictatorship. Yet successful economic reforms managed to calm the populace and the situation finally seemed stable.
+
+Then the Storm King arrived.
+
+Now Zamilcar is dead and [Root.GetLeader]'s hold over the country is tenuous at best. Something must be done about the dissenting voices within the elite of Colthage so order can be restored."

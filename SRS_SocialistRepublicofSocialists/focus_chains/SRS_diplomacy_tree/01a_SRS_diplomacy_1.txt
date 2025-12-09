@@ -1,0 +1,140 @@
+================================================================================
+FOCUS: SRS_diplomacy_1
+================================================================================
+Name: "Our Brothers in Arms"
+Description: "The benevolence of the monarchist rule in Vedina does not hide the fact that it is still an instrument of class oppression that has created and actively maintains an unjust status quo. We must decide now on how to intervene in Vedina to liberate its proletariat from the shackles of feudalism and monarchism."
+
+Prerequisites: SRS_diplomacy_tree
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: socrep_grif.33
+  - triggers: socrep_grif.34
+  - triggers: socrep_grif.33
+  - triggers: socrep_grif.34
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.33
+--------------------------------------------------------------------------------
+Title: "Aid to our Vedinan Comrades"
+Description: "There is a small but growing group of communists in Vedina. Their numbers are little and their efforts may not amount to much now, but we can vastly increase their odds of survival by sending them some aid, equipment, and personnel."
+
+Option A: "Nothing too overt, we'd hate to tip off the Monarchists."
+  - triggers: socrep_grif.37
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.37 [triggered by socrep_grif.33]
+--------------------------------------------------------------------------------
+Title: "Turhamn Stirs"
+Description: "The spectre of socialism haunts the Griffonian north. Today, the citizens of the Vedinan capital of Turhamn awoke to find their city plastered with posters and leaflets heralding the triumph of socialism in the country, calling for the overthrow of the Vedinan monarchy and inciting the proletariat to rise up against their bosses and masters. A brief curfew was declared for a few hours as Vedinan police and soldiers, overseen by detachments of knights whose loyalty to the monarchy was assured, systematically removed the seditious socialist propaganda from the city. Numerous arrests of known socialist sympathisers were made, although interference from socialist infiltrators from Skynavia is strongly suspected in the execution of this and various other recent incidents of socialist agitation in Vedina."
+
+Option A: "It would be prudent to move some troops to the Skynavian border."
+  - triggers: socrep_grif.39
+
+Option B: "Our efforts are bearing fruit."
+  - triggers: socrep_grif.39
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.39 [triggered by socrep_grif.37]
+--------------------------------------------------------------------------------
+Title: "Happenings at Feterveil"
+Description: "A caravan of griffons has collided with a patrol of Vedinan knights in the northern region of Feterveil, within the Kingdom of Vedina. Reports state that the caravan drivers, when ignoring the knights' shouted commands to halt for inspection, were fired upon unexpectedly, sustaining some casualties before surrendering to the knights. Rifles, machine guns, and bullets were amongst the goods seized from the intercepted caravan.
+
+A skirmish between Vedinan and Skynavian border guards broke out yesterday morning, with soldiers from both sides sustaining minor wounds before the two sides broke off from the engagement. The skirmish marks a period of increased tensions and hostilities between the Kingdom of Vedina and the Socialist Republic of Skynavia, which the former has accused of fermenting socialist sedition within their soverign territory."
+
+Option A: "Interesting developments."
+  - triggers: socrep_grif.41
+
+Option B: "Those damn socialists never give up do they?"
+  - triggers: socrep_grif.41
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.41 [triggered by socrep_grif.39]
+--------------------------------------------------------------------------------
+Title: "The Turhamn Arrests"
+Description: "In the early morning dozens of knights kicked down the doors in nearly every home in Turhamn, taking all of those who had communist leaflets or anything else they deemed subversive away."
+
+Option A: "Boreas damn them!"
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Boreas damn them!"
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - create_wargoal
+
+Option C: "Boreas damn them!"
+  - add_war_support = 0.1
+  - set_country_flag = SRS_has_instigated_the_rebellion
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.34
+--------------------------------------------------------------------------------
+Title: "The Liberation of Vedina"
+Description: "For far too long we have watched the griffons of Vedina live and die in poverty as their slavers dress themselves in armor and clothes worth more gold than the average peasant will ever even see, and yet their nobility still crows on about honor and virtue. This horrid and unjust status quo can no longer stand. Down with the Vedinan despots! Down with feudalism!"
+
+Option A: "Order our forces to prepare for war."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.33
+--------------------------------------------------------------------------------
+Title: "Aid to our Vedinan Comrades"
+Description: "There is a small but growing group of communists in Vedina. Their numbers are little and their efforts may not amount to much now, but we can vastly increase their odds of survival by sending them some aid, equipment, and personnel."
+
+Option A: "Nothing too overt, we'd hate to tip off the Monarchists."
+  - triggers: socrep_grif.37
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.37 [triggered by socrep_grif.33]
+--------------------------------------------------------------------------------
+Title: "Turhamn Stirs"
+Description: "The spectre of socialism haunts the Griffonian north. Today, the citizens of the Vedinan capital of Turhamn awoke to find their city plastered with posters and leaflets heralding the triumph of socialism in the country, calling for the overthrow of the Vedinan monarchy and inciting the proletariat to rise up against their bosses and masters. A brief curfew was declared for a few hours as Vedinan police and soldiers, overseen by detachments of knights whose loyalty to the monarchy was assured, systematically removed the seditious socialist propaganda from the city. Numerous arrests of known socialist sympathisers were made, although interference from socialist infiltrators from Skynavia is strongly suspected in the execution of this and various other recent incidents of socialist agitation in Vedina."
+
+Option A: "It would be prudent to move some troops to the Skynavian border."
+  - triggers: socrep_grif.39
+
+Option B: "Our efforts are bearing fruit."
+  - triggers: socrep_grif.39
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.39 [triggered by socrep_grif.37]
+--------------------------------------------------------------------------------
+Title: "Happenings at Feterveil"
+Description: "A caravan of griffons has collided with a patrol of Vedinan knights in the northern region of Feterveil, within the Kingdom of Vedina. Reports state that the caravan drivers, when ignoring the knights' shouted commands to halt for inspection, were fired upon unexpectedly, sustaining some casualties before surrendering to the knights. Rifles, machine guns, and bullets were amongst the goods seized from the intercepted caravan.\n\nA skirmish between Vedinan and Skynavian border guards broke out yesterday morning, with soldiers from both sides sustaining minor wounds before the two sides broke off from the engagement. The skirmish marks a period of increased tensions and hostilities between the Kingdom of Vedina and the Socialist Republic of Skynavia, which the former has accused of fermenting socialist sedition within their soverign territory."
+
+Option A: "Interesting developments."
+  - triggers: socrep_grif.41
+
+Option B: "Those damn socialists never give up do they?"
+  - triggers: socrep_grif.41
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.41 [triggered by socrep_grif.39]
+--------------------------------------------------------------------------------
+Title: "The Turhamn Arrests"
+Description: "In the early morning dozens of knights kicked down the doors in nearly every home in Turhamn, taking all of those who had communist leaflets or anything else they deemed subversive away."
+
+Option A: "Boreas damn them!"
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - declare_war_on
+  - create_wargoal
+
+Option B: "Boreas damn them!"
+  - set_country_flag = SRS_has_instigated_the_rebellion
+  - create_wargoal
+
+Option C: "Boreas damn them!"
+  - add_war_support = 0.1
+  - set_country_flag = SRS_has_instigated_the_rebellion
+
+--------------------------------------------------------------------------------
+EVENT: socrep_grif.34
+--------------------------------------------------------------------------------
+Title: "The Liberation of Vedina"
+Description: "For far too long we have watched the griffons of Vedina live and die in poverty as their slavers dress themselves in armor and clothes worth more gold than the average peasant will ever even see, and yet their nobility still crows on about honor and virtue. This horrid and unjust status quo can no longer stand. Down with the Vedinan despots! Down with feudalism!"
+
+Option A: "Order our forces to prepare for war."
+  - create_wargoal

@@ -1,0 +1,30 @@
+================================================================================
+EVENT CHAIN: changelings.23
+
+TRIGGERED BY:
+  [EVENT] changelings.23
+
+Events in chain: changelings.23, jungle.9
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: changelings.23
+--------------------------------------------------------------------------------
+Title: "Jungle Nation Wishes to Establish a Protectorate"
+Description: "The pathetic bandits of the jungle know they are no match for our mighty armies. Rather than fighting a sustained guerrilla war that would only end in their death, they have offered to surrender to us, in exchange for our protection. It is an arrangement that would benefit both of us, and we could avoid further bloodshed."
+
+Option A: "Sure, why not."
+  - set_country_flag = JUN_CHN_puppet
+  - set_country_flag = do_not_give_JUN_cosmetic
+
+Option B: "Those trees will mark their graves."
+  - triggers: jungle.9
+
+--------------------------------------------------------------------------------
+EVENT: jungle.9 [triggered by changelings.23]
+--------------------------------------------------------------------------------
+Title: "A Meeting With The Unions"
+Description: "With a heavy heart and cautious approach do I go to this meeting with Golden Delicious and other union representatives. After seeing what the ponies of TER are capable of, I am truly unsure what to expect here.\n\nBut the talks went just fine, they didn't try anything they would regret. And while I find their talk about the population or workers tedious, I can understand their point. My ponies need organisation, and it seems these unions can provide me just that. And they, clearly, wish to exist in their own ideology from before. At least they are not as radical as some others I have seen, so that's a plus.\n\nWhile our current discussion was a success, we've yet much to do before there's any real fruition. But I must say, I am pleasantly surprised."
+
+Option A: "Reasonable ponies, all in all."
+  - add_political_power = 25

@@ -1,0 +1,144 @@
+================================================================================
+FOCUS: WNG_demand_the_colonies
+================================================================================
+Name: "Demand New Mareland"
+Description: "For too long have the ponies of Equestria had a hoofhold on our rightful continent. They oppress the native griffons and exploit the land which rightfully belongs to griffons. We will demand our lands back, or we will back our demands with the sword."
+
+Prerequisites: WNG_pressure_falcor
+Cost: 8 days
+
+Effects:
+  - triggers: wingbardy.102
+  - triggers: wingbardy.103
+  - triggers: wingbardy.104
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.102
+--------------------------------------------------------------------------------
+Title: "Wingbardy Demands New Mareland"
+Description: "The ambassador from Wingbardy presented an ultimatum this morning. Citing the illegitimate occupation of griffon land, subjugation of griffons, and illegal pony settlements, Wingbardy is demanding that we renounce all claim to the colonies of New Mareland and allow native griffons a rightful place in the colonial management.
+
+Obviously, this is sure to result in the Wingbardian occupation of the New Mareland ponies, all of whom will undoubtedly be threatened by the new regime."
+
+Option A: "In the name of Peace, we must accept."
+  - triggers: wingbardy.1021
+
+Option B: "We shall not let our ponies suffer under griffon talons."
+  - triggers: wingbardy.1022
+  - triggers: wingbardy.106
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.1021 [triggered by wingbardy.102]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] has Betrayed Us!"
+Description: "Under pressure from the Wingbardian government, Equestria has agreed to concede control of our government to Wingbardy. [Root.GetLeader] has received direct orders to stand down and give up power to Wingbardy's chosen replacement. This act of betrayal has shocked the nation. Thousands have taken to the streets in protests and popularity with pro-independence factions as skyrocketed.
+
+With Wingbardy already forcing their troops over the border, our independence hangs in the balance."
+
+Option A: "We cannot resist this..."
+  - triggers: wingbardy.105
+
+Option B: "They'll have to take our freedom from our cold, dead hooves!"
+  - triggers: wingbardy.106
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.105 [triggered by wingbardy.1021]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Gives In"
+Description: "[From.GetLeader] has agreed with our just demands and they have surrendered the colony to us. The local griffons rejoice and welcome us as liberators, while the ponies cower in their homes. We will prove them that we are more benevolent overlords and treat them better than they treated the griffon minority."
+
+Option A: "As expected."
+  - add_political_power = 75
+  - set_country_flag = EQC_annexed
+  - annex_country
+  - triggers: news_wingbardy.5
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.5 [triggered by wingbardy.105]
+--------------------------------------------------------------------------------
+Title: "The Annexation of [EQC.GetName]"
+Description: "[This.GetNewspaperHeader]
+Under mounting pressure from occupying forces, [EQC.GetNameDef]'s overseas allies have acquiesced to their demands to cede the country to the enemy. The borders were left unguarded as triumphant troops marched into the territory unopposed and to crowds of griffons. While there has been much jubilation from the local population, ponies were far more reserved in welcoming the foreign forces.
+
+The continent of Equus has lost its hoofhold on Griffonia, and the future seems uncertain for the ponies of [EQC.GetName]."
+
+Option A: "Worrisome."
+
+Option B: "It's rightful [Root.GetAdjective] land!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.106 [triggered by news_wingbardy.5]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses Our Demands"
+Description: "[From.GetName] has rejected our rightful demands to free the rightful griffon land from pony occupation, and have begun to fortify the border."
+
+Option A: "This cannot stand!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.1022 [triggered by wingbardy.106]
+--------------------------------------------------------------------------------
+Title: "Wingbardy has Demanded Our Annexation!"
+Description: "The Wingbardian ambassador to Equestria announced a list of outrageous demands that would result in the total annexation of Wingbardy under the guise of 'freeing' the native population of our nation. As expected, the Princess has thrown those bird-brains out on their arses.
+
+But they didn't appear to get the message as their troops are lining our border looking for a fight."
+
+Option A: "We must prepare for war."
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.103
+--------------------------------------------------------------------------------
+Title: "Intervene in New Mareland's Civil War"
+Description: "As New Mareland tears itself apart, a golden opportunity has presented itself. The breakdown of the incapable administration has weakened its armed forces, and pledging our support of a 'legitimate' faction will protect our international reputation as we move in.
+
+We can be sure that no country shall rise to intervention. With the local griffon and Wingbardian populations crying out for our occupation, we can expect nothing more than diplomatic protests against our rightful actions, least of all from Equestria.
+
+Our forces and diplomats are ready. All they need is the word, and we shall commence our plan."
+
+Option A: "We shall put an end to their internal strife."
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.104
+--------------------------------------------------------------------------------
+Title: "Wingbardy Demands our Annexation!"
+Description: "The ambassador from Wingbardy presented an ultimatum this morning. Citing the illegitimate occupation of griffon land, subjugation of griffons, and illegal pony settlements, Wingbardy is demanding that we allow Wingbardian representatives in as advisers in key government positions and for us to enact emergency pro-griffon laws.
+
+Obviously, this is sure to result in the Wingbardian occupation of our nation and a great threat to our citizens."
+
+Option A: "There's nothing we can do."
+  - triggers: wingbardy.1051
+
+Option B: "We'll show those bird-brains what for!"
+  - triggers: wingbardy.106
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.1051 [triggered by wingbardy.104]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Gives In"
+Description: "[From.GetLeader] has agreed with our just demands and the colony has surrendered to us. The local griffons rejoice and welcome us as liberators, while the ponies cower in their homes. We will prove them that we are more benevolent overlords and treat them better than they treated the griffon minority."
+
+Option A: "As expected."
+  - add_political_power = 75
+  - set_country_flag = EQC_annexed
+  - annex_country
+  - triggers: news_wingbardy.5
+
+--------------------------------------------------------------------------------
+EVENT: news_wingbardy.5 [triggered by wingbardy.1051]
+--------------------------------------------------------------------------------
+Title: "The Annexation of [EQC.GetName]"
+Description: "[This.GetNewspaperHeader]\nUnder mounting pressure from occupying forces, [EQC.GetNameDef]'s overseas allies have acquiesced to their demands to cede the country to the enemy. The borders were left unguarded as triumphant troops marched into the territory unopposed and to crowds of griffons. While there has been much jubilation from the local population, ponies were far more reserved in welcoming the foreign forces.\n\nThe continent of Equus has lost its hoofhold on Griffonia, and the future seems uncertain for the ponies of [EQC.GetName]."
+
+Option A: "Worrisome."
+
+Option B: "It's rightful [Root.GetAdjective] land!"
+
+--------------------------------------------------------------------------------
+EVENT: wingbardy.106 [triggered by news_wingbardy.5]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Refuses Our Demands"
+Description: "[From.GetName] has rejected our rightful demands to free the rightful griffon land from pony occupation, and have begun to fortify the border."
+
+Option A: "This cannot stand!"
+  - create_wargoal

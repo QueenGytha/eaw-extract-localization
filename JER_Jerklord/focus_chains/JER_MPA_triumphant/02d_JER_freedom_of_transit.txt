@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: JER_freedom_of_transit
+================================================================================
+Name: "The Aquileian Marriage"
+Description: "With our two nations closer together than ever before, it is finally time to propose the culmination of our diplomatic advances: the full merging of the Wingbardian alliance with our Entente. If successful, this new pact will signal a new age of friendship between us as new allies on the world stage, the twin eagles of Griffonia."
+
+Prerequisites: JER_define_spheres AND JER_the_mutual_military_attache
+Cost: 5 days
+
+Effects:
+  - triggers: aquileia.164
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.164
+--------------------------------------------------------------------------------
+Title: "The Aquileian Marriage"
+Description: "A radical proposal has come from the Aquileian Embassy, as the diplomats there have put forward an agreement that would merge our Karthinian Pact with their Entente. While the Republic has made many moves to strengthen our diplomatic relations and ties, many within our government question whether we should really tie ourselves to them. It does seem that the Aquileians are genuine, though, and having a strong ally so close could be useful. How do we respond?"
+
+Option A: "We agree!"
+  - triggers: aquileia.165
+
+Option B: "We must respectfully decline."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - triggers: aquileia.166
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.165 [triggered by aquileia.164]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Accept"
+Description: "Outstanding news! Wingbardy has chosen to accept our offer of merging our alliances into one! Henceforth, the nations of Wingbardy and Aquileia will stand strong together on Griffonia, fighting together against all who would oppose them!"
+
+Option A: "Together to victory!"
+
+--------------------------------------------------------------------------------
+EVENT: aquileia.166 [triggered by aquileia.165]
+--------------------------------------------------------------------------------
+Title: "The Wingbardians Decline"
+Description: "Unfortunate news from our diplomats. It seems that Wingbardy has declined to merge our two alliances into one. While we tried our best, it seems that the differences between our two nations were just too great."
+
+Option A: "Sad!"

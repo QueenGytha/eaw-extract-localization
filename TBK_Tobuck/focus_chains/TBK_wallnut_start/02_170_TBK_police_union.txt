@@ -1,0 +1,55 @@
+================================================================================
+FOCUS: TBK_police_union
+================================================================================
+Name: "Commune Constabularies"
+Description: "Though we have achieved victory over the Legionnaires, there are still pockets of fanatical elites causing issues across the countryside. With Wallnut's approval, Dusk Wane will implement police reforms aimed at bringing these criminals to justice."
+
+Prerequisites: TBK_communal_administration
+Cost: 4 days
+
+Effects:
+  - add_ideas = TBK_socialist_police
+  - Grants Idea: "Federal Police Force"
+    Description: "Though established primarily as a means through which to eliminate the Chiropterran resistance, the federal police force has proven to be very effective in a civilian role. They dutifully serve the state and its citizens; though militarised enough to respond to even the most severe calls, they always try to put on a friendly face for their fellow workers."
+  - triggers: tobuck_wallnut.39
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.39
+--------------------------------------------------------------------------------
+Title: "The Slow Decline Of The Legionnaires"
+Description: "The legionnaires were no easy threat to tackle either during or after the war. Federal Police detachments have been stretched thin thanks in part to the very recent creation of the force but primarily as a result of the widespread legionary resistance following the conflict.
+
+In spite of the great danger posed to the police and the public, they have done a remarkable job in containing the Chiropterran fanatics. Several informant arrests have been made and a number of raids have been entirely prevented thanks to the work of our brave constables on night patrol. Unfortunately, resistance remains a serious problem.
+
+For now the army has taken on some of the more dangerous roles that would be typically left to the jurisdiction of the police, an unsurprising level of cooperation given the circumstances. Whilst Dusk Wane has voiced his intentions to fully hoof over civil duties to the police once the Legionnaires run out of steam for good, the destruction that these devoted elites cause begets a continued vigilance."
+
+Option A: "Progress is progress all the same."
+  - add_political_power = -25
+  - Grants Idea: "Legionnaire Terror"
+    Description: "While Chiropterra has been defeated, her army isn't gone: recent actions by the federal government have been succesful in combatting the legionnaire threat and their popular support. While urban centers have been secured, the fight still continues in the rural communities where the legionnaires prepare for their last stand."
+  - triggers: tobuck_wallnut.40
+
+--------------------------------------------------------------------------------
+EVENT: tobuck_wallnut.40 [triggered by tobuck_wallnut.39]
+--------------------------------------------------------------------------------
+Title: "A Great Enemy, Brought Low"
+Description: "Of all possible rewards for his exemplary service, Police Chief Brass Badge hadn't been expecting to be taken out to dinner and certainly not by the Generalissimo himself. Whilst he was aware that Wallnut wasn't much for official business, this was far more personal than he had anticipated; it seemed that he really did enjoy making friends.
+
+At a little rest between the starter and main courses, the thestral finally broached the subject. "So, you reckon that you've got 'em all?" He asked with a slight smirk, hooves clasped together as he leaned over the table.
+
+"Not all of them, sir; but certainly a lot. Their numbers, supplies and morale are at an all time low. They haven't much fight left in them." The pegasus shakily replied, either intimidated or simply still surprised.
+
+Wallnut laughed and sat back in his chair, "You ain't on duty Brass, you can sound less 'official' than that!"
+
+Actually, he was on duty; or at least he was supposed to be. Unfortunately one cannot simply say no to the Generalissimo, especially if he wants to take you somewhere to celebrate.
+
+He would have found the irony irritating, if it weren't for how well-spirited the comment was. "As you say, Wallnut. And sure, I think we've got them."
+
+"Much better. Hey!" He waved a hoof to get the attention of a waitress with his typically endearing smile before turning back to their guest. "What do you fancy? Anything you like."
+
+Well, he might as well enjoy the food whilst he was here."
+
+Option A: ""Uh... Well, can I see the specials menu?""
+  - add_political_power = -50
+  - remove_ideas = TBK_legionare_terrorism_lower
+  - set_country_flag = TBK_brass_badge_unlock

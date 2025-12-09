@@ -1,0 +1,39 @@
+================================================================================
+FOCUS: NIM_elections_for_the_boule
+================================================================================
+Name: "Elections for the Boule"
+Description: "With our large population and territory, a direct democracy is simply unsustainable. Instead, we should transform the Boule into an elected body of representatives. This will make it easier to pass laws and will strengthen democracy. Of course the Ecclesia will still be heard on the most important issues, but we cannot rely on it anymore."
+
+Prerequisites: NIM_free_mind AND NIM_industrial_grants AND NIM_rein_in_the_military
+Cost: 8 days
+
+Effects:
+  - Grants Idea: "The Boule"
+    Description: "The Boule is the governing council of Nimbusia made up of 500 citizens elected every two years from candidates running to represent their tribe. This new modern system allows more capable politicians to take a seat in the Boule, it is now liable to political games. To control the actions of this Parliamentary Boule, the Ecclesia still holds some power to curb any extreme decisions."
+  - triggers: nimbusia.60
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia.60
+--------------------------------------------------------------------------------
+Title: "The First Election"
+Description: "Today the first elections to the Boule took place. A short but colourful campaign sprung up, with many different parties participating. Many of the factions of old Nimbusian politics clustered into new parties. Metakeros leads the New Democracy Party, while old Pegalaios leads the Party for Nimbusian Legacy. What is left of the purists now lead "Strong Nimbusia" and a new socialist movement called the Emancipation Movement has popped up, demanding the helots be included in the voting.
+
+A lot of ponies showed up to watch officials count the votes, excited to see what would happen. At the end of the night, many parties got seats to the Boule, but the New Democracy Party and its allies secured a comfortable majority. The experiment has led to many new actors on the political stage and most citizens are happy that they now have an easier time expressing their opinions, instead of having to rely on the crowds of the Ecclesia all the time."
+
+Option A: "Hail to our democracy!"
+  - add_political_power = 50
+  - triggers: nimbusia_news.6
+
+--------------------------------------------------------------------------------
+EVENT: nimbusia_news.6 [triggered by nimbusia.60]
+--------------------------------------------------------------------------------
+Title: "New Democracy In Nimbusia"
+Description: "[This.GetNewspaperHeader]The reformists in Nimbusia have enacted another reform! The ancient direct democracy, famous throughout the Riverlands, will be replaced by representative democracy, to more easily represent the growing population of the country. Metakeros, the reformist leader, expects this change to make it easier to represent minority voices from citizens outside of the capital. Soon, the Nimbusian citizens will be at the polls for the first time."
+
+Option A: "Time to vote!"
+
+Option B: "A model member state!"
+
+Option C: "Surprising."
+
+Option D: "Let's see who wins."

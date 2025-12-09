@@ -1,0 +1,48 @@
+================================================================================
+EVENT CHAIN: penguin.14
+
+TRIGGERED BY:
+  [EVENT] penguin.14
+
+Events in chain: penguin.14, penguin.15, penguin.16
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: penguin.14
+--------------------------------------------------------------------------------
+Title: "Invitation to the Northern Pact"
+Description: "The penguins in the north have asked us to join their newly created faction, the Northern Pact. Should we join?"
+
+Option A: "Join."
+  - triggers: penguin.15
+
+Option B: "Decline."
+  - triggers: penguin.16
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: penguin.15 [triggered by penguin.14]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Joins the Pact"
+Description: "Nova Griffonia has agreed to join the Northern Pact!"
+
+Option A: "Great!"
+  - add_political_power = 25
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: penguin.16 [triggered by penguin.14]
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Declines"
+Description: "Nova Griffonia has politely declined to join the Pact."
+
+Option A: "Damn."
+  - add_political_power = -25

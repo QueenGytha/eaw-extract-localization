@@ -1,0 +1,346 @@
+================================================================================
+FOCUS: YAL_to_the_barricades
+================================================================================
+Name: "To the Barricades!"
+Description: "The writings of the Faculty have eroded the legitimacy of Yale's government, while the Student Vanguard has made the people aware of their plight. Now the time has come! Though death may await us, our most precious liberty must be defended with valour! Raise the banner of the Revolution! Flock to the barricades, for the triumph of the communes!"
+
+Prerequisites: YAL_the_student_vanguard AND YAL_the_faculty
+Cost: 5 days
+
+Effects:
+  - triggers: yale.34
+  - triggers: yale.52
+
+--------------------------------------------------------------------------------
+EVENT: yale.34
+--------------------------------------------------------------------------------
+Title: "One Day More"
+Description: "[YAL.GetOrganizerMeetingResult]"
+
+Option A: "One day more to revolution!"
+  - triggers: yale.35
+
+Option B: "We have to act quickly!"
+  - set_country_flag = ring_leaders_arrested
+  - triggers: yale.36
+
+--------------------------------------------------------------------------------
+EVENT: yale.35 [triggered by yale.34]
+--------------------------------------------------------------------------------
+Title: "Calling the General Strike"
+Description: ""Comrades," The sweltering theatre building was packed with griffons from all over Yale, representatives of the unionised workers from all sectors. Karl Legreif, the chairgriffon of the Federation of Yalish Unions, had the word for half an hour now. He was a gifted speaker, and he flared up the emotions of the crowd. Now he was getting to the end of his speech.
+"I would therefore commend the following resolution to you. 'These Trade Unions, as representatives of the working class of Yale has no confidence in the Rector and his government,' " Legreif was interrupted by shouts and sneers directed at the government, " 'Due to his failure to allow the people of Yale to have a meaningful impact on their own destiny and to allow them the rights and privileges every worker deserves. Therefore the Federation of Yalish Unions calls upon every worker, soldier and student to strike, until the government accepts our demands.' " The griffon nodded his head and left the stage under loud applause.
+The theatre had calmed down somewhat and the representatives were discussing the resolution. Many of them were scared that such an all-out action would result in fatalities or Imperial intervention. The workers didn't seem to put much faith in the students of Cyrusval to have organised enough arms to carry out a violent revolution and others did never intent to go that far. The next hours would be crucial to decide the FYU's decision. Legreif gathered a few sturdy metalworkers around him. These griffons could be trusted to put in their all for him. Perhaps they could shift some votes in his favour?"
+
+Option A: "The resolution must pass, by any means."
+  - add_stability = -0.03
+  - triggers: yale.36
+
+Option B: "§YWe can rely on our comrades in the unions!§!"
+  - add_political_power = 15
+  - triggers: yale.36
+
+--------------------------------------------------------------------------------
+EVENT: yale.36 [triggered by yale.35]
+--------------------------------------------------------------------------------
+Title: "Streik! Streik! Streik!"
+Description: "The decision had been made and the Federation of Yalish Unions prepared pamphlets and radio messages to call for the strike. In Cyrusval, the university along with the local workers had already taken control of most of the city. Karl Legreif and the rest of the FYU leadership quickly hurried over there for fear of being caught by the police or loyal army units.
+Now that the Trade Union leadership had fallen in line for the revolution, it was time to spread the word from the biggest cities to the smallest villages and to convince more soldiers and workers to join. All the while, the revolutionaries had to hide the extent of their plans to prevent the government from cracking down too harshly on the strike before it could organise. This meant that communication had to be somewhat secret, which meant bribes and intimidation if necessary. It was also not quite clear who supported the revolution in what manner and Legreif did not know whether he could count on union activists or soldiers to lead the way. A revolution was an uncontrollable force, and despite what the eggheads in the university might say, it was not possible to predict the exact outcome. "
+
+Option A: "Spread the word!"
+  - add_political_power = -100
+  - set_country_flag = revolution_spreads
+  - set_country_flag = normal_pick
+  - triggers: yale.361
+  - triggers: yale.37
+
+Option B: "§YUnion activists lead the way!§!"
+  - add_political_power = -50
+  - set_country_flag = strike_spreads
+  - set_country_flag = worker_pick
+  - triggers: yale.361
+  - triggers: yale.37
+
+Option C: "§RSoldiers abandon their post!§!"
+  - add_war_support = -0.05
+  - set_country_flag = soldiers_spread_the_word
+  - set_country_flag = military_pick
+  - triggers: yale.361
+  - triggers: yale.37
+
+Option D: "Without its leaders, the strike goes nowhere."
+  - triggers: yale.38
+
+--------------------------------------------------------------------------------
+EVENT: yale.361 [triggered by yale.36]
+--------------------------------------------------------------------------------
+Title: "The Call to Revolution!"
+Description: "The word was out. The revolution had begun. In every village town and city the workers have laid down their tools and occupy squares and buildings, demanding an end to oppression. The combined efforts of students and the unions managed to summon hundreds of thousands of griffons to the street, a force worthy of revolution. More are flocking to the red and black banners every day. The State is in disarray and trying to gauge the scale of the situation. There are reports that the central government in Greenback is trying to muster all loyal army units near the capital. It seems that the state is not done fighting yet. Maybe it was futile to hope that this revolution would be bloodless?"
+
+Option A: "We will smash the State!"
+  - clr_country_flag = normal_pick
+
+Option B: "A fair future is in reach!"
+  - clr_country_flag = worker_pick
+
+Option C: "To victory comrades!"
+  - clr_country_flag = military_pick
+
+--------------------------------------------------------------------------------
+EVENT: yale.37 [triggered by yale.361]
+--------------------------------------------------------------------------------
+Title: "On the Barricades of Greenback"
+Description: "The Kaiserplatz in Greenback used to be one of many large market squares in the Heartlands. It had an ornate fountain boasting a statue of Emperor Grover I in the centre. Today, the scene was quite different. A sea of tents had occupied 'Black Square' as it was now called. The statue of Grover had been toppled and now adorned one of the barricades securing the square from the forces of the reaction. Black and red flags replaced the statue as decoration. Thousands of griffons occupied the square and a spirit of freedom had overtaken them. Many hours were spend debating, singing or practicing with guns.
+Meanwhile, most students stayed in Greenback University, a lot of them feeling an obligation to its hospital over fighting on either side of the revolution. The army of Yale, or whatever was left of the army, had not reared its head in the city-centre, content to guard the government sector of the city. Until today, that was. From one of the barricades a trumpet blared an alarm sound. The high spirits of the revolutionaries shattered like glass. A moment of silence was followed by a flurry of action. Rifles were quickly given out as the griffons sprinted and flew towards where the alarm came from.
+An orderly column of about 300 troops stopped before the barricades. The soldiers had brought artillery and heavy weapons. All of them were standing at attention, their rifles shouldered. From the mount of rubble in front of them, a few hundred weapons pointed at them. Both sides hesitated, there were friends, maybe even family on the other side. No griffon wanted to fire the first shot. An eerie silence was in the air, the calm before the storm..."
+
+Option A: "For the revolution!"
+  - add_manpower = -5000
+  - triggers: yale.38
+
+Option B: "§CCall the students to aid us!§!"
+  - add_manpower = -2000
+  - triggers: yale.38
+
+Option C: "§RAppeal to the government troops!§!"
+  - add_political_power = -35
+  - triggers: yale.38
+
+--------------------------------------------------------------------------------
+EVENT: yale.38 [triggered by yale.37]
+--------------------------------------------------------------------------------
+Title: "[YAL.GetBarricadeResultTitle]"
+Description: "[YAL.GetBarricadeResult]"
+
+Option A: "Victory to the revolution!"
+  - clr_country_flag = revolution_spreads
+  - triggers: yale.41
+
+Option B: "Thank Boreas for the Oathbreakers."
+  - clr_country_flag = strike_spreads
+  - triggers: yale.41
+
+Option C: "Soldiers are our comrades!"
+  - clr_country_flag = soldiers_spread_the_word
+  - triggers: yale.41
+
+Option D: "Yale stands victorious!"
+  - triggers: yale.39
+
+--------------------------------------------------------------------------------
+EVENT: yale.41 [triggered by yale.38]
+--------------------------------------------------------------------------------
+Title: "The Call of the Faithful"
+Description: "Amidst the fighting between government loyalists and revolutionaries, the temples have remained an unconquerable fortresses. In some towns, the local temple is the only building left unscathed in the fighting, gleaming white towers rising above the chaos down below. As for all their dedication to the revolution, most griffons remained religious and they have not dared to touch their places of worship. This faith is starting to be used against the socialists, however, as under orders from Prelate Michael, the clergy has started to ramp up its fight against the revolution. During every sermon, the priests of the country remind their congregation that the revolution is godless. Some go as far as to accuse us of worshipping Maar! Worst of all, it seems the Triarchy's words are starting to stick in the minds of the proletariat, leading them right into reactionary claws.
+The revolutionaries have yet to decide on their response. Although the student, soldier and workers councils were quick to condemn the temples' allegations, most griffons are hesitant to take any further action. Revolution is a messy process and everything depends on popular support. Action against the temples, many feared, was sure to be unpopular. Some griffons floated the idea of making counterpropaganda, but many of our writers protested against directly challenging the word of the Triarchy. Only a few griffons supported armed intervention, but such a radical step would require our soldiers to shed blood on holy ground, something we are not sure they are prepared to do. The question stands: Can we push our writers or our soldiers to action against the Triarchy?"
+
+Option A: "Nothing can be done."
+  - add_stability = -0.05
+  - set_country_flag = normal_pick
+  - triggers: yale.411
+  - triggers: yale.42
+
+Option B: "§CWe must use counterpropaganda!§!"
+  - add_political_power = -25
+  - set_country_flag = intellectual_pick
+  - triggers: yale.411
+  - triggers: yale.42
+
+Option C: "§RShut the temples down. Now.§!"
+  - add_political_power = -50
+  - set_country_flag = military_pick
+  - triggers: yale.411
+  - triggers: yale.42
+
+--------------------------------------------------------------------------------
+EVENT: yale.411 [triggered by yale.41]
+--------------------------------------------------------------------------------
+Title: "The Temples Defeated"
+Description: "[YAL.GetChurchResponseResult]"
+
+Option A: "Press on comrades, and do not listen to them!"
+  - clr_country_flag = normal_pick
+
+Option B: "Our message is stronger than theirs!"
+  - clr_country_flag = intellectual_pick
+
+Option C: "They were an unjustified hierarchy anyway."
+  - clr_country_flag = military_pick
+
+--------------------------------------------------------------------------------
+EVENT: yale.42 [triggered by yale.411]
+--------------------------------------------------------------------------------
+Title: "Revolution reaches Gamia"
+Description: "[YAL.GetStudentClashResult]"
+
+Option A: "The Reactionaries won?!"
+  - triggers: yale.43
+
+Option B: "They cannot resist forever!"
+  - triggers: yale.43
+
+Option C: "Raise the scarlet banner!"
+  - triggers: yale.43
+
+--------------------------------------------------------------------------------
+EVENT: yale.43 [triggered by yale.42]
+--------------------------------------------------------------------------------
+Title: "The Breakdown of Order"
+Description: "In the wake of the revolution the land is thrown into chaos. Statist authority has withered away utterly and in its wake is left nothing. It is, however, a nothing that many revolutionaries know to cherish. The slate is being wiped clean, providing for a chance to rebuild society in a new mold, one where the state does not need to be an everpresent force of coercion and control. There are many among our ranks who are eagerly embracing the opportunity, having dispersed among the populace to begin the rebirth of a new society along anarchist lines."
+
+Option A: "We will rebuild quickly."
+  - add_timed_idea
+  - Grants Idea: "Anarchy"
+    Description: "Local Governments have completely broken down into chaos."
+  - triggers: yale.44
+
+Option B: "We will rebuild."
+  - add_timed_idea
+  - Grants Idea: "Anarchy"
+    Description: "Local Governments have completely broken down into chaos."
+  - triggers: yale.44
+
+Option C: "Rebuilding will be a huge undertaking."
+  - add_timed_idea
+  - Grants Idea: "Anarchy"
+    Description: "Local Governments have completely broken down into chaos."
+  - triggers: yale.44
+
+--------------------------------------------------------------------------------
+EVENT: yale.44 [triggered by yale.43]
+--------------------------------------------------------------------------------
+Title: "Anarchism Fills the Void"
+Description: "[YAL.GetCommuneEstablishmentResult]"
+
+Option A: "We have taught them well."
+  - triggers: yale.45
+
+Option B: "A fair society is within reach."
+  - triggers: yale.45
+
+Option C: "A lot remains to be done."
+  - triggers: yale.45
+
+Option D: "We must persist."
+  - triggers: yale.45
+
+--------------------------------------------------------------------------------
+EVENT: yale.45 [triggered by yale.44]
+--------------------------------------------------------------------------------
+Title: "The March to Yale"
+Description: "The countryside is in our control, and from east to west the banner of revolution waves over village and town both. The reactionaries have only one place left to hold their ground at, but unfortunately that is also the jewel of this land; the city of Yale itself. They are rallying their forces there, and though revolutionaries are streaming to from across the land, it is clear that this will be the greatest challenge we have faced so far."
+
+Option A: "We will crush the last reactionary bastion!"
+  - triggers: yale.46
+
+Option B: "We will crush the last reactionary bastion!"
+  - triggers: yale.47
+
+--------------------------------------------------------------------------------
+EVENT: yale.46 [triggered by yale.45]
+--------------------------------------------------------------------------------
+Title: "The Counterrevolution"
+Description: "The prelate watched quietly from the hillside, seeing how the beautiful city of Yale was on fire. It was an abomination in every way, and it sickened him that this cancer had spread so far. Even from here, he could hear the sound of gunfire and fighting as the red scourge and the last military forces of Yale fought below. Turning around, he looked at the griffons behind him. They reached out behind him in the hundreds, indeed in the thousands, and he could see the resolve in their eyes. 
+"Some of you have resisted this red disease from the very beginning," he began, raising the megaphone he had so everygriff could hear him. "Some of you have only desired peace. Some of you were briefly seduced by their twisted ideals. But I tell you this: today that does not matter! Yale is burning, the very heart of learning and wisdom in the Empire we all honor and love is set ablaze by these madgriffs!"
+"None are left to fight for Yale - for the Empire - but you now, and we stand on the precipice of the destruction of all we know. Today you join the ranks of your ancestors where they marched under the first emperors! You join the ranks of your parents as they paid in blood and death to deliver this land from destruction! You are the ones who will be called saviors after today! It will be hard, it will be bloody, but as the gods are my witnesses: Keep your courage, aim true, know that you fight for the greatest cause of all, and you will prevail! Loyal Griffons of the Empire, no, Heroes of the Empire! CHARGE!"
+With a deafening roar, the rallied remnants of peasant militias, red defectors and volunteers charged, weapons in claws, down towards the city, to break the already faltering revolution. They smashed into the rear, leaving the revolutionaries caught between the hammer and the anvil.
+By nightfall hundreds would lie dead, the revolution among them."
+
+Option A: "Tear down the red banners, run down the rebels!"
+  - triggers: yale.40
+
+--------------------------------------------------------------------------------
+EVENT: yale.40 [triggered by yale.46]
+--------------------------------------------------------------------------------
+Title: "The Red Scare"
+Description: "The failed anarchist revolution in Yale left the socialist and anarchist movements disorganised and scattered. It also destroyed whatever support was left for the Yalish government itself. The army had managed to crush the revolt before it could spread, but in the media the ineptitude of the actual government was shown. They had empowered Cyrusval with extra funds, naively hoping to forge an alliance with those that hated everything a decent griffon stands for. Many officers and soldiers openly expressed their desire to return control of Yale to the rightful heir of the Empire.
+The newspapers and radio whipped up a red scare amongst the commoners, aided by the Triarchy and the military. Day after day every griffon was told of the imminent threat to their possessions and to decency, science and religion posed by whatever socialists still remained. Soon mass demonstrations were held for immediate re-integration of Yale to the Empire. Not long after, the Rector Magnificus ceremoniously renounced the title of Duke of Yale, which was held by the Universities since the age of Borean Wiedergreiff. The title defaulted to the head of the Grover Dynasty and the era of Yalish independence came to an end. "
+
+Option A: "They left us no choice."
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: yale.47 [triggered by yale.40]
+--------------------------------------------------------------------------------
+Title: "The Last Bastion"
+Description: "Yale is a fortress unlike any we have encountered before, and while force and courage has carried the day thus far, this will not be enough during the battle we face ahead. As we approach the city, we must decide how we are to strike at it, because while the enemy defences are formidable, they are internally divided, and we do still have supporters in the city? Can we use this, or is the only option an overwhelming strike, no matter the cost?"
+
+Option A: "§RCall on the soldiers!§!"
+  - set_country_flag = military_win
+  - triggers: yale.48
+
+Option B: "§CCall on the intellectuals!§!"
+  - set_country_flag = intellectuals_win
+  - triggers: yale.48
+
+Option C: "§YCall on the workers!§!"
+  - set_country_flag = workers_win
+  - triggers: yale.48
+
+Option D: "Rally everygriffon!"
+  - set_country_flag = normal_win
+  - triggers: yale.48
+
+--------------------------------------------------------------------------------
+EVENT: yale.48 [triggered by yale.47]
+--------------------------------------------------------------------------------
+Title: "The Battle for Yale"
+Description: "[YAL.GetYaleCityFate]"
+
+Option A: "Yale is Red!"
+  - add_stability = -0.01
+  - add_war_support = -0.02
+  - add_manpower = -1000
+  - set_country_flag = YAL_revolution_success
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option B: "Yale is red!"
+  - add_political_power = -30
+  - set_country_flag = YAL_revolution_success
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option C: "Yale is red!"
+  - add_manpower = -2500
+  - set_country_flag = YAL_revolution_success
+  - clr_country_flag = herzland_diplomacy_blocked
+
+Option D: "Yale is red... and in ruins."
+  - add_manpower = -5000
+  - add_manpower = -50000
+  - set_country_flag = YAL_revolution_success
+  - clr_country_flag = herzland_diplomacy_blocked
+
+--------------------------------------------------------------------------------
+EVENT: yale.39 [triggered by yale.48]
+--------------------------------------------------------------------------------
+Title: "The Siege of Cyrusval"
+Description: "Two Yalish army captains stood next to each other, one was using a pair of binoculars to observe the city in front of them. The other, Captain Lars Schwertsohn, impatiently tapped his talon against the grass. "What do you see Valerion?"
+Valerion lowered his binoculars and gave them to Lars, who eagerly put them to his eyes. "By Arcturius, what a mess. They turned every street into a barricade."
+"Like rats in a cage, captain." Valerion checked his watch, a wicked smile on his face. "Here it comes."
+Hundreds of cannons roared in almost perfect symmetry. Then again and then a third time just before the first shells hit their target. The sound of the explosions was faint from such a distant, but Lars could see the effects up close. The city's half-timbered houses were not made to withstand an artillery barrage of this magnitude. He gnarled in annoyance. "Cursed command owes me a new house after this is done."
+"You live her Schwertsohn?" The other asked, only half-interested. "Yes, despite all the socialists it was a good place, fine folks."
+"We'll rebuild it, maybe rename it to Rotsende or something. I'm sure the Emperor will appreciate our sacrifice."
+"Rather him than those red thieving traitors, they kicked me out of my house!"
+"It is quite something they still managed to revolt when you caught their leaders."
+"Bloody bureaucracy, Valerion. When I finished filing all the reports, there were already hundreds of angry griffons at my office. Luckily I had the ringleaders shipped away that very night."
+ "That would never have happened under the Empire."
+"Boreas gave us victory over the godsless, only to go back to the paper-obsessed eggheads."
+"Doesn't have to be that way, Schwertsohn. The Empire isn't dead yet."
+For the rest of the night, the two officers watched the fighting, the screams soon became fewer and far between. Fires died down and when the dawn rose, the Orange-Gold of the Empire –Not the flag of Yale - flew over Yale University."
+
+Option A: "So ends the revolution."
+  - triggers: yale.40
+
+--------------------------------------------------------------------------------
+EVENT: yale.52
+--------------------------------------------------------------------------------
+Title: "[YAL.GetSecessionReason]"
+Description (variant 1): "Something impossible has happened in the Yale Rectorate, if the Yalish are to be believed. Scientists of Gamia's university have allegedly resurrected Grover II, the most dreaded emperor of the Grover dynasty. A strange combination of technology and magic has supposedly animated the old Kaiser. It shows the desperation of the Yalish government to find something to unite them, and it shows the gullibility of the populace that they buy it. Either way, this Grover is marshalling his forces to take what he beliefs is his by birth right.\nGriffenheim. "
+Description (variant 2): "A strange figure has been gaining popularity in Yale at an astonishing rate. Known only as the Herald of Boreas, this griffon claims to be in communion with Boreas himself. It seems that, supported by the universities of Gamia and Bruma, and by the desperation of the Yalish people to latch on to any sort of meaning, this Herald has managed to take control of the country. Naturally, the Triarchy has condemned the Herald and his followers as heretics, but it seems that that has not stopped the growth of his movement so far.\nWe must stop him before the Temple shakes to its core."
+Description (variant 3): "Angry commoners have overthrown the Yalish government in a revolution. We'd decry these peasants as bloody anarchists, but it seems that this is what they style themselves as. The bandits have fought the government all the way to Yale, causing a great loss in life and property. The commoners have broken their oaths towards the Empire and have declared the start of some sort of global revolution."
+
+Option A: "He can't be back, can he?"
+
+Option B: "Outrageous blasphemy!"
+
+Option C: "We will restore order soon."

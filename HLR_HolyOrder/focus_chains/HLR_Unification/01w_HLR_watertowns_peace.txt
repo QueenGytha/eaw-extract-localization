@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: HLR_watertowns_peace
+================================================================================
+Name: "Invitation to the Council"
+Description: "To our south lays the Watertowns, a confederation of small townships aligned under the banner of communism. While we have no love for this philosophy, it does leave Watertown in a precarious situation, wedged between unfriendly regimes. If we exploit this weakness we can pressure them into our alliance while also shoring up our south-eastern flank."
+
+Prerequisites: HLR_our_faction
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: arcturian.115
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.115
+--------------------------------------------------------------------------------
+Title: "Rising Tensions"
+Description: "As we expand, some of our neighbours show signs of nervousness. We must decide how to approach this."
+
+Option A: "Reassure them and invite them into our faction."
+  - triggers: arcturian.116
+
+Option B: "Their fears are well founded. Sound the drums of war."
+  - triggers: arcturian.117
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.116 [triggered by arcturian.115]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "Our envoy has good news. Our proposal has been accepted and they are hammering out the treaty at this moment."
+
+Option A:
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.117 [triggered by arcturian.116]
+--------------------------------------------------------------------------------
+Title: "War in the North"
+Description: "Our forces are ready. Let's bring these recalcitrants to heel."
+
+Option A:
+  - create_wargoal

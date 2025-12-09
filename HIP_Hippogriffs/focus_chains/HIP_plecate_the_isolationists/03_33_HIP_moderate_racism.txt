@@ -1,0 +1,58 @@
+================================================================================
+FOCUS: HIP_moderate_racism
+================================================================================
+Name: "A Clean Break"
+Description: "Raft Wood argues that we have already wasted too much money on ungrateful Zumidians. Since most of the factories there were built with our money, we are within our rights to show them what life will be like without us by repossessing the industrial machinery and taking it back to Hippogriffia."
+
+Prerequisites: HIP_fuck_off_zeebs
+Cost: 4 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: arisfirst.49
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.49
+--------------------------------------------------------------------------------
+Title: "King Zamni Vanishes!"
+Description: "Possibly as a result of our new policies in Zumidia, the child king Zamni of Zumidia has vanished, along with his nursemaids and several other members of his household staff. While all members of the Regency Council deny any involvement in the king's disappearance, this has nonetheless caused significant problems for us.
+
+The Regency Council cannot simply be disbanded, as they are essential to keeping control of Zumidia. However, without either our backing or the child king as a figurehead, they would have no ability to maintain public order. This makes any orderly withdrawal from Zumidia impossible in the immediate future.
+
+News of the king's disappearance and the wild rumours surrounding it have aggravated protests against our recent policies, and emboldened irredentist groups seeking to have Zumidia join their "Zonician brothers and sisters" in Colthage."
+
+Option A: "Ungrateful zebras..."
+  - add_political_power = -25
+  - triggers: arisfirst.491
+
+--------------------------------------------------------------------------------
+EVENT: arisfirst.491 [triggered by arisfirst.49]
+--------------------------------------------------------------------------------
+Title: "The Boy King"
+Description (variant 1): "Zamni, the boy king of Zumidia, has arrived in Colthage seeking an audience with the Sufrit. During their meeting, he explained in stumbling terms the fate which had befallen his people. Under [HIP.GetLeader], the Hippogriff mandate over Zumidia had turned from benevolent rule into callous exploitation. He explained that the Zumidians invited the Hippogriffs to help them rebuild after the Storm King ravaged their lands, growing tearful as he mentioned the cruel death of his parents at the claws of the Yeti invaders.
+
+"But now," he concluded, "The Hippogriffs have turned out to be just as bad as the Yetis. They're sending my subjects to work in mines, paying them almost nothing and telling us to be grateful! They take our resources, they treat us little better than slaves, and they want us to thank them! So the regency council sent me here to talk to you, Sufrit."
+
+Zamni took a moment, glancing up at the tutour who accompanied him. "My people need help, and they tell me Colthage is a good place now, and that you're a good leader who cares about your citizens. If you'll help us, I- it doesn't matter if I'm king at the end of it. Many of us want to, to rejoin their Zonician brothers and sisters!"
+
+He seemed very proud at finishing his speech. [CTH.GetLeader] thought about his request for some time. The Zarcids had always pushed the Pan-Zonician line, and [CTH.GetLeader] had always thought it just more of their nationalist nonsense. But if many Zumidians truly did want to join Colthage, then perhaps that was the best solution. Of course, while the king was young, he seemed to have a good heart and a quick mind. He would no doubt become a wise ruler one day. After a little more consideration, [CTH.GetLeader] answered the young king.
+
+"Of course. We will liberate Zumidia, by words or by weapons, and once it is over...""
+Description (variant 2): "Zamni, the boy king of Zumidia, has arrived in Colthage seeking an audience with the Sufrit. During their meeting, he explained in stumbling terms the fate which had befallen his people. Under [HIP.GetLeader], the Hippogriff mandate over Zumidia had turned from benevolent rule into callous exploitation. He explained that the Zumidians invited the Hippogriffs to help them rebuild after the Storm King ravaged their lands, growing tearful as he mentioned the cruel death of his parents at the claws of the Yeti invaders.
+
+"But now," he concluded, "The Hippogriffs have turned out to be thieves! They're taking what little we have and saying it's "payment for their trouble." Pretty soon we'll have nothing left! So the regency council sent me here to talk to you, Sufrit."
+
+Zamni took a moment, glancing up at the tutour who accompanied him. "My people need help, and they tell me Colthage is a good place now, and that you're a good leader who cares about your citizens. If you'll help us, I- it doesn't matter if I'm king at the end of it. Many of us want to, to rejoin their Zonician brothers and sisters!"
+
+He seemed very proud at finishing his speech. [CTH.GetLeader] thought about his request for some time. The Zarcids had always pushed the Pan-Zonician line, and [CTH.GetLeader] had always thought it just more of their nationalist nonsense. But if many Zumidians truly did want to join Colthage, then perhaps that was the best solution. Of course, while the king was young, he seemed to have a good heart and a quick mind. He would no doubt become a wise ruler one day. After a little more consideration, [CTH.GetLeader] answered the young king.
+
+"Of course. We will liberate Zumidia, by words or by weapons, and once it is over...""
+
+Option A: ""We will welcome you into the Colthaginian Republic!""
+  - add_ideas = CTH_boy_king_zamni
+  - Grants Idea: "Zamni, the Boy King of Zumidia"
+
+Option B: ""We will ensure an independent Kingdom of Zumidia!""
+  - add_ideas = CTH_boy_king_zamni
+  - set_country_flag = CTH_promised_ZUM_independence
+  - Grants Idea: "Zamni, the Boy King of Zumidia"

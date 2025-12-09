@@ -1,0 +1,57 @@
+================================================================================
+FOCUS: HLR_Dreads
+================================================================================
+Name: "The Undead Menace"
+Description: "The time has come, since the founding of the Arcturian Order the Dread League has plagued the north. War plans have been discussed and deliberated for countless years, these plans have finally been finished. All that is left is to to prepare the nation for war.
+
+For the first time in history, the living march on the dead."
+
+Prerequisites: (HLR_Stable OR HLR_War_Economy)
+Cost: 20 days
+
+Effects:
+  - add_stability = 0.30
+  - add_war_support = 0.30
+  - set_country_flag = Unholy_War_Flag
+  - set_country_flag = HLR_Dread_Attack_Flag
+  - declare_war_on
+  - create_wargoal
+  - add_timed_idea
+  - Grants Idea: "Impending Doom - The Dread Tide"
+    Description: "The Dread League is upon us, we must see to our defences and secure our eastern borders."
+  - triggers: deadempirenews.1
+  - triggers: arcturian.4
+
+--------------------------------------------------------------------------------
+EVENT: deadempirenews.1
+--------------------------------------------------------------------------------
+Title: "The Dark Crusade on the Arcturian Order!"
+Description: "[This.GetNewspaperHeader]Reports have come in from the cold north of Griffonia, speaking of the shambling undead and vile necromancers.
+
+Apparently, in the shroud of night the Arcturian Order witnessed a raid on one of their border towns. Soldiers sent to investigate found no survivors... or bodies. The Order has declared a state of emergency as they fear the Dread League marches upon their borders.
+
+The worst is to be feared if the stalwart Arcturians fail to stand up to the Dread menace. Dark days are upon us, and the dead march upon the living."
+
+Option A: "Mors Lucis. It is time to end the reign of Light."
+
+Option B: "We must hold our lines against these fiends!"
+
+Option C: "A most concerning development, prepare our defences."
+
+Option D: "We shall watch with amusement, foolish necromancers."
+
+Option E: "These are dark days, prepare for the worst."
+
+Option F: "How entertaining, but it is none of our concern."
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.4
+--------------------------------------------------------------------------------
+Title: "The Dread League Attacks!
+The Arcturian Order Besieged!"
+Description: "Decades of foreboding dread and years of preparation have gone into readying ourselves against this event! We received our news when the horns of war sounded at the eastern walls and massive hordes of skeletons heralded the first wave. It was beaten back, but [DED.GetLeader] is persistent and will not give up on her crusade against us or life itself.
+
+The War Council has been called into session to deliberate over our options regarding the eastern menace which is the Dread League. Our options are limited, as is our time to consider them."
+
+Option A: "We knew this day would come
+We must act quickly."

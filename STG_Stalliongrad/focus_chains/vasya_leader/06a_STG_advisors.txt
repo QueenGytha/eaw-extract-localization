@@ -1,0 +1,38 @@
+================================================================================
+FOCUS: STG_advisors
+================================================================================
+Name: "Progressive Leader"
+Description: "We are the oldest socialist nation on this continent. Therefore it falls upon us to lead our fellow socialists to glory!"
+
+Prerequisites: new_horizons
+Cost: 2 days
+
+Effects:
+  - add_ideas = STG_progressive_leader
+  - Grants Idea: "Progressive Leader"
+  - triggers: stalliongrad.45
+
+--------------------------------------------------------------------------------
+EVENT: stalliongrad.45
+--------------------------------------------------------------------------------
+Title: "Socialist Union!"
+Description: "[STG.GetLeader] announced that we are creating Socialist Union, through this mean we are going to seek cooperation all across the world in order to accomplish our final goal of world revolution!"
+
+Option A: "Finally."
+  - add_political_power = 50
+  - set_country_flag = has_faction
+  - triggers: news.24
+
+Option B: "That can wait."
+  - add_political_power = 56
+
+--------------------------------------------------------------------------------
+EVENT: news.24 [triggered by stalliongrad.45]
+--------------------------------------------------------------------------------
+Title: "The Polish Question"
+Description: "[This.GetNewspaperHeader]In a heated speech today before the Reichstag, [GER.GetLeader] denounced Poland and their treatment of Germans living in Danzig and the Polish Corridor. 
+
+Claiming that German minorities in Poland are being 'persecuted in the vilest manner imaginable,' [GER.GetLeader] made the position of his government clear:
+'Danzig was a German city and is a German city! The Corridor was German and is German! Without the German Volk, these eastern regions would still be plunged in the depths of barbarism.'"
+
+Option A: "The war grows nearer."

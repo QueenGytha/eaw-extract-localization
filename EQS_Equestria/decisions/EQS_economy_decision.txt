@@ -1,0 +1,27 @@
+================================================================================
+DECISION: EQS_economy_decision
+================================================================================
+Name: "Gearing for War?"
+Description: "Equestrian economy has great potential, however right now it is focused on providing goods and services for the ponies - as it has for decades. That being said, it might be prudent to start focusing on defence and heavy industries - to safeguard our nation in a changing world."
+
+Cost: 10 political power
+One-time decision
+
+Triggered Events:
+  - equestria.140
+
+--------------------------------------------------------------------------------
+EVENT: equestria.140
+--------------------------------------------------------------------------------
+Title: "Economic Focus"
+Description: "Equestrian economy has great potential, however right now it is focused on providing goods and services for the ponies - as it has for decades. That being said, it might be prudent to start focusing on defence and heavy industries - to safeguard our nation in a changing world."
+
+Option A: "There is no reason to interfere in the market."
+  - add_political_power = 20
+  - clr_country_flag = economic_laws_blocked
+
+Option B: "We shall prepare for economic mobilisation."
+  - add_political_power = -150
+  - clr_country_flag = economic_laws_blocked
+  - add_timed_idea
+

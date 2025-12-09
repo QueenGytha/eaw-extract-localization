@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: MAN_second_wing_4
+================================================================================
+Name: "Radio Manehattan"
+Description: ""Goooooooooooooooooooood Evening Manehattan! I'm your host Crystal Spice, and tonight we have a very special broadcast for you all...""
+
+Prerequisites: MAN_second_wing_4_1
+Cost: 2 days
+
+Effects:
+  - triggers: MAN_ELF.23
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.23
+--------------------------------------------------------------------------------
+Title: "The Lady Protectress Speaks"
+Description: "Lilac resists the urge to tap the microphone as she summons every ounce of poise in her body.
+"Thank you Crystal, and good evening to all of the subjects of the Protectorate across Manehattan and beyond. I speak to you today from inside the newly rebuilt Museum of Equestrian art, repaired and refitted by my regime. I am honoured to be here tonight, and honoured to be your representative. These last few months have been a trying time for all of us. Terrorist bombings have disrupted our lives, causing privation and fear. But I am proud to say that we have endured."
+As she speaks, Protectress Lilac works towards a central point, one she's worked on all week. Cementing her rule will mean cementing her image, and this is where she intends to make that image clear.
+"I wish to prove to you tonight that we are not your enemies and that all can, and will, benefit from our new relationship. We hold a special bond in this land of ours. One forged in the unfortunate sacrifices of the Equestrian soldiers, fighting for a Diarchy that didn't care for them, and the Changeling race, who rebuilt what had been lost under the cruel domination of the Alicorns. Following this, we should all strive to..."
+
+Option A: "...destroy those who would seek to undermine our new prosperity.""
+  - add_political_power = 50
+  - set_country_flag = MAN_event_23_forsook_changeling_pp
+  - triggers: MAN_ELF.24
+
+Option B: "...work as one to build a new society.""
+  - add_stability = 0.005
+
+Option C: "...flourish under this New World Order.""
+  - add_political_power = -50
+  - set_country_flag = MAN_event_23_forsook_resistance_pp
+
+--------------------------------------------------------------------------------
+EVENT: MAN_ELF.24 [triggered by MAN_ELF.23]
+--------------------------------------------------------------------------------
+Title: "Protectress Botches Speech!"
+Description: "[This.GetNewspaperHeader]<<THIS EVENT HAS BEEN CUT>>"
+
+Option A: "Damned Ponies!"
+  - add_political_power = -50
+
+Option B: "Make the Collaborators take the fall."
+  - add_political_power = -50

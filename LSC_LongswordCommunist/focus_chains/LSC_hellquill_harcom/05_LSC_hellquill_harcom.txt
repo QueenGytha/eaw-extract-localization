@@ -1,0 +1,102 @@
+================================================================================
+FOCUS: LSC_hellquill_harcom
+================================================================================
+Name: "Free the Ponies of Hellquill"
+Description: "The ponies of Hellquill continue to languish under the rule of its Knightly Order. They seek to unite with their brethren to the south. Whether via diplomacy or via arms, we shall grant them this liberation."
+
+Prerequisites: None (root focus)
+Cost: 4 days
+
+Effects:
+  - declare_war_on
+  - create_wargoal
+  - triggers: longsword.35
+  - triggers: longsword.115
+
+--------------------------------------------------------------------------------
+EVENT: longsword.35
+--------------------------------------------------------------------------------
+Title: "The Issue Of Hellquill"
+Description: "While it has been agreed by many of the members of our government that [HLQ.GetName] and our state should become one, there have been arguments over how such a union should be achieved. Some suggest that we should try to achieve the union of our countries diplomatically. They argue that a country built on war and destruction would be extremely unstable and prone to internal conflicts. They are opposed by the more militant groups within our government who claim that not only would simply invading and conquering Hellquill be a far quicker solution, it would also justify us being the leaders of the newly formed state. "
+
+Option A: "Diplomacy is the answer. Send an envoy."
+  - triggers: longsword.36
+
+Option B: "Only war shall solve this issue!"
+  - add_political_power = 50
+  - add_political_power = -200
+  - add_war_support = 0.05
+  - declare_war_on
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: longsword.36 [triggered by longsword.35]
+--------------------------------------------------------------------------------
+Title: "An Offer From Longsword"
+Description: "After the County of Longsword collapsed into the civil war and the rebels emerged victorious we were preparing for a full on invasion from the south. However, we didn't expect that the new state of Longsword would send diplomats rather than soldiers. Instead of invading us they requested that we join their state peacefully. They assure us that if we join them, we will be given a substantial amount of autonomy and will not be charged for any real or proclaimed crimes. However the diplomats never stated what will happen if we decide against this proposal."
+
+Option A: "We shall accept."
+  - annex_country
+  - triggers: longsword.37
+
+Option B: "We respectfully decline."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - add_war_support = 0.05
+  - create_wargoal
+  - triggers: longsword.38
+
+--------------------------------------------------------------------------------
+EVENT: longsword.37 [triggered by longsword.36]
+--------------------------------------------------------------------------------
+Title: "The Hellquillians Accept"
+Description: "Our diplomats returned with truly great news. The leadership of Hellquill, after quite a few debates and some time of consideration, has decided to accept our offer and join our nation peacefully. Of course it will take a long time to properly integrate these new territories into our nation properly. However this is still a great day worth celebrating."
+
+Option A: "Welcome!"
+  - add_political_power = 50
+  - add_stability = 0.05
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: longsword.38 [triggered by longsword.37]
+--------------------------------------------------------------------------------
+Title: "The Hellquillians Decline"
+Description: "Our diplomats have returned with extremely disappointing news. The leaders of Hellquill, despite our arguments and promises of peace and autonomy, have decided against our proposal of peaceful unification. This ignited a new argument between the members of our government. Some of them still believe in diplomatic resolution and thus think that we should accept this diplomatic defeat. Most, however, think that Hellquill must become part of our state, now."
+
+Option A: "We must respect their decision."
+  - add_political_power = -50
+  - add_stability = 0.05
+
+Option B: "To Tartarus with it! War it is!"
+  - add_political_power = 50
+  - add_political_power = -100
+  - add_war_support = 0.05
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: longsword.115
+--------------------------------------------------------------------------------
+Title: "Across the Griffking River"
+Description (variant 1): "...lies Hellquill, once a land of ponies, now under the claw of a knightly order of the same name. There are many things to say about the relationship between the two states. Its ponies and sympathetic Griffons supported the liberation cause, but its halls birthed the sickening Reformisten ideology which pushed them to the forests in the first place. Wherever one may fall in Longsword's political spectrum, they agree that the Knightly Order has to go.
+
+Starry Night, having left her village and abandoned her idyllic life so many years ago, stands on the last step to fulfill her quest for justice. No longer does she command just a small squad of poorly armed revolutionaries, or an underground government constantly on the run from Reformisten fanatics. Today, as the first Longswordian platoons cross the Griffking River, she commands a nation and an army, one which feels the same burning cry for justice as her. And though the fight has yet to be won, just the knowledge that they've come so far is enough to put a smile on the mare's face.
+
+So many years ago, while watching her burning village, she swore that their deaths will be avenged. Two decades later, she may finally fulfill her word."
+Description (variant 2): "...lies Hellquill, once a land of ponies, now under the claw of a knightly order of the same name. There are many things to say about the relationship between the two states. Its ponies and sympathetic Griffons supported the liberation cause, but its halls birthed the sickening Reformisten ideology which pushed them to the forests in the first place. Wherever one may fall in Longsword's political spectrum, they agree that the Knightly Order has to go.
+
+Just seeing Hellquill's name on the map constantly leaves Flawless Justice disgusted. His ancestor, Grand Duke Žemaitukas fought and shed blood to vanquish the Orders, only to fall at Grover II's claw - a mark of shame upon his lineage which none of them had a chance to avenge. Until today. Today, he watches thousands of Longswordian soldiers, singing the ancient songs of their people together, cross the Griffking. A mere decade ago, this was a fantasy, but now, it has become reality.
+
+With a smirk on his face, the noble pony glared towards the lands across the river - knowing that if the Grand Duke is watching him from Varėnė's divine hunting grounds, he is surely proud."
+Description (variant 3): "...lies Hellquill, once a land of ponies, now under the claw of a knightly order of the same name. There are many things to say about the relationship between the two states. Its ponies and sympathetic Griffons supported the liberation cause, but its halls birthed the sickening Reformisten ideology which pushed them to the forests in the first place. Wherever one may fall in Longsword's political spectrum, they agree that the Knightly Order has to go.
+
+Abba Povner's consultation with the Goddess today was brief, for he knew very well that Varėnė and him thought alike. So much blood was shed, so many of their friends were lost at the claws of the Reformisten, and when a creature causes such tragedy, the law of the Gods dictates only one response - blood for blood, in equal amount. With vengeance burning in their hearts, thousands of Longswordian soldiers now cross the Griffking, knowing their leader's orders - all of the pain and suffering inflicted by Count Pallas and his underlings will be avenged, and their victims will finally be able to rest in peace.
+
+Inspecting the last of the platoons under his direct command and watching the assembling soldiers, the stoic Pony allowed himself to strike the faintest smile. Just this once, he found it possible."
+Description (variant 4): "...lies Hellquill, once a land of ponies, now under the claw of a knightly order of the same name. There are many things to say about the relationship between the two states. Its ponies and sympathetic Griffons supported the liberation cause, but its halls birthed the sickening Reformisten ideology which pushed them to the forests in the first place. Wherever one may fall in Longsword's political spectrum, they agree that the Knightly Order has to go.
+
+There are many who have served as the hurdle to Golden Morning's ideal, but the Reformisten were surely the most dangerous. Blinded by griffon supremacism, they not only could not understand the truth, that griffons and ponies are destined to unite, but actively threatened the chance of them ever reconciling. Them, the Orders, and the Grover lineage which founded them, are the three aces which nearly brought an end to Longsword and destroyed the history-changing superculture which arose on its soil. For this assault against fate, all three had to be destroyed - and today, thousands of Longswordian soldiers cross the Griffking to put an end to the first two.
+
+But the Posniak could not fault any of them - they were following the destiny bestowed upon them. It is just a shame, however, that his destiny is to surpass them."
+
+Option A: "We shall be victorious."
+  - add_war_support = 0.1

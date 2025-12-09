@@ -1,0 +1,74 @@
+================================================================================
+EVENT CHAIN: kasa.35
+
+TRIGGERED BY:
+  [DECISION] ZES_generic_diplomacy "Diplomacy Actions"
+           from: ZES_decisions.txt
+  [DECISION] ZES_diplomacy_riv "Negotiate with River Federation"
+           from: ZES_decisions.txt
+  [DECISION] FROM FROM
+           from: ZES_decisions.txt
+
+Events in chain: kasa.35, luakasa.17, kasa.36, kasa.37
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.35
+--------------------------------------------------------------------------------
+Title: "The Kása Free State Offers a Non-Aggression Pact"
+Description: "The Kása Free State has recently approached us about signing a mutual non-aggression pact. In an increasingly violent world, they say, it would benefit us both to know that at least the border between us is safe and secure."
+
+Option A: "Yes."
+  - triggers: luakasa.17
+  - triggers: kasa.36
+
+Option B: "No."
+  - triggers: kasa.37
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: luakasa.17 [triggered by kasa.35]
+--------------------------------------------------------------------------------
+Title: "Overtures From the North"
+Description: ""Your offer is appreciated," Lûa Ramedi said, measuring his words carefully as he looked at the mare across the table, a mare a dozen times more powerful than him. "And I do not wish to express anything but my most sincere admiration for your efforts, but I do not see how the Kása Free State could become a member of the River Federation at this time."
+
+"I am aware of the reservations you might have," River Swirl said, "but that is part of why I wanted to extend the offer. The Federation is colourful, but as you see there are harmonic forces within it, strong such, and even if we disregard the economic advantages and the mutual defence, Kása would be a positive force within it."
+
+"That is just the problem," Lûa Ramedi said, shaking his head. "Kása was founded by rebellious slaves seeking freedom, and yet the Federation stands back to back with slavers and tyrants. You may wrap it in diplomatic terms, but my people won't. Thousands among us fled from Wittenland and the pentarchy, and if Wittenland wishes to maintain that Barrad was still part of them, the atrocities there are still theirs to answer for. And that is not to mention the fact that we might well be called to defend these tyrants, slavers and murderers. Tolerance is a wonderful thing - at times - but I can count the Kásans who'd willingly rally to fight for some of your member states on my hooves."
+
+"Are you willing to entertain less drastic commitments, then?" River Swirl asked, dropping the topic and setting her sights lower. "The Federation has nothing to worry about when it comes to you, and I hope you'd be willing to accept a pact to make sure that Kása, whatever happens, won't have anything to fear from us either."
+
+"That much I can accept," Lûa Ramedi nodded. "Thank you for your understanding.""
+
+Option A: "Let there be peace."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.36 [triggered by kasa.35]
+--------------------------------------------------------------------------------
+Title: "The Federation Agrees!"
+Description: "Good news! Our overtures to the Federation have born fruit, and they have agreed to sign the non-aggression pact between us. The giant on our northern border proved to be a friendly one."
+
+Option A: "What a relief!"
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: kasa.37 [triggered by kasa.35]
+--------------------------------------------------------------------------------
+Title: "The Federation Refuses"
+Description: "Worryingly, the River Federation has refused to sign the non-aggression treaty we suggested. This means that the giant on our northern border could well turn hostile. We will have to be wary of the northern border from now on."
+
+Option A: "I knew we couldn't trust those ponies..."
+  - add_political_power = 10

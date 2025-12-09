@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: HLR_sunstriker_peace
+================================================================================
+Name: "Invitation to Sunstriker"
+Description: "While the lands held by the Sunstriker Clan are modest in terms of population and industry, they hold several potential benefits. The first is the rich mineral and gem deposits in the north, which could fuel our industry in the event of blockade. The second, is the heavily mountainous terrain which, if brought in line with out faction, will be very helpful in defending against southern aggression."
+
+Prerequisites: HLR_our_faction
+Cost: 10 days
+
+Effects:
+  - create_wargoal
+  - triggers: arcturian.118
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.118
+--------------------------------------------------------------------------------
+Title: "Rising Tensions"
+Description: "As we expand, some of our neighbours show signs of nervousness. We must decide how to approach this."
+
+Option A: "Reassure them and invite them into our faction."
+  - triggers: arcturian.119
+
+Option B: "Their fears are well founded. Sound the drums of war."
+  - triggers: arcturian.120
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.119 [triggered by arcturian.118]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "Our envoy has good news. Our proposal has been accepted and they are hammering out the treaty at this moment."
+
+Option A:
+
+--------------------------------------------------------------------------------
+EVENT: arcturian.120 [triggered by arcturian.119]
+--------------------------------------------------------------------------------
+Title: "War in the North"
+Description: "Our forces are ready. Let's bring these recalcitrants to heel."
+
+Option A:
+  - create_wargoal

@@ -1,0 +1,87 @@
+================================================================================
+FOCUS: full_integration
+================================================================================
+Name: "Pursue Full Integration"
+Description: "It's time House Avian pursues full integration with both House Eyrie and House Erie in order to unite our houses under one banner and to strengthen our unity and prosperity while deterring aggressors from both the Empire, Wingbardy, and Aquileia. United we stand, divided we fall."
+
+Prerequisites: technological_cooperation AND unified_railroad_network
+Cost: 8 days
+
+Effects:
+  - triggers: avian.5
+  - triggers: avian.5
+  - triggers: avi_news.3
+
+--------------------------------------------------------------------------------
+EVENT: avian.5
+--------------------------------------------------------------------------------
+Title: "House Avian requests Our Vassalisation"
+Description: "House Avian, citing the stability brought about by them, has sent us an official request, which would see us become vassals under them. Do we accept?"
+
+Option A: "We accept."
+  - add_political_power = 25
+  - triggers: avian.6
+
+Option B: "We refuse."
+  - add_political_power = -250
+  - triggers: avian.7
+
+--------------------------------------------------------------------------------
+EVENT: avian.6 [triggered by avian.5]
+--------------------------------------------------------------------------------
+Title: "A Faithful Partner Gained"
+Description: "[From.GetName] has agreed to become our vassal!"
+
+Option A: "A most excellent outcome."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: avian.7 [triggered by avian.6]
+--------------------------------------------------------------------------------
+Title: "Our Offer Refused"
+Description: "[From.GetName] has refused to become our vassal, despite everything we've done for them!"
+
+Option A: "This is a outrage!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: avian.5
+--------------------------------------------------------------------------------
+Title: "House Avian requests Our Vassalisation"
+Description: "House Avian, citing the stability brought about by them, has sent us an official request, which would see us become vassals under them. Do we accept?"
+
+Option A: "We accept."
+  - add_political_power = 25
+  - triggers: avian.6
+
+Option B: "We refuse."
+  - add_political_power = -250
+  - triggers: avian.7
+
+--------------------------------------------------------------------------------
+EVENT: avian.6 [triggered by avian.5]
+--------------------------------------------------------------------------------
+Title: "A Faithful Partner Gained"
+Description: "[From.GetName] has agreed to become our vassal!"
+
+Option A: "A most excellent outcome."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: avian.7 [triggered by avian.6]
+--------------------------------------------------------------------------------
+Title: "Our Offer Refused"
+Description: "[From.GetName] has refused to become our vassal, despite everything we've done for them!"
+
+Option A: "This is a outrage!"
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: avi_news.3
+--------------------------------------------------------------------------------
+Title: "The Tripartite Union"
+Description: "[This.GetNewspaperHeader]After years and years of warfare, to the anger and happiness of many, the shattered lands of Duchy of Verenia have been united under a single leader. While this wasn't a surprising result by itself. What was unexpected, was instead of Houses Eyrie or Erie, led by the most legitimate claimants to the throne, it was House Avian under it's matriarch Lady Katrina, which would be the uniting force.
+
+However while the so called "Tripartite Union" did indeed unify the three houses under the leadership of House Avian, it isn't a complete unification yet, as Houses Eyrie and Erie are still somewhat independent in many ways. Is this the new status quo of the region, a somewhat reformed, yet heavily decentralized Verenia? Or will Verenia be reforged into a centralized kingdom with House Avian on top?"
+
+Option A: "Aren't Verenians obsessed with legitimacy?"

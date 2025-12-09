@@ -1,0 +1,106 @@
+================================================================================
+EVENT CHAIN: colthaginian_federation_2.36
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: CVA_decisions.txt
+  [DECISION] CVA_CTH_negotiation_2 "Negotiate The Return Of §YColtdar§! and §YZrumqi§!"
+           from: CVA_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: CVA_decisions.txt
+  [DECISION] CGI "Quaggatai"
+           from: CVA_decisions.txt
+
+Events in chain: colthaginian_federation_2.36, colthaginian_federation_2.37, colthaginian_federation_2.38, colthaginian_federation_2.39
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.36
+--------------------------------------------------------------------------------
+Title: "The Coltdar Deal"
+Description: "The Zonician Federation has sent us a request that the Coltdar region is returned to them. Though the message makes no mention of it, we can likely assume that they will be ready to fight over the region considering the irredentist sentiments expressed by the Zeirutid regime. Our generals have drafted up plans for the defense of the region, yet others have taken note of the Colthaginians' offer of economic support in exchange for it. Giving up some worthless territory filled with ornery Zonicians for a boost to our industrial base is not the worst idea."
+
+Option A: "The Zonician Frontier is an integral part of Quaggatai."
+  - triggers: colthaginian_federation_2.37
+
+Option B: "Sure, they can have it - It's useless anyway."
+  - add_political_power = 100
+  - add_timed_idea
+  - Grants Idea: "Zonician Economic Assistance"
+    Description: ""
+  - triggers: colthaginian_federation_2.38
+
+Option C: "I think we can do the Colthaginians one better..."
+  - add_political_power = 100
+  - add_timed_idea
+  - Grants Idea: "Zonician Economic Assistance"
+    Description: ""
+  - triggers: colthaginian_federation_2.39
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.37 [triggered by colthaginian_federation_2.36]
+--------------------------------------------------------------------------------
+Title: "The Quaggataian Refusal"
+Description: ""This is absurd!" Jazelid exploded as he paced back and forth. "Are we really going to deploy forces against fellow revolutionaries?! Is this where we're at now?"
+
+"Please Zammo, sit down." Zadadid sighed. "I don't like it either, but we've got no other real recourse, not without hollowing out our entire project of self-determination." Jazelid groaned loudly and seemed like he wanted to hit something, but he did sit down. Ozid put a hoof on his shoulder as he did so.
+
+"They're building their own national pride, and they hung it on Coltdar. Perhaps... perhaps this will teach them a painful but important lesson?" He grimaced as his forced attempt to find a silver lining fell flat.
+
+"Can we at least - I don't know - try to outmaneuver them and trap their forces in pockets. That way we can spill a minimum of blood."
+
+"Oh put a sock in it," Monzano snapped. "War is war, and if you are going to mewl about it now, you can retire and leave the fighting to those with conviction to see it through."
+
+"She's right," Zeshmunazash said out of nowhere. "I don't like it, but this still means war. We need you to be at your best. Are you still able to fight?" With a deep sigh, Jazelid nodded."
+
+Option A: "You are an absolute delight, you know..."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_war_support = -0.05
+  - declare_war_on
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.38 [triggered by colthaginian_federation_2.36]
+--------------------------------------------------------------------------------
+Title: "The Frontier Reclaimed"
+Description: "Across the Coltdarian lands, zebras were celebrating the return to Zonicia. It was a return long overdue for many of them, and in homes and in taverns, mugs were raised in cheers for the Zonician Federation.
+
+The sentiments were not quite so bright everywhere though; in some places they were outright bitter. In small groups, zebras complained about how they had been traded between nations, and wondered what would happen when the honeymoon was over. These complaints were few and far between though, and in some places fights broke out as they were met with derision and insults by those who were happy to be out from under the Quaggataian hoof.
+
+Whatever would come though, Coltdar was once more part of Zonicia."
+
+Option A: "At least there was no bloodshed."
+  - add_stability = 0.05
+
+
+========================================
+  PATH 3
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: colthaginian_federation_2.39 [triggered by colthaginian_federation_2.36]
+--------------------------------------------------------------------------------
+Title: "A Newfound Ally"
+Description: ""What precisely did we write to the Quaggatai again?" Zeshmunazash asked as he looked at the letter. "Whatever it was, we should consider using that phrasing more often."
+
+"Why, did it work?" Jezabzella asked, startling a little when Zeshmunazash laughed out loud.
+
+"Worked? It did one better! They're asking for an alliance along with returning the region!"
+
+"Riiight, we're placing the army on standby." Zarishat scoffed at the entire notion, provoking an exhausted groan from across the table. "You could be given the throne to Griffonia and find ways to be snide about it!" Jazelid exclaimed, Ozid stopping him from continuing and turning the attention back to to Zeshmunazash.
+
+"Either way, did they specify any kind of requests or demands?" he asked pointedly, Zeshmunazash shaking his head.
+
+"No more than what we already offered, at least not here. If it's a trick, it's a strange one. They're sending a diplomat to discuss the matter too.""
+
+Option A: "Let's keep the good drink on standby!"

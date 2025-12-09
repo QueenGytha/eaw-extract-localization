@@ -1,0 +1,30 @@
+================================================================================
+EVENT CHAIN: wittenland.95
+
+TRIGGERED BY:
+  [DECISION] WIT_insurgency_cat "The Insurgency"
+           from: WIT_decisions.txt
+  [DECISION] WIT_crush_northern_insurgents "Crush The Northern Rebels"
+           from: WIT_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: WIT_decisions.txt
+
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.95
+--------------------------------------------------------------------------------
+Title: "The Northern Expedition"
+Description: "Ever since White Star's death, the ponies of High Mane have opposed King Wulfric more than citizens of other regions. It was no surprise then that they extensively supported the resistance, allowing them to swiftly seize control of Calcrond and the rest of Cemricia when the insurgency began. They have thus isolated the entire region of Hengestdelu from the capital, leaving its Barons stranded. For now, they are holding off the rebels with their fyrds, but if the encirclement is not broken they will soon be overwhelmed by the rebels who were far better prepared for conflict.
+
+The King has ordered the royal army to secure Calcrond, his home town, first. Regaining it is vital because of its symbolic significance to Wulfric's rule. His daughter and granddaughter are still held hostage there, however, so the attackers must exercise caution. Gilded Gale, the leading officer in the attack, plans to secure the countryside first and surround the town, then force the rebels to surrender and thus give up the hostages safely. This plan is not without risk. Not only can the initial attack fail, but the rebels have many pegasi on their side who can simply fly above the encirclement at night, supplying the town and allowing it to hold out before a counter-attack from the Darnish Highlands can be launched. If Gilded Gale wishes to succeed, she must find a way to effectively blockade the town and force its surrender as soon as possible."
+
+Option A: "A magical barrier is erected and Calcrond surrenders!"
+  - add_stability = 0.025
+  - add_manpower = -2500
+  - set_country_flag = WIT_insurgency_north_win
+
+Option B: "Gilded's forces are repelled and Buckthorn falls!"
+  - add_stability = -0.05
+  - add_manpower = -5000
+  - set_country_flag = WIT_insurgency_north_lose

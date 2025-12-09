@@ -1,0 +1,57 @@
+================================================================================
+EVENT CHAIN: lushi.33
+
+TRIGGERED BY:
+  [EVENT] lushi.33
+
+Events in chain: lushi.33, lushi.34, lushi.35, lushi.36
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.33
+--------------------------------------------------------------------------------
+Title: "Submit to the Empire"
+Description: "We have prepared a letter for you, [LUS.GetLeader]. In it we will formally pledge our vassalage to the encroaching Griffonian Empire. Should they accept, we will be at their mercy. It merely requires your seal of approval."
+
+Option A: "We have no other choice!"
+  - triggers: lushi.34
+
+Option B: "Who suggested this?!"
+
+--------------------------------------------------------------------------------
+EVENT: lushi.34 [triggered by lushi.33]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Swears Fealty"
+Description: "[From.GetName] has sent us an official letter. In the longwinded explanation, [From.GetLeader] explains that he has actually always seen the Griffonian Empire as rightful hegemon over the continent. Therefore, this letter should be seen merely as a confirmation of his vassalage to us. He offers his people and his lands to us. What should we reply?"
+
+Option A: "Welcome back into the fold."
+  - triggers: lushi.35
+
+Option B: "Your end is near, cowards."
+  - triggers: lushi.36
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.35 [triggered by lushi.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Accepts"
+Description: "The Empire has accepted our vassalage. We will coordinate our military and foreign affairs with Griffenheim and pay a tithe as well. A high price for our lives, but perhaps an unavoidable one."
+
+Option A: "Sic transit gloria mundi."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: lushi.36 [triggered by lushi.34]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Declines"
+Description: " The Empire has declined our vassalage. It seems that if they want anything to do with us, they want to pay the iron price. At least we saved our pride, but time will tell if we will have saved our plumage as well."
+
+Option A: "Lushi is only ours!"

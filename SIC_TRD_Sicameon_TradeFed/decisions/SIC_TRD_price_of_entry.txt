@@ -1,0 +1,47 @@
+================================================================================
+DECISION: SIC_TRD_price_of_entry
+================================================================================
+Name: "The Price of Entry"
+Description: "Our shopping around has been met somewhat coldly by Skyfall's merchants, unconvinced that our fairly distant and less developed nation will be able to pay in time and in full. To build up good credit, we'll have to pick up a raw deal to prove ourselves."
+
+Cost: 75 political power
+One-time decision
+
+Triggered Events:
+  - sicameon.50
+  - sicameon.62
+  - sicameon.51
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.50
+--------------------------------------------------------------------------------
+Title: "The First Purchase"
+Description: "We have just made our first purchase through our new contacts in Skyfall. The shipment of machine tools, imported from both Equestria and Skyfall itself is currently on the way to the harbors of Midoria where they will be studied and then copied, provided they can get enough funding to carry this out. However, this shipment has cost us quite a sum and it is unlikely that we will be able to carry out any further purchases for the time being."
+
+Option A: "To a brighter future!"
+  - set_country_flag = SIC_TRD_made_purchase
+  - add_timed_idea
+  - Grants Idea: "Our First Purchase from Skyfall"
+    Description: ""
+  - triggers: sicameon.62
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.62 [triggered by sicameon.50]
+--------------------------------------------------------------------------------
+Title: "The coffers are replenished"
+Description: "The budget for our trade delegation in Skyfall has been replenished, and we should be able to once more make a purchase in Skyfall's market of technology."
+
+Option A: "Excellent news."
+  - clr_country_flag = SIC_TRD_made_purchase
+
+--------------------------------------------------------------------------------
+EVENT: sicameon.51
+--------------------------------------------------------------------------------
+Title: "The First Purchase"
+Description: "The Sicameonese have just made their first purchase on the market, consisting of machine tools that were mostly discarded as useless. They paid up front, and enough to make us all rich. If this goes on, we might come to see this as one of our more prosperous trade routes"
+
+Option A: "8:30. Count our money.\n9:00. Count our money"
+  - add_timed_idea
+  - Grants Idea: "The First Sale to Sicameon"
+    Description: ""
+

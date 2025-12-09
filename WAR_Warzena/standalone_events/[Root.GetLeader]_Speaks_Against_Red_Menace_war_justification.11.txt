@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: war_justification.11
+
+TRIGGERED BY:
+  [EVENT] war_justification.11
+
+Events in chain: war_justification.11, war_justification.211
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.11
+--------------------------------------------------------------------------------
+Title: "[Root.GetLeader] Speaks Against Red Menace"
+Description: "'Without a doubt, [From.GetName] communism is one of the greatest threats to liberty and order in this era. Relentless and ruthless, it threatens to devour not only the [From.GetAdjective] people's hope of a prosperous, democratic society, but that of its neighbors as well. If we do not act now, we may well see this first domino fall too late, leaving more failed social experiments in its wake. How many more need die before we intervene?'
+
+The threat of subversive activity undermining our democracy, fueled by [From.GetAdjective] ambitions, has become a hotly debated topic recently. While representatives in opposition have called this a Red Scare aimed at pursuing war with [From.GetName], the rhetoric of the [Root.GetRulingParty] has been highly successful so far."
+
+Option A: "They follow a violent ideology, what reaction can they expect but violence?"
+  - set_country_flag = war_justification_last_event_political
+  - clr_country_flag = war_justification_last_event_generic
+  - clr_country_flag = war_justification_last_event_neighbor
+  - clr_country_flag = war_justification_last_event_mobilized
+  - clr_country_flag = war_justification_last_event_borderthreat
+  - triggers: war_justification.211
+
+--------------------------------------------------------------------------------
+EVENT: war_justification.211 [triggered by war_justification.11]
+--------------------------------------------------------------------------------
+Title: "[From.GetLeader] Speaks Against Red Menace"
+Description: "'Without a doubt, [Root.GetName] communism is one of the greatest threats to liberty and order in this era. Relentless and ruthless, it threatens to devour not only the [Root.GetAdjective] people's hope of a prosperous, democratic society, but that of its neighbors as well. If we do not act now, we may well see this first domino fall too late, leaving more failed social experiments in its wake. How many more need die before we intervene?'
+
+The nascent worker's movement has intimidated [From.GetAdjective] leaders. While representatives in their opposition have called this a Red Scare aimed at pursuing war with us, the rhetoric of the [From.GetRulingParty] has been highly successful so far."
+
+Option A: "As long as there is profit to be made, capitalists will manufacture a war."

@@ -1,0 +1,37 @@
+================================================================================
+FOCUS: WIT_integrate_barrad
+================================================================================
+Name: "Integrate Barrad"
+Description: "Barrad was, de jure, part of the Kingdom, and thus we inherited its claims on the region. However, we cannot simply restore the old local government, as it was based on the old aristocratic model. Instead, the region needs democratic institutions and elections established. But first we must decide if we should try to salvage the area in the first place."
+
+Prerequisites: WIT_liberate_barrad
+Cost: 7 days
+
+Effects:
+  - triggers: wittenland.61
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.61
+--------------------------------------------------------------------------------
+Title: "The Barrad Question"
+Description (variant 1): "At long last, we have firmly secured Barrad and reclaimed the region for our nation, ending any autonomy it had under the tyrannical rule of the Magocracy. But now we must decide what to do with the land. Decades of freakish magical experiments and a massive refugee wave have left the area desolated, with countless empty villages dotting the land that is wracked by sandstorms in winter and blizzards in summer. Escaped test subjects roam the land, preying on unwary travellers. Those few who remain are miserable yet hardy ponies who no longer fear Tartarus, for they have experienced something worse.\n\nThere are multiple options to consider, with the most reasonable ones being the full annexation of the region and restoration of Wittenlandic rule. Our mages would then get to work, undoing the damage and draining dark magic from the land. This would of course take a long time, but would allow us to utilize local industry and govern the local populace. The other option is to simply evacuate the entire region, and moving all the magical machines to Wittenland proper. This would be a huge effort, but nopony should endure life in the devastated land of Barrad. The final, most unorthodox option that seems too terrible to even consider is to contact the remaining members of the Magocracy and cooperating with them. It's extremely unlikely [Root.GetLeader] would choose it, but it is an option nevertheless."
+Description (variant 2): "At long last, we have firmly secured Barrad and reclaimed the region for our nation, ending any autonomy it had under the tyrannical rule of the Magocracy. But now we must decide what to do with the land. Decades of freakish magical experiments and a massive refugee wave have left the area desolated, with countless empty villages dotting the land that is wracked by sandstorms in winter and blizzards in summer. Escaped test subjects roam the land, preying on unwary travellers. In fact, we have found no signs of sapient life except for those daring travellers. It seems no one lives here any longer. It is hard to say what exactly happened, but clearly the ponies either fled the region entirely, or something truly terrible happened to them.\n\nThe empty wasteland is of no value to us any longer, and any ponies refuse to migrate there, saying that the land is cursed. It is entirely possible they are correct. [Root.GetLeader] has therefore decided to quarantine the entire area, only allowing the most capable of mages to enter it in order to begin the slow process of cleansing dark magic that has infested the region. Perhaps, in several decades, we can lift the quarantine and repopulate the land once more."
+
+Option A: "We will fully re-integrate the region."
+  - add_political_power = -100
+  - add_stability = -0.1
+  - set_country_flag = WIT_unlock_barrad_cleansing
+
+Option B: "We must evacuate the region at once!"
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_manpower = -75000
+  - add_manpower = -150000
+  - add_manpower = -250000
+
+Option C: "We have no choice but to quarantine Barrad."
+
+Option D: "Perhaps we could cooperate with the magocrats..."
+  - add_political_power = -50
+  - add_ideas = NIM_BAR_cooperation
+  - Grants Idea: "Cooperation with Barrad"

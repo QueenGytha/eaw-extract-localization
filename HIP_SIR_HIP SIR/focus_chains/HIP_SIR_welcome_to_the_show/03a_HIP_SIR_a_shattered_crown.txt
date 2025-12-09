@@ -1,0 +1,186 @@
+================================================================================
+FOCUS: HIP_SIR_a_shattered_crown
+================================================================================
+Name: "A Shattered Crown"
+Description: "The pieces are in place, and the board is set. With her friends gone, her resistance in complete shambles, Princess Skystar is alone. Now we move in for the kill, and end this charade once and for all. It's time for the final curtain call."
+
+Prerequisites: HIP_SIR_the_princess AND HIP_SIR_death_of_the_revolution AND HIP_SIR_the_fall_of_aris
+Cost: 5 days
+
+Effects:
+  - set_country_flag = HIP_SIR_resistance_defeated
+  - triggers: hippogriff_abyss_resistance.12
+  - triggers: hippogriff_abyss_resistance.11
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_resistance.12
+--------------------------------------------------------------------------------
+Title: "Left Behind"
+Description: ""C'mon, hurry up, we gotta go!" Rainbow Dash waved her hoof rapidly as the Element Bearers, Silverstream and Skystar all ran through the streets of Howlington, a mob of hippogriffs close behind. Their target was a single boat at the end of the harbor, their ticket out of Hippogriffia and back to Equestria. Fluttershy and Rarity had gone ahead to get it prepared, and Twilight saw their eyes widen as they saw the crowd which was growing larger by the minute giving chase. The engine started, and all of them put on a burst of speed as they reached the dock itself.
+
+Applejack was the first to jump on the boat as it was already moving away towards the ocean. "C'mon everypony, jump aboard!" Twilight and Pinkie were next, followed by Rainbow Dash. Silverstream and Skystar were last, crossing the gap right as the boat was starting to pick up speed.
+
+And that was when a hippogriff grabbed Skystar's back leg.
+
+She was pulled back onto the dock, leaving only Silverstream to land onto the boat with the Element Bearers. "Don't worry about me, just go!" the Princess yelled, more and more enthralled hippogriffs grabbing onto her like a horde of zombies. "Get out of here!"
+
+"No, we can't leave her behind!" Silverstream said, getting her wings ready. "We have to go back!" Before she could take off, Rainbow Dash and Fluttershy grabbed onto her, keeping her on the boat.
+
+"I'm sorry, Silverstream, we have no choice," Twilight responded. "We can't risk the rest of us getting captured too." She signaled to Rarity at the helm, who silently pushed the speed up to maximum as they sped off from Aris, and from the Princess of Hippogriffia.
+
+It was only when the island was out of sight that the tears began to fall."
+
+Option A: "Well, at least we got the one we wanted."
+  - clr_country_flag = HIP_SIR_elements_present
+  - triggers: hippogriff_abyss_resistance.18
+  - triggers: hippogriff_abyss_resistance.13
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_resistance.18 [triggered by hippogriff_abyss_resistance.12]
+--------------------------------------------------------------------------------
+Title: "Mission Failure"
+Description: "The Elements of Harmony have returned back to Equestria, unfortunately with bad news. Despite their best efforts, and the efforts of Skystar's resistance, the Sirens have solidified their hold over Hippogriffia. While Twilight Sparkle's former student at her School of Friendship Silverstream was able to escape and has now taken refuge in Twilight's castle, Princess Skystar did not. Her resistance has collapsed and sources say that the sirens are now looking out towards the world, and the future territories they may seek to conquer.
+
+We may get lucky and have some external power be able to defeat them first. Or perhaps there is still a chance that they may fall on their own. However, we can not take these scenarios for granted and must prepare for the idea that sooner or later, we may have to fight our former friends for our survival, and that of friendship and harmony itself."
+
+Option A: "Let's just hope it doesn't come to that..."
+  - clr_country_flag = EQS_HIP_elements_sent
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_resistance.13 [triggered by hippogriff_abyss_resistance.18]
+--------------------------------------------------------------------------------
+Title: "Fate of the Princess"
+Description: ""Honestly, Princess, what did you think you were going to accomplish?" Adagio asked, as Skystar looked defiantly at her. "All you did was delay the inevitable. So you delayed our plans a bit, and maybe caused some trouble here and there. But was it really worth everything you lost? Our rule is simply how the world works; why did you think you could fight it?"
+
+When she got no response, Adagio turned to face Sonata and Aria, floating just a ways back from her. "I think making her go out and sing for us across Hippogriffia and Seaquestria would be just the perfect revenge for the trouble she's caused us," she said, pulling out an amulet with a blood red diamond-shaped gem hanging from it. "Just imagine it, the Princess and the last hope of the hippogriffs, now enthralling the very creatures she was fighting to save. What do you two think?"
+
+Aria rolled her eyes but didn't say anything, while Sonata slightly tilted her head. "Really? I thought we were gonna make her stay here with the Queen! I was gonna ask about these two clams I found with her." The blue siren pulled out two of the sea creatures, one red and one purple, both with googly eyes on them.
+
+"They are named Shelly and Sheldon!" Skystar yelled out, much to every siren's surprise.
+
+"You named your clams?" Adagio laughed, a dark and sinister tone attached to it. "That's just-"
+
+"Ooh, can they talk?" Sonata interrupted.
+
+Adagio turned back to her, the irritation obvious on her face. "Sonata, that is enough! We are doing things my way, so stop butting in!"
+
+"Aw, but can't she stay here with us? Please? I'll make sure she doesn't do anything, I promise!"
+
+Adagio turned to Aria, who just shrugged. "I don't care. Do whatever.""
+
+Option A: ""Absolutely not, Sonata.""
+  - triggers: hippogriff_abyss_flavor.10
+
+Option B: ""...Fine. You take care of her.""
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = HIP_SIR_sonata_skystar
+  - triggers: hippogriff_abyss_flavor.11
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_flavor.10 [triggered by hippogriff_abyss_resistance.13]
+--------------------------------------------------------------------------------
+Title: "The Voice Inside"
+Description: "In the dead of night, the sound of soft hoofsteps echoed through a suburb of Canterford. There was only one Hippogriff walking the streets at this hour. With her soft yellow feathers and light blue mane, she looked exactly like Princess Skystar.
+
+However, a closer look would reveal important differences. She walked slowly, without any passion or excitement. Her once bright eyes were dull, and her expression was completely blank. She no longer had a magenta flower in her mane. The only accessory she wore now was a blood-red gem attached to her necklace.
+
+Somewhere deep inside, underneath layers of magic, the real Skystar was still there. Her existence had become a state of endless suffering. She was fully conscious of everything her body felt, heard and said, yet she was powerless to stop it. She could only watch helplessly as she was made to serve the sirens as a beacon. Sometimes she wished the sirens had chosen to execute her. It would have been a more merciful fate than this.
+
+Her thoughts were interrupted by the sound of someone approaching from behind.
+"Princess Skystar! Thank goodness you're safe. I was afraid you'd been-"
+
+As Skystar's body turned around, the stranger saw her gem and shrieked in horror. They tried to get away, but Skystar's body was already beginning to sing. She felt the power of the sirens flow through her as the gem around her neck began to glow.
+
+The stranger ran out of sight, but it was already too late. Just a moment of exposure was all it took for the effects to begin manifesting. Soon that Hippogriff would be arguing with their friends constantly while trusting the sirens completely.
+
+The real Skystar sank even deeper into despair. Siren magic had ensnared another victim."
+
+Option A: "The people's princess serves us now."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_flavor.11 [triggered by hippogriff_abyss_flavor.10]
+--------------------------------------------------------------------------------
+Title: "The Reunion"
+Description: "The waiting was driving Skystar crazy. When the blue siren convinced the others to keep her in the palace, she had assumed it was the prelude to some far worse punishment.
+
+Yet since then nothing had changed. Skystar stayed in her bedroom, under guard but mostly unsupervised. She had asked to see her mother several times, but was told that Queen Novo could not have visitors in her current condition.
+
+The blue siren, who called herself Sonata, visited frequently. She would ask Skystar about her life, her friends and family, even about Shelly and Sheldon. Occasionally Sonata would sing for the princess. In confinement she was powerless to resist the siren's voice, but she didn't seem to be experiencing any ill effects. It was almost as if Sonata genuinely wanted others to enjoy her music.
+
+Skystar's thoughts were interrupted by a knock on the door. She expected Sonata, but the creature that entered wasn't a siren. The princess could barely believe her eyes...
+
+"Posada!"
+"Skystar!" Posada cried, pulling her into an embrace.
+Skystar began to tear up. "I'm so glad you're safe! When you abandoned me and the resistance I thought I'd never see you again!"
+
+Posada frowned, pushing Skystar away. "Hold on, I didn't abandon the resistance or you. You weren't helping with the resistance at all and-"
+"Don't give me that! It was your fault the resistance collapsed!"
+"How dare you! I should never have trusted such a spoiled princess!"
+
+The two continued to trade insults, their argument becoming increasingly heated. Eventually Posada reached her limit and stormed out of the room.
+
+As she left, Skystar couldn't help but think that it would have been much nicer to see Sonata. Unlike Posada, the blue siren was a kind creature with a big heart. The more she thought about it, the more it felt like Sonata was the only one who truly understood her.
+
+Yet instead of getting to see her real friend she'd been stuck with that arrogant, inane communist..."
+
+Option A: "Too bad, so sad."
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_resistance.11
+--------------------------------------------------------------------------------
+Title: "End of the Line"
+Description: "The door banged loudly as the latch holding it closed bent further, getting close to snapping. Skystar saw a few of the remaining hippogriffs in the room flinch, holding their weapons at the ready aimed at the door. There was only one way in and out, and it was currently getting broken down by the mob of enthralled creatures outside. This was it for all of them.
+
+Well, not all of them. Skystar had sent Silverstream out of Hippogriffia just a few days ago, to make an escape to Equestria. Silverstream had begged her to come as well, to flee and seek refuge from the sirens elsewhere, but Skystar had refused. She needed to stay here, to keep the last spark of hope for the resistance against the sirens alive.
+
+That spark was quickly getting snuffed out with every single bang on the door.
+
+"What do we do, Princess?" a hippogriff asked, the claws holding his rifle shaking. "I know that they're enthralled by the sirens, but they're still our friends and family. Are we really supposed to shoot them?"
+
+Skystar had no good answer. How could she? The sirens had turned everyone she had loved against her. Whenever they saw her, all she could see in their eyes was hatred. And now what was she supposed to do? What if her mom was behind that door, forced by the sirens to do their bidding? What if it was Silverstream, who could have been caught by the sirens during her escape? Was one last act of defiance worth more death?
+
+Slowly, Princess Skystar put down the BAR she was holding. "No," she said. "I can't ask any of you to do that for me."
+
+Slowly, the rest of the hippogriffs put their weapons down as well. Some more hesitantly than others, but eventually all their guns were on the floor, forgotten about. Skystar looked around and met each hippogriff's eyes. All of them bore the same look of sadness, yet also acceptance. She had failed, failed all of them, and now the sirens had won.
+
+That was her last thought before the door burst open and the crowd of enthralled hippogriffs rushed into the room."
+
+Option A: "Took long enough."
+  - clr_country_flag = HIP_EQS_elements_available
+  - triggers: hippogriff_abyss_resistance.13
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_resistance.13 [triggered by hippogriff_abyss_resistance.11]
+--------------------------------------------------------------------------------
+Title: "Fate of the Princess"
+Description: ""Honestly, Princess, what did you think you were going to accomplish?" Adagio asked, as Skystar looked defiantly at her. "All you did was delay the inevitable. So you delayed our plans a bit, and maybe caused some trouble here and there. But was it really worth everything you lost? Our rule is simply how the world works; why did you think you could fight it?"\n\nWhen she got no response, Adagio turned to face Sonata and Aria, floating just a ways back from her. "I think making her go out and sing for us across Hippogriffia and Seaquestria would be just the perfect revenge for the trouble she's caused us," she said, pulling out an amulet with a blood red diamond-shaped gem hanging from it. "Just imagine it, the Princess and the last hope of the hippogriffs, now enthralling the very creatures she was fighting to save. What do you two think?"\n\nAria rolled her eyes but didn't say anything, while Sonata slightly tilted her head. "Really? I thought we were gonna make her stay here with the Queen! I was gonna ask about these two clams I found with her." The blue siren pulled out two of the sea creatures, one red and one purple, both with googly eyes on them.\n\n"They are named Shelly and Sheldon!" Skystar yelled out, much to every siren's surprise.\n\n"You named your clams?" Adagio laughed, a dark and sinister tone attached to it. "That's just-"\n\n"Ooh, can they talk?" Sonata interrupted.\n\nAdagio turned back to her, the irritation obvious on her face. "Sonata, that is enough! We are doing things my way, so stop butting in!"\n\n"Aw, but can't she stay here with us? Please? I'll make sure she doesn't do anything, I promise!"\n\nAdagio turned to Aria, who just shrugged. "I don't care. Do whatever.""
+
+Option A: ""Absolutely not, Sonata.""
+  - triggers: hippogriff_abyss_flavor.10
+
+Option B: ""...Fine. You take care of her.""
+  - add_political_power = -50
+  - add_stability = -0.05
+  - set_country_flag = HIP_SIR_sonata_skystar
+  - triggers: hippogriff_abyss_flavor.11
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_flavor.10 [triggered by hippogriff_abyss_resistance.13]
+--------------------------------------------------------------------------------
+Title: "The Voice Inside"
+Description: "In the dead of night, the sound of soft hoofsteps echoed through a suburb of Canterford. There was only one Hippogriff walking the streets at this hour. With her soft yellow feathers and light blue mane, she looked exactly like Princess Skystar.\n\nHowever, a closer look would reveal important differences. She walked slowly, without any passion or excitement. Her once bright eyes were dull, and her expression was completely blank. She no longer had a magenta flower in her mane. The only accessory she wore now was a blood-red gem attached to her necklace.\n\nSomewhere deep inside, underneath layers of magic, the real Skystar was still there. Her existence had become a state of endless suffering. She was fully conscious of everything her body felt, heard and said, yet she was powerless to stop it. She could only watch helplessly as she was made to serve the sirens as a beacon. Sometimes she wished the sirens had chosen to execute her. It would have been a more merciful fate than this.\n\nHer thoughts were interrupted by the sound of someone approaching from behind.\n"Princess Skystar! Thank goodness you're safe. I was afraid you'd been-"\n\nAs Skystar's body turned around, the stranger saw her gem and shrieked in horror. They tried to get away, but Skystar's body was already beginning to sing. She felt the power of the sirens flow through her as the gem around her neck began to glow.\n\nThe stranger ran out of sight, but it was already too late. Just a moment of exposure was all it took for the effects to begin manifesting. Soon that Hippogriff would be arguing with their friends constantly while trusting the sirens completely.\n\nThe real Skystar sank even deeper into despair. Siren magic had ensnared another victim."
+
+Option A: "The people's princess serves us now."
+  - add_political_power = 50
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: hippogriff_abyss_flavor.11 [triggered by hippogriff_abyss_flavor.10]
+--------------------------------------------------------------------------------
+Title: "The Reunion"
+Description: "The waiting was driving Skystar crazy. When the blue siren convinced the others to keep her in the palace, she had assumed it was the prelude to some far worse punishment.\n\nYet since then nothing had changed. Skystar stayed in her bedroom, under guard but mostly unsupervised. She had asked to see her mother several times, but was told that Queen Novo could not have visitors in her current condition.\n\nThe blue siren, who called herself Sonata, visited frequently. She would ask Skystar about her life, her friends and family, even about Shelly and Sheldon. Occasionally Sonata would sing for the princess. In confinement she was powerless to resist the siren's voice, but she didn't seem to be experiencing any ill effects. It was almost as if Sonata genuinely wanted others to enjoy her music.\n\nSkystar's thoughts were interrupted by a knock on the door. She expected Sonata, but the creature that entered wasn't a siren. The princess could barely believe her eyes...\n\n"Posada!"\n"Skystar!" Posada cried, pulling her into an embrace.\nSkystar began to tear up. "I'm so glad you're safe! When you abandoned me and the resistance I thought I'd never see you again!"\n\nPosada frowned, pushing Skystar away. "Hold on, I didn't abandon the resistance or you. You weren't helping with the resistance at all and-"\n"Don't give me that! It was your fault the resistance collapsed!"\n"How dare you! I should never have trusted such a spoiled princess!"\n\nThe two continued to trade insults, their argument becoming increasingly heated. Eventually Posada reached her limit and stormed out of the room.\n\nAs she left, Skystar couldn't help but think that it would have been much nicer to see Sonata. Unlike Posada, the blue siren was a kind creature with a big heart. The more she thought about it, the more it felt like Sonata was the only one who truly understood her.\n\nYet instead of getting to see her real friend she'd been stuck with that arrogant, inane communist..."
+
+Option A: "Too bad, so sad."

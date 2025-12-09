@@ -1,0 +1,34 @@
+================================================================================
+EVENT CHAIN: francistria.82
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions
+           from: eaw_on_actions.txt
+
+Events in chain: francistria.82, francistria.83
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: francistria.82
+--------------------------------------------------------------------------------
+Title: "Tarrin Is Retaken"
+Description: "Our brave soldiers have broken through the Tarrinian defences and have occupied all major settlements in the region. FLNT separatists and Tarrinian volunteers have been slaughtered and their resistance is broken. The scattered remnants of FLNT have fled into hiding, their strength greatly reduced to the point where they should no longer be able to cause trouble for us in the future.
+
+Now peace can return to Tarrin, and this time it should last as the morale of the Tarrinians is utterly broken. They should pose little resistance to our process of fully integrating the region into our domain."
+
+Option A: "Praise Arcturius!"
+  - add_political_power = 100
+  - add_stability = -0.05
+  - set_country_flag = FRN_FLNT_crushed
+  - triggers: francistria.83
+
+--------------------------------------------------------------------------------
+EVENT: francistria.83 [triggered by francistria.82]
+--------------------------------------------------------------------------------
+Title: "Tarrin Is Lost"
+Description: "Despite our best efforts to save Tarrin from the invaders, we have failed and foreigners once more control the region. FLNT has officially capitulated to the enemy and its leaders have fled the country, meaning there is little purpose to keep fighting.
+
+If we sign a cease-fire with the enemy, we can regroup and recover our forces and later on retake Tarrin by force. For now, unfortunately, we have to abandon our eastern cousins."
+
+Option A: "We will be back."
+  - add_political_power = -50

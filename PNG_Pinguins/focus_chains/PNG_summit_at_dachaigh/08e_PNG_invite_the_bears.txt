@@ -1,0 +1,41 @@
+================================================================================
+FOCUS: PNG_invite_the_bears
+================================================================================
+Name: "Invite the Polar Bears"
+Description: "The bears to the West border [CHN.GetName], a large and powerful nation which threatens their independence. We should invite them to our pact, so that we may stand together against those that would see us subjugated."
+
+Prerequisites: PNG_pact_against_griffonia
+Cost: 10 days
+
+Effects:
+  - triggers: penguin.11
+
+--------------------------------------------------------------------------------
+EVENT: penguin.11
+--------------------------------------------------------------------------------
+Title: "Invitation to the Northern Pact"
+Description: "The penguins in the north have asked us to join their newly created faction, the Northern Pact. Should we join?"
+
+Option A: "Join."
+  - triggers: penguin.12
+
+Option B: "Decline."
+  - triggers: penguin.13
+
+--------------------------------------------------------------------------------
+EVENT: penguin.12 [triggered by penguin.11]
+--------------------------------------------------------------------------------
+Title: "Polar Bears Join the Pact"
+Description: "The Polar Bears have agreed to join the Northern Pact!"
+
+Option A: "Great!"
+  - add_political_power = 25
+
+--------------------------------------------------------------------------------
+EVENT: penguin.13 [triggered by penguin.12]
+--------------------------------------------------------------------------------
+Title: "Polar Bears Decline"
+Description: "The Polar Bears have politely declined to join the Northern Pact."
+
+Option A: "Damn."
+  - add_political_power = -25

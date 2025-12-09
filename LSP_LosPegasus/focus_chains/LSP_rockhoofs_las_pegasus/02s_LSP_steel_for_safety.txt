@@ -1,0 +1,42 @@
+================================================================================
+FOCUS: LSP_steel_for_safety
+================================================================================
+Name: "Steel For Safety"
+Description: "You survive a storm by seeking shelter, and you keep the tigers from eating you alive by throwing them meat. We are in a cage with a beast, and to keep it from devouring us we'll offer it something it wants."
+
+Prerequisites: LSP_flatter_cheeselegs
+Cost: 8 days
+
+Effects:
+  - triggers: lsp.97
+
+--------------------------------------------------------------------------------
+EVENT: lsp.97
+--------------------------------------------------------------------------------
+Title: "The Hunt for Steel"
+Description: "The civil war in Equestria has revealed all the internal divides and problems of our great enemy. Many small, insignificant places have broken off from the rule of the princesses. Of course, it was only a matter of time until one of these separatists would drag themselves before us.
+
+Las Pegasus, controlled by the oil baron, Rockfeller, has approached our Queendom. They seek military assistance from us, especially our jaeger units. In return, they are willing to provide us with quality steel, which might be more precious for our war effort. Will we give the pony his deal?"
+
+Option A: "I'd rather have steel than drones."
+  - add_manpower = -50000
+  - triggers: lsp.98
+
+Option B: "They are not getting my soldiers."
+  - triggers: lsp.99
+
+--------------------------------------------------------------------------------
+EVENT: lsp.98 [triggered by lsp.97]
+--------------------------------------------------------------------------------
+Title: "Las Pegasus Jaegers"
+Description: "It seems the changelings have accepted our shipments of steel and in returned detached some of their elite jaegers to our command. It will be a bit of a hassle to integrate changeling units into our armed forces, and many ponies are distrustful of the bugs. However, a deal's a deal and these fearsome soldiers will surely be of much use to us in the coming years."
+
+Option A: "Let's give them a warm welcome!"
+
+--------------------------------------------------------------------------------
+EVENT: lsp.99 [triggered by lsp.98]
+--------------------------------------------------------------------------------
+Title: "Refusal"
+Description: "It seems Queen Chrysalis has refused to send her jaegers to us. The queen clearly lacks a rational mind for refusing such a mutually beneficial deal with our country, but we can hardly force her to agree. We'll have to do without the jaegers and make our own special forces."
+
+Option A: "Stupid bug!"

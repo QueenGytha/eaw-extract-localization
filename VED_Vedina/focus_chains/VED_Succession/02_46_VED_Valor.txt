@@ -1,0 +1,197 @@
+================================================================================
+FOCUS: VED_Valor
+================================================================================
+Name: "The Quest of Valour"
+Description: "Today the princess was acting restless. When one of the maids asked her if something was wrong, she responded: "The rumours are true aren't they? While that monster rampages through our nation, I am here. This cannot go on, if the knights haven't dealt with it by the time I arrive, then I will." Having built up the courage she ran out of the room to put on her armor, leaving behind a very confused maid."
+
+Prerequisites: VED_Prepare
+Cost: 5 days
+
+Effects:
+  - set_country_flag = VED_quest_block_focuses
+  - triggers: vedina_quest.1
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.1
+--------------------------------------------------------------------------------
+Title: "The Quest of Valor"
+Description: "One of the Princess' many trials is to prove her valor in combat. Thus, she must scour the land, looking for a suitable challenge to combat. There are many such opportunities, but in order to impress the court, she knows that the victory must be a very notable one.
+
+Especially important for Vedina is that the act is a good deed in of itself. The glory must not be for her, but for Vedina and its people. Thus, the Princess wanders into the sleepy village of Dunkelskugga, which is reportedly having trouble. She wanders into the tavern and..."
+
+Option A: "...begins to investigate right away!"
+  - add_political_power = -25
+  - triggers: vedina_quest.4
+
+Option B: "...enjoys a quick drink."
+  - triggers: vedina_quest.2
+
+Option C: "...rents a room for the night and rests after the long journey."
+  - triggers: vedina_quest.3
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.4 [triggered by vedina_quest.1]
+--------------------------------------------------------------------------------
+Title: "A Dragon?!"
+Description: "It was a dragon. A dragon had taken up residence in the nearby mountain and was extorting the village of its riches. A vile injustice indeed. Sköldsvärd needed to deal with this, and thus she vowed to vanquish it.
+
+Such a thing would not be easy. She would need assistance to fell such a beast, but from who?"
+
+Option A: "The local knights!"
+  - triggers: vedina_quest.5
+
+Option B: "A bigger gun is all the assistance she needs."
+  - triggers: vedina_quest.10
+
+Option C: "The people must defend themselves!"
+  - triggers: vedina_quest.13
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.5 [triggered by vedina_quest.4]
+--------------------------------------------------------------------------------
+Title: "The Knights"
+Description: "A small and effective force of Vedina's finest live in the area, owning several farms and serving the local lord and the crown loyally. It would be foolish not to utilise them. After a quick visit, they are happy to assist the Princess in whatever way she needs.
+
+Of course, proper preparation is sometimes key, but it may be better to deal with this quickly. Sköldsvärd can spend time forming a proper plan, or she can take what she has and hope for the best. What is her decision?"
+
+Option A: "Let's play this smart."
+  - triggers: vedina_quest.6
+
+Option B: "Charge!"
+  - triggers: vedina_quest.8
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.6 [triggered by vedina_quest.5]
+--------------------------------------------------------------------------------
+Title: "Poison?"
+Description: "The knightly quartermaster has done his research, and has found an old monster hunting manual dating back several hundred years in his small library. Apparently there is a substance which can be made from simple herbs which will prove very poisonous to dragons. It won't kill one, but enough to give the Princess and her knights an edge.
+
+Still, isn't such an advantage a dishonourable one?"
+
+Option A: "Use it!"
+  - triggers: vedina_quest.7
+
+Option B: "We can do without."
+  - triggers: vedina_quest.8
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.7 [triggered by vedina_quest.6]
+--------------------------------------------------------------------------------
+Title: "Victory!"
+Description: "The brave knights charged forth with the Princess at their head, dashing into the ancient lair of the dragon. There a heated battle erupted, quickly silencing the ancient dragon in the mountain. It put up a good fight, but armed with poisoned weapons and a determination to defend their country, the attackers defeated the greedy dragon. The killing blow was dealt by the Princess herself and the dragon's treasure hoard has been seized and returned to the peaceful village. A victory for liberty, and for Vedina, and for the Princess who has proved her valor in battle."
+
+Option A: "Excellent."
+  - set_country_flag = VED_Poisoner
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.8 [triggered by vedina_quest.7]
+--------------------------------------------------------------------------------
+Title: "Dishonourable Discharge"
+Description: "The Princess is right, the knights of Vedina do not fight in such underclawed ways. They will fight the dragon with honour and that is that. Poison is for weaklings and treasonous scoundrels, after all. Thus, Sköldsvärd is resolved, she will fight the dragon in a fair fight."
+
+Option A: "It is the right thing to do."
+  - triggers: vedina_quest.9
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.9 [triggered by vedina_quest.8]
+--------------------------------------------------------------------------------
+Title: "Victory!"
+Description: "The brave knights charged forth with the Princess at their head, dashing into the ancient lair of the dragon. There a heated battle erupted. It was a long and drawn out one and some casualties were taken. Still, at the very least the dragon has been killed by the Princess' claws and the dragon's hoard was returned to the village below."
+
+Option A: "A good outcome at least."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.10 [triggered by vedina_quest.9]
+--------------------------------------------------------------------------------
+Title: "The Royal Artillery"
+Description: "One of Vedina's finest artillery battalions are stationed nearby. A short journey brought the Princess to their barracks. It didn't take much to work out that a dragon couldn't possibly withstand a barrage from modern artillery guns. Thus, the artillery company is more than happy to assist her. The plan is to use the Princess as bait for the dragon, to lure it out to a specific location. Then, the artillery can blow the beast to smithereens."
+
+Option A: "Sounds like a good plan."
+  - triggers: vedina_quest.11
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.11 [triggered by vedina_quest.10]
+--------------------------------------------------------------------------------
+Title: "Hook, Line, and..."
+Description: "With that the Princess returns to the village. A nice open field lays in front of the dragon's lair, making it a prime location to bombard. Thus, Sköldsvärd leaves the artillery company to set up and journeys to the dragon's lair. Once she has received the green light from a flag waved in the distance, the Princess dashes into the cave and attacks the dragon."
+
+Option A: "Don't you die on me now."
+  - triggers: vedina_quest.12
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.12 [triggered by vedina_quest.11]
+--------------------------------------------------------------------------------
+Title: "Splat!"
+Description: "After a few moments, Sköldsvärd returns, with a very angry dragon on her tail. The lumbering beast crashes out of the cave and heads right into the open field. The artillery begins its bombardment, raining shells upon shells on the dragon until there is nothing left but a crater. Sköldsvärd has survived, having gotten herself well clear with her wings, and has earned victory over the dragon, returning its hoard to the people of the town."
+
+Option A: "Anygriff up for pancakes?"
+  - set_country_flag = VED_Artillery
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.13 [triggered by vedina_quest.12]
+--------------------------------------------------------------------------------
+Title: "The People Rise"
+Description: "This village would do better if it learned to fend for itself. Thus, Sköldsvärd should assist them in defeating the dragon. The people seem reluctant, but the Princess enthuses them that with her help and leadership they can accomplish this lofty task. With that she manages to form an impromptu militia. Now all she has to do is decide their course of action."
+
+Option A: "An ambush is our best bet."
+  - triggers: vedina_quest.14
+
+Option B: "Let's seal the cave."
+  - triggers: vedina_quest.16
+
+Option C: "Perhaps trained soldiers would be better..."
+  - triggers: vedina_quest.5
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.14 [triggered by vedina_quest.13]
+--------------------------------------------------------------------------------
+Title: "An Ambush is chosen"
+Description: "It has been decided that the militia's best chance will be to ambush the dragon outside its lair and use specialised weighted nets to hold it down while they slowly kill the beast with longspears. The preparations are long and the Princess assists with training and construction. It is hard work, but eventually, they are ready. With Sköldsvärd as bait, it is all down to her."
+
+Option A: "Charge!"
+  - triggers: vedina_quest.15
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.15 [triggered by vedina_quest.14]
+--------------------------------------------------------------------------------
+Title: "Victory!"
+Description: "The trap was a success. Sköldsvärd dashed into the cave to get the dragon's attention before running away, drawing the dragon out. There the people of Dunkelskugga struck, and they struck hard, trapping the dragon and fighting it at length with long spears and sharpened poles. It was a slow and painful demise for the creature, and not all of the militia made it back alive. Still, with the threat of the dragon gone and its hoard returned to them, they can now rest at peace and recuperate."
+
+Option A: "Job done."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.16 [triggered by vedina_quest.15]
+--------------------------------------------------------------------------------
+Title: "Blow It All Up!"
+Description: "Frankly, getting a militia to fight a dragon is a bad idea. So why not instead use something else entirely? The power of dynamite! With a few careful demolition charges, the sleeping dragon can be killed without a fight. Ingenious indeed. After all, why wake it if it is asleep? With the dynamite secured and the plan in place, all that is needed is the execution."
+
+Option A: "Just don't bring the whole mountain down..."
+  - triggers: vedina_quest.17
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.17 [triggered by vedina_quest.16]
+--------------------------------------------------------------------------------
+Title: "Boom!"
+Description: "A single deafening explosion rung through the mountain as the dynamite was triggered. No doubt the dragon was quite surprised when it exploded in its sleep. Placing the dynamite had been a challenge, but Sköldsvärd is light on her claws, and managed to place it in all the right spots. With the dragon dead, the villagers can now mine out the old lair to retrieve its treasure."
+
+Option A: "A rather sudden end."
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.2 [triggered by vedina_quest.17]
+--------------------------------------------------------------------------------
+Title: "Ahh, That Touched The Spot"
+Description: "A refreshing drink and a few smiles later and the Princess had herself a rather informative discussion with the bartender, who offered her a room for a low price.
+
+It turns out that the village had been under the thumb of a dragon for a while, having to sacrifice its wealth to it on a regular basis. Why had it not been reported, simple, the local noble lord was corrupt and cared little for their plight. Sköldsvärd thought that fighting a dragon and slaying it would certainly impress the court, but would also be extremely dangerous."
+
+Option A: "A dragon, eh?"
+  - triggers: vedina_quest.4
+
+--------------------------------------------------------------------------------
+EVENT: vedina_quest.3 [triggered by vedina_quest.2]
+--------------------------------------------------------------------------------
+Title: "A Good Night's Rest"
+Description: "There is nothing quite like a good night's rest, and Sköldsvärd has now found herself quite well rested, eager to take on whatever challenge befalls the village. It has given her time to reflect, and she had decided she should ask the locals."
+
+Option A: "Perfect."
+  - triggers: vedina_quest.4

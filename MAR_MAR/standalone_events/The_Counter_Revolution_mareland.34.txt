@@ -1,0 +1,60 @@
+================================================================================
+EVENT CHAIN: mareland.34
+
+TRIGGERED BY:
+  [EVENT] mareland.34
+
+Events in chain: mareland.34, eqc_news.11, mareland.35, mareland.36
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.34
+--------------------------------------------------------------------------------
+Title: "The Counter Revolution"
+Description: "A military coup has occurred against MARESOC, by those soldiers we deemed loyal. Clearly, not everypony is under our effect yet. The rebels are led by General Candy Garden. They seem to be a collection of all who oppose us. This includes democrats, other communists and even the fascists. MARESOC is under attack and all ponies must defend the new state."
+
+Option A: "They shall not crush the revolution!"
+  - add_stability = -0.1
+  - clr_country_flag = is_maresoc
+  - start_civil_war
+  - triggers: eqc_news.11
+  - triggers: mareland.35
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: eqc_news.11 [triggered by mareland.34]
+--------------------------------------------------------------------------------
+Title: "Civil War in New Mareland"
+Description: "[This.GetNewspaperHeader]Violence has erupted all over New Mareland as the country descends into the turmoil of civil war. The instigators are the MARESOC supporters. A particularly radical socialist movement, these ponies got ostracised from the rest of the New Mareland communists after they didn't win the trust of enough delegates at their conference. They refused to compromise and instead prepared for an armed conflict. It appears that the New Mareland police didn't act against their influence soon enough and now they might pay the price for their complacence. Who will turn up on top of the conflict is unclear as of yet, but analysts fear that this will be an especially bloody affair with both sides convinced of the utter evil of the other side."
+
+Option A: "To Victory!"
+
+Option B: "This is not good."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: mareland.35 [triggered by mareland.34]
+--------------------------------------------------------------------------------
+Title: "The Situation in New Mareland"
+Description: "The situation in New Mareland has troubled Equestria for some time now. No news has come from the former Commonwealth since a mysterious movement known as MARESOC took over. Until now. Panic and relief mixed together as we got word from overseas. Candy Garden, a loyal general, has started a rebellion against what they described as a system more evil then anyone in Equestria could even imagine. Should we should help our fellow ponies against the horrific tyranny of MARESOC?"
+
+Option A: "We must save the ponies of New Mareland!"
+  - triggers: mareland.36
+
+Option B: "We sadly cannot help."
+
+--------------------------------------------------------------------------------
+EVENT: mareland.36 [triggered by mareland.35]
+--------------------------------------------------------------------------------
+Title: "Equestria Allies With Us!"
+Description: "Our cry for aid has not gone on deaf ears. Our friends in Equestria have not forgotten us and they have promised their aid will be on its way. Cheers of joy were heard all through our provisional headquarters when we received the news that our true friends had not abandoned hope. We just have to hold out that bit longer and all will be well again. We must succeed in defeating evil!"
+
+Option A: "We'll show them!"

@@ -1,0 +1,154 @@
+================================================================================
+FOCUS: FAT_tricolor_over_griffenheim
+================================================================================
+Name: "Tricolour Over Griffenheim"
+Description: "It is done! Griffenheim is ours and the despotic, oppressive Empire has been beaten! Three cheers for our successful revolution and liberation! Hoorah!"
+
+Prerequisites: (FAT_finish_revolution OR FAT_wait_out_the_inevitable)
+Cost: 8 days
+
+Effects:
+  - add_political_power = 100
+  - triggers: griffonRepublic.67
+  - triggers: griffonRepublic.54
+  - triggers: griffonRepublic.54
+  - triggers: griffonRepublic.54
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.67
+--------------------------------------------------------------------------------
+Title: "The Return to Griffenheim"
+Description: "Victory! Finally, our long exile ends, and we are back to where the Republic was born - Griffenheim. Now that the city is ours, and resistance has been quelled, we need to decide what kind of a Republic we wish to become. Should we strive for more Centralisation or Decentralisation? Should we reform our administration? There are many questions that must not be tackled."
+
+Option A: "Decentralisation has only lead us to near collapse, in the past."
+  - add_ideas = FAT_centralized_republic_idea
+  - Grants Idea: "Centralisation"
+    Description: ""
+
+Option B: "We will stay true to the ideals that led us in 978."
+  - add_ideas = FAT_decentralized_republic_idea
+  - add_ideas = FAT_decentralized_republic_puppet
+  - Grants Idea: "Decentralisation"
+    Description: ""
+  - Grants Idea: "Griffonian Republic Member State"
+    Description: ""
+
+Option C: "An alliance of griffon nations!"
+  - add_ideas = FAT_griffonian_alliance_idea
+  - Grants Idea: "Alliance of Nations"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublicNews.2 [triggered by griffonRepublic.67]
+--------------------------------------------------------------------------------
+Title: "The Tricolour in Griffenheim"
+Description: "[This.GetNewspaperHeader]Today, the Republican tricolour has been raised on top of the Imperial Palace in Griffenheim, former Capital of the Griffonian Empire. This marks a major victory for the Republican forces, who have largely consolidated their hold over the former Imperial Territory through their promises of reform and peace. [FAT.GetLeader] has proclaimed that every griffon shall come to enjoy the fundamental rights of Liberty, Democracy and Prosperity within their new borders. Whether this will become a reality is, however, uncertain.
+
+The Republicans stand victorious over their old, aristocratic rivals, and a new era begins for Griffonia, one headed by the Republic."
+
+Option A: "A new era indeed!"
+
+Option B: "Interesting."
+
+Option C: "Impressive."
+
+Option D: "Terrible!"
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.54
+--------------------------------------------------------------------------------
+Title: "The Bell Tolls For Us"
+Description: "After [FAT.GetName] had defeated the Griffonian Empire, and now they are demanding for every state in Griffonia to join their republic. If we would do that, we would have to say goodbye to any of our independence, but otherwise... we might be risking war with The Republic, and that could be very dangerous, or very bloody."
+
+Option A: "We have no choice to agree."
+  - triggers: griffonRepublic.55
+
+Option B: "We won't give our independence away to some silly republican pretenders."
+  - triggers: griffonRepublic.56
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.55 [triggered by griffonRepublic.54]
+--------------------------------------------------------------------------------
+Title: "Pretender State Agrees on Integration"
+Description: "One of the many pretender-states that was born out of the ineptness of the old Empire has agreed to join us as a Republican member state, we give them right to limited autonomy, and having their own elected leaders, but they are our allies and stand together with us when it comes to our shared foreign policy, economic, and military goals. "
+
+Option A: "Very good! That's one less potential tyrannical dictatorship..."
+  - add_ideas = FAT_decentralized_republic_puppet
+  - add_ideas = FAT_decentralized_republic_puppet_no_TfV
+  - Grants Idea: "Griffonian Republic Member State"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.56 [triggered by griffonRepublic.55]
+--------------------------------------------------------------------------------
+Title: "Pretender State Refuses Integration"
+Description: "One of the pretender-states that has stood with us refuses to bend their knees to us. If we wish to keep our reputation as a major country, and strong player in the region, we shouldn't let that go unpunished. "
+
+Option A: "They will rue the day they abandoned the Republican dream!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.54
+--------------------------------------------------------------------------------
+Title: "The Bell Tolls For Us"
+Description: "After [FAT.GetName] had defeated the Griffonian Empire, and now they are demanding for every state in Griffonia to join their republic. If we would do that, we would have to say goodbye to any of our independence, but otherwise... we might be risking war with The Republic, and that could be very dangerous, or very bloody."
+
+Option A: "We have no choice to agree."
+  - triggers: griffonRepublic.55
+
+Option B: "We won't give our independence away to some silly republican pretenders."
+  - triggers: griffonRepublic.56
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.55 [triggered by griffonRepublic.54]
+--------------------------------------------------------------------------------
+Title: "Pretender State Agrees on Integration"
+Description: "One of the many pretender-states that was born out of the ineptness of the old Empire has agreed to join us as a Republican member state, we give them right to limited autonomy, and having their own elected leaders, but they are our allies and stand together with us when it comes to our shared foreign policy, economic, and military goals. "
+
+Option A: "Very good! That's one less potential tyrannical dictatorship..."
+  - add_ideas = FAT_decentralized_republic_puppet
+  - add_ideas = FAT_decentralized_republic_puppet_no_TfV
+  - Grants Idea: "Griffonian Republic Member State"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.56 [triggered by griffonRepublic.55]
+--------------------------------------------------------------------------------
+Title: "Pretender State Refuses Integration"
+Description: "One of the pretender-states that has stood with us refuses to bend their knees to us. If we wish to keep our reputation as a major country, and strong player in the region, we shouldn't let that go unpunished. "
+
+Option A: "They will rue the day they abandoned the Republican dream!"
+  - create_wargoal
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.54
+--------------------------------------------------------------------------------
+Title: "The Bell Tolls For Us"
+Description: "After [FAT.GetName] had defeated the Griffonian Empire, and now they are demanding for every state in Griffonia to join their republic. If we would do that, we would have to say goodbye to any of our independence, but otherwise... we might be risking war with The Republic, and that could be very dangerous, or very bloody."
+
+Option A: "We have no choice to agree."
+  - triggers: griffonRepublic.55
+
+Option B: "We won't give our independence away to some silly republican pretenders."
+  - triggers: griffonRepublic.56
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.55 [triggered by griffonRepublic.54]
+--------------------------------------------------------------------------------
+Title: "Pretender State Agrees on Integration"
+Description: "One of the many pretender-states that was born out of the ineptness of the old Empire has agreed to join us as a Republican member state, we give them right to limited autonomy, and having their own elected leaders, but they are our allies and stand together with us when it comes to our shared foreign policy, economic, and military goals. "
+
+Option A: "Very good! That's one less potential tyrannical dictatorship..."
+  - add_ideas = FAT_decentralized_republic_puppet
+  - add_ideas = FAT_decentralized_republic_puppet_no_TfV
+  - Grants Idea: "Griffonian Republic Member State"
+    Description: ""
+
+--------------------------------------------------------------------------------
+EVENT: griffonRepublic.56 [triggered by griffonRepublic.55]
+--------------------------------------------------------------------------------
+Title: "Pretender State Refuses Integration"
+Description: "One of the pretender-states that has stood with us refuses to bend their knees to us. If we wish to keep our reputation as a major country, and strong player in the region, we shouldn't let that go unpunished. "
+
+Option A: "They will rue the day they abandoned the Republican dream!"
+  - create_wargoal

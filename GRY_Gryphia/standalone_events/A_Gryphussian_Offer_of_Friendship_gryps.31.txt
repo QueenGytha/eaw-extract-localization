@@ -1,0 +1,60 @@
+================================================================================
+EVENT CHAIN: gryps.31
+
+TRIGGERED BY:
+  [DECISION] GRU_the_treaty_of_friendship "A Rapport with Sicameon"
+           from: GRU_decisions.txt
+  [DECISION] GRU_sign_the_treaty_with_SIC "Formalise the Treaty of Friendship"
+           from: GRU_decisions.txt
+  [DECISION] remove_effect remove_effect
+           from: GRU_decisions.txt
+  [DECISION] FROM FROM
+           from: GRU_decisions.txt
+
+Events in chain: gryps.31, gryps.32, gryps.33
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.31
+--------------------------------------------------------------------------------
+Title: "A Gryphussian Offer of Friendship"
+Description: "Interesting news from the east! Our old colony in Gryphus has reached out to us with an offer of friendship between our two nations. While they are not interested in submitting to our authority again, they recognize that it is a dangerous world and that we still are their ancestral homeland.
+
+Some find the idea silly; Gryphus is, after all, still rightfully Sicameonese they say. Most however are enthusiastic about the idea. Can you ever have too many friends?"
+
+Option A: "Friendship across the Southern Sea!"
+  - triggers: gryps.32
+
+Option B: "We have no use for such "friendships"."
+  - triggers: gryps.33
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.32 [triggered by gryps.31]
+--------------------------------------------------------------------------------
+Title: "Sicameon Accepts Our Offer of Friendship!"
+Description: "Sicaemon has responded positively to our offer. From this day forward, Gryphus and Sicaemon will be bound together as the closest of friends among nations!"
+
+Option A: "We stand as one!"
+  - add_political_power = 100
+  - add_ideas = GRU_SIC_treaty_of_friendship
+  - add_ideas = GRU_SIC_treaty_of_friendship
+  - Grants Idea: "Gryphussian-Sicameonese Treaty of Friendship"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: gryps.33 [triggered by gryps.31]
+--------------------------------------------------------------------------------
+Title: "Sicameon Refuses Our Offer of Friendship"
+Description: "To the embarrassment of everyone involved in making the offer, Sicameon has chosen to deny our offer of friendship. It seems that our old overlord still does not view us as a worthy equal."
+
+Option A: "Maybe some other time..."
+  - add_political_power = -100

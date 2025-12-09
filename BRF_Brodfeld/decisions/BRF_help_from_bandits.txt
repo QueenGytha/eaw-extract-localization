@@ -1,0 +1,47 @@
+================================================================================
+DECISION: BRF_help_from_bandits
+================================================================================
+Name: "Request Help From Bandits"
+
+Cost: 5 political power
+One-time decision
+
+Triggered Events:
+  - prywhen.2
+  - prywhen.3
+  - prywhen.4
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.2
+--------------------------------------------------------------------------------
+Title: "Request Help?"
+Description: "The filthy communists have the upper claw over us and we need to resort to extreme measures. None of the neighbouring nations wish to participate in this war on our side, but in this desperate hour we shall send a call to arms to the outlaws of Blackrock and promise them a share in the spoils of war. Loot is the only thing those brutes desire, after all."
+
+Option A: "Do it."
+  - triggers: prywhen.3
+
+Option B: "We cannot trust those savages!"
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.3 [triggered by prywhen.2]
+--------------------------------------------------------------------------------
+Title: "Help Brodfeld?"
+Description: "The Kingdom of Brodfeld is getting their beak kicked in by the Prywhenian Liberation Army. It was no surprise then to get a message from the King where he very nicely asks for our help in their war (you could tell the niceness wasn't really genuine). While supporting Brodfeld is not necessarily what we want to do, stopping the spread of communism certainly is. We don't want Redglad's gang to liberate the peasants from our rule, do we?"
+
+Option A: "Time to put the Reds in their place!"
+  - set_country_flag = faction_with_BRF
+  - declare_war_on
+  - create_wargoal
+
+Option B: "If the commies win, let them come. We don't fear them."
+  - triggers: prywhen.4
+
+--------------------------------------------------------------------------------
+EVENT: prywhen.4 [triggered by prywhen.3]
+--------------------------------------------------------------------------------
+Title: "The Bandits refuse to help"
+Description: "Blackrock and her thugs have responded to our request for help. Sadly, they do not see the urgency of the situation and refuse to help us in our struggle against the communists."
+
+Option A: "Bah, we don't need their help anyways!"
+  - add_political_power = -20
+

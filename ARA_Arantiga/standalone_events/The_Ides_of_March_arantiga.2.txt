@@ -1,0 +1,46 @@
+================================================================================
+EVENT CHAIN: arantiga.2
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 470 days)
+           from: eaw_on_startup_countries_on_actions.txt
+
+Events in chain: arantiga.2, arantiga.10
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: arantiga.2
+--------------------------------------------------------------------------------
+Title: "The Ides of March"
+Description: "Today was the day Dorotheos had been waiting for.
+
+It was just shortly after two in the afternoon, and it seemed as if half of Sparleto was up in arms. Together with his followers, Dorotheos plowed his way through the capital city, all the way to the government district. There, the first shots were exchanged between loyalist police forces and soldiers. As the battle in the streets began to flare up, Dorotheos and his personal guard managed to breach the defenses, and entered the House of Government.
+
+Margareth stood in front of the window in her office, observing the battle. She had already called for reinforcements when she heard the first reports of the possible coup, but for now, their defences would need to hold.
+
+Suddenly, the door to her office was busted open, and as Margareth turned around, she saw her own brother, revolver in his claw, approaching her. She walked backwards, hitting the window behind her. Dorotheos armed his revolver as Margareth closed her eyes, praying to the gods.
+
+Just as he is about to pull the trigger, voices sound from outside the office, getting closer and closer, to the point where they're just around the corner."
+
+Option A: "It's Dorotheos' griffons, the coup succeeds!"
+  - add_political_power = -100
+  - add_stability = -0.20
+  - remove_ideas = ARA_sparletan_vinyards
+  - remove_ideas = ARA_tourism_idea
+  - remove_ideas = ARA_tax_incentives_idea
+  - set_country_flag = ARA_coup_succeeded
+  - Grants Idea: "Transitional Economy"
+    Description: "Arantigan economy is adapting to the new industrial plan, following the marginalisation of Wingbardian tycoons."
+  - triggers: arantiga.10
+
+Option B: "It's Margareth's reinforcements, Dorotheos is arrested!"
+  - add_political_power = 75
+  - set_country_flag = ARA_coup_stopped
+
+--------------------------------------------------------------------------------
+EVENT: arantiga.10 [triggered by arantiga.2]
+--------------------------------------------------------------------------------
+Title: "Coup In Arantiga"
+Description: "News has reached us about the coup that has recently struck the small barony of Arantiga. In what is dubbed "the ides of March" by the local population, a prominent general by the name of Dorotheos Featherin has seized control of the state, and is already in the process of expelling foreign influences, as he promises a return to "Arantiga's ancient roots". One of his first decisions was leaving our formal alliance pact.\n\nAlthough Arantigan history is certainly impressive, yet filled with bloodshed, the joint military staffs of the Pact believe there is no real threat coming from such a minor nation. After all, what are the chances of a new Arantigos rising up to conquer the continent?"
+
+Option A: "We'll keep an eye on Arantiga."

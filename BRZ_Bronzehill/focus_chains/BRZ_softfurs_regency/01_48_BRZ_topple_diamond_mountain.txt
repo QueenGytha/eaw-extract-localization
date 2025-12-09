@@ -1,0 +1,44 @@
+================================================================================
+FOCUS: BRZ_topple_diamond_mountain
+================================================================================
+Name: "Topple Diamond Mountain"
+Description: "Diamond Mountain, homeland of our ancestors. We have found refuge under the wings of the Emperor, but how many did we leave behind? Now, we are even his trusted regent, closer to him than ever before. Would this not be the ideal time to integrate our old home into the Empire?"
+
+Prerequisites: BRZ_depoliticize_the_bureaucracy_softfur AND BRZ_liberate_the_evi_valley
+Cost: 6 days
+
+Effects:
+  - create_wargoal
+  - create_wargoal
+  - triggers: bronzehill_softfur.17
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.17
+--------------------------------------------------------------------------------
+Title: "A Letter From Griffenheim"
+Description: "Our government has received a letter from the regent in Griffenheim, Rosey Softfur. There, the dogs of Bronzehill have taken over the government and declared a regency for Emperor Grover VI. However, despite keeping the legacy of the Empire, in the letter Softfur presents herself as a fellow socialist and congratulates us on overthrowing the Diamondshield monarchy.
+
+Then, however, the letter presents the question of "uniting the worker's movements", and that we as fellow diamond dogs and communists surely would see the strength in unity. Despite the friendly tone, the message is all too clear – the regent wants us to submit to the Empire. She would guarantee us autonomy as well as investments from the side of the Empire, but the rather more important question is what she would do if we happen to decline..."
+
+Option A: "Well, they don't seem to live to badly."
+  - triggers: bronzehill_softfur.18
+
+Option B: "They can lick the Emperor's boots alone!"
+  - triggers: bronzehill_softfur.19
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.18 [triggered by bronzehill_softfur.17]
+--------------------------------------------------------------------------------
+Title: "The Response From Diamond Mountain"
+Description: "The dogs of Diamond Mountain have responded. Their response is not as enthusiastic as we might have hoped for, but they express their willingness to become part of the Empire in exchange for investments from our side. Clifford the Red in particular seemed willing to accept Rosey Softfur's arguments, as they cooperated in the old times of the Bund der Freien Hunde."
+
+Option A: "A pack reunited in freedom and communism."
+
+--------------------------------------------------------------------------------
+EVENT: bronzehill_softfur.19 [triggered by bronzehill_softfur.18]
+--------------------------------------------------------------------------------
+Title: "The Response From Diamond Mountain"
+Description: "The dogs of Diamond Mountain have responded. They have outright refused our offer, and stated that there would be no cooperation with a movement still loyal to a monarch. Upon hearing the news, Rosey Softfur was spotted retreating into her rooms in with head hanging low. However, a day later she gave a fiery speech to party condemning the response and asking the party "to prepare for the inevitable". The further course is clear – when words fail, actions will unite worker's movement."
+
+Option A: "Dog against dog. But what are we to do if they don't listen?"
+  - create_wargoal

@@ -1,0 +1,96 @@
+================================================================================
+FOCUS: FRN_buy_back_goldenfeather
+================================================================================
+Name: "Buy Back Goldenfeather Mines"
+Description: "About 60 years ago, large tracts of the sparsely populated hills in northern Goldenfeather were sold to Wingbardian prospectors. Soon after, they happened to find sizeable deposists of various ores, most importantly iron ore and chromite. Mines were opened by Wingbardian state companies and have operated there ever since. But perhaps it is time Goldenfeather returns to our claws?"
+
+Prerequisites: FRN_eliminate_trade_barriers AND FRN_county_parliament
+Cost: 6 days
+
+Effects:
+  - triggers: francistria.47
+
+--------------------------------------------------------------------------------
+EVENT: francistria.47
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Offers To Buy Goldenfeather Mines"
+Description: "Representatives of the [FRN.GetAdjective] government have approached us on behalf of [FRN.GetLeader], inquiring us if we'd be willing to consider the sale of the Goldenfeather mines which are located in their lands. Wingbardian prospectors had bought the lands around 60 years ago and found huge veins of valuable ores, which were then excavated by our national mining companies. Now it seems [FRN.GetNameDef] wishes to own the mines themselves, so all of their produce and profits doesn't go directly to us. Of course, in return they're offering a fair sum of idols.
+
+There are three different possible responses for us to consider. Either we simply accept the deal and allow the strategically important mines to come under [FRN.GetAdjective] ownership, or we can try to haggle for a better price, as surely the mines are more important for us than they think. However, this could end up with [FRN.GetAdjective]s giving up on the deal entirely, which may be a good or a bad thing for us. Lastly, we can simply refuse the offer outright, though this would damage our friendly relations somewhat.
+
+How do we respond?"
+
+Option A: "Let's sign the deal!"
+  - add_political_power = 50
+  - add_timed_idea
+  - Grants Idea: "Payment For Goldenfeather Mines"
+    Description: "In accordance with the agreement struck up with [FRN.GetName], we are receiving compensation equal to the value of the mines' yearly output."
+  - triggers: francistria.48
+
+Option B: "Perhaps we can get more money from this..."
+  - triggers: francistria.49
+
+Option C: "This is out of the question."
+  - triggers: francistria.50
+
+--------------------------------------------------------------------------------
+EVENT: francistria.48 [triggered by francistria.47]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Agrees To Sell The Mines"
+Description: "After a meeting with Wingbardian officials, our representatives managed to convince them to sign a deal. We pay a fair price and in return become the new owners of the Goldenfeather mines. Both sides are happy with the agreement and our relations remain good."
+
+Option A: "This is the best possible outcome."
+  - add_political_power = -50
+  - add_timed_idea
+  - Grants Idea: "Payment For Goldenfeather Mines"
+    Description: "[WNG.GetName] has been most gracious, allowing us to purchase the Goldenfeather Mines. The amount we're paying is petty change compared to the income projected from the mines' output, and nothing more needs to be said about the benefits of controlling resources on our territory."
+
+--------------------------------------------------------------------------------
+EVENT: francistria.49 [triggered by francistria.48]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Haggles For The Price"
+Description: "Despite best attempts by our representatives to convince the Wingbardians to pay a fair price for the mines, our allies are asking for more, justifying it by reminding us of the strategic importance of the mines' resources. Of course, even if we owned the mines we'd still be happy to sell them anything they want, but it looks like they'd rather be greedy.
+
+Should we accept the demand for a higher price or abandon negotiations entirely?"
+
+Option A: "Fine, we'll pay as much as they want."
+  - add_political_power = -100
+  - add_timed_idea
+  - Grants Idea: "Payment For Goldenfeather Mines"
+    Description: "[WNG.GetName] has been most gracious, allowing us to purchase the Goldenfeather Mines. The amount we're paying is somewhat high compared to the income projected from the mines' output, but nothing more needs to be said about the benefits of controlling resources on our territory."
+  - triggers: francistria.51
+
+Option B: "They can keep their overly expensive mines."
+  - triggers: francistria.52
+
+--------------------------------------------------------------------------------
+EVENT: francistria.51 [triggered by francistria.49]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Accepts The Higher Price"
+Description: "After delivering our request for a more reasonable price, the [FRN.GetAdjective]s reluctantly accepted and have agreed to pay the entire sum. Therefore we are more than happy to grant them rights for the mines. With this money we have been given, we can then easily buy back the resources which now belong to [FRN.GetNameDef]. Everygriff wins."
+
+Option A: "This is the best possible outcome."
+  - add_political_power = 100
+  - add_timed_idea
+  - Grants Idea: "Payment For Goldenfeather Mines"
+    Description: "In accordance with the agreement struck up with [FRN.GetName], we are receiving compensation equal to twice the value of the mines' output."
+
+--------------------------------------------------------------------------------
+EVENT: francistria.52 [triggered by francistria.51]
+--------------------------------------------------------------------------------
+Title: "[FRN.GetNameDefCap] Refuses To Pay"
+Description: "Unfortunately, after delivering our request for a more reasonable price, the [FRN.GetAdjective]s refused to pay the sum and seem to have given up on trying to buy the mines. This means they will remain in our control, but our relations have been damaged. It is nothing major however and the [FRN.GetAdjective]s will surely forget sooner or later."
+
+Option A: "More money would've still been nice."
+  - add_political_power = -50
+
+--------------------------------------------------------------------------------
+EVENT: francistria.50 [triggered by francistria.52]
+--------------------------------------------------------------------------------
+Title: "Wingbardy Refuses To Sell The Mines"
+Description: "Despite best attempts by our representatives to convince the Wingbardians to sell the mines to us, they were unable to convince our allies to do so. Wingbardians said they wish the mines to remain fully under their control for strategic reasons and say the current arrangement has caused no issues so far. There is no price high enough for them to change their mind, so the negotiations ended there.
+
+Suffice to say, this does feel rather unpleasant coming from a trusted friend. Perhaps they don't like us as much as we thought?"
+
+Option A: "Darn."
+  - add_political_power = -50

@@ -1,0 +1,81 @@
+================================================================================
+FOCUS: FRN_question_of_identity
+================================================================================
+Name: "Clash Of The Titans"
+Description: "Tensions between two leading figures of LPF, Gherita Zarfatti and Vittorio Felice, have reached a breaking point. While before they were willing to cooperate and negotiate, now the two can barely tolerate one another. The party itself is divided on who to support, so this dispute must be ended for the sake of unity. It will be resolved in the fascist way: With violence."
+
+Prerequisites: (FRN_fascist_mysticism OR FRN_home_of_the_wingbards)
+Cost: 7 days
+
+Effects:
+  - triggers: francistria.104
+
+--------------------------------------------------------------------------------
+EVENT: francistria.104
+--------------------------------------------------------------------------------
+Title: "The Duel"
+Description (variant 1): "Gherita Zarfatti stood in the courtyard of the Francistria City barracks, surrounded by blackwings who were loyal only to her. She tapped her paw on the ground and looked at the clock as she smoked a cigarette.
+
+Then, another group of griffons entered, led by Vittorio Felice. They were all soldiers, but only a few of them had their feathers dyed black. When Gherita saw him, she smirked. "You actually came. Wasn't expecting you to be so brave."
+Vittorio was unphased and adjusted his monocle. "I have no reason to be afraid of you, so why wouldn't I come?"
+Gherita chuckled a little, then turned serious. "Anyways, let's get this over with. As we agreed, no guns and no concealed weapons. Only the use of a bladed weapon, claws or beak is allowed. The duel is to the death."
+Vittorio nodded. "Yes. As is Francistrian tradition."
+"For the last time, Wingbardian, not Francistrian." One of Gherita's blackwings gave her a weapon, a falchion with a wide blade and a hilt decorated with gold and gems. "Come then, let's not waste anymore time with talking."
+Vittorio's soldier gave him his own weapon, an elegant longsword with a narrow blade. He then assumed a fighting stance, standing on his rear legs. "En garde."
+Gherita approached him, wielding her sword with two claws. "In guardia, you unpatriotic traitor. Arcturius give me strength!" She then let out a high-pitched battlecry and charged at Vittorio, her crimson wings spread wide open.
+
+Thus began the duel. At the end, only one of them would be left standing."
+Description (variant 2): "Gherita Zarfatti is a veteran of the Falcor War, leader of the fascist LPF, rumoured mistress of Beakolini and, last but not least, a journalist and an art critic with a refined taste. She is the rising star of Francistrian politics, closely cooperating with Beakolini at all times. Her ultimate dream is Risorgimento, unification of all Wingbardian-speaking lands under one nation. She considers Tarrinian to be a Wingbardian dialect like Francistrian, despite most linguists claiming that Tarrinian is a dialect of Aquileian. As an expert propagandist, she is convincing more and more Francistrians to share her beliefs."
+Description (variant 3): "The former second-in-command of Francis VIII who fought alongside him in the Falcor War, Vittorio Felice is a scarred and old veteran. He is pragmatic and does not eschew using violence to solve problems. In his opinion, force is what forms nations and keeps them together, and Francistria is a shining example of this. He is known to be a LPF sympathiser, despite being a Francistrian nationalist first and Wingbardian second. In his eyes, Tarrinians are Francistrians too, they just won't admit it unless some sense is knocked into them."
+
+Option A: "Gherita cleaves Vittorio in twain!"
+  - add_political_power = 100
+  - add_stability = -0.05
+  - add_stability = 0.05
+  - Grants Idea: "Trinitarianists Persecuted"
+  - Grants Idea: "Wingbard Spirit"
+  - triggers: francistria.92
+
+Option B: "Vittorio impales Gherita's heart!"
+  - add_political_power = 100
+  - add_stability = -0.05
+  - add_stability = 0.05
+  - remove_ideas = FRN_disbanded_order
+  - remove_ideas = FRN_beakolini
+  - Grants Idea: "Francistrian Spirit"
+  - triggers: francistria.105
+
+--------------------------------------------------------------------------------
+EVENT: francistria.92 [triggered by francistria.104]
+--------------------------------------------------------------------------------
+Title: "Francistria Joins The Fatherland!"
+Description: "After months of preparations by the Francistrian fascists, everything is now ready for Francistria's formal annexation into Wingbardy. The transition should go smoothly, as the administration, military, legislation and economy have all been adjusted to be as similar to the Wingbardian equivalents as possible. All that remains is a signed document to make the integration official.
+
+Gherita Zarfatti travelled to Karthin to meet with Giulio Beakolini, presenting him with the official treaty. The names were signed on the paper and Francistria's independence came to an end. A new province had joined the Kingdom of Wingbardy, and many griffons rejoiced as the radio broadcast the news."
+
+Option A: "We welcome our brothers and sisters!"
+  - set_country_flag = WNG_integrates_FRN
+  - annex_country
+
+--------------------------------------------------------------------------------
+EVENT: francistria.105 [triggered by francistria.92]
+--------------------------------------------------------------------------------
+Title: "Gherita Zarfatti Is Dead"
+Description: "One of Beakolini's assistants delivered him a letter. "It's from Francistria, my Duce."
+
+Beakolini smiled. "Ah, must be another letter from Gherita, that little red sweetheart." He grabbed the envelope, sliced it open with his claw and took out the message. However, as he began to read it, his smile faded, crumbled and became a face of shock, horror and, above all, hate. He crumpled the letter and threw it away.
+
+"My Duce? What did the message say?" the assistant asked.
+"It was from one of the blackwings of LPF, the Francistrian branch of PNF." He took a deep breath before continuing. "It said Gherita had challenged his rival, Vittorio Felice, into a duel. And she..."
+There was silence as Beakolini seemed unable to continue speaking. The assistant nodded in understanding. "I am sorry for your loss. She was a great asset for the fascist party, and a great artist."
+
+Beakolini slammed a clenched claw at the wall, growling in fury. "She was my lover, for Eyr's sake! Who does this upstart Vittorio think he is? He will face the full wrath of fascism! Wingbardy will avenge her death!"
+
+The assistant was taken aback, but remained calm. "Understood, Duce. Shall I relay the orders of preparing for war to the military?"
+
+Beakolini panted heavily as a tear flowed down his feathery cheek. "No. There will be no preparation. We shall go to war at once.""
+
+Option A: "Vittorio will pay for what he has done!"
+  - add_war_support = 0.05
+  - declare_war_on
+  - create_wargoal

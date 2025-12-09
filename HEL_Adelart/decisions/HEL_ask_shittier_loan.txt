@@ -1,0 +1,60 @@
+================================================================================
+DECISION: HEL_ask_shittier_loan
+================================================================================
+Name: "Borrow From Adelart Sharks"
+Description: "Adelart's new Grand Bank of Conard will provide loans at a cheaper price... and actually, our leaders are not even sure if we need to pay them back, given how little international power they hold."
+
+Grants Ideas:
+  - Grants Idea: "Loan from Adelart Sharks"
+
+Cost: 25 political power
+
+Triggered Events:
+  - adelart.86
+  - adelart.87
+  - adelart.88
+
+--------------------------------------------------------------------------------
+EVENT: adelart.86
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Asks For A Loan"
+Description: "A representative of [From.GetNameDef] arrived in [Root.Capital.GetName] today and wished to meet with our banking families. He said they desire to borrow money from us and are willing to pay the interest for it. After some negotiation it was agreed that they could repay the loan in one year or choose to extend it. Of course, we must consider if they truly are capable of paying their debts and if we can afford to give them money."
+
+Option A: "It is a deal."
+  - add_political_power = 15
+  - add_stability = 0.01
+  - triggers: adelart.87
+
+Option B: "Keep your claws away from our coins!"
+  - triggers: adelart.88
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: adelart.87 [triggered by adelart.86]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Grants A Loan"
+Description: "The representative we sent to [From.Capital.GetName] has returned and brought us good news: The banking families have accepted our offer and are preparing a shipment of money. The interest rate is relatively high so we must invest the money wisely, although the time for repayment will be a year from now."
+
+Option A: "Excellent."
+  - set_country_flag = HEL_loan_taken
+  - add_timed_idea
+  - Grants Idea: "Loan from Adelart Sharks"
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: adelart.88 [triggered by adelart.86]
+--------------------------------------------------------------------------------
+Title: "[From.GetNameDefCap] Refused Our Request"
+Description: "The representative we sent to [From.Capital.GetName] has returned and brought us bad news: The banking families have refused our offer and have no desire to borrow us money. They said they cannot afford to give loans at the moment."
+
+Option A: "They guard their wealth jealously..."
+  - add_political_power = 25
+

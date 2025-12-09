@@ -1,0 +1,54 @@
+================================================================================
+EVENT CHAIN: katerin.135
+
+TRIGGERED BY:
+  [ON_ACTION] on_actions (after 15 days)
+           from: eaw_on_startup_countries_on_actions.txt
+
+Events in chain: katerin.135, katerin.136, katerin.137, katerin.138, katerin.139
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: katerin.135
+--------------------------------------------------------------------------------
+Title: "Rumors..."
+Description: "During the last weeks, rumors have surfaced that a mysterious illness has been appearing in the city of Einfoort. Katerin is a country that's no stranger to suffering, but the news out of Einfoort has terrified even the fatalistic Katerinians. From what rumors are telling, plague has struck the city, and the official response - denouncing the rumors as simple attempts to spread discord and fear among the people, has not helped."
+
+Option A: "I'm sure it is nothing to worry about."
+  - add_ideas = KAT_not_great_not_terrible_plague
+  - Grants Idea: "The Einfoort Plague"
+  - triggers: katerin.136
+
+--------------------------------------------------------------------------------
+EVENT: katerin.136 [triggered by katerin.135]
+--------------------------------------------------------------------------------
+Title: "The Situation"
+Description: "The decaying settlement of Einfoort lies south of the capital. The city itself seems to be representative of Katerin as a whole, its glory days are long behind it, with years of neglectful rule and exploitation having taken a heavy toll from the once burgeoning settlement. The once proud walls of the keep have been in a state of perpetual disrepair for the last 20 years, doing little to discourage any potential attacker. The city itself has grown far beyond the boundary of the walls, with villagers fleeing from bandits and the plague taking refuge in an ever-expanding network of tents and shanties. The city is in ruins, all that remains is its decaying cadaver, and the vultures have come to feast.
+
+With the constant stream of refugees to the city, it was inevitable, the plague has come to Einfoort. If the city, and more importantly its inhabitants are to be saved, then decisive action must be taken.
+
+When news of the plague arrived at the capital, the knightly orders of Katerin stood ready to secure the city at a moment's notice. The orders have served the principality with an upright zeal for centuries, dedicated to upholding a tradition of chivalry that stretches back hundreds of years. Two major orders have established themselves within the Principality, and both have volunteered for the task.
+
+Firstly, there is the venerable order of the Silberkralle, led by the honorable Grandmaster Hector Ardennson. The Silberkralle acts as the sword and the shield of the common griffon, striving to make the life of the peasants as comfortable as possible given the circumstances. The Silberkralle desires to calmly and carefully take control of the city, minimizing the danger to the common folk and granting those too sick to survive a merciful and peaceful end.
+
+The other knightly order of Katerin, the Argentumdämmerung has also volunteered for the task. Led by the fervent Grandmaster Erik Grimclaw, the foremost objective of the Argentumdämmerung is to pull the plague out by its roots, and reclaiming the deadlands of Katerin for the Empire. What they lack in experience they make up for in zeal, and they seek to drag the plague from the city as quickly as is possible, minimizing the risk of infection for the populace.
+
+Of course, the Orders could always be dismissed and Einfoorts garrison given the task of restoring order, but the garrison was already small and poorly maintained before the plague hit, and there is no telling what methods they might resort to."
+
+Option A: "The Silberkralle intervenes."
+  - add_political_power = -50
+  - triggers: katerin.137
+
+Option B: "Argentumdämmerung scourges the city."
+  - add_political_power = -20
+  - triggers: katerin.138
+
+Option C: "The Garrison locks down the city."
+  - add_political_power = 20
+  - triggers: katerin.139
+
+[EVENT katerin.137 - not found in index]
+
+[EVENT katerin.138 - not found in index]
+
+[EVENT katerin.139 - not found in index]

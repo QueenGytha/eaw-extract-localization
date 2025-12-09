@@ -1,0 +1,380 @@
+================================================================================
+FOCUS: SCS_constitutional_convention
+================================================================================
+Name: "Confederate Constitutional Convention"
+Description: "Secession itself was the first step. Now comes the hard part. We have to create a government that can actually preserve our newfound independence, one with a constitution and a clear structure."
+
+Prerequisites: None (root focus)
+Cost: 10 days
+
+Effects:
+  - triggers: scs.15
+  - triggers: scs.23
+  - triggers: scs.24
+  - triggers: scs.25
+  - triggers: scs.20
+
+--------------------------------------------------------------------------------
+EVENT: scs.15
+--------------------------------------------------------------------------------
+Title: "Amendment 1: On The Status Of Sympathisers With Foreign Sovereigns"
+Description: ""That the advocation of any mode of government incompatible with liberty or democracy, or of the proposal that the Southern States should not be an independent nation, but instead be subject to a foreign ruler, be made a capital crime, punishable by the full force of law." 
+
+ The above amendment has appeared before the Convention, championed by the radical Republican factions. However, the Royalists and moderate Republicans warn that somewhere between a fifth and a third of our population believe in the Equestrian monarchy, and that this amendment would effectively criminalise their points of view, which would certainly cause immense strife within our fledgling nation. What shall we make of this amendment?"
+
+Option A: "The Amendment is added to the Constitution - Royalists have no place here."
+  - add_stability = -0.05
+  - set_country_flag = SCS_royalism_banned
+  - triggers: scs.16
+
+Option B: "We cannot oppress our own people so. Let them be Royalists if they wish."
+  - set_country_flag = SCS_royalism_allowed
+  - triggers: scs.16
+
+--------------------------------------------------------------------------------
+EVENT: scs.16 [triggered by scs.15]
+--------------------------------------------------------------------------------
+Title: "Amendment 2: On The Right To Private Ownership Of Firearms"
+Description: ""As the maintenance of a well-regulated Militia is essential to the security of a free State, the right of the ponies to keep and bear Arms, shall not be infringed." 
+
+ The above amendment has been presented to the Convention, and enjoys widespread support from the commonfolk, many of whom rely heavily on firearms for the earning of their livelihoods and for ensuring the safety and stability of their communities, especially in lightly-populated frontier regions where police presence doesn't easily reach.
+
+ However, one section of the Convention has raised doubts: they point out that the Republic is in an unstable state and faces an uncertain future, and claim that allowing the enemies of the Republic the right to arm themselves is folly. 
+
+They argue that the Amendment should be changed to ensure that the right to bear Arms exists only for those who are trustworthy and known to be loyal to the Republic. How shall we proceed?"
+
+Option A: "The Second Amendment is added to the Constitution."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = SCS_second_amendment
+  - triggers: scs.17
+
+Option B: "The dissidents have a point - amend the Amendment."
+  - add_political_power = -50
+  - add_stability = -0.1
+  - set_country_flag = SCS_confiscating_traitor_weapons
+  - triggers: scs.17
+
+--------------------------------------------------------------------------------
+EVENT: scs.17 [triggered by scs.16]
+--------------------------------------------------------------------------------
+Title: "Amendment 3: On The Continuity Of Prior State Laws In The New Republic"
+Description: ""Any laws promulgated in the several States of the Republic by that power which previously occupied its territory, shall be considered null and void in their entirety."
+
+ The above amendment has been presented to the Convetion, but unlike the previous amendments, it is surrounded by an extremely large controversy. This amendment has been heavily supported by wealthy businessponies, including Rockfeller's General Petroleum and agri-barons like Grandapple Farms.
+
+ The Amendment's opponents claim that it is clearly designed to abolish the Equestrian regulatory laws, which laid heavy burdens on business owners to ensure that their workers enjoyed a good quality of life.
+
+ The Amendment's supporters claim that maintaining the laws of a country we have seceded from is absurd, and that in any case those laws severely hampered the growth of Southern businesses. They also claim that in the old system, Equestrian subsidies had to be provided to ensure that businesses weren't put out of pocket by these laws, something which our fledgling Republic can hardly afford."
+
+Option A: "The Amendment passes without alteration."
+  - set_country_flag = SCS_unregulated
+  - triggers: scs.19
+
+Option B: "Alter the Amendment to allow at least the most sustainable regulations to be kept."
+  - add_political_power = -30
+  - add_ideas = SCS_moderate_regulation
+  - set_country_flag = SCS_middle_ground
+  - Grants Idea: "Moderate Regulation"
+  - triggers: scs.19
+
+Option C: "Scrap the Amendment - bring back all of the regulations."
+  - add_political_power = -50
+  - add_stability = -0.05
+  - add_ideas = SCS_heavy_regulation
+  - set_country_flag = SCS_state_control
+  - Grants Idea: "Heavy Regulation"
+  - triggers: scs.19
+
+--------------------------------------------------------------------------------
+EVENT: scs.19 [triggered by scs.17]
+--------------------------------------------------------------------------------
+Title: "The Convention Closes"
+Description: "At long last, the Confederate Constitutional Convention has concluded, and the new Constitution has been ratified by all the states of the Republic. Elections have been scheduled for a moon's time, and each party hurriedly enters the campaign trail, hoping to capture the hearts and minds of the ponies of the South."
+
+Option A: "May the best pony win."
+
+--------------------------------------------------------------------------------
+EVENT: scs.23
+--------------------------------------------------------------------------------
+Title: "Our Approach To The Radicals"
+Description: "The Republic currently faces threat from two different poisons - on one side, we have the Royalists, traitors who would undermine our independence and send us right back under the hooves of Celestia.
+
+ On the other (and what is more serious, within the bosom of our very own party), lies Rockfeller's faction, a cancerous growth that we have yet been unable to excise. His faction lobbies constantly in the interests of big business and of jingoism, arguing that the South needs to spread her liberties around Equus, by force if necessary. 
+
+ Both of these are offensive to the Coltlumbia Party and to the South, but it is not in our nature or our custom to censure opponents merely for disagreeing with us. We could move against them, but it would be costly, both in material terms and moral terms. In these troubled times, our energies may be better spent defending ourselves from foreign threats than cleansing minor wounds at home."
+
+Option A: "Censor the Royalists, and find a way to sideline Rockfeller."
+  - add_political_power = -150
+  - add_stability = -0.10
+  - set_country_flag = SCS_purged_radicals
+
+Option B: "Live and let live."
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: scs.24
+--------------------------------------------------------------------------------
+Title: "The Power of Money"
+Description: "It isn't unusual for Senators to represent the interests of particular groups, and though somewhat frowned on it also isn't uncommon for those groups to be special interest groups rather than their constituents. This arrangement is generally tolerated and it usually works passably well, but recently a scandal of sorts has broken out. A local newspaper in Rosemarein claims to have obtained records showing that six different Senators in the last moon alone received donations from different foundations, which, upon investigation, each turned out to be owned by the Rockfeller Foundation. 
+
+It seems as if Rockfeller is once again attempting to influence the politics of the South. We don't particularly like him, but it isn't clear that what he's done is illegal, exactly, and his extensive team of lawyers fights every case tooth and nail.
+
+Many within our party would like to further investigate these donations, but that would probably prove difficult, and on top of that, many of the foundations in question genuinely do good work to improve the economy in impoverished areas. What should we do?"
+
+Option A: "A crackdown would be more trouble than it's worth."
+  - add_political_power = 50
+
+Option B: "This is corruption! Clean it up at once!"
+  - add_political_power = -25
+  - add_stability = 0.05
+
+--------------------------------------------------------------------------------
+EVENT: scs.25
+--------------------------------------------------------------------------------
+Title: "The Press Baron"
+Description: "In the last few weeks, a curious phenomenon has been noted. While the prospect of war is something that the Republic has always been prepared for, they have never desired it. However, in recent days, many of the country's premier newspapers have begun to advocate not only that the South should defend herself, but that we have a positive mission to go to war to spread our liberties to the rest of the benighted world.
+
+Scarcely a single paper has publically disagreed with this rhetoric, and one by one they have begun to trot out articles advocating either war or tolerance towards the attitude of those who promote war. Such a startling series of events can surely only be the result of a coordinated effort to influence our nation's politics. Some advocate for this to be investigated, arguing that it presents a clear threat to our democracy and neutrality, but others argue that the newspapers have a right to print what they want, and that infringing on the rights of individuals is contrary to the Southern spirit."
+
+Option A: "It's their right to write what they wish."
+  - add_stability = -0.05
+  - add_war_support = 0.1
+
+Option B: "This reeks of Rockfeller's doing - look into it."
+  - add_political_power = -25
+
+--------------------------------------------------------------------------------
+EVENT: scs.20
+--------------------------------------------------------------------------------
+Title: "Election Day"
+Description (variant 1): "At last, the results of the first election of the [Root.GetName] have been held. Ponies lined up from dawn til dark to ensure they had a say in the formation of the first government. For many of them, democracy was an exciting experiment, a dream finally realised. When all the votes were counted and checked, the victor was..."
+Description (variant 2): "A member of the ancient Apple family, Braeburn was just a humble farmer before Equestria's descent into chaos. When the South declared independence, he rose to prominence as one of the most vocal opponents of the Neighvis government. Though he felt a fierce desire to simply march over the border and join the Equestrian army, his family persuaded him that his place was here, in Appleloosa. Instead, he joined the Equestrian Sun Party and quickly rose through its ranks through charisma and sheer force of conviction.
+
+Now the leader of a nation he wishes didn't exist, Braeburn is sure to align the South back toward Equestria. Whether that means requesting re-annexation or just fighting alongside the Princess remains to be seen."
+
+Option A: "The Equestrian Sun Party, servants of the Princess."
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_royalist
+  - set_country_flag = SCS_loyalist_win
+  - triggers: scs.18
+
+Option B: "The Coltlumbia Party, fathers of independence."
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_coltlumbia_win
+  - triggers: scs.18
+  - triggers: scs.56
+
+Option C: "Harmony-Unity, stern believers in both Harmony and democracy."
+  - set_country_flag = SCS_finished_convention
+  - set_country_flag = SCS_sdem_win
+  - triggers: scs.18
+  - triggers: scs.56
+  - triggers: scs.9
+
+--------------------------------------------------------------------------------
+EVENT: scs.18 [triggered by scs.20]
+--------------------------------------------------------------------------------
+Title: "A Matter of Capital Importance"
+Description: "Now that the election has finally been concluded, a new matter has come to our attention: namely, where to locate our capital. This is by no means a small question, for being located at the hub of governmental power can do wonders for a city's prosperity, and every major city in the Republic has made their case to us. 
+
+ The most obvious choice is to keep the capital in Appleloosa. The young settlement has grown very quickly in recent years, and its location near the center of the country is ideal. The Southern frontierspony spirit is strong there as well.
+
+Hoofington bases their claim on the reasonable grounds that they are the largest city in the Republic, and possess the greatest wealth and industrial base. However, Hoofington is a relatively new city, and is dominated by northern expats. Most Southerners don't consider it "truly" Southern, instead thinking of it as a "Northern Colony" of sorts. 
+
+ Thirdly, there's good 'ol Dodge City. Their major claim lies on their possession of the South's only university, and choosing to locate our capital here would cause an influx of wealth in the region, which would increase the number of highly-skilled workers available to us. 
+
+ Finally, a rather radical proposal has come in from a senator from the sparsely-populated middle states. They feel that the Republic's population is too concentrated on the coasts, and that the concerns of the brave ponies of the midlands are being ignored. Thus, they suggest that we construct a brand new city in the centre of the Republic to stimulate the regional economy, encourage migration away from the coasts, and to create a stronger feeling of unity among the states."
+
+Option A: "Appleloosa is the Queen of the South, and long may she reign."
+  - add_political_power = 50
+  - add_stability = 0.05
+  - set_country_flag = SCS_app_capital
+  - triggers: scs.19
+  - triggers: scs.89
+
+Option B: "Hoofington is the heart of industry!"
+  - add_political_power = -10
+  - add_stability = -0.01
+  - set_country_flag = SCS_hoofington_capital
+  - triggers: scs.19
+  - triggers: scs.89
+
+Option C: "Dodge City will put us ahead of the pack"
+  - add_ideas = SCS_brainpower
+  - set_country_flag = SCS_dodge_city_capital
+  - Grants Idea: "Intellectuals Encouraged"
+  - triggers: scs.19
+  - triggers: scs.89
+
+Option D: "Build a new capital - redistribute power from the coasts!"
+  - add_political_power = -50
+  - add_manpower = 140000
+  - set_country_flag = SCS_goodsprings_capital
+  - triggers: scs.19
+  - triggers: scs.89
+
+--------------------------------------------------------------------------------
+EVENT: scs.19 [triggered by scs.18]
+--------------------------------------------------------------------------------
+Title: "The Convention Closes"
+Description: "At long last, the Confederate Constitutional Convention has concluded, and the new Constitution has been ratified by all the states of the Republic. Elections have been scheduled for a moon's time, and each party hurriedly enters the campaign trail, hoping to capture the hearts and minds of the ponies of the South."
+
+Option A: "May the best pony win."
+
+--------------------------------------------------------------------------------
+EVENT: scs.89 [triggered by scs.19]
+--------------------------------------------------------------------------------
+Title: "Industrialists Flee South"
+Description: "As the war drags on, more and more refugees pour over our borders. Not only do simple citizenry seek safety in the South, but now some wealthy Equestrian industrialists and even engineers are making the journey.
+
+As Equestria bleeds its best and brightest, we welcome our new additions... and wonder just how long the ancient hegemony will hold together in this state."
+
+Option A: "Mixed news."
+  - add_manpower = 1000
+  - triggers: scs.90
+
+--------------------------------------------------------------------------------
+EVENT: scs.56 [triggered by scs.89]
+--------------------------------------------------------------------------------
+Title: "Call To Action"
+Description: "The decision to secede from the fracturing, weary, dying hulk of Equestria was not unanimous. While the Coltlumbia Party likes to present the southern states as a unified front behind the cause of independence, a sizeable and vocal minority has never come around to the idea of being their own nation. To them, the secession was not a grim necessity or a ambiguous opportunity, but a vicious betrayal of all ponykind by a cabal of greedy usurpers.
+
+Our lack of intervention in the war to the north has caused a stir both within and without, as both kinds of loyalists and those sympathetic to them clamor for the south to rise up and contribute to the "defense of ponykind" or whatever it is they're on about. It's irritating to be screeched at day and night, but these fools don't seem to be going away on their own, and we may be in for trouble if we don't either placate them or shut them up."
+
+Option A: "Censor them!"
+  - add_political_power = -50
+  - triggers: scs.62
+  - triggers: scs.58
+  - triggers: scs.59
+  - triggers: scs.60
+
+Option B: "Send a token arms shipment to mollify them."
+  - triggers: scs.57
+  - triggers: scs.62
+  - triggers: scs.58
+  - triggers: scs.59
+  - triggers: scs.60
+
+Option C: "They're just raving, ignore them."
+  - triggers: scs.62
+  - triggers: scs.58
+  - triggers: scs.59
+  - triggers: scs.60
+
+--------------------------------------------------------------------------------
+EVENT: scs.62 [triggered by scs.56]
+--------------------------------------------------------------------------------
+Title: "Royalist Referendum"
+Description: "The Royalists have delivered their ultimatum to the Confederate government in the hooves of an Equestrian Brotherhood agent. We must hold a referendum regarding our position towards Equestria and be bound by it. We know that doing this will almost certainly drag us into their wars, but can we afford to publically dismiss a democratic solution like this, in this environment?
+
+Already, there are fights in the streets of the capitol as those against and those for intervention quarrel. The Royalists have found the weak link in the chain of our confederacy at last-even the more moderate of us feel some urge to intervene in the problems of the land we once called home. Their endgame will ruin us, one way or another."
+
+Option A: "Our hooves are tied. War it is."
+  - set_country_flag = SCS_big_move_made
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.59
+
+Option B: "Damn their referendum!"
+  - add_political_power = -250
+  - add_stability = -0.25
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.59
+
+--------------------------------------------------------------------------------
+EVENT: scs.58 [triggered by scs.62]
+--------------------------------------------------------------------------------
+Title: "Royalist Charity"
+Description: "Royalists have started a charity drive for victims of the northern chaos, and found unprecedented success. Our people are generous and kindhearted, and so are easily swayed by Royalist tales of refugees shivering in the cold. Some wonder aloud if they should be allowed to continue this obvious recruitment ploy, but still more point out that it may go badly for us to clamp down on something so overtly innocuous. It is, after all, just a charitable organization. Being a state opposed to buying food and blankets for foals is not exactly the image we wish to project..."
+
+Option A: "Break up the rallies."
+  - add_stability = -0.05
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.59
+  - triggers: scs.60
+
+Option B: "Let them be."
+  - add_stability = 0.05
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.59
+  - triggers: scs.60
+
+--------------------------------------------------------------------------------
+EVENT: scs.59 [triggered by scs.58]
+--------------------------------------------------------------------------------
+Title: "The Flanchard Brigades"
+Description: "Using the ancient image of a paladin from our distant past, Royalists have begun marshalling ponies throughout the south to volunteer to fight in the conflicts to the north. They are not asking anyone to fight us, it should be noted.
+
+The volunteers have formed small brigades heading north in a somewhat disorganized fashion, and soon we will need to decide how to deal with them."
+
+Option A: "Stop this!"
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.60
+
+Option B: "Let them go."
+  - add_political_power = -50
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.60
+  - triggers: scs.61
+
+--------------------------------------------------------------------------------
+EVENT: scs.60 [triggered by scs.59]
+--------------------------------------------------------------------------------
+Title: "An Equestrian Brotherhood"
+Description: "Whispers of a new Harmoinist political club in the south are spreading. They go by many names, but there is one name which everypony has heard-the Equestrian Brotherhood.
+
+They have mostly kept themselves to relatively legitimate activity, raising funds and printing fliers calling for small, incremental, harmless reforms. But their true aims are apparent to all who listen. This Brotherhood aims to break the Confederacy apart and return us all to Canterlot's control one way or another.
+
+We have a unique opportunity to nip this problem in the bud. One of their branches has recently been caught redhoofed laying out seditious ideas in a semi-public meeting near Appleloosa. If we act quickly, we can arrest the ringleaders and perhaps deal this organization a serious blow."
+
+Option A: "Send in the law ponies."
+  - add_political_power = -30
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.59
+
+Option B: "They're all just talk."
+  - add_political_power = 30
+  - triggers: scs.62
+  - triggers: scs.56
+  - triggers: scs.58
+  - triggers: scs.59
+
+--------------------------------------------------------------------------------
+EVENT: scs.61 [triggered by scs.60]
+--------------------------------------------------------------------------------
+Title: "Southern Volunteers"
+Description: "Ponies pouring over the Equestrian border from the Confederacy have finally linked up with the Equestrian army and been assigned to various parts of the front. While many in Canterlot and beyond are a bit doubtful, none can deny their fervor. These 'Flanchard Brigades' are worth their weight in gold as a morale booster."
+
+Option A: "Interesting."
+  - add_manpower = 500
+
+--------------------------------------------------------------------------------
+EVENT: scs.57 [triggered by scs.61]
+--------------------------------------------------------------------------------
+Title: "The Guns of the South"
+Description: "The south is an absolute mess of secession, civil strife, and the private wars of the pettiest kind of ponies. In a way, the south has devolved into a parody of the strife of ages past, before the unification of the tribes. The only place approaching peaceful down there is the Confederates, which so far has seemed content to sit in their borders and mind their own traitorous affairs.
+
+But, surprisingly, they've approached us with an offer of guns and materials, and even a few volunteers! Honestly, no one is sure how to feel about it all. They were so eager to leave, yet here they are, with gifts in hoof. If nothing else, it seems that when times are dark, ponies can still pull together."
+
+Option A: "How thoughtful. They're still separatists, though."
+
+--------------------------------------------------------------------------------
+EVENT: scs.9 [triggered by scs.57]
+--------------------------------------------------------------------------------
+Title: "Old Glory?"
+Description: "With the victory of the Harmony-Unity Party in the election, many have taken to using the party's circle-of-apples flag instead of the apple-cross flag that's traditionally associated with Appleloosa, and by association with the Coltlumbia Party. However, President Silverstar is an avid fan of the apple-cross banner and, despite its associations, considers it a key part of Southron identity, thus meaning that there is no reason to replace it as the national flag. While this isn't really a critical issue, it would probably be best to get this out of the way now, rather than later."
+
+Option A: "Ol' Glory is the heart of the South! Bring back the old flag!"
+  - set_country_flag = SCS_old_flag
+
+Option B: "That flag is a relic of the past - the apple-circle will be our banner"

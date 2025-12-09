@@ -1,0 +1,61 @@
+================================================================================
+EVENT CHAIN: griffons.156
+
+TRIGGERED BY:
+  [DECISION] foreign_politics foreign_politics
+           from: GRF_decisions.txt
+  [DECISION] GRF_subjugate_STL "Subjugate the §RCommune§!"
+           from: GRF_decisions.txt
+  [DECISION] STL "Starlight Town"
+           from: GRF_decisions.txt
+
+Events in chain: griffons.156, griffons.157, griffons.158
+================================================================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.156
+--------------------------------------------------------------------------------
+Title: "Nova Griffonia Demands Our Subjugation!"
+Description: "The day we feared has finally come: Nova Griffonia is demanding our immediate subjugation to them on pain of all-out war. This turn of events is not unexpected at all as they had made a show of threatening us before. This time, however, there is no bluff. We must now seriously consider what to do. There are those of our number that want us to raise up arms against the griffons to make them bleed for every inch of our commune. Meanwhile, the much, much, much more moderate voices of our community say that we should just listen to their demands and hope they don't kill us. Whatever the case is, there is one thing we can all agree on: the whole situation is rotten."
+
+Option A: "It's better if we just accept. What else can we do?"
+  - add_political_power = -50
+  - add_stability = -0.1
+  - triggers: griffons.157
+
+Option B: "We won't go without a fight!"
+  - add_war_support = 0.05
+  - triggers: griffons.158
+
+
+========================================
+  PATH 1
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.157 [triggered by griffons.156]
+--------------------------------------------------------------------------------
+Title: "[STL.GetName] Agrees to Our Demands!"
+Description: "As expected, [STL.GetName] has complied with our demands! We were preparing to rush in guns first just in case, but now we will just have them rush in with bureaucrats and administrators in tow. The question now is what to do with the commune we've been granted. The initial plan was always to annex it into our own lands and be done with it. But considering how easy they've made it for us, and the surprising amount of ponies that live there, perhaps it would be better to grant them "independence"... under our guidance, of course."
+
+Option A: "They will make a fine addition to Nova Griffonia."
+  - annex_country
+
+Option B: "They can rule themselves as long as they don't stand against us."
+
+
+========================================
+  PATH 2
+========================================
+
+--------------------------------------------------------------------------------
+EVENT: griffons.158 [triggered by griffons.156]
+--------------------------------------------------------------------------------
+Title: "[STL.GetName] Refuses Our Demands!"
+Description: "In an unpleasant turn of events, [STL.GetName] is refusing to comply with our demands to surrender their arms immediately and prepare for occupation. While it is incredibly idiotic for such a tiny-nation state to stand against us, it presents us with a problem all the same. Some members of our military staff seem to think the ponies of that commune are planning something dastardly, and fighting against them will only end in a military embarrassment that will make us the laughing stock of Equus. Our more competent generals have decried this as the coward's talk that it is, and demand that we rush in guns first and get it over with. "
+
+Option A: "And that is just what we'll do. Prepare to attack!"
+
+Option B: "...Maybe those chickens were on to something, though? Let's retreat just in case."
+  - add_political_power = -50
+  - add_war_support = -0.1

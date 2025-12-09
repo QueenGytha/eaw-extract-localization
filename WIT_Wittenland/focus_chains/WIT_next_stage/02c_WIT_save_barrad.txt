@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: WIT_save_barrad
+================================================================================
+Name: "Save The Ponies Of Barrad"
+Description: ""The despots of Barrad, who style themselves as enlightened, brilliant and knowledgeable in all matters magical, have abused the ponies for too long in their petty games and cruel experiments. It was a time of weakness and strife for Wittenland to allow an integral part of itself to secede. I will personally bring them back to the fold, and bring my estranged brother to justice.""
+
+Prerequisites: WIT_form_diplomatic_corps
+Cost: 7 days
+
+Effects:
+  - create_wargoal
+  - triggers: wittenland.74
+  - triggers: wittenland.65
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.74
+--------------------------------------------------------------------------------
+Title: "Treachery!"
+Description: "One of our mage-generals, Snowy Smarty, has long silently protested our plans to reclaim Barrad and overthrow the Magocracy. In her opinion, things such as morality should not stand in the way of research and magical experimentation, and that Barrad was nothing more than a misunderstood community of innovative mages. Now that war is finally taking place, she has defected to Barrad! This betrayal will not be forgotten."
+
+Option A: "Nor shall it be forgiven."
+  - triggers: wittenland.75
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.75 [triggered by wittenland.74]
+--------------------------------------------------------------------------------
+Title: "A Defector From Wittenland"
+Description: "Our informants in Wittenland told us in advance of Wittenland's plans to invade us, but they did not tell that one of them would expose their true allegiance and defect to us. Now Snowy Smarty, a Wittenlandic mage-general, has crossed the border and met with our own mages, saying that she has come to fight for our freedom, defending our right to experiment with magic without limitations of morality. In these dire times, we are willing to welcome any aid we can get."
+
+Option A: "Let's hope she proves to be useful."
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.65
+--------------------------------------------------------------------------------
+Title: "Wittenland Calls For Aid"
+Description: "Our intelligence has already reported that Wittenland is preparing to attack the Barrad Magocracy, and now an urgent telegram has been sent to us. [From.GetLeader] is asking us to honour our alliance and assist them in their struggle to liberate the oppressed ponies of Barrad. Of course, it is in our best interest to deal with Barrad, but we may not be entirely ready yet. If we refuse, it will mean an end to our alliance, so we need to think twice before replying."
+
+Option A: "And [Root.GetName] will answer!"
+  - create_wargoal
+
+Option B: "We unfortunately cannot help."
+  - triggers: wittenland.66
+
+--------------------------------------------------------------------------------
+EVENT: wittenland.66 [triggered by wittenland.65]
+--------------------------------------------------------------------------------
+Title: "[From.GetName] Abandons Alliance"
+Description: "As we prepared our liberation of Barrad, we sent a telegram to [From.GetName], requesting them to honour their alliance and come to our aid in the war. Unfortunately, they are unable to help us, thus breaching the treaty we signed that demanded both signatories to cooperate against Barrad. Clearly, they are no longer interested in an alliance with us, so the treaty is henceforth null and void."
+
+Option A: "We can deal with Barrad on our own."
+  - add_political_power = -25

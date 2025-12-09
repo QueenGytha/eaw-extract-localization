@@ -1,0 +1,33 @@
+================================================================================
+FOCUS: LNS_steal_their_property
+================================================================================
+Name: "Confiscate Their Property"
+Description: "Living or dead, the ponies don't deserve to own a single coin, or plot of land. For the good of Longsword, anything that can further our goals will be seized."
+
+Prerequisites: LNS_the_plan_continues
+Cost: 2 days
+
+Effects:
+  - triggers: longsword.70
+
+--------------------------------------------------------------------------------
+EVENT: longsword.70
+--------------------------------------------------------------------------------
+Title: "A Lesson to the Disloyal"
+Description: "In order to properly create the pure Longswordian state we promised to our fellow griffons, we must appropriate the now illegally owned pony businesses and property to be better handled by loyal Longswordian citizens. Of course much of these lands and buildings will have to be operated by the government until a buyer is found. Ponies can never be trusted and have no business owning property or amassing any notable amount of wealth.
+
+Fortunately enough, we managed to bust a rising pony-dominant business district local to the city of Haarsingen too! If not for our intervention, there's no telling how much worse that infection would've gotten..."
+
+Option A: "Now we can put those factories to good use!"
+  - add_political_power = 25
+  - triggers: longsword.71
+
+--------------------------------------------------------------------------------
+EVENT: longsword.71 [triggered by longsword.70]
+--------------------------------------------------------------------------------
+Title: "An Explosion in Haarsingen"
+Description: "As of this morning, merely two days after the seizure of Haarsingen's "Sunny Days" industrial district a series of explosions went off. The series, type, and areas of damage were all too organised to have been some freak accident. The ensuing explosion proceeded to collapse numerous levels of the factory before it ultimately fell in on itself from lack of support pillars. Fortunately only a lone safety inspector died, but there remains the question of how this happened... Some local loyal supporters reported the owner, "Sunny Day" was staunchly anti-Reformisten and had a history of explosives experience. If it's anygriff's guess, he set up remote explosives to level his wrongly acquired property. Why didn't this come up when we were screening him and all the others earlier in the week? Someone find this rat and KILL him!"
+
+Option A: "Looks like we didn't have any good replacements for investigators either..."
+  - add_political_power = -50
+  - add_stability = -0.02

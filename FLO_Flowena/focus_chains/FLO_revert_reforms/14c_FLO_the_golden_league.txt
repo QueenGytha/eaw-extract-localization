@@ -1,0 +1,51 @@
+================================================================================
+FOCUS: FLO_the_golden_league
+================================================================================
+Name: "The Golden League"
+Description: "Flowena and Skyfall have become truly close partners, cooperating in commerce, military and science. We have found common ground in our love of gold and become close friends, albeit not official ones. Perhaps it is time to approach them and propose a formal alliance between our two nations."
+
+Prerequisites: FLO_skyfall_branch_offices
+Cost: 6 days
+
+Effects:
+  - triggers: flowena.60
+
+--------------------------------------------------------------------------------
+EVENT: flowena.60
+--------------------------------------------------------------------------------
+Title: "Flowena Proposes An Alliance"
+Description: "For a long time now the city-state of Flowena has sought closer relations with us by investing in our economy and fostering trade between our two nations. Today they sent emissaries to finally formalize this friendship and make it into a proper alliance. Any barriers remaining between us would be torn down and our economies would be united into one. We would vow to protect each other from any external threat and exchange military intelligence.
+
+While they seem optimistic that we will accept their proposal, should Skyfall bother allying with such minor powers? Or should we aid our fellow merchants and build a golden future together?"
+
+Option A: "We will stand together."
+  - add_political_power = 50
+  - triggers: flowena.61
+
+Option B: "Ignore them."
+  - triggers: flowena.62
+
+--------------------------------------------------------------------------------
+EVENT: flowena.61 [triggered by flowena.60]
+--------------------------------------------------------------------------------
+Title: "Our Dreams Realized"
+Description: "Skyfall has officially accepted our offer of friendship and an alliance has been formed between our two nations! Many trade agreements were also made which will unite our economies into one. We are no longer alone, stranded among rural and backward nations, but have joined a powerful coalition of wealthy cities. Our future truly shines golden before our eyes."
+
+Option A: "Tonight we celebrate!"
+  - add_political_power = 50
+
+--------------------------------------------------------------------------------
+EVENT: flowena.62 [triggered by flowena.61]
+--------------------------------------------------------------------------------
+Title: "Our Dreams Crushed"
+Description: "[From.GetNameDefCap] did not reject our offer of friendship.
+
+In fact, they never responded to it at all.
+
+Our diplomats were ignored, told that [From.GetLeader] was too busy and their meeting had been postponed, again and again. Eventually our emissaries realized that the leadership of [From.GetNameDef] had no interest whatsoever in even discussing the possibility of an alliance between our nations and returned back home.
+
+We remain alone."
+
+Option A: "We have been rejected..."
+  - add_political_power = -50
+  - add_stability = -0.05

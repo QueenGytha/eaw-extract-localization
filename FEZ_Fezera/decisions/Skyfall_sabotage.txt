@@ -1,0 +1,51 @@
+================================================================================
+DECISION: Skyfall_sabotage
+================================================================================
+Name: "Raid Skyfall Armouries"
+Description: "The enemy needs to bleed before we attack them in full force. Steal their guns!"
+
+Cost: 50 political power
+One-time decision
+
+Triggered Events:
+  - fezera.7
+  - fezera.9
+  - fezera.8
+  - fezera.10
+
+--------------------------------------------------------------------------------
+EVENT: fezera.7
+--------------------------------------------------------------------------------
+Title: "Successful Sabotage"
+Description: "Our hired muscle has successfully returned from raiding Skyfall. The weapons depot was relatively unguarded, and what resistance they encountered was swiftly put down. They've also managed to steal a few dozen vehicles, allowing them to carry back much more firearms than we expected. This will make the war on Skyfall a much easier task for the future..."
+
+Option A: "The foe is diminished."
+  - add_manpower = -500
+  - triggers: fezera.9
+
+--------------------------------------------------------------------------------
+EVENT: fezera.9 [triggered by fezera.7]
+--------------------------------------------------------------------------------
+Title: "Armouries Raided!"
+Description: "Disaster has struck! Under the cover of night, a large band of griffons has attacked one of our firearm depots. The guards on duty have been killed in action, and the vile murderers have taken everything that wasn't bolted down to the ground. Worst yet, we have no idea who is behind this raid, as these griffons did not carry any identifying marks or leave any clues to their allegiances. Our factories will have to work overtime to make up for this deficit."
+
+Option A: "Find the perpetrators immediately!"
+
+--------------------------------------------------------------------------------
+EVENT: fezera.8
+--------------------------------------------------------------------------------
+Title: "Raid Repulsed!"
+Description: "Boreas curse it all! Despite weeks of preparations and our best equipment, our hired mercenaries have utterly failed to cause any damage to Skyfall. Not only did most of them end up dead, but their equipment was lost. The few survivors have made themselves scarce and haven't been seen in Fezera lately. This sets back our plans considerably. We can only hope they won't end up squealing..."
+
+Option A: "What are we paying you for?!"
+  - add_manpower = -1000
+  - triggers: fezera.10
+
+--------------------------------------------------------------------------------
+EVENT: fezera.10 [triggered by fezera.8]
+--------------------------------------------------------------------------------
+Title: "Raiders Arrested"
+Description: "Our soldiers have done a great service to Skyfall last night, as they have intercepted and defeated a large raiding group of griffons who tried to pillage one of our armouries. Most of them were killed, with very few losses on our side, and the survivors have been incarcerated.¨Our attempts in interrogating them have been unsuccessful so far, but we are certain these griffons were mercenaries hired by our enemies to weaken Skyfall. They must be paying them very well if they are tight beaked like this, but we'll find out who sent them."
+
+Option A: "We have ways of making you talk..."
+
